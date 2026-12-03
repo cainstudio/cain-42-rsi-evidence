@@ -10,13 +10,16 @@ What's in here: governed-memory RSI across missions (KSR line), sparse-discovery
 
 **Full list:** [INDEX.md](INDEX.md) · machine-readable [INDEX.json](INDEX.json)
 
-## Verify any bundle
+
+## Audit it in under 60 seconds
 
 ```bash
-cd bundles/<bundle>
-python3 -I verify_*_offline.py .     # standard library (+ cryptography); imports no CAIN code
+git clone --depth 1 https://github.com/cainstudio/cain-42-rsi-evidence && cd cain-42-rsi-evidence
+pip install cryptography
+python3 verify_all.py            # quick: hash every file, check every Merkle root against its OMEGA seal,
+                                 # and re-run every verifier measured under 3 s, each in a clean temp copy
+python3 verify_all.py --full     # re-run every bundle verifier (slow ones take minutes; see VERIFY_TIMING.json)
+python3 verify_all.py ksr28      # one bundle, full
 ```
 
-Each bundle has a signed manifest, per-file SHA-256 hashes, `MERKLE_ROOT.txt` and an OMEGA seal. Seals are in [cain-42-verifier-kits](https://github.com/cainstudio/cain-42-verifier-kits). "Rebuilt after seal" in the index means the bundle was re-issued after sealing (e.g. a verifier fix); the live copy is at the `live_url` in `INDEX.json`.
-
-Engine source is withheld (FIRME AI CORPORATION IP). Verification is record-level: signatures, hashes and every recomputable number.
+`verify_all.py` is ~200 lines of standard-library Python that you can read before running. It never modifies the repo: every verifier runs in a temporary copy. Our own run is in `REFERENCE_RESULTS.json`, so you can compare yours with ours. Failures are printed with their published explanation, not hidden.
