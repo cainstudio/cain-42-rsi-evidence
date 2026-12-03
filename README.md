@@ -16,10 +16,11 @@ What's in here: governed-memory RSI across missions (KSR line), sparse-discovery
 ```bash
 git clone --depth 1 https://github.com/cainstudio/cain-42-rsi-evidence && cd cain-42-rsi-evidence
 pip install cryptography
-python3 verify_all.py            # quick: hash every file, check every Merkle root against its OMEGA seal,
-                                 # and re-run every verifier measured under 3 s, each in a clean temp copy
+python3 verify_all.py            # 60 s: hash every file, check every Merkle root against its OMEGA seal,
+                                 # re-run every fast verifier, then a random sample of slow ones
+CAIN_AUDIT_SEED=my-seed python3 verify_all.py   # you choose the random sample
 python3 verify_all.py --full     # re-run every bundle verifier (slow ones take minutes; see VERIFY_TIMING.json)
 python3 verify_all.py ksr28      # one bundle, full
 ```
 
-`verify_all.py` is ~200 lines of standard-library Python that you can read before running. It never modifies the repo: every verifier runs in a temporary copy. Our own run is in `REFERENCE_RESULTS.json`, so you can compare yours with ours. Failures are printed with their published explanation, not hidden.
+`verify_all.py` is ~200 lines of standard-library Python that you can read before running. It never modifies the repo: every verifier runs in a temporary copy. Our own run is in `REFERENCE_RESULTS.json`, so you can compare yours with ours. Failures are printed with their published explanation, not hidden. The last line reads `UNEXPLAINED FAILURES: 0`, or names each unexpected failure.

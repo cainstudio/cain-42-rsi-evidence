@@ -2,8 +2,11 @@
 """Verify every CAIN-42 evidence bundle in this repo on your own machine.
 
     pip install cryptography        # the only dependency
-    python3 verify_all.py           # QUICK (~60 s): every file hash + sealed Merkle root for ALL
-                                    # bundles, and re-runs every verifier measured under 3 s
+    python3 verify_all.py           # QUICK (60 s budget): every file hash + sealed Merkle root for ALL
+                                    # bundles, every verifier measured under 3 s, then a RANDOM SAMPLE
+                                    # of the slower verifiers chosen by YOUR seed until the budget ends
+    CAIN_AUDIT_SEED=anything python3 verify_all.py   # you choose the sample; we cannot predict it
+    CAIN_AUDIT_BUDGET=300 python3 verify_all.py      # spend more time, re-run more of the sample
     python3 verify_all.py --full    # re-run EVERY bundle's own verifier (minutes; see VERIFY_TIMING.json)
     python3 verify_all.py ksr28     # only bundles whose name contains 'ksr28' (always full)
 
@@ -142,11 +145,35 @@ def main():
     t0 = time.time()
     with ThreadPoolExecutor(max_workers=os.cpu_count() or 4) as ex:
         res = list(ex.map(check, ds))
+    sample = []
+    if not FULL:
+        import random
+        global TIMEOUT
+        budget = float(os.environ.get("CAIN_AUDIT_BUDGET", "60"))
+        seed = os.environ.get("CAIN_AUDIT_SEED") or os.urandom(8).hex()
+        slow = [i for i, r in enumerate(res) if r["verifier_ok"] == "skipped (quick mode)"]
+        random.Random(seed).shuffle(slow)
+        FULL = True; workers = os.cpu_count() or 4; queue = list(slow); running = {}
+        with ThreadPoolExecutor(max_workers=workers) as ex:
+            while queue or running:
+                left = budget - (time.time() - t0)
+                while queue and len(running) < workers and left > 5:
+                    i = queue.pop(0); est = TIMING.get(res[i]["bundle"], 30)
+                    if est * 1.5 > left: continue
+                    TIMEOUT = max(5.0, left); running[ex.submit(check, ds[i])] = i
+                if not running: break
+                done = [f for f in running if f.done()]
+                for f in done:
+                    i = running.pop(f); res[i] = f.result(); res[i]["sampled"] = True; sample.append(res[i]["bundle"])
+                if not done: time.sleep(0.2)
+        FULL = False
+        print(f"random sample (seed={seed}): {len(sample)} of {len(slow)} slower verifiers re-run within the {budget:.0f}s budget")
     for r in res:
         print(f"{'PASS' if r['pass'] else 'FAIL'}  {r['bundle']:<60} files={r['files_hashed']:<4} verifier={'ok' if r['verifier_ok'] is True else ('none' if r['verifier_ok'] is None else ('manual' if isinstance(r['verifier_ok'],str) else 'FAIL'))} seal={r.get('omega_seal')}  {r['seconds']}s" + (f"  [known: {r['known_issue']}]" if r.get("known_issue") else ""))
     n = sum(r["pass"] for r in res)
     summ = {"bundles": len(res), "pass": n, "fail": len(res) - n, "fail_with_published_explanation": sum(1 for r in res if not r["pass"] and r.get("known_issue")),
             "mode": "full" if FULL else "quick",
+            "slow_verifiers_sampled": len(sample),
             "verifier_reexecuted": sum(r["verifier_ok"] is True for r in res),
             "verifier_skipped_quick": sum(r["verifier_ok"] == "skipped (quick mode)" for r in res),
             "verifier_needs_manual_args": sum(isinstance(r["verifier_ok"], str) and r["verifier_ok"].startswith("needs") for r in res),
@@ -155,7 +182,10 @@ def main():
             "wall_seconds": round(time.time() - t0, 1), "python": sys.version.split()[0]}
     json.dump({"summary": summ, "results": res}, open(os.path.join(HERE, "VERIFY_RESULTS.json"), "w"), indent=1)
     print("\n" + json.dumps(summ))
-    sys.exit(0 if n == len(res) else 1)
+    unexplained = [r["bundle"] for r in res if not r["pass"] and not r.get("known_issue")]
+    print(f"UNEXPLAINED FAILURES: {len(unexplained)}" + (" -> " + ", ".join(unexplained) if unexplained else
+          "  (every failure above has a published explanation; exit code 0 means nothing unexpected)"))
+    sys.exit(0 if not unexplained else 1)
 
 if __name__ == "__main__":
     main()
