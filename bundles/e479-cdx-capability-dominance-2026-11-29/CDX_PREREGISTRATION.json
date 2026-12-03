@@ -1,0 +1,33 @@
+{
+ "schema": "cain42.cdx.prereg.v1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_at": "2026-11-29T12:29:07Z",
+ "question": "Does adding ONE new capability (a hybrid DNF/parity fitter chosen by sample fit) produce a policy that strictly beats the incumbent on fresh tasks? E478 excluded every selection-rule fix; this tests whether the ceiling is the capability set.",
+ "design": {
+  "families": [
+   "A: 2-term DNF",
+   "B: threshold-XOR",
+   "C: 4-term DNF (transfer)"
+  ],
+  "reps": 16,
+  "final_per_family": 32,
+  "arms": [
+   "inc: P0 balanced",
+   "old: best original policy on dev",
+   "new: P5 hybrid",
+   "route: P8 route over 5 strategies"
+  ],
+  "salts_commit": [
+   "e7340251cdf5e4a454d93d3547b68c514b74367e759ed4fb23d3aaf1482c242d",
+   "5693d705753c72c6b7382ffa03e7a904abe00efd4d1e73985350d36f5c0e377f"
+  ]
+ },
+ "hypotheses": {
+  "H1": "hybrid fresh A+B >= incumbent + 0.02",
+  "H2": "hybrid >= best original policy on fresh A+B",
+  "H3": "route5 transfer C >= incumbent + 0.02"
+ },
+ "verdict_rule": "SUPPORTED iff H1,H2,H3; PARTIAL iff >=2; else NOT_SUPPORTED",
+ "pilot_disclosure": "No pilot. Design follows E478's conclusion that the remaining limit is the capability set, not the selection rule.",
+ "governance": "0 model calls; deterministic; read-only"
+}

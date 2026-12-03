@@ -1,0 +1,80 @@
+{
+ "schema": "cain42.e238.prereg_part.v1",
+ "owner_session": "c8",
+ "track": "organism knowledge -> frontier model (does knowledge CAIN-42 learned itself make claude-haiku-5-5 better on sealed tasks?)",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "engine": "cain/cain2027/e238/c8_model_transfer.py (build, score) + c8_model_transfer_run.py (sealed, analyse)",
+ "engine_sha256": {
+  "cain/cain2027/e238/c8_model_transfer.py": "fe5b0350c6bbbe3c77ec6402513c51a34b8f0ce60a0fb9ad793569cba328dfb0",
+  "cain/cain2027/e238/c8_model_transfer_run.py": "47dfb0f59da8f1df5bea0c0ac2c7f54a5677ff9b5350bf04b8aca05e6b9721d7",
+  "cain/cain2027/e238/proposer.py": "cd87605e7091f0755c5daf7b964825c4c4dd3bc0a19da573e37de9fbd6cae6f3",
+  "cain/cain2027/e201/engine.py": "0b670bb11e732dcaab56f90b258b4b0392fbceae43448e17d9bfc2543222e18f",
+  "cain/cain2027/e203/engine.py": "84a2df13413088533e8cc75b710e765533af6ac8348a2067b3ff8f4cdfda6793",
+  "cain/cain2027/e236/transfer_run.py": "5a4e4dd5957c6d6b250bdc59d0a9d49b447533d3e6a999dd55954375fff2347f"
+ },
+ "design": {
+  "model": "claude-haiku-5-5, Message Batches API, effort medium, max_tokens 4000, structured JSON output with an enum of allowed names",
+  "families": "A-I: E201/E203 families A-F plus the new families G/H/I (cain/cain2027/e238/proposer.py, shared with the e0 track)",
+  "sealed_tasks": "48 program-disjoint sealed tasks per family from E201.sealed_tasks(fam, salt): 432 per salt; filtered against dev programs and dev behaviours",
+  "arms": {
+   "model_alone": "12 primitive definitions only",
+   "model_cain": "primitives + the CAIN-learned macro library for that family (E202 greedy rule over the 16 dev tasks only; frozen before any sealed task exists)",
+   "model_random": "primitives + a random macro library with the same count and per-macro lengths"
+  },
+  "scoring": "solved iff the model's program, expanded to primitives, reproduces all 5 shown examples AND all 200 hidden probe inputs exactly; probes never shown; unknown names = unsolved",
+  "local_arm": "organism_alone ($0): CAIN library + equal-search solver (max_len 4, 24k candidates) on the same tasks; descriptive",
+  "salts": "M_main (432 tasks, 1296 calls) and M_rep (replication; families taken in order A..I while the worst-case cost fits the remaining c8 budget)",
+  "spend": "c8 share of the $5.82 fund, hard cap $2.30 in artifacts/agi-rsi-audit/SPEND_LEDGER_FUND2.json; worst case checked before every submission; every submission MCPGate-permitted with a signed receipt",
+  "test": "exact one-sided McNemar on per-task solved sets; Holm over H-M1, H-M2, H-M3 at alpha 0.05"
+ },
+ "hypotheses": [
+  {
+   "id": "H-M1",
+   "statement": "model_cain solves more sealed tasks than model_alone",
+   "endpoint": "432 tasks, main salt",
+   "test": "exact McNemar one-sided, Holm",
+   "success_rule": "Holm p < 0.05"
+  },
+  {
+   "id": "H-M2",
+   "statement": "model_cain > model_random (the benefit is the learned knowledge, not extra named helpers or prompt length)",
+   "endpoint": "432",
+   "test": "exact McNemar one-sided, Holm",
+   "success_rule": "Holm p < 0.05"
+  },
+  {
+   "id": "H-M3",
+   "statement": "H-M1 holds on the new families G/H/I",
+   "endpoint": "144 tasks",
+   "test": "exact McNemar one-sided, Holm",
+   "success_rule": "Holm p < 0.05"
+  },
+  {
+   "id": "H-M4",
+   "statement": "replication: H-M1 direction with p < 0.05 on M_rep (secondary; families as budget allows)",
+   "endpoint": "replication tasks",
+   "test": "exact McNemar one-sided",
+   "success_rule": "p < 0.05"
+  },
+  {
+   "id": "H-M5",
+   "statement": "interference check motivated by the E236 post-hoc result: model_cain loses no more than 5% of the tasks model_alone solves (secondary)",
+   "endpoint": "432",
+   "test": "count of model_alone-only tasks",
+   "success_rule": "model_alone-only <= 5% of model_alone solved"
+  }
+ ],
+ "ceiling_rule": "if model_alone solves >= 95% of main tasks, the comparison is reported as CEILING (uninformative), whatever H-M1 says; per-depth (k=2/3/4) counts are always reported",
+ "verdict_rule": "KNOWLEDGE_HELPS_MODEL iff H-M1 and H-M2; GENERALIZES_TO_NEW_FAMILIES iff H-M3; negative or ceiling results are published",
+ "salt_commitments_sha256": {
+  "M_main": "623278b9821b95463a5c993ddc47f38556b08c7373ac50bb510fc3626ab328f9",
+  "M_rep": "7acd664efc4308655159c1290e763e169fb33ef8a0194a1b9edd0289bdec647b"
+ },
+ "pilot_disclosure": "two pilots on the throwaway salt b'SMOKE-ONLY-e238-pilot': the first errored (maxItems unsupported in the output schema; not billed); the second cost $0.0022, 6/6 solved (ceiling risk, hence the ceiling rule); never used for sealed evaluation",
+ "limits": [
+  "constructed string-program domain; same team",
+  "one model family (Anthropic); not an external benchmark",
+  "the model may solve some tasks by reasoning without any library: that is the baseline",
+  "no external reviewer; source withheld at publication"
+ ]
+}

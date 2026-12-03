@@ -1,0 +1,53 @@
+{
+ "schema": "cain42.e192.preregistration.v1",
+ "evolution": "E192",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "written_at": "2026-11-24T16:57:07Z",
+ "question": "After concept drift, does continuing self-improvement from the old library with few new development tasks recover better than relearning from scratch (including an ungated, search-matched scratch learner) or keeping the stale library?",
+ "design": {
+  "domains_per_salt": 48,
+  "drift_replaced_of_6": [
+   1,
+   3,
+   6
+  ],
+  "dev_concepts_per_level_k": [
+   2,
+   4
+  ],
+  "cells": 6,
+  "sealed_tasks_per_cell": 30,
+  "unit": "domain",
+  "arms": [
+   "frozen",
+   "adapt (old library, newest macros first)",
+   "prune (old macros not useful on target dev tasks dropped, then adapt)",
+   "scratch (gated)",
+   "scratchx (ungated, programs up to 4 entries, per-task budget such that 5 generations may spend >= adapt's target-phase search)"
+  ],
+  "evaluation": "2000 candidates, up to 2 entries, identical for all arms"
+ },
+ "test": "paired over domains, 95% two-sided t interval on sealed solve-rate difference; H1/H2 tested on drift 1 and 3 pooled over k (domain mean over 4 cells)",
+ "hypotheses": {
+  "H1": "adapt > scratchx on drift 1 and 3, CI > 0",
+  "H2": "adapt > frozen on drift 1 and 3, CI > 0",
+  "H3": "no negative transfer at drift 6: adapt - scratchx CI lower bound > -0.02",
+  "H4": "prune >= adapt: prune - adapt CI lower bound > -0.02 over all cells",
+  "H5": "descriptive: every cell for every contrast, and target-phase search spent per arm"
+ },
+ "verdict_rule": "RECOVERY_SUPPORTED iff H1 and H2 hold on BOTH salts; H3 and H4 reported separately and shown in the headline",
+ "disclosures": [
+  "Smoke-tested before freeze on domains of a throwaway salt: adapt usually >= scratch and frozen; prune was sometimes worse than adapt (H4 may fail). The scratchx control was added after the first smoke showed adapt used 5-20x more search than gated scratch.",
+  "Source-phase search is an additional cost of adapt and is reported, not matched.",
+  "Constructed integer-tuple domain; concepts shared by design at drift 1 and 3; no model; $0; same team; no external review.",
+  "Supersedes the E188 preregistration of 63803fad4, which is void: three sessions shared that path and the engine file it hashed and committed was another session's. Its first launch crashed with zero rows; no result was seen. Design, hypotheses and thresholds are unchanged; salts are new. The smoke runs above used this same engine text before the collision."
+ ],
+ "engine_sha256": {
+  "e192/engine.py": "4d314694e7c88169395bc18acb2e940ae46c8ea17973672371b06cabea4294d7",
+  "e186/engine.py": "3ce180d90c0a8b30460110d5f6ebf0823df0b106f09004a1c6ca8fddaf40e742"
+ },
+ "salt_commitments_sha256": {
+  "main": "e7d4b235161b00cc9bafc73523453f21c86d58eb738e6ed7c8e9e8b55003f575",
+  "rep": "ca8b56211f2d3f83537e4c272d631e9e2150eef18a43db7a31e9a96f36a512f6"
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "schema": "cain42.e459c.preregistration.v1",
+ "evolution": "E459-C",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T13:40:15Z",
+ "head_at_freeze": "b94ae8c18c5f54d5c4ec277a5cde58227a7f9862",
+ "title": "The Contrast Set: minimal pairwise evidence for a governed promotion",
+ "question": "When a colony promotes a winner over a runner-up, what is the smallest set of signed records that preserves the pairwise comparison, such that every single removal breaks it? Does it cost more than the winner's cause set, does a random same-size set fail, and is a false record rejected?",
+ "design": {
+  "domain": "the E458-P campaign: 8 candidates, 48 signed records, quorum 4, winner by mean; runner-up is the next eligible candidate",
+  "contrast_set": "greedy minimal subset that preserves mean(winner) > mean(runner-up); every single removal must break the comparison",
+  "cause_set": "reported alongside for the cost comparison (E458-P definition)",
+  "random_control": "100 uniform subsets of the contrast set's size",
+  "poison": "the insider adds three false 100-score records to the weakest candidate; verification recomputes each record from the salt, world, candidate and slot",
+  "worlds": "24 per committed salt (2 salts)",
+  "salts": 2,
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_sufficient_minimal": "every contrast set preserves the pairwise comparison and every single removal breaks it (24/24 both salts)",
+  "H2_compression": "mean contrast-set size <= 40% of 48 records on both salts",
+  "H3_selection": "mean random same-size reproduction <= 0.50 on both salts",
+  "H4_cross_agent": "the contrast set spans >=2 agents in >=80% of worlds on both salts",
+  "H5_pairwise_costs_more": "the contrast set is larger than the winner's cause set in >=80% of worlds on both salts",
+  "H6_poison": "unverified poison wins and appears in the contrast set; verified recomputation rejects it and restores the winner",
+  "H7_governance": "chain, signatures, cross-tenant read/write, replay, no-authority and tamper detection pass on both salts",
+  "H8_external_review": "independent review (BLOCKED; NOT_OBTAINED)"
+ },
+ "verdict_rule": "CONTRAST_SET_EXPLANATION_SUPPORTED iff H1-H7 are SUPPORTED; otherwise NOT_SUPPORTED",
+ "salts_commitment": {
+  "salt1": "ae5d5806380577624e4d521ccd5444fae45d5efbb34374df388ac4f26def20ab",
+  "salt2": "f660f3be22a9ee7a16dd2cc0e8b1f41c3acc2fdac2e89be1fffe31fb409426e1"
+ },
+ "engine_sha256": {
+  "cain/contrast_set/run.py": "3a43a9e9fed73d3f59aee1852c7e615b0dddf57062b86c8f7674115e0bd2be75",
+  "cain/contrast_set/domain.py": "c7d0b8fc466bc475ac2d7be8fb7d4ae3600e02138160ab3aa817b086a491d07e",
+  "cain/contrast_set/memory.py": "eb39044661ff520df077aae72ca91e1519eb746b56396b2a5c9b1c2a2b6bc3f9"
+ },
+ "limits": [
+  "Constructed scored-record microcosm; deterministic arithmetic, not LLM agents.",
+  "The contrast set preserves the pairwise comparison; it is greedy-minimal, not proven minimum.",
+  "The eligibility quorum is four, so both sides need four records; pairwise evidence therefore costs about twice the winner's cause set.",
+  "The insider is a declared weak adversary (three false 100-score records on the weakest candidate).",
+  "One host; two committed salts; external reviewer NOT OBTAINED."
+ ]
+}

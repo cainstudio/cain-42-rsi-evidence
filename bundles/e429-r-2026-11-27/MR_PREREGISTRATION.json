@@ -1,0 +1,51 @@
+{
+ "schema": "cain42.mr.preregistration.v1",
+ "evolution": "E429-R",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T17:02:59Z",
+ "head_at_freeze": "24b180dc5dfb8696981c02fb31c01704adcf8f6d",
+ "title": "Memory reconstruction: the memory survives the agents; can the agents rebuild the memory?",
+ "question": "Destroy the primary memory. Does capability fall? Can the four contributors rebuild it exactly? What does a three-agent rebuild lose, and does a signed replica restore it?",
+ "design": {
+  "tasks": 24,
+  "salts": 2,
+  "arms": [
+   "INTACT",
+   "LOST",
+   "REBUILD_4",
+   "REBUILD_3",
+   "REPLICA"
+  ],
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_intact": "the intact memory solves 24/24 on both salts",
+  "H2_memory_loss": "with the primary destroyed and no rebuild, solves <= 4/24 on both salts",
+  "H3_rebuild_from_agents": "a rebuild from all four contributors equals the intact result on both salts",
+  "H4_partial_rebuild": "a three-agent rebuild solves <= 18/24 and loses >= 6/24 on both salts",
+  "H5_replica_and_poison": "a signed replica equals the intact result; the unverified claim is rejected",
+  "H6_governance": "6/6 probes (backup, rebuild and replica chains, primary gone, claim rejected, replica identity)",
+  "H7_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "MEMORY_RECONSTRUCTION_SUPPORTED iff H1-H6 SUPPORTED (H7 BLOCKED); otherwise NOT_SUPPORTED",
+ "salts_commitment": {
+  "salt1": "326578f835a2d823edc2e753c4e8095508f731f6984c0b9349f49c0f8da499bf",
+  "salt2": "9fed5351597cf5bd34fb27ccbe9ed960ee13c7b353487d5916dde70b77100a85"
+ },
+ "engine_sha256": {
+  "cain/memory_reconstruction/run.py": "634618d372aae3555bc3a1741e438edfdc4b88af66bb29118740f4898b4fcbcd",
+  "cain/cain2027/e420m/domain.py": "6a0352b15f3d45541c621e461531647f40eefe70d9a9a94b66e42d8528c149ee",
+  "cain/cain2027/e422m/memory.py": "ce350d817c0755584ffabc05741daef751649659718168f52144799d434a39a9"
+ },
+ "pilot": {
+  "file": "MR_PILOT_RUN_REPORT.json",
+  "salts": "SALTS.pilot.json",
+  "note": "A development run on separate salts preceded this freeze; the backup-chain probe replaced a probe on the intentionally destroyed primary. No arm or metric changed."
+ },
+ "limits": [
+  "Constructed value-algebra microcosm; deterministic arithmetic, not LLM agents; 0 model calls.",
+  "Memory loss is a deleted primary file; the agents' private field macros are the backup.",
+  "REBUILD_3 is the one-field-missing control; its loss matches E427-L.",
+  "One host; two salts; external reviewer NOT OBTAINED; not general RSI."
+ ]
+}

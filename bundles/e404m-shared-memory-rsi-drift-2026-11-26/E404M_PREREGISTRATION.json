@@ -1,0 +1,105 @@
+{
+ "schema": "cain42.e404m.preregistration.v1",
+ "evolution": "E404-M",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "title": "The remembered best is a hypothesis: a shared-memory RSI colony under silent drift",
+ "frozen_at": "2026-11-27T12:07:49Z",
+ "question": "Four agents share one governed memory and run bounded strategy experiments. The oracle regime is honest for generations 1-2 and silently changes to one Byzantine liar for generations 3-5. Does adopting the remembered champion without re-verification (PERMANENT) lose capability, and does a small fresh lease before adoption (LEASE) recover it?",
+ "design": {
+  "agents": 4,
+  "generations": 5,
+  "pre_generations": 2,
+  "dev_worlds": 4,
+  "sealed_worlds": 2,
+  "lease_worlds": 2,
+  "lease_min": 1,
+  "cap": 800,
+  "drift": "one_random",
+  "salts": [
+   "primary",
+   "replication"
+  ],
+  "arms": [
+   [
+    "PERMANENT",
+    "drift"
+   ],
+   [
+    "LEASE",
+    "drift"
+   ],
+   [
+    "ISOLATED",
+    "drift"
+   ],
+   [
+    "PERMANENT",
+    "static"
+   ],
+   [
+    "LEASE",
+    "static"
+   ]
+  ],
+  "policies": {
+   "PERMANENT": "adopt the remembered champion and its stored score, unverified",
+   "LEASE": "re-run the remembered champion on 2 fresh current-regime worlds first",
+   "ISOLATED": "never read memory; mutate own best"
+  },
+  "strategy_space": {
+   "arm": [
+    "single",
+    "majority",
+    "agree2"
+   ],
+   "policy": [
+    "active",
+    "random"
+   ],
+   "seed_n": [
+    12,
+    20,
+    28
+   ],
+   "budget": [
+    60,
+    100
+   ],
+   "audit_rows": [
+    20,
+    40
+   ]
+  }
+ },
+ "hypotheses": {
+  "H1": "PERMANENT's sustained post-drift sealed accepted (mean of generations 3-5) is <= 50% of its pre-drift level in both salts.",
+  "H2": "LEASE's post-drift sealed accepted beats PERMANENT's and stays >= 80% of its own pre-drift level in both salts.",
+  "H3": "In PERMANENT, the mean stale gap (stored score minus current sealed score) is >= 2 in both salts.",
+  "H4": "No arm produces a false accept on the sealed worlds.",
+  "H5": "LEASE costs <= 4x PERMANENT's labels overall, and under a static regime LEASE's outcome is within 0.5 of PERMANENT's.",
+  "H6": "Every run's memory chain verifies, forged writes and replays are refused, tampering is detected, tenants are isolated, and memory never authorizes.",
+  "H7": "H1 and H2 hold in both salts.",
+  "H8": "External review: BLOCKED (not obtained)."
+ },
+ "verdict_rule": "MEMORY_IS_A_HYPOTHESIS_SUPPORTED iff H1-H7 hold.",
+ "salt_commitment_sha256": {
+  "primary": "3defe32f4504c75512b45e99ea4ab7cd3f26a5861735a0b182a5167e06ccfa20",
+  "replication": "e5838a74cc1d6469b13ddc10736e734544784652ba92b5e2b885eccc1945e0bf"
+ },
+ "source_sha256": {
+  "strategies.py": "2412b932f5b3a8c128b7a78037eb243e36096b6dcf7519810bfc722b325fdfe0",
+  "memory.py": "991fcf7bc594b315ce72540a5d184c292c52d9723a507c8ab4a240a93609f428",
+  "worker.py": "8bc6d089aa8e7ed30a79fde3c6e35e992f3e80beda974019af611ef61e8c0eb0",
+  "run.py": "c645cdabddcd3a7fb95ee39b88a5ff3faa55ed84c007039fd7782fd554c84434"
+ },
+ "model_calls": 0,
+ "api_calls": 0,
+ "limits": [
+  "Constructed exact-DNF worlds and the published E281 exact-cover learner; not an external benchmark.",
+  "Designed 72-configuration strategy space; a mutation is a parameter change, not generated source.",
+  "Designed drift (honest -> one Byzantine liar); other drift kinds are not tested.",
+  "Four real OS processes on one host sharing one SQLite file; not multi-host or network.",
+  "Study-derived signing keys; real identity/KMS not solved.",
+  "0 model calls; same team wrote everything; external reviewer NOT OBTAINED."
+ ]
+}

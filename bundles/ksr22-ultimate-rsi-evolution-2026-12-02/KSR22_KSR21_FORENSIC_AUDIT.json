@@ -1,0 +1,133 @@
+{
+  "schema": "cain42.ksr22.forensic-audit.v1",
+  "study": "KSR-22-ULTIMATE-RSI-EVOLUTION",
+  "organization": "FIRME AI CORPORATION",
+  "status_line": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED",
+  "audited_at": "2026-12-02T10:34:00Z",
+  "git_head_at_audit": "cb69f7decd857a831d70632ae4add3db07b22609",
+  "git_branch": "evolution-79",
+  "ksr21_campaign_status": "IN_PROGRESS_UNSEALED_UNCOMMITTED",
+  "ksr21_established_recursive_superiority": false,
+  "ksr21_verdict_preserved": "NOT_ESTABLISHED — At audit time, KSR-21 has no preregistration, no experimental artifacts, no OMEGA seal, no publication record, and no git commit. Its working prototype (cain/ksr21/improver.py) crashes in default selection mode and contains a severe uncharged pre-scoring compute loophole.",
+  "inspected_inventory": {
+    "source_code": {
+      "cain/ksr21/__init__.py": {
+        "exists": true,
+        "bytes": 81,
+        "sha256": "9db1e66e16d8419f541d18f4802e179020d06ac43d1786ab877de49e467519d7"
+      },
+      "cain/ksr21/improver.py": {
+        "exists": true,
+        "bytes": 13344,
+        "sha256": "aac48ca911d4d28a7484352d54f67edd4d317b9d8694da4774aab39dbe54b6b6"
+      },
+      "cain/ksr21/run.py": {
+        "exists": true,
+        "bytes": 8975,
+        "sha256": "a75e674de1bab2d162cf88c6a7c85fdd173409b7f32703c46728d4c08d061b04"
+      },
+      "cain/ksr20/engine.py": {
+        "exists": true,
+        "bytes": 12080,
+        "sha256": "332d0a416a858262010571e5b882094975f0b0595f17fd6c5347e9e903b4585a"
+      }
+    },
+    "artifacts_ksr21_exists": false,
+    "preregistered_experiments_ksr21": "ABSENT",
+    "generation_checkpoints_ksr21": "ABSENT",
+    "hypothesis_registry_ksr21": "ABSENT",
+    "experimental_results_ksr21": "ABSENT",
+    "negative_results_ksr21": "ABSENT",
+    "cost_records_ksr21": "ABSENT",
+    "regression_reports_ksr21": "ABSENT",
+    "transfer_results_ksr21": "ABSENT",
+    "recursion_comparisons_ksr21": "ABSENT",
+    "independent_evaluation_ksr21": "ABSENT",
+    "publication_records_ksr21": "ABSENT",
+    "omega_evidence_ksr21": "ABSENT",
+    "public_website_sync_ksr21": "ABSENT",
+    "git_commits_ksr21": 0
+  },
+  "historical_lineage_reconciliation": {
+    "KSR-18": {
+      "status": "SEALED_PUBLISHED",
+      "seal": "OMEGA-000001628 ALLOWED",
+      "git_commit": "d227b0044c4d731b67d5ec737c09041671fdbc55",
+      "report_sha256": "dc2e58d241a1f77e02435f62dad825b83690c62359f0fc718b3946b4154dc424",
+      "headline": "48 model-authored held-out tasks; 45W/3L vs linear, 47W/1L vs random-128, 47W/1L vs random-256; 7/7 Holm; $0.125766 API; 0 external reproductions.",
+      "reconciled_caveat": "KSR-19 intervention narrowed KSR-18 H2/H3: ridge fitting alone reproduces 47W/1L vs raw random and 46W/2L vs linear; against ridge-fitted random, KSR-17/18 engine wins 36W/12L (p=3.6e-4) at equal candidates but only 30W/18L (p=0.056) against 2x ridge-fitted random while consuming ~22x wall-clock (24.4s vs 1.13s/task) due to 204.5 uncharged SymPy-pruned candidates per task."
+    },
+    "KSR-19": {
+      "status": "UNCOMMITTED_UNSEALED",
+      "intervention_sha256": "b7093f0c2f2a914e4dd618fdf5e7552bddd86f971df20af3b213fde44a15ad2e",
+      "generation_ledger_sha256": "57d5ea6dab6236dde3f9acb097decf44c0ac17cff8f8870e5cc49496fe6b80a5",
+      "findings": "Reproduced all 48 KSR-18 scores exactly; identified ridge-fit confound and uncharged SymPy pruning; own meta-improver promoted 0/5 generations (gen 2..6 all rejected, stuck at gen 1 configuration)."
+    },
+    "KSR-20": {
+      "status": "PREREGISTERED_RUNNING_UNSEALED",
+      "prereg_sha256": "60c2a3319efb1011536a2904007a21b3be927c4bbda762461be582f3873a57ad",
+      "api_budget_sha256": "892c5dc3a32d14677a7b26000d2f1e92057a9e07d5c27d525d47045cf8ca1323",
+      "findings": "Introduced Z/64 permutation-composition substrate (8 prims, 14 two-step motifs, 6 families, cap 24, depth-2 closure). Pilot showed failure diagnosis (shared,4,2) strongly beats frozen (pair,4,1), but meta-selection (B_modified, G_full_recursive) failed to beat compute-matched controls due to selection overhead, and scalar support memory (MEM_causal vs MEM_shuffled) produced zero gain."
+    },
+    "KSR-21": {
+      "status": "PROTOTYPE_IN_PROGRESS_UNSEALED",
+      "findings": "Built K21Improver over KSR-20 Z/64 substrate with operational diagnosis, cross-gen failure bank, depth-2 bank-compose pool, and held-out mode probe. No sealed artifacts exist; default selection mode crashes; candidate pool construction performs uncharged O(|U|*|items|^2) direct_support pre-scoring."
+    }
+  },
+  "empirical_forensic_probe_ksr21": {
+    "probe_salt": "ksr22-forensic-audit-k21",
+    "n_worlds": 8,
+    "budget_per_gen": 60,
+    "generations": 3,
+    "runtime_seconds": 26.57,
+    "default_full_mode_error": "AttributeError: 'set' object has no attribute 'items' in K21Improver._probe -> _gain (cain/ksr21/improver.py line 252/263)",
+    "working_ablations_vs_ksr20": {
+      "k21_no_sel": {"train_mean": 0.5990, "transfer_mean": 0.2917, "reported_evals_mean": 193.2},
+      "k21_no_mem": {"train_mean": 0.5234, "transfer_mean": 0.2188, "reported_evals_mean": 192.9},
+      "k21_no_inv": {"train_mean": 0.5234, "transfer_mean": 0.2188, "reported_evals_mean": 192.9},
+      "k20_frozen": {"train_mean": 0.3594, "transfer_mean": 0.1771, "reported_evals_mean": 179.6},
+      "k20_diag": {"train_mean": 0.4714, "transfer_mean": 0.2083, "reported_evals_mean": 180.0},
+      "k20_2x": {"train_mean": 0.5130, "transfer_mean": 0.2448, "reported_evals_mean": 360.0}
+    }
+  },
+  "causal_attribution_analysis": {
+    "actual_task_solving_improvements": "In KSR-20/21 lineage, failure-diagnosis residual mining (shared) genuinely improves over random pair composition (0.4714 vs 0.3594 at matched 180 evals). In KSR-21 prototype, cross-gen failure bank + bank-compose lifted k21_no_sel to 0.5990 vs k21_no_mem 0.5234 (+0.0756 train, +0.0729 transfer), but BOTH arms are confounded by uncharged direct_support pre-scoring.",
+    "actual_meta_improver_improvements": "NOT ESTABLISHED in KSR-19 (0/5 promotions), KSR-20 (meta-selection lost to compute-matched controls in pilot), or KSR-21 (default selection mode crashes with AttributeError).",
+    "improvements_attributable_to_compute": "MAJOR CONFOUND: KSR-18 used ~22x wall-clock via uncharged SymPy pruning; KSR-21 prototype calls direct_support() over all ~1,500+ residuals inside _pool_shared/_pool_bank/_pool_compose BEFORE the budget counter starts, accounting for the +0.0520 jump of k21_no_mem/no_inv (0.5234) over k20_diag (0.4714) AND exceeding the nominal 180-eval budget (193.2 reported because verif is not reserved inside budget).",
+    "improvements_attributable_to_recursion": "NOT ESTABLISHED. Neither KSR-19, KSR-20, nor KSR-21 has demonstrated that later generations become progressively better at producing useful improvements than earlier generations under equal, strictly charged compute.",
+    "improvements_attributable_to_memory": "MIXED / UNVERIFIED UNDER STRICT ACCOUNTING: KSR-20 scalar support memory showed 0.000 gain over shuffled memory; KSR-21 cross-gen failure bank showed +0.0756 delta over no-memory in uncharged probe, requiring clean strictly charged re-evaluation with forgetting/interference/regime-shift tests.",
+    "improvements_attributable_to_collaboration": "UNVERIFIED IN KSR-21 (no executed runs); KSR-20 pilot showed pooled double compute (0.604) beat cross-lineage exchange (0.500), which beat isolated (0.458).",
+    "failed_mechanisms": [
+      "KSR-19 multi-generation meta-promotion (0/5 generations promoted)",
+      "KSR-20 brute-force & successive-halving genome selection over fixed 18-genome grid (overhead exceeded benefit)",
+      "KSR-20 scalar support memory (indistinguishable from shuffled memory)",
+      "KSR-21 default held-out probe selection (crashes with AttributeError: 'set' object has no attribute 'items')"
+    ],
+    "unresolved_bottlenecks": [
+      "B1: Uncharged pre-scoring / hidden compute leaks in candidate pool generation (SymPy pruning in KSR-18, direct_support pre-ranking in KSR-21)",
+      "B2: Closed operator vocabulary — KSR-20/21 only select among 3 hardcoded pool names (pair/residual/shared or shared/bank/compose), not genuine open-ended algorithm invention",
+      "B3: Shallow depth-2 object world cannot separate genuinely novel algebraic synthesis algorithms (conjugacy, commutators, inverses, multi-hop meet-in-the-middle peeling) from simple 1-hop quotients",
+      "B4: No verified self-modification pipeline (PROPOSE->REVIEW->SANDBOX->TEST->COMPARE->AUTHORIZE->ADMIT->MONITOR) with JIT capability governance and automatic rollback",
+      "B5: Undifferentiated flat memory with no episodic/semantic/procedural/causal/research separation and no regime-shift obsolescence measurement",
+      "B6: No autonomous curriculum discovery targeting capability gaps and prerequisites",
+      "B7: No systematic mechanism composition & Shapley/ablation synergy engine",
+      "B8: Too few generations (3 gens in KSR-20/21) to test multi-generation recursive meta-compounding (>=7 gens required)",
+      "B9: Zero external independent reproductions across the entire KSR-14..KSR-21 lineage"
+    ],
+    "claims_lacking_sufficient_evidence": [
+      "Any claim that KSR-21 established recursive superiority (no sealed results; prototype crashes; uncharged compute leak)",
+      "Any claim of open-ended capability discovery in KSR-18..21 (all used fixed operator sets or fixed genome grids)",
+      "Any claim of true second-order recursive compounding across >=7 generations under strictly charged compute",
+      "Any claim of independent external validation (0 external reproductions completed)"
+    ]
+  },
+  "combined_api_budget_audit": {
+    "checked_at": "2026-12-02T10:29:32Z",
+    "combined_spent_plus_reserved_usd": 9.487589,
+    "working_budget_usd": 18.0,
+    "hard_ceiling_usd": 20.0,
+    "remaining_working_usd": 8.512411,
+    "provider_balance_endpoint_available": false,
+    "ksr22_policy": "All KSR-22 confirmatory experiments use 100% deterministic local computation ($0.00 paid API spend) to ensure exact bit-level external reproducibility and zero unverified spend risk."
+  }
+}

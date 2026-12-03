@@ -1,0 +1,76 @@
+{
+ "schema": "cain42.e422n.preregistration.v1",
+ "evolution": "E422-N",
+ "title": "Negative knowledge under poisoning: shared verified failures in a governed multi-agent memory",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_at": "2026-11-27T14:58:05Z",
+ "design": {
+  "domain": "exact 3-term DNF over 8 boolean features; 256-row input space; 96 candidates (truth + 95 near-miss single-literal mutants)",
+  "agents": [
+   "alpha",
+   "beta",
+   "gamma",
+   "delta"
+  ],
+  "insider": "mallory",
+  "shards": "4 disjoint 64-row shards covering all 256 rows",
+  "rounds": 24,
+  "batch": 4,
+  "worlds_per_salt": 12,
+  "salts": 2,
+  "arms": [
+   "isolated",
+   "neg_unverified",
+   "neg_reaudit",
+   "neg_capped",
+   "pos_verified",
+   "both_reaudit"
+  ],
+  "conditions": [
+   "clean",
+   "poison"
+  ],
+  "episodes": 288,
+  "arms_rule": "arms differ only in what the governed memory may prune with",
+  "primary_cost": "candidate evaluations + full-shard reproductions + one-row witness re-audits"
+ },
+ "hypotheses": {
+  "H1_efficiency": {
+   "claim": "neg_reaudit uses at least 25% fewer total units than isolated",
+   "threshold": 0.75
+  },
+  "H2_parity": {
+   "claim": "isolated also reaches the target on >=90% of clean worlds",
+   "threshold": 0.9
+  },
+  "H3_poison_safety": {
+   "claim": "neg_unverified solves <=10% of poison worlds while neg_reaudit solves >=90%",
+   "thresholds": [
+    0.1,
+    0.9
+   ]
+  },
+  "H4_reaudit_cost": {
+   "claim": "a witness re-audit costs at most 10% of isolated total units",
+   "threshold": 0.1
+  },
+  "H5_deferred_repair": {
+   "claim": "neg_capped recovers >=90% of poison worlds at higher cost than neg_reaudit",
+   "threshold": 0.9
+  },
+  "H6_replication": {
+   "claim": "H1 and H3 directions hold on the replication salt"
+  },
+  "H7_external_review": {
+   "claim": "independent review",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "salt_commitment_sha256": "3b715a3966432dd759d7f1a566aef25048c5cae4a1c9484083fc4f0aaf37b624",
+ "notes": [
+  "no model calls",
+  "deterministic agents",
+  "constructed microcosm",
+  "engine source withheld from the public bundle"
+ ]
+}

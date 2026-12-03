@@ -1,0 +1,46 @@
+{
+ "created_at": "2026-11-30T17:33:10Z",
+ "decidability": {
+  "note": "the docket's claims are about the programme, so the block is a sample and the cluster-robust variance is the appropriate instrument",
+  "rule": "CONFIRMED / INFORMATIVE_NULL / UNDERPOWERED / NEGATIVE at MDE=2.801585*SE",
+  "sesoi": 0.05,
+  "unit": "one paired observation"
+ },
+ "design": {
+  "block_rule": "the prefix encoded in the pair id by the original study",
+  "estimator": "blocked fixed-effects mean with pooled within-block variance; point estimate unchanged",
+  "placebo": "same block sizes, values randomly reassigned; must not reduce the SE",
+  "placebo_draws": 200,
+  "sesoi": 0.05,
+  "source": "artifacts/rsd/RSD_ROWS.json (sealed RSD-1 extraction; sha256 in engine_files)",
+  "z_mde": 2.801585
+ },
+ "disclosure": {
+  "corrects": "BLC-1 (OMEGA-000001055): its fixed-block variance gave 10 -> 19 decidable and 9 flips. BLV-1 shows that variance is anti-conservative for a super-population claim and reports the corrected count.",
+  "pilot": "one unsealed pilot on two non-sealed salts. It showed the fixed-block arm under-covers (0.712) and the robust arm needs a small-cluster t critical value (0.922 -> 0.949 with t(0.975, 11)); H5 was then restated from a power threshold to calibration exclusivity, because with 12 blocks the super-population test is simply underpowered (alt rejection 0.13). No sealed run existed.",
+  "pilot_verdict": "BLOCKED_VARIANCE_CORRECTED"
+ },
+ "engine_files": {
+  "artifacts/rsd/RSD_ROWS.json": "4dd5543ae58e10811e91d95e1942f949ddc6a447842fe2fffb41d48011d2c0c7",
+  "cain/blv/design.py": "f286275ba93ff29f2f6682c637caa833a5e88dbe8891126fc821d3757fb6f4ca",
+  "cain/blv/run.py": "c5a8223173d61c3fbc9d227fc369bc50a40aeeffe5971adc89f6985fbb2fe12f"
+ },
+ "hypotheses": {
+  "A1_unbiased": "plain, fixed and robust estimators have |bias| <= 0.01",
+  "A2_plain_ignores_clustering": "plain null rejection rate > 0.10",
+  "A3_fixed_block_variance_too_small": "fixed-block null rejection rate > 0.10 (BLC-1's variance under-covers)",
+  "A4_robust_calibrated": "cluster-robust (t with J-1 df) coverage >= 0.93 and null rejection <= 0.07",
+  "A5_robust_is_the_only_calibrated_arm": "no other arm meets both calibration conditions",
+  "A6_replicated_on_salt2": "A1-A5 hold on a second salt",
+  "B1_robust_is_less_decidable_than_fixed": "cluster-robust decidable count < fixed-block count",
+  "B2_robust_resolves_at_most_two": "cluster-robust changes at most 2 of the 50 plain verdicts",
+  "B3_robust_makes_no_new_positive": "no cluster-robust flip is to CONFIRMED"
+ },
+ "prereg_sha256": "636a73fc0a7673add3c426176b3476d5e95f518785cf6920e83030621e6ff707",
+ "question": "BLC-1 re-decided the RSD-1 docket with a pooled within-block (fixed-effects) variance. Is that variance calibrated when the block is a sample, or does it under-cover? Which of the three variances (plain iid, fixed-block within, cluster-robust between) is the right instrument for a super-population claim, and what survives in the docket under it?",
+ "salt_commitment": "f9726953039322d35eb2bbb372ed45946f43f14c6c849ff2694ba83020bd312e",
+ "schema": "cain42.blc.preregistration.v1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "BLV-1",
+ "title": "Which blocked variance is valid, and what survives in the RSD docket"
+}

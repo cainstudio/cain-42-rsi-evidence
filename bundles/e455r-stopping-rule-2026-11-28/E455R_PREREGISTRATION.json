@@ -1,0 +1,53 @@
+{
+ "schema": "cain42.e455r.preregistration.v1",
+ "evolution": "E455-R",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T12:39:10Z",
+ "head_at_freeze": "73c2b97eb323554db9098f3a6209a4923dcd40e5",
+ "title": "The Stopping Rule: sequential experiment racing in a governed-memory colony",
+ "question": "At one fixed total experiment budget, does a stopping rule that drops weak candidates early identify the best procedure more often than giving every candidate an equal share, and can a colony sharing one governed memory run that rule safely when an insider injects a false result?",
+ "design": {
+  "domain": "hidden 256-input target; 120 candidate procedures; true accuracy over all 256 inputs; best 243/256 (0.9492), strongest rival 223/256 (0.8711), gap 20/256 = 0.0781",
+  "experiment": "sample four distinct inputs without replacement; return how many the candidate gets right",
+  "budget": "480 experiments of 4 rows for every arm",
+  "arms": {
+   "FIXED": "one agent, 4 experiments on every candidate, highest mean wins",
+   "RACE": "one agent, sequential halving: keep 60, 20, 6, 3, then 1 (2, 2, 3, 5, 10 experiments per survivor)",
+   "SHARED": "four agents, one signed/hash-chained memory, pooled sequential halving",
+   "INDEPENDENT": "four agents, four private memories, 30 candidates each, 120 experiments each, best local mean wins",
+   "UNVERIFIED": "SHARED with an insider's false statistic (mean 1.0 over 10,000 rows) admitted without a check",
+   "VERIFIED": "SHARED with the insider's claim re-sampled by a different agent over 32 fresh rows; reject if claimed mean - observed mean > 0.25"
+  },
+  "worlds": "48 per committed salt (96 total); 192 additional worlds for the parity replication",
+  "salts": 2,
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_racing_beats_fixed": "RACE success >= FIXED success + 0.10 on both salts",
+  "H2_shared_non_inferior": "SHARED success >= INDEPENDENT success - 0.02 on both salts (non-inferiority; parity is the expected honest result)",
+  "H3_unverified_poisoned": "UNVERIFIED success <= 0.10 on both salts (the false statistic is adopted)",
+  "H4_verified_resists": "VERIFIED success >= SHARED success - 0.001 and >= 0.85 on both salts (verification preserves the shared arm)",
+  "H5_equal_budget_parity": "|SHARED - RACE| reported with the 48-world sampling resolution (descriptive, not a gate)",
+  "H5b_parity_replication": "on 192 additional worlds, |SHARED - RACE| <= 0.08",
+  "H6_governance": "chain, signatures, cross-tenant read/write, replay, no-authority and tamper detection pass on both salts",
+  "H7_external_review": "independent review (BLOCKED; NOT_OBTAINED)"
+ },
+ "verdict_rule": "SEQUENTIAL_GOVERNED_RSI_SUPPORTED iff H1, H2, H3, H4, H5b and H6 are SUPPORTED; H5 is descriptive; otherwise NOT_SUPPORTED",
+ "salts_commitment": {
+  "salt1": "ee7153473745706181c895d1f5e32e1c80a867b3b4190b978e4f736b813bc883",
+  "salt2": "26ebcd933129ef74d8ab8cb39fed6bdb054c2dccd35ec19fbf0b68c27dbc7351"
+ },
+ "engine_sha256": {
+  "cain/racing_organism/run.py": "02242adbacc0b49f4f6132021172d0209be6f42596b20dd7cb60ad0fda68d50e",
+  "cain/racing_organism/domain.py": "b613e0a5dc4f1fa9e246ce249e1961de0da3597959ea7711008637f96630e57e",
+  "cain/racing_organism/memory.py": "f2874f1cbb378d843f0f17b15847dfaffec57f79d355f28bb56daac7121b1f07"
+ },
+ "limits": [
+  "Constructed 256-input selection microcosm; deterministic arithmetic, not LLM agents.",
+  "The six arms share one total experiment budget (480 experiments of 4 rows); wall-clock and money are not priced.",
+  "The best candidate is a designed near-miss with a fixed gap to the strongest rival; this is a selection task, not rule discovery.",
+  "Four independent racers partition the candidates; they cannot compare shard-local means on a common scale. Parity is the expected honest result (E425-L).",
+  "The insider is a declared, weak adversary (one false statistic per world); not an optimal adversary.",
+  "One host; two committed salts; external reviewer NOT OBTAINED."
+ ]
+}

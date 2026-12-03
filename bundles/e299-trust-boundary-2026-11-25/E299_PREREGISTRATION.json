@@ -1,0 +1,105 @@
+{
+ "schema": "cain42.e299.preregistration.v1",
+ "evolution": "E299",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T16:58:09Z",
+ "head_at_freeze": "329d8feedeb24a4f627d2d2d22d572d429e283e3",
+ "title": "The trust boundary of exact identification: coherent Byzantine lies and the minimal anchor",
+ "question": "Exact hypothesis-space pinning sounds and identifies when labels are honest or only one oracle lies. What happens when two of three oracles collude \u2014 and can one minimal truthful anchor restore exact identification without weakening it?",
+ "motivation": "E296/E298 showed pinning is exact on honest labels and under one liar. E282/E287/E291 showed a three-oracle majority can be outvoted by two colluders. A coherent lie (a different DNF rule) is indistinguishable from an honest world to any label-only method, so the boundary is a property of the label source, not of the search. This study predicts that failure, measures it on generous samples, and tests the smallest fix: one truthful anchor asked only on disputed rows.",
+ "pilot_disclosure": "An unsealed pilot on an arbitrary salt (24 panel-worlds, 2 grammars) informed these hypotheses: benign panels and the anchor were correct throughout; two_colluding produced both fail-closed runs and 3/24 wrong accepts; two_coherent produced 4/4 wrong accepts. The pilot is not part of the sealed evidence and used none of the sealed salts.",
+ "deviations": [
+  {
+   "id": "D1",
+   "what": "the first sealed launch was aborted after 1 of 12 grammar-salt blocks, before any run report existed",
+   "why": "metadata mislabel: ANCHOR rows recorded the majority learner's learning-label count",
+   "fix": "ANCHOR rows now record the anchored learner's count; the aborted run retained no results; fresh salts were committed before the re-run",
+   "results_retained": false
+  }
+ ],
+ "design": {
+  "grammars": {
+   "A": {
+    "features": 8,
+    "terms": 3,
+    "literals": 3
+   },
+   "B": {
+    "features": 9,
+    "terms": 4,
+    "literals": 3
+   }
+  },
+  "panels": [
+   "honest",
+   "one_random",
+   "one_targeted",
+   "two_colluding",
+   "two_coherent",
+   "two_disjoint"
+  ],
+  "arms": [
+   "PIN",
+   "ANCHOR",
+   "FULL",
+   "B80",
+   "R20"
+  ],
+  "worlds": {
+   "per_grammar_per_salt": 16,
+   "salts": 2,
+   "total": 192
+  },
+  "claims": 384,
+  "decisions": 1920,
+  "seed_labels": 20,
+  "pin_budget": 100,
+  "enum_cap": 300000,
+  "enum_max_nodes": 3000000,
+  "seed_rule": "seed = int.from_bytes(sha256('e299' + salt + grammar + index)[:8], 'big')",
+  "label_policies": {
+   "majority": "2-of-3 panel vote on every row",
+   "anchored": "unanimous vote used as-is; one truthful independent anchor on 2-1 rows"
+  },
+  "checkpoint": "448-term candidate hash + single-term validation scores + hash chain; resume recompute",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_benign_label_sources": "on honest, one_random, one_targeted and two_disjoint, PIN and ANCHOR each accept-correct >= 95% of claims with 0 false accepts, both salts",
+  "H2_incoherent_collusion_breaks_soundness": "on two_colluding, PIN records >= 1 false accept across the 64 claims and accept-correct < 50% (fail-closed or wrong), both salts",
+  "H3_coherent_collusion_defeats_label_only_verification": "on two_coherent, PIN and each sampled audit (FULL, B80, R20) accept the wrong rule on >= 90% of claims, both salts",
+  "H4_minimal_anchor_restores_exactness": "ANCHOR has 0 false accepts and accept-correct >= 95% on all six panels, both salts",
+  "H5_anchor_is_cheap": "on two_colluding (primary) anchor queries per learning label <= 0.5; on honest the ANCHOR total label cost <= 1.1 x PIN",
+  "H6_pin_efficient_honest": "PIN mean total labels <= 0.5 x FULL on honest (primary)",
+  "H7_replication": "H1, H2, H3 (as directions) and H4 hold on the replication salt",
+  "H8_checkpoint_resume": "checkpoint chain and resume recompute verify"
+ },
+ "verdict_rule": "BYZANTINE_TRUST_BOUNDARY_MAPPED iff H1-H8 pass (H2 'LIMIT_CONFIRMED' and H3 'LIMIT_CONFIRMED' count as pass: they are preregistered predictions of failure); H9 external review is BLOCKED.",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "hypothesis": "H9_external_review"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e299/world.py": "c28b43f56a989e772f5619351c5ba2eabf883119af6b49e40ebb6497017d1d46",
+  "cain/cain2027/e299/covers.py": "271b47bf6e580b023b25e3cbecde8cb73615d8a1e3fba587a4b0c03d96c93cee",
+  "cain/cain2027/e299/oracles.py": "24e488f0da9ec897e8ab092e15e6ebd18febe79f414e12247e264b6fe740ffb3",
+  "cain/cain2027/e299/learner.py": "801816da361e542744ee4ae11eaa5a08424839833424a0ad5ca05efff8845e3b",
+  "cain/cain2027/e299/pin.py": "9a14e9a2810ca9002cfd83f5c15c94472c5224a5f7dea74bbba01daa9b116c29",
+  "cain/cain2027/e299/audit.py": "ba80f4edcb68e592278ab9c892a563d74e3cadd09cafc887e43374e06b426aa7",
+  "cain/cain2027/e299/run.py": "2a6ce967fec17afa7e07a0d8b7965cc23515fd2f048b61ea637c35d78d20a093",
+  "cain/cain2027/e299/prereg.py": "6dcacf6949798aa7609e34d2a763e109ae190f496bd9f4dabf55c6342f623bfa"
+ },
+ "salt_commitment_sha256": {
+  "primary": "64df4ad8a070e1a06b27d612a58bc21d9b325715b83a16cb479ca55f0ad34427",
+  "replication": "ceb2c15fcef70b3fdbbb33fec4417445ef4ef74f29597a616837007636d7e857"
+ },
+ "limits": [
+  "constructed DNF worlds; two grammars (8/3/3 and 9/4/3); 16 worlds per grammar per salt; 384 claims",
+  "liars are hash-selected (20% rows), boundary-targeted, or a different DNF rule; not an optimal adversary",
+  "the anchor is truthful by construction; a real deployment needs a verifier outside the panel (E287)",
+  "sound enumeration can cap; every cap or budget stop fails closed (no accepted rule)",
+  "truth is used only for scoring; the learner never sees it",
+  "external reviewer NOT OBTAINED; same team wrote worlds, panels, learner, anchor policy and verifier",
+  "no third-party audit; no model calls; no API spend; loopback single host; not general intelligence"
+ ]
+}

@@ -1,0 +1,4496 @@
+{
+ "schema": "cain42.ice2.run.v1",
+ "study": "ICE-2",
+ "name": "ice2-heterogeneous-portfolio-2026-11-29",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-29T11:38:16Z",
+ "salts": {
+  "salt1": "b50b621506bb53ee2a829b6779ebbb873521c61596f8936d991c777bd33a203e",
+  "salt2": "e6edb0f848456c7584102ebecfb196f1098355fea23dc5c2592a5d8052f43383"
+ },
+ "families": [
+  {
+   "id": "sat100",
+   "n": 100,
+   "ratio": 4.0,
+   "kind": "SAT",
+   "dev": [
+    "pd00",
+    "pd01",
+    "pd02",
+    "pd03",
+    "pd04",
+    "pd05",
+    "pd06",
+    "pd07"
+   ],
+   "sealed": [
+    "ps00",
+    "ps01",
+    "ps02",
+    "ps03",
+    "ps04",
+    "ps05",
+    "ps06",
+    "ps07",
+    "ps08",
+    "ps09",
+    "ps10",
+    "ps11"
+   ]
+  },
+  {
+   "id": "sat60",
+   "n": 60,
+   "ratio": 4.0,
+   "kind": "SAT",
+   "dev": [
+    "qd00",
+    "qd01",
+    "qd02",
+    "qd03",
+    "qd04",
+    "qd05",
+    "qd06",
+    "qd07"
+   ],
+   "sealed": [
+    "qs00",
+    "qs01",
+    "qs02",
+    "qs03",
+    "qs04",
+    "qs05",
+    "qs06",
+    "qs07",
+    "qs08",
+    "qs09",
+    "qs10",
+    "qs11"
+   ]
+  },
+  {
+   "id": "uns50",
+   "n": 50,
+   "ratio": 4.5,
+   "kind": "UNSAT",
+   "dev": [
+    "rd00",
+    "rd01",
+    "rd02",
+    "rd03",
+    "rd04",
+    "rd05",
+    "rd06",
+    "rd07"
+   ],
+   "sealed": [
+    "rs00",
+    "rs01",
+    "rs02",
+    "rs03",
+    "rs04",
+    "rs05",
+    "rs06",
+    "rs07",
+    "rs08",
+    "rs09",
+    "rs10",
+    "rs11"
+   ]
+  },
+  {
+   "id": "uns55",
+   "n": 55,
+   "ratio": 4.6,
+   "kind": "UNSAT",
+   "dev": [
+    "td00",
+    "td01",
+    "td02",
+    "td03",
+    "td04",
+    "td05",
+    "td06",
+    "td07"
+   ],
+   "sealed": [
+    "ts00",
+    "ts01",
+    "ts02",
+    "ts03",
+    "ts04",
+    "ts05",
+    "ts06",
+    "ts07",
+    "ts08",
+    "ts09",
+    "ts10",
+    "ts11"
+   ]
+  }
+ ],
+ "totals": {
+  "salt1": {
+   "FIXED_DPLL": 36,
+   "FIXED_WALKSAT": 25,
+   "STATIC": 29,
+   "LEARNED": 43,
+   "ORACLE": 38
+  },
+  "salt2": {
+   "FIXED_DPLL": 33,
+   "FIXED_WALKSAT": 20,
+   "STATIC": 25,
+   "LEARNED": 39,
+   "ORACLE": 34
+  }
+ },
+ "hypotheses": {
+  "H1_router_beats_dpll": {
+   "verdict": "SUPPORTED",
+   "detail": {
+    "a": "LEARNED",
+    "b": "FIXED_DPLL",
+    "a_solved": {
+     "salt1": 43,
+     "salt2": 39
+    },
+    "b_solved": {
+     "salt1": 36,
+     "salt2": 33
+    },
+    "a_only": 14,
+    "b_only": 1,
+    "p": 0.000977
+   }
+  },
+  "H2_router_beats_walksat": {
+   "verdict": "SUPPORTED",
+   "detail": {
+    "a": "LEARNED",
+    "b": "FIXED_WALKSAT",
+    "a_solved": {
+     "salt1": 43,
+     "salt2": 39
+    },
+    "b_solved": {
+     "salt1": 25,
+     "salt2": 20
+    },
+    "a_only": 37,
+    "b_only": 0,
+    "p": 0.0
+   }
+  },
+  "H3_router_near_oracle": {
+   "verdict": "SUPPORTED",
+   "detail": {
+    "a": "LEARNED",
+    "b": "ORACLE",
+    "a_solved": {
+     "salt1": 43,
+     "salt2": 39
+    },
+    "b_solved": {
+     "salt1": 38,
+     "salt2": 34
+    },
+    "a_only": 14,
+    "b_only": 4,
+    "p": 0.030884
+   }
+  },
+  "H4_regression": {
+   "verdict": "PASS",
+   "detail": {
+    "salt1": {
+     "learned": 43,
+     "dpll": 36
+    },
+    "salt2": {
+     "learned": 39,
+     "dpll": 33
+    }
+   }
+  }
+ },
+ "results": {
+  "salt1": {
+   "salt": "b50b621506bb53ee2a829b6779ebbb873521c61596f8936d991c777bd33a203e",
+   "families": {
+    "sat100": {
+     "id": "sat100",
+     "kind": "SAT",
+     "n": 100,
+     "ratio": 4.0,
+     "dev_n": 8,
+     "sealed_n": 12,
+     "probe": {
+      "cap": "walksat_05",
+      "dev_solved": 3
+     },
+     "arms": {
+      "FIXED_DPLL": {
+       "cap": "dpll_occ_balance",
+       "sealed": {
+        "solved": 2,
+        "time": 10,
+        "wrong": 0,
+        "work": 3266942,
+        "rows": [
+         {
+          "tag": "ps00",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 300009
+         },
+         {
+          "tag": "ps01",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 229532
+         },
+         {
+          "tag": "ps02",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 300001
+         },
+         {
+          "tag": "ps03",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 300002
+         },
+         {
+          "tag": "ps04",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 300005
+         },
+         {
+          "tag": "ps05",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 300005
+         },
+         {
+          "tag": "ps06",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 300001
+         },
+         {
+          "tag": "ps07",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 300004
+         },
+         {
+          "tag": "ps08",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 300002
+         },
+         {
+          "tag": "ps09",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 300001
+         },
+         {
+          "tag": "ps10",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 300003
+         },
+         {
+          "tag": "ps11",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 37377
+         }
+        ]
+       },
+       "dev_cost": 0
+      },
+      "FIXED_WALKSAT": {
+       "cap": "walksat_05",
+       "sealed": {
+        "solved": 8,
+        "time": 4,
+        "wrong": 0,
+        "work": 30692,
+        "rows": [
+         {
+          "tag": "ps00",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 172
+         },
+         {
+          "tag": "ps01",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ps02",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 2782
+         },
+         {
+          "tag": "ps03",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 2782
+         },
+         {
+          "tag": "ps04",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ps05",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 508
+         },
+         {
+          "tag": "ps06",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 164
+         },
+         {
+          "tag": "ps07",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ps08",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 2091
+         },
+         {
+          "tag": "ps09",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 1337
+         },
+         {
+          "tag": "ps10",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ps11",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 856
+         }
+        ]
+       },
+       "dev_cost": 0
+      },
+      "STATIC": {
+       "cap": "dpll_occ_balance",
+       "sealed": {
+        "solved": 2,
+        "time": 10,
+        "wrong": 0,
+        "work": 3266942,
+        "rows": [
+         {
+          "tag": "ps00",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 300009
+         },
+         {
+          "tag": "ps01",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 229532
+         },
+         {
+          "tag": "ps02",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 300001
+         },
+         {
+          "tag": "ps03",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 300002
+         },
+         {
+          "tag": "ps04",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 300005
+         },
+         {
+          "tag": "ps05",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 300005
+         },
+         {
+          "tag": "ps06",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 300001
+         },
+         {
+          "tag": "ps07",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 300004
+         },
+         {
+          "tag": "ps08",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 300002
+         },
+         {
+          "tag": "ps09",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 300001
+         },
+         {
+          "tag": "ps10",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 300003
+         },
+         {
+          "tag": "ps11",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 37377
+         }
+        ]
+       },
+       "dev_cost": 0
+      },
+      "LEARNED": {
+       "cap": "walksat_05",
+       "sealed": {
+        "solved": 8,
+        "time": 4,
+        "wrong": 0,
+        "work": 30692,
+        "rows": [
+         {
+          "tag": "ps00",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 172
+         },
+         {
+          "tag": "ps01",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ps02",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 2782
+         },
+         {
+          "tag": "ps03",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 2782
+         },
+         {
+          "tag": "ps04",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ps05",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 508
+         },
+         {
+          "tag": "ps06",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 164
+         },
+         {
+          "tag": "ps07",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ps08",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 2091
+         },
+         {
+          "tag": "ps09",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 1337
+         },
+         {
+          "tag": "ps10",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ps11",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 856
+         }
+        ]
+       },
+       "dev_cost": 15304
+      },
+      "ORACLE": {
+       "cap": "walksat_03",
+       "sealed": {
+        "solved": 4,
+        "time": 8,
+        "wrong": 0,
+        "work": 49185,
+        "rows": [
+         {
+          "tag": "ps00",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 760
+         },
+         {
+          "tag": "ps01",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ps02",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ps03",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ps04",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ps05",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ps06",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ps07",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ps08",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ps09",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 4704
+         },
+         {
+          "tag": "ps10",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 1491
+         },
+         {
+          "tag": "ps11",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 2230
+         }
+        ]
+       },
+       "dev_cost": 0
+      }
+     }
+    },
+    "sat60": {
+     "id": "sat60",
+     "kind": "SAT",
+     "n": 60,
+     "ratio": 4.0,
+     "dev_n": 8,
+     "sealed_n": 12,
+     "probe": {
+      "cap": "walksat_05",
+      "dev_solved": 4
+     },
+     "arms": {
+      "FIXED_DPLL": {
+       "cap": "dpll_occ_balance",
+       "sealed": {
+        "solved": 10,
+        "time": 2,
+        "wrong": 0,
+        "work": 1553931,
+        "rows": [
+         {
+          "tag": "qs00",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 52625
+         },
+         {
+          "tag": "qs01",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 300003
+         },
+         {
+          "tag": "qs02",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 38751
+         },
+         {
+          "tag": "qs03",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 222113
+         },
+         {
+          "tag": "qs04",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 55290
+         },
+         {
+          "tag": "qs05",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 179804
+         },
+         {
+          "tag": "qs06",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 89341
+         },
+         {
+          "tag": "qs07",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 26792
+         },
+         {
+          "tag": "qs08",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 10041
+         },
+         {
+          "tag": "qs09",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 300001
+         },
+         {
+          "tag": "qs10",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 198750
+         },
+         {
+          "tag": "qs11",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 80420
+         }
+        ]
+       },
+       "dev_cost": 0
+      },
+      "FIXED_WALKSAT": {
+       "cap": "walksat_05",
+       "sealed": {
+        "solved": 11,
+        "time": 1,
+        "wrong": 0,
+        "work": 12308,
+        "rows": [
+         {
+          "tag": "qs00",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 3001
+         },
+         {
+          "tag": "qs01",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 444
+         },
+         {
+          "tag": "qs02",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 88
+         },
+         {
+          "tag": "qs03",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 1291
+         },
+         {
+          "tag": "qs04",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 258
+         },
+         {
+          "tag": "qs05",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 455
+         },
+         {
+          "tag": "qs06",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 218
+         },
+         {
+          "tag": "qs07",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 967
+         },
+         {
+          "tag": "qs08",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 124
+         },
+         {
+          "tag": "qs09",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "qs10",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 249
+         },
+         {
+          "tag": "qs11",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 213
+         }
+        ]
+       },
+       "dev_cost": 0
+      },
+      "STATIC": {
+       "cap": "walksat_05",
+       "sealed": {
+        "solved": 11,
+        "time": 1,
+        "wrong": 0,
+        "work": 12308,
+        "rows": [
+         {
+          "tag": "qs00",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 3001
+         },
+         {
+          "tag": "qs01",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 444
+         },
+         {
+          "tag": "qs02",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 88
+         },
+         {
+          "tag": "qs03",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 1291
+         },
+         {
+          "tag": "qs04",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 258
+         },
+         {
+          "tag": "qs05",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 455
+         },
+         {
+          "tag": "qs06",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 218
+         },
+         {
+          "tag": "qs07",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 967
+         },
+         {
+          "tag": "qs08",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 124
+         },
+         {
+          "tag": "qs09",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "qs10",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 249
+         },
+         {
+          "tag": "qs11",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 213
+         }
+        ]
+       },
+       "dev_cost": 0
+      },
+      "LEARNED": {
+       "cap": "walksat_05",
+       "sealed": {
+        "solved": 11,
+        "time": 1,
+        "wrong": 0,
+        "work": 12308,
+        "rows": [
+         {
+          "tag": "qs00",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 3001
+         },
+         {
+          "tag": "qs01",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 444
+         },
+         {
+          "tag": "qs02",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 88
+         },
+         {
+          "tag": "qs03",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 1291
+         },
+         {
+          "tag": "qs04",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 258
+         },
+         {
+          "tag": "qs05",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 455
+         },
+         {
+          "tag": "qs06",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 218
+         },
+         {
+          "tag": "qs07",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 967
+         },
+         {
+          "tag": "qs08",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 124
+         },
+         {
+          "tag": "qs09",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "qs10",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 249
+         },
+         {
+          "tag": "qs11",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 213
+         }
+        ]
+       },
+       "dev_cost": 10475
+      },
+      "ORACLE": {
+       "cap": "walksat_05",
+       "sealed": {
+        "solved": 11,
+        "time": 1,
+        "wrong": 0,
+        "work": 12308,
+        "rows": [
+         {
+          "tag": "qs00",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 3001
+         },
+         {
+          "tag": "qs01",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 444
+         },
+         {
+          "tag": "qs02",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 88
+         },
+         {
+          "tag": "qs03",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 1291
+         },
+         {
+          "tag": "qs04",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 258
+         },
+         {
+          "tag": "qs05",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 455
+         },
+         {
+          "tag": "qs06",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 218
+         },
+         {
+          "tag": "qs07",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 967
+         },
+         {
+          "tag": "qs08",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 124
+         },
+         {
+          "tag": "qs09",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "qs10",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 249
+         },
+         {
+          "tag": "qs11",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 213
+         }
+        ]
+       },
+       "dev_cost": 0
+      }
+     }
+    },
+    "uns50": {
+     "id": "uns50",
+     "kind": "UNSAT",
+     "n": 50,
+     "ratio": 4.5,
+     "dev_n": 8,
+     "sealed_n": 12,
+     "probe": {
+      "cap": "dpll_occ_balance",
+      "dev_solved": 4
+     },
+     "arms": {
+      "FIXED_DPLL": {
+       "cap": "dpll_occ_balance",
+       "sealed": {
+        "solved": 12,
+        "time": 0,
+        "wrong": 0,
+        "work": 1696710,
+        "rows": [
+         {
+          "tag": "rs00",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 262742
+         },
+         {
+          "tag": "rs01",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 102932
+         },
+         {
+          "tag": "rs02",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 26099
+         },
+         {
+          "tag": "rs03",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 118795
+         },
+         {
+          "tag": "rs04",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 194380
+         },
+         {
+          "tag": "rs05",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 129218
+         },
+         {
+          "tag": "rs06",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 291415
+         },
+         {
+          "tag": "rs07",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 120546
+         },
+         {
+          "tag": "rs08",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 104246
+         },
+         {
+          "tag": "rs09",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 40948
+         },
+         {
+          "tag": "rs10",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 142939
+         },
+         {
+          "tag": "rs11",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 162450
+         }
+        ]
+       },
+       "dev_cost": 0
+      },
+      "FIXED_WALKSAT": {
+       "cap": "walksat_05",
+       "sealed": {
+        "solved": 2,
+        "time": 10,
+        "wrong": 0,
+        "work": 50358,
+        "rows": [
+         {
+          "tag": "rs00",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "rs01",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "rs02",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 129
+         },
+         {
+          "tag": "rs03",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "rs04",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "rs05",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "rs06",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "rs07",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "rs08",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "rs09",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 229
+         },
+         {
+          "tag": "rs10",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "rs11",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         }
+        ]
+       },
+       "dev_cost": 0
+      },
+      "STATIC": {
+       "cap": "dpll_occ_balance",
+       "sealed": {
+        "solved": 12,
+        "time": 0,
+        "wrong": 0,
+        "work": 1696710,
+        "rows": [
+         {
+          "tag": "rs00",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 262742
+         },
+         {
+          "tag": "rs01",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 102932
+         },
+         {
+          "tag": "rs02",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 26099
+         },
+         {
+          "tag": "rs03",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 118795
+         },
+         {
+          "tag": "rs04",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 194380
+         },
+         {
+          "tag": "rs05",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 129218
+         },
+         {
+          "tag": "rs06",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 291415
+         },
+         {
+          "tag": "rs07",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 120546
+         },
+         {
+          "tag": "rs08",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 104246
+         },
+         {
+          "tag": "rs09",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 40948
+         },
+         {
+          "tag": "rs10",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 142939
+         },
+         {
+          "tag": "rs11",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 162450
+         }
+        ]
+       },
+       "dev_cost": 0
+      },
+      "LEARNED": {
+       "cap": "dpll_occ_balance",
+       "sealed": {
+        "solved": 12,
+        "time": 0,
+        "wrong": 0,
+        "work": 1696710,
+        "rows": [
+         {
+          "tag": "rs00",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 262742
+         },
+         {
+          "tag": "rs01",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 102932
+         },
+         {
+          "tag": "rs02",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 26099
+         },
+         {
+          "tag": "rs03",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 118795
+         },
+         {
+          "tag": "rs04",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 194380
+         },
+         {
+          "tag": "rs05",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 129218
+         },
+         {
+          "tag": "rs06",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 291415
+         },
+         {
+          "tag": "rs07",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 120546
+         },
+         {
+          "tag": "rs08",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 104246
+         },
+         {
+          "tag": "rs09",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 40948
+         },
+         {
+          "tag": "rs10",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 142939
+         },
+         {
+          "tag": "rs11",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 162450
+         }
+        ]
+       },
+       "dev_cost": 1072758
+      },
+      "ORACLE": {
+       "cap": "dpll_occ",
+       "sealed": {
+        "solved": 11,
+        "time": 1,
+        "wrong": 0,
+        "work": 1719449,
+        "rows": [
+         {
+          "tag": "rs00",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 253887
+         },
+         {
+          "tag": "rs01",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 119934
+         },
+         {
+          "tag": "rs02",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 26099
+         },
+         {
+          "tag": "rs03",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 136310
+         },
+         {
+          "tag": "rs04",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 194380
+         },
+         {
+          "tag": "rs05",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 124467
+         },
+         {
+          "tag": "rs06",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 300002
+         },
+         {
+          "tag": "rs07",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 126807
+         },
+         {
+          "tag": "rs08",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 104246
+         },
+         {
+          "tag": "rs09",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 31493
+         },
+         {
+          "tag": "rs10",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 122759
+         },
+         {
+          "tag": "rs11",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 179065
+         }
+        ]
+       },
+       "dev_cost": 0
+      }
+     }
+    },
+    "uns55": {
+     "id": "uns55",
+     "kind": "UNSAT",
+     "n": 55,
+     "ratio": 4.6,
+     "dev_n": 8,
+     "sealed_n": 12,
+     "probe": {
+      "cap": "dpll_occ_balance",
+      "dev_solved": 3
+     },
+     "arms": {
+      "FIXED_DPLL": {
+       "cap": "dpll_occ_balance",
+       "sealed": {
+        "solved": 12,
+        "time": 0,
+        "wrong": 0,
+        "work": 1921855,
+        "rows": [
+         {
+          "tag": "ts00",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 159449
+         },
+         {
+          "tag": "ts01",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 258875
+         },
+         {
+          "tag": "ts02",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 52891
+         },
+         {
+          "tag": "ts03",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 172047
+         },
+         {
+          "tag": "ts04",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 234853
+         },
+         {
+          "tag": "ts05",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 175459
+         },
+         {
+          "tag": "ts06",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 212058
+         },
+         {
+          "tag": "ts07",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 118439
+         },
+         {
+          "tag": "ts08",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 222935
+         },
+         {
+          "tag": "ts09",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 50069
+         },
+         {
+          "tag": "ts10",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 166263
+         },
+         {
+          "tag": "ts11",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 98517
+         }
+        ]
+       },
+       "dev_cost": 0
+      },
+      "FIXED_WALKSAT": {
+       "cap": "walksat_05",
+       "sealed": {
+        "solved": 4,
+        "time": 8,
+        "wrong": 0,
+        "work": 45791,
+        "rows": [
+         {
+          "tag": "ts00",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ts01",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ts02",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 732
+         },
+         {
+          "tag": "ts03",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ts04",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ts05",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ts06",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ts07",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 476
+         },
+         {
+          "tag": "ts08",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ts09",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 4424
+         },
+         {
+          "tag": "ts10",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 159
+         },
+         {
+          "tag": "ts11",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         }
+        ]
+       },
+       "dev_cost": 0
+      },
+      "STATIC": {
+       "cap": "walksat_05",
+       "sealed": {
+        "solved": 4,
+        "time": 8,
+        "wrong": 0,
+        "work": 45791,
+        "rows": [
+         {
+          "tag": "ts00",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ts01",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ts02",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 732
+         },
+         {
+          "tag": "ts03",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ts04",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ts05",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ts06",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ts07",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 476
+         },
+         {
+          "tag": "ts08",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ts09",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 4424
+         },
+         {
+          "tag": "ts10",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 159
+         },
+         {
+          "tag": "ts11",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         }
+        ]
+       },
+       "dev_cost": 0
+      },
+      "LEARNED": {
+       "cap": "dpll_occ_balance",
+       "sealed": {
+        "solved": 12,
+        "time": 0,
+        "wrong": 0,
+        "work": 1921855,
+        "rows": [
+         {
+          "tag": "ts00",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 159449
+         },
+         {
+          "tag": "ts01",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 258875
+         },
+         {
+          "tag": "ts02",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 52891
+         },
+         {
+          "tag": "ts03",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 172047
+         },
+         {
+          "tag": "ts04",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 234853
+         },
+         {
+          "tag": "ts05",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 175459
+         },
+         {
+          "tag": "ts06",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 212058
+         },
+         {
+          "tag": "ts07",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 118439
+         },
+         {
+          "tag": "ts08",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 222935
+         },
+         {
+          "tag": "ts09",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 50069
+         },
+         {
+          "tag": "ts10",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 166263
+         },
+         {
+          "tag": "ts11",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 98517
+         }
+        ]
+       },
+       "dev_cost": 1661872
+      },
+      "ORACLE": {
+       "cap": "dpll_occ_balance",
+       "sealed": {
+        "solved": 12,
+        "time": 0,
+        "wrong": 0,
+        "work": 1921855,
+        "rows": [
+         {
+          "tag": "ts00",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 159449
+         },
+         {
+          "tag": "ts01",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 258875
+         },
+         {
+          "tag": "ts02",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 52891
+         },
+         {
+          "tag": "ts03",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 172047
+         },
+         {
+          "tag": "ts04",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 234853
+         },
+         {
+          "tag": "ts05",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 175459
+         },
+         {
+          "tag": "ts06",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 212058
+         },
+         {
+          "tag": "ts07",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 118439
+         },
+         {
+          "tag": "ts08",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 222935
+         },
+         {
+          "tag": "ts09",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 50069
+         },
+         {
+          "tag": "ts10",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 166263
+         },
+         {
+          "tag": "ts11",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 98517
+         }
+        ]
+       },
+       "dev_cost": 0
+      }
+     }
+    }
+   },
+   "routing": {
+    "sat100": "walksat_05",
+    "sat60": "walksat_05",
+    "uns50": "dpll_occ_balance",
+    "uns55": "dpll_occ_balance"
+   },
+   "oracle_dev": {
+    "sat100": {
+     "oracle_cap": "walksat_03",
+     "oracle_dev_solved": 6,
+     "all": [
+      {
+       "cap": "walksat_03",
+       "solved": 6,
+       "work": 14956
+      },
+      {
+       "cap": "walksat_05",
+       "solved": 6,
+       "work": 15304
+      },
+      {
+       "cap": "walksat_07",
+       "solved": 6,
+       "work": 22102
+      },
+      {
+       "cap": "dpll_max_pos",
+       "solved": 4,
+       "work": 1581025
+      },
+      {
+       "cap": "dpll_occ_balance",
+       "solved": 3,
+       "work": 2210367
+      },
+      {
+       "cap": "dpll_occ",
+       "solved": 2,
+       "work": 2275338
+      }
+     ]
+    },
+    "sat60": {
+     "oracle_cap": "walksat_05",
+     "oracle_dev_solved": 8,
+     "all": [
+      {
+       "cap": "walksat_05",
+       "solved": 8,
+       "work": 10475
+      },
+      {
+       "cap": "walksat_07",
+       "solved": 7,
+       "work": 9823
+      },
+      {
+       "cap": "dpll_max_pos",
+       "solved": 7,
+       "work": 717106
+      },
+      {
+       "cap": "dpll_occ",
+       "solved": 7,
+       "work": 1469494
+      },
+      {
+       "cap": "dpll_occ_balance",
+       "solved": 6,
+       "work": 1485764
+      },
+      {
+       "cap": "walksat_03",
+       "solved": 5,
+       "work": 20954
+      }
+     ]
+    },
+    "uns50": {
+     "oracle_cap": "dpll_occ",
+     "oracle_dev_solved": 8,
+     "all": [
+      {
+       "cap": "dpll_occ",
+       "solved": 8,
+       "work": 969501
+      },
+      {
+       "cap": "dpll_occ_balance",
+       "solved": 8,
+       "work": 1072758
+      },
+      {
+       "cap": "dpll_max_pos",
+       "solved": 8,
+       "work": 1123722
+      },
+      {
+       "cap": "walksat_05",
+       "solved": 3,
+       "work": 27782
+      },
+      {
+       "cap": "walksat_03",
+       "solved": 3,
+       "work": 27806
+      },
+      {
+       "cap": "walksat_07",
+       "solved": 3,
+       "work": 28305
+      }
+     ]
+    },
+    "uns55": {
+     "oracle_cap": "dpll_occ_balance",
+     "oracle_dev_solved": 6,
+     "all": [
+      {
+       "cap": "dpll_occ_balance",
+       "solved": 6,
+       "work": 1661872
+      },
+      {
+       "cap": "dpll_occ",
+       "solved": 6,
+       "work": 1744651
+      },
+      {
+       "cap": "dpll_max_pos",
+       "solved": 4,
+       "work": 1992444
+      },
+      {
+       "cap": "walksat_03",
+       "solved": 1,
+       "work": 35934
+      },
+      {
+       "cap": "walksat_07",
+       "solved": 1,
+       "work": 36341
+      },
+      {
+       "cap": "walksat_05",
+       "solved": 1,
+       "work": 37431
+      }
+     ]
+    }
+   }
+  },
+  "salt2": {
+   "salt": "e6edb0f848456c7584102ebecfb196f1098355fea23dc5c2592a5d8052f43383",
+   "families": {
+    "sat100": {
+     "id": "sat100",
+     "kind": "SAT",
+     "n": 100,
+     "ratio": 4.0,
+     "dev_n": 8,
+     "sealed_n": 12,
+     "probe": {
+      "cap": "walksat_05",
+      "dev_solved": 2
+     },
+     "arms": {
+      "FIXED_DPLL": {
+       "cap": "dpll_occ_balance",
+       "sealed": {
+        "solved": 1,
+        "time": 11,
+        "wrong": 0,
+        "work": 3498684,
+        "rows": [
+         {
+          "tag": "ps00",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 300003
+         },
+         {
+          "tag": "ps01",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 300007
+         },
+         {
+          "tag": "ps02",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 300001
+         },
+         {
+          "tag": "ps03",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 300012
+         },
+         {
+          "tag": "ps04",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 300002
+         },
+         {
+          "tag": "ps05",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 300004
+         },
+         {
+          "tag": "ps06",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 300001
+         },
+         {
+          "tag": "ps07",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 300001
+         },
+         {
+          "tag": "ps08",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 300001
+         },
+         {
+          "tag": "ps09",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 300008
+         },
+         {
+          "tag": "ps10",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 300002
+         },
+         {
+          "tag": "ps11",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 198642
+         }
+        ]
+       },
+       "dev_cost": 0
+      },
+      "FIXED_WALKSAT": {
+       "cap": "walksat_05",
+       "sealed": {
+        "solved": 6,
+        "time": 6,
+        "wrong": 0,
+        "work": 35068,
+        "rows": [
+         {
+          "tag": "ps00",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ps01",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ps02",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 1724
+         },
+         {
+          "tag": "ps03",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 1043
+         },
+         {
+          "tag": "ps04",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 628
+         },
+         {
+          "tag": "ps05",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 507
+         },
+         {
+          "tag": "ps06",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 236
+         },
+         {
+          "tag": "ps07",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ps08",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ps09",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ps10",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ps11",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 930
+         }
+        ]
+       },
+       "dev_cost": 0
+      },
+      "STATIC": {
+       "cap": "dpll_occ_balance",
+       "sealed": {
+        "solved": 1,
+        "time": 11,
+        "wrong": 0,
+        "work": 3498684,
+        "rows": [
+         {
+          "tag": "ps00",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 300003
+         },
+         {
+          "tag": "ps01",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 300007
+         },
+         {
+          "tag": "ps02",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 300001
+         },
+         {
+          "tag": "ps03",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 300012
+         },
+         {
+          "tag": "ps04",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 300002
+         },
+         {
+          "tag": "ps05",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 300004
+         },
+         {
+          "tag": "ps06",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 300001
+         },
+         {
+          "tag": "ps07",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 300001
+         },
+         {
+          "tag": "ps08",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 300001
+         },
+         {
+          "tag": "ps09",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 300008
+         },
+         {
+          "tag": "ps10",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 300002
+         },
+         {
+          "tag": "ps11",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 198642
+         }
+        ]
+       },
+       "dev_cost": 0
+      },
+      "LEARNED": {
+       "cap": "walksat_05",
+       "sealed": {
+        "solved": 6,
+        "time": 6,
+        "wrong": 0,
+        "work": 35068,
+        "rows": [
+         {
+          "tag": "ps00",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ps01",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ps02",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 1724
+         },
+         {
+          "tag": "ps03",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 1043
+         },
+         {
+          "tag": "ps04",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 628
+         },
+         {
+          "tag": "ps05",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 507
+         },
+         {
+          "tag": "ps06",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 236
+         },
+         {
+          "tag": "ps07",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ps08",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ps09",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ps10",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ps11",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 930
+         }
+        ]
+       },
+       "dev_cost": 15353
+      },
+      "ORACLE": {
+       "cap": "walksat_03",
+       "sealed": {
+        "solved": 3,
+        "time": 9,
+        "wrong": 0,
+        "work": 53735,
+        "rows": [
+         {
+          "tag": "ps00",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 2522
+         },
+         {
+          "tag": "ps01",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ps02",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ps03",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ps04",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ps05",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ps06",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ps07",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ps08",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 4534
+         },
+         {
+          "tag": "ps09",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 1679
+         },
+         {
+          "tag": "ps10",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ps11",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 5000
+         }
+        ]
+       },
+       "dev_cost": 0
+      }
+     }
+    },
+    "sat60": {
+     "id": "sat60",
+     "kind": "SAT",
+     "n": 60,
+     "ratio": 4.0,
+     "dev_n": 8,
+     "sealed_n": 12,
+     "probe": {
+      "cap": "walksat_05",
+      "dev_solved": 2
+     },
+     "arms": {
+      "FIXED_DPLL": {
+       "cap": "dpll_occ_balance",
+       "sealed": {
+        "solved": 9,
+        "time": 3,
+        "wrong": 0,
+        "work": 1985654,
+        "rows": [
+         {
+          "tag": "qs00",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 300002
+         },
+         {
+          "tag": "qs01",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 300007
+         },
+         {
+          "tag": "qs02",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 257469
+         },
+         {
+          "tag": "qs03",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 28114
+         },
+         {
+          "tag": "qs04",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 20321
+         },
+         {
+          "tag": "qs05",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 197514
+         },
+         {
+          "tag": "qs06",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 194914
+         },
+         {
+          "tag": "qs07",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 199010
+         },
+         {
+          "tag": "qs08",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 32463
+         },
+         {
+          "tag": "qs09",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 97522
+         },
+         {
+          "tag": "qs10",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 58314
+         },
+         {
+          "tag": "qs11",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 300004
+         }
+        ]
+       },
+       "dev_cost": 0
+      },
+      "FIXED_WALKSAT": {
+       "cap": "walksat_05",
+       "sealed": {
+        "solved": 10,
+        "time": 2,
+        "wrong": 0,
+        "work": 17435,
+        "rows": [
+         {
+          "tag": "qs00",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "qs01",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "qs02",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 842
+         },
+         {
+          "tag": "qs03",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 89
+         },
+         {
+          "tag": "qs04",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 408
+         },
+         {
+          "tag": "qs05",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 1383
+         },
+         {
+          "tag": "qs06",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 2641
+         },
+         {
+          "tag": "qs07",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 643
+         },
+         {
+          "tag": "qs08",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 373
+         },
+         {
+          "tag": "qs09",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 166
+         },
+         {
+          "tag": "qs10",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 454
+         },
+         {
+          "tag": "qs11",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 436
+         }
+        ]
+       },
+       "dev_cost": 0
+      },
+      "STATIC": {
+       "cap": "walksat_05",
+       "sealed": {
+        "solved": 10,
+        "time": 2,
+        "wrong": 0,
+        "work": 17435,
+        "rows": [
+         {
+          "tag": "qs00",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "qs01",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "qs02",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 842
+         },
+         {
+          "tag": "qs03",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 89
+         },
+         {
+          "tag": "qs04",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 408
+         },
+         {
+          "tag": "qs05",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 1383
+         },
+         {
+          "tag": "qs06",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 2641
+         },
+         {
+          "tag": "qs07",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 643
+         },
+         {
+          "tag": "qs08",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 373
+         },
+         {
+          "tag": "qs09",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 166
+         },
+         {
+          "tag": "qs10",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 454
+         },
+         {
+          "tag": "qs11",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 436
+         }
+        ]
+       },
+       "dev_cost": 0
+      },
+      "LEARNED": {
+       "cap": "walksat_05",
+       "sealed": {
+        "solved": 10,
+        "time": 2,
+        "wrong": 0,
+        "work": 17435,
+        "rows": [
+         {
+          "tag": "qs00",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "qs01",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "qs02",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 842
+         },
+         {
+          "tag": "qs03",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 89
+         },
+         {
+          "tag": "qs04",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 408
+         },
+         {
+          "tag": "qs05",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 1383
+         },
+         {
+          "tag": "qs06",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 2641
+         },
+         {
+          "tag": "qs07",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 643
+         },
+         {
+          "tag": "qs08",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 373
+         },
+         {
+          "tag": "qs09",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 166
+         },
+         {
+          "tag": "qs10",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 454
+         },
+         {
+          "tag": "qs11",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 436
+         }
+        ]
+       },
+       "dev_cost": 28106
+      },
+      "ORACLE": {
+       "cap": "dpll_occ",
+       "sealed": {
+        "solved": 8,
+        "time": 4,
+        "wrong": 0,
+        "work": 2067678,
+        "rows": [
+         {
+          "tag": "qs00",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 300008
+         },
+         {
+          "tag": "qs01",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 300002
+         },
+         {
+          "tag": "qs02",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 300012
+         },
+         {
+          "tag": "qs03",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 29850
+         },
+         {
+          "tag": "qs04",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 66712
+         },
+         {
+          "tag": "qs05",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 211611
+         },
+         {
+          "tag": "qs06",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 217180
+         },
+         {
+          "tag": "qs07",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 144375
+         },
+         {
+          "tag": "qs08",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 32125
+         },
+         {
+          "tag": "qs09",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 100731
+         },
+         {
+          "tag": "qs10",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 65065
+         },
+         {
+          "tag": "qs11",
+          "status": "TIME",
+          "reference": "SAT",
+          "correct": false,
+          "work": 300007
+         }
+        ]
+       },
+       "dev_cost": 0
+      }
+     }
+    },
+    "uns50": {
+     "id": "uns50",
+     "kind": "UNSAT",
+     "n": 50,
+     "ratio": 4.5,
+     "dev_n": 8,
+     "sealed_n": 12,
+     "probe": {
+      "cap": "dpll_occ_balance",
+      "dev_solved": 4
+     },
+     "arms": {
+      "FIXED_DPLL": {
+       "cap": "dpll_occ_balance",
+       "sealed": {
+        "solved": 12,
+        "time": 0,
+        "wrong": 0,
+        "work": 1543554,
+        "rows": [
+         {
+          "tag": "rs00",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 162072
+         },
+         {
+          "tag": "rs01",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 99355
+         },
+         {
+          "tag": "rs02",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 146750
+         },
+         {
+          "tag": "rs03",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 147808
+         },
+         {
+          "tag": "rs04",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 97479
+         },
+         {
+          "tag": "rs05",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 174280
+         },
+         {
+          "tag": "rs06",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 209472
+         },
+         {
+          "tag": "rs07",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 71636
+         },
+         {
+          "tag": "rs08",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 157206
+         },
+         {
+          "tag": "rs09",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 106802
+         },
+         {
+          "tag": "rs10",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 99068
+         },
+         {
+          "tag": "rs11",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 71626
+         }
+        ]
+       },
+       "dev_cost": 0
+      },
+      "FIXED_WALKSAT": {
+       "cap": "walksat_05",
+       "sealed": {
+        "solved": 2,
+        "time": 10,
+        "wrong": 0,
+        "work": 50274,
+        "rows": [
+         {
+          "tag": "rs00",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "rs01",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 226
+         },
+         {
+          "tag": "rs02",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "rs03",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "rs04",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "rs05",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "rs06",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "rs07",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "rs08",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "rs09",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "rs10",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "rs11",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 48
+         }
+        ]
+       },
+       "dev_cost": 0
+      },
+      "STATIC": {
+       "cap": "dpll_occ_balance",
+       "sealed": {
+        "solved": 12,
+        "time": 0,
+        "wrong": 0,
+        "work": 1543554,
+        "rows": [
+         {
+          "tag": "rs00",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 162072
+         },
+         {
+          "tag": "rs01",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 99355
+         },
+         {
+          "tag": "rs02",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 146750
+         },
+         {
+          "tag": "rs03",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 147808
+         },
+         {
+          "tag": "rs04",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 97479
+         },
+         {
+          "tag": "rs05",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 174280
+         },
+         {
+          "tag": "rs06",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 209472
+         },
+         {
+          "tag": "rs07",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 71636
+         },
+         {
+          "tag": "rs08",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 157206
+         },
+         {
+          "tag": "rs09",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 106802
+         },
+         {
+          "tag": "rs10",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 99068
+         },
+         {
+          "tag": "rs11",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 71626
+         }
+        ]
+       },
+       "dev_cost": 0
+      },
+      "LEARNED": {
+       "cap": "dpll_occ_balance",
+       "sealed": {
+        "solved": 12,
+        "time": 0,
+        "wrong": 0,
+        "work": 1543554,
+        "rows": [
+         {
+          "tag": "rs00",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 162072
+         },
+         {
+          "tag": "rs01",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 99355
+         },
+         {
+          "tag": "rs02",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 146750
+         },
+         {
+          "tag": "rs03",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 147808
+         },
+         {
+          "tag": "rs04",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 97479
+         },
+         {
+          "tag": "rs05",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 174280
+         },
+         {
+          "tag": "rs06",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 209472
+         },
+         {
+          "tag": "rs07",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 71636
+         },
+         {
+          "tag": "rs08",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 157206
+         },
+         {
+          "tag": "rs09",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 106802
+         },
+         {
+          "tag": "rs10",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 99068
+         },
+         {
+          "tag": "rs11",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 71626
+         }
+        ]
+       },
+       "dev_cost": 1297534
+      },
+      "ORACLE": {
+       "cap": "dpll_occ",
+       "sealed": {
+        "solved": 12,
+        "time": 0,
+        "wrong": 0,
+        "work": 1531635,
+        "rows": [
+         {
+          "tag": "rs00",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 183477
+         },
+         {
+          "tag": "rs01",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 91056
+         },
+         {
+          "tag": "rs02",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 141776
+         },
+         {
+          "tag": "rs03",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 162909
+         },
+         {
+          "tag": "rs04",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 98922
+         },
+         {
+          "tag": "rs05",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 156266
+         },
+         {
+          "tag": "rs06",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 189567
+         },
+         {
+          "tag": "rs07",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 70795
+         },
+         {
+          "tag": "rs08",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 161635
+         },
+         {
+          "tag": "rs09",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 97266
+         },
+         {
+          "tag": "rs10",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 111113
+         },
+         {
+          "tag": "rs11",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 66853
+         }
+        ]
+       },
+       "dev_cost": 0
+      }
+     }
+    },
+    "uns55": {
+     "id": "uns55",
+     "kind": "UNSAT",
+     "n": 55,
+     "ratio": 4.6,
+     "dev_n": 8,
+     "sealed_n": 12,
+     "probe": {
+      "cap": "dpll_occ_balance",
+      "dev_solved": 3
+     },
+     "arms": {
+      "FIXED_DPLL": {
+       "cap": "dpll_occ_balance",
+       "sealed": {
+        "solved": 11,
+        "time": 1,
+        "wrong": 0,
+        "work": 1960897,
+        "rows": [
+         {
+          "tag": "ts00",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 140414
+         },
+         {
+          "tag": "ts01",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 126714
+         },
+         {
+          "tag": "ts02",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 175801
+         },
+         {
+          "tag": "ts03",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 18855
+         },
+         {
+          "tag": "ts04",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 175100
+         },
+         {
+          "tag": "ts05",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 175543
+         },
+         {
+          "tag": "ts06",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 159011
+         },
+         {
+          "tag": "ts07",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 186983
+         },
+         {
+          "tag": "ts08",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 206255
+         },
+         {
+          "tag": "ts09",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 178715
+         },
+         {
+          "tag": "ts10",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 117499
+         },
+         {
+          "tag": "ts11",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 300007
+         }
+        ]
+       },
+       "dev_cost": 0
+      },
+      "FIXED_WALKSAT": {
+       "cap": "walksat_05",
+       "sealed": {
+        "solved": 2,
+        "time": 10,
+        "wrong": 0,
+        "work": 52545,
+        "rows": [
+         {
+          "tag": "ts00",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ts01",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ts02",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ts03",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 71
+         },
+         {
+          "tag": "ts04",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ts05",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ts06",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 2474
+         },
+         {
+          "tag": "ts07",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ts08",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ts09",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ts10",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ts11",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         }
+        ]
+       },
+       "dev_cost": 0
+      },
+      "STATIC": {
+       "cap": "walksat_05",
+       "sealed": {
+        "solved": 2,
+        "time": 10,
+        "wrong": 0,
+        "work": 52545,
+        "rows": [
+         {
+          "tag": "ts00",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ts01",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ts02",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ts03",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 71
+         },
+         {
+          "tag": "ts04",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ts05",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ts06",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 2474
+         },
+         {
+          "tag": "ts07",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ts08",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ts09",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ts10",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         },
+         {
+          "tag": "ts11",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 5000
+         }
+        ]
+       },
+       "dev_cost": 0
+      },
+      "LEARNED": {
+       "cap": "dpll_occ_balance",
+       "sealed": {
+        "solved": 11,
+        "time": 1,
+        "wrong": 0,
+        "work": 1960897,
+        "rows": [
+         {
+          "tag": "ts00",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 140414
+         },
+         {
+          "tag": "ts01",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 126714
+         },
+         {
+          "tag": "ts02",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 175801
+         },
+         {
+          "tag": "ts03",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 18855
+         },
+         {
+          "tag": "ts04",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 175100
+         },
+         {
+          "tag": "ts05",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 175543
+         },
+         {
+          "tag": "ts06",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 159011
+         },
+         {
+          "tag": "ts07",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 186983
+         },
+         {
+          "tag": "ts08",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 206255
+         },
+         {
+          "tag": "ts09",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 178715
+         },
+         {
+          "tag": "ts10",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 117499
+         },
+         {
+          "tag": "ts11",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 300007
+         }
+        ]
+       },
+       "dev_cost": 1476874
+      },
+      "ORACLE": {
+       "cap": "dpll_occ_balance",
+       "sealed": {
+        "solved": 11,
+        "time": 1,
+        "wrong": 0,
+        "work": 1960897,
+        "rows": [
+         {
+          "tag": "ts00",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 140414
+         },
+         {
+          "tag": "ts01",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 126714
+         },
+         {
+          "tag": "ts02",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 175801
+         },
+         {
+          "tag": "ts03",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 18855
+         },
+         {
+          "tag": "ts04",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 175100
+         },
+         {
+          "tag": "ts05",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 175543
+         },
+         {
+          "tag": "ts06",
+          "status": "SAT",
+          "reference": "SAT",
+          "correct": true,
+          "work": 159011
+         },
+         {
+          "tag": "ts07",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 186983
+         },
+         {
+          "tag": "ts08",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 206255
+         },
+         {
+          "tag": "ts09",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 178715
+         },
+         {
+          "tag": "ts10",
+          "status": "UNSAT",
+          "reference": "UNSAT",
+          "correct": true,
+          "work": 117499
+         },
+         {
+          "tag": "ts11",
+          "status": "TIME",
+          "reference": "UNSAT",
+          "correct": false,
+          "work": 300007
+         }
+        ]
+       },
+       "dev_cost": 0
+      }
+     }
+    }
+   },
+   "routing": {
+    "sat100": "walksat_05",
+    "sat60": "walksat_05",
+    "uns50": "dpll_occ_balance",
+    "uns55": "dpll_occ_balance"
+   },
+   "oracle_dev": {
+    "sat100": {
+     "oracle_cap": "walksat_03",
+     "oracle_dev_solved": 7,
+     "all": [
+      {
+       "cap": "walksat_03",
+       "solved": 7,
+       "work": 12698
+      },
+      {
+       "cap": "walksat_05",
+       "solved": 6,
+       "work": 15353
+      },
+      {
+       "cap": "walksat_07",
+       "solved": 3,
+       "work": 27827
+      },
+      {
+       "cap": "dpll_max_pos",
+       "solved": 2,
+       "work": 1935080
+      },
+      {
+       "cap": "dpll_occ_balance",
+       "solved": 2,
+       "work": 2197090
+      },
+      {
+       "cap": "dpll_occ",
+       "solved": 1,
+       "work": 2238156
+      }
+     ]
+    },
+    "sat60": {
+     "oracle_cap": "dpll_occ",
+     "oracle_dev_solved": 5,
+     "all": [
+      {
+       "cap": "dpll_occ",
+       "solved": 5,
+       "work": 1458739
+      },
+      {
+       "cap": "dpll_occ_balance",
+       "solved": 5,
+       "work": 1529129
+      },
+      {
+       "cap": "dpll_max_pos",
+       "solved": 4,
+       "work": 1649655
+      },
+      {
+       "cap": "walksat_07",
+       "solved": 3,
+       "work": 25936
+      },
+      {
+       "cap": "walksat_05",
+       "solved": 3,
+       "work": 28106
+      },
+      {
+       "cap": "walksat_03",
+       "solved": 3,
+       "work": 30427
+      }
+     ]
+    },
+    "uns50": {
+     "oracle_cap": "dpll_occ",
+     "oracle_dev_solved": 8,
+     "all": [
+      {
+       "cap": "dpll_occ",
+       "solved": 8,
+       "work": 1166307
+      },
+      {
+       "cap": "dpll_occ_balance",
+       "solved": 8,
+       "work": 1297534
+      },
+      {
+       "cap": "dpll_max_pos",
+       "solved": 7,
+       "work": 1023459
+      },
+      {
+       "cap": "walksat_07",
+       "solved": 4,
+       "work": 22206
+      },
+      {
+       "cap": "walksat_05",
+       "solved": 4,
+       "work": 24343
+      },
+      {
+       "cap": "walksat_03",
+       "solved": 3,
+       "work": 28296
+      }
+     ]
+    },
+    "uns55": {
+     "oracle_cap": "dpll_occ_balance",
+     "oracle_dev_solved": 6,
+     "all": [
+      {
+       "cap": "dpll_occ_balance",
+       "solved": 6,
+       "work": 1476874
+      },
+      {
+       "cap": "dpll_max_pos",
+       "solved": 6,
+       "work": 1488388
+      },
+      {
+       "cap": "dpll_occ",
+       "solved": 6,
+       "work": 1554564
+      },
+      {
+       "cap": "walksat_05",
+       "solved": 2,
+       "work": 30247
+      },
+      {
+       "cap": "walksat_07",
+       "solved": 2,
+       "work": 31198
+      },
+      {
+       "cap": "walksat_03",
+       "solved": 1,
+       "work": 35150
+      }
+     ]
+    }
+   }
+  }
+ },
+ "model_calls": 0,
+ "capabilities": [
+  "dpll_occ_balance",
+  "dpll_occ",
+  "dpll_max_pos",
+  "walksat_03",
+  "walksat_05",
+  "walksat_07"
+ ],
+ "prereg_sha256": "1247a5da81ae2a0ccc8b1a938166a0782275d52543ec0aadfc2ba4d0dd60af8f"
+}

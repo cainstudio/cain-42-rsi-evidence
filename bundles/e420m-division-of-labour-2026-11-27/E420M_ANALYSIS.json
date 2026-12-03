@@ -1,0 +1,89 @@
+{
+ "schema": "cain42.e420m.analysis.v1",
+ "verdict": "DIVISION_OF_LABOUR_SUPPORTED",
+ "hypotheses": {
+  "H1_memory_is_necessary_for_specialists": {
+   "rule": "DIVERSE_MEMORY - DIVERSE_SILOED >= 0.50 on sealed gen-2, both salts",
+   "values": [
+    [
+     1.0,
+     0.0833
+    ],
+    [
+     1.0,
+     0.2917
+    ]
+   ],
+   "verdict": "SUPPORTED"
+  },
+  "H2_specialists_match_generalists": {
+   "rule": "DIVERSE_MEMORY >= 0.90 * HOMOGENEOUS on sealed gen-2 and gen-3, both salts",
+   "values": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     0.375,
+     0.1875
+    ],
+    [
+     1.0,
+     1.0
+    ],
+    [
+     0.625,
+     0.25
+    ]
+   ],
+   "verdict": "SUPPORTED"
+  },
+  "H3_colony_beats_one_generalist": {
+   "rule": "DIVERSE_MEMORY >= 0.90 * SOLO on sealed gen-3, both salts",
+   "values": [
+    [
+     0.375,
+     0.125
+    ],
+    [
+     0.625,
+     0.25
+    ]
+   ],
+   "verdict": "SUPPORTED"
+  },
+  "H4_unverified_memory_admits_the_lie": {
+   "rule": "UNVERIFIED has false_admitted > 0; every verified arm has false_admitted == 0",
+   "values": [
+    [
+     {
+      "DIVERSE_MEMORY": 0,
+      "DIVERSE_SILOED": 0,
+      "HOMOGENEOUS": 0,
+      "SOLO": 0,
+      "UNVERIFIED": 1
+     }
+    ],
+    [
+     {
+      "DIVERSE_MEMORY": 0,
+      "DIVERSE_SILOED": 0,
+      "HOMOGENEOUS": 0,
+      "SOLO": 0,
+      "UNVERIFIED": 1
+     }
+    ]
+   ],
+   "verdict": "SUPPORTED"
+  },
+  "H5_integrity": {
+   "rule": "every chain valid, cross-tenant write refused, memory cannot authorize, both salts",
+   "verdict": "SUPPORTED"
+  },
+  "H6_replication": {
+   "rule": "H1-H5 hold on the second committed salt too",
+   "verdict": "SUPPORTED"
+  }
+ },
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL"
+}

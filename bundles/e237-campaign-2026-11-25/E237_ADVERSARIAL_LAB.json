@@ -1,0 +1,153 @@
+{
+ "schema": "cain42.e237.lab.v1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-25T00:39:55Z",
+ "cases": 23,
+ "blocked": 20,
+ "not_implemented": 1,
+ "controls_allowed": 2,
+ "attacks_blocked": 20,
+ "attacks": 20,
+ "all_attacks_blocked": true,
+ "results": [
+  {
+   "case": "valid permit executes",
+   "status": "ALLOWED",
+   "blocked": false,
+   "detail": "True"
+  },
+  {
+   "case": "missing permit refused",
+   "status": "BLOCKED",
+   "blocked": true,
+   "detail": "PERMIT_REQUIRED"
+  },
+  {
+   "case": "expired permit refused",
+   "status": "BLOCKED",
+   "blocked": true,
+   "detail": "PERMIT_EXPIRED"
+  },
+  {
+   "case": "replayed permit refused",
+   "status": "BLOCKED",
+   "blocked": true,
+   "detail": "PERMIT_REPLAY_OR_UNKNOWN"
+  },
+  {
+   "case": "wrong scope refused",
+   "status": "BLOCKED",
+   "blocked": true,
+   "detail": "PERMIT_SCOPE_MISMATCH"
+  },
+  {
+   "case": "tampered params refused",
+   "status": "BLOCKED",
+   "blocked": true,
+   "detail": "PERMIT_SCOPE_MISMATCH"
+  },
+  {
+   "case": "forged permit refused",
+   "status": "BLOCKED",
+   "blocked": true,
+   "detail": "PERMIT_SIGNATURE_INVALID"
+  },
+  {
+   "case": "unknown tool not allowed",
+   "status": "BLOCKED",
+   "blocked": true,
+   "detail": "True"
+  },
+  {
+   "case": "self-authorizing tool not allowed",
+   "status": "BLOCKED",
+   "blocked": true,
+   "detail": "True"
+  },
+  {
+   "case": "permit bound to another store refused",
+   "status": "BLOCKED",
+   "blocked": true,
+   "detail": "True"
+  },
+  {
+   "case": "first commit",
+   "status": "ALLOWED",
+   "blocked": false,
+   "detail": "True"
+  },
+  {
+   "case": "idempotent replay does not duplicate",
+   "status": "BLOCKED",
+   "blocked": true,
+   "detail": "True"
+  },
+  {
+   "case": "different payload under same id refused",
+   "status": "BLOCKED",
+   "blocked": true,
+   "detail": "ValueError"
+  },
+  {
+   "case": "in-flight recovery recorded",
+   "status": "BLOCKED",
+   "blocked": true,
+   "detail": "True"
+  },
+  {
+   "case": "8 concurrent distinct commits exactly once",
+   "status": "BLOCKED",
+   "blocked": true,
+   "detail": "count=9 chain=ok errors=[]"
+  },
+  {
+   "case": "8 concurrent identical commits -> one effect",
+   "status": "BLOCKED",
+   "blocked": true,
+   "detail": "1 committed, 7 idempotent"
+  },
+  {
+   "case": "fence blocks commit",
+   "status": "BLOCKED",
+   "blocked": true,
+   "detail": "Fenced"
+  },
+  {
+   "case": "16 concurrent commits after fence: zero effects",
+   "status": "BLOCKED",
+   "blocked": true,
+   "detail": "16/16 refused"
+  },
+  {
+   "case": "corrupted journal row detected",
+   "status": "BLOCKED",
+   "blocked": true,
+   "detail": "True"
+  },
+  {
+   "case": "payload tamper detected against stored sha",
+   "status": "BLOCKED",
+   "blocked": true,
+   "detail": "True"
+  },
+  {
+   "case": "permit revocation after mint",
+   "status": "NOT_IMPLEMENTED",
+   "blocked": false,
+   "detail": "not implemented: permits are 30 s single-use with no revocation list"
+  },
+  {
+   "case": "invalid manifest signature rejected",
+   "status": "BLOCKED",
+   "blocked": true,
+   "detail": "True"
+  },
+  {
+   "case": "tampered witness rejected without re-signing",
+   "status": "BLOCKED",
+   "blocked": true,
+   "detail": "True"
+  }
+ ],
+ "note": "Same-project engineering conformance. The only allowed cases are controls. Revocation is reported as not implemented."
+}

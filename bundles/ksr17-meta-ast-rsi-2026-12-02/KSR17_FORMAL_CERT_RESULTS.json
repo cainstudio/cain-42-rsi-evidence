@@ -1,0 +1,149 @@
+{
+  "schema": "cain42.ksr17.formal-cert-suite.v1",
+  "organization": "FIRME AI CORPORATION",
+  "status_line": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED",
+  "cost_usd": 0.0,
+  "oracles_total": 12,
+  "buggy_defects_caught": 12,
+  "all_oracles_caught": true,
+  "theorems_total": 6,
+  "theorems_proved": 6,
+  "all_theorems_proved": true,
+  "rows": [
+    {
+      "oracle_id": "O1_Z3_CDCL_SAT_SOUNDNESS",
+      "task_id": "k14_xf_math_01_cdcl_sat",
+      "domain": "math",
+      "method": "Z3 SMT reference solver differential oracle on random 3-SAT & pigeonhole formulas",
+      "caught_buggy_code": true,
+      "counterexample_preview": "AssertionError: Z3 proved SAT on trial 0 but solve_sat returned None!"
+    },
+    {
+      "oracle_id": "O2_SCIPY_Z3_SIMPLEX_LP",
+      "task_id": "k14_xf_math_02_simplex_lp",
+      "domain": "math",
+      "method": "SciPy HiGHS + exact primal feasibility & optimality differential oracle on negative-RHS LPs",
+      "caught_buggy_code": true,
+      "counterexample_preview": "AssertionError: Expected OPTIMAL (SciPy ref=-6.0), got {'status': 'INFEASIBLE', 'obj': None, 'x': None}"
+    },
+    {
+      "oracle_id": "O3_BRUTEFORCE_MINCOST_MAXFLOW",
+      "task_id": "k14_xf_math_03_mincost_maxflow",
+      "domain": "math",
+      "method": "Exact Z3 integer linear-program reference oracle for min-cost max-flow with reverse cancellation",
+      "caught_buggy_code": true,
+      "counterexample_preview": "AssertionError: Z3 exact=(2, 4) vs got=(1, 0)"
+    },
+    {
+      "oracle_id": "O4_SYMPY_INTERVAL_NEWTON_ROOTS",
+      "task_id": "k14_xf_math_04_interval_newton",
+      "domain": "math",
+      "method": "SymPy exact real-root solver differential oracle on multi-root & even-multiplicity polynomials",
+      "caught_buggy_code": true,
+      "counterexample_preview": "AssertionError: SymPy found 4 roots [0.5, 1.5, 2.5, 3.5], got []"
+    },
+    {
+      "oracle_id": "O5_HYPOTHESIS_BPLUSTREE_MODEL",
+      "task_id": "k14_xf_swe_03_bplustree",
+      "domain": "swe",
+      "method": "Hypothesis stateful model-based differential fuzzer (BPlusTree vs reference Python dict + check_invariants)",
+      "caught_buggy_code": true,
+      "counterexample_preview": "AssertionError: BPlusTree invariant check failed!"
+    },
+    {
+      "oracle_id": "O6_HYPOTHESIS_PERSISTENT_AVL",
+      "task_id": "k14_xf_swe_04_persistent_avl",
+      "domain": "swe",
+      "method": "Hypothesis persistent snapshot immutability & AVL balance oracle",
+      "caught_buggy_code": true,
+      "counterexample_preview": "AssertionError: AVL balance invariant failed!"
+    },
+    {
+      "oracle_id": "O7_Z3_DEADLOCK_EXACT_FVS",
+      "task_id": "k14_xf_mac_04_deadlock_cmh",
+      "domain": "mac",
+      "method": "Z3 Optimize exact minimum-weight Feedback Vertex Set reference oracle on overlapping cycles",
+      "caught_buggy_code": true,
+      "counterexample_preview": "AssertionError: Z3 exact FVS cost=7 vs got={'has_deadlock': False, 'deadlocked_txns': [], 'victims': [], 'total_victim_cost': 0}"
+    },
+    {
+      "oracle_id": "O8_EXACT_SHAMIR_MODULAR_FIELD",
+      "task_id": "k14_xf_sec_02_shamir_bw",
+      "domain": "sec",
+      "method": "Exact 127-bit prime field modular polynomial consistency & cheating-share detection oracle",
+      "caught_buggy_code": true,
+      "counterexample_preview": "AssertionError: Exact 127-bit modular reconstruction failed!"
+    },
+    {
+      "oracle_id": "O9_RAFT_ELECTION_TERM_SAFETY",
+      "task_id": "k14_xf_swe_01_raft",
+      "domain": "swe",
+      "method": "Raft-Lite mathematical invariant oracle (term monotonicity + up-to-date log election safety)",
+      "caught_buggy_code": true,
+      "counterexample_preview": "AssertionError: Safety violation: granted vote to stale log! {'vote_granted': True, 'term': 3}"
+    },
+    {
+      "oracle_id": "O10_MVCC_SSI_WRITESKEW_ORACLE",
+      "task_id": "k14_xf_swe_02_mvcc_ssi",
+      "domain": "swe",
+      "method": "Formal Serializable Snapshot Isolation (SSI) 2-transaction write-skew cycle invariant oracle",
+      "caught_buggy_code": true,
+      "counterexample_preview": "AssertionError: SSI violation: classic write-skew allowed both T1 and T2 to commit! (True, True)"
+    },
+    {
+      "oracle_id": "O11_PBFT_EQUIVOCATION_QUORUM",
+      "task_id": "k14_xf_mac_01_pbft_viewchange",
+      "domain": "mac",
+      "method": "Castro-Liskov PBFT view-change equivocation slashing & highest-view prepared quorum oracle",
+      "caught_buggy_code": true,
+      "counterexample_preview": "AssertionError: Failed to slash equivocator v1! {'valid': True, 'quorum_count': 5, 'equivocators': [], 'selected': {1: 'D1'}}"
+    },
+    {
+      "oracle_id": "O12_LTL_LASSO_CYCLE_WRAP",
+      "task_id": "k14_xf_sci_04_ltl_mc",
+      "domain": "sci",
+      "method": "Exact infinite-lasso LTL semantics oracle (nested G(p -> F q) + Release R across cycle wrap-around)",
+      "caught_buggy_code": true,
+      "counterexample_preview": "AssertionError: p R q must hold when q holds forever!"
+    }
+  ],
+  "theorems": [
+    {
+      "id": "T1_Z3_FAIL_CLOSED_GOV",
+      "solver": "Z3_SMT",
+      "proved": true,
+      "result": "UNSAT (no counterexample)"
+    },
+    {
+      "id": "T2_Z3_NON_REGRESSION_GATE",
+      "solver": "Z3_SMT",
+      "proved": true,
+      "result": "UNSAT (no regression possible)"
+    },
+    {
+      "id": "T3_Z3_PBFT_QUORUM_INTERSECTION",
+      "solver": "Z3_SMT",
+      "proved": true,
+      "result": "UNSAT (|Q1∩Q2| >= f+1 for all f>=1)"
+    },
+    {
+      "id": "T4_Z3_RAFT_MAJORITY_OVERLAP",
+      "solver": "Z3_SMT",
+      "proved": true,
+      "result": "UNSAT (at most 1 leader/term)"
+    },
+    {
+      "id": "T5_Z3_MVCC_SSI_SERIALIZABILITY",
+      "solver": "Z3_SMT",
+      "proved": true,
+      "result": "UNSAT (cycle-free => serial order)"
+    },
+    {
+      "id": "T6_SYMPY_TEMPORAL_TRUST_DECAY",
+      "solver": "SymPy_CAS",
+      "proved": true,
+      "result": "dT/dt = -T0*log(2)/(2**(t/h)*h) < 0; recovery_cap=+0.05 < penalty=-0.50"
+    }
+  ],
+  "elapsed_sec": 10.448
+}

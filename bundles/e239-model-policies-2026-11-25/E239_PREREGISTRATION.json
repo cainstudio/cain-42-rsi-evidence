@@ -1,0 +1,59 @@
+{
+ "schema": "cain42.e239.preregistration.v1",
+ "evolution": "E239",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T01:06:00Z",
+ "head_at_freeze": "2e8248a2f9186c6c49b312e9b3f30b8610875d99",
+ "questions": [
+  "Can a budget-capped frontier model propose executable research policies that outperform a random policy, the fixed baseline and the strongest compute-matched control on sealed tasks?",
+  "Is the model's pairwise forecast of which finalist generalises better more accurate than chance?",
+  "Does the model's ranking of finalists correlate with sealed performance?"
+ ],
+ "design": {
+  "domain": "E201 string-transformation families A and B for development; C is held out of screening and used only for sealed evaluation",
+  "policy_space": "generations 1-6, macro_cap 1-16, accept {improve, improve_retain, margin}, margin {0,.03,.06,.1}, budget {1000,2000,4000,8000}, max_macro_len {3,4,6,8}, order {insertion,shortest,longest,lexicographic}",
+  "proposals": 64,
+  "random_controls": 64,
+  "grid_controls": 64,
+  "screening": "families A and B development tasks only; per-task budget min(policy.budget, 2000); score = mean development rate",
+  "finalists": "top 4 model by development, best random, best grid, fixed default, fixed with 2x budget, fixed with max generations and max budget",
+  "sealed": "9 finalists x families A/B/C x 48 program-disjoint tasks; fresh salts committed before any sealed task",
+  "model_roles": "proposer, pairwise forecaster, critic ranking (data only, never authority)",
+  "model": "claude-haiku-5-5",
+  "hard_budget_usd": 5.6,
+  "budget_rule": "E154 client reserves worst-case cost under a file lock and refuses any call that would exceed the cap; every call is ledgered",
+  "ordering": "all model outputs are written and hashed before the first sealed evaluation"
+ },
+ "hypotheses": {
+  "H1_model_gt_random": "model_top beats best random policy on pooled sealed tasks (exact McNemar, one-sided p<0.05)",
+  "H2_model_gt_fixed": "model_top beats the fixed baseline",
+  "H3_model_gt_compute_max": "model_top beats the strongest compute-matched control (default policy, 6 generations, 8000 budget)",
+  "H4_forecast_calibration": "pairwise Brier score < 0.25 with bootstrap 95% CI upper bound < 0.25 (secondary)",
+  "H5_policy_validity": "at least 90% of model policies valid on the first attempt and 100% after one repair (gating)",
+  "H6_critic_ranking": "critic ranking Spearman rho > 0, permutation p<0.05 (secondary)"
+ },
+ "verdict_rule": "MODEL_PROPOSER_SUPPORTED iff H1 and H2 and H3 and H5 are all supported; H4 and H6 are reported but do not gate",
+ "engine_sha256": {
+  "cain/cain2027/e239/policy.py": "01c7beeecfd4b447ef18fdbf6ddafc840148c54e6829cbff969e75d5d81b4212",
+  "cain/cain2027/e239/model.py": "3a46d683ce6b96e187ef145fd7a83b24477911a4f386966f2a56994a30224d2d",
+  "cain/cain2027/e239/run.py": "436c8b66791d7789dc3ce1975c3b51ff3e7371e7f0492656dd029172bc82420c",
+  "cain/cain2027/e239/prereg.py": "c402a26a890d4d3ec8e7eefbabfe21f578d428a8c535a6c737748922a26d85c9",
+  "cain/cain2027/e201/engine.py": "0b670bb11e732dcaab56f90b258b4b0392fbceae43448e17d9bfc2543222e18f"
+ },
+ "salt_commitments_sha256": {
+  "salt_A": "88ab69415fdafb0d0220f01e5feb0a8e1fbae7b7af89464be9251a50eed17642",
+  "salt_B": "e0cbedb3410ef274d99edbb3d5cad487ba2dcbe1cbb66cfa7f65cf9ddd10ce88",
+  "salt_C": "a2ed0a533e126277958c1871df9106c79e5f49140aed683d1cc5513680280e64"
+ },
+ "salt_master_commitment_sha256": "2a370cc1636e761011dfa65d8c4de38263d007d7a847b6e6cbdb6091c821c207",
+ "limits": [
+  "constructed string domain; no natural-language or scientific benchmark",
+  "one model (claude-haiku-5-5), one temperature/effort setting, one run",
+  "policy space is human-designed; the model selects within it, it does not write the engine",
+  "sealed tasks are program-disjoint but from the same generators",
+  "the strongest control uses the same maximum budget; if the model only wins by spending more, it is not a policy improvement",
+  "same team wrote engine, controls and verifier; no external reviewer",
+  "API cost is an estimate from token counts at published list prices, not provider billing",
+  "engine source withheld from the public bundle; the verifier re-applies published witnesses, it does not re-run the search"
+ ]
+}

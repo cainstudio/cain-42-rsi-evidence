@@ -1,0 +1,51 @@
+{
+ "schema": "cain42.e201.preregistration.v1",
+ "evolution": "E201",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-24T18:02:04Z",
+ "question": "Does the E184-style macro library compound on PROGRAM-DISJOINT, multi-family tasks when promotion uses DEVELOPMENT ONLY, and does it beat a matched depth-4 search?",
+ "design": {
+  "families": 3,
+  "dev_tasks_per_family": 16,
+  "dev_composition": "4 single concepts, 8 of 16 concept pairs, 4 concept triples",
+  "sealed_tasks_per_family": 48,
+  "sealed_composition": "program-disjoint and behavior-disjoint from dev; all disjoint k=2 pairs, balanced k=3/4 fill",
+  "sealed_total": 144,
+  "examples_per_task": 5,
+  "unseen_inputs_per_task": 200,
+  "generations": 4,
+  "promotion": "development only; accept iff the dev solve rate strictly improves and all G0-solved dev tasks remain",
+  "controls": [
+   "frozen primitives",
+   "matched depth-4 search (24,000 candidates)",
+   "random macro library of the final size",
+   "2x budget"
+  ],
+  "solver": "up to two library entries, 2,000-candidate budget"
+ },
+ "hypotheses": {
+  "H1": "G1 vs G0 on sealed program-disjoint tasks is positive and pooled exact McNemar p<0.05",
+  "H2": "G2 vs G1 is positive and pooled p<0.05; H1/H2 Holm-adjusted",
+  "H3": "final library beats the matched depth-4 search on the sealed tasks (positive, p<0.05)",
+  "H4": "final library beats a random macro library of the final size (positive, p<0.05)",
+  "H5": "final library beats frozen primitives (positive, p<0.05)",
+  "H6": "promotion used development data only (structural; sealed tasks never enter promotion)"
+ },
+ "verdict_rule": "PROGRAM_DISJOINT_COMPOUNDING_SUPPORTED iff H1,H2 (Holm) and H3 and H5; PARTIAL_TWO_STEPS if H1&H2; otherwise NOT_SUPPORTED. H4 is reported separately.",
+ "engine_sha256": "0b670bb11e732dcaab56f90b258b4b0392fbceae43448e17d9bfc2543222e18f",
+ "salt_commitments_sha256": {
+  "A": "e599eac498ac836a5bec329c8828ab26d0edd21faaf328e2831764618a2f816f",
+  "B": "82d529243271f68dcafe57a24616061968f8b4899c00d72ecc2dbf8f7775161e",
+  "C": "b3bb0869ae55526cdbab18c3bb9211cb1b76d0108c260b84e7b9823fba649384"
+ },
+ "salt_master_commitment_sha256": "1b90604a97dd9014aeecd932a40c58eaf62abc941215bda4a4d2e6e29481c09b",
+ "limits": [
+  "constructed string domain",
+  "3 designed concept families",
+  "same team wrote engine/tasks/verifier",
+  "no external reviewer",
+  "no model calls",
+  "one host",
+  "the depth-4 control enumerates primitives only; it is matched on candidate count, not on library learning"
+ ]
+}

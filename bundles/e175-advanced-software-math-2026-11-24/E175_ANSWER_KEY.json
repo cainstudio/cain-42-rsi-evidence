@@ -1,0 +1,69 @@
+{
+ "schema": "cain42.e175.answer_key.v1",
+ "generated_at": "2026-11-24T13:14:53Z",
+ "software": {
+  "S01": {
+   "hidden": "assert lower_bound([1,2,2,2,3],2)==1\nassert lower_bound([2,2,2],2)==0\nassert lower_bound([1,1,1],2)==3\nassert lower_bound([1,3,5],0)==0\nassert lower_bound([1,3,5],6)==3\nassert lower_bound(list(range(100)),50)==50\nassert lower_bound([0]*10,0)==0\nassert lower_bound([0]*10,1)==10",
+   "solution_path": "WITHHELD_PRIVATE_VAULT",
+   "code_sha256": "da91179cfbf3465385340eb53c2f3531ca7fee15650d4523938d1d6b9ec83a24"
+  },
+  "S02": {
+   "hidden": "c=LRUCache(2); c.put(1,1); c.put(2,2); assert c.get(1)==1; c.put(3,3); assert c.get(2)==-1; assert c.get(1)==1\nc=LRUCache(1); c.put(1,1); c.put(2,2); assert c.get(1)==-1 and c.get(2)==2\nc=LRUCache(2); c.put(1,1); c.put(1,2); assert c.get(1)==2\nc=LRUCache(2); assert c.get(9)==-1\nc=LRUCache(3); c.put(1,1); c.put(2,2); c.put(3,3); c.get(1); c.put(4,4); assert c.get(2)==-1 and c.get(1)==1",
+   "solution_path": "WITHHELD_PRIVATE_VAULT",
+   "code_sha256": "7fe718404873cf437c20bee6b59f624c60d736bd9008d2ea58322ca81dea6e88"
+  },
+  "S03": {
+   "hidden": "assert topo(3,[(0,1),(1,2)])==[0,1,2]\nassert topo(2,[(0,1),(1,0)])==[]\nassert topo(1,[])==[0]\nassert topo(2,[(0,1),(0,1)])==[0,1]\nassert topo(3,[(0,0)])==[]\nassert topo(4,[(0,1),(2,3)]) in ([0,1,2,3],[0,2,1,3],[0,2,3,1],[2,0,1,3],[2,0,3,1],[2,3,0,1])",
+   "solution_path": "WITHHELD_PRIVATE_VAULT",
+   "code_sha256": "a3c8561fd46e7cc326eb39caa67548269f6217d0511a25dd6c9b6ac9d9e50327"
+  },
+  "S04": {
+   "hidden": "assert dijkstra(3,[(0,1,4),(0,2,1),(2,1,2)],0)==[0,3,1]\nassert dijkstra(2,[],0)==[0,float('inf')]\nassert dijkstra(3,[(0,1,0),(1,2,0)],0)==[0,0,0]\nassert dijkstra(4,[(0,1,10),(0,2,1),(2,1,1),(1,3,1)],0)==[0,2,1,3]\nassert dijkstra(2,[(0,1,5),(0,1,1)],0)==[0,1]",
+   "solution_path": "WITHHELD_PRIVATE_VAULT",
+   "code_sha256": "f50c8d7b5028a488d4934e8832f6f70339e1d584e24fcee4e6d0cc242ede92d6"
+  },
+  "S05": {
+   "hidden": "d=DSU(5); d.union(0,1); d.union(1,2); d.union(3,4); assert d.find(0)==d.find(2) and d.find(0)!=d.find(3)\nd=DSU(3); d.union(1,2); d.union(0,2); assert d.find(0)==d.find(1)==d.find(2)\nd=DSU(2); assert d.find(0)==0 and d.find(1)==1\nd=DSU(6); [d.union(i,i+1) for i in range(5)]; assert len({d.find(i) for i in range(6)})==1\nd=DSU(4); d.union(3,2); d.union(2,1); d.union(1,0); assert d.find(0)==d.find(3)",
+   "solution_path": "WITHHELD_PRIVATE_VAULT",
+   "code_sha256": "0d4593c0fec0c93362efbab9ce9d00d10ccc403afeb468e3d65ba829489bcb4b"
+  },
+  "S06": {
+   "hidden": "assert matrix_chain([10,30,5,60])==4500\nassert matrix_chain([10,20])==0\nassert matrix_chain([1,2,3])==6\nassert matrix_chain([40,20,30,10,30])==26000\nassert matrix_chain([5,10,3,12,5,50,6])==2010\nassert matrix_chain([2,2,2,2,2])==24",
+   "solution_path": "WITHHELD_PRIVATE_VAULT",
+   "code_sha256": "eb9d70f317bd3e2542f5d61768cb85afa4fbef1fd1438c01ac650c3c7d9911cb"
+  },
+  "S07": {
+   "hidden": "assert evaluate(\"2+3*4\")==14\nassert evaluate(\"(2+3)*4\")==20\nassert evaluate(\"10-2-3\")==5\nassert evaluate(\"8/2/2\")==2\nassert evaluate(\"2*(3+4)*2\")==28\nassert evaluate(\"100/5/2\")==10\nassert evaluate(\"((2))\")==2\nassert evaluate(\"3+5*2-4/2\")==11",
+   "solution_path": "WITHHELD_PRIVATE_VAULT",
+   "code_sha256": "76d50aa2e449b60abfc06468930aadb47b3b6a61a0859f1cd2d410a87291e49f"
+  },
+  "S08": {
+   "hidden": "b=TokenBucket(2,2); assert b.allow(0.0) and b.allow(0.0) and not b.allow(0.0); assert b.allow(0.5)\nb=TokenBucket(1,1); assert b.allow(0) and not b.allow(0.2) and b.allow(1.0)\nb=TokenBucket(2,2); assert b.allow(0,2) and not b.allow(0,1) and b.allow(0.5,1)\nb=TokenBucket(10,1); assert b.allow(0) and b.allow(0.1)\nb=TokenBucket(1,3); assert b.allow(0,3) and not b.allow(0) and b.allow(1,1)",
+   "solution_path": "WITHHELD_PRIVATE_VAULT",
+   "code_sha256": "eaad455432b4c042766a16b513e62a6efdee26393319a344b4aab83f7b22d877"
+  },
+  "S09": {
+   "hidden": "assert set(convex_hull([(0,0),(1,0),(1,1),(0,1),(0.5,0.5)]))=={(0,0),(1,0),(1,1),(0,1)}\nassert convex_hull([(0,0),(1,0),(2,0)])==[(0,0),(2,0)]\nassert convex_hull([])==[]\nassert convex_hull([(1,1)])==[(1,1)]\nassert convex_hull([(0,0),(0,0),(1,0),(1,0),(0,1)]) in ([(0,0),(1,0),(0,1)],[(0,1),(1,0),(0,0)])\nassert len(convex_hull([(0,0),(1,0),(2,0),(2,1),(1,1),(0,1)]))==4",
+   "solution_path": "WITHHELD_PRIVATE_VAULT",
+   "code_sha256": "d6a541ee15d07e8e2ad06a5d4edd31887c76a6d0b82aa41c2e641873bdd75b16"
+  },
+  "S10": {
+   "hidden": "assert median([1,3],[2])==2.0\nassert median([1,2],[3,4])==2.5\nassert median([],[1])==1.0\nassert median([2],[])==2.0\nassert median([-5,-3],[-4,-2])==-3.5\nassert median([1,1],[1,1])==1.0\nassert median([1,2,3],[4,5,6])==3.5\nassert median([1,5],[2,3,4])==3.0",
+   "solution_path": "WITHHELD_PRIVATE_VAULT",
+   "code_sha256": "0781128f977443200f87841fbd2936051d180a0189fed4bf57aadb0241ab4ab3"
+  }
+ },
+ "math": {
+  "M01": "1152",
+  "M02": "4427",
+  "M03": "1844349560",
+  "M04": "6211/280 - 32*log(2)",
+  "M05": "-3 + pi**2/3",
+  "M06": "67108864",
+  "M07": "271496360",
+  "M08": "77829876",
+  "M09": "500000003",
+  "M10": "148933"
+ },
+ "note": "hidden software tests and exact math answers; published after the run for independent re-execution"
+}

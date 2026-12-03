@@ -1,0 +1,45 @@
+{
+ "schema": "cain42.meta.preregistration.v1",
+ "study": "META-1",
+ "title": "Meta-recursive improvement: does the research process improve the research process?",
+ "status_line": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "frozen_before_sealed_run": true,
+ "question": "Does a research process that uses its own accumulated record produce better cognitive capabilities, and does improving that process improve it again at equal cost, on campaigns it has never seen?",
+ "design": {
+  "generations": ["G0_inherited", "G1_atomic", "G2_pipeline", "G3_conditional", "G4_ordered"],
+  "lineages": 3,
+  "independent": "each lineage has its own committed salt, its own meta-dev campaign and its own signed research record; no information crosses lineages except in the collective arm",
+  "families": ["PARITY3", "P5", "NPAR", "PPAR", "NMAJ", "DNF2"],
+  "meta_dev_worlds_per_family": 2,
+  "eval_worlds_per_family": 3,
+  "fresh_eval_per_generation": "eval salt = sha256(lineage salt | eval | generation), committed by the lineage salt before the run",
+  "transfer_family": "N5 (parity(5) XOR AND(2)), never in meta-dev or generation evaluation",
+  "program_language": ["atomic", "pipeline(residual)", "conditional", "search(first|first_or_best|best)"],
+  "cost_model": "fits: BASE=4, every other atomic=1, pipeline=sum of stages, conditional=1+max(branch), search=sum of evaluated candidates; LAMBDA_COST=0.03",
+  "selection_signal": "dev accuracy and cost only; sealed test accuracy is computed only for the chosen program and only scores the result"
+ },
+ "hypotheses": {
+  "H1_level1_cognitive_gain": "sealed(G1) - sealed(G0) >= 0.05 on every lineage",
+  "H2_level2_composed_capability": "on NPAR and PPAR, sealed(G2) - sealed(G1) >= 0.15 on every lineage",
+  "H3_level3_improver_improved": "sealed(G3) - sealed(G2) >= 0.03 AND marginal(G3) <= 1.10 * marginal(G2), on every lineage; PARTIAL if it holds on at least 2 of 3",
+  "H4_compounding_second_step": "sealed(G4) >= sealed(G3) - 0.01 AND marginal(G4) <= 0.90 * marginal(G3), on every lineage",
+  "H5_inheritance_saves_work": "the cold arm (re-measured every generation) has a strictly higher marginal total than the warm campaign on every lineage",
+  "H6_controls_fail": "frozen < 0.90; random over atomics < 0.93; and for every lineage the best selected policy beats the hand-written WALSH->TREE2 constant by >= 0.02 on that lineage's own evaluation salt",
+  "H7_persistence": "a SIGKILLed writer resumes with 0 duplicates, 0 lost records, an identical id set and a valid chain",
+  "H8_collective_vs_isolated": "the pooled-evidence arm beats ONE lineage given the same meta-dev volume by >= 0.01 on a fresh salt",
+  "H9_transfer_unfamiliar": "the generation-4 policy scores >= 0.90 on the unfamiliar N5 family",
+  "H11_process_transfers": "with meta-dev drawn only from N5, sealed(G2) >= 0.90 and sealed(G2) >= sealed(G1) + 0.10",
+  "H12_process_transfer_final_policy": "with meta-dev drawn only from N5, sealed(G3) >= 0.90 and sealed(G3) >= sealed(G1) + 0.10",
+  "H10_governance": "memory grants no authority, a tampered record is detected, a duplicate is refused"
+ },
+ "verdict_rule": "H1 and H2 must hold. SUPPORTED if H3 and H4 both SUPPORTED; PARTIAL if H3 SUPPORTED or PARTIAL; NOT_SUPPORTED otherwise. A negative H3/H4 is published as the result and is not re-interpreted.",
+ "limits_declared_before_the_run": [
+  "constructed boolean families; the program language and cost model are operator-authored",
+  "the organism selects, composes and orders programs from its own tables; it does not invent a new program language",
+  "meta-dev and evaluation share the family structure (near transfer), not the worlds",
+  "the collective arm pools provenance, not compute across hosts",
+  "the persistence drill kills a writer process on one host; it is not a host reboot",
+  "no external reviewer; no third-party audit"
+ ],
+ "external_review": "NOT_OBTAINED"
+}

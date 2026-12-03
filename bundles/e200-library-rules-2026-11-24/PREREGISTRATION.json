@@ -1,0 +1,38 @@
+{
+ "schema": "cain42.e200.prereg.v1",
+ "evolution": "E200",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "written_at": "2026-11-24T17:32:03Z",
+ "question": "On the E187 substrate, does any library rule beat the current one (whole solutions, 8 per generation, validation gate) at the same search budget and data, with entry order and library cap matched?",
+ "design": {
+  "domains_per_salt": 24,
+  "generations": 5,
+  "search": "dedup, 3000 candidates per task",
+  "sealed": "40 per domain, 3-6 concepts, behaviours absent from development, correct on 24 probes",
+  "arms": "whole8 (baseline), whole16, utility8 (subsequence utility, uncapped library), random8 (random subsequences, same cap), whole8_nogate (no validation gate)",
+  "order": "primitives first in every arm"
+ },
+ "unit": "domain; paired t, one-sided p, two-sided 95% CI; Holm over H1-H4 within salt",
+ "hypotheses": {
+  "H1": "whole8_nogate final > whole8 final",
+  "H2": "whole16 final > whole8 final",
+  "H3": "utility8 final > whole8 final",
+  "H4": "whole8 final > random8 final",
+  "H5": "if H1 is SUPPORTED: nogate steps, >=3 consecutive with Holm p<0.05 over 5 steps"
+ },
+ "rule": "SUPPORTED iff CI>0 and Holm p<0.05 on BOTH salts; an arm is ADOPTED (for this constructed substrate only) iff its hypothesis is SUPPORTED",
+ "disclosures": [
+  "One smoke domain on a throwaway salt: nogate 14, whole16 11, whole8 10, utility8 6, random8 1 of 40. H1, H2 and H4 were written after seeing it; n=1.",
+  "nogate performs no validation evaluations, so it uses LESS total compute than the gated arms",
+  "learning compute is not matched across arms and per-task search is equal",
+  "planted reusable concepts; 24 domains; same team; $0; one host; no external review"
+ ],
+ "engine_sha256": {
+  "e187": "c0dd9814564871b8de8d080dacd0c743fa983a29b4666d300c7ccad5fa6942d2",
+  "e200": "634b2084b4a62d2456feb2f990ddead717a40c2129bddf4e136c2d8f1239b6a0"
+ },
+ "salt_commitments_sha256": {
+  "main": "0205489f9e89375e21fd6a51aef43da3da17431cc5553d4420bd8409a5317bab",
+  "rep": "86f7c93bb130e08ed658847c52c0c883f4a06dfcafc9a85866f70ebf0ecbba54"
+ }
+}

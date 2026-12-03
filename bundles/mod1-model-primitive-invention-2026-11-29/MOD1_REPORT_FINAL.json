@@ -1,0 +1,324 @@
+{
+ "cross_study": {
+  "bundle": "mod1b-heldout-family-2026-11-29",
+  "finding": "The gain does not transfer to a sixth family that was never shown. H1/H2 fail on the held-out family while retention on the seen families is strongly positive. The model learns the symptom, not the structure.",
+  "study": "MOD-1b"
+ },
+ "design": {
+  "admitted_primitives_per_arm": 6,
+  "arms": [
+   "DECLARED",
+   "RANDOM_PLUS",
+   "MODEL_PLUS"
+  ],
+  "blind_salts": [
+   "b1",
+   "b2"
+  ],
+  "dev_tasks_per_family": 4,
+  "diagnosed_salts": [
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6",
+   "s7",
+   "s8",
+   "s9",
+   "s10",
+   "s11",
+   "s12",
+   "s13",
+   "s14",
+   "s15"
+  ],
+  "domain": "boolean functions over 8 input bits (256 rows)",
+  "families": [
+   "PARITY3",
+   "PARITY_AND",
+   "PARITY_OR",
+   "DNF2",
+   "PARITY_MAJ",
+   "TREE2"
+  ],
+  "metric": "mean best agreement over sealed tasks (exact solve reported separately)",
+  "sealed_tasks_per_family": 6,
+  "sealed_tasks_per_salt": 36,
+  "search_budget_candidates": 20000
+ },
+ "deviations": [
+  {
+   "id": "D1",
+   "kind": "pre-result engine fix",
+   "note": "The first declared-depth-2 closure composed only level-1 x level-1 and could not express f(xor of two bits, leaf); every arm scored identically. Fixed to include leaf x level-1 before any reported run."
+  },
+  {
+   "id": "D2",
+   "kind": "pre-result parse fix",
+   "note": "The blind arm's JSON exceeded 1200 output tokens and was truncated, producing an empty arm. max_tokens raised to 2000; the reported blind arm is the corrected run."
+  },
+  {
+   "id": "D3",
+   "kind": "disclosure",
+   "note": "s1/s2 were run before D2; their max_tokens was already sufficient and their proposals parsed on the first attempt. All six diagnosed salts use the same design."
+  }
+ ],
+ "files": [
+  "MOD1_REPORT_FINAL.json",
+  "MOD1_ROWS.json",
+  "MOD1_PREREGISTRATION.json",
+  "README.md",
+  "LIMITATIONS.md",
+  "verify_mod1_offline.py"
+ ],
+ "generated_at": "2026-11-30T00:07:18Z",
+ "hypotheses": {
+  "H1_model_beats_random_on_every_diagnosed_salt": true,
+  "H2_model_beats_declared_on_every_diagnosed_salt": true,
+  "H3_blind_model_does_not_beat_random_on_every_salt": true,
+  "H4_exact_solve_count_increases": true
+ },
+ "limits": [
+  "Constructed boolean families; not an external benchmark.",
+  "The primary metric is near-miss agreement, not exact solve: exact solves did not increase.",
+  "The model was shown the names of the failing families, not their tasks or answers.",
+  "The random arm draws expressions of the same size from the same grammar, so depth is controlled.",
+  "One host, two committed salts per run, no external reviewer, 0 independent reproductions."
+ ],
+ "model": "claude-sonnet-5-5",
+ "proposal_batches": {
+  "distinct": 5,
+  "groups": {
+   "283be0a9a595": [
+    "b1",
+    "b2"
+   ],
+   "788967dfaac4": [
+    "s3",
+    "s4"
+   ],
+   "8f7589180376": [
+    "s1"
+   ],
+   "9611c6dd8ed3": [
+    "s5",
+    "s6",
+    "s7",
+    "s8",
+    "s9",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15"
+   ],
+   "d5be33fcd9a6": [
+    "s2"
+   ]
+  },
+  "independence_statement": "Independence for the model proposal is the batch, not the salt: 5 distinct proposal sets were evaluated on independent sealed samples across 15 salts. Salt-level 15/15 is a paired evaluation count, not fifteen independent model draws."
+ },
+ "result": {
+  "blind_delta_model_minus_random": {
+   "b1": 0.001302,
+   "b2": -0.024739
+  },
+  "blind_wins_vs_random": "1/2",
+  "delta_model_minus_declared": {
+   "b1": 0.016493,
+   "b2": 0.006945,
+   "s1": 0.035157,
+   "s10": 0.026041,
+   "s11": 0.038086,
+   "s12": 0.024848,
+   "s13": 0.032118,
+   "s14": 0.012696,
+   "s15": 0.052192,
+   "s2": 0.042535,
+   "s3": 0.03993,
+   "s4": 0.049045,
+   "s5": 0.05523,
+   "s6": 0.044271,
+   "s7": 0.043946,
+   "s8": 0.034722,
+   "s9": 0.045139
+  },
+  "delta_model_minus_random": {
+   "b1": 0.001302,
+   "b2": -0.024739,
+   "s1": 0.01671,
+   "s10": 0.01085,
+   "s11": 0.026259,
+   "s12": 0.023329,
+   "s13": 0.032769,
+   "s14": 0.016168,
+   "s15": 0.013564,
+   "s2": 0.03559,
+   "s3": 0.022352,
+   "s4": 0.027995,
+   "s5": 0.037109,
+   "s6": 0.025174,
+   "s7": 0.038303,
+   "s8": 0.024306,
+   "s9": 0.019748
+  },
+  "diagnosed_wins_vs_declared": "15/15",
+  "diagnosed_wins_vs_random": "15/15",
+  "exact_solves": {
+   "b1": {
+    "DECLARED": 6,
+    "MODEL_PLUS": 6,
+    "RANDOM_PLUS": 6
+   },
+   "b2": {
+    "DECLARED": 6,
+    "MODEL_PLUS": 6,
+    "RANDOM_PLUS": 6
+   },
+   "s1": {
+    "DECLARED": 7,
+    "MODEL_PLUS": 6,
+    "RANDOM_PLUS": 6
+   },
+   "s10": {
+    "DECLARED": 6,
+    "MODEL_PLUS": 6,
+    "RANDOM_PLUS": 6
+   },
+   "s11": {
+    "DECLARED": 7,
+    "MODEL_PLUS": 6,
+    "RANDOM_PLUS": 6
+   },
+   "s12": {
+    "DECLARED": 8,
+    "MODEL_PLUS": 6,
+    "RANDOM_PLUS": 6
+   },
+   "s13": {
+    "DECLARED": 7,
+    "MODEL_PLUS": 6,
+    "RANDOM_PLUS": 6
+   },
+   "s14": {
+    "DECLARED": 9,
+    "MODEL_PLUS": 6,
+    "RANDOM_PLUS": 7
+   },
+   "s15": {
+    "DECLARED": 6,
+    "MODEL_PLUS": 6,
+    "RANDOM_PLUS": 6
+   },
+   "s2": {
+    "DECLARED": 6,
+    "MODEL_PLUS": 6,
+    "RANDOM_PLUS": 6
+   },
+   "s3": {
+    "DECLARED": 6,
+    "MODEL_PLUS": 6,
+    "RANDOM_PLUS": 6
+   },
+   "s4": {
+    "DECLARED": 6,
+    "MODEL_PLUS": 6,
+    "RANDOM_PLUS": 7
+   },
+   "s5": {
+    "DECLARED": 6,
+    "MODEL_PLUS": 6,
+    "RANDOM_PLUS": 6
+   },
+   "s6": {
+    "DECLARED": 6,
+    "MODEL_PLUS": 7,
+    "RANDOM_PLUS": 6
+   },
+   "s7": {
+    "DECLARED": 8,
+    "MODEL_PLUS": 7,
+    "RANDOM_PLUS": 6
+   },
+   "s8": {
+    "DECLARED": 7,
+    "MODEL_PLUS": 7,
+    "RANDOM_PLUS": 6
+   },
+   "s9": {
+    "DECLARED": 6,
+    "MODEL_PLUS": 6,
+    "RANDOM_PLUS": 6
+   }
+  },
+  "sealed_declared": {
+   "b1": 0.743056,
+   "b2": 0.751736,
+   "s1": 0.755208,
+   "s10": 0.759549,
+   "s11": 0.749132,
+   "s12": 0.767361,
+   "s13": 0.762153,
+   "s14": 0.769097,
+   "s15": 0.75,
+   "s2": 0.753472,
+   "s3": 0.746528,
+   "s4": 0.742188,
+   "s5": 0.748264,
+   "s6": 0.750868,
+   "s7": 0.756076,
+   "s8": 0.758681,
+   "s9": 0.741319
+  },
+  "sealed_model": {
+   "b1": 0.759549,
+   "b2": 0.758681,
+   "s1": 0.790365,
+   "s10": 0.78559,
+   "s11": 0.787218,
+   "s12": 0.792209,
+   "s13": 0.794271,
+   "s14": 0.781793,
+   "s15": 0.802192,
+   "s2": 0.796007,
+   "s3": 0.786458,
+   "s4": 0.791233,
+   "s5": 0.803494,
+   "s6": 0.795139,
+   "s7": 0.800022,
+   "s8": 0.793403,
+   "s9": 0.786458
+  },
+  "sealed_random": {
+   "b1": 0.758247,
+   "b2": 0.78342,
+   "s1": 0.773655,
+   "s10": 0.77474,
+   "s11": 0.760959,
+   "s12": 0.76888,
+   "s13": 0.761502,
+   "s14": 0.765625,
+   "s15": 0.788628,
+   "s2": 0.760417,
+   "s3": 0.764106,
+   "s4": 0.763238,
+   "s5": 0.766385,
+   "s6": 0.769965,
+   "s7": 0.761719,
+   "s8": 0.769097,
+   "s9": 0.76671
+  },
+  "sign_test_p_vs_declared": 3.1e-05,
+  "sign_test_p_vs_random": 3.1e-05
+ },
+ "schema": "cain42.mod1.final.v1",
+ "spend": {
+  "source": "artifacts/evidence_genesis/anthropic_usage.json"
+ },
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "MOD-1",
+ "title": "Can a frontier model invent a primitive that raises sealed capability?",
+ "verdict": "DIAGNOSED_MODEL_PRIMITIVE_INVENTION_SUPPORTED"
+}

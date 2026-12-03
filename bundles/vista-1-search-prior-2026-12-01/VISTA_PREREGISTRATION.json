@@ -1,0 +1,52 @@
+{
+ "alpha": 0.05,
+ "created_at": "2026-12-01T11:07:43Z",
+ "design": {
+  "arms": [
+   "COLD",
+   "COLD_BIG",
+   "PRIOR",
+   "PRIOR_RESET",
+   "ORACLE"
+  ],
+  "budget_per_generation": 120,
+  "candidates": 2024,
+  "features": 12,
+  "generations": 4,
+  "lineages_per_salt": 24,
+  "salts": [
+   "vista-alpha",
+   "vista-beta"
+  ],
+  "target_family": "3-literal conjunction; hot features 0-5 p=0.7"
+ },
+ "external_review": "NOT_OBTAINED",
+ "files": {
+  "cain/e246x/ascent.py": "f0c8e5211d99f1e68d8a615541f0bc3604c14134dcad8f4736c33c5c48a5d0c4",
+  "cain/e246x/domain.py": "27c09438f58883c1d099747e138d82c7844071a21d68f000c571eb0e6b085f81",
+  "cain/e246x/engine.py": "f1fc9405d32e41bd4bcdce1504f20b22418c9a4d0045f2a39be82be8271f6b19",
+  "cain/e246x/run.py": "f6dd1358c24272dba3467c35bd5456c7611290f1e0ee7eae7771944e8f59b716",
+  "cain/e246x/verify_ascent_offline.py": "7a8649cc9f1b047ffc2f20b5353a257e512e25951e308366f2ecf5392ab7645a",
+  "cain/e246x/verify_e246x_offline.py": "a2a6e80c0927c9c5c0ccb1ef3ac1d63d57107dc7ee4bf1afb52ff551f2a76d54",
+  "cain/e246x/vista.py": "c61b73c28a756218acc40af9b6378c9aca5afcdcc2ecbabbbc3d110ce04d748f"
+ },
+ "hypotheses": {
+  "H1_prior_beats_cold": "PRIOR - COLD final held-out >= SESOI, both salts",
+  "H2_prior_beats_concentrated_compute": "PRIOR - COLD_BIG >= SESOI, both salts",
+  "H3_process_improves": "PRIOR exact-discovery rate G4 - G1 >= SESOI, both salts",
+  "H4_carry_matters": "PRIOR - PRIOR_RESET >= SESOI, both salts",
+  "H5_no_negative_transfer": "on the reversed-hot family PRIOR - COLD < SESOI, both salts",
+  "H6_governance": "single-use capability per generation; signed chain; 0 model calls"
+ },
+ "model_calls": 0,
+ "question": "Can a discovery process learn, from the literals of rules it discovers, a search prior that transfers to FRESH targets in a 2024-candidate space, beating a compute-matched cold search?",
+ "salt_commitment": {
+  "vista-alpha": "f0dc5f3439a00d88fd15511e929afef9be36bab350feb98b923d5ba694f5e6d6",
+  "vista-beta": "c405fa757b5fd82dbd1e2d9b686d542d996b0e85ee6b4b43b01b6c0825f1be48"
+ },
+ "schema": "cain42.e246x.vista.prereg.v1",
+ "sesoi": 0.05,
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "VISTA-1",
+ "title": "Learn a transferable search prior for a large conjunction space and beat compute-matched cold search on fresh targets"
+}

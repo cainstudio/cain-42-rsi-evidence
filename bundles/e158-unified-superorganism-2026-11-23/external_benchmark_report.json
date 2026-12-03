@@ -1,0 +1,194 @@
+{
+  "schema": "cain42.e158.external_benchmark_report.v1",
+  "generated_at": "2026-11-23T17:21:27Z",
+  "official_external_leaderboards_completed": 0,
+  "third_party_reproductions_completed": 0,
+  "local_public_split_probes_executed": 3,
+  "local_public_split_probes": {
+    "arc_agi_2_public_eval": {
+      "benchmark": "ARC-AGI-2 (Public Evaluation Split \u2014 Local Probe)",
+      "classification": "LOCAL_PUBLIC_SPLIT_NOT_OFFICIAL_LEADERBOARD",
+      "source_archive": "data/frontier_benchmarks/arc_agi_2_main.zip",
+      "archive_sha256": "270f2ef8adafa0d0",
+      "n_evaluated": 24,
+      "total_eval_split_size": 120,
+      "cain_native_symbolic_solved": 0,
+      "cain_native_symbolic_rate": 0.0,
+      "external_llm_used": false,
+      "wall_s": 0.11,
+      "leakage_and_limits": "Public ARC-AGI-2 evaluation split; CAIN-native lightweight geometric/color DSL baseline only (no frontier neural synthesis). NOT an official ARC Prize submission.",
+      "sample_rows": [
+        {
+          "task": "0934a4d8",
+          "solved": false,
+          "op": "fallback_identity",
+          "test_shape": [
+            9,
+            3
+          ]
+        },
+        {
+          "task": "135a2760",
+          "solved": false,
+          "op": "fallback_identity",
+          "test_shape": [
+            29,
+            29
+          ]
+        },
+        {
+          "task": "136b0064",
+          "solved": false,
+          "op": "fallback_identity",
+          "test_shape": [
+            19,
+            7
+          ]
+        },
+        {
+          "task": "13e47133",
+          "solved": false,
+          "op": "fallback_identity",
+          "test_shape": [
+            30,
+            30
+          ]
+        },
+        {
+          "task": "142ca369",
+          "solved": false,
+          "op": "fallback_identity",
+          "test_shape": [
+            18,
+            18
+          ]
+        },
+        {
+          "task": "16b78196",
+          "solved": false,
+          "op": "fallback_identity",
+          "test_shape": [
+            30,
+            30
+          ]
+        },
+        {
+          "task": "16de56c4",
+          "solved": false,
+          "op": "fallback_identity",
+          "test_shape": [
+            9,
+            21
+          ]
+        },
+        {
+          "task": "1818057f",
+          "solved": false,
+          "op": "fallback_identity",
+          "test_shape": [
+            22,
+            22
+          ]
+        }
+      ]
+    },
+    "cladder_v1": {
+      "benchmark": "CLADDER v1 (Pearl Rungs 1-3 Causal Inference \u2014 Local Public Probe)",
+      "classification": "LOCAL_PUBLIC_SPLIT_NOT_OFFICIAL_LEADERBOARD",
+      "source_archive": "data/frontier_benchmarks/cladder-v1-questions.json",
+      "n_evaluated_cain_native": 120,
+      "cain_native_symbolic_correct": 73,
+      "cain_native_symbolic_accuracy": 0.6083,
+      "cain_native_by_rung": {
+        "rung_1": "28/40",
+        "rung_2": "25/40",
+        "rung_3": "20/40"
+      },
+      "external_llm_arm": {
+        "executed": true,
+        "attribution": "EXTERNAL_LLM_CONTRIBUTION (claude-haiku-5-5, NOT CAIN-native weights)",
+        "n": 18,
+        "correct": 12,
+        "accuracy": 0.6667,
+        "by_rung": {
+          "rung_1": "5/6",
+          "rung_2": "5/6",
+          "rung_3": "2/6"
+        },
+        "request_ids_sample": [
+          "msg_011ChLF7JD2nEN8DRjfudTKh",
+          "msg_011ChLF7RCUUCDeZHs4imvsH",
+          "msg_011ChLF7XzWaBVh9HfDKAnu5",
+          "msg_011ChLF7duhPZCUiYGTmAKMW",
+          "msg_011ChLF7o8qBV1WC5UfH7Ai4"
+        ]
+      },
+      "wall_s": 30.86,
+      "leakage_and_limits": "Public CLADDER v1 dataset; CAIN-native heuristic is near-chance baseline (~50%), explicitly separated from external claude-haiku-5-5 arm. Not an official third-party evaluation."
+    },
+    "humaneval": {
+      "benchmark": "HumanEval (Local Sandbox Probe)",
+      "classification": "LOCAL_PUBLIC_SPLIT_NOT_OFFICIAL_LEADERBOARD",
+      "source_archive": "data/frontier_benchmarks/HumanEval.jsonl.gz",
+      "n_tasks_harness_verified": 20,
+      "canonical_harness_sanity_pass": "0/20",
+      "cain_native_zero_llm_pass": "0/20",
+      "external_llm_arm": {
+        "executed": true,
+        "attribution": "EXTERNAL_LLM_CONTRIBUTION (claude-haiku-5-5, NOT CAIN-native weights)",
+        "n": 12,
+        "passed": 0,
+        "pass_at_1": 0.0,
+        "request_ids_sample": [
+          "msg_011ChLF9t8XYLvZVb7EWtnnQ",
+          "msg_011ChLF9y7uaDpzNLzgpJZtK",
+          "msg_011ChLFA4kV71jiBrRvd1spR",
+          "msg_011ChLFA8hdDF7VqfRnC9ejw",
+          "msg_011ChLFAD72hJPbXfQvvGccA"
+        ]
+      },
+      "sandbox": "unshare -n + setpriv uid=65534 + python3 -I",
+      "wall_s": 17.96,
+      "leakage_and_limits": "Public HumanEval has high LLM pretraining contamination; external LLM pass@1 reflects claude-haiku-5-5, NOT CAIN-native code generation."
+    }
+  },
+  "sklearn_public_tabular_integrated_in_main_suite": "realdata domain (Breast Cancer, Wine, Digits on disjoint dev/hidden splits)",
+  "blocked_external_benchmarks": [
+    {
+      "benchmark": "ARC-AGI-2 (Official Private Leaderboard)",
+      "status": "BLOCKED",
+      "reason": "No official ARC Prize private evaluation credentials; local run above uses public evaluation split only."
+    },
+    {
+      "benchmark": "ARC-AGI-3",
+      "status": "BLOCKED",
+      "reason": "Requires official interactive ARC-AGI-3 harness access (not available locally)."
+    },
+    {
+      "benchmark": "SWE-bench Pro",
+      "status": "BLOCKED",
+      "reason": "Requires full Docker repo-test fleet and official SWE-bench Pro harness not provisioned on host."
+    },
+    {
+      "benchmark": "METR Task-Horizon Evaluations",
+      "status": "BLOCKED",
+      "reason": "Restricted third-party Vivaria evaluation suite; internal long-horizon tests are NOT METR scores."
+    },
+    {
+      "benchmark": "OSWorld",
+      "status": "BLOCKED",
+      "reason": "Requires full GUI desktop VM fleet and multimodal agent harness."
+    },
+    {
+      "benchmark": "GPQA Diamond",
+      "status": "BLOCKED",
+      "reason": "Dataset not provisioned in authorized workspace; zero fabricated evaluation."
+    },
+    {
+      "benchmark": "AIME",
+      "status": "BLOCKED",
+      "reason": "Official post-cutoff AIME harness/dataset not provisioned locally."
+    }
+  ],
+  "honest_disclosure": "Zero official private external benchmark submissions and zero third-party reproductions were completed in E158. Local public-split probes (ARC-AGI-2 public eval, CLADDER v1, HumanEval) are executed honestly with CAIN-native baselines strictly separated from external Anthropic LLM calls."
+}

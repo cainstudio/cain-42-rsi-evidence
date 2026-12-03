@@ -1,0 +1,1 @@
+# RSI-ALPHABET — alphabet ceiling and rungs 4-5\n\nVerdict: `RSI_ALPHABET_EXPANSION_SUPPORTED` (7/7)\n\nBase: rung3 20/20, rung4 0/20 after 1,000 rewrites. Verified failure-directed exchange: rung4 20/20, rung5 20/20, 2 packages vs random mean 3.333. 0/20 without new tools. Constructive coverage microcosm.\n

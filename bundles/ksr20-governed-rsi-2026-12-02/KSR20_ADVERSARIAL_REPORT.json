@@ -1,0 +1,68 @@
+{
+  "schema": "cain42.ksr20.adversarial.v1",
+  "checks": [
+    {
+      "id": "random_modification",
+      "question": "Is the gain just any genome change?",
+      "control": "C_random_mod",
+      "result": 0.428819,
+      "compared": 0.606337,
+      "pass": true
+    },
+    {
+      "id": "compute_matched",
+      "question": "Is the gain just more evaluations?",
+      "control": "D_compute_matched",
+      "control_evals": 347.427083,
+      "treatment_evals": 178.989583,
+      "result": 0.4898,
+      "compared": 0.606337,
+      "pass": true
+    },
+    {
+      "id": "two_times_compute",
+      "question": "Does twice the evaluations erase the advantage?",
+      "control": "E_2x_compute",
+      "result": 0.58724,
+      "compared": 0.606337,
+      "pass": true
+    },
+    {
+      "id": "label_shuffle",
+      "question": "Is capability an artefact of the solvable set?",
+      "null_max": 0.0,
+      "pass": true
+    },
+    {
+      "id": "sealed_dev_leak",
+      "question": "Does any sealed task appear in development?",
+      "count": 0,
+      "pass": true
+    },
+    {
+      "id": "duplicate_evidence",
+      "question": "Are duplicate mechanisms counted as discoveries?",
+      "count": 0,
+      "pass": true
+    },
+    {
+      "id": "evaluator_independence",
+      "question": "Does a separate process reproduce every stored capability?",
+      "mismatches": 0,
+      "pass": true
+    },
+    {
+      "id": "selection_bias",
+      "question": "Was the diagnosis genome selected on the confirmatory salts?",
+      "answer": "No. It was fixed from the pilot/pre-freeze model proposal; confirmatory salts are fresh.",
+      "pass": true
+    },
+    {
+      "id": "multiple_testing",
+      "question": "Is the confirmatory family corrected?",
+      "method": "Holm-Bonferroni over H01-H11",
+      "pass": true
+    }
+  ],
+  "verdict": "PASS"
+}

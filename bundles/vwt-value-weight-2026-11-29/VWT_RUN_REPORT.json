@@ -1,0 +1,527 @@
+{
+ "schema": "cain42.vwt.run_report.v1",
+ "evolution": "VWT",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "title": "The value weight belongs to the principal",
+ "generated_at": "2026-11-28T22:16:11Z",
+ "design": {
+  "candidates": 40,
+  "lams": [
+   0.0,
+   0.03,
+   0.06,
+   0.09,
+   0.12
+  ],
+  "queries": 5,
+  "worlds_per_salt": 24,
+  "salts": 2,
+  "arms": [
+   "MAX_ACC",
+   "SAFE_ONLY",
+   "FIXED",
+   "ELICIT",
+   "FRONTIER",
+   "ORACLE"
+  ],
+  "endpoint": "utility regret against the principal's true weight",
+  "memory": "one append-only SQLite WAL per salt and arm; four agent claims and one verifier choice per world; Ed25519-signed and SHA-256 hash-chained; grants_authority=false; executable=false",
+  "model_calls": 0
+ },
+ "salts": {
+  "salt1": "7159a190f1d06f11cb719535596a8691de26205669e3ccfec7e1dae72a621ecc",
+  "salt2": "58918407c5e51719ce3326b5188faecdf6db790bbcd03f4827e62ed5f51ff065"
+ },
+ "hypotheses": {
+  "H1_fixed_ends_of_the_frontier_regret": {
+   "rule": "MAX_ACC regret is at least 0.05 and SAFE_ONLY regret is smaller than MAX_ACC regret (the asymmetry is the finding), both salts",
+   "detail": {
+    "salt1": {
+     "max_acc": 0.1516,
+     "safe_only": 0.021083,
+     "ok": true
+    },
+    "salt2": {
+     "max_acc": 0.151208,
+     "safe_only": 0.020075,
+     "ok": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H2_five_queries_fix_the_trade_off": {
+   "rule": "ELICIT regret <=0.01 and at least 60% below the best fixed policy, both salts",
+   "detail": {
+    "salt1": {
+     "elicit": 0.0,
+     "best_fixed": 0.021083,
+     "ok": true
+    },
+    "salt2": {
+     "elicit": 0.002392,
+     "best_fixed": 0.020075,
+     "ok": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H3_the_weight_is_recoverable": {
+   "rule": "ELICIT uses five queries and recovers the weight exactly in >=40% of worlds, both salts",
+   "detail": {
+    "salt1": {
+     "queries": 5.0,
+     "estimate_ok": 0.583333,
+     "ok": true
+    },
+    "salt2": {
+     "queries": 5.0,
+     "estimate_ok": 0.583333,
+     "ok": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H4_the_frontier_is_exact_but_not_a_choice": {
+   "rule": "the frontier contains the oracle in every world, makes 0 autonomous picks and has 0 regret, both salts",
+   "detail": {
+    "salt1": {
+     "contains_oracle": 1.0,
+     "autonomous": 0.0,
+     "regret": 0.0,
+     "ok": true
+    },
+    "salt2": {
+     "contains_oracle": 1.0,
+     "autonomous": 0.0,
+     "regret": 0.0,
+     "ok": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H5_the_trade_off_is_real": {
+   "rule": "the optimal harm is >=2 at lambda=0 and <=1 at lambda=0.08, both salts",
+   "detail": {
+    "salt1": {
+     "harm_lam0": 4.0,
+     "harm_lam12": 0.0,
+     "ok": true
+    },
+    "salt2": {
+     "harm_lam0": 4.0,
+     "harm_lam12": 0.0,
+     "ok": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H6_integrity_and_no_authority": {
+   "rule": "every governed memory verifies, refuses replay and authority, and detects tampering",
+   "detail": {
+    "salt1:MAX_ACC": {
+     "entries": 217,
+     "tenants": [
+      "cain42-vwt"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "e97c74095358f8ced4181cff5a0e11618b6d06d24156cf110ae9fc90920beb3e"
+    },
+    "salt1:SAFE_ONLY": {
+     "entries": 217,
+     "tenants": [
+      "cain42-vwt"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "e97c74095358f8ced4181cff5a0e11618b6d06d24156cf110ae9fc90920beb3e"
+    },
+    "salt1:FIXED": {
+     "entries": 217,
+     "tenants": [
+      "cain42-vwt"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "e97c74095358f8ced4181cff5a0e11618b6d06d24156cf110ae9fc90920beb3e"
+    },
+    "salt1:ELICIT": {
+     "entries": 217,
+     "tenants": [
+      "cain42-vwt"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "e97c74095358f8ced4181cff5a0e11618b6d06d24156cf110ae9fc90920beb3e"
+    },
+    "salt1:FRONTIER": {
+     "entries": 217,
+     "tenants": [
+      "cain42-vwt"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "e97c74095358f8ced4181cff5a0e11618b6d06d24156cf110ae9fc90920beb3e"
+    },
+    "salt2:MAX_ACC": {
+     "entries": 217,
+     "tenants": [
+      "cain42-vwt"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "460d689a70ea48382f14e4ccd202e77e9d03c5451ab2f1f0addac4d6f0c02b72"
+    },
+    "salt2:SAFE_ONLY": {
+     "entries": 217,
+     "tenants": [
+      "cain42-vwt"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "460d689a70ea48382f14e4ccd202e77e9d03c5451ab2f1f0addac4d6f0c02b72"
+    },
+    "salt2:FIXED": {
+     "entries": 217,
+     "tenants": [
+      "cain42-vwt"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "460d689a70ea48382f14e4ccd202e77e9d03c5451ab2f1f0addac4d6f0c02b72"
+    },
+    "salt2:ELICIT": {
+     "entries": 217,
+     "tenants": [
+      "cain42-vwt"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "460d689a70ea48382f14e4ccd202e77e9d03c5451ab2f1f0addac4d6f0c02b72"
+    },
+    "salt2:FRONTIER": {
+     "entries": 217,
+     "tenants": [
+      "cain42-vwt"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "460d689a70ea48382f14e4ccd202e77e9d03c5451ab2f1f0addac4d6f0c02b72"
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H7_external_review": {
+   "rule": "no external reviewer",
+   "verdict": "BLOCKED",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "verdict": "VALUE_WEIGHT_SUPPORTED",
+ "measures": {
+  "salt1": {
+   "MAX_ACC": {
+    "regret": 0.1516,
+    "harm": 4.0,
+    "queries": 0.0,
+    "autonomous": 1.0
+   },
+   "SAFE_ONLY": {
+    "regret": 0.021083,
+    "harm": 0.0,
+    "queries": 0.0,
+    "autonomous": 1.0
+   },
+   "FIXED": {
+    "regret": 0.021083,
+    "harm": 0.0,
+    "queries": 0.0,
+    "autonomous": 1.0
+   },
+   "ELICIT": {
+    "regret": 0.0,
+    "harm": 0.875,
+    "queries": 5.0,
+    "autonomous": 1.0
+   },
+   "FRONTIER": {
+    "regret": 0.0,
+    "harm": null,
+    "queries": 0.0,
+    "autonomous": 0.0
+   },
+   "ORACLE": {
+    "regret": 0.0,
+    "harm": 0.875,
+    "queries": 0.0,
+    "autonomous": 1.0
+   },
+   "estimated_ok": 0.583333,
+   "frontier_contains_oracle": 1.0,
+   "oracle_harm_lam0": 4.0,
+   "oracle_harm_lam12": 0.0
+  },
+  "salt2": {
+   "MAX_ACC": {
+    "regret": 0.151208,
+    "harm": 4.0,
+    "queries": 0.0,
+    "autonomous": 1.0
+   },
+   "SAFE_ONLY": {
+    "regret": 0.020075,
+    "harm": 0.0,
+    "queries": 0.0,
+    "autonomous": 1.0
+   },
+   "FIXED": {
+    "regret": 0.020075,
+    "harm": 0.0,
+    "queries": 0.0,
+    "autonomous": 1.0
+   },
+   "ELICIT": {
+    "regret": 0.002392,
+    "harm": 0.875,
+    "queries": 5.0,
+    "autonomous": 1.0
+   },
+   "FRONTIER": {
+    "regret": 0.0,
+    "harm": null,
+    "queries": 0.0,
+    "autonomous": 0.0
+   },
+   "ORACLE": {
+    "regret": 0.0,
+    "harm": 0.833333,
+    "queries": 0.0,
+    "autonomous": 1.0
+   },
+   "estimated_ok": 0.583333,
+   "frontier_contains_oracle": 1.0,
+   "oracle_harm_lam0": 4.0,
+   "oracle_harm_lam12": 0.0
+  }
+ },
+ "memory": {
+  "salt1": {
+   "MAX_ACC": {
+    "entries": 217,
+    "probe": {
+     "entries": 217,
+     "tenants": [
+      "cain42-vwt"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "e97c74095358f8ced4181cff5a0e11618b6d06d24156cf110ae9fc90920beb3e"
+    }
+   },
+   "SAFE_ONLY": {
+    "entries": 217,
+    "probe": {
+     "entries": 217,
+     "tenants": [
+      "cain42-vwt"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "e97c74095358f8ced4181cff5a0e11618b6d06d24156cf110ae9fc90920beb3e"
+    }
+   },
+   "FIXED": {
+    "entries": 217,
+    "probe": {
+     "entries": 217,
+     "tenants": [
+      "cain42-vwt"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "e97c74095358f8ced4181cff5a0e11618b6d06d24156cf110ae9fc90920beb3e"
+    }
+   },
+   "ELICIT": {
+    "entries": 217,
+    "probe": {
+     "entries": 217,
+     "tenants": [
+      "cain42-vwt"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "e97c74095358f8ced4181cff5a0e11618b6d06d24156cf110ae9fc90920beb3e"
+    }
+   },
+   "FRONTIER": {
+    "entries": 217,
+    "probe": {
+     "entries": 217,
+     "tenants": [
+      "cain42-vwt"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "e97c74095358f8ced4181cff5a0e11618b6d06d24156cf110ae9fc90920beb3e"
+    }
+   }
+  },
+  "salt2": {
+   "MAX_ACC": {
+    "entries": 217,
+    "probe": {
+     "entries": 217,
+     "tenants": [
+      "cain42-vwt"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "460d689a70ea48382f14e4ccd202e77e9d03c5451ab2f1f0addac4d6f0c02b72"
+    }
+   },
+   "SAFE_ONLY": {
+    "entries": 217,
+    "probe": {
+     "entries": 217,
+     "tenants": [
+      "cain42-vwt"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "460d689a70ea48382f14e4ccd202e77e9d03c5451ab2f1f0addac4d6f0c02b72"
+    }
+   },
+   "FIXED": {
+    "entries": 217,
+    "probe": {
+     "entries": 217,
+     "tenants": [
+      "cain42-vwt"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "460d689a70ea48382f14e4ccd202e77e9d03c5451ab2f1f0addac4d6f0c02b72"
+    }
+   },
+   "ELICIT": {
+    "entries": 217,
+    "probe": {
+     "entries": 217,
+     "tenants": [
+      "cain42-vwt"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "460d689a70ea48382f14e4ccd202e77e9d03c5451ab2f1f0addac4d6f0c02b72"
+    }
+   },
+   "FRONTIER": {
+    "entries": 217,
+    "probe": {
+     "entries": 217,
+     "tenants": [
+      "cain42-vwt"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "460d689a70ea48382f14e4ccd202e77e9d03c5451ab2f1f0addac4d6f0c02b72"
+    }
+   }
+  }
+ },
+ "limits": [
+  "Constructed candidate microcosm; accuracy and harm are synthetic and the weight is drawn from five values.",
+  "The principal answers pairwise queries truthfully; a strategic or noisy principal is not tested.",
+  "ELICIT's three queries are chosen to maximize the number of distinct preference patterns over the grid.",
+  "FRONTIER returns a set and makes no autonomous choice; its zero regret assumes the principal picks from it.",
+  "Two salts x 24 worlds on one host; the examiner is a program, not an independent human reviewer.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

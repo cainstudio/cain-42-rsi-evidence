@@ -1,0 +1,104 @@
+{
+ "api_usd": 0.0,
+ "arms": {
+  "discovered": "UCB1 over the library, seeded on the supplied gate; reward = net verified yield; 10% of every campaign budget reserved for the re-measurement",
+  "frozen": "pre-repair gate: promote iff est - Z*se > SESOI",
+  "oracle": "the gate with the best true net yield each generation (evaluator-side upper bound)",
+  "paired": "generation 1 spends the whole budget on a paired pilot of four gates on one world, then exploits the winner",
+  "random": "one gate drawn uniformly from the declared library each generation",
+  "supplied": "LEV-E1 materiality guard: est >= SESOI and est - Z*se > 0"
+ },
+ "created_at": "2026-12-01T14:30:43Z",
+ "design": {
+  "K": 40,
+  "arms": [
+   "frozen",
+   "supplied",
+   "random",
+   "discovered",
+   "paired",
+   "oracle"
+  ],
+  "delta": 0.1,
+  "discovered_reserve_fraction": 0.1,
+  "evaluations_per_generation": 4800,
+  "fresh_rows": 60,
+  "generations": 6,
+  "lineages_per_salt": 12,
+  "regimes": [
+   "contrast",
+   "common"
+  ],
+  "salts": 2,
+  "supplied_gate": "m100",
+  "true_components": 3
+ },
+ "engine_files": {
+  "cain/csp/run.py": "b5a1d9df314a2af66b6a2c8ce637f4523cffadcf66cd71e9fbecd41a9f96b203",
+  "cain/ctd/run.py": "3418d7b262f040b5f461b811fd6cba8db993bc46d1d07329436708940aa4e372",
+  "cain/dg7/run.py": "9fd5dcdfad03db3b5ee2baca1c1008db1fdb5d4eab0ad9a900d0430de0c20bf7",
+  "cain/level_e_replication/run.py": "4a84bf97554fa54180ba3968621051a8de44b6f93c5434869cf00af2cce067c6",
+  "cain/mgt/run.py": "07a29b0918e1fcef370a80962787e28008a80a3cb19372ff78e447775a8863c0",
+  "cain/sia6/run.py": "614104f61e4bd243d88090ae5a33a5aac8d9b747cf15b7bc8179d56316de1c87"
+ },
+ "external_review": "NOT_OBTAINED",
+ "gate_library": {
+  "level": "est > 0 (not a materiality gate)",
+  "m100": "est >= 0.10 and est - Z*se > 0 (supplied)",
+  "m125": "est >= 0.125 and est - Z*se > 0",
+  "m150": "est >= 0.15 and est - Z*se > 0",
+  "n12": "m100 with n >= 12",
+  "n24": "m100 with n >= 24",
+  "old": "est - Z*se > SESOI",
+  "raw": "m100 with the raw standard error"
+ },
+ "hypotheses": {
+  "H1_repair_replicates": "SUPPLIED - FROZEN >= 3.0 true components (paired, CONFIRMED)",
+  "H2_discovery_matches_supplied": "DISCOVERED - SUPPLIED >= -0.5 (non-inferiority)",
+  "H3_discovery_beats_supplied": "DISCOVERED - SUPPLIED >= +0.5",
+  "H4_repair_beats_random": "SUPPLIED - RANDOM >= 1.0",
+  "H5_compounding": "SUPPLIED generation 6 net-true >= generation 1 net-true + 0.5",
+  "H6_downstream": "pair-capable generations (>=2 true inherited): SUPPLIED >= FROZEN + 0.20",
+  "H7_oracle_headroom": "ORACLE - SUPPLIED >= 2.0",
+  "H8_paired_discovery": "PAIRED - SUPPLIED >= -0.5"
+ },
+ "independent_unit": "one lineage (a sequence of six generations on fresh worlds)",
+ "model_calls": 0,
+ "pilot_note": "pilot salts were non-sealed and used only to size the sealed run; the pilot already showed the supplied gate at the oracle ceiling and both discovery arms below it",
+ "power": {
+  "H1": {
+   "pilot_mean": 6.5,
+   "pilot_n": 8,
+   "pilot_sd": 2.2038926600773587,
+   "planned_mde80": 1.260343,
+   "planned_n_pairs": 24,
+   "required_n_for_80pct": 39,
+   "sesoi": 1.0
+  },
+  "H2": {
+   "pilot_mean": -2.25,
+   "pilot_n": 8,
+   "pilot_sd": 3.2841611235921855,
+   "planned_mde80": 1.878117,
+   "planned_n_pairs": 24,
+   "required_n_for_80pct": 85,
+   "sesoi": 1.0
+  }
+ },
+ "prereg_sha256": "b7a9efd7ebf22dfe068a2c37593f9e7bc792c1ca5725d6ea38cba59f44eb125b",
+ "primary_endpoint": "cumulative number of TRUE components inherited over six generations (0-18), scored by the evaluator's true vector; the 60-row re-measurement is the organism's own observable proxy and is used only by the DISCOVERED arm",
+ "question": "Does the LEV-E1 materiality-gate repair sustain component inheritance across six generations and twelve independent lineages at a matched per-generation budget, and can the organism discover that repair from its own confirmed outcomes rather than inheriting it from the experimenter?",
+ "salt_commitment": "d730e75a2abb53ae741b4cc14d4bd5b3f44eb0eec8a69083a887cfa892a769cd",
+ "schema": "cain42.ler1.preregistration.v1",
+ "sesoi": 1.0,
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+ "study": "LER-1",
+ "title": "Level-E replication and repair discovery: six generations, twelve lineages, two committed salts",
+ "verdict_rule": {
+  "LEVEL_E_DISCOVERY_AND_REPAIR_SUPPORTED": "replication AND discovery (H3 on both salts)",
+  "LEVEL_E_REPLICATION_NOT_SUPPORTED": "replication fails",
+  "REPAIR_SUSTAINS_DISCOVERY_FAILS": "replication only",
+  "REPAIR_SUSTAINS_DISCOVERY_MATCHES": "replication AND non-inferiority (H2 on both salts)",
+  "note": "Level E stays NOT ESTABLISHED unless the improved process was discovered AND produced the better successors; a supplied repair is not RSI."
+ }
+}

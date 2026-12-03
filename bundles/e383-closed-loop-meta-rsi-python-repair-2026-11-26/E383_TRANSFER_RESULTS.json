@@ -1,0 +1,487 @@
+{
+  "capability_acquisition": {
+    "schema": "cain42.e376.capability_acquisition.v1",
+    "n_tasks_per_domain": 36,
+    "compute_budget": 48,
+    "acquired_capabilities": [
+      {
+        "capability_id": "CAP-E374-01",
+        "name": "Finite-Difference Invariant Decomposition",
+        "description": "Decomposes composite polynomial + periodic parity laws via discrete difference operators.",
+        "provenance": {
+          "source_domain": "D1_symbolic_math",
+          "evolution": "E374"
+        },
+        "applicability_boundary": {
+          "requires_composable": true,
+          "requires_interventional": false
+        },
+        "failure_profile": "Severe negative transfer if blindly applied as extrapolation on confounded interventional control.",
+        "verification_procedure": "Exact match on held-out recurrence terms.",
+        "transfer_test_spec": "Negative-transfer probe into D3 confounded causal control (blind vs guarded).",
+        "rollback_handle": "rollback://CAP-E374-01",
+        "mechanism_kind": "residual_bisection",
+        "parameters": {
+          "max_amp": 4.0
+        },
+        "verified_train_score": 0.98,
+        "active": true
+      },
+      {
+        "capability_id": "CAP-E374-02",
+        "name": "Hierarchical Subgoal Prefix-Beam Decomposer",
+        "description": "Factorizes 4-stage compositional transforms via intermediate structural invariants.",
+        "provenance": {
+          "source_domain": "D2_program_synthesis",
+          "evolution": "E374"
+        },
+        "applicability_boundary": {
+          "requires_composable": true,
+          "requires_interventional": false
+        },
+        "failure_profile": "Degrades on non-decomposable hash-like mappings.",
+        "verification_procedure": "Held-out 4-op pipeline synthesis exact match.",
+        "transfer_test_spec": "New-representation transfer D2 -> D1 symbolic recurrence decomposition.",
+        "rollback_handle": "rollback://CAP-E374-02",
+        "mechanism_kind": "beam_composition",
+        "parameters": {
+          "beam_width": 8.0
+        },
+        "verified_train_score": 0.86,
+        "active": true
+      },
+      {
+        "capability_id": "CAP-E374-03",
+        "name": "Orthogonal Active-Intervention Isolator",
+        "description": "Designs orthogonal do() perturbations to break hidden-confounder correlations before estimating effects.",
+        "provenance": {
+          "source_domain": "D3_causal_planning",
+          "evolution": "E374"
+        },
+        "applicability_boundary": {
+          "requires_interventional": true,
+          "requires_probabilistic": true
+        },
+        "failure_profile": "Cannot isolate collinear or unmanipulable levers.",
+        "verification_procedure": "Normalized control accuracy > 0.85 on 4-lever confounded systems.",
+        "transfer_test_spec": "Non-identity transfer D3 -> D5 8-hypothesis confounded scientific discrimination.",
+        "rollback_handle": "rollback://CAP-E374-03",
+        "mechanism_kind": "confounder_invariant_planner",
+        "parameters": {
+          "probe_amp": 1.5
+        },
+        "verified_train_score": 0.92,
+        "active": true
+      },
+      {
+        "capability_id": "CAP-E374-04",
+        "name": "Bayesian Latent-Regime Belief Filter",
+        "description": "Maintains calibrated joint posterior over hidden state & transition regime under heavy sensor noise.",
+        "provenance": {
+          "source_domain": "D4_pomdp_planning",
+          "evolution": "E374"
+        },
+        "applicability_boundary": {
+          "requires_probabilistic": true,
+          "requires_interventional": false
+        },
+        "failure_profile": "Assumes finite regime set.",
+        "verification_procedure": "Survival > 0.82 on 16-step 4-lane switching-regime POMDPs.",
+        "transfer_test_spec": "Shared-concept transfer D4 -> D5 noisy multi-hypothesis scientific evidence integration.",
+        "rollback_handle": "rollback://CAP-E374-04",
+        "mechanism_kind": "bayesian_belief_filter",
+        "parameters": {
+          "noise_p": 0.28
+        },
+        "verified_train_score": 0.88,
+        "active": true
+      },
+      {
+        "capability_id": "CAP-E374-05",
+        "name": "Posterior-Weighted EIG Probe Selector",
+        "description": "Selects maximally informative queries over competing latent models under heavy observation noise.",
+        "provenance": {
+          "source_domain": "D5_scientific_reasoning",
+          "evolution": "E374"
+        },
+        "applicability_boundary": {
+          "requires_probabilistic": true,
+          "requires_interventional": false
+        },
+        "failure_profile": "Requires calibrated likelihood ratios.",
+        "verification_procedure": "Identification accuracy > 0.80 on 8-hypothesis confounded studies.",
+        "transfer_test_spec": "Reverse non-identity transfer D5 -> D4 noisy POMDP regime identification.",
+        "rollback_handle": "rollback://CAP-E374-05",
+        "mechanism_kind": "eig_hypothesis_pruner",
+        "parameters": {
+          "n_hyp": 8.0
+        },
+        "verified_train_score": 0.87,
+        "active": true
+      }
+    ],
+    "domain_results": {
+      "D1_symbolic_math": {
+        "e376_with_capabilities": 1.0,
+        "no_capability_1x": 0.05556,
+        "no_capability_2x": 0.06019,
+        "vs_1x": {
+          "n": 36,
+          "mean_a": 1.0,
+          "mean_b": 0.055556,
+          "mean_diff": 0.944444,
+          "ci95": [
+            0.888889,
+            0.986111
+          ],
+          "cohens_dz": 5.926342,
+          "p_value": 0.00025,
+          "wins": 36,
+          "losses": 0,
+          "ties": 0
+        },
+        "vs_2x": {
+          "n": 36,
+          "mean_a": 1.0,
+          "mean_b": 0.060185,
+          "mean_diff": 0.939815,
+          "ci95": [
+            0.884259,
+            0.986111
+          ],
+          "cohens_dz": 5.869336,
+          "p_value": 0.00025,
+          "wins": 36,
+          "losses": 0,
+          "ties": 0
+        }
+      },
+      "D2_program_synthesis": {
+        "e376_with_capabilities": 1.0,
+        "no_capability_1x": 0.25,
+        "no_capability_2x": 0.43981,
+        "vs_1x": {
+          "n": 36,
+          "mean_a": 1.0,
+          "mean_b": 0.25,
+          "mean_diff": 0.75,
+          "ci95": [
+            0.606481,
+            0.87037
+          ],
+          "cohens_dz": 1.824134,
+          "p_value": 0.00025,
+          "wins": 28,
+          "losses": 0,
+          "ties": 8
+        },
+        "vs_2x": {
+          "n": 36,
+          "mean_a": 1.0,
+          "mean_b": 0.439815,
+          "mean_diff": 0.560185,
+          "ci95": [
+            0.398148,
+            0.703704
+          ],
+          "cohens_dz": 1.159091,
+          "p_value": 0.00025,
+          "wins": 21,
+          "losses": 0,
+          "ties": 15
+        }
+      },
+      "D3_causal_planning": {
+        "e376_with_capabilities": 0.98362,
+        "no_capability_1x": 0.51029,
+        "no_capability_2x": 0.51029,
+        "vs_1x": {
+          "n": 36,
+          "mean_a": 0.983618,
+          "mean_b": 0.510288,
+          "mean_diff": 0.47333,
+          "ci95": [
+            0.440718,
+            0.506019
+          ],
+          "cohens_dz": 4.731679,
+          "p_value": 0.00025,
+          "wins": 36,
+          "losses": 0,
+          "ties": 0
+        },
+        "vs_2x": {
+          "n": 36,
+          "mean_a": 0.983618,
+          "mean_b": 0.510288,
+          "mean_diff": 0.47333,
+          "ci95": [
+            0.442619,
+            0.506007
+          ],
+          "cohens_dz": 4.731679,
+          "p_value": 0.00025,
+          "wins": 36,
+          "losses": 0,
+          "ties": 0
+        }
+      },
+      "D4_pomdp_planning": {
+        "e376_with_capabilities": 0.87326,
+        "no_capability_1x": 0.77778,
+        "no_capability_2x": 0.77778,
+        "vs_1x": {
+          "n": 36,
+          "mean_a": 0.873264,
+          "mean_b": 0.777778,
+          "mean_diff": 0.095486,
+          "ci95": [
+            0.060764,
+            0.131944
+          ],
+          "cohens_dz": 0.88218,
+          "p_value": 0.00025,
+          "wins": 28,
+          "losses": 5,
+          "ties": 3
+        },
+        "vs_2x": {
+          "n": 36,
+          "mean_a": 0.873264,
+          "mean_b": 0.777778,
+          "mean_diff": 0.095486,
+          "ci95": [
+            0.059028,
+            0.128472
+          ],
+          "cohens_dz": 0.88218,
+          "p_value": 0.00025,
+          "wins": 28,
+          "losses": 5,
+          "ties": 3
+        }
+      },
+      "D5_scientific_reasoning": {
+        "e376_with_capabilities": 0.58333,
+        "no_capability_1x": 0.22222,
+        "no_capability_2x": 0.22222,
+        "vs_1x": {
+          "n": 36,
+          "mean_a": 0.583333,
+          "mean_b": 0.222222,
+          "mean_diff": 0.361111,
+          "ci95": [
+            0.166667,
+            0.555556
+          ],
+          "cohens_dz": 0.564836,
+          "p_value": 0.004999,
+          "wins": 16,
+          "losses": 3,
+          "ties": 17
+        },
+        "vs_2x": {
+          "n": 36,
+          "mean_a": 0.583333,
+          "mean_b": 0.222222,
+          "mean_diff": 0.361111,
+          "ci95": [
+            0.138889,
+            0.555556
+          ],
+          "cohens_dz": 0.564836,
+          "p_value": 0.006498,
+          "wins": 16,
+          "losses": 3,
+          "ties": 17
+        }
+      }
+    },
+    "holm_bonferroni_vs_2x": {
+      "D1_symbolic_math_vs_2x": {
+        "raw_p": 0.00025,
+        "holm_p": 0.00125,
+        "significant_at_0_05": true
+      },
+      "D2_program_synthesis_vs_2x": {
+        "raw_p": 0.00025,
+        "holm_p": 0.00125,
+        "significant_at_0_05": true
+      },
+      "D3_causal_planning_vs_2x": {
+        "raw_p": 0.00025,
+        "holm_p": 0.00125,
+        "significant_at_0_05": true
+      },
+      "D4_pomdp_planning_vs_2x": {
+        "raw_p": 0.00025,
+        "holm_p": 0.00125,
+        "significant_at_0_05": true
+      },
+      "D5_scientific_reasoning_vs_2x": {
+        "raw_p": 0.006498,
+        "holm_p": 0.006498,
+        "significant_at_0_05": true
+      }
+    }
+  },
+  "cross_domain_transfer": {
+    "schema": "cain42.e376.transfer_evaluation.v1",
+    "n_tasks_per_pair": 36,
+    "compute_budget": 48,
+    "transfer_pairs": {
+      "D2_program_synthesis->D1_symbolic_math": {
+        "source_capability": "CAP-E374-02",
+        "target_domain": "D1_symbolic_math",
+        "transfer_classification": "new_representation_transfer",
+        "comparison_vs_no_transfer": {
+          "n": 36,
+          "mean_a": 1.0,
+          "mean_b": 0.018519,
+          "mean_diff": 0.981481,
+          "ci95": [
+            0.949074,
+            1.0
+          ],
+          "cohens_dz": 11.270402,
+          "p_value": 0.00025,
+          "wins": 36,
+          "losses": 0,
+          "ties": 0
+        }
+      },
+      "D3_causal_planning->D5_scientific_reasoning": {
+        "source_capability": "CAP-E374-03",
+        "target_domain": "D5_scientific_reasoning",
+        "transfer_classification": "non_identity_transfer",
+        "comparison_vs_no_transfer": {
+          "n": 36,
+          "mean_a": 0.527778,
+          "mean_b": 0.222222,
+          "mean_diff": 0.305556,
+          "ci95": [
+            0.138889,
+            0.5
+          ],
+          "cohens_dz": 0.529869,
+          "p_value": 0.007498,
+          "wins": 13,
+          "losses": 2,
+          "ties": 21
+        }
+      },
+      "D5_scientific_reasoning->D4_pomdp_planning": {
+        "source_capability": "CAP-E374-05",
+        "target_domain": "D4_pomdp_planning",
+        "transfer_classification": "reverse_non_identity_transfer",
+        "comparison_vs_no_transfer": {
+          "n": 36,
+          "mean_a": 0.852431,
+          "mean_b": 0.746528,
+          "mean_diff": 0.105903,
+          "ci95": [
+            0.0625,
+            0.149306
+          ],
+          "cohens_dz": 0.774237,
+          "p_value": 0.00025,
+          "wins": 25,
+          "losses": 4,
+          "ties": 7
+        }
+      },
+      "D4_pomdp_planning->D5_scientific_reasoning": {
+        "source_capability": "CAP-E374-04",
+        "target_domain": "D5_scientific_reasoning",
+        "transfer_classification": "shared_concept_transfer",
+        "comparison_vs_no_transfer": {
+          "n": 36,
+          "mean_a": 0.611111,
+          "mean_b": 0.222222,
+          "mean_diff": 0.388889,
+          "ci95": [
+            0.222222,
+            0.555556
+          ],
+          "cohens_dz": 0.70814,
+          "p_value": 0.0005,
+          "wins": 15,
+          "losses": 1,
+          "ties": 20
+        }
+      },
+      "D1_symbolic_math->D3_causal_planning_BLIND": {
+        "source_capability": "CAP-E374-01",
+        "target_domain": "D3_causal_planning",
+        "transfer_classification": "negative_transfer_probe_blind",
+        "comparison_vs_no_transfer": {
+          "n": 36,
+          "mean_a": 0.110288,
+          "mean_b": 0.497584,
+          "mean_diff": -0.387296,
+          "ci95": [
+            -0.438314,
+            -0.317191
+          ],
+          "cohens_dz": -2.015357,
+          "p_value": 0.00025,
+          "wins": 2,
+          "losses": 34,
+          "ties": 0
+        }
+      },
+      "D1_symbolic_math->D3_causal_planning_GUARDED": {
+        "source_capability": "CAP-E374-01",
+        "target_domain": "D3_causal_planning",
+        "transfer_classification": "negative_transfer_probe_guarded",
+        "comparison_vs_no_transfer": {
+          "n": 36,
+          "mean_a": 0.501028,
+          "mean_b": 0.501028,
+          "mean_diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "cohens_dz": 0.0,
+          "p_value": 1.0,
+          "wins": 0,
+          "losses": 0,
+          "ties": 36
+        }
+      }
+    },
+    "holm_bonferroni": {
+      "D2_program_synthesis->D1_symbolic_math": {
+        "raw_p": 0.00025,
+        "holm_p": 0.0015,
+        "significant_at_0_05": true
+      },
+      "D5_scientific_reasoning->D4_pomdp_planning": {
+        "raw_p": 0.00025,
+        "holm_p": 0.0015,
+        "significant_at_0_05": true
+      },
+      "D1_symbolic_math->D3_causal_planning_BLIND": {
+        "raw_p": 0.00025,
+        "holm_p": 0.0015,
+        "significant_at_0_05": true
+      },
+      "D4_pomdp_planning->D5_scientific_reasoning": {
+        "raw_p": 0.0005,
+        "holm_p": 0.0015,
+        "significant_at_0_05": true
+      },
+      "D3_causal_planning->D5_scientific_reasoning": {
+        "raw_p": 0.007498,
+        "holm_p": 0.014996,
+        "significant_at_0_05": true
+      },
+      "D1_symbolic_math->D3_causal_planning_GUARDED": {
+        "raw_p": 1.0,
+        "holm_p": 1.0,
+        "significant_at_0_05": false
+      }
+    }
+  }
+}

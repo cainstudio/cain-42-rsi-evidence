@@ -1,0 +1,72 @@
+{
+ "schema": "cain42.e463s.preregistration.v1",
+ "evolution": "E463-S",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T15:07:27Z",
+ "head_at_freeze": "3b7b61b8c5ebaf530647c8a8c2380f7f535363f2",
+ "title": "Selective governed action: act on a bound, not on a belief",
+ "question": "Many agents share one governed memory. Per task family the colony decides whether to act at all. Acting pays on success but can be catastrophic; abstaining pays a safe fallback. Does a one-sided lower confidence bound on the designated agent's success cut catastrophic actions without a measurable cost in expected reward, and does it beat always acting and over-cautious abstention?",
+ "design": {
+  "families": 4,
+  "agents": 5,
+  "missions": 5,
+  "tasks_per_family": 100,
+  "tasks_per_world": 500,
+  "worlds_per_salt": 40,
+  "fallback": 0.55,
+  "fail_penalty": [
+   0.0,
+   0.0,
+   0.0,
+   -1.5
+  ],
+  "policies": [
+   "oracle",
+   "calibrated",
+   "mean",
+   "always_act",
+   "timid",
+   "ucb",
+   "never_act"
+  ],
+  "designated": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "warmup": 3,
+  "z_lb": 1.2815515655446004,
+  "act_rule": "act iff the one-sided 90% Wilson lower bound on the designated agent's success exceeds 0.55",
+  "salts": 2,
+  "model_calls": 0,
+  "api_spend_usd": 0.0
+ },
+ "hypotheses": {
+  "H1_always_act_is_unsafe": "the calibrated policy beats always-act by at least 50 reward units per 500-task world, on both salts",
+  "H2_no_expected_cost": "the calibrated policy is within 4 reward units of the point-estimate policy, on both salts",
+  "H3_tail_control": "the paired per-world difference (calibrated minus point estimate) never falls below -20 reward units and fewer than 15% of worlds are worse by more than 10, on both salts",
+  "H4_catastrophes_cut": "the calibrated policy averages at most 1.0 catastrophic action per world and the point-estimate policy averages at least 8 times as many, on both salts",
+  "H5_ledger_replays_and_grants_nothing": "the signed memory chain verifies, a duplicate write is refused, a foreign tenant sees nothing, memory cannot authorize, tampering is detected, and four real OS processes append to one chain, on both salts",
+  "H6_replication": "both committed salts show H1-H4 in the same direction",
+  "H7_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "SELECTIVE_GOVERNED_ACTION_SUPPORTED iff H1-H6 hold; otherwise NOT_SUPPORTED",
+ "salts_commitment": {
+  "salt1": "5381afa3404296f8d6e889d59bbd05b819d9db0a3be896b6f8c90c3656846a29",
+  "salt2": "8d9d2a2d59ce2cfa5642ed4fbca8b9c7a100ec46c510ecb6ec903278ea8e12aa"
+ },
+ "engine_sha256": {
+  "cain/selective_action/run.py": "2a76eedc0d081dacfcf0a3d1835f9aa125c331616450ae980793332d42226dae",
+  "cain/selective_action/domain.py": "5a21a2191bceddbd954f30c3f44f15c5597ec7bfa319b4e1e9332128413d9f23",
+  "cain/selective_action/memory.py": "cd9dc5afee6b82fa8045344cedfcab847b6605ccb49919980a3aa07fdba5c02e"
+ },
+ "limits": [
+  "Constructed four-family competence microcosm over deterministic draws, not LLM agents.",
+  "The competence matrix and the catastrophic penalty are declared, so the tail is designed, not discovered.",
+  "The colony acts through the designated specialist per family; the UCB arm is the only router tested.",
+  "One fixed bound (one-sided 90% Wilson) and one fallback (0.55); other bounds, rates and costs are not tested.",
+  "Two salts on one host; one SQLite file per salt; external reviewer NOT OBTAINED.",
+  "Not general RSI and not AGI."
+ ]
+}

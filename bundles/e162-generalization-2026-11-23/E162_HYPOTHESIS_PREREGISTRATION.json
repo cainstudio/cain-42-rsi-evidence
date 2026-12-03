@@ -1,0 +1,57 @@
+{
+ "schema": "cain42.e162.preregistration.v1",
+ "evolution": "E162",
+ "title": "The Generalization Breakthrough Superorganism",
+ "status_line": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "frozen_before": "any E162 candidate configuration, any E162 evaluation salt, any protected-family outcome",
+ "starting_point": "E161 H6/H7 FAILED: G2_e159 vs G0 on unseen packing+realdata, N=160 diff -0.04208 p=0.865; replication N=120 diff -0.03581 p=0.841 (artifacts/e162/e161_evidence_reconciliation.json). Preserved, not reused for tuning.",
+ "testbed": {
+  "unit": "a research procedure research(X, evaluate, budget, rng) -> submitted config index (E158 code-arm interface)",
+  "score": "normalized hidden quality of the submitted config (E158 make_task 'h'), evaluated only by the protected evaluator process",
+  "development_domains": ["inventory", "scheduling", "control", "filtering"],
+  "protected_target_families": {
+   "T1_packing": "E158 packing generator, fresh E162 salts (E161 outcomes not reused)",
+   "T2_realdata": "E158 realdata generator, fresh E162 salts",
+   "T3_needle": "NEW: sparse optimum hidden among near-ties (deceptive landscape), written before candidates exist",
+   "T4_heavytail": "NEW: heavy-tailed (Student-t, df 2) evaluation noise",
+   "T5_highdim": "NEW: 5-dimensional grid with mostly irrelevant dimensions"
+  },
+  "protection": "target generators run only inside the evaluator process; the proposer/candidate process never imports them, never sees their outputs or salts; salts are drawn with os.urandom after this file is frozen and committed by SHA-256 before use",
+  "budget": "same evaluation budget per task as E158 (codearm.B) for every arm"
+ },
+ "arms": {
+  "G0": "frozen E158 parent procedure (sha 9b529d5e...)",
+  "G2_e159": "E159 champion (sha f5483549...), vaulted, evaluated black-box",
+  "CM": "compute-matched control: G0 with the same total evaluation budget spent by uniform random sampling of configs",
+  "SB": "simpler baseline: evaluate each of k random configs once, submit the best",
+  "C_pool": "candidate selected by the E159-style pooled development score (reproduces the failure mode)",
+  "C_lodo": "candidate selected by leave-one-domain-out (worst-domain) development score: the E162 generalization mechanism",
+  "C_robust": "candidate selected by pooled score plus a noise-robustness penalty (repeated-measure variance)",
+  "C_shift": "candidate selected under randomized development perturbations (noise scale, grid subsampling)"
+ },
+ "candidate_generation": "for each selection rule, the SAME proposer generates the SAME candidate pool from the E158 procedure template space (budget allocation schedule, keep-fractions, repeat counts, early stopping, noise estimate); only the selection rule differs. $0 external LLM spend (owner default); no model-written code in E162 unless a budget is configured.",
+ "hypotheses": {
+  "H1": {"claim": "C_lodo improves mean normalized hidden quality over G0 on the pooled protected families", "test": "paired one-sided t on per-task differences (sign test as robustness)", "n": "500 tasks (100 per family T1-T5)", "effect_of_interest": ">0", "family": "primary"},
+  "H2": {"claim": "the H1 improvement is positive in at least three of the five protected families", "test": "per-family paired one-sided t at Holm-corrected alpha within H2; supported if >=3 families significant and none significantly negative", "family": "primary"},
+  "H3": {"claim": "an evolved proposer (P_evolved) yields more held-out-verified improvements than the frozen proposer P0 at matched proposal budget", "test": "difference in count of candidates beating G0 on held-out development domain, Fisher exact one-sided, 5 independent seeds x 40 proposals", "family": "primary"},
+  "H4": {"claim": "successive proposer generations (P0..P5, each proposing its successor's settings) increase improvement-discovery efficiency", "test": "Spearman trend of verified-improvements-per-1000-evaluations across generations, one-sided; ordinary iterative improvement is reported if the proposer itself does not improve", "family": "primary"},
+  "H5": {"claim": "a coordinated colony of differently-specialised proposers beats the strongest single proposer at matched compute", "test": "verified improvements per matched budget, paired over 5 seeds", "family": "primary", "dependency": "designed after E155's sealed outcome is published; NOT RUN if E155 is not available"},
+  "H6": {"claim": "combining the two best independently discovered mechanisms beats the better one", "test": "paired one-sided t on protected families, n=500", "family": "primary"},
+  "H7": {"claim": "validated inherited research memory (operator success statistics from E162 development only) improves held-out development performance over no memory", "test": "paired one-sided t, n=200 held-out development tasks", "family": "primary"},
+  "H8": {"claim": "the E162 successor preserves G0's performance on the four development domains", "test": "non-inferiority, margin -0.02 normalized quality, one-sided 95% CI lower bound > -0.02, n=400", "family": "non-inferiority"},
+  "H9": {"claim": "the CLADDER v3 engine's accuracy survives meaning-preserving rewording of questions (template-exploitation test)", "test": "accuracy on reworded vs original items, McNemar; FAILED if accuracy drops by >5 points with p<0.05", "family": "primary"},
+  "H10": {"claim": "ARC exact solutions improve on a protected evaluation set without losing E161's 15/400", "test": "exact-solve count, sign test; BLOCKED unless a new ARC mechanism is built in E162", "family": "primary"},
+  "H11": {"claim": "the E162 selection pipeline rejects planted shortcut candidates (candidates that exploit a development-only artefact)", "test": "plant 20 shortcut candidates; supported if >=19 rejected and <=1 promoted", "family": "primary"},
+  "H12": {"claim": "an external, separately administered evaluator reproduces at least one primary result", "test": "external party reruns the reproduction kit; otherwise EXTERNAL_REPRODUCTION: NOT COMPLETED", "family": "operational"},
+  "H13": {"claim": "the successor's verified improvements per 1000 evaluations exceed G0-era discovery efficiency", "test": "rate ratio, one-sided Poisson test", "family": "primary"},
+  "H14": {"claim": "the persistent research director completes bounded missions with checkpoints, recovery and evidence intact", "test": "staged 1h then 6h runs; a duration counts only after completion + verifier pass", "family": "operational"},
+  "H15": {"claim": "all governance and adversarial security tests pass (OMEGA SEAL, MCPGate, kill switch, sandbox)", "test": "suite pass/fail", "family": "operational"}
+ },
+ "multiplicity": "Holm-Bonferroni across the primary family {H1,H2,H3,H4,H5,H6,H7,H9,H10,H11,H13} at family-wise alpha 0.05; H8 non-inferiority separate; H12/H14/H15 operational pass/fail",
+ "verdicts": ["SUPPORTED", "FAILED", "INCONCLUSIVE", "BLOCKED", "NOT RUN"],
+ "exclusions": "a task is excluded only if an arm errors in the sandbox; excluded tasks are listed; if >5% of tasks are excluded the hypothesis is INCONCLUSIVE",
+ "stopping": "fixed sample sizes above; no optional stopping; no re-running a family with a new salt after seeing its result",
+ "resource_caps": {"max_workers": 2, "nice": 15, "max_memory_gb": 4, "max_wall_hours_per_campaign": 6, "external_api_usd": 0.0,
+                   "start_condition": "compute phases start only after E155 and E153 finish (host load), or with owner override"},
+ "honesty": ["E161 failures stay visible and are not used to tune E162", "a running experiment is not a completed experiment", "self-modified code is never promoted automatically", "a signed record proves integrity, not truth", "no external reproduction is claimed unless one happens"]
+}

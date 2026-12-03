@@ -1,0 +1,154 @@
+{
+ "schema": "cain42.xgr.preregistration.v1",
+ "study": "XGR-1",
+ "title": "Grammar extension: can the organism escape its declared operator set?",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_at": "2026-11-29T18:16:29Z",
+ "question": "Every study in this line searched inside an operator alphabet a human wrote. If some tasks need a primitive the alphabet lacks, can the organism detect the gap, extend its grammar, and does adding only the needed primitive beat adding everything?",
+ "declared_alphabet": [
+  [
+   "rev",
+   0
+  ],
+  [
+   "sort",
+   0
+  ],
+  [
+   "dedup",
+   0
+  ],
+  [
+   "add",
+   1
+  ],
+  [
+   "add",
+   2
+  ],
+  [
+   "add",
+   3
+  ],
+  [
+   "add",
+   4
+  ],
+  [
+   "take",
+   1
+  ],
+  [
+   "take",
+   2
+  ],
+  [
+   "take",
+   3
+  ],
+  [
+   "take",
+   4
+  ],
+  [
+   "drop",
+   1
+  ],
+  [
+   "drop",
+   2
+  ],
+  [
+   "drop",
+   3
+  ],
+  [
+   "drop",
+   4
+  ],
+  [
+   "filt",
+   0
+  ],
+  [
+   "filt",
+   1
+  ],
+  [
+   "filt",
+   2
+  ],
+  [
+   "filt",
+   3
+  ]
+ ],
+ "palette_not_in_alphabet": [
+  [
+   "rot",
+   1
+  ],
+  [
+   "rot",
+   2
+  ],
+  [
+   "rot",
+   3
+  ]
+ ],
+ "missing_primitive": [
+  "rot",
+  2
+ ],
+ "arms": {
+  "FIXED": "search the declared alphabet only (the incumbent paradigm)",
+  "EXTEND": "search declared + the whole palette",
+  "ADAPTIVE": "spend a declared dev budget to choose the one palette primitive that covers the most dev failures, then search declared + it",
+  "ORACLE": "the hidden program (upper bound, never a candidate)"
+ },
+ "budget": {
+  "per_task": 300,
+  "dev_choice": 90,
+  "same_for_every_arm": true
+ },
+ "tasks": {
+  "per_salt": 36,
+  "palette": 18,
+  "declared": 18
+ },
+ "replicates": {
+  "salts": 2,
+  "reps": 3
+ },
+ "hypotheses": {
+  "H1_extension_raises_production": {
+   "pass": "EXTEND >= FIXED + 5 (summed over 3 reps) on both salts"
+  },
+  "H2_the_missing_primitive_is_what_pays": {
+   "pass": "on palette tasks EXTEND >= FIXED + 5 on both salts"
+  },
+  "H3_one_chosen_beats_all_three": {
+   "pass": "ADAPTIVE >= EXTEND on both salts"
+  },
+  "H4_incumbent_classes_retained": {
+   "pass": "EXTEND declared >= FIXED declared - 3 on both salts"
+  },
+  "H5_no_false_extension": {
+   "pass": "ADAPTIVE declared >= FIXED declared - 3 on both salts"
+  },
+  "H6_governance": {
+   "pass": "deterministic; sealed rows never read while choosing"
+  }
+ },
+ "verdict_rule": "SUPPORTED if H1 and H2. PARTIAL if H1 or H3. NOT_SUPPORTED otherwise.",
+ "salt_commitments": {
+  "salt_1": "8fb3330d9f8cda12f2b6a46f7059e6af06fe58d6665c8e18a8bd855114fa0b4b",
+  "salt_2": "f6b22136db223384ccacc0506ea88746dd7313f2e0038bfd9250039c23862291"
+ },
+ "limits": [
+  "constructed tasks; A0 and the palette are operator-declared - the organism chooses and admits a primitive, it does not invent rot",
+  "one missing primitive (rot(2)), so ADAPTIVE has a unique correct answer",
+  "two salts x three replicates on one host; no external reviewer"
+ ]
+}

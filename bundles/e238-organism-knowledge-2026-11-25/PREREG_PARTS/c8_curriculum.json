@@ -1,0 +1,69 @@
+{
+ "schema": "cain42.e238.prereg_part.v1",
+ "owner_session": "c8",
+ "part": "PART2",
+ "track": "growing practice curriculum vs fixed practice set: does it break the greedy self-improvement ceiling found in E236?",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "engine_sha256": {
+  "cain/cain2027/e238/c8_curriculum.py": "53cc180b53efb4efe21d2266e324b72add236941f85d46db3c9f3bb5f48ef1f4",
+  "cain/cain2027/e238/c8_curriculum_run.py": "767759166bff263594d5cc9541bf1f081a0fbb5c843ffa61a796bf3350e0bdc0",
+  "cain/cain2027/e238/proposer.py": "cd87605e7091f0755c5daf7b964825c4c4dd3bc0a19da573e37de9fbd6cae6f3",
+  "cain/cain2027/e201/engine.py": "0b670bb11e732dcaab56f90b258b4b0392fbceae43448e17d9bfc2543222e18f",
+  "cain/cain2027/e203/engine.py": "84a2df13413088533e8cc75b710e765533af6ac8348a2067b3ff8f4cdfda6793",
+  "cain/cain2027/e236/transfer_run.py": "5a4e4dd5957c6d6b250bdc59d0a9d49b447533d3e6a999dd55954375fff2347f"
+ },
+ "design": {
+  "families": "A-I (incl. new G/H/I)",
+  "salts": "3 fresh sealed salts C_s1..3 + 3 fresh curriculum salts C_c1..3 (private 0600 until reveal)",
+  "sealed": "27 family-salts x 48 = 1296 sealed tasks, the SAME tasks for every arm",
+  "generations": 12,
+  "arms": {
+   "fixed": "16 dev tasks (E236 greedy)",
+   "curriculum": "+8 fresh family-concept dev tasks per generation (k 2 or 3)",
+   "random_curriculum": "+8 fresh dev tasks per generation with random primitive programs of the same lengths"
+  },
+  "exclusion_rule": "code in c8_curriculum.curriculum_tasks (hash-pinned above): a curriculum task whose program equals a sealed program is dropped; excluded counts reported per family, arm and generation; overlap after exclusion must be 0",
+  "acceptance": "accept child iff dev rate on the current dev pool rises and every G0-solved dev task stays solved",
+  "endpoint": "strict sealed solve, max_len 4, 24,000 candidates",
+  "test": "exact one-sided McNemar pooled over 1296 tasks; Holm over C1,C2,C3",
+  "budget": "0 model calls, $0"
+ },
+ "hypotheses": [
+  {
+   "id": "H-C1",
+   "statement": "curriculum final > fixed final",
+   "success_rule": "Holm p < 0.05",
+   "prediction_recorded": "null expected: on two throwaway salts the curriculum pool saturated (dev rate 1.0 by G3) and tied fixed (A 40 vs 40)"
+  },
+  {
+   "id": "H-C2",
+   "statement": "curriculum keeps improving after generation 4: final (G12) > G4",
+   "success_rule": "Holm p < 0.05"
+  },
+  {
+   "id": "H-C3",
+   "statement": "family-concept curriculum > random-program curriculum",
+   "success_rule": "Holm p < 0.05"
+  },
+  {
+   "id": "H-C4",
+   "statement": "retention: curriculum final keeps >= 95% of the sealed tasks fixed final solves (same tasks)",
+   "success_rule": "kept >= 0.95 x fixed solved (secondary)"
+  }
+ ],
+ "verdict_rule": "CURRICULUM_BREAKS_CEILING iff H-C1 and H-C2; nulls are published; no RSI claim beyond a human-designed macro-library mechanism",
+ "salt_commitments_sha256": {
+  "C_s1": "821956b12d6af54521160d63dde9ebbb93ca308ae349ef97fffa58fad40d4b46",
+  "C_s2": "dad78db4849b7d73d777c3cb03f6a77440062b293a595e92a63839d591a70be9",
+  "C_s3": "4aaa76f5e17ff73edcd644e9009886da657473418a2254398703ab6f2e1d3131",
+  "C_c1": "ada92d00b8d544587f7d847e59b6459f3c11d48bbfac2bd131dd7badadfe4ff4",
+  "C_c2": "29f04b7706971529dc0a0ce9a390bc42543c09968df08d3cb0b020e853043315",
+  "C_c3": "861d007dee27a78e9ce66a46c7d704b8e355999a7889a5d8b116db2adadd4aaa"
+ },
+ "smoke_disclosure": "engine smoke-tested on throwaway salts b'SMOKE-ONLY-curr-*' only (family A: fixed 40, curriculum 40, random 31; family B shown in the session log)",
+ "limits": [
+  "constructed string domain; same team",
+  "the curriculum generator is human-designed",
+  "no external reviewer"
+ ]
+}

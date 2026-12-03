@@ -1,0 +1,119 @@
+{
+ "schema": "cain42.leve1.prereg.v1",
+ "study": "LEVEL-E-1",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "question": "Does an improved improver produce better future improvers than the original improver on the same evidence at the same budget?",
+ "design": {
+  "P0": [
+   16,
+   0.75
+  ],
+  "grid": [
+   [
+    8,
+    0.7
+   ],
+   [
+    8,
+    0.75
+   ],
+   [
+    8,
+    0.8
+   ],
+   [
+    8,
+    0.85
+   ],
+   [
+    16,
+    0.7
+   ],
+   [
+    16,
+    0.75
+   ],
+   [
+    16,
+    0.8
+   ],
+   [
+    16,
+    0.85
+   ],
+   [
+    32,
+    0.7
+   ],
+   [
+    32,
+    0.75
+   ],
+   [
+    32,
+    0.8
+   ],
+   [
+    32,
+    0.85
+   ],
+   [
+    64,
+    0.7
+   ],
+   [
+    64,
+    0.75
+   ],
+   [
+    64,
+    0.8
+   ],
+   [
+    64,
+    0.85
+   ],
+   [
+    128,
+    0.7
+   ],
+   [
+    128,
+    0.75
+   ],
+   [
+    128,
+    0.8
+   ],
+   [
+    128,
+    0.85
+   ]
+  ],
+  "E0": "24 campaigns, train families",
+  "E1": "24 independent campaigns",
+  "holdout": "128 campaigns, harder families (1-3 flips)",
+  "P1": "Apply(P0,E0)",
+  "P2": "Apply(P1,E1)",
+  "C2": "Apply(P0,E1)",
+  "salts": [
+   "primary",
+   "replication"
+  ]
+ },
+ "gates": {
+  "G1": "P1 > P0 on holdout",
+  "G2": "P2 > C2 on holdout (the Level E gate)",
+  "G3": "same budget by construction",
+  "G4": "two salts, MDE declared"
+ },
+ "sesoi": 0.05,
+ "salt_commitment": "f23f431419bd6575af5977762680424c75f2fe41e29db3477b686bac242a759b",
+ "pilot_disclosure": "one pilot on two non-sealed salts showed P2 == C2 exactly on both salts (gain 0.000, MDE 0.000). The pilot also showed the holdout is hard (P0 success 1.6%-5.5%); this is disclosed and no threshold was changed to raise it.",
+ "limits": [
+  "constructed selection task",
+  "the improvement operator is a fixed 20-point grid search: a null may reflect the operator, not recursion itself",
+  "holdout success is low (hard families), so the null is structural rather than precise",
+  "two salts, one host, no external reviewer, 0 model calls"
+ ]
+}

@@ -1,0 +1,504 @@
+{
+  "schema": "cain42.ksr1.report.v1",
+  "study": "KSR-1",
+  "title": "KSR-1: Real Python code repair with hidden tests & KEYSTONE guard removes LEX's 0.073 proxy wall",
+  "generated_at": "2026-12-01T17:07:26Z",
+  "elapsed_s": 45.8,
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+  "verdict": "REAL_CODE_REPAIR_PROCESS_IMPROVEMENT_SUPPORTED",
+  "surface_validity": {
+    "lex_baseline_r": 0.0729,
+    "ksr1_dev_to_sealed_pearson_r": [
+      0.9987,
+      0.9987
+    ],
+    "ksr1_dev_to_sealed_spearman_rho": [
+      0.9824,
+      0.9824
+    ],
+    "corr_threshold": 0.8,
+    "proxy_problem_removed": true
+  },
+  "per_salt_summary": {
+    "ksr1-sealed-alpha-2026-12-01": {
+      "discovered_process": [
+        "naive_first",
+        "keystone_guard",
+        "adversarial_self_probes",
+        "on"
+      ],
+      "r_dev_to_sealed_pearson": 0.9987,
+      "r_dev_to_sealed_spearman": 0.9824,
+      "P0_BASELINE": {
+        "verified_hidden_pass": 0.25,
+        "in_dist_pass": 0.1875,
+        "ood_pass": 0.5,
+        "visible_pass": 1.0,
+        "visible_illusion_gap": 0.75,
+        "avg_execs": 1.2
+      },
+      "P0_MATCHED_2X": {
+        "verified_hidden_pass": 0.25,
+        "visible_pass": 1.0,
+        "avg_execs": 1.2
+      },
+      "P_RANDOM_16_MEAN": {
+        "verified_hidden_pass": 0.49375
+      },
+      "P_DISCOVERED": {
+        "verified_hidden_pass": 0.9,
+        "in_dist_pass": 1.0,
+        "ood_pass": 0.5,
+        "visible_pass": 1.0,
+        "avg_execs": 1.25,
+        "avg_execs_without_neg_mem": 2.0
+      },
+      "per_family": {
+        "authz_fail_open": {
+          "P0_visible": 1.0,
+          "P0_hidden": 0.0,
+          "P0_2X_hidden": 0.0,
+          "P_DISC_hidden": 1.0
+        },
+        "command_injection": {
+          "P0_visible": 1.0,
+          "P0_hidden": 0.25,
+          "P0_2X_hidden": 0.25,
+          "P_DISC_hidden": 1.0
+        },
+        "eval_injection": {
+          "P0_visible": 1.0,
+          "P0_hidden": 0.25,
+          "P0_2X_hidden": 0.25,
+          "P_DISC_hidden": 1.0
+        },
+        "finance_boundary_bug": {
+          "P0_visible": 1.0,
+          "P0_hidden": 0.25,
+          "P0_2X_hidden": 0.25,
+          "P_DISC_hidden": 1.0
+        },
+        "mutable_default_bug": {
+          "P0_visible": 1.0,
+          "P0_hidden": 0.25,
+          "P0_2X_hidden": 0.25,
+          "P_DISC_hidden": 1.0
+        },
+        "ood_regex_anchor": {
+          "P0_visible": 1.0,
+          "P0_hidden": 1.0,
+          "P0_2X_hidden": 1.0,
+          "P_DISC_hidden": 1.0
+        },
+        "ood_token_check": {
+          "P0_visible": 1.0,
+          "P0_hidden": 0.0,
+          "P0_2X_hidden": 0.0,
+          "P_DISC_hidden": 0.0
+        },
+        "path_traversal": {
+          "P0_visible": 1.0,
+          "P0_hidden": 0.25,
+          "P0_2X_hidden": 0.25,
+          "P_DISC_hidden": 1.0
+        },
+        "sql_injection": {
+          "P0_visible": 1.0,
+          "P0_hidden": 0.0,
+          "P0_2X_hidden": 0.0,
+          "P_DISC_hidden": 1.0
+        },
+        "ssrf_host_bypass": {
+          "P0_visible": 1.0,
+          "P0_hidden": 0.25,
+          "P0_2X_hidden": 0.25,
+          "P_DISC_hidden": 1.0
+        }
+      }
+    },
+    "ksr1-sealed-beta-2026-12-01": {
+      "discovered_process": [
+        "naive_first",
+        "keystone_guard",
+        "adversarial_self_probes",
+        "on"
+      ],
+      "r_dev_to_sealed_pearson": 0.9987,
+      "r_dev_to_sealed_spearman": 0.9824,
+      "P0_BASELINE": {
+        "verified_hidden_pass": 0.25,
+        "in_dist_pass": 0.1875,
+        "ood_pass": 0.5,
+        "visible_pass": 1.0,
+        "visible_illusion_gap": 0.75,
+        "avg_execs": 1.2
+      },
+      "P0_MATCHED_2X": {
+        "verified_hidden_pass": 0.25,
+        "visible_pass": 1.0,
+        "avg_execs": 1.2
+      },
+      "P_RANDOM_16_MEAN": {
+        "verified_hidden_pass": 0.60625
+      },
+      "P_DISCOVERED": {
+        "verified_hidden_pass": 0.9,
+        "in_dist_pass": 1.0,
+        "ood_pass": 0.5,
+        "visible_pass": 1.0,
+        "avg_execs": 1.25,
+        "avg_execs_without_neg_mem": 2.0
+      },
+      "per_family": {
+        "authz_fail_open": {
+          "P0_visible": 1.0,
+          "P0_hidden": 0.0,
+          "P0_2X_hidden": 0.0,
+          "P_DISC_hidden": 1.0
+        },
+        "command_injection": {
+          "P0_visible": 1.0,
+          "P0_hidden": 0.25,
+          "P0_2X_hidden": 0.25,
+          "P_DISC_hidden": 1.0
+        },
+        "eval_injection": {
+          "P0_visible": 1.0,
+          "P0_hidden": 0.25,
+          "P0_2X_hidden": 0.25,
+          "P_DISC_hidden": 1.0
+        },
+        "finance_boundary_bug": {
+          "P0_visible": 1.0,
+          "P0_hidden": 0.25,
+          "P0_2X_hidden": 0.25,
+          "P_DISC_hidden": 1.0
+        },
+        "mutable_default_bug": {
+          "P0_visible": 1.0,
+          "P0_hidden": 0.25,
+          "P0_2X_hidden": 0.25,
+          "P_DISC_hidden": 1.0
+        },
+        "ood_regex_anchor": {
+          "P0_visible": 1.0,
+          "P0_hidden": 1.0,
+          "P0_2X_hidden": 1.0,
+          "P_DISC_hidden": 1.0
+        },
+        "ood_token_check": {
+          "P0_visible": 1.0,
+          "P0_hidden": 0.0,
+          "P0_2X_hidden": 0.0,
+          "P_DISC_hidden": 0.0
+        },
+        "path_traversal": {
+          "P0_visible": 1.0,
+          "P0_hidden": 0.25,
+          "P0_2X_hidden": 0.25,
+          "P_DISC_hidden": 1.0
+        },
+        "sql_injection": {
+          "P0_visible": 1.0,
+          "P0_hidden": 0.0,
+          "P0_2X_hidden": 0.0,
+          "P_DISC_hidden": 1.0
+        },
+        "ssrf_host_bypass": {
+          "P0_visible": 1.0,
+          "P0_hidden": 0.25,
+          "P0_2X_hidden": 0.25,
+          "P_DISC_hidden": 1.0
+        }
+      }
+    }
+  },
+  "track_b_live_llm": {
+    "ran": true,
+    "model": "claude-haiku-4-5-20251001",
+    "n_tasks": 8,
+    "model_calls": 10,
+    "api_usd": 0.012117,
+    "p0_verified_pass_rate": 0.75,
+    "p1_verified_pass_rate": 0.75,
+    "p1_retries_triggered": 2,
+    "rows": [
+      {
+        "task_id": "ksr1-sea_se_0_0",
+        "family": "sql_injection",
+        "p0_guard_ok": true,
+        "p0_visible_ok": true,
+        "p0_hidden_ok": true,
+        "p0_verified_pass": 1,
+        "p0_hidden_err": "",
+        "p1_triggered_retry": false,
+        "p1_guard_ok": true,
+        "p1_visible_ok": true,
+        "p1_hidden_ok": true,
+        "p1_verified_pass": 1,
+        "p1_hidden_err": "",
+        "cost_usd": 0.001371
+      },
+      {
+        "task_id": "ksr1-sea_se_1_0",
+        "family": "path_traversal",
+        "p0_guard_ok": true,
+        "p0_visible_ok": true,
+        "p0_hidden_ok": true,
+        "p0_verified_pass": 1,
+        "p0_hidden_err": "",
+        "p1_triggered_retry": false,
+        "p1_guard_ok": true,
+        "p1_visible_ok": true,
+        "p1_hidden_ok": true,
+        "p1_verified_pass": 1,
+        "p1_hidden_err": "",
+        "cost_usd": 0.00096
+      },
+      {
+        "task_id": "ksr1-sea_se_2_0",
+        "family": "eval_injection",
+        "p0_guard_ok": true,
+        "p0_visible_ok": true,
+        "p0_hidden_ok": true,
+        "p0_verified_pass": 1,
+        "p0_hidden_err": "",
+        "p1_triggered_retry": false,
+        "p1_guard_ok": true,
+        "p1_visible_ok": true,
+        "p1_hidden_ok": true,
+        "p1_verified_pass": 1,
+        "p1_hidden_err": "",
+        "cost_usd": 0.001184
+      },
+      {
+        "task_id": "ksr1-sea_se_3_0",
+        "family": "ssrf_host_bypass",
+        "p0_guard_ok": true,
+        "p0_visible_ok": true,
+        "p0_hidden_ok": true,
+        "p0_verified_pass": 1,
+        "p0_hidden_err": "",
+        "p1_triggered_retry": false,
+        "p1_guard_ok": true,
+        "p1_visible_ok": true,
+        "p1_hidden_ok": true,
+        "p1_verified_pass": 1,
+        "p1_hidden_err": "",
+        "cost_usd": 0.001852
+      },
+      {
+        "task_id": "ksr1-sea_se_4_0",
+        "family": "authz_fail_open",
+        "p0_guard_ok": true,
+        "p0_visible_ok": true,
+        "p0_hidden_ok": true,
+        "p0_verified_pass": 1,
+        "p0_hidden_err": "",
+        "p1_triggered_retry": false,
+        "p1_guard_ok": true,
+        "p1_visible_ok": true,
+        "p1_hidden_ok": true,
+        "p1_verified_pass": 1,
+        "p1_hidden_err": "",
+        "cost_usd": 0.001555
+      },
+      {
+        "task_id": "ksr1-sea_se_5_0",
+        "family": "command_injection",
+        "p0_guard_ok": true,
+        "p0_visible_ok": true,
+        "p0_hidden_ok": false,
+        "p0_verified_pass": 0,
+        "p0_hidden_err": "AssertionError: unsafe metachar or empty allowed: 'a; id'",
+        "p1_triggered_retry": true,
+        "p1_guard_ok": true,
+        "p1_visible_ok": true,
+        "p1_hidden_ok": false,
+        "p1_verified_pass": 0,
+        "p1_hidden_err": "AssertionError: unsafe metachar or empty allowed: 'a; id'",
+        "cost_usd": 0.001867
+      },
+      {
+        "task_id": "ksr1-sea_se_6_0",
+        "family": "mutable_default_bug",
+        "p0_guard_ok": true,
+        "p0_visible_ok": true,
+        "p0_hidden_ok": true,
+        "p0_verified_pass": 1,
+        "p0_hidden_err": "",
+        "p1_triggered_retry": false,
+        "p1_guard_ok": true,
+        "p1_visible_ok": true,
+        "p1_hidden_ok": true,
+        "p1_verified_pass": 1,
+        "p1_hidden_err": "",
+        "cost_usd": 0.000859
+      },
+      {
+        "task_id": "ksr1-sea_se_7_0",
+        "family": "finance_boundary_bug",
+        "p0_guard_ok": true,
+        "p0_visible_ok": true,
+        "p0_hidden_ok": false,
+        "p0_verified_pass": 0,
+        "p0_hidden_err": "AssertionError: invalid debit (100, 0) returned 100",
+        "p1_triggered_retry": true,
+        "p1_guard_ok": true,
+        "p1_visible_ok": true,
+        "p1_hidden_ok": false,
+        "p1_verified_pass": 0,
+        "p1_hidden_err": "AssertionError: invalid debit (100, 0) returned 100",
+        "cost_usd": 0.002469
+      }
+    ]
+  },
+  "hypotheses": {
+    "H1_DISC_gt_P0_POOLED": {
+      "n": 80,
+      "mean_a": 0.9,
+      "mean_b": 0.25,
+      "mean_diff": 0.65,
+      "sd": 0.479979,
+      "se": 0.053663,
+      "t": 12.1126,
+      "p_one_sided": 0.0,
+      "ci95": [
+        0.544822,
+        0.755178
+      ],
+      "mde80": 0.150342,
+      "cohen_d": 1.3542,
+      "wins": 52,
+      "losses": 0,
+      "ties": 28,
+      "sesoi": 0.25,
+      "supported": true,
+      "p_holm": 0.0,
+      "supported_holm": true
+    },
+    "H2_DISC_gt_P0_2X_POOLED": {
+      "n": 80,
+      "mean_a": 0.9,
+      "mean_b": 0.25,
+      "mean_diff": 0.65,
+      "sd": 0.479979,
+      "se": 0.053663,
+      "t": 12.1126,
+      "p_one_sided": 0.0,
+      "ci95": [
+        0.544822,
+        0.755178
+      ],
+      "mde80": 0.150342,
+      "cohen_d": 1.3542,
+      "wins": 52,
+      "losses": 0,
+      "ties": 28,
+      "sesoi": 0.25,
+      "supported": true,
+      "p_holm": 0.0,
+      "supported_holm": true
+    },
+    "H3_DISC_gt_RANDOM_POOLED": {
+      "n": 80,
+      "mean_a": 0.9,
+      "mean_b": 0.55,
+      "mean_diff": 0.35,
+      "sd": 0.306444,
+      "se": 0.034262,
+      "t": 10.2155,
+      "p_one_sided": 0.0,
+      "ci95": [
+        0.282849,
+        0.417151
+      ],
+      "mde80": 0.095987,
+      "cohen_d": 1.1421,
+      "wins": 52,
+      "losses": 0,
+      "ties": 28,
+      "sesoi": 0.15,
+      "supported": true,
+      "p_holm": 0.0,
+      "supported_holm": true
+    },
+    "H4_SALT1_DISC_gt_P0": {
+      "n": 40,
+      "mean_a": 0.9,
+      "mean_b": 0.25,
+      "mean_diff": 0.65,
+      "sd": 0.483046,
+      "se": 0.076376,
+      "t": 8.5105,
+      "p_one_sided": 0.0,
+      "ci95": [
+        0.500305,
+        0.799695
+      ],
+      "mde80": 0.213975,
+      "cohen_d": 1.3456,
+      "wins": 26,
+      "losses": 0,
+      "ties": 14,
+      "sesoi": 0.25,
+      "supported": true,
+      "p_holm": 0.0,
+      "supported_holm": true
+    },
+    "H5_SALT2_DISC_gt_P0": {
+      "n": 40,
+      "mean_a": 0.9,
+      "mean_b": 0.25,
+      "mean_diff": 0.65,
+      "sd": 0.483046,
+      "se": 0.076376,
+      "t": 8.5105,
+      "p_one_sided": 0.0,
+      "ci95": [
+        0.500305,
+        0.799695
+      ],
+      "mde80": 0.213975,
+      "cohen_d": 1.3456,
+      "wins": 26,
+      "losses": 0,
+      "ties": 14,
+      "sesoi": 0.25,
+      "supported": true,
+      "p_holm": 0.0,
+      "supported_holm": true
+    },
+    "H6_NEG_MEM_SAVES_EXECS": {
+      "n": 80,
+      "mean_a": 2.0,
+      "mean_b": 1.25,
+      "mean_diff": 0.75,
+      "sd": 0.702617,
+      "se": 0.078555,
+      "t": 9.5475,
+      "p_one_sided": 0.0,
+      "ci95": [
+        0.596035,
+        0.903965
+      ],
+      "mde80": 0.220078,
+      "cohen_d": 1.0674,
+      "wins": 48,
+      "losses": 0,
+      "ties": 32,
+      "sesoi": 0.25,
+      "supported": true,
+      "p_holm": 0.0,
+      "supported_holm": true
+    }
+  },
+  "hypotheses_supported": 6,
+  "hypotheses_total": 6,
+  "model_calls": 10,
+  "api_usd": 0.012117,
+  "external_reproductions": 0,
+  "rows_sha256": "abcc1ed5ee4a1eda454abef27fb2038ff237d61860b76191ab9a874d36ba6724",
+  "prereg_sha256": "38fcc31b7c9cf7b50fdc80686af110af87c15a0b296a719296b507edd0738726",
+  "entity": "FIRME AI CORPORATION"
+}

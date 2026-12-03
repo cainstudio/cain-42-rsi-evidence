@@ -1,0 +1,290 @@
+{
+ "schema": "cain42.reg.run_report.v1",
+ "evolution": "REG",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "title": "The denominator registry: a memory of successes is a memory of nothing",
+ "generated_at": "2026-11-28T20:49:30Z",
+ "design": {
+  "candidates": 40,
+  "real": 12,
+  "nulls": 28,
+  "trials": 24,
+  "focal": 8,
+  "focal_real": 3,
+  "omit": 0.6,
+  "bar": 0.65,
+  "campaigns": 200,
+  "arms": [
+   "reported",
+   "posthoc",
+   "registered",
+   "registered_audit",
+   "oracle"
+  ],
+  "model_calls": 0
+ },
+ "summary": {
+  "salt1": {
+   "reported": {
+    "false_promotion": 0.145,
+    "correct": 0.855,
+    "declared": 1.0,
+    "mean_error": 0.191334,
+    "audit_cost": 0
+   },
+   "posthoc": {
+    "false_promotion": 0.145,
+    "correct": 0.855,
+    "declared": 1.0,
+    "mean_error": 0.191334,
+    "audit_cost": 0
+   },
+   "registered": {
+    "false_promotion": 0.03,
+    "correct": 0.97,
+    "declared": 1.0,
+    "mean_error": 0.076167,
+    "audit_cost": 0
+   },
+   "registered_audit": {
+    "false_promotion": 0.03,
+    "correct": 0.97,
+    "declared": 1.0,
+    "mean_error": 0.076167,
+    "audit_cost": 1826
+   },
+   "oracle": {
+    "false_promotion": 0.0,
+    "correct": 1.0,
+    "declared": 1.0,
+    "mean_error": 0.0,
+    "audit_cost": 0
+   }
+  },
+  "salt2": {
+   "reported": {
+    "false_promotion": 0.09,
+    "correct": 0.91,
+    "declared": 1.0,
+    "mean_error": 0.19083,
+    "audit_cost": 0
+   },
+   "posthoc": {
+    "false_promotion": 0.09,
+    "correct": 0.91,
+    "declared": 1.0,
+    "mean_error": 0.19083,
+    "audit_cost": 0
+   },
+   "registered": {
+    "false_promotion": 0.045,
+    "correct": 0.955,
+    "declared": 1.0,
+    "mean_error": 0.077971,
+    "audit_cost": 0
+   },
+   "registered_audit": {
+    "false_promotion": 0.045,
+    "correct": 0.955,
+    "declared": 1.0,
+    "mean_error": 0.077971,
+    "audit_cost": 1827
+   },
+   "oracle": {
+    "false_promotion": 0.0,
+    "correct": 1.0,
+    "declared": 1.0,
+    "mean_error": 0.0,
+    "audit_cost": 0
+   }
+  }
+ },
+ "hypotheses": {
+  "H1_reporting_inflates": {
+   "rule": "counting only reported trials raises the false-promotion rate above 7%, both salts",
+   "detail": {
+    "salt1": {
+     "reported_false_promotion": 0.145,
+     "bar": 0.65
+    },
+    "salt2": {
+     "reported_false_promotion": 0.09,
+     "bar": 0.65
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H2_registry_restores_the_denominator": {
+   "rule": "a registry written before the results at least halves both the false-promotion rate and the effect-estimate error against counting only reported trials, both salts",
+   "detail": {
+    "salt1": {
+     "registered_false_promotion": 0.03,
+     "reported_false_promotion": 0.145,
+     "fp_ratio": 0.2069,
+     "reported_error": 0.191334,
+     "registered_error": 0.076167,
+     "error_ratio": 0.3981
+    },
+    "salt2": {
+     "registered_false_promotion": 0.045,
+     "reported_false_promotion": 0.09,
+     "fp_ratio": 0.5,
+     "reported_error": 0.19083,
+     "registered_error": 0.077971,
+     "error_ratio": 0.4086
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H3_order_is_auditable": {
+   "rule": "a registry written after the results changes nothing and is flagged in every campaign, while the honest registry has zero ordering violations, both salts",
+   "detail": {
+    "salt1": {
+     "posthoc_vs_reported": 0.0,
+     "posthoc_violations": 200,
+     "posthoc_campaigns": 200,
+     "registered_violations": 0,
+     "registered_campaigns": 200
+    },
+    "salt2": {
+     "posthoc_vs_reported": 0.0,
+     "posthoc_violations": 200,
+     "posthoc_campaigns": 200,
+     "registered_violations": 0,
+     "registered_campaigns": 200
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H4_registration_costs_no_power": {
+   "rule": "the registered denominator does not reduce correct promotions against the reported denominator, both salts",
+   "detail": {
+    "salt1": {
+     "registered_correct": 0.97,
+     "reported_correct": 0.855,
+     "delta": 0.115
+    },
+    "salt2": {
+     "registered_correct": 0.955,
+     "reported_correct": 0.91,
+     "delta": 0.045
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H5_integrity_and_no_authority": {
+   "rule": "every governed memory verifies its chain and signatures, refuses a replayed nonce, detects a tampered entry, refuses authority from memory, and keeps every result attached to a registry with none missing",
+   "detail": {
+    "salt1:reported": {
+     "chain_and_signatures": true,
+     "bad_entries": [],
+     "entries": 200,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "tenant": "cain42-reg"
+    },
+    "salt1:posthoc": {
+     "chain_and_signatures": true,
+     "bad_entries": [],
+     "entries": 400,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "tenant": "cain42-reg"
+    },
+    "salt1:registered": {
+     "chain_and_signatures": true,
+     "bad_entries": [],
+     "entries": 400,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "tenant": "cain42-reg"
+    },
+    "salt1:registered_audit": {
+     "chain_and_signatures": true,
+     "bad_entries": [],
+     "entries": 400,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "tenant": "cain42-reg"
+    },
+    "salt1:provenance": {
+     "registered_without_result": 0,
+     "results_without_registry": 0
+    },
+    "salt2:reported": {
+     "chain_and_signatures": true,
+     "bad_entries": [],
+     "entries": 200,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "tenant": "cain42-reg"
+    },
+    "salt2:posthoc": {
+     "chain_and_signatures": true,
+     "bad_entries": [],
+     "entries": 400,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "tenant": "cain42-reg"
+    },
+    "salt2:registered": {
+     "chain_and_signatures": true,
+     "bad_entries": [],
+     "entries": 400,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "tenant": "cain42-reg"
+    },
+    "salt2:registered_audit": {
+     "chain_and_signatures": true,
+     "bad_entries": [],
+     "entries": 400,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "tenant": "cain42-reg"
+    },
+    "salt2:provenance": {
+     "registered_without_result": 0,
+     "results_without_registry": 0
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H6_external_review": {
+   "rule": "no external reviewer",
+   "verdict": "BLOCKED",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "verdict": "DENOMINATOR_REGISTRY_SUPPORTED",
+ "limits": [
+  "Constructed microcosm: forty candidates, eight focal per campaign, 24 trials each, one reporting bias (60% of failures unrecorded).",
+  "The colony is four deterministic counting policies, not LLM agents; the study measures the denominator, not intelligence.",
+  "Only failure omission is modelled; invented successes, duplicated trials and changed trial counts are other studies.",
+  "The registry is a signed per-campaign list of (candidate, n); other registration mechanisms are not tested.",
+  "The audit arm re-reads 20% of the missing trials; because the registry already counts them as failures it changes nothing, which is the point.",
+  "Two salts on one host; the examiner is a program, not an independent human reviewer.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

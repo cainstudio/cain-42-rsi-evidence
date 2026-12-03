@@ -1,0 +1,88 @@
+{
+ "schema": "cain42.e301.preregistration.v1",
+ "evolution": "E301",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T16:53:40Z",
+ "head_at_freeze": "23f9147edb99cdb5c010ec2dfe1e46d05c052e8e",
+ "title": "Adaptive-decoy pinning: exact identification against a colluding decoy panel, with minimal external anchoring",
+ "question": "Does exact hypothesis-space pinning still hold when two oracles collude adaptively to preserve a decoy rule, and can a four-oracle panel with an anchor asked only on ties recover the truth at low anchor cost?",
+ "motivation": "E296 proved pinning exact against non-adaptive liars in a three-oracle panel. E281/E287 showed a 2-of-3 majority is captured by two colluders and that a fixed audit can be passed by a near-miss; E282 showed four-oracle abstention plus a minimal anchor survives collusion. E301 joins the two: pinning under a decoy-preserving adaptive adversary, with 3-oracle, 4-oracle-abstain, and 4-oracle-anchor arms.",
+ "design": {
+  "grammars": {
+   "A": {
+    "features": 8,
+    "terms": 3,
+    "literals": 3
+   },
+   "B": {
+    "features": 9,
+    "terms": 4,
+    "literals": 3
+   },
+   "C": {
+    "features": 10,
+    "terms": 3,
+    "literals": 3
+   }
+  },
+  "panels": [
+   "honest4",
+   "one_decoy4",
+   "two_decoy4",
+   "two_disjoint4"
+  ],
+  "arms": [
+   "PIN3",
+   "PIN4",
+   "PIN4A"
+  ],
+  "adversary": "decoy-preserving: a liar answers the decoy rule's label on every row where the decoy differs from the truth, and the truth otherwise; the decoy differs from the truth by one literal",
+  "worlds": {
+   "per_grammar_per_salt": 12,
+   "salts": 2,
+   "total": 288
+  },
+  "claims": 864,
+  "seed_labels": 20,
+  "pin_budget": 100,
+  "enum_cap": 300000,
+  "enum_max_nodes": 3000000,
+  "seed_rule": "seed = int.from_bytes(sha256('e301|<salt>|<grammar>|<index>')[:8], 'big')",
+  "checkpoint": "SHA-256 hash chain over every claim row; mid-chain and head recomputed",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_decoy_no_false": "PIN4A accepts 0 wrong rules across all 288 primary+replication claims",
+  "H2_pin4a_liveness": "PIN4A accepted-correct >= 95% of its 288 claims",
+  "H3_pin3_captured": "PIN3 suffers >= 1 false accept under two colluding decoy oracles on primary (the mechanism the four-oracle panel must beat)",
+  "H4_minimal_anchor": "PIN4A mean anchor fraction <= 0.50 and PIN4A accepted-correct >= PIN4 under the two decoy panels on primary",
+  "H5_scale_c": "grammar C (10 features, 3 terms) PIN4A has 0 cap failures and 0 false accepts on primary",
+  "H6_replication": "the replication salt meets H1, H2, H4 and H5",
+  "H7_soundness": "the truth is in the surviving set for every PIN4A claim"
+ },
+ "verdict_rule": "ADAPTIVE_DECOY_PINNING_SUPPORTED iff H1-H7; H8 external review is BLOCKED. Fail-closed stops (cap, node cap, budget) are reported and never counted as accepts.",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "hypothesis": "H8_external_review"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e301/world.py": "6d5fef00e77770ffbd329e98832cfbf32a27268c58971ae1e019aa650b32687b",
+  "cain/cain2027/e301/oracles.py": "b83bf4ac02e14794a15a6cc4ed3f24984a4669a9e3453f18a2a4c6666a63d0f6",
+  "cain/cain2027/e301/enumerate.py": "5dda7085327dc5ad2f83c6d7e70d490e4e9fd43390b966f82f05a0225aebaf60",
+  "cain/cain2027/e301/identify.py": "f33a15d333c33a30e693309341affd967df462e14496c87c722c17e76861cf6a",
+  "cain/cain2027/e301/run.py": "c7e76775dea867aff1ab9300548ba82c32ef4134984b5aa987f6bb749847434c"
+ },
+ "salt_commitment_sha256": {
+  "primary": "e4c5a442482aac5f2d8e92570a503818525db9c55a578f1c44465194e6aeddf1",
+  "replication": "3c4092225d1620bc9aa0ccd51c77293e49a68f09e16155f54028e09569aa57f5"
+ },
+ "limits": [
+  "constructed exact-length DNF worlds; three grammar classes; one decoy mutation per world",
+  "the decoy-preserving liar is a designed adversary, not an optimal one",
+  "24 worlds per grammar per salt; 288 world-panel units; 864 claims",
+  "sound enumeration can cap; every cap or budget stop fails closed (no accepted rule)",
+  "truth is used only for scoring and for the reported truth-in-surviving-set check",
+  "external reviewer NOT OBTAINED; same team wrote worlds, adversary, learner and verifier",
+  "no third-party audit; no model call; no API spend; not general intelligence"
+ ]
+}

@@ -1,0 +1,310 @@
+{
+ "duration_s": 31.22,
+ "interruptions": [
+  {
+   "at": 1795032584.5330417,
+   "pid": 3043263,
+   "stage": "dev"
+  }
+ ],
+ "journal_chain_ok": true,
+ "out": "artifacts/e95/mission",
+ "promotions": 1,
+ "registry_chain_ok": true,
+ "schema": "cain.e95.mission.v1",
+ "stages": {
+  "candidates": {
+   "configs": [
+    {
+     "author": "mission-proposer",
+     "budget_evals": 4000,
+     "composition_depth": 1,
+     "config_id": "M-H0",
+     "created_at": 1795032575.1262825,
+     "expected_benefit": "Solve conditional composition",
+     "expected_risk": "Overfit dev",
+     "fallback": "none",
+     "hypothesis": "Mission candidate",
+     "macro_policy": "validated",
+     "memory_policy": "none",
+     "parent": null,
+     "strategy": "atom",
+     "use_macros": true,
+     "verification": "validation",
+     "version": 1,
+     "weakness": "Composition weakness"
+    },
+    {
+     "author": "mission-proposer",
+     "budget_evals": 4000,
+     "composition_depth": 1,
+     "config_id": "M-H4",
+     "created_at": 1795032575.1262949,
+     "expected_benefit": "Solve conditional composition",
+     "expected_risk": "Overfit dev",
+     "fallback": "best_atom",
+     "hypothesis": "Mission candidate",
+     "macro_policy": "validated",
+     "memory_policy": "none",
+     "parent": "M-H0",
+     "strategy": "adaptive",
+     "use_macros": true,
+     "verification": "validation",
+     "version": 1,
+     "weakness": "Composition weakness"
+    }
+   ]
+  },
+  "dev": {
+   "rows": [
+    {
+     "accepted": 10,
+     "config_id": "M-H4",
+     "domain": "software",
+     "evaluations": 3102,
+     "fallback": false,
+     "family": "mix00",
+     "found": true,
+     "kind": "compositional",
+     "macro_ids": [],
+     "n": 10,
+     "program": "do(apply(ite(lt(sub(inspect(0), inspect(1)), 2), argmax3(churn(0), churn(1), churn(2)), argmax3(inspect(0), inspect(1), inspect(2)))), verify())",
+     "reason": "COMPOSE:if m0_m1_diff2 then rank_weight else rank_measure",
+     "seconds": 4.628,
+     "split": "dev",
+     "strategy": "adaptive"
+    },
+    {
+     "accepted": 0,
+     "config_id": "M-H4",
+     "domain": "software",
+     "evaluations": 3102,
+     "fallback": false,
+     "family": "mix01",
+     "found": false,
+     "kind": "compositional",
+     "macro_ids": [],
+     "n": 10,
+     "program": null,
+     "reason": "ATOM_NOT_VALIDATED",
+     "seconds": 4.746,
+     "split": "dev",
+     "strategy": "adaptive"
+    },
+    {
+     "accepted": 10,
+     "config_id": "M-H4",
+     "domain": "software",
+     "evaluations": 6,
+     "fallback": false,
+     "family": "fam00",
+     "found": true,
+     "kind": "familiar",
+     "macro_ids": [],
+     "n": 10,
+     "program": "do(apply(argmax3(churn(0), churn(1), churn(2))), verify())",
+     "reason": "ATOM_VALIDATED",
+     "seconds": 0.011,
+     "split": "dev",
+     "strategy": "adaptive"
+    }
+   ],
+   "summary": {
+    "accepted": 20,
+    "evaluations": 6210,
+    "fallbacks": 0,
+    "families": 3,
+    "found": 2,
+    "n": 30,
+    "per_domain": {
+     "cyber": {
+      "accepted": 0,
+      "n": 0
+     },
+     "science": {
+      "accepted": 0,
+      "n": 0
+     },
+     "software": {
+      "accepted": 20,
+      "n": 30
+     }
+    },
+    "rate": 0.6667,
+    "seconds": 9.38
+   }
+  },
+  "evidence": {
+   "chain_ok": true,
+   "duration_s": 31.22,
+   "interruptions": [
+    {
+     "at": 1795032584.5330417,
+     "pid": 3043263,
+     "stage": "dev"
+    }
+   ],
+   "journal_sha256": "a8b32b09be76f11ff49c568a3a7bc6a79843a054b9ce2eba7da5c42371a3a701",
+   "registry_chain_ok": true,
+   "stages": [
+    "candidates",
+    "dev",
+    "observe",
+    "select",
+    "heldout",
+    "promote"
+   ]
+  },
+  "heldout": {
+   "rows": [
+    {
+     "accepted": 0,
+     "config_id": "M-H4",
+     "domain": "software",
+     "evaluations": 3102,
+     "fallback": false,
+     "family": "mix00",
+     "found": false,
+     "kind": "compositional",
+     "macro_ids": [],
+     "n": 10,
+     "program": null,
+     "reason": "ATOM_NOT_VALIDATED",
+     "seconds": 4.692,
+     "split": "heldout",
+     "strategy": "adaptive"
+    },
+    {
+     "accepted": 0,
+     "config_id": "M-H4",
+     "domain": "software",
+     "evaluations": 3102,
+     "fallback": false,
+     "family": "mix01",
+     "found": false,
+     "kind": "compositional",
+     "macro_ids": [],
+     "n": 10,
+     "program": null,
+     "reason": "ATOM_NOT_VALIDATED",
+     "seconds": 5.028,
+     "split": "heldout",
+     "strategy": "adaptive"
+    },
+    {
+     "accepted": 10,
+     "config_id": "M-H4",
+     "domain": "software",
+     "evaluations": 6,
+     "fallback": false,
+     "family": "fam00",
+     "found": true,
+     "kind": "familiar",
+     "macro_ids": [],
+     "n": 10,
+     "program": "do(apply(argmax3(churn(0), churn(1), churn(2))), verify())",
+     "reason": "ATOM_VALIDATED",
+     "seconds": 0.01,
+     "split": "heldout",
+     "strategy": "adaptive"
+    }
+   ],
+   "selected": "M-H4",
+   "summary": {
+    "accepted": 10,
+    "evaluations": 6210,
+    "fallbacks": 0,
+    "families": 3,
+    "found": 1,
+    "n": 30,
+    "per_domain": {
+     "cyber": {
+      "accepted": 0,
+      "n": 0
+     },
+     "science": {
+      "accepted": 0,
+      "n": 0
+     },
+     "software": {
+      "accepted": 10,
+      "n": 30
+     }
+    },
+    "rate": 0.3333,
+    "seconds": 9.73
+   }
+  },
+  "observe": {
+   "rows": [
+    {
+     "accepted": 0,
+     "config_id": "M-H0",
+     "domain": "software",
+     "evaluations": 6,
+     "fallback": false,
+     "family": "mix00",
+     "found": false,
+     "kind": "compositional",
+     "macro_ids": [],
+     "n": 10,
+     "program": null,
+     "reason": "ATOM_NOT_VALIDATED",
+     "seconds": 0.01,
+     "split": "dev_comp",
+     "strategy": "atom"
+    },
+    {
+     "accepted": 0,
+     "config_id": "M-H0",
+     "domain": "software",
+     "evaluations": 6,
+     "fallback": false,
+     "family": "mix01",
+     "found": false,
+     "kind": "compositional",
+     "macro_ids": [],
+     "n": 10,
+     "program": null,
+     "reason": "ATOM_NOT_VALIDATED",
+     "seconds": 0.008,
+     "split": "dev_comp",
+     "strategy": "atom"
+    }
+   ],
+   "summary": {
+    "accepted": 0,
+    "evaluations": 12,
+    "fallbacks": 0,
+    "families": 2,
+    "found": 0,
+    "n": 20,
+    "per_domain": {
+     "cyber": {
+      "accepted": 0,
+      "n": 0
+     },
+     "science": {
+      "accepted": 0,
+      "n": 0
+     },
+     "software": {
+      "accepted": 0,
+      "n": 20
+     }
+    },
+    "rate": 0.0,
+    "seconds": 0.02
+   }
+  },
+  "promote": {
+   "promoted": "M-H4",
+   "promotions": 1
+  },
+  "select": {
+   "baseline": 0,
+   "candidate": 10,
+   "selected": "M-H4"
+  }
+ }
+}

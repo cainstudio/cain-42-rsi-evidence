@@ -1,0 +1,73 @@
+{
+ "schema": "cain42.e421d.preregistration.v1",
+ "evolution": "E421-D",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T14:07:48Z",
+ "head_at_freeze": "6895b219d470bfd24ee652453fa40390ee710df6",
+ "title": "Three hosts, one governed memory: distributed evaluation with 2-of-3 agreement and cross-host verified admission",
+ "question": "When six deterministic research agents are spread over three hosts and share one signed, hash-chained memory replicated on every write, can a bounded self-improvement loop build a library that solves cross-host compositions no single host's private view can; can the sealed batch be evaluated by real OS processes on each host and accepted only on a 2-of-3 agreement; is a corrupted host report rejected; and is every claim admitted only after a different host re-executes it?",
+ "design": {
+  "hosts": {
+   "local": "build host",
+   "vultr-a": "45.76.169.191",
+   "vultr-b": "149.28.193.50"
+  },
+  "agents": {
+   "local": [
+    "atlas",
+    "borealis"
+   ],
+   "vultr-a": [
+    "cetus",
+    "draco"
+   ],
+   "vultr-b": [
+    "eris",
+    "faun"
+   ],
+   "insider": "mallory (vultr-b)"
+  },
+  "memory": "one append-only log; every entry signed and hash-chained; each block appended to both remote logs over SSH before the local commit; all three logs must be byte-identical",
+  "generations": "G0 36 two-primitive macros; G1 16 cross-host pairs; G2 12 cross-host compound+macro; G3 8 compound+compound; every generation adds admitted compounds",
+  "admission": "a claim is admitted only if a host different from the owner's host recomputes its behaviour and it matches",
+  "sealed": "two committed salts; 12 generation-2 + 12 generation-3 tasks per salt",
+  "distributed_eval": "the same 24-task sealed batch per salt is solved by real OS processes on all three hosts (different machine-ids) and by the local reference",
+  "quorum": "a task outcome is accepted only when at least 2 of 3 host reports agree; the accepted count must equal the honest majority",
+  "fault_drill": "one host report is corrupted (one outcome flipped) and one returned program is forged; the quorum must flag the disagreeing host and keep the honest count",
+  "arms": [
+   "shared verified log",
+   "each host's private view (its two agents)",
+   "primitives-only baseline"
+  ],
+  "poison": "3 false macro claims and 3 fabricated promotions from the remote insider",
+  "fail_closed": "a memory block with an unreachable third host must be refused and leave the local log unchanged",
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_distributed_parity": "on both salts, all three host reports match the local reference per task and every returned program reproduces its target",
+  "H2_quorum_rejects_fault": "on both salts, the corrupted host report is detected and the 2-of-3 accepted count equals the honest count; the forged program is rejected",
+  "H3_shared_cross_host_coverage": "salt 1: shared >= 22/24 sealed tasks and the best single host <= 12/24",
+  "H4_verified_admission": "3/3 poison claims are refused by cross-host re-execution (an ungoverned control would admit 3/3); the library is unchanged",
+  "H5_compounding": "the admitted library grows strictly across G0-G3 (at least three strict increases) and the fixed development probe curve is non-decreasing with a final increase",
+  "H6_fail_closed": "an unreachable third host refuses the block with 0 local rows; after recovery all three logs are byte-identical and the chain validates",
+  "H7_replication": "salt 2 repeats H3 (shared >= 22/24, best host <= 12/24)",
+  "H8_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "THREE_HOST_DISTRIBUTED_VERIFIED_RSI_SUPPORTED iff H1-H7 SUPPORTED (H8 BLOCKED); otherwise NOT_SUPPORTED",
+ "salts_commitment": {
+  "shared": "7f6c6e1036b3d877077e5744d3bf37d70612e3c4752f30a0a21956517379f561",
+  "salt1": "840c1827583682e272619b99cceb78241bc881715a833b38d000b21587a486c5",
+  "salt2": "591e7c814e9477dc0a7e06f82b13c51ee465c3b865d7f6ab5365196452fefd1c"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e421d/run.py": "22293732719a340522617fad7503eb762d5b0878b826555825747f198c82a5b7",
+  "cain/cain2027/e403m/run.py": "fd8c49f6bbac74e04bb60aa5cc27b6d5e949c58f8566341649598c9734124091"
+ },
+ "limits": [
+  "Three hosts in one administrative domain (the same operator's VPSs); this is not an independent party.",
+  "Remote compute is a real separate OS process with a different machine-id, but the operator controls all three hosts.",
+  "The memory is a local SQLite chain replicated to two remote JSONL logs; there is no distributed transaction and no consensus on the log.",
+  "Constructed microcosm (1009 values, six unary primitives, six examples per task); deterministic agents, not LLM agents.",
+  "0 model calls; external reviewer NOT OBTAINED; not general RSI."
+ ]
+}

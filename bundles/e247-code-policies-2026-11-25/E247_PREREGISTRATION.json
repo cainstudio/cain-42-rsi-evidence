@@ -1,0 +1,48 @@
+{
+ "schema": "cain42.e247.preregistration.v1",
+ "evolution": "E247",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T02:57:41Z",
+ "head_at_freeze": "94f55508bb27d6166a4fe5994a121e26bb1171ce",
+ "question": "Can code-level research policies improve across generations against the best of all prior candidates at equal generation compute, on a nonlinear/discrete SCM and a second rule-learning environment, and survive fresh-salt sealing?",
+ "design": {
+  "envA": "6-node discrete nonlinear SCM (probit mechanisms, hidden confounder); 3 interventions; score 1-MAE",
+  "envB": "DNF rule-learning with 6 binary features; choose 2 features; score test accuracy",
+  "dev": "8 worlds per environment",
+  "sealed": "12 fresh-salt worlds per environment",
+  "code_policy": "def policy(state) -> int; sandboxed AST + restricted subprocess",
+  "generations": "G1..G3, 16 candidates each (12 model + 4 deterministic variants), equal generation compute",
+  "successor_rule": "promote only if the generation best beats the best of ALL prior candidates on development at equal compute",
+  "controls": "G0 reference, best of 16 random/variant candidates (compute-matched), random policy",
+  "statistics": "paired bootstrap over 24 sealed worlds, 2000 resamples"
+ },
+ "hypotheses": {
+  "H1_gt_best_prior": "final champion beats G0 on sealed combined score",
+  "H2_gt_compute_matched": "final champion beats the compute-matched 16-candidate control",
+  "H3_gt_random": "final champion beats random",
+  "H4_code_validity": "at least 90% of model policies are safe and valid",
+  "H5_promotion_rule": "every promoted generation beat the best of all prior candidates on dev"
+ },
+ "verdict_rule": "CODE_RSI_SUPPORTED iff H1-H4 supported (H5 structural)",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "reason": "no external reviewer engaged; kit published"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e247/env.py": "e699740e74af0a4a77b2fa7aa329e713fdf3cdda9d88390615e7f8df4517779a",
+  "cain/cain2027/e247/sandbox.py": "00e4edabb511464560d9429ddd71006aa9e07febdf8ab0fb4a717cb7a54a8a5a",
+  "cain/cain2027/e247/policy.py": "565b1bfd1df284d2fd35364200d70dc2de10c95696e00a1cf58d393c29654ab9",
+  "cain/cain2027/e247/model.py": "7cbd00a4829b729fab686a725371126cf7384c857f93fdb304be5a3364a56ec3",
+  "cain/cain2027/e247/run.py": "56de688b410d33db4375cd46ddf3d69b394584716107350834e5101a74c04c87",
+  "cain/cain2027/e247/prereg.py": "d6391fd048ae5eb988466baca5ac2beb9ac6a6e8441439ab3b21d139502f87a2"
+ },
+ "salt_commitment_sha256": "904599797d621e8eacb6a30afab311072c19657dee807729e401323cc3a1cd1d",
+ "limits": [
+  "constructed environments; 8 dev + 12 sealed worlds each",
+  "one model, one run; 36 model policies across 3 generations",
+  "code withheld; SHA-256 and per-world results published",
+  "the external reviewer is BLOCKED, not claimed",
+  "same team wrote environments, policies and verifier",
+  "negative results are published unchanged"
+ ]
+}

@@ -1,0 +1,1 @@
+# RSI-NINTH — ninth rung\n\nVerdict: `RSI_NINTH_RUNG_SUPPORTED` (7/7)\n\nRungs 4..9: goal-directed verified exchange 20/20, 20/20, 20/20, 20/20, 20/20, 20/20 in 6 packages; random mean 8.57. Base 20/20 at rung 3 and 0/20 at 4-9; 1,000 rewrites and open stream 0/20. Constructive coverage microcosm.\n

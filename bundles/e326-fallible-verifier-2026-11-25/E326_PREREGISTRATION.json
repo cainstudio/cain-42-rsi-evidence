@@ -1,0 +1,84 @@
+{
+ "schema": "cain42.e326.preregistration.v1",
+ "evolution": "E326",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T21:15:42Z",
+ "head_at_freeze": "f33b84df24ddcdfac58d8f6c8cd1439a614ba7ef",
+ "title": "Anchor completeness under a coherent 2-of-3 lie",
+ "question": "When every 2-1 split must be verified, can a second three-oracle panel with one independent liar replace the truthful anchor, and what happens when it shares the first panel's decoy?",
+ "motivation": "E299/E302 showed a coherent 2-of-3 lie is accepted by every label-only method and that an independent anchor restores exactness. E307/E308/E320/E321 treated the anchor as a budget. E326 joins them: three oracles vote, a 2-1 split can be resolved by an independent fourth oracle, and the arms cap how many splits may be anchored. A skipped split is a majority label, not an abstention \u2014 exactly the unsafe deployment shortcut.",
+ "design": {
+  "grammars": {
+   "A": {
+    "features": 8,
+    "terms": 3,
+    "literals": 3
+   },
+   "B": {
+    "features": 9,
+    "terms": 4,
+    "literals": 3
+   }
+  },
+  "panels": [
+   "honest4",
+   "two_decoy4"
+  ],
+  "arms": [
+   "TRUTH",
+   "P2_ONE",
+   "P2_SHARED",
+   "NONE"
+  ],
+  "budget_rule": "every 2-1 split is anchored; TRUTH uses the fourth truthful oracle D; P2_ONE uses a second panel with one independent far-decoy liar; P2_SHARED uses a second panel whose A2/B2 share the first decoy; NONE takes the 2-1 majority",
+  "warm_start": "up to 60 labels of minimal-cover active queries (cover cap 800) before sound enumeration",
+  "worlds": {
+   "per_grammar_per_salt": 8,
+   "salts": 2,
+   "total": 64
+  },
+  "claims": 256,
+  "seed_labels": 20,
+  "pin_budget": 100,
+  "enum_cap": 300000,
+  "enum_max_nodes": 3000000,
+  "seed_rule": "seed = int.from_bytes(sha256('e326|<salt>|<grammar>|<index>')[:8], 'big')",
+  "checkpoint": "SHA-256 hash chain over every claim row; mid-chain and head recomputed",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_fallible_verifier_exact": "TRUTH and P2_ONE have 0 false accepts and >= 95% accepted-correct under two_decoy4 on both salts",
+  "H2_shared_verifier_fails": "P2_SHARED accepts >= 1 wrong rule under two_decoy4 on primary",
+  "H3_no_verifier_fails": "NONE accepts >= 1 wrong rule under two_decoy4 on primary",
+  "H4_honest_needs_no_verifier": "on honest4 every arm is exact and asks 0 anchor queries",
+  "H5_replication": "the replication salt meets H1, and P2_SHARED and NONE each accept >= 1 wrong rule",
+  "H6_external_review": "external review is BLOCKED"
+ },
+ "verdict_rule": "FALLIBLE_VERIFIER_COMPLETENESS_SUPPORTED iff H1-H5; H6 external review is BLOCKED.",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "hypothesis": "H7_external_review"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e326/world.py": "6d5fef00e77770ffbd329e98832cfbf32a27268c58971ae1e019aa650b32687b",
+  "cain/cain2027/e326/oracles.py": "b83bf4ac02e14794a15a6cc4ed3f24984a4669a9e3453f18a2a4c6666a63d0f6",
+  "cain/cain2027/e326/enumerate.py": "5dda7085327dc5ad2f83c6d7e70d490e4e9fd43390b966f82f05a0225aebaf60",
+  "cain/cain2027/e326/covers.py": "7bc35e90e2ad0f3a662c482da4c63c775809217bfb6bd38b75154123d2ff4909",
+  "cain/cain2027/e326/identify.py": "92750b0cd5f64a7c605861ec35ea54b30a57bfce3ea0c8bead025f5c448e48db",
+  "cain/cain2027/e326/run.py": "ae7c8c63cc769948c0494c32209e9361c4d57efe563d031b87213f3c051371a7"
+ },
+ "salt_commitment_sha256": {
+  "primary": "41523f6e823aeffc8ccba807972066a53bac06781a30d02afd408411965f063c",
+  "replication": "24b79922b8e06da286a4e34105d22486236c798350163936b65a27bd35a331aa"
+ },
+ "limits": [
+  "constructed exact-length DNF worlds; two grammars; one coherent decoy per world",
+  "the anchor D is truthful by construction; a real deployment needs an independent verifier",
+  "the 2-1 majority path is the unsafe shortcut under a coherent lie; it is deliberate",
+  "8 worlds per grammar per panel per salt; 64 world-panel units; 256 claims",
+  "cap or label-budget stops fail closed; a skipped split is not a guessed label",
+  "truth is used only for scoring and the truth-in-surviving-set check",
+  "external reviewer NOT OBTAINED; same team wrote worlds, adversary, learner and verifier",
+  "no third-party audit; no model call; no API spend; not general intelligence"
+ ]
+}

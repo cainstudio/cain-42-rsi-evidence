@@ -1,0 +1,162 @@
+{
+ "schema": "cain42.e236.prereg_part.v1",
+ "owner_session": "c8",
+ "track": "B (cross-domain transfer) + B2 (target-only concepts: learning procedure vs transferred content)",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "engine": "cain/cain2027/e236/transfer.py (run_salt); depends on e232/e234/e235 engines (hashes in engine_sha256)",
+ "design": {
+  "salts": "3 fresh source/target salt pairs (B_s1..3, B_t1..3), 32 random bytes each, generated 2026-11-25 by c8, private 0600 until reveal; SHA-256 commitments below",
+  "source": "Z6 single 2-op chunks; 48 dev / 12 val (E234 source_domain)",
+  "target": "Z101 length-6 vectors; 40 sealed tasks per salt = 20 shared-concept + 20 target-only, 3-chunk programs, primitives-unsolvable filter (E234 target_domain)",
+  "calibration": "12 op + 8 chunk + 8 pair probes; used for alignment and repair only",
+  "repair_v2": "every calibration chunk must be strictly solved by one 2-op library macro; else the salt ABSTAINS (observable, target-side). Abstention is a failure of H-B4, never a silent pass",
+  "target_dev": "24 dev + 8 val tasks over target-only concepts, 1- or 2-chunk programs (2/4 ops); sealed programs are 6 ops, leakage audit counts exact program overlap (must be 0)",
+  "arms": [
+   "aligned_v2",
+   "aligned_e235",
+   "identity",
+   "random_mapping (size = aligned_v2)",
+   "scratch (60k)",
+   "compute (120k)",
+   "target_learner (prims + macros learned on target dev only)",
+   "transfer_plus_learner (aligned_v2 + learner macros)"
+  ],
+  "budget": "60,000 search candidates per task for every arm except compute (120,000); max primitive depth 6; 0 model calls, $0",
+  "test": "exact one-sided McNemar on per-task solved sets, pooled over the 3 salts (120 sealed tasks; subsets: 60 shared, 60 target-only); Holm over the confirmatory family H-B1,H-B2,H-B3,H-B5,H-B6 at alpha 0.05"
+ },
+ "hypotheses": [
+  {
+   "id": "H-B1",
+   "track": "B",
+   "statement": "aligned_v2 solves more sealed target tasks than identity",
+   "arms": [
+    "aligned_v2",
+    "identity"
+   ],
+   "endpoint": "pooled solved, 120 tasks",
+   "test": "exact McNemar one-sided, Holm",
+   "success_rule": "aligned_v2-only > identity-only and Holm p < 0.05"
+  },
+  {
+   "id": "H-B2",
+   "track": "B",
+   "statement": "aligned_v2 > random_mapping (same library size)",
+   "arms": [
+    "aligned_v2",
+    "random_mapping"
+   ],
+   "endpoint": "pooled solved, 120",
+   "test": "exact McNemar one-sided, Holm",
+   "success_rule": "Holm p < 0.05"
+  },
+  {
+   "id": "H-B3",
+   "track": "B",
+   "statement": "aligned_v2 > compute (2x search, no transferred knowledge)",
+   "arms": [
+    "aligned_v2",
+    "compute"
+   ],
+   "endpoint": "pooled solved, 120",
+   "test": "exact McNemar one-sided, Holm",
+   "success_rule": "Holm p < 0.05"
+  },
+  {
+   "id": "H-B4",
+   "track": "B",
+   "statement": "repair_v2 gives functional coverage of all 6 shared chunks on every salt without abstaining",
+   "arms": [
+    "aligned_v2"
+   ],
+   "endpoint": "per-salt v2_functional == 6 and abstain == false",
+   "test": "count",
+   "success_rule": "3/3 salts"
+  },
+  {
+   "id": "H-B5",
+   "track": "B2",
+   "statement": "a target-side learner (learning procedure, no transferred content) beats scratch on target-only sealed tasks",
+   "arms": [
+    "target_learner",
+    "scratch"
+   ],
+   "endpoint": "pooled solved on the 60 target-only tasks",
+   "test": "exact McNemar one-sided, Holm",
+   "success_rule": "Holm p < 0.05"
+  },
+  {
+   "id": "H-B6",
+   "track": "B2",
+   "statement": "transferred content adds to target-side learning: transfer_plus_learner > target_learner on all sealed tasks",
+   "arms": [
+    "transfer_plus_learner",
+    "target_learner"
+   ],
+   "endpoint": "pooled solved, 120",
+   "test": "exact McNemar one-sided, Holm",
+   "success_rule": "Holm p < 0.05"
+  },
+  {
+   "id": "H-B7",
+   "track": "B2",
+   "statement": "no interference: transfer_plus_learner is non-inferior to aligned_v2 on shared-concept tasks",
+   "arms": [
+    "transfer_plus_learner",
+    "aligned_v2"
+   ],
+   "endpoint": "pooled shared subset, 60",
+   "test": "count of aligned_v2-only vs transfer_plus_learner-only tasks",
+   "success_rule": "aligned_v2-only minus transfer_plus_learner-only <= 2 (secondary, not in Holm family)"
+  },
+  {
+   "id": "H-B8",
+   "track": "B",
+   "statement": "aligned_v2 >= aligned_e235 (repair_v2 does not lose tasks)",
+   "arms": [
+    "aligned_v2",
+    "aligned_e235"
+   ],
+   "endpoint": "pooled solved, 120",
+   "test": "count",
+   "success_rule": "e235-only <= v2-only (secondary)"
+  }
+ ],
+ "verdict_rule": "TRANSFER_SUPPORTED iff H-B1, H-B2, H-B3 pass after Holm; TARGET_LEARNING_SUPPORTED iff H-B5 passes; CONTENT_ADDS_TO_LEARNING iff H-B6 passes; H-B4 reported separately (abstention = FAIL); negative and inconclusive results are published",
+ "salt_commitments_sha256": {
+  "B_s1": "5959bf5683f17c9b54ca6166a52420798e2bba602a27dd1b77f1f55c77bb2140",
+  "B_s2": "6e9fbb072f460496de02d19954243a7d32c6ef81361b67737c0ed5411250a70e",
+  "B_s3": "e64c44255fdc3497dec7b61cba3bc83d832ca8cfe2c706ac5e07e4917b1cae96",
+  "B_t1": "ee0b14757753bbd9c8f1154b0d66608619011f20c2b5f90585fa780e5b98055b",
+  "B_t2": "38dd0fa292525c3bcf6a3ad55b66d125af4a94e583bd7d48368903e7f4771144",
+  "B_t3": "30d4e600f3375a2fefa7bd6ef35d57361a6a3c4cd60a559ce513c94e2d5d815d"
+ },
+ "smoke_disclosure": "engine smoke-tested on throwaway salts b'SMOKE-ONLY-...' before freeze; those salts are never used for sealed evaluation",
+ "limits": [
+  "constructed domains, same team",
+  "target-only learner gets target dev data (by design; it tests the learning procedure, not content transfer)",
+  "no external reviewer",
+  "engine source withheld at publication"
+ ],
+ "engine_sha256": {
+  "cain/cain2027/e236/transfer.py": "0762b80f241876d28edca25155e79bdca4913114bfb8e9ba039b0c5f031000e9",
+  "cain/cain2027/e235/engine.py": "92ca6b37ca6d3c2ea28750afb7835766fa45976a4949ba1d1c5b72b28ee3ff36",
+  "cain/cain2027/e234/engine.py": "666540536b605259c03d6f16ffe00858e3e1fcdef865f00a8061aa04359a1b54",
+  "cain/cain2027/e232/engine.py": "1cd1f0cdfdf1671321ec8521a6cd0ff965e041a82feff3db3b1c1736255d3f98"
+ },
+ "smoke_result_throwaway_salt": {
+  "abstain": false,
+  "coverage_v2_functional": "6/6",
+  "leakage": 0,
+  "arms": {
+   "aligned_v2": 21,
+   "aligned_e235": 21,
+   "identity": 2,
+   "random_mapping": 2,
+   "scratch": 0,
+   "compute": 5,
+   "target_learner": 14,
+   "transfer_plus_learner": 31
+  },
+  "note": "learner library reached 27 macros (cap check is applied after adding; inherited E232 behaviour, disclosed)"
+ }
+}

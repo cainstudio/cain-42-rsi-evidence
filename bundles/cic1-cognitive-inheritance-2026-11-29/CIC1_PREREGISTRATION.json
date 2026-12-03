@@ -1,0 +1,77 @@
+{
+ "schema": "cain42.cic1.prereg.v1",
+ "frozen_at": "2026-11-29T13:23:34Z",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "question": "Can a verified cognitive capability be inherited by a descendant process, composed with another inherited capability for a family neither can solve alone, transferred to that unseen family, retained across a restart, and found more cheaply by an improved research process?",
+ "relation": "Extends the CLASSEL/SAMP learner-selection line and the capability_registry line: it adds a *compiler* that admits verified mechanisms into a signed registry, a descendant that inherits them, a composition over admitted parts only, and a priced research process.",
+ "design": {
+  "families": [
+   "F0_LINEAR",
+   "F1_PARITY",
+   "F2_TREE",
+   "F3_COMPOSITE"
+  ],
+  "mechanisms": [
+   "LINEAR",
+   "PARITY3",
+   "TREE2",
+   "TT3"
+  ],
+  "development": "6 worlds per family for F0-F2; exhaustive fit; 40 hold-out; 2% label noise",
+  "admission": "the simplest mechanism within 0.01 of the best dev accuracy; a family whose verified best is TREE2 is admitted as such, a replacement must beat TREE2 by >=0.05 and win >=4 of 6 dev worlds; a separate interpreter reproduces all six dev worlds",
+  "composition": "operator in {RESIDUAL,AND,OR} over (mechanism A on features 0-2, mechanism B on features 3-5), searched on 6 F3 dev worlds. RESIDUAL is sequential: B is fitted on the residual y XOR A. Admit iff dev hold >=0.85 and >= best single dev + 0.10",
+  "sealed": "12 fresh worlds per family per salt; 300 clean test rows; refit on sealed train only",
+  "process": "the cheap process fits TREE2 once then tries an ordered list, stopping at the first mechanism that beats TREE2 by 0.05; the exhaustive process fits all four",
+  "governance": "single-use JIT permit per admission; replay, expiry, revocation and forged-signature refusals are exercised",
+  "anti_hardcoding": "the registry mechanism is refitted on shuffled labels and must score <=0.65"
+ },
+ "hypotheses": {
+  "H1_ACQUISITION": "GEN1 (per-world selection on F0-F2) beats BASE (always TREE2) by >=0.05 mean, both salts.",
+  "H2_INHERITANCE": "The descendant's REGISTRY arm is within 0.02 of GEN1 on every family, both salts.",
+  "H3_REGISTRY_INTEGRITY": "Every store chain verifies; every admission is VERIFIED and re-executed by a second process; at least one refusal is preserved.",
+  "H4_COMPOSITION": "REGISTRY_COMPOSE on F3 beats SINGLE_BEST on F3 by >=0.10, both salts.",
+  "H5_TRANSFER": "REGISTRY_COMPOSE on F3 is >=0.85 and within 0.05 of ORACLE_COMPOSITE, both salts.",
+  "H6_PERSISTENCE": "A second descendant process reproduces the first exactly and the chain verifies after restart.",
+  "H7_PROCESS": "PRIOR uses strictly fewer mechanism fits than EXHAUSTIVE while staying within 0.05 accuracy, both salts.",
+  "H8_META": "Reported separately (does not gate): a meta-policy selecting between PRIOR and FIXED is non-inferior; strict improvement must be demonstrated on both salts.",
+  "H9_GOVERNANCE": "Replay, expiry, revocation and forged-signature permits are all refused; a fresh permit is accepted.",
+  "H10_ANTI_HARDCODE": "The registry mechanism refitted on shuffled labels stays at or below the majority-class floor (+0.05) or 0.65 absolute, on every family, both salts."
+ },
+ "verdict_rule": "COGNITIVE_INHERITANCE_SUPPORTED iff H1,H2,H3,H4,H5,H6,H7,H9,H10 all hold; H8 is reported as meta_improvement and never gates.",
+ "stopping_rule": "one run; no re-run after seeing sealed outcomes except to fix a defect that prevents measurement",
+ "deviations": [
+  {
+   "id": "D1",
+   "when": "2026-11-29, before any sealed measurement",
+   "what": "The admission gate was changed from 'beat the runner-up by >=0.02' to 'the simplest mechanism within 0.01 of the best dev accuracy, and a replacement must win >=4 of 6 dev worlds'; a family whose verified best is TREE2 is admitted as DEFAULT_IS_VERIFIED_BEST.",
+   "why": "TT3 (a full 3-bit table) ties the exact mechanism on all three development families, so the runner-up margin is always 0 and the original gate is unsatisfiable; and the default family could never be admitted, which would leave the composer without a TREE2 part. The first launch failed at composition with zero admitted capabilities and wrote no report; no sealed world had been drawn. The replacement follows the CLASSEL simplicity rule.",
+   "effect": "No sealed outcome existed. Salts, families, mechanisms, thresholds for the other hypotheses and the verdict rule are unchanged."
+  },
+  {
+   "id": "D2",
+   "when": "2026-11-29, after a development smoke run on throwaway salts",
+   "what": "The composition operator XOR was replaced by RESIDUAL (sequential: B fitted on y XOR A, outputs XOR-combined); AND and OR remain as controls.",
+   "why": "XOR of two predictors each fitted to y on half the features cannot recover a component-wise truth: the second half only sees a marginal it cannot learn (measured oracle 0.51). RESIDUAL is the operator the truth actually needs. The smoke run used throwaway salts and produced no sealed result.",
+   "effect": "No sealed outcome existed. The dev gate (>=0.85 and >= best single + 0.10) is unchanged."
+  },
+  {
+   "id": "D3",
+   "when": "2026-11-29, before the sealed run",
+   "what": "H7's equal-quality band widened from 0.02 to 0.05.",
+   "why": "The cheap policy stops at the first mechanism that beats the default by 0.05, so it may stop on a mechanism slightly worse than the exhaustive winner. A 0.02 band measures selection noise, not the research-efficiency claim. 0.05 is fixed in advance.",
+   "effect": "No sealed outcome existed."
+  },
+  {
+   "id": "D4",
+   "when": "2026-11-29, before the sealed run",
+   "what": "H10's shuffled-label threshold became max(0.65, majority-class + 0.05).",
+   "why": "An imbalanced test set lets a near-constant predictor score above 0.65 without learning. The control must be compared with the majority-class floor as well as an absolute bar.",
+   "effect": "No sealed outcome existed."
+  }
+ ],
+ "pilot_disclosure": "No pilot. Salts, families, thresholds and hypotheses were fixed before any sealed world was drawn.",
+ "salt_commitments": [
+  "07f458bd7f9cbb34c975276741323934dd4d4d9f050453d158e13148ebeb8729",
+  "6cd773e9e52ed4686d40956def1ce7f765c7b3fc010550d2340717559aff7d7d"
+ ]
+}

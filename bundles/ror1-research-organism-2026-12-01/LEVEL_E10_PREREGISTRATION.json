@@ -1,0 +1,50 @@
+{
+  "schema": "cain42.level_e10.preregistration.v1",
+  "study": "LEVEL-E-10",
+  "title": "The research organism that must cash in a revisited regime",
+  "status_line": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+  "created_at": "2026-12-01T00:00:00Z",
+  "frozen_before_result": true,
+  "question": "At an equal per-generation meta budget, does an organism that accumulates a research record and a learned hypothesis prior produce better subsequent improvements than (a) a compute-matched organism with no memory of earlier generations, (b) a frozen baseline, (c) randomized procedure search, and (d) an ablation without regime-keyed memory, and does its own generation 5 beat its generation 2 on the revisited regime?",
+  "independent_unit": "one sealed family",
+  "design": {
+    "world": "hidden conjunction of 3 of 12 boolean features; a campaign may ask 6 labelled rows, then names the concept",
+    "utility": "balanced accuracy over all 2^12 inputs (1.0 only when exactly right)",
+    "regimes": {"A": [0,1,2,3,4,5], "B": [6,7,8,9,10,11], "C": [0,2,4,6,8,10], "held_out_D": [1,3,5,7,9,11]},
+    "generation_regimes": ["A","B","C","A","B","C"],
+    "config_space": 24,
+    "config_axes": {"mixture": 4, "prior_strength": 3, "prior_mode": 2},
+    "arms": ["FROZEN","RANDOM","MATCHED","LEARNED","RECURSIVE","ABLATION","ADVERSARIAL"],
+    "dev_campaigns_per_generation": 12,
+    "sealed_families_per_generation_per_salt": 64,
+    "salts": 2,
+    "generations": 6,
+    "matched_compute": "every arm spends exactly 12 development campaigns per generation and 64 sealed campaigns per generation; the procedure search is limited by the same meta budget",
+    "held_out": "every generation uses fresh sealed families; the dev and sealed splits are disjoint; held-out regime D is never used for selection"
+  },
+  "primary_hypotheses": {
+    "H1_RECURSIVE_gt_MATCHED": "RECURSIVE > MATCHED (compute-matched, no memory) at generation 5 by at least SESOI",
+    "H2_RECURSIVE_gt_FROZEN": "RECURSIVE > FROZEN at generation 5 by at least SESOI",
+    "H5_COMPOUNDING_gen5_gt_gen2": "RECURSIVE generation 5 > RECURSIVE generation 2 on the same final sealed families by at least SESOI",
+    "H7_GENERALIZATION_heldout": "RECURSIVE > MATCHED on the held-out regime D by at least SESOI"
+  },
+  "secondary_hypotheses": {
+    "H3_RECURSIVE_gt_RANDOM": "RECURSIVE > RANDOM at generation 5",
+    "H4_RECURSIVE_gt_ABLATION": "RECURSIVE > ABLATION (no regime-keyed record) at generation 5",
+    "H6_RECURSIVE_gt_ADVERSARIAL": "RECURSIVE > ADVERSARIAL (15% poisoned development answers) at generation 5"
+  },
+  "sesoi": 0.05,
+  "paired_unit": "sealed family, shared by both arms in a contrast",
+  "power_rule": "report MDE80 at the achieved n and the n required for 80% power at SESOI; a contrast that is not powered to SESOI is UNDERPOWERED regardless of its p-value",
+  "four_outcomes": ["CONFIRMED", "INFORMATIVE_NULL", "UNDERPOWERED", "NEGATIVE"],
+  "support_rule": "supported iff mean >= SESOI and one-sided paired p < 0.05 and wins > losses; primary hypotheses also require Holm < 0.05",
+  "verdict_rule": {
+    "LEVEL_E_SUPPORTED": "all four primary hypotheses supported after Holm",
+    "PARTIAL": "H1 supported after Holm and at least one other primary supported",
+    "NOT_SUPPORTED": "H1 not supported after Holm"
+  },
+  "falsifier": "H1 fails at equal meta budget, or the compounding contrast is not positive, or the held-out regime shows negative transfer",
+  "deviations_policy": "any change after this file is written is recorded in LEVEL_E10_DEVIATIONS.json and checked by the verifier",
+  "model_calls": 0,
+  "api_usd": 0.0
+}

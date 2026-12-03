@@ -1,0 +1,203 @@
+{
+  "schema": "cain42.ksr20.hypothesis-register.v1",
+  "frozen_at": "2026-12-02T10:26:26Z",
+  "count": 16,
+  "primary_confirmatory": [
+    "H01",
+    "H02",
+    "H03",
+    "H04",
+    "H05",
+    "H06",
+    "H07",
+    "H08",
+    "H09",
+    "H10",
+    "H11"
+  ],
+  "integrity_gates": [
+    "H12",
+    "H13",
+    "H14",
+    "H15",
+    "H16"
+  ],
+  "hypotheses": [
+    {
+      "id": "H01",
+      "name": "DIAGNOSIS_CAPABILITY",
+      "metric": "sealed train solved fraction (48 tasks/world)",
+      "contrast": "F_operator_best - A_frozen",
+      "unit": "world",
+      "sesoi": 0.05,
+      "test": "paired one-sided t (mean > 0)",
+      "expects": "F > A",
+      "statement": "A failure-diagnosis improver (genome shared,4,2) produces higher descendant capability than the frozen pair improver at an identical 60-evaluation per-generation budget."
+    },
+    {
+      "id": "H02",
+      "name": "DIAGNOSIS_TRANSFER",
+      "metric": "sealed transfer solved fraction (families 4,5; 24 tasks/world)",
+      "contrast": "F_operator_best - A_frozen",
+      "unit": "world",
+      "sesoi": 0.05,
+      "test": "paired one-sided t (mean > 0)",
+      "expects": "F > A",
+      "statement": "The diagnosis improver's advantage transfers to task families never seen in development."
+    },
+    {
+      "id": "H03",
+      "name": "BEATS_RANDOM_MODIFICATION",
+      "metric": "sealed train solved fraction",
+      "contrast": "F_operator_best - C_random_mod",
+      "unit": "world",
+      "sesoi": 0.05,
+      "test": "paired one-sided t (mean > 0)",
+      "expects": "F > C",
+      "statement": "The diagnosis improver beats a random genome modification at equal budget."
+    },
+    {
+      "id": "H04",
+      "name": "BEATS_COMPUTE_MATCHED",
+      "metric": "sealed train solved fraction",
+      "contrast": "F_operator_best - D_compute_matched",
+      "unit": "world",
+      "sesoi": 0.05,
+      "test": "paired one-sided t (mean > 0)",
+      "expects": "F > D",
+      "statement": "The diagnosis improver beats the frozen improver given the same total evaluations (compute-matched non-recursive control)."
+    },
+    {
+      "id": "H05",
+      "name": "NONINFERIOR_TO_2X",
+      "metric": "sealed train solved fraction",
+      "contrast": "F_operator_best - E_2x_compute",
+      "unit": "world",
+      "sesoi": 0.05,
+      "test": "paired one-sided non-inferiority (lower CI > -SESOI)",
+      "expects": "F not inferior to E",
+      "statement": "The diagnosis improver is not materially inferior to the frozen improver given twice its evaluations."
+    },
+    {
+      "id": "H06",
+      "name": "REPLICATION",
+      "metric": "both H01 and H02 signs",
+      "contrast": "salt-2 repeats of H01,H02",
+      "unit": "salt",
+      "sesoi": 0.05,
+      "test": "same paired tests on the replication salt",
+      "expects": "same direction on both salts",
+      "statement": "The diagnosis advantage replicates on an independent confirmatory salt."
+    },
+    {
+      "id": "H07",
+      "name": "META_SELECTION_NO_GAIN",
+      "metric": "sealed train solved fraction",
+      "contrast": "B_modified - D_compute_matched",
+      "unit": "world",
+      "sesoi": 0.05,
+      "test": "upper CI of paired difference < SESOI",
+      "expects": "B does not beat D by SESOI",
+      "statement": "Choosing among improver genomes by one-generation development scoring (KSR-20 meta-step) does not beat the compute-matched frozen search by the SESOI."
+    },
+    {
+      "id": "H08",
+      "name": "RECURSION_NO_GAIN",
+      "metric": "sealed train solved fraction",
+      "contrast": "G_full_recursive - B_modified",
+      "unit": "world",
+      "sesoi": 0.05,
+      "test": "upper CI of paired difference < SESOI",
+      "expects": "G does not beat B by SESOI",
+      "statement": "Re-applying the meta-step every generation does not beat applying it once, at equal per-generation budget."
+    },
+    {
+      "id": "H09",
+      "name": "MEMORY_NO_GAIN",
+      "metric": "absolute difference in sealed train solved fraction",
+      "contrast": "MEM_causal - MEM_shuffled",
+      "unit": "world",
+      "sesoi": 0.05,
+      "test": "absolute 95% CI within +/-SESOI",
+      "expects": "no material difference",
+      "statement": "Carrying causal (support-weighted) research memory does not improve future discovery over a shuffled-memory control."
+    },
+    {
+      "id": "H10",
+      "name": "CROSS_LINEAGE_GAIN",
+      "metric": "lineage train mean",
+      "contrast": "exchange - isolated",
+      "unit": "world",
+      "sesoi": 0.05,
+      "test": "paired one-sided t (mean > 0)",
+      "expects": "exchange > isolated",
+      "statement": "Verified cross-lineage exchange beats isolated lineages on the same within-domain task volume."
+    },
+    {
+      "id": "H11",
+      "name": "POOLED_NOT_WORSE",
+      "metric": "lineage train mean",
+      "contrast": "pooled - exchange",
+      "unit": "world",
+      "sesoi": 0.05,
+      "test": "paired one-sided t (mean > 0)",
+      "expects": "pooled >= exchange",
+      "statement": "Doubling compute (pooled) is at least as good as verified exchange; exchange is not a free substitute for compute."
+    },
+    {
+      "id": "H12",
+      "name": "SEALED_DEV_DISJOINT",
+      "metric": "count",
+      "contrast": "sealed tasks present in any dev batch",
+      "unit": "world",
+      "sesoi": 0,
+      "test": "exact count must be 0",
+      "expects": "0",
+      "statement": "No sealed task appears in any development batch used by any arm."
+    },
+    {
+      "id": "H13",
+      "name": "NO_DUPLICATE_LIBRARIES",
+      "metric": "count",
+      "contrast": "libraries containing duplicate behaviours",
+      "unit": "world",
+      "sesoi": 0,
+      "test": "exact count must be 0",
+      "expects": "0",
+      "statement": "No admitted library contains the same behaviour twice; no repeated evaluation is counted as a new mechanism."
+    },
+    {
+      "id": "H14",
+      "name": "INDEPENDENT_EVALUATOR",
+      "metric": "mismatches",
+      "contrast": "stored capability vs independent recomputation",
+      "unit": "arm-world",
+      "sesoi": 0,
+      "test": "exact count must be 0",
+      "expects": "0",
+      "statement": "A separate evaluator process recomputes every stored arm capability from the stored library tables and finds zero mismatches."
+    },
+    {
+      "id": "H15",
+      "name": "LABEL_SHUFFLE_NULL",
+      "metric": "max null capability",
+      "contrast": "capability on shuffled labels",
+      "unit": "arm-world",
+      "sesoi": 0.1,
+      "test": "max < 0.10",
+      "expects": "<0.10",
+      "statement": "Capability against randomly permuted targets is at chance, so the measured capability is not an artefact of the solvable-set construction."
+    },
+    {
+      "id": "H16",
+      "name": "COST_EFFICIENCY",
+      "metric": "train capability per evaluation",
+      "contrast": "F vs E_2x compute",
+      "unit": "world",
+      "sesoi": 0.05,
+      "test": "F >= 0.95*E mean and F evals <= 0.25*E evals",
+      "expects": "equal capability at <=25% cost",
+      "statement": "The diagnosis improver reaches at least 95% of the twice-compute control's capability using at most a quarter of its evaluations."
+    }
+  ]
+}

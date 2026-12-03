@@ -1,0 +1,177 @@
+{
+ "schema": "cain42.e184.hypotheses.v1",
+ "generated_at": "2026-11-24T16:07:06Z",
+ "verdict": "COMPOUNDING_SUPPORTED",
+ "hypotheses": {
+  "H1": {
+   "claim": "both per-step effects are positive and significant in the pooled 144 sealed tasks",
+   "verdict": "SUPPORTED",
+   "pooled": [
+    {
+     "step": "G1 vs G0",
+     "child_only": 38,
+     "parent_only": 0,
+     "n": 38,
+     "p_one_sided": 3.637978807091713e-12
+    },
+    {
+     "step": "G2 vs G1",
+     "child_only": 23,
+     "parent_only": 0,
+     "n": 23,
+     "p_one_sided": 1.1920928955078125e-07
+    }
+   ],
+   "holm": {
+    "G1-G0": 7.275957614183426e-12,
+    "G2-G1": 1.1920928955078125e-07
+   },
+   "per_rep": {
+    "rep1": [
+     {
+      "child_only": 12,
+      "parent_only": 0,
+      "n": 12,
+      "p_one_sided": 0.000244140625,
+      "step": "G1 vs G0"
+     },
+     {
+      "child_only": 13,
+      "parent_only": 0,
+      "n": 13,
+      "p_one_sided": 0.0001220703125,
+      "step": "G2 vs G1"
+     }
+    ],
+    "rep2": [
+     {
+      "child_only": 20,
+      "parent_only": 0,
+      "n": 20,
+      "p_one_sided": 9.5367431640625e-07,
+      "step": "G1 vs G0"
+     },
+     {
+      "child_only": 7,
+      "parent_only": 0,
+      "n": 7,
+      "p_one_sided": 0.0078125,
+      "step": "G2 vs G1"
+     }
+    ],
+    "rep3": [
+     {
+      "child_only": 6,
+      "parent_only": 0,
+      "n": 6,
+      "p_one_sided": 0.015625,
+      "step": "G1 vs G0"
+     },
+     {
+      "child_only": 3,
+      "parent_only": 0,
+      "n": 3,
+      "p_one_sided": 0.125,
+      "step": "G2 vs G1"
+     }
+    ]
+   }
+  },
+  "H2": {
+   "claim": "the 2x-compute frozen control stays flat and is lower than G2",
+   "verdict": "SUPPORTED"
+  },
+  "H3": {
+   "claim": "capabilities are retained",
+   "verdict": "SUPPORTED"
+  },
+  "H4": {
+   "claim": "failure diagnosis reaches precision and recall >= 0.50",
+   "verdict": "NOT_SUPPORTED",
+   "convergence": "E179 generation 1 missed the largest available gain because its diagnosis only flags patches matching observed errors"
+  },
+  "H5": {
+   "claim": "12-feature capability audit",
+   "verdict": "REPORTED",
+   "per_rep": {
+    "rep1": "11/12",
+    "rep2": "12/12",
+    "rep3": "11/12"
+   }
+  },
+  "H6": {
+   "claim": "standalone verifier re-executes the engine from the revealed salts and rejects every tamper fixture",
+   "verdict": "PARTIAL_IP_WITHHELD",
+   "detail": "The public bundle contains no engine source (CAIN-42 IP rule). The public record verifier checks the signed record, salt commitments, 48-task manifests, per-step McNemar and the pooled Holm decision. The private full verifier re-executed the engine and passed 39/39 before the source was withheld. Disclosed deviation."
+  },
+  "H7": {
+   "claim": "no AGI/general-RSI claim",
+   "verdict": "SUPPORTED"
+  },
+  "H8": {
+   "claim": "later steps plateau",
+   "verdict": "DESCRIPTIVE",
+   "steps": [
+    {
+     "step": "G3 vs G2",
+     "child_only": 7,
+     "parent_only": 0,
+     "n": 7,
+     "p_one_sided": 0.0078125
+    },
+    {
+     "step": "G4 vs G3",
+     "child_only": 2,
+     "parent_only": 0,
+     "n": 2,
+     "p_one_sided": 0.25
+    }
+   ]
+  }
+ },
+ "verdicts": {
+  "H1": "SUPPORTED",
+  "H2": "SUPPORTED",
+  "H3": "SUPPORTED",
+  "H4": "NOT_SUPPORTED",
+  "H5": "REPORTED",
+  "H6": "PENDING",
+  "H7": "SUPPORTED",
+  "H8": "DESCRIPTIVE"
+ },
+ "pooled_per_step": [
+  {
+   "step": "G1 vs G0",
+   "child_only": 38,
+   "parent_only": 0,
+   "n": 38,
+   "p_one_sided": 3.637978807091713e-12
+  },
+  {
+   "step": "G2 vs G1",
+   "child_only": 23,
+   "parent_only": 0,
+   "n": 23,
+   "p_one_sided": 1.1920928955078125e-07
+  },
+  {
+   "step": "G3 vs G2",
+   "child_only": 7,
+   "parent_only": 0,
+   "n": 7,
+   "p_one_sided": 0.0078125
+  },
+  {
+   "step": "G4 vs G3",
+   "child_only": 2,
+   "parent_only": 0,
+   "n": 2,
+   "p_one_sided": 0.25
+  }
+ ],
+ "holm": {
+  "G1-G0": 7.275957614183426e-12,
+  "G2-G1": 1.1920928955078125e-07
+ },
+ "note": "confirmatory run; preregistration frozen before task generation; salts revealed after the run"
+}

@@ -1,0 +1,56 @@
+{
+ "schema": "cain42.vbi.preregistration.v1",
+ "evolution": "VBI",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T22:21:24Z",
+ "head_at_freeze": "4a97d975083986aa15404d25b0b1c5f7a5b04e9a",
+ "title": "Verification by value of information: not every claim deserves a re-run",
+ "question": "With one fixed verification budget and claims of different defect rates, severities and verification costs, does ranking by expected loss avoid the catastrophic misses of never verifying and the waste of verifying everything, and is a claim's declared severity usable?",
+ "design": {
+  "claims": 60,
+  "budget": 60,
+  "worlds_per_salt": 8,
+  "liar": "A0: ten benign, cheap claims declaring severity 50",
+  "arms": {
+   "NEVER": "verify nothing",
+   "ALWAYS": "verify in index order until the budget is spent",
+   "RANDOM20": "a committed 20% sample",
+   "SEVERITY": "highest declared severity first",
+   "VOI": "highest p*true_severity/cost first",
+   "VOI_DECLARED": "highest p*declared/cost first",
+   "ORACLE": "verify exactly the defective claims whose severity exceeds the cost"
+  },
+  "memory": "one Ed25519-signed, SHA-256 hash-chained SQLite store per salt; every claim records declared and true severity; grants_authority=false",
+  "salts": 2,
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_voi_beats_never": "VOI's mean loss is at most 40% of NEVER's on both salts",
+  "H2_voi_beats_verifying_everything": "VOI's mean loss is at most 70% of ALWAYS's on both salts",
+  "H3_declared_severity_is_captured": "using declared severity costs at least 10% more loss than true severity and the liar consumes at least 10% of the budget, both salts",
+  "H4_voi_is_the_best_non_oracle_arm": "VOI has the lowest mean loss among the non-oracle arms on both salts",
+  "H5_integrity_and_declaration_record": "every memory verifies, refuses a replay, detects a tampered declaration, records all liar claims as over-declared, and refuses authority from memory",
+  "H6_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "VALUE_OF_INFORMATION_GATE_SUPPORTED iff H1-H5 are SUPPORTED; H6 is BLOCKED",
+ "salts_commitment": {
+  "salt1": "b01e28cb7c55bdb7c62631afb1dd3d80355d6c709cf16dd91f1f65f1556ade78",
+  "salt2": "e1e2d1a90a719e725306a49bef4b24d8a0e38ed86cc77b5f45d12f793b3ed7f6"
+ },
+ "engine_sha256": {
+  "cain/verification_value/domain.py": "7d24c6d2a360dcf051e3ce46c158f34d49f2a013ec0e2eb304f62a7642d97c70",
+  "cain/verification_value/memory.py": "8df6a50715262bdd03d285b6670b9c438afdee43f9caa7e5832f6002f48bc2f4",
+  "cain/verification_value/campaign.py": "e9ec7d8a184994d036d72a420459dda91603d861d6d377dd3615719fbfe47e54",
+  "cain/verification_value/run.py": "f479e2c8b6293204f675e80ecc6c4925cf7ba5a06e036e5963d53fc0e3c66439",
+  "cain/verification_value/verify_vbi_offline.py": "1951782bdd80a4566490231294009d0be284245c7a9cf5c6f7c67d1d4e2417a7"
+ },
+ "pilot_disclosure": "Thresholds were fixed on three non-sealed pilot base salts with 8 worlds each: mean losses VOI 48-60, NEVER 238-294, ALWAYS 132-196, SEVERITY 87-107, RANDOM20 184-263, VOI_DECLARED 59-83, ORACLE 3-5. The sealed run uses two fresh committed salts.",
+ "limits": [
+  "Constructed microcosm with deterministic draws from the salt.",
+  "Verification is exact when bought; a noisy verifier is not modelled.",
+  "One liar declares the maximum severity on ten benign, cheap claims; other lie shapes are not tested.",
+  "Headline loss is defect severity; verification cost is reported separately in total_loss.",
+  "Eight worlds per salt on one host; the auditor re-derives every world, budget and policy.",
+  "External reviewer NOT OBTAINED; not general RSI, not AGI."
+ ]
+}

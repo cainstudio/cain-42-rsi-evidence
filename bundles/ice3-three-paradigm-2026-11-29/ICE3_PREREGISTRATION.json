@@ -1,0 +1,30 @@
+{
+ "schema": "cain42.ice3.prereg.v1",
+ "study": "ICE-3",
+ "name": "ice3-three-paradigm-2026-11-29",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "created_at": "2026-11-29T12:11:59Z",
+ "salt_commitments": {
+  "salt1": "efe7f0a0945277f53bc4869e52b88f3fa68376f4957baa195d678f06ed8673ed",
+  "salt2": "36bfd486b2cf172175afdc995df8b3680b97d92d7500aa19042a8297612fceb0"
+ },
+ "families": [
+  "xor_uns (30-node parity UNSAT)",
+  "xor_sat (30-node parity SAT)",
+  "sat100 (n=100 r=4.0)",
+  "uns55 (n=55 r=4.6)"
+ ],
+ "capabilities": [
+  "dpll (occ_balance, 300k literal visits)",
+  "walksat (0.5 noise, 5k flips/2s)",
+  "gauss (GF(2) elimination)"
+ ],
+ "hypotheses": {
+  "H1_router_beats_dpll": "LEARNED > FIXED_DPLL, pooled p<0.05",
+  "H2_router_beats_walksat": "LEARNED > FIXED_WALKSAT, pooled p<0.05",
+  "H3_router_beats_gauss": "LEARNED > FIXED_GAUSS, pooled p<0.05",
+  "H4_router_near_oracle": "LEARNED within 2 of dev-selected ORACLE on both salts"
+ },
+ "probe_rule": "probe all three paradigms on 2 dev instances per family; choose by solved then name",
+ "external_review": "NOT_OBTAINED"
+}

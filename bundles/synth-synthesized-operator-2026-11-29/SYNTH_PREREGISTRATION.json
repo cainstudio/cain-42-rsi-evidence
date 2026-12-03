@@ -1,0 +1,73 @@
+{
+ "design": {
+  "arms_L1": [
+   "SCAN2",
+   "PEEL",
+   "SYNTH",
+   "RANDOM_T",
+   "EQUAL"
+  ],
+  "compute_match": "EQUAL is the declared enumeration run to the same fit budget the SYNTH arm used",
+  "cost_model": "one fit = one learner evaluation on a fixed sample; every fit counted",
+  "domain": "8-bit boolean functions; 120 train / 56 dev / 32 verify / 48 sealed per world; sealed never read",
+  "families": [
+   "PARITY3",
+   "P5",
+   "DNF2",
+   "D3",
+   "D4",
+   "D5",
+   "XFER",
+   "MTEST"
+  ],
+  "salts": "2 committed sealed salts, 1 committed meta salt (meta worlds are never sealed)",
+  "worlds_per_family": 24
+ },
+ "external_review": "NOT COMPLETED",
+ "frozen_at": "2026-11-29T16:31:57Z",
+ "gates": [
+  "H1_synth_beats_scan2_D3",
+  "H2_synth_beats_equal_D3",
+  "H3_synth_beats_random_D3",
+  "H5_meta_synth_beats_select",
+  "H6_inheritance_compounds",
+  "H8_transfer",
+  "H10_governance",
+  "H11_null_collapses"
+ ],
+ "hypotheses": {
+  "H10_governance": "6/6 probes",
+  "H11_null_collapses": "SYNTH sealed <= 0.62 with shuffled training labels",
+  "H12_no_regression_dnf2": "SYNTH >= SCAN2 - 0.05 on DNF2 (expected to be the failure envelope)",
+  "H1_synth_beats_scan2_D3": "SYNTH - SCAN2 >= +0.08 on D3, both salts",
+  "H2_synth_beats_equal_D3": "SYNTH - EQUAL >= +0.05 on D3, both salts (same fit budget)",
+  "H3_synth_beats_random_D3": "SYNTH - RANDOM_T >= +0.08 on D3, both salts (structure, not luck)",
+  "H4_primitive_load_bearing": "SYNTH - PEEL >= +0.04 on D3, both salts",
+  "H4b_synth_beats_scan2_D4": "SYNTH - SCAN2 >= +0.08 on D4, both salts",
+  "H5_meta_synth_beats_select": "M_SYNTH operator >= M_SELECT operator + 0.05 on sealed MTEST, budget 12=12",
+  "H6_inheritance_compounds": "INHERIT >= FRESH + 0.05 on sealed D5, budget 12=12",
+  "H7_no_regression_core": "SYNTH >= SCAN2 - 0.02 on PARITY3 and P5",
+  "H8_transfer": "SYNTH - SCAN2 >= +0.08 on XFER, both salts",
+  "H9_continuity": "a repeated computation reproduces dev/verify/sealed/cost/program hash exactly"
+ },
+ "known_limitations": [
+  "constructed boolean families; F4/F5 are designed to lie outside the declared library",
+  "the operator genome and its fragments are operator-declared; the organism selects and composes them",
+  "one host, deterministic, 0 model calls, no neural weights",
+  "the sealed split is never read, but the study author wrote the generators",
+  "no external reviewer; the evidence key is self-generated"
+ ],
+ "legal_entity": "FIRME AI CORPORATION",
+ "levels": {
+  "L1": "a synthesised operator produces better programs than the declared baseline (SCAN2)",
+  "L2": "the meta-improver that can synthesise a new primitive beats the one restricted to declared operators",
+  "L3": "inheriting the generation-1 operator improves the generation-2 synthesis at a matched search budget"
+ },
+ "question": "Can an organism discover a new improvement mechanism (a k-bit lookup-table primitive that the declared library cannot express), use it to beat the declared improver and untargeted search at an equal fit budget, and then inherit it so that the next synthesis is better under a matched search budget?",
+ "salt_commitment_sha256": "173603ed26514b119bb28cb7fe417327d4ab6bb78abe155f6842159bed1f7992",
+ "schema": "cain42.synth.preregistration.v1",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "SYNTH-1",
+ "title": "Synthesis of a new improvement operator, and inheritance of it for the next synthesis",
+ "verdict_rule": "SYNTHESIZED_OPERATOR_AND_INHERITANCE_SUPPORTED iff all 8 gates pass; PARTIAL iff >=5; otherwise NOT_SUPPORTED. H4/H4b/H7/H9/H12 are reported, not gated."
+}

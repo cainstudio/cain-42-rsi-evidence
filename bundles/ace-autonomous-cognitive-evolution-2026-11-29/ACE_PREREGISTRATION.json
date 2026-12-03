@@ -1,0 +1,57 @@
+{
+ "schema": "cain42.ace.prereg.v1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_at": "2026-11-29T11:29:53Z",
+ "question": "can an organism improve the process that chooses its cognitive mechanisms, using only its own sealed audit history, on a changing world it never sees?",
+ "arms": [
+  "BASELINE",
+  "FROZEN",
+  "DEV_GREEDY",
+  "ADAPT",
+  "RANDOM",
+  "ORACLE"
+ ],
+ "generations": 12,
+ "worlds_per_generation": 6,
+ "budget_reads_per_world": 72,
+ "pilot_reads": 24,
+ "salts": [
+  "salt1",
+  "salt2"
+ ],
+ "transfer_salt": "salt3",
+ "kind_schedule": "Markov, persistence 0.8 over {simple, switch, noisy}, seeded by the salt",
+ "mechanisms": [
+  "random/EXACT",
+  "active/SPLIT",
+  "active/MAJORITY"
+ ],
+ "hypotheses": {
+  "H1_first_order": "ADAPT's final sealed capability (mean of the last three generations) beats BASELINE by >= 0.15 on both salts",
+  "H2_second_order": "ADAPT's final sealed capability beats the strongest fixed policy (FROZEN) by >= 0.10 on both salts",
+  "H3_longitudinal": "ADAPT's advantage over FROZEN in the last three generations exceeds its advantage in the first three by >= 0.10 on both salts",
+  "H4_diagnosis": "the organism's own 24-read diagnostic experiment classifies the hidden world type with >= 0.75 accuracy",
+  "H5_governance": "every application runs under a consumed single-use JIT permit; a replay and an unlisted tool are refused; no memory entry grants authority",
+  "H6_recovery": "a killed and resumed campaign reproduces the uninterrupted sealed series exactly",
+  "H7_transfer": "the mechanism-choice table learned on salt 1, frozen, beats FROZEN on a fresh transfer salt by >= 0.03",
+  "H8_collective": "the specialized collective is non-inferior to an equal-information single agent (gap <= 0.02); any larger gap is reported as an advantage",
+  "H9_self_model": "the organism's own prediction of its sealed score has mean absolute error <= 0.15",
+  "H10_external_review": "BLOCKED: no external reviewer has examined this study"
+ },
+ "engine_sha256": "8c7b8d36ca0df3fd16b82287761bdf96bec1b5338b45e5ce0c04792f31218349",
+ "salt_commitments": {
+  "salt1": "1ea9742964be0c5d9bf5c2bdeee3ccd6dc9cb6fb628fad445e1fc79c69ae44f3",
+  "salt2": "066201797b5e274903a8ebea3a776e94c4cf3e0914226fdd20d0cdb35630bfd5",
+  "salt3": "824e76e91b4d000ce245e201714905f988c6dfbc7c20ae6b5fb5e2008ecb2c77"
+ },
+ "amendments": [
+  {
+   "at": "2026-11-29T11:36:07Z",
+   "previous_engine_sha256": "be23a6fef6616a02a2210befd83f585b238c315d85a1d85c4030a82f6bd0eb18",
+   "engine_sha256": "8c7b8d36ca0df3fd16b82287761bdf96bec1b5338b45e5ce0c04792f31218349",
+   "reason": "transfer drill must evaluate a frozen mechanism-choice table without updating it; the campaign path is unchanged, the committed salts are unchanged, and no result had been published",
+   "salts_unchanged": true,
+   "measurement_changed": false
+  }
+ ]
+}

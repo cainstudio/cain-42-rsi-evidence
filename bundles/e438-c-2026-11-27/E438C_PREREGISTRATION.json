@@ -1,0 +1,40 @@
+{
+ "schema": "cain42.e438c.preregistration.v1",
+ "evolution": "E438-C",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T18:48:55Z",
+ "head_at_freeze": "0510c62b8af25922cc88d1b078c4e134a5f2e9eb",
+ "title": "Cross-host replication of the signed memory",
+ "question": "Does the signed memory replicate byte-identically to a second host, fail closed when the remote is deleted, and detect a remote tail truncation against a locally pinned head?",
+ "design": {
+  "salts": 2,
+  "macros": 16,
+  "tasks": 24,
+  "host": "45.76.169.191",
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_remote_identity": "the remote log is byte-identical to the local export on both salts",
+  "H2_remote_loss": "a deleted remote fails a file check and a re-push restores identity on both salts",
+  "H3_remote_truncation": "a remote tail truncation is detected by the locally pinned head on both salts",
+  "H4_capability": "the local library still solves 24/24 on both salts",
+  "H5_governance": "both local chains verify",
+  "H6_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "CROSS_HOST_REPLICATION_SUPPORTED iff H1-H5 SUPPORTED (H6 BLOCKED); otherwise NOT_SUPPORTED",
+ "salts_commitment": {
+  "salt1": "f1f741f5868db4dac9a533fe68091d703a788bd15b042d9fcd905996063e4c1a",
+  "salt2": "b8876ad6925e23bbcaca42835a8412e2f112d896f2bdcdec8dfd6aa934ec9672"
+ },
+ "engine_sha256": {
+  "cain/cross_host_lifecycle/run.py": "50de34c8576cc6e4d189d734cef23070059f0acac5aba09505c757c3df2622da",
+  "cain/cain2027/e420m/domain.py": "6a0352b15f3d45541c621e461531647f40eefe70d9a9a94b66e42d8528c149ee",
+  "cain/cain2027/e422m/memory.py": "ce350d817c0755584ffabc05741daef751649659718168f52144799d434a39a9"
+ },
+ "limits": [
+  "Constructed value-algebra microcosm; deterministic arithmetic, not LLM agents; 0 model calls.",
+  "The remote is written by an SSH push after the local commit, not a remote-first append.",
+  "Two hosts in one administrative domain; the remote reader is a file check.",
+  "External reviewer NOT OBTAINED; not general RSI."
+ ]
+}

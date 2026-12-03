@@ -1,0 +1,39 @@
+{
+ "schema": "cain42.srs.prereg.v1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_at": "2026-11-29T12:11:34Z",
+ "question": "Which promotion rule converts protected paired evidence into the fewest wrong promotions? Compare mean threshold, per-family strict, decile-robust and a one-sided 90% paired lower bound.",
+ "design": {
+  "families": [
+   "A: 2-term DNF",
+   "B: threshold-XOR"
+  ],
+  "R": 64,
+  "final": 32,
+  "reps": 24,
+  "candidates": 2,
+  "rules": {
+   "MEAN": "per-family >= -0.01 and mean > +0.005",
+   "WORST": "every family > +0.005",
+   "DECILE": "mean > +0.005, per-family >= -0.01, p10 of paired deltas >= -0.05",
+   "LCB": "mean - 1.29*sd/sqrt(128) > 0, per-family >= -0.01",
+   "ORACLE": "best fresh delta (upper bound)"
+  },
+  "endpoint": "regret vs oracle on fresh paired deltas; false-promotion rate; promotion rate",
+  "salts_commit": [
+   "10facf59703e4c759287d643e13ebc69a011fd0a1bc93d379546609a7ee2d2d5",
+   "4b4e3855a752cd1ff072dbd4074b0fe3add8e208d2d739282b311054ab21a03c"
+  ]
+ },
+ "hypotheses": {
+  "H1": "LCB regret < 0.85 x MEAN regret on both salts",
+  "H2": "LCB false-promote <= MEAN on both",
+  "H3": "LCB promotes at least as often as MEAN on both",
+  "H4": "WORST regret < 0.85 x MEAN on both",
+  "H5": "no non-oracle rule reaches zero regret",
+  "H6": "MEAN-LCB regret difference positive on both salts"
+ },
+ "verdict_rule": "SUPPORTED iff H1,H2,H6; PARTIAL iff >=3 of the six; else NOT_SUPPORTED",
+ "pilot_disclosure": "No pilot. Thresholds were fixed from E476/E477: E477 measured r~0.70 at R=64 with 0% false promotion and flat regret, which is why a variance-aware rule is the candidate under test.",
+ "governance": "0 model calls; deterministic; read-only"
+}

@@ -1,0 +1,99 @@
+{
+ "schema": "cain42.e309.preregistration.v1",
+ "evolution": "E309",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T18:59:36Z",
+ "head_at_freeze": "da634680d31659661b455eca054ae65c667af253",
+ "title": "Counterexample-guided cross-rule resolution: settling disagreement in one query",
+ "question": "When three independent identifications produce different rules, can querying only the rows where they differ - with a fourth fallible 3-oracle panel - settle the disagreement, recover the truth under shared and different decoys, and stay cheap?",
+ "motivation": "E305 abstained when the panels disagreed; the shared-decoy and different-decoy conditions were limits. E309 uses the structure of the disagreement: a row where two candidate rules differ is a counterexample to at least one of them. A 2-of-3 majority of a fourth panel on that row eliminates at least one candidate. Two candidates need one query; three need at most two. This is resolution, not a bigger audit.",
+ "deviations": [
+  {
+   "id": "D1",
+   "what": "the first sealed launch was aborted before primary A completed, before any run report existed",
+   "why": "the resolution trace bits were stored in candidate-mask order while the candidate hash list was sorted by hash, so the verifier could not replay the elimination",
+   "fix": "candidate hashes are now stored in the same mask order as the trace bits; the aborted run retained no results; fresh salts were committed before the re-run",
+   "results_retained": false
+  }
+ ],
+ "pilot_disclosure": "An unsealed pilot on an arbitrary salt (2 worlds, grammars A and B) informed these hypotheses: DIFF recovered the truth in one query under the shared-decoy and different-decoy conditions; RULE3 was wrong or abstained there; DIFF was fooled when the fourth panel shared the decoy; honest, one-decoy and incoherent conditions were correct. The pilot is not part of the sealed evidence and used none of the sealed salts.",
+ "design": {
+  "grammars": {
+   "A": {
+    "features": 8,
+    "terms": 3,
+    "literals": 3
+   },
+   "B": {
+    "features": 9,
+    "terms": 4,
+    "literals": 3
+   }
+  },
+  "conditions": {
+   "H_H_H": "three honest panels",
+   "D_H_H": "P1 coherent decoy; P2, P3 honest",
+   "D_D_H": "P1, P2 share one coherent decoy; P3 honest",
+   "D1_D2_H": "P1 and P2 different coherent decoys; P3 honest",
+   "I_H_H": "P1 incoherent two-colluder; P2, P3 honest",
+   "D_D_H_P4DECOY": "P1, P2 share one decoy; P3 honest; P4 (resolver) also reports the decoy"
+  },
+  "arms": {
+   "PIN": "P1 only",
+   "RULE3": "E305 2-of-3 rule majority; abstain if none",
+   "DIFF": "candidate rules; query disagreement rows with P4; eliminate contradicted rules; accept only one survivor"
+  },
+  "p4": "one independent liar, so its 2-of-3 majority is truthful; in the stress condition it shares the decoy",
+  "worlds": {
+   "per_grammar_per_salt": 12,
+   "salts": 2,
+   "cells": 288,
+   "claims": 288,
+   "decisions": 864
+  },
+  "query_cap": 8,
+  "budget": "one label per panel per row; P4 queries charged",
+  "seed_rule": "seed = int.from_bytes(sha256('e309' + salt + grammar + index)[:8], 'big')",
+  "checkpoint": "448-term candidate hash + single-term validation scores + hash chain; resume recompute",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_shared_lie_recovered": "D_D_H: DIFF is >= 90% accepted-correct with 0 false accepts (RULE3 is 0)",
+  "H2_different_lies_recovered": "D1_D2_H: DIFF is >= 90% accepted-correct with 0 false accepts (RULE3 abstains)",
+  "H3_no_regression": "H_H_H, D_H_H and I_H_H: DIFF is >= 90% accepted-correct with 0 false accepts",
+  "H4_resolution_is_cheap": "in D_D_H and D1_D2_H DIFF uses <= 3 P4 queries on average and <= 5% of the identification labels",
+  "H5_shared_p4_lie_limit": "D_D_H_P4DECOY: DIFF records >= 1 false accept (the resolver's own lie is the limit)",
+  "H6_replication": "H1-H3 hold on the replication salt",
+  "H7_checkpoint_resume": "checkpoint chain and resume recompute verify"
+ },
+ "verdict_rule": "CROSS_RULE_RESOLUTION_SUPPORTED iff H1-H7 pass (H5 counts as pass when its predicted failure is confirmed); H8 external review is BLOCKED.",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "hypothesis": "H8_external_review"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e309/world.py": "5635715bf3645df2ac4c6e087adde5682675cd7da32eca15cf81d89ec366eaf3",
+  "cain/cain2027/e309/covers.py": "271b47bf6e580b023b25e3cbecde8cb73615d8a1e3fba587a4b0c03d96c93cee",
+  "cain/cain2027/e309/oracles.py": "f7a5e8a4952f381a2700b97c1d9676b5ab129e8da59dcf762f17c5d5e2e0c63d",
+  "cain/cain2027/e309/learner.py": "4aa03b6c28a0f2d966ef8b57d594cec0490be9b91aaf88cc56adc06ce5548dd9",
+  "cain/cain2027/e309/pin.py": "308f24c8e10e34464f96adfa794154f301f62c6802edd875c229e97e5b2d0dab",
+  "cain/cain2027/e309/audit.py": "dd84e8d5eff11a8189130f7d56a6d8150e18feea67fe2e3bf365a3d9ae1ee95c",
+  "cain/cain2027/e309/run.py": "806bfaf76140d65ece28fa796d0bf9748feab297dc699c023cc569a88c056afa",
+  "cain/cain2027/e309/prereg.py": "c4f4dd36e14a31b3800bf529868796341c44a595a9159a9cfd17f1096e01f3b6"
+ },
+ "salt_commitment_sha256": {
+  "primary": "96035f1a8397b06aad0d9f0f79a1fb65fe0e44f91fb4ab0aa4657e2160a2ddcc",
+  "replication": "31ff267b29bc5af697ed5d68896c32b6ab61a45b9b95d49dbc71a359f9db8741"
+ },
+ "limits": [
+  "constructed DNF worlds; two grammars (8/3/3 and 9/4/3); 12 worlds per grammar per salt",
+  "288 cells, 864 arm decisions; three identifications plus P4 resolution queries",
+  "P4 is assumed to have at most one Byzantine oracle; the stress condition violates that and is published",
+  "candidate rules are the accepted rules of panels that reached a claim; a panel that failed closed contributes none",
+  "a row where candidates differ is a counterexample to at least one; the resolver stops at one survivor or the query cap",
+  "decoys are coherent alternative DNF rules; not an optimal adversary",
+  "enumeration is capped and fails closed; truth is used only for scoring",
+  "external reviewer NOT OBTAINED; same team wrote worlds, panels, learner, resolver and verifier",
+  "no third-party audit; no model calls; no API spend; one host; not general intelligence"
+ ]
+}

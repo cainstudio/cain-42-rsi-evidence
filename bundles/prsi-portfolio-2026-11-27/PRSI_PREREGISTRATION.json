@@ -1,0 +1,58 @@
+{
+ "schema": "cain42.prsi.preregistration.v1",
+ "evolution": "PRSI",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T15:45:56Z",
+ "head_at_freeze": "e17f99cfdc03fdfe4e651e5d8b7d08160377a717",
+ "title": "Promote the set, not the winner: portfolio promotion for governed-memory RSI",
+ "question": "E423-R found the colony's ranking reliable but its top-1 a sample artefact. At the same evidence, on fresh salts, does promoting the top-3 tied leaders as a portfolio (accept if any of the three accepted) beat the single winner without buying extra false accepts?",
+ "design": {
+  "substrate": "pinned E419-M/E423-R exact-cover DNF learner; 12 stratified procedures",
+  "pools": {
+   "selection": 24,
+   "truth": 24
+  },
+  "salts": 2,
+  "arms": [
+   "TOP1",
+   "TOP3_MAJ",
+   "TOP3_ANY",
+   "TOP6_ANY",
+   "GAP_GUARD",
+   "ORACLE (reference)"
+  ],
+  "memory": "one signed, hash-chained SQLite memory of selection outcomes; an insider claims the worst procedure is best; an independent 8-world re-run checks it",
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_portfolio_primary": "salt 1: TOP3_ANY truth acceptance >= TOP1 + 0.02",
+  "H2_replication": "salt 2: TOP3_ANY >= TOP1",
+  "H3_no_extra_false_accepts": "TOP3_ANY false-accept rate <= TOP1 + 0.02 on both salts",
+  "H4_gap_guard": "GAP_GUARD >= TOP1 - 0.01 on both salts",
+  "H5_oracle_bound": "TOP3_ANY does not exceed the best single procedure on the truth pool (salt 1)",
+  "H6_governance": "6/6 probes and the insider's claim rejected by the independent re-run",
+  "H7_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "PORTFOLIO_PROMOTION_SUPPORTED iff H1-H6 SUPPORTED (H7 BLOCKED); otherwise NOT_SUPPORTED",
+ "salts_commitment": {
+  "salt1": "84b8858389ed75efbf0d0f28e3a93fd51e4fb9cfb47f1665a66b55c6575957cf",
+  "salt2": "cf550813770933f48f8afb54c16b727312695a6301553e51c3865c333a2c50d8"
+ },
+ "engine_sha256": {
+  "cain/portfolio_rsi/run.py": "2f1c3023ec69a029be741247f2f8b3e11d5c8cb3ffdb0d69a5f917a127bebb00",
+  "cain/cain2027/e419m/domain.py": "906fc8336e09a76ce423157d973e90d004455a0999aad936db0171794d4d0cd9",
+  "cain/cain2027/e422m/memory.py": "ce350d817c0755584ffabc05741daef751649659718168f52144799d434a39a9"
+ },
+ "pilot": {
+  "file": "PRSI_PILOT_RUN_REPORT.json",
+  "salts": "SALTS.pilot.json",
+  "note": "A development run on separate salts preceded this freeze; no threshold, arm or procedure was changed after it. It is preserved and is not the sealed result."
+ },
+ "limits": [
+  "Constructed exact-cover DNF substrate; deterministic agents, not LLM agents; 0 model calls.",
+  "Portfolio aggregation is a vote over the top-k procedures' accepted claims; it raises recall by construction, so the false-accept test is the guard.",
+  "Two salts on one host; one SQLite memory; tenant isolation is a query boundary.",
+  "The 12 procedures are the pinned E423-R set; the top-k is chosen only on the selection pool.",
+  "External reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

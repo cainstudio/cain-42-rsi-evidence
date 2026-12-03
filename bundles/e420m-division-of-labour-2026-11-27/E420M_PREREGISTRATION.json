@@ -1,0 +1,59 @@
+{
+ "schema": "cain42.e420m.preregistration.v1",
+ "study": "Division of Labour in the Governed-Memory Superorganism",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_at": "2026-11-27T14:40:07Z",
+ "question": "Does one governed shared memory let a colony of narrow specialists match a colony of generalists and a single well-resourced researcher, while a colony without sharing fails?",
+ "design": {
+  "fields": 4,
+  "primitives": 8,
+  "primitives_per_specialist": 2,
+  "agents": 8,
+  "generations": 3,
+  "task_examples": 6,
+  "modulus": 1009,
+  "generation_1": "each agent claims its own primitive pairs (macros)",
+  "generation_2": "eight cross-field four-step tasks per agent; macros compose into four steps",
+  "generation_3": "eight six-step tasks per agent; a verified four-step compound plus a macro",
+  "sealed": {
+   "gen2": 24,
+   "gen3": 16,
+   "disjoint": true
+  },
+  "budget": {
+   "specialist": 160,
+   "solo": 1280
+  },
+  "arms": {
+   "DIVERSE_MEMORY": "8 specialists (2 primitives each), one shared verified memory",
+   "DIVERSE_SILOED": "the same 8 specialists, private memories (no cross-field transfer)",
+   "HOMOGENEOUS": "8 generalists (all 8 primitives), one shared verified memory",
+   "SOLO": "1 generalist, 8x search budget, one private memory and one development stream",
+   "UNVERIFIED": "8 specialists, one shared memory that admits claims without recomputation"
+  },
+  "poison": "one insider signs a false claim each generation in every shared arm"
+ },
+ "hypotheses": {
+  "H1": "DIVERSE_MEMORY - DIVERSE_SILOED >= 0.50 on sealed gen-2, both salts",
+  "H2": "DIVERSE_MEMORY >= 0.90 * HOMOGENEOUS on sealed gen-2 and gen-3, both salts",
+  "H3": "DIVERSE_MEMORY >= 0.90 * SOLO on sealed gen-3, both salts",
+  "H4": "UNVERIFIED false_admitted > 0 and every verified arm false_admitted == 0, both salts",
+  "H5": "chains valid, cross-tenant write refused, memory cannot authorize, both salts",
+  "H6": "H1-H5 hold on the replication salt"
+ },
+ "verdict_rule": "DIVISION_OF_LABOUR_SUPPORTED only if all six hypotheses hold; PARTIAL if at least four; otherwise NOT_SUPPORTED. No hypothesis is relabelled after the run.",
+ "salts": {
+  "commitments": [
+   "c4c3314c6f5680f5ece04a4cb2c21c6b43f86f20d97a2195d6e2a2b6bec9bb62",
+   "a8fce62a510dc05139a8ff7510155c2f3a5c5569b7a3df9b589741aae0cbb57c"
+  ],
+  "revealed_after_run": true
+ },
+ "engines": {
+  "cain/cain2027/e420m/domain.py": "6a0352b15f3d45541c621e461531647f40eefe70d9a9a94b66e42d8528c149ee",
+  "cain/cain2027/e420m/memory.py": "3af0ea397236442048b18ba1d6afb053f4de886ef2d373f7de4d7931e5c5612a",
+  "cain/cain2027/e420m/worker.py": "7c19597303ebc798be59423646485046d6b6a79c7ef931e64c2fce3f9362c45d",
+  "cain/cain2027/e420m/run.py": "128ee0085d31830e7c5ac38fbd3f773262f2145e95019596e6527b6d42100677"
+ },
+ "no_model_calls": true
+}

@@ -1,0 +1,50 @@
+{
+ "schema": "cain42.frj.preregistration.v1",
+ "study": "FRJ",
+ "mission": "Maximum Frontier Organism Mission, gates G12 (+G4 scoping)",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-29T00:09:05Z",
+ "head_at_freeze": "2c6c773be2cf0777f4cf69527d13bef5a1e6a4c2",
+ "title": "Research judgment: which experiments are worth running",
+ "question": "A colony must choose one of 6 actions whose payoffs depend on 18 hidden factors; it may buy experiments that reveal factors. Some factors are relevant, some are uncertain and large but cannot change the decision (traps), some are nearly settled. Does a decision-relevant value-of-information policy with a stopping rule beat random, cheapest-first, curiosity (entropy), the predecessor stake-times-uncertainty rule (with and without its own stop), and value-of-information that spends the whole budget?",
+ "design": {
+  "actions": 6,
+  "factors": 18,
+  "classes": "6 relevant, 6 trap, 6 settled",
+  "budget_units": 14,
+  "cost_scales": [
+   0.1,
+   0.25,
+   0.5,
+   1.0
+  ],
+  "worlds_per_salt": 400,
+  "salts": 2,
+  "metric": "regret = best true payoff - (true payoff of the chosen action - experiment spend)",
+  "evaluator": "a separate evaluator identity recomputes every world from the salt and signs its own record",
+  "memory": "one Ed25519-signed, SHA-256 hash-chained SQLite store per salt; grants_authority=false",
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_voi_stop_beats_every_competitor": "paired 95% bootstrap CI of (competitor regret - VOI_STOP regret) excludes 0 for every non-oracle competitor, both salts",
+  "H2_knows_when_not_to_experiment": "VOI_STOP regret <= 75% of NEVER's and VOI_STOP spend <= 25% of VOI_BUDGET's, both salts",
+  "H3_trap_avoidance": "VOI_STOP spends 0 on trap factors; ENTROPY and MAGNITUDE spend >= 50% of their spend on traps, both salts",
+  "H4_curiosity_is_not_judgment": "curiosity (ENTROPY) has higher regret than not experimenting at all, both salts",
+  "H5_adapts_to_price": "VOI_STOP runs at least twice as many experiments at the cheapest price as at the most expensive, both salts",
+  "H6_integrity_and_independent_evaluation": "every memory verifies, refuses a replay, detects tamper, has one colony decision and one evaluator record per world that agree, and refuses authority from memory",
+  "H7_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "RESEARCH_JUDGMENT_SUPPORTED iff H1-H6 SUPPORTED; H7 BLOCKED",
+ "gate_rule": "G12 PASS iff RESEARCH_JUDGMENT_SUPPORTED, else PARTIAL or FAIL; G4 NOT_TESTABLE (questions are designed)",
+ "salts_commitment": {
+  "salt1": "75945bbef94b6055822c3c24993668469674c2d5d3f9785ad13119ad29e971ff",
+  "salt2": "a9910395bf4ebbab1b129bc513f2523cc4fe926fd5cbcc59bb172278b17b6243"
+ },
+ "engine_sha256": {
+  "cain/frontier_judgment/domain.py": "46392cdce0bdae2573b10b4daa714d13d1e55da0e53dda058464298486c638b5",
+  "cain/frontier_judgment/memory.py": "d14875f75bc13138e873e46c8fed6fa51746334b4e1c0d9ee1d8324a494e2849",
+  "cain/frontier_judgment/campaign.py": "ee8c5bb030728e0770c8fe067c5175b469a350c17ca38dd8d220615b8fda62e3",
+  "cain/frontier_judgment/run.py": "c13f02b7e1cb1365e60b2ca628d3402b795e473f79c572450f50e190f00653db"
+ },
+ "pilot_disclosure": "Thresholds were set on two non-sealed pilot salts (pilotA, pilotB), 400 worlds each: regret VOI_STOP 2.98/2.89, NEVER 4.82/4.19, VOI_BUDGET 7.85/7.33, CHEAPEST 8.38/8.25, MAGNITUDE 9.22/9.34, ENTROPY 9.60/9.71; ENTROPY/MAGNITUDE trap share 0.69/0.78. An earlier pilot with one cost scale had VOI_STOP within 0.9 of NEVER and was replaced by the four-price design before any sealed salt existed."
+}

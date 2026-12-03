@@ -1,0 +1,31 @@
+{
+  "schema": "cain42.ksr5b.prereg.v1",
+  "study": "KSR-5B (self-written witnesses on unkeyed families)",
+  "entity": "FIRME AI CORPORATION",
+  "frozen_at": "2026-12-01T18:57:14Z",
+  "owner_authorization": "owner approved $0.30 for this test (2026-12-01)",
+  "salt_commitment": "2826286a1c4bce197ea71d217f6a261a6c127acd6545bbeb18be42fd8e0585c6",
+  "engine_sha256": "70348e081825ea7207ee1e1fd3cdf504d0c61c78f6b250f1d697f1c1da59464e",
+  "families_sha256": "89a6c73c471d4db51ea2b8df05d77b99e160846d854061823a7b0fedef069e29",
+  "model": "claude-haiku-4-5-20251001",
+  "hard_cap_usd": 0.3,
+  "cap_counts_aborted_runs": true,
+  "ledger": "/root/.ksr5b_api_ledger.json",
+  "tasks": "3 salts x 6 families not covered by any operator witness rule (zip-slip, JWT alg-none, header CRLF, weak password hash, rate limiter, JSON depth) = 18",
+  "endpoint": "candidate passes visible AND hidden test, executed in bubblewrap (no network, no host files, 10 s)",
+  "arms": {
+    "G0": "1 call one-shot",
+    "BLIND2": "+2 blind self-review calls (compute-matched control)",
+    "SELF": "+1 call writes witnesses from the ORIGINAL module only, run on code0; +1 repair call only if a witness fails",
+    "LIB": "KSR-4 operator witness library on code0; +1 repair call only if one fails (descriptive)"
+  },
+  "H1": "SELF > BLIND2: Holm-adjusted one-sided p < 0.05 AND mean paired diff >= 0.15",
+  "H2": "SELF > G0: Holm-adjusted one-sided p < 0.05 AND mean paired diff >= 0.15",
+  "H3": "descriptive: LIB vs G0; H4 descriptive: BLIND2 vs G0",
+  "decision_classes": "CONFIRMED / UNDERPOWERED (MDE80 > 0.15 and CI upper >= 0.15) / NEGATIVE (CI upper < 0) / INFORMATIVE_NULL",
+  "verdict_rule": "H1 and H2 -> SELF_WRITTEN_WITNESSES_SUPPORTED; one -> PARTIAL; none -> NOT_SUPPORTED",
+  "power_note": "n=18 paired binary outcomes; MDE80 is expected near 0.3-0.4, so an UNDERPOWERED outcome is likely and will be reported as such.",
+  "budget_stop": "if spent + 0.03 would exceed the cap, the run stops at a task boundary and is analysed on completed tasks, labelled BUDGET_STOP",
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+  "prereg_sha256": "b0c356de9c3c42ead6d7ccdc00289aed8f5346f0416fb7816a83359ac2b97384"
+}

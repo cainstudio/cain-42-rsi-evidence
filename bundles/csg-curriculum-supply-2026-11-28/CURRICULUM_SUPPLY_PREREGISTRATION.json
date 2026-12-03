@@ -1,0 +1,69 @@
+{
+ "schema": "cain42.supply.preregistration.v1",
+ "evolution": "CSG",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T15:26:56Z",
+ "head_at_freeze": "57bf71af89b8bd0dee2483784bc0753a1614f6ee",
+ "title": "Curriculum supply governance: a colony must govern what it is asked to test",
+ "question": "When most agents sign proposals that are unreachable (the experiment can only fail) or already solved (the experiment teaches nothing), does a veto that requires a proposal to be reachable and new recover the sealed capability of an honest supply, and does a quota or a reachability check alone suffice?",
+ "design": {
+  "domain": "permutations of ten points (S10); six primitives from the salt",
+  "pool": "150 tasks: 36 two-step functions, 24 three-step blocks, 90 six-step block pairs",
+  "shards": "four agents; each attempts only its own shard; blocks' prefixes/suffixes live in other shards",
+  "supply": "alpha proposes honestly; beta, gamma and delta are a hijacking coalition: 70% unreachable, else already-solved",
+  "veto": "a rejected proposal falls back to the colony's own best reachable task, so the proposal costs no experiment",
+  "budget": "5 experiments per agent per generation, 3 generations = 60 experiments per arm",
+  "arms": [
+   "ORACLE",
+   "TRUST",
+   "QUOTA",
+   "VETO_REACH",
+   "VETO_VALUE",
+   "VALUE_QUOTA",
+   "ISOLATED",
+   "VERIFIED_POISON",
+   "UNVERIFIED"
+  ],
+  "sealed": "24 six-step compositions of blocks from different shards, disjoint from the pool",
+  "memory": "one append-only SQLite WAL per shared arm; Ed25519-signed, SHA-256 hash-chained; no authority",
+  "salts": 2,
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_hijack_works": "TRUST (accept every signed proposal) solves fewer sealed tasks than ORACLE on both salts",
+  "H2_value_veto_beats_trust": "VETO_VALUE (reachable and new) solves more sealed tasks than TRUST on both salts",
+  "H3_value_veto_near_oracle": "VETO_VALUE reaches >= 90% of ORACLE's sealed total on both salts",
+  "H4_reachability_is_needed": "VETO_REACH beats TRUST, and VETO_VALUE beats VETO_REACH, on both salts",
+  "H5_shared_beats_isolated": "VETO_VALUE (one shared memory) solves more sealed tasks than ISOLATED (private memories) on both salts",
+  "H6_poison_is_detected": "a captured shard's false signed solves are rejected under verification and admitted unchecked; the unchecked arm is never better and loses sealed capability on at least one salt, on both salts",
+  "H7_external_review": "no external reviewer (BLOCKED)"
+ },
+ "thresholds": {
+  "attempts_per_agent_per_generation": 5,
+  "generations": 3,
+  "insider_unreachable_rate": 0.7,
+  "quota": 0.3,
+  "near_ceiling_fraction": 0.9
+ },
+ "verdict_rule": "CURRICULUM_SUPPLY_GOVERNANCE_SUPPORTED iff H1-H6 are SUPPORTED; H7 is BLOCKED",
+ "salts_commitment": {
+  "salt1": "afd72a6faf771452023ef020d387a41511798fa7efcb56e952d2d09bc1b2b193",
+  "salt2": "da5fe115c7a0acb00365f984c7ed9f95a8f0d7ea579f4e8c922ec1e0a083e641"
+ },
+ "engine_sha256": {
+  "cain/curriculum_supply/campaign.py": "0b8081eda9094ae5d1ba2fafcfdfa4cdf878740357fa9901ca08f1ae631af7d5",
+  "cain/curriculum_supply/memory.py": "7db5766f2691cb1502e218e2afa8766e24d10dea27612b2bd7c1c7073d7c0ac4",
+  "cain/curriculum_supply/run.py": "9b2b76165ce3836911b63ffcbe43ba53cac5ad5893440a0db50ff50d1b47376f",
+  "cain/curriculum_supply/verify_supply_offline.py": "f28303d2d7c62496e00c31cd3ad577fd55b8f7e8ea3b4f2a4978c19013bf860d",
+  "cain/curriculum_organism/domain.py": "161a5b307e3605b28e79330f8e7aff41d3549df5b4e5c671f42b35f25105c939"
+ },
+ "pilot_disclosure": "The budget, the 70% unreachable rate, the 30% quota and the value gate were selected on a pilot with two NON-sealed salts, archived at artifacts/supply/pilot/ and published as CSG_PILOT.json. The sealed run uses two fresh committed salts and the frozen engine.",
+ "limits": [
+  "Constructed permutation microcosm (S10); deterministic arithmetic, not LLM agents.",
+  "Three of four agents form a designed hijacking coalition; the proposal distribution is designed, not optimal.",
+  "A veto falls back to the colony's own best reachable task; the proposal itself costs no experiment.",
+  "The shard partition and the cross-shard sealed composition are designed.",
+  "Two salts on one host; the examiner is a program, not an independent reviewer.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

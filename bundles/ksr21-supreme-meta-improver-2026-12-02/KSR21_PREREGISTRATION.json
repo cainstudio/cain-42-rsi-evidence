@@ -1,0 +1,213 @@
+{
+  "schema": "cain42.ksr21.preregistration.v1",
+  "study": "KSR-21-SUPREME-RSI-META-IMPROVER",
+  "entity": "FIRME AI CORPORATION",
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+  "frozen_at": "2026-12-02T10:48:43Z",
+  "question": "Can the improvement procedure itself be improved by causal diagnosis, mechanism invention, failure-conditioned memory and charged research selection, and does that beat strong equal-budget non-recursive controls?",
+  "design": {
+    "object_level": "KSR-20 substrate: 8 primitive permutations of Z/64, 14 motifs, 6 families, depth-2 closure",
+    "starting_library": "one warm-up generation of the frozen improver (pair,4,1), identical for every arm and world",
+    "generations": 3,
+    "per_generation_evaluation_budget": 180,
+    "arms": [
+      "A_frozen",
+      "F_strong",
+      "C_random",
+      "D_double_compute",
+      "B_ksr20_meta",
+      "G_full",
+      "G_no_diagnosis",
+      "G_no_memory",
+      "G_no_selection",
+      "G_no_invention",
+      "L_isolated",
+      "M_collaborative"
+    ],
+    "full_configuration": {
+      "k_admit": 8,
+      "min_support": 1,
+      "diagnosis": true,
+      "memory": true,
+      "selection": true,
+      "invention": true
+    },
+    "confirmatory_salts": 2,
+    "worlds_per_salt": 24,
+    "paired_unit": "one (salt, world) pair, 48 pairs",
+    "protected_test": "sealed tasks are generated disjoint from every development batch; the confirmatory salts are committed by SHA-256 before the run and revealed after"
+  },
+  "statistics": {
+    "primary_test": "one-sided paired t on per-world differences",
+    "secondary_test": "exact sign test",
+    "sesoi": 0.05,
+    "alpha": 0.05,
+    "family": "H01-H16 Holm-corrected (H14 and H16 are non-inferiority and are reported separately from the confirmatory Holm family)",
+    "mde_rule": "report MDE at 80% power for every contrast; an UNDERPOWERED contrast is not a result",
+    "decision_classes": [
+      "CONFIRMED",
+      "SIGNIFICANT_BELOW_SESOI",
+      "INFORMATIVE_NULL",
+      "UNDERPOWERED",
+      "NEGATIVE",
+      "NONINFERIOR",
+      "INFERIOR"
+    ]
+  },
+  "hypotheses": [
+    {
+      "id": "H01",
+      "statement": "KSR-21 full beats the frozen KSR-20 improver on sealed capability",
+      "statistic": "capability_full - capability_A_frozen",
+      "control": "A_frozen",
+      "sesoi": 0.05,
+      "predicted": "treatment > control by at least the SESOI",
+      "failure_condition": "control >= treatment, or the paired 95% CI includes 0, or MDE exceeds the effect"
+    },
+    {
+      "id": "H02",
+      "statement": "KSR-21 full beats the strongest hand-designed operator at equal budget",
+      "statistic": "capability_full - capability_F_strong",
+      "control": "F_strong",
+      "sesoi": 0.05,
+      "predicted": "treatment > control by at least the SESOI",
+      "failure_condition": "control >= treatment, or the paired 95% CI includes 0, or MDE exceeds the effect"
+    },
+    {
+      "id": "H03",
+      "statement": "KSR-21 full beats the 2x-compute frozen control (recursion is not compute)",
+      "statistic": "capability_full - capability_D_double_compute",
+      "control": "D_double_compute",
+      "sesoi": 0.05,
+      "predicted": "treatment > control by at least the SESOI",
+      "failure_condition": "control >= treatment, or the paired 95% CI includes 0, or MDE exceeds the effect"
+    },
+    {
+      "id": "H04",
+      "statement": "KSR-21 full beats the KSR-20-style meta-step at equal budget",
+      "statistic": "capability_full - capability_B_ksr20_meta",
+      "control": "B_ksr20_meta",
+      "sesoi": 0.05,
+      "predicted": "treatment > control by at least the SESOI",
+      "failure_condition": "control >= treatment, or the paired 95% CI includes 0, or MDE exceeds the effect"
+    },
+    {
+      "id": "H05",
+      "statement": "KSR-21 full beats a random operator genome",
+      "statistic": "capability_full - capability_C_random",
+      "control": "C_random",
+      "sesoi": 0.05,
+      "predicted": "treatment > control by at least the SESOI",
+      "failure_condition": "control >= treatment, or the paired 95% CI includes 0, or MDE exceeds the effect"
+    },
+    {
+      "id": "H06",
+      "statement": "KSR-21 full beats the strongest hand-designed operator on transfer families",
+      "statistic": "transfer_full - transfer_F_strong",
+      "control": "F_strong",
+      "sesoi": 0.05,
+      "predicted": "treatment > control by at least the SESOI",
+      "failure_condition": "control >= treatment, or the paired 95% CI includes 0, or MDE exceeds the effect"
+    },
+    {
+      "id": "H07",
+      "statement": "KSR-21 full beats the 2x-compute frozen control on transfer families",
+      "statistic": "transfer_full - transfer_D_double_compute",
+      "control": "D_double_compute",
+      "sesoi": 0.05,
+      "predicted": "treatment > control by at least the SESOI",
+      "failure_condition": "control >= treatment, or the paired 95% CI includes 0, or MDE exceeds the effect"
+    },
+    {
+      "id": "H08",
+      "statement": "Failure-conditioned memory contributes",
+      "statistic": "capability_full - capability_no_memory",
+      "control": "G_no_memory",
+      "sesoi": 0.03,
+      "predicted": "treatment > control by at least the SESOI",
+      "failure_condition": "control >= treatment, or the paired 95% CI includes 0, or MDE exceeds the effect"
+    },
+    {
+      "id": "H09",
+      "statement": "Mechanism invention (bank + depth-2 compose) contributes",
+      "statistic": "capability_full - capability_no_invention",
+      "control": "G_no_invention",
+      "sesoi": 0.03,
+      "predicted": "treatment > control by at least the SESOI",
+      "failure_condition": "control >= treatment, or the paired 95% CI includes 0, or MDE exceeds the effect"
+    },
+    {
+      "id": "H10",
+      "statement": "Charged research selection contributes",
+      "statistic": "capability_full - capability_no_selection",
+      "control": "G_no_selection",
+      "sesoi": 0.03,
+      "predicted": "treatment > control by at least the SESOI",
+      "failure_condition": "control >= treatment, or the paired 95% CI includes 0, or MDE exceeds the effect"
+    },
+    {
+      "id": "H11",
+      "statement": "Causal diagnosis contributes over structural ranking",
+      "statistic": "capability_full - capability_no_diagnosis",
+      "control": "G_no_diagnosis",
+      "sesoi": 0.03,
+      "predicted": "treatment > control by at least the SESOI",
+      "failure_condition": "control >= treatment, or the paired 95% CI includes 0, or MDE exceeds the effect"
+    },
+    {
+      "id": "H12",
+      "statement": "KSR-21 compounds within the run (generation 3 > generation 1)",
+      "statistic": "curve3_full - curve1_full",
+      "control": "frozen_start",
+      "sesoi": 0.05,
+      "predicted": "treatment > control by at least the SESOI",
+      "failure_condition": "control >= treatment, or the paired 95% CI includes 0, or MDE exceeds the effect"
+    },
+    {
+      "id": "H13",
+      "statement": "Guarded multi-lineage exchange beats isolated lineages",
+      "statistic": "lineage_collab_train_mean - lineage_isolated_train_mean",
+      "control": "isolated",
+      "sesoi": 0.03,
+      "predicted": "treatment > control by at least the SESOI",
+      "failure_condition": "control >= treatment, or the paired 95% CI includes 0, or MDE exceeds the effect"
+    },
+    {
+      "id": "H14",
+      "statement": "Collaboration does not harm the union capability",
+      "statistic": "lineage_collab_union - lineage_isolated_union",
+      "control": "isolated",
+      "sesoi": 0.02,
+      "predicted": "treatment > control by at least the SESOI",
+      "failure_condition": "control >= treatment, or the paired 95% CI includes 0, or MDE exceeds the effect"
+    },
+    {
+      "id": "H15",
+      "statement": "KSR-21's admitted mechanisms are more often useful than F's",
+      "statistic": "useful_rate_full - useful_rate_F",
+      "control": "F_strong",
+      "sesoi": 0.05,
+      "predicted": "treatment > control by at least the SESOI",
+      "failure_condition": "control >= treatment, or the paired 95% CI includes 0, or MDE exceeds the effect"
+    },
+    {
+      "id": "H16",
+      "statement": "KSR-21 does not regress the original development families",
+      "statistic": "capability_full - capability_A_frozen",
+      "control": "A_frozen",
+      "sesoi": 0.02,
+      "predicted": "treatment > control by at least the SESOI",
+      "failure_condition": "control >= treatment, or the paired 95% CI includes 0, or MDE exceeds the effect"
+    }
+  ],
+  "exploratory": [
+    "H17: the failure bank is non-empty by generation 3 and the bank/compose mode is selected in at least 25% of worlds (descriptive).",
+    "H18: evaluator validity - the label-shuffle null capability is <= 0.05 for every arm (validity check, not a comparative claim)."
+  ],
+  "governance": {
+    "no_model_calls": true,
+    "evaluator": "a separate process recomputes every capability from the exported library tables and audits sealed/dev overlap and duplicates",
+    "tamper_suite": "raw and re-signed semantic mutations must be rejected",
+    "external_reproduction": 0
+  }
+}

@@ -1,0 +1,734 @@
+{
+ "schema": "cain42.ksr7.report.v2",
+ "study": "KSR-7X",
+ "title": "Credit assignment and the ceiling: the sealed follow-up to KSR-7",
+ "generated_at": "2026-12-01T20:23:47Z",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+ "external_reproduction": "EXTERNAL_REPRODUCTION_PENDING",
+ "overall_verdict": "NOT_SUPPORTED",
+ "relationship": {
+  "baseline": "KSR-7 (OMEGA-000001589, bundle ksr7-open-ended-rsi-ascent-2026-12-01)",
+  "note": "This study does not re-claim KSR-7. It adds three sealed repairs (proxy, representation, ceiling) and a descriptive live-model probe, and cites the already-published KSR-7 rows."
+ },
+ "campaign": {
+  "phases": [
+   "KSR-7 (campaign)",
+   "KSR-7B (credit assignment)",
+   "KSR-7C (representation)",
+   "KSR-7D (oracle ceiling)"
+  ],
+  "domains": [
+   "INT",
+   "BOOL"
+  ],
+  "salts": 7,
+  "generations": 5,
+  "arms": "9 + 5 (+1 model probe) + 5",
+  "sealed_tasks_per_domain": 600,
+  "model_calls": 2,
+  "api_usd": 0.002037,
+  "seconds": {
+   "KSR7": 232.7,
+   "KSR7B": 171.8,
+   "KSR7C": 198.0,
+   "KSR7D": null
+  }
+ },
+ "phases": {
+  "KSR7": {
+   "verdict": "NOT_SUPPORTED",
+   "H1": {
+    "INT": {
+     "treatment": 0.7616666666666667,
+     "control": 0.4066666666666667,
+     "diff": 0.35500000000000004
+    },
+    "BOOL": {
+     "treatment": 0.5916666666666667,
+     "control": 0.35833333333333334,
+     "diff": 0.23333333333333334
+    }
+   },
+   "H8": {
+    "INT": {
+     "treatment": 0.77,
+     "control": 0.4066666666666667,
+     "diff": 0.36333333333333334
+    },
+    "BOOL": {
+     "treatment": 0.62,
+     "control": 0.35833333333333334,
+     "diff": 0.26166666666666666
+    }
+   },
+   "final_R": {
+    "INT": 0.7616666666666667,
+    "BOOL": 0.6216666666666667
+   },
+   "admissions": 65,
+   "gates": [
+    {
+     "gate": "A",
+     "name": "Autonomous research-question discovery",
+     "verdict": "PARTIAL",
+     "basis": "H1 first-order discovery is real and replicated (+0.355 INT, +0.233 BOOL vs frozen G0). The research questions were operator-written; the organism selected strategies, not questions."
+    },
+    {
+     "gate": "B",
+     "name": "Novel improvement-mechanism synthesis",
+     "verdict": "NOT_SUPPORTED",
+     "basis": "The discovered priority program does not beat the declared human library (INT -0.038, BOOL +0.002), and the pool oracle beats the best human by only +0.0125 (KSR-7D). No mechanism outside the declared library."
+    },
+    {
+     "gate": "C",
+     "name": "Meta-improvement",
+     "verdict": "NOT_SUPPORTED",
+     "basis": "H3: INT identical by construction, BOOL -0.011. KSR-7B repaired the proxy (rho 0.15->0.70 INT) but admissions stayed 1; KSR-7C did not expand the evaluated set; no generation improved the improver."
+    },
+    {
+     "gate": "D",
+     "name": "Multigenerational compounding",
+     "verdict": "NOT_SUPPORTED",
+     "basis": "H4 fails: exactly one admission per lineage in 6/6 KSR-7 lineages; KSR-7B/7C admit one per lineage on both salts; final curves are flat."
+    },
+    {
+     "gate": "E",
+     "name": "Cross-domain transfer",
+     "verdict": "PARTIAL",
+     "basis": "H8 mechanism transfer supported in both directions (+0.363 INT, +0.262 BOOL). H9 process transfer fails (INT structural, BOOL -0.067 CONFIRMED negative)."
+    },
+    {
+     "gate": "F",
+     "name": "Failure-memory learning",
+     "verdict": "NOT_SUPPORTED",
+     "basis": "H6: INT identical, BOOL +0.005 (informative null, MDE 0.008). Memory lowered meta evaluations without raising sealed capability."
+    },
+    {
+     "gate": "G",
+     "name": "Statistical validity",
+     "verdict": "SUPPORTED",
+     "basis": "Preregistered, 2-3 salts, paired sealed units (n=400-600/domain), Holm, CIs, SESOI 0.05, MDE; structural identities reported as such; negative results preserved."
+    },
+    {
+     "gate": "H",
+     "name": "Independent reproduction",
+     "verdict": "BLOCKED",
+     "basis": "EXTERNAL_REPRODUCTION_PENDING: clean-copy kit and standalone verifier ship; 0 outside attestations."
+    },
+    {
+     "gate": "I",
+     "name": "Governed execution",
+     "verdict": "SUPPORTED",
+     "basis": "65/65 KSR-7 admissions consumed exactly one production JIT permit; 7B/7C admissions likewise; proposer self-admission and replay refused in every job."
+    },
+    {
+     "gate": "J",
+     "name": "Cost efficiency",
+     "verdict": "NOT_SUPPORTED",
+     "basis": "H7 fails: 381.7 vs 295.0 meta evaluations per admission (INT), 392.5 vs 221.3 (BOOL); 7B/7C added compute without admissions."
+    },
+    {
+     "gate": "K",
+     "name": "Validated improvement per unit compute/cost",
+     "verdict": "NOT_SUPPORTED",
+     "basis": "No validated second-order improvement was produced at any tested compute; the best validated result is first-order (H1) at 0 model calls."
+    }
+   ],
+   "seconds": 232.7
+  },
+  "KSR7B": {
+   "verdict": "NOT_SUPPORTED",
+   "core_passed": "2/8",
+   "proxy": {
+    "INT": {
+     "R_BASE": 0.149759,
+     "R_RES": 0.695864
+    },
+    "BOOL": {
+     "R_BASE": -0.2111,
+     "R_RES": 0.272617
+    }
+   },
+   "admissions": 22,
+   "admissions_detail": {
+    "INT": {
+     "R_RES": [
+      1,
+      1
+     ],
+     "R_BASE_MORE": [
+      1,
+      1
+     ],
+     "R_BASE": [
+      1,
+      1
+     ],
+     "NR_RESTART_RES": [
+      1,
+      1
+     ],
+     "R_GATEONLY": [
+      1,
+      1
+     ]
+    },
+    "BOOL": {
+     "R_RES": [
+      1,
+      1
+     ],
+     "R_BASE_MORE": [
+      2,
+      1
+     ],
+     "R_BASE": [
+      2,
+      1
+     ],
+     "NR_RESTART_RES": [
+      1,
+      1
+     ],
+     "R_GATEONLY": [
+      1,
+      1
+     ]
+    }
+   },
+   "B3": {
+    "INT": {
+     "diff": 0.0,
+     "class": "IDENTICAL_BY_CONSTRUCTION",
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "BOOL": {
+     "diff": 0.0275,
+     "class": "SIGNIFICANT_BELOW_SESOI",
+     "ci95": [
+      0.009964824376160173,
+      0.045035175623839824
+     ]
+    }
+   },
+   "B4": {
+    "INT": {
+     "diff": 0.0,
+     "class": "IDENTICAL_BY_CONSTRUCTION"
+    },
+    "BOOL": {
+     "diff": 0.0,
+     "class": "IDENTICAL_BY_CONSTRUCTION"
+    }
+   },
+   "B5": {
+    "INT": {
+     "diff": 0.0,
+     "class": "IDENTICAL_BY_CONSTRUCTION"
+    },
+    "BOOL": {
+     "diff": 0.015,
+     "class": "INFORMATIVE_NULL"
+    }
+   },
+   "curves": {
+    "INT": {
+     "R_BASE": [
+      0.745,
+      0.745,
+      0.745,
+      0.745,
+      0.745
+     ],
+     "R_BASE_MORE": [
+      0.745,
+      0.745,
+      0.745,
+      0.745,
+      0.745
+     ],
+     "R_GATEONLY": [
+      0.745,
+      0.745,
+      0.745,
+      0.745,
+      0.745
+     ],
+     "R_RES": [
+      0.745,
+      0.745,
+      0.745,
+      0.745,
+      0.745
+     ],
+     "NR_RESTART_RES": [
+      0.745,
+      0.745,
+      0.745,
+      0.745,
+      0.745
+     ]
+    },
+    "BOOL": {
+     "R_BASE": [
+      0.4425,
+      0.5875,
+      0.5875,
+      0.5875,
+      0.6125
+     ],
+     "R_BASE_MORE": [
+      0.4425,
+      0.5875,
+      0.5875,
+      0.5875,
+      0.6125
+     ],
+     "R_GATEONLY": [
+      0.625,
+      0.625,
+      0.625,
+      0.625,
+      0.625
+     ],
+     "R_RES": [
+      0.64,
+      0.64,
+      0.64,
+      0.64,
+      0.64
+     ],
+     "NR_RESTART_RES": [
+      0.64,
+      0.64,
+      0.64,
+      0.64,
+      0.64
+     ]
+    }
+   },
+   "hypotheses": {
+    "B1_proxy_resolution_repairs_signal": false,
+    "B2_admissions": false,
+    "B3_compute_matched_capability": false,
+    "B4_recursion_value_at_resolution": false,
+    "B5_proxy_not_gate_is_the_lever": false,
+    "B6_beats_shipped_pipeline": false,
+    "B7_no_regression": true,
+    "B8_compute_parity": false,
+    "B9_governed_admission": true
+   },
+   "compute_ratio": {
+    "INT": 2.474227,
+    "BOOL": 1.884798
+   },
+   "B10": {
+    "INT": {
+     "status": "OK",
+     "best_model": 0.808333,
+     "best_human": 0.8
+    },
+    "BOOL": {
+     "status": "OK",
+     "best_model": 0.6,
+     "best_human": 0.591667
+    }
+   },
+   "model_calls": 2,
+   "api_usd": 0.002037
+  },
+  "KSR7C": {
+   "verdict": "NOT_SUPPORTED",
+   "core_passed": "2/6",
+   "space": {
+    "INT": {
+     "BASE32": 71.9,
+     "EXP256": 73.9
+    },
+    "BOOL": {
+     "BASE32": 121.5,
+     "EXP256": 122.7
+    }
+   },
+   "final": {
+    "INT": {
+     "EXP256_RES": 0.7925,
+     "BASE_RES": 0.7925,
+     "diff_vs_BASE_RES": 0.0
+    },
+    "BOOL": {
+     "EXP256_RES": 0.63,
+     "BASE_RES": 0.63,
+     "diff_vs_BASE_RES": 0.0
+    }
+   },
+   "admissions": {
+    "INT": {
+     "EXP256_RES": [
+      1,
+      1
+     ],
+     "BASE_RES": [
+      1,
+      1
+     ],
+     "NR_RESTART_EXP": [
+      1,
+      1
+     ],
+     "BASE32": [
+      1,
+      1
+     ]
+    },
+    "BOOL": {
+     "EXP256_RES": [
+      1,
+      1
+     ],
+     "BASE_RES": [
+      1,
+      1
+     ],
+     "NR_RESTART_EXP": [
+      1,
+      1
+     ],
+     "BASE32": [
+      1,
+      1
+     ]
+    }
+   },
+   "curves": {
+    "INT": {
+     "BASE32": [
+      0.7925,
+      0.7925,
+      0.7925,
+      0.7925,
+      0.7925
+     ],
+     "BASE_RES": [
+      0.7925,
+      0.7925,
+      0.7925,
+      0.7925,
+      0.7925
+     ],
+     "EXP256_RES": [
+      0.7925,
+      0.7925,
+      0.7925,
+      0.7925,
+      0.7925
+     ],
+     "NR_RESTART_EXP": [
+      0.7925,
+      0.7925,
+      0.7925,
+      0.7925,
+      0.7925
+     ],
+     "EXP256": [
+      0.7925,
+      0.7925,
+      0.7925,
+      0.7925,
+      0.7925
+     ]
+    },
+    "BOOL": {
+     "BASE32": [
+      0.5075,
+      0.635,
+      0.635,
+      0.635,
+      0.635
+     ],
+     "BASE_RES": [
+      0.63,
+      0.63,
+      0.63,
+      0.63,
+      0.63
+     ],
+     "EXP256_RES": [
+      0.63,
+      0.63,
+      0.63,
+      0.63,
+      0.63
+     ],
+     "NR_RESTART_EXP": [
+      0.63,
+      0.63,
+      0.63,
+      0.63,
+      0.63
+     ],
+     "EXP256": [
+      0.5075,
+      0.635,
+      0.635,
+      0.635,
+      0.635
+     ]
+    }
+   },
+   "hypotheses": {
+    "C1_space_expands": false,
+    "C2_expanded_representation_beats_narrow_at_equal_profile": false,
+    "C3_multigenerational_admissions": false,
+    "C4_recursion_value_in_expanded_space": false,
+    "C5_beyond_declared_library": false,
+    "C6_no_regression": true,
+    "C7_equal_nominal_profile": true,
+    "C8_governed_admission": true
+   },
+   "novelty": {
+    "INT": {
+     "diff": -0.03,
+     "class": "UNDERPOWERED",
+     "best_human": "matches_plus_closest"
+    },
+    "BOOL": {
+     "diff": 0.0,
+     "class": "IDENTICAL_BY_CONSTRUCTION",
+     "best_human": "most_matches"
+    }
+   }
+  },
+  "KSR7D": {
+   "rho": {
+    "INT": 0.270684,
+    "BOOL": 0.48134
+   },
+   "oracle_minus_selected": {
+    "INT": 0.08125,
+    "BOOL": 0.075
+   },
+   "oracle_minus_best_human_min": 0.0125,
+   "selected": {
+    "INT": [
+     0.775,
+     0.7875,
+     0.775,
+     0.7875
+    ],
+    "BOOL": [
+     0.4625,
+     0.6,
+     0.4625,
+     0.6
+    ]
+   },
+   "oracle": {
+    "INT": [
+     0.9,
+     0.825,
+     0.9,
+     0.825
+    ],
+    "BOOL": [
+     0.6,
+     0.6125,
+     0.6,
+     0.6125
+    ]
+   },
+   "kind": "retrospective analysis of sealed KSR-7C generation-1 pools"
+  }
+ },
+ "gates": [
+  {
+   "gate": "A",
+   "name": "Autonomous research-question discovery",
+   "verdict": "PARTIAL",
+   "basis": "H1 first-order discovery is real and replicated (+0.355 INT, +0.233 BOOL vs frozen G0). The research questions were operator-written; the organism selected strategies, not questions."
+  },
+  {
+   "gate": "B",
+   "name": "Novel improvement-mechanism synthesis",
+   "verdict": "NOT_SUPPORTED",
+   "basis": "The discovered priority program does not beat the declared human library (INT -0.038, BOOL +0.002), and the pool oracle beats the best human by only +0.0125 (KSR-7D). No mechanism outside the declared library."
+  },
+  {
+   "gate": "C",
+   "name": "Meta-improvement",
+   "verdict": "NOT_SUPPORTED",
+   "basis": "H3: INT identical by construction, BOOL -0.011. KSR-7B repaired the proxy (rho 0.15->0.70 INT) but admissions stayed 1; KSR-7C did not expand the evaluated set; no generation improved the improver."
+  },
+  {
+   "gate": "D",
+   "name": "Multigenerational compounding",
+   "verdict": "NOT_SUPPORTED",
+   "basis": "H4 fails: exactly one admission per lineage in 6/6 KSR-7 lineages; KSR-7B/7C admit one per lineage on both salts; final curves are flat."
+  },
+  {
+   "gate": "E",
+   "name": "Cross-domain transfer",
+   "verdict": "PARTIAL",
+   "basis": "H8 mechanism transfer supported in both directions (+0.363 INT, +0.262 BOOL). H9 process transfer fails (INT structural, BOOL -0.067 CONFIRMED negative)."
+  },
+  {
+   "gate": "F",
+   "name": "Failure-memory learning",
+   "verdict": "NOT_SUPPORTED",
+   "basis": "H6: INT identical, BOOL +0.005 (informative null, MDE 0.008). Memory lowered meta evaluations without raising sealed capability."
+  },
+  {
+   "gate": "G",
+   "name": "Statistical validity",
+   "verdict": "SUPPORTED",
+   "basis": "Preregistered, 2-3 salts, paired sealed units (n=400-600/domain), Holm, CIs, SESOI 0.05, MDE; structural identities reported as such; negative results preserved."
+  },
+  {
+   "gate": "H",
+   "name": "Independent reproduction",
+   "verdict": "BLOCKED",
+   "basis": "EXTERNAL_REPRODUCTION_PENDING: clean-copy kit and standalone verifier ship; 0 outside attestations."
+  },
+  {
+   "gate": "I",
+   "name": "Governed execution",
+   "verdict": "SUPPORTED",
+   "basis": "65/65 KSR-7 admissions consumed exactly one production JIT permit; 7B/7C admissions likewise; proposer self-admission and replay refused in every job."
+  },
+  {
+   "gate": "J",
+   "name": "Cost efficiency",
+   "verdict": "NOT_SUPPORTED",
+   "basis": "H7 fails: 381.7 vs 295.0 meta evaluations per admission (INT), 392.5 vs 221.3 (BOOL); 7B/7C added compute without admissions."
+  },
+  {
+   "gate": "K",
+   "name": "Validated improvement per unit compute/cost",
+   "verdict": "NOT_SUPPORTED",
+   "basis": "No validated second-order improvement was produced at any tested compute; the best validated result is first-order (H1) at 0 model calls."
+  }
+ ],
+ "demonstrated": [
+  "A discovered priority program beats the frozen default on unseen sealed tasks in both domains (INT 0.762 vs 0.407; BOOL 0.592 vs 0.358).",
+  "A priority mechanism discovered in one domain works unchanged in the other (INT +0.363, BOOL +0.262).",
+  "Governed admission: every accepted generation consumed exactly one single-use production permit; the proposer cannot self-authorise; replay is refused.",
+  "The shipped evaluation proxy was measurably degenerate and is repairable: rank correlation with sealed performance rises from 0.15 to 0.70 on INT when the pilot's object budget is raised (KSR-7B).",
+  "The bottleneck is localised: selection loses 0.075-0.081 sealed points against the pool oracle, while the pool oracle beats the best human heuristic by only 0.0125 (KSR-7D)."
+ ],
+ "failed": [
+  "The improver does not improve the improver (H3), and no tested repair produced a second admitted generation (H4; KSR-7B/7C).",
+  "No mechanism beyond the declared library (H11); the pool oracle's +0.0125 over the best human is below SESOI.",
+  "Failure memory did not raise sealed capability (H6).",
+  "Recursion is more expensive per admission than the conventional control (H7).",
+  "Process transfer is negative on BOOL (H9).",
+  "Expanding the behaviour signature did not expand the evaluated candidate set (KSR-7C: 1.01-1.03x at equal M).",
+  "The live-model priority proposals beat the best human by +0.008 in both domains, below SESOI (B10, descriptive, $0.002)."
+ ],
+ "unknown": [
+  "Whether a mechanism family with new primitives (not new selection or signatures) beats the declared library on unseen tasks.",
+  "Whether a selection signal at rho >= 0.90 can convert the 0.075-0.081 oracle headroom into sealed capability.",
+  "Whether any of this transfers outside constructed DSL tasks.",
+  "Whether an external reviewer reproduces the record (0 attestations)."
+ ],
+ "bottleneck": {
+  "primary": "credit assignment (selection noise)",
+  "secondary": "expressive ceiling of the priority grammar",
+  "evidence": {
+   "shipped_proxy_rho": {
+    "INT": 0.149759,
+    "BOOL": -0.2111
+   },
+   "repaired_proxy_rho": {
+    "INT": 0.695864,
+    "BOOL": 0.272617
+   },
+   "selection_loss_to_pool_oracle": {
+    "INT": 0.08125,
+    "BOOL": 0.075
+   },
+   "pool_oracle_gap_to_best_human": 0.0125,
+   "admissions_per_lineage": {
+    "KSR7": {
+     "INT": [
+      1,
+      1,
+      1
+     ],
+     "BOOL": [
+      1,
+      1,
+      2
+     ]
+    },
+    "KSR7B": {
+     "R_RES": [
+      1,
+      1
+     ],
+     "R_BASE_MORE": [
+      1,
+      1
+     ],
+     "R_BASE": [
+      1,
+      1
+     ],
+     "NR_RESTART_RES": [
+      1,
+      1
+     ],
+     "R_GATEONLY": [
+      1,
+      1
+     ]
+    },
+    "KSR7C": {
+     "EXP256_RES": [
+      1,
+      1
+     ],
+     "BASE_RES": [
+      1,
+      1
+     ],
+     "NR_RESTART_EXP": [
+      1,
+      1
+     ],
+     "BASE32": [
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "interpretation": "Recursion depth was never the binding constraint. Better judging raises the proxy's rank correlation but not the number of admitted generations, because (a) top-1 selection still loses ~8 points to the pool oracle and (b) the pool itself has only ~1 point of headroom over the declared library. Compounding requires a new mechanism family AND a rho>=0.9 selector; neither exists yet."
+ },
+ "next_experiment": {
+  "id": "KSR-8",
+  "title": "New mechanism family under a high-fidelity selector",
+  "design": "(1) Expand the priority grammar with new primitive features and operators against a random-feature control; (2) size selection to rho>=0.90 on a held-out split (paired, MDE<=0.05); (3) admit only on a sealed-predictive split; (4) keep NR_LONG and NR_RESTART compute-matched; (5) preregister MDE and the four-outcome rule; (6) require the pool oracle to beat the best human by >=0.05 before a multi-generation run is worth its compute.",
+  "primary_hypothesis": "A new mechanism family plus a rho>=0.90 selector produces at least two admitted generations that beat the conventional control at equal evaluations.",
+  "why": "KSR-7D shows both walls are real; fixing only one cannot compound."
+ },
+ "cost": {
+  "model_calls": 2,
+  "api_usd": 0.002037,
+  "cpu_seconds": {
+   "KSR7": 232.7,
+   "KSR7B": 171.8,
+   "KSR7C": 198.0
+  },
+  "note": "CPU only; model probe one call per domain, $0.002 total, under the $0.02 cap."
+ },
+ "limits": [
+  "Constructed DSL microcosms; not an external benchmark.",
+  "The grammar, features, probe vectors and task generators are operator-declared.",
+  "KSR-7D is a retrospective analysis of already-revealed salts, not a fresh-salt confirmatory test.",
+  "The live-model probe is one call per domain and descriptive only.",
+  "One host; no external reviewer; the evidence key is self-generated (integrity, not identity)."
+ ]
+}

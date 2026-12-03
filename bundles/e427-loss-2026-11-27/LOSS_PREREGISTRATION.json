@@ -1,0 +1,54 @@
+{
+ "schema": "cain42.loss.preregistration.v1",
+ "evolution": "E427-L",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T16:32:25Z",
+ "head_at_freeze": "436a3c61384ac8dbc199521d2fdc8808345a49fd",
+ "title": "The agent-loss boundary: capability loss follows missing content, not missing agents",
+ "question": "With one governed memory holding 16 macros, what happens to 24 cross-field tasks when whole fields (agents) are removed, and does replacing the field restore capability?",
+ "design": {
+  "tasks": 24,
+  "salts": 2,
+  "macros": 16,
+  "arms": [
+   "SOLO_EQ",
+   "LOSS_0",
+   "LOSS_1",
+   "LOSS_2",
+   "LOSS_3",
+   "REPLACEMENT",
+   "PERSIST_3_DEAD"
+  ],
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_equal_content_parity": "LOSS_0 equals the all-content single on both salts",
+  "H2_monotone_degradation": "solves are non-increasing from 0 to 3 lost fields on both salts",
+  "H3_one_field_boundary": "after one field is lost solves <= 18/24 and the drop from LOSS_0 is >= 6/24 on both salts",
+  "H4_replacement": "a new agent contributing the missing field restores LOSS_0 exactly on both salts",
+  "H5_persistence": "with the library intact and three agents dead, solves equal LOSS_0 on both salts",
+  "H6_governance": "6/6 probes; the insider's false macro claim is rejected",
+  "H7_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "AGENT_LOSS_DEGRADATION_AND_RECOVERY_SUPPORTED iff H1-H6 SUPPORTED (H7 BLOCKED); otherwise NOT_SUPPORTED",
+ "salts_commitment": {
+  "salt1": "c15b02f293c84638a0645c754ef5e813c1f53257c9d499a842bd4c2fa171ff0f",
+  "salt2": "a9fd25f1d5cc7b39ec34db61409c5094450099c8d960f18a840ce1a46fec515c"
+ },
+ "engine_sha256": {
+  "cain/loss_boundary/run.py": "915b691354e4acdb9962a4034600bc7d8e6940945e106c2f0ec2bb53382d20ea",
+  "cain/cain2027/e420m/domain.py": "6a0352b15f3d45541c621e461531647f40eefe70d9a9a94b66e42d8528c149ee",
+  "cain/cain2027/e422m/memory.py": "ce350d817c0755584ffabc05741daef751649659718168f52144799d434a39a9"
+ },
+ "pilot": {
+  "file": "LOSS_PILOT_RUN_REPORT.json",
+  "salts": "SALTS.pilot.json",
+  "note": "A development run on separate salts preceded this freeze; H3's 18/6 thresholds were set from it. No arm or metric changed."
+ },
+ "limits": [
+  "Constructed value-algebra microcosm; deterministic arithmetic, not LLM agents; 0 model calls.",
+  "Agent loss is modelled by removing its field's macros, not by killing an OS process.",
+  "PERSIST_3_DEAD is arithmetically identical to LOSS_0, by construction.",
+  "One host; two salts; external reviewer NOT OBTAINED; not general RSI."
+ ]
+}

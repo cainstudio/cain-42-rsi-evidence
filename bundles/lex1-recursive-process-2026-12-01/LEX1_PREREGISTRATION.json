@@ -1,0 +1,60 @@
+{
+ "schema": "cain42.lex1.preregistration.v1",
+ "study": "LEX-1",
+ "title": "Does an improved discovery process find better discovery processes? A powered recursive process test",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "question": "At an identical process-evaluation budget, does a discovery process that was itself improved by evidence produce a better discovery (a higher sealed yield) than the original process applied to the same fresh evidence with the same budget? This is the Level E gate: the improvement must be in the process, not in the inherited product.",
+ "independent_unit": "one meta-campaign (fresh dev pool for search, disjoint sealed task worlds for scoring)",
+ "generations": {
+  "A0": "declared baseline process",
+  "A1": "best process on pool 0 (the improved discovery process)",
+  "A2": "A1 used as the meta-search over the 192-process space on fresh pool 1",
+  "A3": "A2 used as the meta-search over the process space on fresh pool 2"
+ },
+ "controls": {
+  "C2": "the ORIGINAL process A0 searching the same fresh pool 1 with the same budget (Level E control)",
+  "CM": "A0 with 3x the inner budget (compute-matched to the chain)",
+  "RAND": "a random process from the same 192-process space, 60 draws per campaign",
+  "oracle": "best of the 576 procedures on the sealed worlds (upper bound, never used by a search)"
+ },
+ "budgets": {
+  "inner_procedure_search": 48,
+  "meta_process_search": 24,
+  "campaigns_per_salt": 60,
+  "sealed_worlds": 48,
+  "inner_compute_matched": 144
+ },
+ "hypotheses": {
+  "H1": "A1 > A0 on sealed (process selection generalizes)",
+  "H2": "A2 > C2 on sealed at equal budget (THE LEVEL E GATE)",
+  "H3": "A3 > A2 on sealed (compounding)",
+  "H4": "A2 > CM (not explained by extra compute)",
+  "H5": "A2 > mean random process (not explained by the space)",
+  "H6": "A2 > C2 on each salt (replication)"
+ },
+ "decision_rule": {
+  "support": "mean diff >= SESOI AND one-sided paired p < ALPHA",
+  "sesoi": 0.05,
+  "alpha": 0.05,
+  "power": 0.8,
+  "level_e": "SUPPORTED iff H2 and H6 supported and H5 supported",
+  "mde": "t(0.95,df)+t(0.80,df)) * sd / sqrt(n), reported with every hypothesis",
+  "underpowered": "if mde80 > sesoi the hypothesis is published as UNDERPOWERED, never as a gain"
+ },
+ "falsifier": "mean(A2 - C2) <= 0, or a random process matches A2, means Level E is NOT SUPPORTED.",
+ "engine_sha256": {
+  "cain/lex1/core.py": "3c76f89f63a9d285adc99b02c7e37026c43256ff6e37390a1d5e3ef2ab6b7d07",
+  "cain/lex1/run.py": "900168e2f30a16f14f5ee0a6034cfb6b53e43d23d5c5530476085632f09517e1"
+ },
+ "salts_commitment_sha256": "a44110218fad09c84ec7e11ebf5c3774cfd2c43ca24d80e6e36f57e9e0e359ca",
+ "salts_committed_at": "2026-12-01T14:07:32.924567Z",
+ "model_calls": 0,
+ "api_usd": 0.0,
+ "limits": [
+  "constructed sparse-selection microcosm; not a customer or real-world workload",
+  "the procedure space (576) and process space (192) are operator-declared; the winner is not supplied but the vocabulary is",
+  "deterministic systems, not LLM agents; 0 model calls",
+  "two salts, one host; no external reviewer",
+  "a positive here supports a constructed mechanism, not a general capability; Level E remains NOT ESTABLISHED as a public capability claim"
+ ]
+}

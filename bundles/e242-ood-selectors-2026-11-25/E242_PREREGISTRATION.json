@@ -1,0 +1,59 @@
+{
+ "schema": "cain42.e242.preregistration.v1",
+ "evolution": "E242",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T01:54:39Z",
+ "head_at_freeze": "21c12307a3085f649557bf2e99a48f843e8d7ef5",
+ "questions": [
+  "Does a selector developed on families A/B transfer to the never-used families D/E/F better than the reference selector, primitive search and the strongest compute control?",
+  "Does a newly written selector beat the frozen E241 selector on the out-of-distribution families?",
+  "Does model-written selector code remain safe and valid?"
+ ],
+ "design": {
+  "development": "E201 families A and B; depth 2, 2,000 candidates; model never sees D/E/F",
+  "target": "E203 families D/E/F, held out of development and of E239/E241; sealed at depth 4, 24,000 candidates",
+  "selector_signature": "def select(dev_solved, prim_names, max_macros, seed)",
+  "proposals": 24,
+  "max_macros": 8,
+  "screening": "top 4 by mean development rate on A/B",
+  "controls": "reference selector, random library, primitives depth 4/24k, primitives depth 6/60k, strongest E239 parameter policy, frozen E241 selector",
+  "model": "claude-haiku-5-5",
+  "hard_budget_usd": 5.4,
+  "business_rule": "E154 reserve/refuse/ledger; no call above the cap",
+  "sandbox": "AST allowlist and restricted subprocess (same as E241)",
+  "ordering": "all selector code committed by SHA-256 before the first sealed task; code withheld"
+ },
+ "hypotheses": {
+  "H1_ood_gt_reference": "model_top beats the reference selector on pooled D/E/F (exact McNemar, one-sided p<0.05)",
+  "H2_ood_gt_primitives": "model_top beats primitive depth-4/24k",
+  "H3_ood_gt_compute_max": "model_top beats primitive depth-6/60k",
+  "H4_selector_validity": "at least 90% of selectors are safe and valid (gating)",
+  "H5_ood_gt_e241": "model_top beats the frozen E241 selector (secondary)"
+ },
+ "verdict_rule": "OOD_SELECTOR_SUPPORTED iff H1 and H2 and H3 and H4 are all supported; H5 is secondary",
+ "engine_sha256": {
+  "cain/cain2027/e242/sandbox.py": "adaa3a46eb0eb5aa54c1e2aedd5c8342b61c3b50435c511b4feb6af8938e73d3",
+  "cain/cain2027/e242/selector.py": "e5f235c3c24946626831469138d3d257ba35da919e795f3dc54b9a3ed7fd832f",
+  "cain/cain2027/e242/model.py": "729d8ae0a8d502f12024342c2845164816a2bfc1f4e5e381705d5387670d5392",
+  "cain/cain2027/e242/run.py": "370a0312fb60c61a3f279c911139124bcf79552fdebee9a8c62d058a23ada199",
+  "cain/cain2027/e242/prereg.py": "1351385ec62f08a33096927a29a836bc205501780144fa4bb38959b5b0e30bfa",
+  "cain/cain2027/e201/engine.py": "0b670bb11e732dcaab56f90b258b4b0392fbceae43448e17d9bfc2543222e18f",
+  "cain/cain2027/e203/engine.py": "84a2df13413088533e8cc75b710e765533af6ac8348a2067b3ff8f4cdfda6793",
+  "cain/cain2027/e241/selector.py": "e5d5cde6d6bc62b1600ee45ac17f487447ab3d62fbd622416f1d29f5b7fd303c"
+ },
+ "salt_commitments_sha256": {
+  "salt_D": "9abfbb9689a1a56febc570e06085a48c4f60f6f572fc1e6546cbdc49fb9abca7",
+  "salt_E": "77d6915c15da00c2262f8204cd19797328408222fc52de602fc263dd28b07cc3",
+  "salt_F": "374af6d069368c0d75bdd2319ce745a8e6cc8177dfa782d6eb1fb7eeeec41720"
+ },
+ "salt_master_commitment_sha256": "bfa4477e1565cb368c40b5aa1aa8fadb90667fcb54566a8a18817e321975c918",
+ "limits": [
+  "constructed string families; D/E/F share the generator family with A/B",
+  "one model (claude-haiku-5-5), one effort setting, one run; 24 selectors",
+  "selector code withheld; SHA-256, macro libraries and witnesses published",
+  "the strongest control is depth 6 / 60,000 candidates; a win only by spending more is not a selector improvement",
+  "the verifier re-applies witnesses; it does not re-run the selector or the search",
+  "same team wrote engine, controls and verifier; no external reviewer",
+  "API cost is an estimate from token counts at published list prices, not billing"
+ ]
+}

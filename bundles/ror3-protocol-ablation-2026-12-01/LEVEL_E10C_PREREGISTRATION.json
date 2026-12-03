@@ -1,0 +1,56 @@
+{
+ "schema": "cain42.level_e10c.preregistration.v1",
+ "study": "LEVEL-E-10C",
+ "codename": "ROR-3",
+ "title": "Protocol ablation: unpaired vs paired development families",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "created_at": "2026-12-01T15:46:00Z",
+ "question": "ROR-1 (unpaired dev) measured RECURSIVE-MATCHED +0.134; ROR-2 (paired dev) measured +0.017. On fresh salts, does the unpaired design reproduce the advantage and the paired design lose it?",
+ "design": {
+  "generations": 6,
+  "regime_cycle": [
+   "A",
+   "B",
+   "C",
+   "A",
+   "B",
+   "C"
+  ],
+  "arms": [
+   "FROZEN",
+   "MATCHED",
+   "REC_P3",
+   "REC_I3"
+  ],
+  "dev_campaigns_per_generation": 12,
+  "configs": 4,
+  "families_per_config": 3,
+  "dev_modes": {
+   "REC_P3": "paired (same 3 families for every procedure)",
+   "REC_I3": "independent (each procedure its own families, ROR-1)"
+  },
+  "sealed_families_per_generation_per_salt": 64,
+  "salts": 2
+ },
+ "primary_hypotheses": {
+  "H1_REC_P3_gt_MATCHED": "paired-dev RECURSIVE > MATCHED",
+  "H2_REC_I3_gt_MATCHED": "unpaired-dev RECURSIVE > MATCHED",
+  "H3_REC_I3_gt_REC_P3": "unpaired > paired"
+ },
+ "secondary_hypotheses": {
+  "H4_COMPOUND_I3_gen5_gt_gen2": "unpaired compounding",
+  "H5_COMPOUND_P3_gen5_gt_gen2": "paired compounding",
+  "H6_HELDOUT_I3": "unpaired transfer to regime D",
+  "H7_HELDOUT_P3": "paired transfer to regime D"
+ },
+ "sesoi": 0.05,
+ "support_rule": "mean >= SESOI and p<0.05 and wins>losses; primary Holm",
+ "verdict_rule": {
+  "UNPAIRED_PROTOCOL_EFFECT": "H2 and H3 supported, H1 not",
+  "EFFECT_REPLICATED_UNDER_BOTH": "H2 supported, H3 not",
+  "PAIRED_PROTOCOL_EFFECT": "H1 supported, H2 not",
+  "NOT_REPLICATED": "neither"
+ },
+ "model_calls": 0,
+ "api_usd": 0.0
+}

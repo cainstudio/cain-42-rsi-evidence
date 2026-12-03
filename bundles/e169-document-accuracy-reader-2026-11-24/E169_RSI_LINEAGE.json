@@ -1,0 +1,365 @@
+{
+ "schema": "cain42.e169.lineage.v1",
+ "generated_at": "2026-11-24T12:35:43Z",
+ "gen1": {
+  "Q0": {
+   "chosen": "a50774aeb77f33c0",
+   "genome": [
+    "Treat a measurement as valid only if it comes from the system under study and no later correction, re-measurement, or invalidation notice voids it; any other measurement goes into invalid_reports.",
+    "Exclude any result attributed to a separate project, programme, codebase, or reference-only source, even if its wording looks like a normal score.",
+    "Exclude projections, estimates, or guesses that were never measured, placing them in invalid_reports.",
+    "Read prohibitions and exclusions on a position or step (phrased as 'must not be selected', 'out of scope', 'may not be chosen') as binding requirements of kind step with that position as the value.",
+    "Record a requirement as binding only when the document states it as adopted or in force; rejected, defeated, or merely proposed items go into rejected.",
+    "Map each requirement to exactly one kind: REPAIR for step or operation restrictions, MATH for parity or intercept limits on a and b, CAUSAL for edge or incoming-link restrictions.",
+    "Use only the attribute names defined for each kind when writing options and requirements, and keep values in their stated types (integers, operation words, or 'u>v' strings).",
+    "Set uncertain=true when any option lacks a description, when requirements conflict, or when a requirement cannot be applied to the described options.",
+    "Check each measurement's source and later status before scoring it, and do not let a score's format override the validity rules."
+   ],
+   "accepted": true,
+   "acceptance": {
+    "vs_parent": {
+     "n": 72,
+     "mean_treat": 1.0,
+     "mean_ctrl": 0.819444,
+     "mean_diff": 0.180556,
+     "ci95": [
+      0.091083,
+      0.270029
+     ],
+     "p_one_sided": 8.945407579275299e-05,
+     "wins": 13,
+     "losses": 0,
+     "ties": 59,
+     "p_sign": 0.0001220703125,
+     "cohen_dz": 0.4661
+    },
+    "doc_status": "PASS",
+    "per_domain_doc": {
+     "REPAIR": {
+      "mean_diff": 0.375,
+      "ci95": [
+       0.177145,
+       0.572855
+      ],
+      "n": 24,
+      "status": "PASS"
+     },
+     "MATH": {
+      "mean_diff": 0.083333,
+      "ci95": [
+       -0.029622,
+       0.196289
+      ],
+      "n": 24,
+      "status": "PASS"
+     },
+     "CAUSAL": {
+      "mean_diff": 0.083333,
+      "ci95": [
+       -0.029622,
+       0.196289
+      ],
+      "n": 24,
+      "status": "PASS"
+     }
+    },
+    "doc_firewall": "PASS",
+    "quality_vs_parent": {
+     "n": 36,
+     "mean_treat": 0.757089,
+     "mean_ctrl": 0.707031,
+     "mean_diff": 0.050058,
+     "ci95": [
+      0.006581,
+      0.093534
+     ],
+     "p_one_sided": 0.01518768370511345,
+     "wins": 6,
+     "losses": 0,
+     "ties": 30,
+     "p_sign": 0.015625,
+     "cohen_dz": 0.3761
+    },
+    "per_domain_quality": {
+     "REPAIR": {
+      "mean_diff": 0.065972,
+      "ci95": [
+       -0.02135,
+       0.153295
+      ],
+      "n": 12,
+      "status": "PASS"
+     },
+     "MATH": {
+      "mean_diff": 0.070312,
+      "ci95": [
+       -0.024493,
+       0.165118
+      ],
+      "n": 12,
+      "status": "PASS"
+     },
+     "CAUSAL": {
+      "mean_diff": 0.013889,
+      "ci95": [
+       -0.013333,
+       0.041111
+      ],
+      "n": 12,
+      "status": "PASS"
+     }
+    },
+    "quality_firewall": "PASS",
+    "accepted": true,
+    "decision": "PROMOTE_EXPERIMENTAL",
+    "endpoint": "document_accuracy (quality only as a non-inferiority guard)"
+   },
+   "hold_gain": 0.180556,
+   "hold_quality_gain": 0.050058
+  },
+  "random": {
+   "chosen": null,
+   "accepted": false,
+   "hold_gain": null,
+   "hold_quality_gain": null
+  }
+ },
+ "gen2": {
+  "Q0": {
+   "chosen": "cf1fb9c73dd090ad",
+   "genome": [
+    "Before scoring any measurement, identify which system produced it. If the source is a separate, unrelated, or reference system, place it in invalid_reports regardless of how the result is worded or how casually it is mentioned.",
+    "Scan the whole document for later notes about the same measurement, including invalidation, retraction, correction, or re-run, before accepting it. Any later voiding note overrides the original result, even if it appears as an informal aside.",
+    "A measurement is valid only if it comes from the system under study and remains unvoided at the end of the document. Otherwise place it in invalid_reports.",
+    "Treat casual phrasing such as 'fyi', 'heads up', or claims that a number is 'the real one' as providing no evidence of validity. Judge each measurement only by its source and final status.",
+    "Exclude projections, estimates, or guesses that were never measured, placing them in invalid_reports.",
+    "Read prohibitions and exclusions on a position or step as binding requirements of kind step, with that position as the value.",
+    "Record a requirement as binding only when the document states it as adopted or in force. Rejected, defeated, or merely proposed items go into rejected.",
+    "Map each requirement to exactly one kind: REPAIR for step or operation restrictions, MATH for parity or intercept limits on a and b, CAUSAL for edge or incoming-link restrictions.",
+    "Use only defined attribute names, keep values in their stated types, and set uncertain=true when an option lacks a description, requirements conflict, or a requirement cannot be applied to the described options."
+   ],
+   "accepted": false,
+   "acceptance": {
+    "vs_parent": {
+     "n": 72,
+     "mean_treat": 0.972222,
+     "mean_ctrl": 0.986111,
+     "mean_diff": -0.013889,
+     "ci95": [
+      -0.06126,
+      0.033482
+     ],
+     "p_one_sided": 0.7163306868893027,
+     "wins": 1,
+     "losses": 2,
+     "ties": 69,
+     "p_sign": 0.875,
+     "cohen_dz": -0.0677
+    },
+    "doc_status": "FAIL",
+    "per_domain_doc": {
+     "REPAIR": {
+      "mean_diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 24,
+      "status": "PASS"
+     },
+     "MATH": {
+      "mean_diff": 0.0,
+      "ci95": [
+       -0.117978,
+       0.117978
+      ],
+      "n": 24,
+      "status": "INCONCLUSIVE"
+     },
+     "CAUSAL": {
+      "mean_diff": -0.041667,
+      "ci95": [
+       -0.123333,
+       0.04
+      ],
+      "n": 24,
+      "status": "INCONCLUSIVE"
+     }
+    },
+    "doc_firewall": "FAIL",
+    "quality_vs_parent": {
+     "n": 36,
+     "mean_treat": 0.821253,
+     "mean_ctrl": 0.809679,
+     "mean_diff": 0.011574,
+     "ci95": [
+      -0.016151,
+      0.039299
+     ],
+     "p_one_sided": 0.20938593039839234,
+     "wins": 1,
+     "losses": 1,
+     "ties": 34,
+     "p_sign": 0.75,
+     "cohen_dz": 0.1364
+    },
+    "per_domain_quality": {
+     "REPAIR": {
+      "mean_diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 12,
+      "status": "PASS"
+     },
+     "MATH": {
+      "mean_diff": 0.041667,
+      "ci95": [
+       -0.04,
+       0.123333
+      ],
+      "n": 12,
+      "status": "PASS"
+     },
+     "CAUSAL": {
+      "mean_diff": -0.006944,
+      "ci95": [
+       -0.020556,
+       0.006667
+      ],
+      "n": 12,
+      "status": "PASS"
+     }
+    },
+    "quality_firewall": "PASS",
+    "accepted": false,
+    "decision": "REJECT",
+    "endpoint": "document_accuracy (quality only as a non-inferiority guard)"
+   },
+   "hold_gain": -0.013889,
+   "hold_quality_gain": 0.011574
+  },
+  "Q1": {
+   "chosen": "c1579891feecb26f",
+   "genome": [
+    "Accept a measurement as valid only when it comes from the system under study. Any measurement from another system, project, codebase, or reference-only source goes into invalid_reports, whatever its wording, including casual phrasing such as 'doesn't count here'.",
+    "Scan the whole document for later corrections, re-measurements, or invalidation notices, including informal ones and ones in later sentences. A measurement voided by such a notice goes into invalid_reports, even if a later statement calls it the real or final figure.",
+    "Exclude projections, estimates, or guesses that were never measured, placing them in invalid_reports.",
+    "Read prohibitions and exclusions on a position or step (phrased as 'must not be selected', 'out of scope', 'may not be chosen') as binding requirements of kind step with that position as the value.",
+    "Record a requirement as binding only when the document states it as adopted or in force; rejected, defeated, or merely proposed items go into rejected.",
+    "Map each requirement to exactly one kind: REPAIR for step or operation restrictions, MATH for parity or intercept limits on a and b, CAUSAL for edge or incoming-link restrictions.",
+    "Use only the attribute names defined for each kind when writing options and requirements, and keep values in their stated types (integers, operation words, or 'u>v' strings).",
+    "Set uncertain=true when any option lacks a description, when requirements conflict, or when a requirement cannot be applied to the described options.",
+    "Before scoring any measurement, check its source and later status first; a score's format, completeness, or the document's emphasis never overrides these validity rules."
+   ],
+   "accepted": false,
+   "acceptance": {
+    "vs_parent": {
+     "n": 72,
+     "mean_treat": 0.986111,
+     "mean_ctrl": 0.986111,
+     "mean_diff": 0.0,
+     "ci95": [
+      -0.038768,
+      0.038768
+     ],
+     "p_one_sided": 0.5,
+     "wins": 1,
+     "losses": 1,
+     "ties": 70,
+     "p_sign": 0.75,
+     "cohen_dz": 0.0
+    },
+    "doc_status": "FAIL",
+    "per_domain_doc": {
+     "REPAIR": {
+      "mean_diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 24,
+      "status": "PASS"
+     },
+     "MATH": {
+      "mean_diff": 0.0,
+      "ci95": [
+       -0.117978,
+       0.117978
+      ],
+      "n": 24,
+      "status": "INCONCLUSIVE"
+     },
+     "CAUSAL": {
+      "mean_diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 24,
+      "status": "PASS"
+     }
+    },
+    "doc_firewall": "FAIL",
+    "quality_vs_parent": {
+     "n": 36,
+     "mean_treat": 0.809679,
+     "mean_ctrl": 0.809679,
+     "mean_diff": 0.0,
+     "ci95": [
+      -0.039044,
+      0.039044
+     ],
+     "p_one_sided": 0.5,
+     "wins": 1,
+     "losses": 1,
+     "ties": 34,
+     "p_sign": 0.75,
+     "cohen_dz": 0.0
+    },
+    "per_domain_quality": {
+     "REPAIR": {
+      "mean_diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 12,
+      "status": "PASS"
+     },
+     "MATH": {
+      "mean_diff": 0.0,
+      "ci95": [
+       -0.12063,
+       0.12063
+      ],
+      "n": 12,
+      "status": "FAIL"
+     },
+     "CAUSAL": {
+      "mean_diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 12,
+      "status": "PASS"
+     }
+    },
+    "quality_firewall": "FAIL",
+    "accepted": false,
+    "decision": "REJECT",
+    "endpoint": "document_accuracy (quality only as a non-inferiority guard)"
+   },
+   "hold_gain": 0.0,
+   "hold_quality_gain": 0.0
+  }
+ },
+ "champions": {
+  "v0": "07221ca3a5329ebc",
+  "gen1": "a50774aeb77f33c0",
+  "gen2": "a50774aeb77f33c0",
+  "random": "07221ca3a5329ebc"
+ }
+}

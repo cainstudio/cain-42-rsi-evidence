@@ -1,0 +1,37 @@
+{
+ "schema": "cain42.rsn.prereg.v1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_at": "2026-11-29T11:52:49Z",
+ "question": "Does the protected gate fail because its evidence is too small (resolution) or because its signal does not predict fresh performance (shift)?",
+ "design": {
+  "family_A": "2-term DNF (familiar)",
+  "family_B": "threshold-XOR (structural shift)",
+  "policies": "E476 library, unchanged",
+  "reps": 24,
+  "R": [
+   8,
+   16,
+   32,
+   64
+  ],
+  "R_nested": true,
+  "final_tasks_per_family": 32,
+  "candidates": 2,
+  "gate": "per-family >= parent-0.01 and mean > +0.005, first passing candidate",
+  "salts_commit": [
+   "d6c0ba5bb5635811c01b4547f4525280eb105855bce7a7421c5b6e1888336d44",
+   "58e1c055d803ee51e599ac10b48f4314030b66f2b6eb63d7e3f2dfb7c26855f9"
+  ]
+ },
+ "hypotheses": {
+  "H1": "r(R=8) < 0.5",
+  "H2": "r(64) > r(8) + 0.10",
+  "H3": "false-promote(64) <= false-promote(8)/2",
+  "H4": "regret(64) < 0.7 * regret(8)",
+  "H5": "regret(64) > 0 (not solved)",
+  "H6": "sign of r(64)-r(8) agrees on both salts"
+ },
+ "verdict_rule": "SUPPORTED iff H2,H3,H4,H6 on both salts; PARTIAL iff >=2; else NOT_SUPPORTED. H1/H5 reported.",
+ "pilot_disclosure": "No pilot. Thresholds fixed before the run from the E476 result (which showed a gate that passes candidates that then lose on fresh tasks).",
+ "governance": "0 model calls; deterministic; read-only repository work"
+}

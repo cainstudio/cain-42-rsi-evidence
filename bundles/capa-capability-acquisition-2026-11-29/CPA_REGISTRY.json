@@ -1,0 +1,230 @@
+{
+ "schema": "cain42.capa.registry.v1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-29T01:36:30Z",
+ "states": [
+  "PROPOSED",
+  "EXPERIMENTAL",
+  "VERIFIED",
+  "COMPOSABLE",
+  "TRANSFER-TESTED"
+ ],
+ "capabilities": [
+  {
+   "id": "CPA-salt1-branch",
+   "salt": "salt1",
+   "kind": "search_procedure",
+   "rule": "occ_balance/positive/plain",
+   "spec": {
+    "order": "occ_balance",
+    "polarity": "positive",
+    "probing": false
+   },
+   "admitted": true,
+   "reason": "SOUND_AND_USEFUL",
+   "dev": {
+    "solved": 16,
+    "incumbent_solved": 9,
+    "gain": 7
+   },
+   "independent_reexecution": {
+    "producer_solved": 16,
+    "replay_solved": 16,
+    "identical": true,
+    "replay_pid": null
+   },
+   "state": "VERIFIED",
+   "retention": true,
+   "transfer": null,
+   "limits": [
+    "Rule selected from a human-designed grammar; not a newly invented inference rule.",
+    "Literal-visit budget, not wall-clock; one constructed CNF family plus one near-transfer family."
+   ]
+  },
+  {
+   "id": "CPA-salt1-polarity",
+   "salt": "salt1",
+   "kind": "search_procedure",
+   "rule": "first/occ/plain",
+   "spec": {
+    "order": "first",
+    "polarity": "occ",
+    "probing": false
+   },
+   "admitted": true,
+   "reason": "SOUND_AND_USEFUL",
+   "dev": {
+    "solved": 11,
+    "incumbent_solved": 9,
+    "gain": 2
+   },
+   "independent_reexecution": {
+    "producer_solved": 11,
+    "replay_solved": 11,
+    "identical": true
+   },
+   "state": "VERIFIED",
+   "retention": true,
+   "transfer": null,
+   "limits": [
+    "Rule selected from a human-designed grammar; not a newly invented inference rule.",
+    "Literal-visit budget, not wall-clock; one constructed CNF family plus one near-transfer family."
+   ]
+  },
+  {
+   "id": "CPA-salt1-composed",
+   "salt": "salt1",
+   "kind": "composition",
+   "rule": "occ_balance/occ/plain",
+   "state": "COMPOSABLE",
+   "sealed": {
+    "composed": 24,
+    "branch": 24,
+    "polarity": 13,
+    "base": 11
+   },
+   "limits": [
+    "Composition is order+polarity; it did not have to beat the best component to be safe."
+   ]
+  },
+  {
+   "id": "CPA-salt1-transfer",
+   "salt": "salt1",
+   "kind": "transfer",
+   "family": "r4 (unseen)",
+   "state": "TRANSFER-TESTED",
+   "sealed": {
+    "branch": 21,
+    "base": 9,
+    "instances": 24
+   },
+   "limits": [
+    "Near transfer only (4-SAT vs 3-SAT, same generator); far/structural transfer not attempted."
+   ]
+  },
+  {
+   "id": "CPA-salt1-probing",
+   "salt": "salt1",
+   "kind": "search_procedure",
+   "rule": "occ/positive/probe",
+   "state": "PROPOSED",
+   "admitted": false,
+   "reason": "NO_UTILITY_AT_EQUAL_WORK",
+   "dev": {
+    "solved": 8,
+    "incumbent_solved": 9
+   },
+   "limits": [
+    "Refused: it buys decisions with inference work and loses at equal literal-visit budget."
+   ]
+  },
+  {
+   "id": "CPA-salt2-branch",
+   "salt": "salt2",
+   "kind": "search_procedure",
+   "rule": "min_neg/positive/plain",
+   "spec": {
+    "order": "min_neg",
+    "polarity": "positive",
+    "probing": false
+   },
+   "admitted": true,
+   "reason": "SOUND_AND_USEFUL",
+   "dev": {
+    "solved": 16,
+    "incumbent_solved": 7,
+    "gain": 9
+   },
+   "independent_reexecution": {
+    "producer_solved": 16,
+    "replay_solved": 16,
+    "identical": true,
+    "replay_pid": null
+   },
+   "state": "VERIFIED",
+   "retention": true,
+   "transfer": null,
+   "limits": [
+    "Rule selected from a human-designed grammar; not a newly invented inference rule.",
+    "Literal-visit budget, not wall-clock; one constructed CNF family plus one near-transfer family."
+   ]
+  },
+  {
+   "id": "CPA-salt2-polarity",
+   "salt": "salt2",
+   "kind": "search_procedure",
+   "rule": "first/occ/plain",
+   "spec": {
+    "order": "first",
+    "polarity": "occ",
+    "probing": false
+   },
+   "admitted": false,
+   "reason": "NO_UTILITY_AT_EQUAL_WORK",
+   "dev": {
+    "solved": 7,
+    "incumbent_solved": 7,
+    "gain": 0
+   },
+   "independent_reexecution": {
+    "producer_solved": 7,
+    "replay_solved": 7,
+    "identical": true
+   },
+   "state": "PROPOSED",
+   "retention": true,
+   "transfer": null,
+   "limits": [
+    "Rule selected from a human-designed grammar; not a newly invented inference rule.",
+    "Literal-visit budget, not wall-clock; one constructed CNF family plus one near-transfer family."
+   ]
+  },
+  {
+   "id": "CPA-salt2-composed",
+   "salt": "salt2",
+   "kind": "composition",
+   "rule": "min_neg/positive/plain",
+   "state": "COMPOSABLE",
+   "sealed": {
+    "composed": 23,
+    "branch": 23,
+    "polarity": 13,
+    "base": 13
+   },
+   "limits": [
+    "Composition is order+polarity; it did not have to beat the best component to be safe."
+   ]
+  },
+  {
+   "id": "CPA-salt2-transfer",
+   "salt": "salt2",
+   "kind": "transfer",
+   "family": "r4 (unseen)",
+   "state": "TRANSFER-TESTED",
+   "sealed": {
+    "branch": 18,
+    "base": 10,
+    "instances": 24
+   },
+   "limits": [
+    "Near transfer only (4-SAT vs 3-SAT, same generator); far/structural transfer not attempted."
+   ]
+  },
+  {
+   "id": "CPA-salt2-probing",
+   "salt": "salt2",
+   "kind": "search_procedure",
+   "rule": "first/positive/probe",
+   "state": "PROPOSED",
+   "admitted": false,
+   "reason": "NO_UTILITY_AT_EQUAL_WORK",
+   "dev": {
+    "solved": 2,
+    "incumbent_solved": 7
+   },
+   "limits": [
+    "Refused: it buys decisions with inference work and loses at equal literal-visit budget."
+   ]
+  }
+ ]
+}

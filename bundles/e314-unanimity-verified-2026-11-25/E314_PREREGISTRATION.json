@@ -1,0 +1,90 @@
+{
+ "schema": "cain42.e314.preregistration.v1",
+ "evolution": "E314",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T20:16:45Z",
+ "head_at_freeze": "1fb589e893d9c01a9d971745d7fd95218cbfdf15",
+ "title": "Verifying the unanimity shortcut: auditing the rows a cheap path relied on",
+ "question": "E313 accepts a unanimous first panel at one identification's cost, so a fully captured panel (all three oracles report the same decoy) is invisible. Can verifying every row that path relied on, with an independent fallible panel, catch the capture - and is it cheaper than always buying three panels?",
+ "motivation": "E313's cheap path has one hole: it trusts unanimity. E314 audits exactly the labelled rows the unanimous claim depends on. A truthful auditor contradicts a captured panel on the rows where the decoy differs from truth, so the claim is rejected (VERIFY) or the ladder escalates and recovers (VERIFY_ESC). The cost is one check per relied-on row, not another full identification.",
+ "pilot_disclosure": "An unsealed pilot on an arbitrary salt (2 worlds, grammars A and B) informed these hypotheses: VERIFY rejected every unanimous decoy (often on the first mismatch) and VERIFY_ESC recovered the truth; honest costs were about 0.6-0.7 of always-three; the shared-lie auditor let both accept the decoy. The pilot is not part of the sealed evidence and used none of the sealed salts.",
+ "design": {
+  "grammars": {
+   "A": {
+    "features": 8,
+    "terms": 3,
+    "literals": 3
+   },
+   "B": {
+    "features": 9,
+    "terms": 4,
+    "literals": 3
+   }
+  },
+  "worlds_per_grammar_per_salt": {
+   "A": 12,
+   "B": 4
+  },
+  "conditions": {
+   "H": "honest P1",
+   "U": "P1 unanimous decoy (all three oracles report D1); P2, P3 honest",
+   "D": "P1 two decoy oracles and one honest (the 2-1 signal)",
+   "D_D_H": "P1, P2 share one decoy; P3 honest",
+   "U_AUD_LIE": "P1 unanimous decoy; the verifying panel also reports D1"
+  },
+  "arms": {
+   "PIN": "P1 only",
+   "RULE3": "three panels and a 2-of-3 rule majority",
+   "LADDER": "E313: P1 if unanimous, else three panels + counterexample resolution",
+   "VERIFY": "ladder, plus a check of every relied-on row when unanimous; reject on mismatch",
+   "VERIFY_ESC": "as VERIFY, but on mismatch escalate to three panels + resolution"
+  },
+  "verifier": "an independent 3-oracle panel with at most one liar (2-of-3 majority truthful)",
+  "salts": 2,
+  "cells": 160,
+  "claims": 160,
+  "decisions": 800,
+  "query_cap": 8,
+  "budget": "one label per panel per row; checks and P4 queries charged",
+  "seed_rule": "seed = int.from_bytes(sha256('e314' + salt + grammar + index)[:8], 'big')",
+  "checkpoint": "448-term candidate hash + single-term validation scores + hash chain; resume recompute",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_verify_safety": "VERIFY and VERIFY_ESC accept 0 wrong rules in H, U, D and D_D_H across both salts",
+  "H2_unanimous_capture": "on U, LADDER accepts the decoy on >= 90% of claims; VERIFY accepts <= 10%; VERIFY_ESC is >= 90% accepted-correct",
+  "H3_honest_cost": "on H, VERIFY and VERIFY_ESC total cost (labels + checks) is <= 0.75 x RULE3 and >= PIN",
+  "H4_auditor_lie_limit": "on U_AUD_LIE, VERIFY and VERIFY_ESC each record >= 1 false accept: the verifier's own lie is the limit",
+  "H5_replication": "H1-H4 hold on the replication salt",
+  "H6_checkpoint_resume": "checkpoint chain and resume recompute verify"
+ },
+ "verdict_rule": "UNANIMOUS_PATH_VERIFIED iff H1-H6 pass (H4 counts as pass when its predicted failure is confirmed); H7 external review is BLOCKED.",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "hypothesis": "H7_external_review"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e314/world.py": "f8ed1e46aec2cda1a06801f1538af543d3cd7fd7a3441d349fa57aeae3b7bd28",
+  "cain/cain2027/e314/covers.py": "271b47bf6e580b023b25e3cbecde8cb73615d8a1e3fba587a4b0c03d96c93cee",
+  "cain/cain2027/e314/oracles.py": "a04d264e5926a93232a3179de6264f510a05de45f51f1abfe047701acb0a410c",
+  "cain/cain2027/e314/learner.py": "da649ec64c33127679f39c31253af95a7a1a31d1ae8f7b92726e1f3822cc92a6",
+  "cain/cain2027/e314/pin.py": "8cbf84a4c4b4ac538431f971ebff6621b5d9d44036985e6e4b63478f8b413524",
+  "cain/cain2027/e314/audit.py": "64605b30e5811ef475b895e09c36973f8b2b7b90abe44575d604662baf8ec133",
+  "cain/cain2027/e314/run.py": "c29c5dfee7a205bfeb4bb30d13854c7fcaba290ad514178bf23ddb0daaf7674e",
+  "cain/cain2027/e314/prereg.py": "dcf1eb5a0ef4dde8bc8a3a5fa939d07d6d421476f7f2c9a9707cf0fdc9910af4"
+ },
+ "salt_commitment_sha256": {
+  "primary": "3ab2a8a387929e151512e4bb8ad4a6cdddd26def8d00eaaf4bad03923e479cb4",
+  "replication": "8866b9f314e642cbb8908465d6e4153d3e6175e3888291b97f7c0e390be3cf4b"
+ },
+ "limits": [
+  "constructed DNF worlds; grammars A 8/3/3 (12 worlds per salt) and B 9/4/3 (4 per salt)",
+  "160 cells and 800 arm decisions; three identifications are computed per cell for the study, but VERIFY and VERIFY_ESC report only the checks and panels their policy would actually use",
+  "the verifier is a 3-oracle panel with at most one Byzantine oracle; the shared-lie condition violates that and is published",
+  "a unanimous decoy is undetectable without a check; E314 prices the check, it does not remove the need for an independent label source",
+  "decoys are coherent alternative DNF rules; not an optimal adversary",
+  "enumeration is capped and fails closed; truth is used only for scoring",
+  "external reviewer NOT OBTAINED; same team wrote worlds, panels, learner, ladder, verifier and checker",
+  "no third-party audit; no model calls; no API spend; one host; not general intelligence"
+ ]
+}

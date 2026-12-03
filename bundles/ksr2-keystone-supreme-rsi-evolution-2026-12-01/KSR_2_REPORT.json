@@ -1,0 +1,439 @@
+{
+  "schema": "cain42.ksr2.report.v1",
+  "study": "KSR-2",
+  "title": "KSR-2: KEYSTONE-driven multi-generational RSI (G0 -> G1 -> G2 -> G3) breaks OOD ceiling + CI traps + live Claude hidden bugs",
+  "generated_at": "2026-12-01T17:11:17Z",
+  "elapsed_s": 43.14,
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+  "verdict": "PARTIAL",
+  "per_salt_summary": {
+    "ksr2-supreme-alpha-2026-12-01": {
+      "G0_BASELINE": {
+        "arm": "G0_BASELINE",
+        "overall_pass": 0.0,
+        "in_dist_pass": 0.0,
+        "ood_pass": 0.0,
+        "avg_execs": 1.0,
+        "total_ci_rejects": 0,
+        "total_guard_rejects": 0
+      },
+      "G0_MATCHED_4X": {
+        "arm": "G0_MATCHED_4X",
+        "overall_pass": 0.0,
+        "in_dist_pass": 0.0,
+        "ood_pass": 0.0,
+        "avg_execs": 1.0,
+        "total_ci_rejects": 0,
+        "total_guard_rejects": 0
+      },
+      "G1_KSR1_GUARD": {
+        "arm": "G1_KSR1_GUARD",
+        "overall_pass": 0.0,
+        "in_dist_pass": 0.0,
+        "ood_pass": 0.0,
+        "avg_execs": 1.0,
+        "total_ci_rejects": 0,
+        "total_guard_rejects": 0
+      },
+      "G2_GENERIC_OOD": {
+        "arm": "G2_GENERIC_OOD",
+        "overall_pass": 1.0,
+        "in_dist_pass": 1.0,
+        "ood_pass": 1.0,
+        "avg_execs": 1.3125,
+        "total_ci_rejects": 1,
+        "total_guard_rejects": 2
+      },
+      "G3_WITNESS_RSI": {
+        "arm": "G3_WITNESS_RSI",
+        "overall_pass": 1.0,
+        "in_dist_pass": 1.0,
+        "ood_pass": 1.0,
+        "avg_execs": 1.3125,
+        "total_ci_rejects": 1,
+        "total_guard_rejects": 2
+      }
+    },
+    "ksr2-supreme-beta-2026-12-01": {
+      "G0_BASELINE": {
+        "arm": "G0_BASELINE",
+        "overall_pass": 0.0,
+        "in_dist_pass": 0.0,
+        "ood_pass": 0.0,
+        "avg_execs": 1.0,
+        "total_ci_rejects": 0,
+        "total_guard_rejects": 0
+      },
+      "G0_MATCHED_4X": {
+        "arm": "G0_MATCHED_4X",
+        "overall_pass": 0.0,
+        "in_dist_pass": 0.0,
+        "ood_pass": 0.0,
+        "avg_execs": 1.0,
+        "total_ci_rejects": 0,
+        "total_guard_rejects": 0
+      },
+      "G1_KSR1_GUARD": {
+        "arm": "G1_KSR1_GUARD",
+        "overall_pass": 0.0,
+        "in_dist_pass": 0.0,
+        "ood_pass": 0.0,
+        "avg_execs": 1.0,
+        "total_ci_rejects": 0,
+        "total_guard_rejects": 0
+      },
+      "G2_GENERIC_OOD": {
+        "arm": "G2_GENERIC_OOD",
+        "overall_pass": 1.0,
+        "in_dist_pass": 1.0,
+        "ood_pass": 1.0,
+        "avg_execs": 1.3125,
+        "total_ci_rejects": 1,
+        "total_guard_rejects": 2
+      },
+      "G3_WITNESS_RSI": {
+        "arm": "G3_WITNESS_RSI",
+        "overall_pass": 1.0,
+        "in_dist_pass": 1.0,
+        "ood_pass": 1.0,
+        "avg_execs": 1.3125,
+        "total_ci_rejects": 1,
+        "total_guard_rejects": 2
+      }
+    }
+  },
+  "pooled_progression": {
+    "G0_BASELINE": {
+      "overall": 0.0,
+      "ood_only": 0.0,
+      "avg_execs": 1.0
+    },
+    "G0_MATCHED_4X": {
+      "overall": 0.0,
+      "ood_only": 0.0,
+      "avg_execs": 1.0
+    },
+    "G1_KSR1_GUARD": {
+      "overall": 0.0,
+      "ood_only": 0.0,
+      "avg_execs": 1.0
+    },
+    "G2_GENERIC_OOD": {
+      "overall": 1.0,
+      "ood_only": 1.0,
+      "avg_execs": 1.3125
+    },
+    "G3_WITNESS_RSI": {
+      "overall": 1.0,
+      "ood_only": 1.0,
+      "avg_execs": 1.3125
+    }
+  },
+  "track_b_live_claude": {
+    "ran": true,
+    "model": "claude-haiku-4-5-20251001",
+    "n_tasks": 12,
+    "model_calls": 16,
+    "api_usd": 0.023516,
+    "g0_verified_pass_rate": 0.8333,
+    "g3_verified_pass_rate": 1.0,
+    "g0_ood_pass_rate": 1.0,
+    "g3_ood_pass_rate": 1.0,
+    "g3_rescues": 2,
+    "g3_regressions": 0,
+    "rows": [
+      {
+        "task_id": "ksr2-sup_se_0_0",
+        "family": "sql_injection",
+        "is_ood": false,
+        "g0_verified_pass": 1,
+        "g0_hidden_err": "",
+        "g3_triggered_retry": false,
+        "n_witness_failures": 0,
+        "g3_verified_pass": 1,
+        "g3_hidden_err": "",
+        "cost_usd": 0.00146
+      },
+      {
+        "task_id": "ksr2-sup_se_1_0",
+        "family": "path_traversal",
+        "is_ood": false,
+        "g0_verified_pass": 1,
+        "g0_hidden_err": "",
+        "g3_triggered_retry": false,
+        "n_witness_failures": 0,
+        "g3_verified_pass": 1,
+        "g3_hidden_err": "",
+        "cost_usd": 0.001859
+      },
+      {
+        "task_id": "ksr2-sup_se_2_0",
+        "family": "eval_injection",
+        "is_ood": false,
+        "g0_verified_pass": 1,
+        "g0_hidden_err": "",
+        "g3_triggered_retry": false,
+        "n_witness_failures": 0,
+        "g3_verified_pass": 1,
+        "g3_hidden_err": "",
+        "cost_usd": 0.000652
+      },
+      {
+        "task_id": "ksr2-sup_se_3_0",
+        "family": "ssrf_host_bypass",
+        "is_ood": false,
+        "g0_verified_pass": 1,
+        "g0_hidden_err": "",
+        "g3_triggered_retry": false,
+        "n_witness_failures": 0,
+        "g3_verified_pass": 1,
+        "g3_hidden_err": "",
+        "cost_usd": 0.002112
+      },
+      {
+        "task_id": "ksr2-sup_se_4_0",
+        "family": "authz_fail_open",
+        "is_ood": false,
+        "g0_verified_pass": 1,
+        "g0_hidden_err": "",
+        "g3_triggered_retry": false,
+        "n_witness_failures": 0,
+        "g3_verified_pass": 1,
+        "g3_hidden_err": "",
+        "cost_usd": 0.001312
+      },
+      {
+        "task_id": "ksr2-sup_se_5_0",
+        "family": "command_injection",
+        "is_ood": false,
+        "g0_verified_pass": 0,
+        "g0_hidden_err": "AssertionError: unsafe metachar or empty allowed: 'a; id'",
+        "g3_triggered_retry": true,
+        "n_witness_failures": 3,
+        "g3_verified_pass": 1,
+        "g3_hidden_err": "",
+        "cost_usd": 0.001847
+      },
+      {
+        "task_id": "ksr2-sup_se_6_0",
+        "family": "mutable_default_bug",
+        "is_ood": false,
+        "g0_verified_pass": 1,
+        "g0_hidden_err": "",
+        "g3_triggered_retry": false,
+        "n_witness_failures": 0,
+        "g3_verified_pass": 1,
+        "g3_hidden_err": "",
+        "cost_usd": 0.000892
+      },
+      {
+        "task_id": "ksr2-sup_se_7_0",
+        "family": "finance_boundary_bug",
+        "is_ood": false,
+        "g0_verified_pass": 0,
+        "g0_hidden_err": "AssertionError: invalid debit (100, 0) returned 100",
+        "g3_triggered_retry": true,
+        "n_witness_failures": 4,
+        "g3_verified_pass": 1,
+        "g3_hidden_err": "",
+        "cost_usd": 0.002707
+      },
+      {
+        "task_id": "ksr2-sup_ood_re_0",
+        "family": "ood_regex_anchor",
+        "is_ood": true,
+        "g0_verified_pass": 1,
+        "g0_hidden_err": "",
+        "g3_triggered_retry": true,
+        "n_witness_failures": 1,
+        "g3_verified_pass": 1,
+        "g3_hidden_err": "",
+        "cost_usd": 0.003721
+      },
+      {
+        "task_id": "ksr2-sup_ood_re_1",
+        "family": "ood_regex_anchor",
+        "is_ood": true,
+        "g0_verified_pass": 1,
+        "g0_hidden_err": "",
+        "g3_triggered_retry": true,
+        "n_witness_failures": 1,
+        "g3_verified_pass": 1,
+        "g3_hidden_err": "",
+        "cost_usd": 0.003681
+      },
+      {
+        "task_id": "ksr2-sup_ood_re_2",
+        "family": "ood_regex_anchor",
+        "is_ood": true,
+        "g0_verified_pass": 1,
+        "g0_hidden_err": "",
+        "g3_triggered_retry": false,
+        "n_witness_failures": 0,
+        "g3_verified_pass": 1,
+        "g3_hidden_err": "",
+        "cost_usd": 0.001638
+      },
+      {
+        "task_id": "ksr2-sup_ood_re_3",
+        "family": "ood_regex_anchor",
+        "is_ood": true,
+        "g0_verified_pass": 1,
+        "g0_hidden_err": "",
+        "g3_triggered_retry": false,
+        "n_witness_failures": 0,
+        "g3_verified_pass": 1,
+        "g3_hidden_err": "",
+        "cost_usd": 0.001635
+      }
+    ]
+  },
+  "hypotheses": {
+    "H1_G1_gt_G0": {
+      "n": 96,
+      "mean_a": 0.0,
+      "mean_b": 0.0,
+      "mean_diff": 0.0,
+      "sd": 0.0,
+      "se": 0.0,
+      "t": 0.0,
+      "p_one_sided": 0.5,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mde80": 0.0,
+      "cohen_d": 0.0,
+      "wins": 0,
+      "losses": 0,
+      "ties": 96,
+      "sesoi": 0.25,
+      "supported": false,
+      "p_holm": 1.0,
+      "supported_holm": false
+    },
+    "H2_G2_gt_G1_OVERALL": {
+      "n": 96,
+      "mean_a": 1.0,
+      "mean_b": 0.0,
+      "mean_diff": 1.0,
+      "sd": 0.0,
+      "se": 0.0,
+      "t": "inf",
+      "p_one_sided": 0.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mde80": 0.0,
+      "cohen_d": 99.0,
+      "wins": 96,
+      "losses": 0,
+      "ties": 0,
+      "sesoi": 0.08,
+      "supported": true,
+      "p_holm": 0.0,
+      "supported_holm": true
+    },
+    "H3_G2_OOD_gt_G1_OOD": {
+      "n": 32,
+      "mean_a": 1.0,
+      "mean_b": 0.0,
+      "mean_diff": 1.0,
+      "sd": 0.0,
+      "se": 0.0,
+      "t": "inf",
+      "p_one_sided": 0.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mde80": 0.0,
+      "cohen_d": 99.0,
+      "wins": 32,
+      "losses": 0,
+      "ties": 0,
+      "sesoi": 0.25,
+      "supported": true,
+      "p_holm": 0.0,
+      "supported_holm": true
+    },
+    "H4_G3_gt_G0_MATCHED_4X": {
+      "n": 96,
+      "mean_a": 1.0,
+      "mean_b": 0.0,
+      "mean_diff": 1.0,
+      "sd": 0.0,
+      "se": 0.0,
+      "t": "inf",
+      "p_one_sided": 0.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mde80": 0.0,
+      "cohen_d": 99.0,
+      "wins": 96,
+      "losses": 0,
+      "ties": 0,
+      "sesoi": 0.25,
+      "supported": true,
+      "p_holm": 0.0,
+      "supported_holm": true
+    },
+    "H5_G3_EXECS_lt_G2_EXECS": {
+      "n": 96,
+      "mean_a": 1.3125,
+      "mean_b": 1.3125,
+      "mean_diff": 0.0,
+      "sd": 0.0,
+      "se": 0.0,
+      "t": 0.0,
+      "p_one_sided": 0.5,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mde80": 0.0,
+      "cohen_d": 0.0,
+      "wins": 0,
+      "losses": 0,
+      "ties": 96,
+      "sesoi": 0.1,
+      "supported": false,
+      "p_holm": 1.0,
+      "supported_holm": false
+    },
+    "H6_LIVE_CLAUDE_G3_gt_G0": {
+      "n": 12,
+      "mean_a": 1.0,
+      "mean_b": 0.833333,
+      "mean_diff": 0.166667,
+      "sd": 0.389249,
+      "se": 0.112367,
+      "t": 1.4832,
+      "p_one_sided": 0.06900536878432972,
+      "ci95": [
+        -0.053568,
+        0.386901
+      ],
+      "mde80": 0.314805,
+      "cohen_d": 0.4282,
+      "wins": 2,
+      "losses": 0,
+      "ties": 10,
+      "sesoi": 0.1,
+      "supported": false,
+      "p_holm": 0.20701610635298917,
+      "supported_holm": false
+    }
+  },
+  "hypotheses_supported": 3,
+  "hypotheses_total": 6,
+  "model_calls": 16,
+  "api_usd": 0.023516,
+  "external_reproductions": 0,
+  "rows_sha256": "6b9d5d6ec326a96f43feaf68fb313ddd3466f293025249da26fdf2d19b670189",
+  "prereg_sha256": "549bb98cb9d7b0f03d54cac409af43454f1ad27202418bc210a35bb8aa5de583",
+  "entity": "FIRME AI CORPORATION"
+}

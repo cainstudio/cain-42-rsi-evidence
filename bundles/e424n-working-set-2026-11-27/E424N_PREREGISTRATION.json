@@ -1,0 +1,62 @@
+{
+ "schema": "cain42.e424n.preregistration.v1",
+ "evolution": "E424-N",
+ "title": "The working-set bound: at equal content, is the memory's advantage the retrieval index?",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_at": "2026-11-27T16:18:43Z",
+ "design": {
+  "records": 256,
+  "agents": 4,
+  "shard": 64,
+  "bucket": 16,
+  "tasks_per_salt": 32,
+  "salts": 2,
+  "arms": [
+   "solo_bounded8",
+   "solo_indexed16",
+   "colony_indexed16",
+   "colony_noindex8",
+   "colony_indexW2",
+   "colony_negW2"
+  ],
+  "episodes": 384,
+  "working_set": {
+   "solo_bounded8": 8,
+   "colony_noindex8": 8,
+   "solo_indexed16": 16,
+   "colony_indexed16": 16,
+   "colony_indexW2": 2,
+   "colony_negW2": 2
+  },
+  "equal_content": "the solo agent holds all 256 records; the four agents collectively hold all 256; no arm has more content",
+  "index": "key -> 16-record bucket; the filter selects exactly one"
+ },
+ "hypotheses": {
+  "H1_index_is_the_mechanism": {
+   "claim": "colony_indexed16 and solo_indexed16 both >=0.90 and differ by <=0.05"
+  },
+  "H2_headcount_alone_is_not": {
+   "claim": "colony_noindex8 <=0.15 and differs from solo_bounded8 by <=0.05"
+  },
+  "H3_negatives_shrink_the_working_set": {
+   "claim": "colony_indexW2 <=0.20 and colony_negW2 >=0.90 with mean examined <=2"
+  },
+  "H4_no_colony_uplift": {
+   "claim": "no colony arm beats solo_indexed16 by more than 0.05 (the E425-L falsifier is not triggered)"
+  },
+  "H5_replication": {
+   "claim": "H1-H4 directions hold on the replication salt"
+  },
+  "H6_external_review": {
+   "claim": "independent review",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "salt_commitment_sha256": "b90224e063db6472c2500b1b1bb5d168b5a6dbf1fa0363f7be023340d5f56501",
+ "notes": [
+  "0 model calls",
+  "deterministic retrieval microcosm",
+  "equal content in every arm",
+  "engine source withheld"
+ ]
+}

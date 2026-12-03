@@ -1,0 +1,75 @@
+{
+ "created_at": "2026-12-01T01:22:46Z",
+ "decidability": {
+  "n_per_salt": 72,
+  "note": "the curve, per-depth dev values and every admission decision are exported",
+  "sesoi_marginal": 0.02,
+  "unit": "one held-out world"
+ },
+ "design": {
+  "K": 40,
+  "cap": 4800,
+  "claimed_depth": 100,
+  "dev_worlds": 12,
+  "library": [
+   "cv",
+   "material",
+   "guard",
+   "tq",
+   "shrink",
+   "abandon"
+  ],
+  "max_depth": 6,
+  "note": "depth d = d greedy forward-selection steps on a development split. A mechanism is admitted on dev only; its value is measured on held-out worlds. Functional depth counts admitted mechanisms whose held-out marginal exceeds 0.02.",
+  "regimes": 6,
+  "salts": 2,
+  "sesoi": 0.1,
+  "test_worlds": 12
+ },
+ "engine_files": {
+  "cain/csp/run.py": "b5a1d9df314a2af66b6a2c8ce637f4523cffadcf66cd71e9fbecd41a9f96b203",
+  "cain/ctd/run.py": "3418d7b262f040b5f461b811fd6cba8db993bc46d1d07329436708940aa4e372",
+  "cain/dg7/run.py": "9fd5dcdfad03db3b5ee2baca1c1008db1fdb5d4eab0ad9a900d0430de0c20bf7",
+  "cain/mal/run.py": "6c91be4944f4c3acd74302a22a67bedf38ef97787bafd36ee524cd0d5d317245"
+ },
+ "hypotheses": {
+  "H1": "functional depth (held-out marginal > 0.02) >= 4",
+  "H2": "no admitted mechanism reduces held-out capability",
+  "H3": "at least one dev-admitted mechanism adds <= 0.02 on held out (redundancy exists)",
+  "H4": "distinct states over depths 0..100 <= max_depth+1",
+  "H5": "depths beyond the library equal the last depth exactly",
+  "H6": "the final admitted state matches on both salts"
+ },
+ "pilot": {
+  "depth_curve": {
+   "pilot-mal-alpha": {
+    "d0": 0.8333,
+    "d1": 1.125,
+    "d2": 2.1667,
+    "d3": 2.1667,
+    "d4": 2.1667,
+    "d5": 2.1667,
+    "d6": 2.4583
+   },
+   "pilot-mal-beta": {
+    "d0": 0.875,
+    "d1": 1.1667,
+    "d2": 2.4583,
+    "d3": 2.4583,
+    "d4": 2.4583,
+    "d5": 2.4583,
+    "d6": 2.625
+   }
+  },
+  "hypotheses_supported": "11/11",
+  "note": "two non-sealed pilot salts, 4 worlds/cell. The pilot showed functional depth 4 (cv, material, abandon) and at least one redundant dev admission, and it fixed H3 as a redundancy-exists claim rather than a last-step claim.",
+  "verdict": "MECHANISM_LIBRARY_RAISES_FUNCTIONAL_DEPTH"
+ },
+ "prereg_sha256": "b7979937ec052f7474e7a08dff9c5f96daf2c67c72a5d44321eb9633045725a1",
+ "question": "RDL-1 bounded functional recursion depth by the number of mechanisms with independent marginal value (3 mechanisms -> depth 2-3). MAL-1 grows the declared library to six and asks whether the bound moves, and whether dev-only admission produces redundancy.",
+ "salt_commitment": "60c921e5dea349e28b92d2c18ff63592c9f8f9b138a6fd694d86ae39904de72f",
+ "schema": "cain42.mal1.preregistration.v1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "MAL-1",
+ "title": "Mechanism acquisition: can the functional depth be raised by growing the ladder?"
+}

@@ -1,0 +1,63 @@
+{
+ "schema": "cain42.e273.preregistration.v1",
+ "evolution": "E273",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T13:50:08Z",
+ "head_at_freeze": "60fccc9c3f5719c00e101c3370bcec2f37c42f87",
+ "title": "Active identification at larger structure: 4-term rules over 9 features",
+ "question": "Does the E272 disagreement policy keep its label advantage when the rule has four 3-literal terms over nine features, and does it clear 48- and 64-label budget gates?",
+ "motivation": "E272 identified 3-term rules over 8 features in 30.6 labels vs 55.8 random. E273 tests whether the same policy scales to a larger term count and feature set instead of being tuned to one world class.",
+ "design": {
+  "env": "noise-free DNF; 9 features; exact-length 3-literal terms; 4 terms; one negated literal",
+  "dev": "4 smoke worlds in the E272 regime (8 features, 3 terms)",
+  "seed_labels": 20,
+  "budget": 100,
+  "arms": [
+   "active",
+   "random"
+  ],
+  "active_policy": "maintain every minimal <=4-term cover consistent with observed labels; ask the unlabelled row (from the next 96 in a fixed shuffle) with the highest min(positives, negatives) disagreement among surviving covers",
+  "random_policy": "uniformly random unlabelled row from the same fixed shuffle",
+  "identification": "all surviving covers identical to the true rule and no cap hit at the identification step; intermediate caps are recorded separately",
+  "cap": 800,
+  "sealed_worlds": {
+   "primary": 24,
+   "replication": 24
+  },
+  "seed_rule": "seed = int.from_bytes(sha256('e273' + salt + index)[:8], 'big')",
+  "checkpoint": "672-term candidate hash + single-term validation scores + hash chain; resume recompute",
+  "external": "NOT_OBTAINED",
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_active_identifies": "active identifies >= 22/24 primary worlds exactly within 100 labels",
+  "H2_fewer_labels": "active mean labels-to-identification is at least 25% lower than random AND the paired one-sided sign test (active < random, ties excluded) has p < 0.01",
+  "H3_replication": "the replication salt repeats H1 (>=22/24) and H2 (>=25% reduction, p < 0.01)",
+  "H4_exactness": "every identified world ends with one distinct cover equal to the true rule and no cap hit at the identification step; intermediate caps are reported separately",
+  "H5_budget_64": "at a 64-label budget active identifies more worlds than random (exact McNemar one-sided p < 0.05)",
+  "H6_budget_48": "at a 48-label budget active identifies more worlds than random (exact McNemar one-sided p < 0.05)",
+  "H7_checkpoint_resume": "checkpoint chain and resume recompute verify"
+ },
+ "verdict_rule": "ACTIVE_IDENTIFICATION_SCALES_SUPPORTED iff H1-H7 are all SUPPORTED; H8 external review is BLOCKED and is not required to run",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "hypothesis": "H8_external_review"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e273/world.py": "3311796fdf98efbf38db6813c0cd6c50a129ecd36b00450dfdd59807f4c4ec1b",
+  "cain/cain2027/e273/active.py": "45b1093ac339daf998c72dfb206cbfdb46f2f7054d912cff0dffc0bfcfcf3b39",
+  "cain/cain2027/e273/run.py": "ab0866b6cab127fda79fc016158a4866489f954f7983fb6ccfa82ce4eee0e194",
+  "cain/cain2027/e273/prereg.py": "b9d027ce37d7c3592d688f92723fcbb1ad5f00433befa1163dfc8f014aa0c669"
+ },
+ "salt_commitment_sha256": {
+  "primary": "907960b6c425884149a63bf2f366f249636ea3f480183571c75b64810867428c",
+  "replication": "588d9afb5e0e3c387e7cd6079f4056e20c69dd8e805dc6b97a42e597adcbb9ad"
+ },
+ "limits": [
+  "constructed noise-free DNF; 9 features, 4 terms of 3 literals, one negation",
+  "the active policy is a disagreement heuristic over enumerated covers, not a learned policy",
+  "24 sealed worlds per salt; 48 sealed worlds total; 20 seed labels and a 100-label budget",
+  "external reviewer NOT OBTAINED; same team wrote worlds, policy and verifier",
+  "no third-party audit; no model call; no API spend; not general intelligence"
+ ]
+}

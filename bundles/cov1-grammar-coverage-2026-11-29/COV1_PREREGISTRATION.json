@@ -1,0 +1,33 @@
+{
+ "schema": "cain42.cov1.prereg.v1",
+ "frozen_at": "2026-11-29T12:12:20Z",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "question": "Is the accuracy ceiling caused by grammar coverage rather than by allocation, proposal or selection?",
+ "relation": "OEC-1/2, SEL-1/2 and MEC-1 locate the ceiling at the learner class; COV-1 tests coverage directly.",
+ "design": {
+  "generator": "XOR of two group trees from a declared class: root(bit,value) selects one of two child bits, each with two free leaves; 3 bits per group, 2 groups",
+  "families": {
+   "MATCHED": "the declared class enumerated (96 per group)",
+   "MISMATCH": "stumps only (12 per group)",
+   "MISMATCH_ROOT": "class with root fixed to bit 0 (32 per group)"
+  },
+  "protocol": "fit 80 labels at 2% noise; score on 200 clean; 24 envs per salt; 2 salts",
+  "oracle": "MATCHED searched on 400 extra clean labels, scored on the same 200 (optimistic)"
+ },
+ "hypotheses": {
+  "C1_matched_removes_ceiling": "MATCHED reaches >= 0.95 on 200 clean labels on both salts.",
+  "C2_matched_beats_mismatch": "MATCHED beats the stump-only family by >= 0.10 on both salts.",
+  "C3_mismatch_stays_bounded": "The stump-only family stays <= 0.93 on both salts.",
+  "C4_matched_beats_flat": "MATCHED beats a depth-2 tree by >= 0.10 on both salts.",
+  "C5_matched_beats_root_fixed": "MATCHED beats the root-fixed class by >= 0.05 on both salts.",
+  "C6_oracle_headroom_small": "An oracle searched on 400 clean labels is within 0.03 of MATCHED on both salts.",
+  "C7_deterministic": "Recomputing every environment reproduces every row exactly on both salts.",
+  "C8_external_review": "BLOCKED (no outside reviewer)."
+ },
+ "verdict_rule": "GRAMMAR_COVERAGE_SUPPORTED iff C1-C7 SUPPORTED; C8 BLOCKED",
+ "pilot_disclosure": "No pilot. Thresholds fixed before the run.",
+ "salt_commitments": [
+  "3df12940f8eb6155a732c2764a7462c5354f13baf3b0699680414921148289d2",
+  "eb1c53e994dc76ff656811e514593764f75500c637c69f3b11a8c13048762637"
+ ]
+}

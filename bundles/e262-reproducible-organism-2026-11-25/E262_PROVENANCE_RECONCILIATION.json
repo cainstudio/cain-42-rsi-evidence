@@ -1,0 +1,90 @@
+{
+ "schema": "cain42.e262.provenance_reconciliation.v1",
+ "evolution": "E262",
+ "directive_ref": "E259",
+ "entity": "FIRME AI CORPORATION",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-25T12:23:00Z",
+ "immutable_historical_preserved": true,
+ "nodes": [
+  {
+   "id": "commit_7f5c6b4f7",
+   "type": "git_commit",
+   "sha_full": "7f5c6b4f7921f085c997f177ad812555fc36aa49",
+   "timestamp_utc": "2026-11-25T11:31:29Z",
+   "subject": "E254: claim conflict-free namespace for Ultimate AGI-RSI Breakthrough",
+   "role": "Pre-migration E254 coordination lock (abandoned when sibling commit d341819ae occupied E254); inadvertently left as literal string in E258 G01 prose."
+  },
+  {
+   "id": "commit_4965a2275",
+   "type": "git_commit",
+   "sha_full": "4965a22759b0e92118654fb54ce70929d6c3ec4a",
+   "timestamp_utc": "2026-11-25T11:51:03Z",
+   "subject": "E258: claim conflict-free namespace for Ultimate Bidirectional MITM AST & BMA Causal Breakthrough",
+   "role": "Canonical E258 namespace-lock commit (EVOLUTION258_COORDINATION.md)."
+  },
+  {
+   "id": "commit_5b321f781",
+   "type": "git_commit",
+   "sha_full": "5b321f7810c70c331898a8737305ea9e9181574c",
+   "timestamp_utc": "2026-11-25T12:01:24Z",
+   "subject": "E258 preregistration freeze: 6-module Fractional MITM AST + Sparse-Shift BMA + 5 isolated salts (no sealed tasks yet)",
+   "role": "Pre-run preregistration freeze commit matching preregistration SHA-256 3eaa522ec28ff0c6fff0944b4390f664aae2b6a1ffd709e9a61bd747cf80349c."
+  },
+  {
+   "id": "prereg_e258",
+   "type": "cryptographic_digest",
+   "sha256": "3eaa522ec28ff0c6fff0944b4390f664aae2b6a1ffd709e9a61bd747cf80349c",
+   "artifact": "artifacts/e258/E258_PREREGISTRATION.json",
+   "sealed_tasks_generated_before_freeze": false
+  },
+  {
+   "id": "commit_102e5bcdc",
+   "type": "git_commit",
+   "sha_full": "102e5bcdce30d0607408dfcfe7585332a74a627b",
+   "timestamp_utc": "2026-11-25T12:15:08Z",
+   "subject": "E258: ULTIMATE RECURSIVE INTELLIGENCE BREAKTHROUGH (8/8 SUPPORTED, 22 PASS / 1 PARTIAL / 0 FAIL, OMEGA-000000211, 4 surfaces & top of homepages)",
+   "role": "Canonical final E258 sealed publication commit."
+  },
+  {
+   "id": "seal_omega_211",
+   "type": "omega_seal",
+   "seal_label": "OMEGA-000000211",
+   "decision_id": "fd_a1667a6509dd4a9bbaf92499",
+   "seal_id": "ea9a778a4a0c4e5c989fa1975a9f479e",
+   "verdict": "ALLOWED",
+   "cryptographic_authenticity": "AUTHENTIC_YES",
+   "redemption_state": "EXPIRED_AUTHENTIC (window ended 2026-11-25T12:13:30Z; historical authorization only, NOT currently redeemable)",
+   "bound_merkle_root": "88a59c0e7c2dfde34d4489c4b5250c8da9d73e2201dab1a9037392716c1c6632"
+  },
+  {
+   "id": "salt_architecture_e258",
+   "type": "salt_policy",
+   "master_commitment_sha256": "f12f6905cea363583425a687d84ff6fd7100608ad68a2b0933eda1953d1fdd2b",
+   "total_precommitted_salts": 5,
+   "development_and_calibration_salts": ["dev_salt", "cal_salt"],
+   "sealed_confirmatory_and_replication_salts": ["salt_main", "salt_rep1", "salt_rep2"],
+   "reconciliation": "No conflict: 5 total isolated salts = 2 dev/cal salts + 3 fresh sealed confirmation salts."
+  }
+ ],
+ "edges": [
+  {"from": "commit_7f5c6b4f7", "to": "commit_4965a2275", "relation": "superseded_namespace_migration"},
+  {"from": "commit_4965a2275", "to": "commit_5b321f781", "relation": "precedes_preregistration_freeze"},
+  {"from": "commit_5b321f781", "to": "prereg_e258", "relation": "commits_frozen_preregistration"},
+  {"from": "prereg_e258", "to": "salt_architecture_e258", "relation": "precommits_5_salts"},
+  {"from": "commit_5b321f781", "to": "commit_102e5bcdc", "relation": "precedes_sealed_publication"},
+  {"from": "commit_102e5bcdc", "to": "seal_omega_211", "relation": "sealed_by_omega"}
+ ],
+ "discrepancies": [
+  {
+   "id": "DISC_01_G01_LOCK_SHA",
+   "status": "RESOLVED_EXPLAINED_HISTORICAL_PRESERVED",
+   "description": "E258_ACCEPTANCE_REGISTRY.json gate G01 cites 7f5c6b4f7 (the earlier E254 lock) while the actual E258 lock commit is 4965a2275. Caused by string-template migration from e254 -> e258; historical E258 artifact preserved immutable without silent editing."
+  },
+  {
+   "id": "DISC_02_HOLM_P_ROUNDING",
+   "status": "RESOLVED_FIXED_IN_E262",
+   "description": "E258 holm_bonferroni() rounded adjusted p-values to 12 decimal places, displaying 0 for sub-1e-12 p-values (actual raw p ranged down to 4.93e-32). E262 preserves full float precision and never reports numerical p = 0."
+  }
+ ]
+}

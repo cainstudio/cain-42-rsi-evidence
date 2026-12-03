@@ -1,0 +1,65 @@
+{
+ "schema": "cain42.e205.preregistration.v1",
+ "evolution": "E205",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-24T19:01:50Z",
+ "question": "Does the E202/E203 final equal-search library advantage replicate on three more fresh concept families?",
+ "design": {
+  "families": [
+   "G",
+   "H",
+   "I"
+  ],
+  "dev_tasks_per_family": 16,
+  "sealed_tasks_per_family": 48,
+  "sealed_total": 144,
+  "examples_per_task": 5,
+  "unseen_inputs_per_task": 200,
+  "generations": 4,
+  "promotion": "development only",
+  "final_search": "library max_len=4, 24,000",
+  "depth4_control": "primitives max_len=4, 24,000",
+  "controls": [
+   "frozen",
+   "random macro",
+   "2x",
+   "E201 2,000-candidate library"
+  ],
+  "fresh_salts": true,
+  "new_families": true,
+  "dev_seeds": {
+   "G": 70000,
+   "H": 80000,
+   "I": 90000
+  }
+ },
+ "hypotheses": {
+  "H1": "G1 vs G0 positive",
+  "H2": "G2 vs G1 positive (two-step replication)",
+  "H3": "final equal-search library beats depth-4",
+  "H4": "beats random",
+  "H5": "beats frozen",
+  "H6": "dev-only",
+  "H7": "E201 2,000-candidate baseline vs depth-4"
+ },
+ "verdict_rule": "EQUAL_SEARCH_LIBRARY_SUPPORTED iff H1,H2 (Holm) and H3 and H5; PARTIAL_TWO_STEPS if H1&H2; otherwise NOT_SUPPORTED. H4/H7 reported.",
+ "engine_sha256": {
+  "e205/engine.py": "7a9af45e5b78fa8d9988fbeeaaea3464f0dff9881daf7de76d66f4324e1bee00",
+  "e202/engine.py": "5ae50ecfc55ac4d5c82ab917be85796e6de2bd0561f856664a5acbcde42e0a71",
+  "e201/engine.py": "0b670bb11e732dcaab56f90b258b4b0392fbceae43448e17d9bfc2543222e18f"
+ },
+ "salt_commitments_sha256": {
+  "G": "b712bdf03b52a4351eec2962f4f84f5b96673ba094a178e6304782755bba5cd9",
+  "H": "8dc34ca7a18189f3e57752aa675abf6dd4a04ebe5fdc2b15259acb9cf069ebce",
+  "I": "3d03d60db5b5870da0cec024d27069e584966828cbe468206d571896d5be6341"
+ },
+ "salt_master_commitment_sha256": "d3031a7bfdd49255631c61b71ec4a670466d4cf99118ad282aa145594e1daf95",
+ "limits": [
+  "3 fresh constructed families",
+  "same team",
+  "no external reviewer",
+  "no model calls",
+  "equal candidate budget, not wall-clock/energy",
+  "E201 l2 under-budget"
+ ]
+}

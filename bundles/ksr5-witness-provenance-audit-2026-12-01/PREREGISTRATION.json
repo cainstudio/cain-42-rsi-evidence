@@ -1,0 +1,26 @@
+{
+  "schema": "cain42.ksr5a.prereg.v1",
+  "study": "KSR-5 (witness-provenance audit)",
+  "entity": "FIRME AI CORPORATION",
+  "frozen_at": "2026-12-01T18:48:49Z",
+  "salt_commitment": "d1a61fe2c7746f30237d933dcc1b493a4a682f97780db2e050435cbfe5f418b3",
+  "engine_sha256": "1c5d76785208b346566153e5db8c2b0a445c6d2388fa321e108cc461b5838566",
+  "question": "Does the KSR-4 witness/self-probe channel detect bugs in families it was not written for?",
+  "H1": "KNOWN minus NEW witness detection rate >= 0.40 with 95% CI lower bound > 0",
+  "H2": "KNOWN hidden-literal overlap >= 0.50 and NEW overlap <= 0.20",
+  "H3": "descriptive: production FALSEWORK/PROOFLOOP static detection on NEW families",
+  "verdict_rule": "both H1,H2 -> WITNESS_CHANNEL_IS_FAMILY_KEYED; one -> PARTIAL; none -> WITNESS_CHANNEL_GENERALIZES",
+  "disclosure": "KNOWN-family overlap (12/16 on the KSR-4 salt) was observed BEFORE this freeze, so H2's KNOWN clause is confirmatory only on fresh salts; NEW-family measurements had not been run.",
+  "model_calls_planned": 0,
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+  "families_sha256": "89a6c73c471d4db51ea2b8df05d77b99e160846d854061823a7b0fedef069e29",
+  "amended_at": "2026-12-01T18:49:19Z",
+  "deviations": [
+    {
+      "id": "D1",
+      "when": "pre-result",
+      "what": "The first launch crashed while BUILDING the first NEW-family task: 5 of 6 builders copied from the abandoned KSR-5 file raise NameError (unescaped f-string placeholders in hidden tests). No row was written and no measurement was observed. Builders copied into cain/ksr5_audit/families.py with braces escaped; salts, hypotheses, thresholds unchanged; v1 prereg preserved."
+    }
+  ],
+  "prereg_sha256": "e880a5ea47efe132e179a06867c9f2388533e6b946efc8eae62f98d51504b2ea"
+}

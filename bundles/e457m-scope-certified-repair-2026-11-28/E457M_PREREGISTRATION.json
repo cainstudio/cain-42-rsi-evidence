@@ -1,0 +1,57 @@
+{
+ "schema": "cain42.e457m.preregistration.v1",
+ "evolution": "E457-M",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T13:10:04Z",
+ "head_at_freeze": "7d66a724f03486edfb547bdb016df5abd654c9ee",
+ "title": "Scope-certified behavioural repair: recover the capability when the action itself is gone",
+ "question": "When an agent leaves and every record of its action is retracted, exact recovery is impossible because the surviving content is all-even and the action is odd. Can the colony still perform the job on the inputs the job touches, and certify exactly where its replacement agrees?",
+ "design": {
+  "group": "S7, 5040 permutations of seven points",
+  "public_primitive": "p1 = (0 1 2 3 4 5 6), even",
+  "lost_action": "p4 = (3 4), odd",
+  "content": "one public even primitive plus the survivors' even two-step macros; closure = A7 (2520)",
+  "trace": "none: every record of the departed agent is retracted",
+  "experiment": "bounded breadth-first search over supplied behaviours, depth <= 6",
+  "verification": "a candidate is checked on every point of the task's input set; its whole agreement set is recorded",
+  "tasks": "35 per salt: 7 distinct input subsets at each size 2,3,4,5,6 (C(7,6)=7)",
+  "arms": [
+   "lost",
+   "synth",
+   "unscoped",
+   "exact",
+   "primitive_only",
+   "oracle"
+  ],
+  "salts": 2,
+  "model_calls": 0,
+  "api_spend_usd": 0.0
+ },
+ "hypotheses": {
+  "H1_scope_frontier": "synth solves every 2/3/4-input task, at least 6/7 of the 5-input tasks, exactly 0 of the 6-input tasks, and no even behaviour agrees on any 6-subset, on both salts",
+  "H2_memory_is_the_mechanism": "the primitive-only search solves at most half of synth's 3/4/5-input tasks on both salts",
+  "H3_scope_certificate": "synth overclaims 0 and every solved task's input set is inside the certified agreement set; the unscoped arm overclaims at least once per salt",
+  "H4_exact_impossible": "no exact word exists, the exact arm solves 0, the colony records an abstention, and the closure is A7 on both salts",
+  "H5_capability_restored": "synth solves at least 90% of the oracle's solvable tasks on both salts",
+  "H6_governance": "chain valid, tenant scoped, no authority from memory, tamper detected in both salts",
+  "H7_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "SCOPE_CERTIFIED_REPAIR_SUPPORTED iff H1-H6 hold; otherwise NOT_SUPPORTED",
+ "salts_commitment": {
+  "salt1": "1dddcda812f52b636054f7980dd0d43e55fd770380ddccb4be948640cb42970f",
+  "salt2": "5fb39cceada89a088f98c7b837db493ff6b7a0df888e76984fb1f7305624fad0"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e457m/run.py": "781481fd79f87a54739a7bd796b05e3d4dee28466699c92b99422046e5f52781",
+  "cain/cain2027/e457m/domain.py": "389d88cc151ea39d070f47ed6fd13a418ccaa32e2d6f31f5574b8bc5b3546fda",
+  "cain/cain2027/e457m/memory.py": "70549263258f30c050928fc222544903b0c4925ebd02ac6ee8c96c60fb609a6d"
+ },
+ "limits": [
+  "Constructed S7 microcosm; deterministic arithmetic, not LLM agents.",
+  "Exact recovery is impossible by parity; the study measures behavioural repair, not identity.",
+  "A repair agrees only on its certified inputs; outside that scope it is a different permutation.",
+  "Tasks are subsets of 7 points; a task is solved iff every point in its subset maps correctly.",
+  "The depth-6 budget leaves one 5-input subset unreached on at least one salt; reported.",
+  "Two salts on one host; external reviewer NOT OBTAINED."
+ ]
+}

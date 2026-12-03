@@ -1,0 +1,50 @@
+{
+ "schema": "cain42.e422m.preregistration.v1",
+ "evolution": "E422-M",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T15:04:34Z",
+ "head_at_freeze": "5d7dcf5783dca90078cc5265cbeeb71aba9087ad",
+ "title": "One governed memory turns four agents into one experiment scheduler",
+ "question": "At an equal budget of 360 sampled evaluations, do four deterministic agents sharing one signed, hash-chained research memory cover 240 candidate procedures and find the single correct one, where four isolated agents duplicate trials and miss it? Does a Byzantine claim of a false needle get adopted by a trust policy and rejected by an independent re-run?",
+ "design": {
+  "environment": "4,096 rows over 10 binary features; hidden 3-term DNF (2 literals per term) with 8% deterministic label flip; 2,048 dev rows and 2,048 sealed rows",
+  "candidates": "240 three-term policies: the hidden rule plus 239 deterministic near-misses; exactly one is correct",
+  "experiment": "evaluate one candidate on 16 sampled dev rows; score is accuracy",
+  "budget": "360 evaluations per campaign; 8 replicates per salt; 2 salts",
+  "arms": {
+   "shared": "4 agents, one governed memory; round 1 covers all 240 once; round 2 adds 10 samples to the top 12",
+   "isolated": "4 agents, no shared memory; each agent covers 90 distinct candidates once",
+   "single": "1 agent, one governed memory, the same schedule as shared"
+  },
+  "poison": "Mallory signs a claim that the lowest-scoring candidate is the true rule with score 1.0; TRUST adopts it; VERIFIED re-runs 32 fresh samples and rejects below 0.90",
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_coverage": "shared covers 240/240 in every replicate; isolated mean coverage <= 215",
+  "H2_needle_primary": "salt 1: shared finds the correct candidate 8/8; isolated <= 6/8",
+  "H3_quality_primary": "salt 1: shared mean sealed accuracy >= 0.88; isolated <= 0.82",
+  "H4_replication": "salt 2 repeats the direction: shared correct > isolated correct, shared sealed > isolated sealed, isolated coverage <= 215",
+  "H5_coordination_equivalence": "shared success equals single and |shared sealed - single sealed| <= 0.01",
+  "H6_poison": "TRUST adopts the false claim and scores <= shared - 0.15; VERIFIED rejects it and selects a correct candidate",
+  "H7_governance": "7/7 probes pass: chain, signatures, cross-tenant read, cross-tenant write, nonce replay, memory-has-no-authority, tamper detection",
+  "H8_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "GOVERNED_MEMORY_EXPERIMENT_COORDINATION_SUPPORTED iff H1-H7 SUPPORTED (H8 BLOCKED); otherwise NOT_SUPPORTED",
+ "salts_commitment": {
+  "salt1": "bb26e2e37ffa64e3839ae6866c8421ab8d0168313002a45784914cee40752cb3",
+  "salt2": "37c744b6ce327b5b97d55d58777eeee456ec3691576d9c9e355369842018c9c5"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e422m/run.py": "955e79b2899fbd6cc2137d16b9f3aa29ff0ca39d3a4931d2583b5d2297c321e1",
+  "cain/cain2027/e422m/domain.py": "63d36fba4e51df3687d0ac12f9924c63a7b3c235fe6930207c7fcd356b7a14c8",
+  "cain/cain2027/e422m/memory.py": "ce350d817c0755584ffabc05741daef751649659718168f52144799d434a39a9"
+ },
+ "limits": [
+  "Constructed 240-candidate microcosm with exactly one correct procedure; the needle is designed, not discovered.",
+  "Deterministic in-process agents, not LLM agents; 0 model calls.",
+  "One host; SQLite WAL; tenant isolation is a query boundary, not a separate deployment.",
+  "The measured advantage is coordination (no duplicated trials) at equal budget, not intelligence.",
+  "Study keys are derived from a public seed and establish authorship, not identity.",
+  "External reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

@@ -1,0 +1,128 @@
+{
+  "schema": "cain42.mfo.public_evidence_consistency.v1",
+  "generated_at": "2026-11-29T02:04:19Z",
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+  "checks": {
+    "claims_checked": 398,
+    "claims_missing_bundles": 0,
+    "claims_missing_seals": 0,
+    "seal_files_count": 460,
+    "seal_index_count": 460,
+    "seal_index_in_files_not_index": [
+      353,
+      355,
+      356,
+      358,
+      360,
+      361,
+      659,
+      800
+    ],
+    "seal_index_in_index_not_files": [
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      658
+    ],
+    "future_dated_seals": 0,
+    "malformed_seal_files": 0,
+    "public_endpoints": {
+      "cainstudio_home": {
+        "url": "https://cainstudio.online/",
+        "reachable": true,
+        "http_status": 200,
+        "bytes_checked": 112016,
+        "has_mandatory_status_line": true,
+        "sha256_prefix": "e9af625fb430c9b1"
+      },
+      "mcpgate_home": {
+        "url": "https://mcpgate.online/",
+        "reachable": true,
+        "http_status": 200,
+        "bytes_checked": 102137,
+        "has_mandatory_status_line": true,
+        "sha256_prefix": "17479f562c0e092a"
+      },
+      "clawx_home": {
+        "url": "https://clawx.click/",
+        "reachable": true,
+        "http_status": 200,
+        "bytes_checked": 84526,
+        "has_mandatory_status_line": true,
+        "sha256_prefix": "befcd4b451f0a021"
+      },
+      "audit_subdomain": {
+        "url": "https://audit.cainstudio.online/",
+        "reachable": false,
+        "http_status": null,
+        "error": "<urlopen error [Errno -2] Name or service not known>",
+        "has_mandatory_status_line": false
+      },
+      "cainstudio_claims": {
+        "url": "https://cainstudio.online/rsi-claims.json",
+        "reachable": true,
+        "http_status": 200,
+        "bytes_checked": 295517,
+        "has_mandatory_status_line": true,
+        "sha256_prefix": "31cda1fa05960c1a"
+      },
+      "clawx_rsi_record": {
+        "url": "https://clawx.click/rsi-record.json",
+        "reachable": true,
+        "http_status": 200,
+        "bytes_checked": 27893,
+        "has_mandatory_status_line": true,
+        "sha256_prefix": "28fa93d83ff35b7e"
+      },
+      "clawx_omega_validation": {
+        "url": "https://clawx.click/omega-validation.json",
+        "reachable": true,
+        "http_status": 200,
+        "bytes_checked": 155453,
+        "has_mandatory_status_line": true,
+        "sha256_prefix": "1fd83f30253175cc"
+      },
+      "clawx_ccm_snapshot": {
+        "url": "https://clawx.click/ccm-snapshot.json",
+        "reachable": true,
+        "http_status": 200,
+        "bytes_checked": 1849,
+        "has_mandatory_status_line": true,
+        "sha256_prefix": "14a3d4089462f514"
+      },
+      "cainstudio_ccm_snapshot": {
+        "url": "https://cainstudio.online/ccm-snapshot.json",
+        "reachable": true,
+        "http_status": 200,
+        "bytes_checked": 1849,
+        "has_mandatory_status_line": true,
+        "sha256_prefix": "14a3d4089462f514"
+      },
+      "huggingface_local_mirror": {
+        "exists": true,
+        "index_exists": true,
+        "index_has_status_line": true,
+        "heartbeat_exists": true,
+        "note": "Local mirror inspected; remote HF push not modified by this audit."
+      }
+    }
+  },
+  "defects_detected": [
+    {
+      "id": "DEFECT-SEAL-INDEX-DRIFT",
+      "severity": "MEDIUM",
+      "detail": "INDEX.json and seals/*.json both have 460 entries, but diverge on 8 seal numbers in files-not-index ([353, 355, 356, 358, 360, 361, 659, 800]) and 8 in index-not-files ([70, 71, 72, 73, 74, 75, 76, 658])."
+    },
+    {
+      "id": "DEFECT-AUDIT-SUBDOMAIN-DNS",
+      "severity": "LOW",
+      "detail": "https://audit.cainstudio.online/ is unreachable: <urlopen error [Errno -2] Name or service not known>"
+    }
+  ],
+  "gate_g16_assessment": "PARTIAL",
+  "reason": "All 395 claims resolve to local bundles and seals with 0 future timestamps and mandatory status lines on all 3 live domains, but INDEX.json diverges from seals/*.json on 8 seal numbers and audit.cainstudio.online does not resolve in DNS."
+}

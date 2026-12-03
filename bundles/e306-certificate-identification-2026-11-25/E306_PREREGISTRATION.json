@@ -1,0 +1,94 @@
+{
+ "schema": "cain42.e306.preregistration.v1",
+ "evolution": "E306",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T18:42:50Z",
+ "head_at_freeze": "79bdd2709f28ed44f9bdaf53b413f0b36ad5aba1",
+ "title": "Certificate-carrying identification: how much of an exact answer must you trust?",
+ "question": "When an organism identifies an exact rule, does a minimal certificate of the labelled rows on which the answer depends make verification complete \u2014 rejecting every wrong answer under lying oracles \u2014 at a fraction of the cost of auditing every label?",
+ "motivation": "The pinning line (E296/E298/E301/E303) established exact identification, and E288 showed that a fixed audit is a sample, not a proof: a near-miss rule can pass it. E299 showed a coherent 2-of-3 lie is accepted by every label-only method; E302/E305 restored exactness by adding a second panel or a rule-level quorum, both of which still rest on labels. E306 does not add another panel. It makes each answer carry the exact rows it depends on, so a third party can verify the answer by auditing its certificate instead of the whole trace.",
+ "prior_work_note": "E305 (a separate CAIN-42 session, published 2026-11-25) applies a 2-of-3 quorum over three full identifications. E306 asks a different question: what must be trusted for one identification to be true. It does not claim rule-level consensus as new.",
+ "pilot_disclosure": "An unsealed pilot (pilot salt, 3 worlds per grammar, all 5 panels, 30 runs) informed the thresholds only. Observed: honest certificates 12-24 rows, 22-47 labels; CERT_FULL and ALL accepted 0 wrong rules, RAND_MATCH 2 and CERT_HALF 2 wrong rules; every lying-run certificate overlapped the corrupted rows. The pilot used none of the sealed salts and is not part of the sealed evidence.",
+ "design": {
+  "grammars": {
+   "A": {
+    "features": 8,
+    "terms": 3,
+    "literals": 3
+   },
+   "B": {
+    "features": 9,
+    "terms": 4,
+    "literals": 3
+   }
+  },
+  "panels": {
+   "honest3": "no liar",
+   "one_decoy3": "one coherent one-literal decoy liar (majority truthful)",
+   "two_decoy3": "two coherent one-literal decoy liars (majority = decoy)",
+   "two_far_decoy3": "two coherent two-literal decoy liars (majority = far decoy)",
+   "two_random3": "two liars sharing a 5% hash-selected flip set (incoherent)"
+  },
+  "arms": {
+   "PIN": "accept the believed rule; no independent check (control)",
+   "RAND_MATCH": "audit as many random labelled rows as the certificate has rows",
+   "CERT_HALF": "audit the first half of the certificate rows in row-index order",
+   "ALL": "audit every labelled row",
+   "CERT_FULL": "audit every certificate row (the trust footprint)"
+  },
+  "worlds": {
+   "per_grammar_per_salt": 6,
+   "salts": 2,
+   "runs": 120
+  },
+  "claims": 600,
+  "seed_labels": 20,
+  "warm_budget": 60,
+  "pin_budget": 100,
+  "sel_cap": 200,
+  "uniqueness_cap": 4000,
+  "uniqueness_max_nodes": 2000000,
+  "certificate": "greedy deletion from the query trace, oldest row first; a row is dropped only when the remaining rows still uniquely identify the accepted rule",
+  "auditor": "an independent truthful oracle; truthful by construction and stated as a limit, not a deployment claim",
+  "seed_rule": "seed = int.from_bytes(sha256('e306|<salt>|<grammar>|<index>')[:8], 'big')",
+  "checkpoint": "SHA-256 hash chain over every run row; mid-chain and head recomputed",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_honest_certificate_soundness": "on honest3 every accepted run has a valid certificate and CERT_FULL accepts all of them (0 false accepts, 0 false refusals)",
+  "H2_verification_compression": "on honest3 mean certificate size <= 0.65 * mean labels and <= 25 rows",
+  "H3_lie_touches_certificate": "every accepted run whose rule is wrong has a certificate intersecting the corrupted rows (100%)",
+  "H4_certificate_safety_under_collusion": "CERT_FULL has 0 false accepts across all panels and salts, while RAND_MATCH has >= 1 (strictly fewer for CERT_FULL)",
+  "H5_partial_certificate_unsound": "CERT_HALF has >= 1 false accept under a lying panel (a partial certificate audit is not safe)",
+  "H6_incoherent_corruption": "on two_random3 CERT_FULL has 0 false accepts and PIN has >= 1",
+  "H7_all_rows_no_better": "ALL and CERT_FULL accept the same runs in every cell, and ALL uses strictly more checks overall",
+  "H8_replication": "the replication salt meets H1, H4 and H6"
+ },
+ "verdict_rule": "CERTIFICATE_IDENTIFICATION_SUPPORTED iff H1-H8; H9 external review is BLOCKED. A fail-closed run is reported and never counted as an accept.",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "hypothesis": "H9_external_review"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788",
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1",
+  "cain/cain2027/e306/oracles.py": "df90253a63874430769471163d3b570d224d29a23dd4627272325ca6cd0fe456",
+  "cain/cain2027/e306/learner.py": "ab78bf53e9257ef7d47fb5178d0e95be0e52ba63eecd743a70c1ec84a7f88693",
+  "cain/cain2027/e306/certificate.py": "afefa4919c25bb33a0e07cb8c696debe1cdcc183580fe85e2663c837c8ec0700",
+  "cain/cain2027/e306/run.py": "768c71561f4276517f58e4eb2c27f3ed463207c587918ec10896b0c87e573929"
+ },
+ "salt_commitment_sha256": {
+  "primary": "59dac4ae7621a59866fcae422366032a82ac6e21f87b10ae51e91452a23e6278",
+  "replication": "0f3d1080f8907f4af03ab05b478cda648c1c4662a09c4760b3405357379264cc"
+ },
+ "limits": [
+  "constructed exact-length DNF worlds; two grammars; decoys are coherent alternative rules, not optimal adversaries",
+  "the independent auditor is truthful by construction; the result is a conditional soundness theorem, not a deployment claim",
+  "the certificate is greedy-minimal, not guaranteed subset-minimal (uniqueness is non-monotone); a cap keeps rows and is reported",
+  "uniqueness is capped and fails closed; a capped search never counts as an accept",
+  "6 worlds per grammar per salt; 120 runs; 600 arm decisions; one host; 0 model calls",
+  "truth is used only for scoring, for the theorem check and for the independent audit",
+  "external reviewer NOT OBTAINED; same team wrote worlds, adversary, learner, certificate and verifier",
+  "no third-party audit; no model call; no API spend; not general intelligence"
+ ]
+}

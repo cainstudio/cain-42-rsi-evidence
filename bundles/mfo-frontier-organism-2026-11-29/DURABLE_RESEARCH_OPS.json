@@ -1,0 +1,65 @@
+{
+  "schema": "cain42.mfo.durable_research_ops.v1",
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+  "pid": 3001169,
+  "continuous_24_7_daemon_claimed": false,
+  "crash_recovery_drill_passed": true,
+  "executed_steps_trace": [
+    "w1:step_0",
+    "w1:step_1",
+    "w2:step_2",
+    "w2:step_3"
+  ],
+  "zero_duplicate_steps_after_crash": true,
+  "queue_summary": {
+    "by_state": {
+      "INDEPENDENTLY_VERIFIED": 1,
+      "COMPLETED": 1
+    },
+    "jobs": [
+      {
+        "job_id": "job_high_voi_causal",
+        "kind": "causal_intervention",
+        "priority": 0.95,
+        "state": "INDEPENDENTLY_VERIFIED",
+        "attempts": 2,
+        "checkpoint": {
+          "completed_steps": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "result": {
+          "independent_verification": "verified_4_unique_steps_zero_duplicates",
+          "recovered_from_crash": true,
+          "steps_completed": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      {
+        "job_id": "job_med_transfer",
+        "kind": "transfer_probe",
+        "priority": 0.7,
+        "state": "COMPLETED",
+        "attempts": 1,
+        "checkpoint": {
+          "completed_steps": []
+        },
+        "result": {
+          "recovered_from_crash": false,
+          "steps_completed": [
+            0,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "honest_note": "Demonstrates durable SQLite WAL job queue, TTL lease reclamation, idempotent checkpoint resume, and state distinction (QUEUED/RUNNING/COMPLETED/INDEPENDENTLY_VERIFIED). Does NOT fabricate 24/7 continuous daemon uptime."
+}

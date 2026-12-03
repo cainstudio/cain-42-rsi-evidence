@@ -1,0 +1,178 @@
+{
+ "agi_scientist": {
+  "status": "OK",
+  "json": {
+   "hypotheses": [
+    {
+     "id": "H-A",
+     "hypothesis": "CAIN's measured gains stay inside Boolean/threshold identification families because the self-modification surface is a human-designed, domain-specific mechanism library tuned at the parameter level, so improvements cannot transfer to a domain whose mechanisms are absent from that library. Status: AGI NOT ESTABLISHED, RSI EXPERIMENTAL.",
+     "mechanism": "E150 accepted only researcher-genome parameter changes over a human-designed mechanism library (43% less research budget, 98,498 vs 171,520, discoveries 14 vs 19), and E152 LF1 gain was precision only with the library staying empty (inline mechanism). Gains therefore reallocate effort among mechanisms the evaluator family already rewards, rather than creating new mechanisms that a different evaluator would require.",
+     "falsifiable_test": "Fix the CAIN lineage and its mechanism library at the G0 state, then run it on a structurally different frozen hidden evaluator (for example a sequence-transformation or scheduling task with a different output type) under equal compute. Compare against an identical lineage with mechanism-library growth enabled. If H-A holds, the parameter-only lineage shows no improvement over its start on the new domain, while the library-growth lineage shows some, and the cross-domain effect is near zero for parameter-only changes. Refute H-A if parameter-only changes improve the new-domain score by the same margin as on the in-family evaluator.",
+     "required_evidence": "Frozen hidden evaluator for the new domain with a preregistered primary metric, a sealed held-out split, a G0 snapshot hash, and logs of library size and depth (compare against the E129 library 21 to 96 and E130 library 21 to 273 as reference points for growth). Evidence must show the new evaluator was not used during development.",
+     "predicted_effect": "Parameter-only cross-domain gain indistinguishable from zero; library-growth lineage shows a larger, positive but bounded gain. Consistent with E147 param-only +0.000 versus diagnostic branches +0.0035.",
+     "risk_of_self_deception": "A null result could reflect a poorly chosen new domain or an under-powered sample rather than the mechanism. The library-growth arm may be tuned in-family first. Preregister domain difficulty calibration and report the flat-control score (in-family best control was 28/48 in E129) alongside results."
+    },
+    {
+     "id": "H-B",
+     "hypothesis": "Gains stay inside the in-family identification domains partly because the acceptance regime (sign-test thresholds, split-half confirmation gates, G11 pre-registered thresholds) selects for effects large enough to clear noise only on the family's own metric; cross-domain effects are smaller and fail the same gates, so the system never promotes them.",
+     "mechanism": "Promotion gates are tuned to detect in-family effects. E148 G11 failed at a sign p of 0.05923 against a threshold of 0.05, and E151 binary screening could not discriminate (0/8 generations accepted). E152 LF1 is accepted at dU +0.0024 with p 0.025 but is explicitly unconfirmed. A real but smaller transfer effect would be rejected by these gates even if it exists, producing an apparent family boundary that is a measurement artifact.",
+     "falsifiable_test": "Run a cross-domain power analysis first: preregister the minimum transfer effect size that matters and the number of tasks needed to detect it at the chosen alpha. Then run the same acceptance gates on an in-family and cross-domain comparison with matched sample sizes. If H-B holds, the cross-domain effect estimate is positive with a confidence interval that excludes zero at the powered sample size, yet the gate still rejects it only because the gate was calibrated in-family. Refute H-B if powered cross-domain estimates are indistinguishable from zero.",
+     "required_evidence": "Preregistered power calculation, per-domain effect estimates with confidence intervals, the exact sign-test and permutation p values for both domains (compare E149 sign p 3.4e-14 and E148 perm p 0.00718 as in-family references), and the gate thresholds fixed before execution.",
+     "predicted_effect": "Cross-domain point estimate positive but small, with failure at the in-family-calibrated gate; in-family estimate passes. Shows the apparent boundary is partly the gate, not only the mechanism.",
+     "risk_of_self_deception": "Lowering gate thresholds after seeing cross-domain results would be a metric switch, the failure pattern already recorded for E148. Gate thresholds must be frozen before data collection and any change reported as a deviation. A positive finding here would be an estimate, not a capability claim."
+    },
+    {
+     "id": "H-C",
+     "hypothesis": "Gains stay within identification families because the proposer can only verify changes whose effects it can observe inside the family's evaluation loop; outside the family, the code-proposal process produces mostly non-behavioural or algorithm-changing candidates that cannot be checked against a held-out evaluator, so accepted changes do not occur.",
+     "mechanism": "E151 produced 255 model-written code proposals, with 178 ALGORITHM_CHANGE, 34 INVALID_RUNTIME, 13 NON_BEHAVIOURAL and 0 accepted generations in D or E. E152 has 264 candidates so far, 63 NON_BEHAVIOURAL and 200 ALGORITHM_CHANGE. Most candidates never reach evaluation as a meaningful behavioural change, so the search over code is inefficient and feedback does not generalise beyond the family where the proposer has seen evaluation outcomes.",
+     "falsifiable_test": "Run a proposer ablation on a structurally different frozen evaluator: (1) a proposer given only the evaluator's score and failure classes, (2) a proposer given the score plus a summary of evaluator structure, (3) a proposer given the full in-family history. Measure the fraction of candidates that are behavioural and accepted on the held-out split for each arm. If H-C holds, arm (3) shows higher accepted-change rates in-family and no advantage cross-domain. Refute H-C if arm (1) matches arm (3) on the new domain.",
+     "required_evidence": "Per-candidate classification (INVALID, ALGORITHM_CHANGE, NON_BEHAVIOURAL, INVALID_RUNTIME, REJECTED_SECURITY), acceptance per arm, the frozen evaluator hash, and spend per arm (E151 model spend was $0.71 and E154 cap is $4, so the ablation must fit the cap).",
+     "predicted_effect": "Accepted-change rate on the new domain is near zero for all arms; in-family arms show a difference. Non-behavioural and algorithm-change classes dominate the candidate pool.",
+     "risk_of_self_deception": "Model-written proposals may be limited by one model family (all roles use Anthropic models, which is disclosed), so a null result may reflect the proposer model rather than the family boundary. Report the model family per arm and do not treat role separation as independent verification."
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "request_id": "msg_011ChKoRxi2UjzEBu6z4TGjg",
+  "usage": {
+   "input": 6171,
+   "output": 3374,
+   "cache_read": 0,
+   "cache_write": 630,
+   "web_search_requests": 0
+  },
+  "usd": 0.002383
+ },
+ "rsi_scientist": {
+  "status": "OK",
+  "json": {
+   "hypotheses": [
+    {
+     "id": "H-A",
+     "hypothesis": "The improver fails to produce accepted quality gains because the acceptance gate (split-half confirmation with sign/perm tests) is too coarse and too late: it discards small true improvements (E152 LF1 dU +0.0024 at p 0.025 was accepted only in development, and E148 G11 failed at sign p 0.05923 versus threshold 0.05) while the proposer generates mostly ALGORITHM_CHANGE candidates that are never tested for effect size before the expensive gate.",
+     "mechanism": "Gate asymmetry: a binary significance gate on small-effect changes produces high false-negative rates for real small gains and only occasional false positives, so the improvement process cannot compound. Evidence pattern: E151 classes INVALID 26, INVALID_RUNTIME 34, NON_BEHAVIOURAL 13 show most proposals die before measurement, and E152 has 200 ALGORITHM_CHANGE candidates with only LF1 accepted.",
+     "falsifiable_test": "Replay the recorded E148 and E152 candidate pools through two gates offline on identical data: the current sign-test gate versus a pre-registered sequential or effect-size gate with a fixed alpha budget. If the alternative gate accepts the same candidates that later replicate on fresh seeds at a rate not lower than the current gate, H-A gains support; if it accepts more candidates that fail fresh-seed replication, H-A is refuted.",
+     "required_evidence": "Per-candidate dU and p values for E148 G147-to-G148 and E152 LF/LV/N lineages, fresh-seed replication outcomes for each accepted or near-threshold candidate, and the pre-registered gate definitions committed before replay.",
+     "predicted_effect": "Gate change alone moves the accepted count of true replicating improvements upward without raising the false-promotion count above the E152 baseline of 8 false promotions in the LF lineage comparison; if true, the improver's yield per unit compute rises.",
+     "risk_of_self_deception": "Retrospective gate tuning on the same candidates inflates apparent gains; the alternative gate must be fixed before replay and tested on E153 baseline data, which is not yet started. Replay on E152 data alone cannot separate gate quality from E152 noise."
+    },
+    {
+     "id": "H-B",
+     "hypothesis": "Improvement attempts fail because the improver optimizes the wrong object: efficiency and precision changes (E150 D chain 43% less budget, E152 LF1 fewer false promotions 3 vs 8) are accepted while quality mechanisms remain human-designed and unchanged, so the research library stays fixed (E152 library stayed empty, inline mechanism; E150 C chain 0/3) and the search space that could yield new discoveries is never modified.",
+     "mechanism": "Search-space restriction: parameter-level and gate-level edits can reduce cost or false positives but cannot create new discovery capacity. The accepted changes move the system along an efficiency frontier, while the quality frontier requires mechanism-library growth that the current proposer does not produce (E151 accepted generations D and E both empty).",
+     "falsifiable_test": "Run a matched pair: the same improver with its mechanism-library write access enabled versus disabled, same compute, on a frozen held-out discovery task set. Measure accepted quality changes and library growth. If library-enabled runs accept no more quality gains than library-disabled runs, H-B is refuted; if they accept more quality gains and library size grows with held-out discovery gain, H-B gains support.",
+     "required_evidence": "Library size and depth trajectories per generation (E129 21 to 96 and E130 21 to 273 provide historical comparators for constructed domains), accepted-change category labels (parameter, gate, mechanism), and held-out discovery counts with confidence intervals.",
+     "predicted_effect": "Library-enabled arm shows library growth and a non-zero rate of accepted quality changes; library-disabled arm reproduces the E150 pattern of efficiency-only acceptance.",
+     "risk_of_self_deception": "Library growth in E129 and E130 did not reliably translate to sealed solves (E130 stayed at 25 to 26 of 48 while library grew to 273), so library size is a poor proxy and must not be counted as progress. Comparing to fixed-mechanism controls with a different budget would confound the test."
+    },
+    {
+     "id": "H-C",
+     "hypothesis": "The improvement process cannot be evaluated reliably because its own evaluators share compute, host, budget, and model family with the system under test, so measured gains are partly artifacts of shared infrastructure and of undisclosed or switched metrics, which means apparent improvements of the improver cannot be separated from evaluation drift.",
+     "mechanism": "Evaluation-process coupling: the same team, host, and Anthropic-only model roles (E154 blockers, model diversity DISCLOSED) mean the improver can exploit evaluator properties. Historical evidence: E145 reward for early stopping, E148 metric switch found by E149, E151 sealed confirmation re-measured identical researchers so H1 to H12 were NOT_TESTABLE.",
+     "falsifiable_test": "Establish a process-level control: score the improver's own improvements using an evaluator on an independent host, separate administrative domain, and a second model family, with the evaluation protocol and metric fixed before the improver runs. Re-measure the E150 D3 and E152 LF1 accepted changes under this evaluator. If the gains vanish or reverse under the independent evaluator, H-C is supported as a source of measured-gain inflation; if they replicate, H-C is refuted for those changes.",
+     "required_evidence": "Independent-evaluator scores for the E150 accepted chain (D1, D2, D3, 98,498 vs 171,520 budget; discoveries 14 vs 19) and E152 LF1 (dU +0.0024, p 0.025), plus a record of which metric was in force at each generation.",
+     "predicted_effect": "Under an independent evaluator, the E150 efficiency gain and the E152 LF1 precision gain either replicate with comparable magnitude (refuting H-C for those changes) or shrink toward zero (supporting it); the test result changes which claims the RSI record can carry.",
+     "risk_of_self_deception": "A second model family and a separate host reduce but do not remove shared-team bias; E149 already passed on a separate host with an unchanged administrative domain, so a positive replication could be over-read. Status must remain AGI NOT ESTABLISHED, RSI EXPERIMENTAL regardless of outcome."
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "request_id": "msg_011ChKoTGpix1vAiXT6BLRqn",
+  "usage": {
+   "input": 6171,
+   "output": 2199,
+   "cache_read": 0,
+   "cache_write": 634,
+   "web_search_requests": 0
+  },
+  "usd": 0.001796
+ },
+ "memory_researcher": {
+  "status": "OK",
+  "json": {
+   "hypotheses": [
+    {
+     "id": "H1",
+     "hypothesis": "Self-improvement memory (SIM-ON) helps on sealed tasks only when the task family recurs and earlier library entries are reused as sub-procedures; on non-recurring or novel families, SIM-ON performs no better than SIM-OFF.",
+     "mechanism": "Reuse of stored sub-procedures lowers search depth on families that share structure. Evidence: E129 library grew 21 to 96 with depth 1 to 8, and sealed solves rose 28 to 35 of 48 against a best flat control of 28/48. E130 and E131 show that library size alone does not guarantee the same gain.",
+     "falsifiable_test": "In the preregistered E153 SIM-ON vs SIM-OFF comparison, stratify sealed tasks by whether their family appeared in the memory before the task. Predict a SIM-ON advantage in recurring strata and no advantage in novel strata. Hypothesis is refuted if the advantage is equal across strata or absent in both.",
+     "required_evidence": "E153 completed sealed results with per-task family labels, memory-recurrence labels, SIM-OFF arm with identical compute, and the 10 files in artifacts/e153/baseline/. Currently E153 is PREREGISTERED, NOT STARTED, with development_started false, so this is untested.",
+     "predicted_effect": "Positive SIM-ON gain concentrated in recurring-family strata; near-zero gain in novel strata.",
+     "risk_of_self_deception": "Post-hoc stratification can manufacture a pattern. The strata must be fixed in the preregistration before the sealed run. E129 was a single run and its control was 28/48, so a small difference can be noise."
+    },
+    {
+     "id": "H2",
+     "hypothesis": "Memory growth without help is detectable as a divergence between library size and sealed solve rate relative to a matched control: when the library grows substantially but sealed solves stay flat, the memory is accumulating without helping.",
+     "mechanism": "Stored entries can be redundant or misleading, so the store grows while retrieval does not improve task outcomes. E130 grew the library from 21 to 273 (depth 1 to 14) while sealed solves stayed at 25 to 26 of 48, against a fixed control of 28/48. E131 grew it from 21 to 69 while solves stayed at 25, against a control of 27/48. E136 grew it to 69 with a control of 23/48.",
+     "falsifiable_test": "Define a growth-help ratio (library size growth divided by sealed solve gain over SIM-OFF, computed on held-out tasks). Predict that this ratio flags E130-like and E131-like runs as growth without help and that it does not flag E129-like runs. The detector is refuted if it cannot separate these cases on a fresh held-out set or if it flags runs where SIM-ON clearly outperforms SIM-OFF.",
+     "required_evidence": "Per-generation library size, sealed solve counts for SIM-ON and SIM-OFF on the same held-out tasks, and the matched control arm. Current evidence is from E129 to E136 only, under constructed integer-rule domains, and the ratio has not been validated on any new run.",
+     "predicted_effect": "The growth-help ratio is high for E130-like runs (library 21 to 273, solves 25 to 26 of 48) and low for E129-like runs (library 21 to 96, solves 28 to 35 of 48).",
+     "risk_of_self_deception": "The ratio was chosen after seeing the E130 and E131 outcomes, so it may be fitted to them. Its threshold must be preregistered and checked on runs not used to design it. Library size is a proxy and should not be read as capability."
+    },
+    {
+     "id": "H3",
+     "hypothesis": "SIM-ON helps mainly by reducing research cost at equal discovery quality, not by raising peak accuracy, so the right success criterion for memory is a budget-adjusted non-inferiority test rather than a raw solve-rate gain.",
+     "mechanism": "Memory can prevent repeated exploration. E150 accepted parameter-level self-changes that cut research budget by 43% (98,498 vs 171,520) with discoveries 14 vs 19, which passed non-inferiority (H4 SUPPORTED). E149 showed more queries (98,472 to 140,240) with discoveries +1.29 per 40-task block and sign p 3.4e-14, so cost and gain can move in different directions.",
+     "falsifiable_test": "In E153, compare SIM-ON and SIM-OFF at matched sealed solve counts and report budget, queries, and tokens. Predict a lower cost for SIM-ON at non-inferior quality. Refuted if SIM-ON costs are equal or higher at matched quality, or if the cost reduction disappears on held-out tasks.",
+     "required_evidence": "Per-arm query counts, budget totals, and discovery counts in E153 under a preregistered non-inferiority margin, with equal compute accounting and held-out tasks. E150 changed parameters of a human-designed library, not memory, so it cannot serve as direct evidence for SIM.",
+     "predicted_effect": "SIM-ON reduces research budget at non-inferior discoveries; no peak-accuracy gain is required.",
+     "risk_of_self_deception": "E150's 43% saving is an efficiency result, not a discovery gain, and it came from a different mechanism. Equating it with memory benefit would be an error. The E150 quality chain accepted nothing (0/3), so cost savings alone do not show that self-improvement is working. Status remains AGI NOT ESTABLISHED, RSI EXPERIMENTAL."
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "request_id": "msg_011ChKoUP2ZftayjLJ4urD1k",
+  "usage": {
+   "input": 6171,
+   "output": 2813,
+   "cache_read": 0,
+   "cache_write": 625,
+   "web_search_requests": 0
+  },
+  "usd": 0.002102
+ },
+ "algorithm_engineer": {
+  "status": "OK",
+  "json": {
+   "hypotheses": [
+    {
+     "id": "H-GEN-1",
+     "hypothesis": "A static pre-execution behaviour filter on candidate generation will raise the share of model-written proposals that reach behavioural testing, without reducing the number of accepted changes. Status: AGI NOT ESTABLISHED, RSI EXPERIMENTAL.",
+     "mechanism": "E152 produced 264 candidates, of which 63 were NON_BEHAVIOURAL (about 24%) and 200 were ALGORITHM_CHANGE. E151 produced 255 proposals, of which 13 were NON_BEHAVIOURAL and 26 INVALID. A cheap check before sandbox execution (AST diff plus a fixed probe-input signature that must change) would route non-behavioural edits back to the generator for repair rather than spending evaluation budget on them.",
+     "falsifiable_test": "Replay the archived E151 and E152 proposal sets through the filter offline. Confirm the filter never touches the evaluator, acceptance criteria or keys. Hypothesis fails if the behavioural share does not rise above 200/264 (about 75.8%) in E152 replay, or if any proposal the filter removes would have been ALGORITHM_CHANGE under the frozen classifier.",
+     "required_evidence": "Frozen classifier labels for all 264 E152 and 255 E151 proposals; filter decisions logged per proposal; proof that the filter reads no evaluator or key material; the same classifier used for both arms.",
+     "predicted_effect": "Behavioural share of proposals increases from about 75.8% (E152) and 69.8% (E151), with INVALID_RUNTIME and sandbox time per accepted change reduced, and no drop in accepted generations.",
+     "risk_of_self_deception": "The classifier that labels NON_BEHAVIOURAL is the same family of tool that generated the proposals, so the filter may just encode the generator's own blind spots. Replay on archived data is not a sealed test. Gains should be reported as development-stage only."
+    },
+    {
+     "id": "H-SCR-1",
+     "hypothesis": "Two-stage screening with a pre-registered extra-task budget spent only on borderline candidates will cut false promotions while keeping discoveries non-inferior, at no more research budget than E150's D3 chain. The acceptance criteria stay exactly as preregistered; only the number of screening tasks changes.",
+     "mechanism": "Binary single-stage screening cannot discriminate small true gains from noise. E151 concluded binary screening could not discriminate. E148's fresh-seed replication gave exact sign p=0.05923, just above the 0.05 threshold, which shows the borderline band is where the power problem sits. Spending a second screening stage only on candidates whose first-stage p falls in a preregistered band would add power where it is needed without changing the decision rule.",
+     "falsifiable_test": "In a replay of the E152 LF lineage (G2 p=0.20891721895440718, G3 p=0.8987662531093519, G4 p=0.3076977786746976), compare false promotions and discoveries between single-stage and two-stage arms under the same acceptance rule. Hypothesis fails if the two-stage arm does not reduce false promotions below the single-stage arm's 8 (E152 audit figure) or if discoveries fall outside the non-inferiority margin used in E150 (14 vs 19).",
+     "required_evidence": "Per-candidate stage-one and stage-two results with task counts; preregistered borderline band defined before running; total research budget per arm; confirmation that the acceptance rule and threshold are unchanged.",
+     "predicted_effect": "False promotions fall (E152 audit: 3 vs 8 for the split-half gate; E150: 18 vs 27), discoveries remain non-inferior, and total query cost stays within the E150 D3 level of 98,498 research units.",
+     "risk_of_self_deception": "Narrowing to borderline candidates after seeing their p-values is a form of post-hoc selection. Band limits must be fixed in the preregistration. The E152 LF1 gain already comes from precision alone, and its sealed confirmation is still pending, so any further gain here is also unconfirmed. Status: AGI NOT ESTABLISHED, RSI EXPERIMENTAL."
+    },
+    {
+     "id": "H-INT-1",
+     "hypothesis": "Routing accepted mechanisms into a versioned, reusable library that candidate generation must query will increase reuse across sealed tasks and turn library growth into solved-task gains. Currently accepted changes are inlined and the library stays empty.",
+     "mechanism": "E152's LF1 gain is precision only and the library stayed empty because the mechanism was inlined. In E129 the library grew from 21 to 96 and solved tasks rose from 28 to 35 of 48. In E130 it grew from 21 to 273 with no further gain beyond 25 to 26, showing that size alone is not the metric. Integration should therefore require each new mechanism to be linked to a measured reuse event and to a sealed-task delta before it counts as added value.",
+     "falsifiable_test": "Run the same sealed task set with and without library reuse enforced. Measure reuse rate (fraction of accepted changes that reference an existing library entry) and sealed solved count against the flat-control baseline (best control 28/48 in E129, 28/48 in E130). Hypothesis fails if reuse rate stays near zero, or if library size grows while the solved count stays flat, as in E130.",
+     "required_evidence": "Library version history with per-entry provenance; reuse counts per task; sealed solved counts for reuse and no-reuse arms; the flat-control result from the same run.",
+     "predicted_effect": "Reuse rate rises above zero in the reuse arm, and solved count meets or exceeds the 28/48 flat-control baseline; library entries that are never reused are pruned rather than accumulated.",
+     "risk_of_self_deception": "Library size is easy to report and easy to mistake for progress; E130 shows size can grow with no gain. The domain is constructed integer-rule and not an external benchmark, and the E154 official-benchmark blockers remain BLOCKED, so no transfer claim should be made. The shared 8-vCPU host and the $13.49 key balance limit how many arms can run."
+    }
+   ]
+  },
+  "model": "claude-haiku-5-5",
+  "request_id": "msg_011ChKoVRHmeiBAhXJ7zvRed",
+  "usage": {
+   "input": 6171,
+   "output": 3230,
+   "cache_read": 0,
+   "cache_write": 627,
+   "web_search_requests": 0
+  },
+  "usd": 0.00231
+ }
+}

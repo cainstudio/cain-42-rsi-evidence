@@ -1,0 +1,48 @@
+{
+ "schema": "cain42.e431m.preregistration.v1",
+ "evolution": "E431-M",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T18:07:14Z",
+ "title": "How independent must two auditors be?",
+ "question": "E429-M found two independent auditors an inconsistent fix. Does the pair's accuracy degrade smoothly with a shared error fraction rho, and where does the useful tolerance end?",
+ "source": {
+  "evolution": "E428-M",
+  "report_sha256": "a8431d74f25c887588f0d3c1a0c4e96802ea4e8554ab909bb090f80b977b352c",
+  "seal": "OMEGA-000000596",
+  "note": "the sealed E428-M rows are reused; the portfolio and agents are not re-run"
+ },
+ "audit_rule": {
+  "rows_per_auditor": 12,
+  "one_audit": "12 rows, independent 20% flip",
+  "two_rho": "two 12-row auditors; auditor 2 copies auditor 1's flip on a rho% shared subset, otherwise an independent 20% flip; summed agreement",
+  "tie_break": "fewer member labels, then fixed portfolio order"
+ },
+ "arms": [
+  "one_audit",
+  "two_rho0",
+  "two_rho25",
+  "two_rho50",
+  "two_rho75",
+  "two_rho100",
+  "oracle"
+ ],
+ "hypotheses": {
+  "H1": "one_audit >= 0.80",
+  "H2": "two_rho0 >= one_audit - 0.02",
+  "H3": "two_rho100 <= two_rho0 + 0.02 (full correlation removes the diversity gain)",
+  "H4": "accuracy is non-increasing in rho within 0.02",
+  "H5": "two_rho50 >= 0.80",
+  "H6": "H1-H5 repeat",
+  "H7": "external review BLOCKED"
+ },
+ "salt_commitment_sha256": {
+  "audit": "0769098336228736c318c63070d5d0f1e8ac5f38ce648056a633e894ad09f6de"
+ },
+ "limits": [
+  "Reuses sealed E428-M rows; the agent campaign is not re-run.",
+  "Constructed six-regime DNF worlds; the audit source is a designed label oracle.",
+  "The shared subset is a hash-selected rho% of rows; a targeted/captured auditor is E429-M, not this study.",
+  "12 labels per auditor is a design cost, not money or latency.",
+  "No external reviewer, no third-party audit, no AGI or general-RSI claim."
+ ]
+}

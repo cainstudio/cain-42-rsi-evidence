@@ -1,0 +1,47 @@
+{
+  "schema": "cain42.ksr11.provenance-reconciliation.v1",
+  "generated_at": "2026-12-01T22:20:20Z",
+  "entity": "FIRME AI CORPORATION",
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+  "reconciled_identifiers": {
+    "candidate_a": "OMEGA-000001596",
+    "candidate_b": "OMEGA-000001597",
+    "authoritative_ksr8_seal": "OMEGA-000001597",
+    "authoritative_verdict": "ALLOWED",
+    "authoritative_merkle_root": "f7a41f38b6e528eb13f7c64a948828e60a8241da827d9fa79cd6d5df22803b87",
+    "seal_issued_at": "2026-12-01T21:26:56Z",
+    "decision_id": "fd_9edfd0ca18114164a26c5d2a",
+    "merkle_matches_git_65d9aee50": true,
+    "merkle_matches_seal_action_path": true,
+    "merkle_matches_omega_index": true
+  },
+  "root_cause_of_discrepancy": "OMEGA-000001596 ALLOWED was genuinely issued at 2026-12-01T21:07:39Z over an earlier bundle state (Merkle 022a15b501f5efb5...). Sixty-six seconds later (21:08:45Z), scripts/evolution_ksr8/finalize_only.py re-finalized and re-sealed the bundle with updated artifact timestamps as OMEGA-000001597 ALLOWED (Merkle f7a41f38b6e528eb...). When commit 65d9aee50 was created at 21:09:34Z, the staged bundle, seal receipt, INDEX.json, and live public snapshots ALREADY carried OMEGA-000001597, while the commit subject string and artifacts/ksr8/FOUR_SURFACE_SYNC_REPORT.json still referenced the 66-second-earlier OMEGA-000001596 identifier. Both seals were valid ALLOWED seals on their respective snapshots; OMEGA-000001597 is cryptographically authoritative for the committed and deployed bundle.",
+  "discrepancies_audited": [
+    {
+      "layer": "git_commit_message_vs_committed_bundle",
+      "finding": "Commit 65d9aee50 subject says OMEGA-000001596; committed seal & MERKLE_ROOT.txt are OMEGA-000001597 (f7a41f38b6e528eb...).",
+      "severity": "METADATA_DRIFT_NO_DATA_CORRUPTION"
+    },
+    {
+      "layer": "ksr8_four_surface_sync_report_vs_live_snapshots",
+      "finding": "artifacts/ksr8/FOUR_SURFACE_SYNC_REPORT.json recorded OMEGA-000001596 (checked at 21:08:03Z, 42s before OMEGA-000001597 issued at 21:08:45Z).",
+      "severity": "TIMESTAMP_RACE_EXPLAINED"
+    },
+    {
+      "layer": "four_surfaces_current_state",
+      "finding": {
+        "clawx_snapshot": "OMEGA-000001601",
+        "cainstudio_mcpgate_snapshot": "OMEGA-000001601",
+        "huggingface_snapshot": "OMEGA-000001601",
+        "ksr8x_snapshot": "OMEGA-000001597",
+        "canonical_rsi_record": "OMEGA-000001601"
+      },
+      "severity": "RECONCILED_BY_KSR11_CANONICAL_MANIFEST"
+    },
+    {
+      "layer": "audit_mirror_health",
+      "finding": "audit.cainstudio.online returns DNS NXDOMAIN and has no Traefik route.",
+      "severity": "INFRASTRUCTURE_BLOCKER_EXTERNAL_DNS"
+    }
+  ]
+}

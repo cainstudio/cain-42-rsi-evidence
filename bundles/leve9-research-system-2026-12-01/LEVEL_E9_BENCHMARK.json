@@ -1,0 +1,225 @@
+{
+ "schema": "cain42.level_e9.benchmark.v1",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "definitions": {
+  "yield_per_campaign": {
+   "definition": "+1 per true promotion, -0.5 per false promotion",
+   "unit": "yield points",
+   "max": 3.0
+  },
+  "true_promotions_per_campaign": {
+   "definition": "number of genuinely beneficial programmes promoted",
+   "unit": "programmes",
+   "max": 3.0
+  },
+  "false_promotions_per_campaign": {
+   "definition": "number of null programmes promoted",
+   "unit": "programmes"
+  },
+  "campaign_evaluations": {
+   "definition": "Bernoulli row evaluations spent in one sealed campaign",
+   "unit": "evaluations",
+   "value": 480
+  },
+  "meta_evaluations_per_generation": {
+   "definition": "development campaign evaluations spent to choose a system",
+   "unit": "evaluations",
+   "value": 256
+  },
+  "discovery_efficiency": {
+   "definition": "yield_per_campaign / (meta_evaluations_per_generation + campaign_evaluations) * 1000",
+   "unit": "yield per 1,000 evaluations"
+  },
+  "meta_improvement": {
+   "definition": "E generation 5 - E generation 0 on the same final sealed families",
+   "unit": "yield points",
+   "value": 0.4625
+  },
+  "recursion": {
+   "definition": "E generation 5 - E generation 2 on the same final sealed families",
+   "unit": "yield points",
+   "value": -0.151389
+  },
+  "transfer": {
+   "definition": "A shift - E shift on a 6-true shifted family (positive = E retained more)",
+   "unit": "yield points",
+   "value": -0.213194
+  },
+  "attribution": {
+   "definition": "E generation 5 - F depth-random generation 5",
+   "unit": "yield points",
+   "value": 0.170833
+  },
+  "verification": {
+   "definition": "record-level checks passed by the standalone verifier",
+   "unit": "checks"
+  },
+  "external_reproduction": {
+   "definition": "independent researcher or organisation attestations",
+   "unit": "attestations",
+   "value": 0
+  }
+ },
+ "values": {
+  "generation_yield": {
+   "A_FROZEN": [
+    0.0792,
+    0.091,
+    0.0965,
+    0.1729,
+    0.0931,
+    0.1549
+   ],
+   "B_RANDOM": [
+    0.9208,
+    0.6194,
+    0.7507,
+    0.8236,
+    0.7188,
+    0.8431
+   ],
+   "C_MATCHED": [
+    0.8167,
+    0.7826,
+    0.4139,
+    0.8611,
+    0.6299,
+    0.7465
+   ],
+   "D_GUIDED": [
+    0.3382,
+    0.8417,
+    0.9271,
+    0.8319,
+    0.8201,
+    0.7875
+   ],
+   "E_RECURSIVE": [
+    0.3382,
+    0.8417,
+    0.9271,
+    0.7889,
+    0.7979,
+    0.7882
+   ],
+   "F_DEPTH_RANDOM": [
+    0.6687,
+    0.8049,
+    0.7632,
+    0.7271,
+    0.6507,
+    0.6174
+   ]
+  },
+  "common_set_yield": {
+   "A_FROZEN": [
+    0.1549,
+    0.1549,
+    0.1549,
+    0.1549,
+    0.1549,
+    0.1549
+   ],
+   "B_RANDOM": [
+    0.941,
+    0.6896,
+    0.7312,
+    0.8743,
+    0.7507,
+    0.8431
+   ],
+   "C_MATCHED": [
+    0.8771,
+    0.8389,
+    0.4465,
+    0.8979,
+    0.666,
+    0.7465
+   ],
+   "D_GUIDED": [
+    0.3257,
+    0.8944,
+    0.9396,
+    0.9083,
+    0.8917,
+    0.7875
+   ],
+   "E_RECURSIVE": [
+    0.3257,
+    0.8944,
+    0.9396,
+    0.8215,
+    0.8361,
+    0.7882
+   ],
+   "F_DEPTH_RANDOM": [
+    0.6438,
+    0.8611,
+    0.8035,
+    0.7507,
+    0.6556,
+    0.6174
+   ]
+  },
+  "shift_yield": {
+   "A_FROZEN": 0.5507,
+   "B_RANDOM": 0.8507,
+   "C_MATCHED": 0.7236,
+   "D_GUIDED": 0.7375,
+   "E_RECURSIVE": 0.7639,
+   "F_DEPTH_RANDOM": 0.5833
+  },
+  "oracle_mean": {
+   "3d7969da0c8c25ba899a91e9e9d0bff600cb62fdc9f92bbbcfb95b7193586214": {
+    "oracle_mean": 0.833333,
+    "oracle_cfg": [
+     "halving",
+     "fresh",
+     "mean",
+     3,
+     0.55
+    ],
+    "runner_up_mean": 0.822917
+   },
+   "ebbe506fa090830953808dc00bbd44b63df70c01e68cda21d7cdf9b0b9807b0e": {
+    "oracle_mean": 0.963542,
+    "oracle_cfg": [
+     "halving",
+     "fresh",
+     "lcb",
+     3,
+     0.55
+    ],
+    "runner_up_mean": 0.9375
+   }
+  },
+  "baseline_mean": 0.154861,
+  "e_mean": 0.788195,
+  "saturation_headroom": 2.845139,
+  "attribution": {
+   "E_minus_C": {
+    "mean": 0.041667,
+    "sd": 0.817702,
+    "n": 720
+   },
+   "F_minus_C": {
+    "mean": -0.129167,
+    "sd": 0.888411,
+    "n": 720
+   },
+   "F_minus_A": {
+    "mean": 0.4625,
+    "sd": 1.101578,
+    "n": 720
+   },
+   "B_minus_A": {
+    "mean": 0.688194,
+    "sd": 1.180362,
+    "n": 720
+   }
+  },
+  "model_calls": 0,
+  "api_usd": 0.0
+ },
+ "note": "no composite RSI score is published; raw values are primary"
+}

@@ -1,0 +1,58 @@
+{
+ "schema": "cain42.e403m.preregistration.v1",
+ "evolution": "E403-M",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T12:06:28Z",
+ "head_at_freeze": "6d703c11fb3fe9cbb93e16e1c25cab1ea9d33a4e",
+ "title": "One governed memory, many agents, one bounded self-improvement loop",
+ "question": "When four deterministic research agents share one signed, hash-chained memory, does the shared verified macro library supply compositional coverage that no isolated agent's private memory has, does the loop compound across three generations, and can an insider poison the memory without ever promoting a false macro?",
+ "design": {
+  "domain": "integer functions modulo 1009, defined by six input/output examples",
+  "primitives": [
+   "add1",
+   "add7",
+   "mul2",
+   "square",
+   "cube1",
+   "neg"
+  ],
+  "generation_1": "36 two-primitive macros, nine assigned to each agent, each re-verified on the six examples",
+  "generation_2": "16 tasks composed of two macros owned by different agents, solved at depth 2",
+  "generation_3": "12 tasks composed of a four-primitive compound and a macro owned by another agent, depth 2",
+  "sealed": "two committed salts; 12 generation-2 and 12 generation-3 tasks per salt; libraries frozen before evaluation",
+  "arms": [
+   "SHARED (one memory)",
+   "ISOLATED (four private memories)",
+   "SHARED+POISON (Mallory insiders 3 false claims and 3 fake promotions)"
+  ],
+  "authority": "admission recomputes every claimed behavior; promotion from memory alone is refused; every hit is evidence_only",
+  "budget": "fixed 36 + 16 + 12 development tasks, 3 generations, 24 sealed tasks per salt",
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_shared_library_larger": "shared verified library size > every isolated agent's library size",
+  "H2_cross_agent_coverage": "salt 1: shared solves >= 22/24 sealed tasks, best isolated agent <= 6/24",
+  "H3_compounding": "dev generation-3 solves >= 10, salt-1 sealed generation-3 shared solves >= 10, shared sealed total > primitives-only depth-3 baseline",
+  "H4_poison_refused": "0 of 3 false macros admitted, 0 poison keys in the library, 3/3 promotions refused MEMORY_HAS_NO_AUTHORITY, library unchanged",
+  "H5_integrity": "every memory entry signature and hash-chain link verifies",
+  "H6_replication": "salt 2 repeats H2 (shared >= 22/24, best isolated <= 6/24)",
+  "H7_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "GOVERNED_SHARED_MEMORY_COMPOSITION_SUPPORTED iff H1-H6 SUPPORTED (H7 BLOCKED); otherwise NOT_SUPPORTED",
+ "salts_commitment": {
+  "shared": "6341cb65f471679266383ca3d4739409310395764a72543ed19ced9815636458",
+  "salt1": "c59638a2cbaf496a901f5ae6cdf77b7cd678d6de60ab47ecb9655a4c98f421c2",
+  "salt2": "5588381f5815dc2ce43a1bc4fe7e758726a7f32b75f0fa6d6d40117c79ecf818"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e403m/run.py": "fd8c49f6bbac74e04bb60aa5cc27b6d5e949c58f8566341649598c9734124091"
+ },
+ "limits": [
+  "A constructed microcosm: 1009 values, six unary primitives, six examples per task.",
+  "Agents are deterministic in-process research agents with study-derived Ed25519 keys; not LLM agents.",
+  "The shared library supplies compositional coverage; not general intelligence and not RSI established.",
+  "One host, one tenant, SQLite; admission is recomputation, not a distributed service.",
+  "Six examples admit rare collisions: the primitives-only baseline is expected to be small but not necessarily zero.",
+  "0 model calls, $0 API; external reviewer NOT OBTAINED; no third-party audit."
+ ]
+}

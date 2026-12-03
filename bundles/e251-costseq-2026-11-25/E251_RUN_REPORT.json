@@ -1,0 +1,427 @@
+{
+ "schema": "cain42.e251.run.v1",
+ "evolution": "E251",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-25T11:07:40Z",
+ "preregistration_sha256": "b9a25ceba1046d401823e91ea558193d7b90e337224b8c41aa45c7206298169d",
+ "verdict": "NOT_SUPPORTED",
+ "design": {
+  "env": "DNF rule learning, 6 binary features, 240 train/120 test, feature costs 0.5-1.5; choose 2 features; objective accuracy - 0.08*sum(cost)",
+  "dev_worlds": 12,
+  "sealed_worlds": 16,
+  "generations": 3,
+  "candidates_per_gen": 48,
+  "dsl": "max, sequential conditional-info-per-cost, cost (MI - w*cost), hybrid, min, random",
+  "checkpoint": "gen0..gen3 candidates/scores/best/chain before the next model call; a resume test reconstructs gen2 from gen1",
+  "successor_rule": "promote only if generation best beats best of all prior at equal 48-candidate compute",
+  "controls": "G0 max-MI, compute-matched 48, random",
+  "model": "claude-sonnet-5-5 traces/counterfactuals",
+  "hard_budget_usd": 5.5
+ },
+ "generations": [
+  {
+   "gen": 1,
+   "best_dev": 0.59609,
+   "champion_dev": 0.59609,
+   "promoted": true,
+   "top8": [
+    {
+     "program": {
+      "kind": "random"
+     },
+     "dev": 0.59609
+    },
+    {
+     "program": {
+      "kind": "sequential"
+     },
+     "dev": 0.5766566666666667
+    },
+    {
+     "program": {
+      "kind": "cost",
+      "param": 0.1
+     },
+     "dev": 0.5747922222222223
+    },
+    {
+     "program": {
+      "kind": "hybrid",
+      "param": 0.2
+     },
+     "dev": 0.5735466666666666
+    },
+    {
+     "program": {
+      "kind": "hybrid",
+      "param": 0.16
+     },
+     "dev": 0.5735466666666666
+    },
+    {
+     "program": {
+      "kind": "hybrid",
+      "param": 0.18
+     },
+     "dev": 0.5735466666666666
+    },
+    {
+     "program": {
+      "kind": "cost",
+      "param": 0.15
+     },
+     "dev": 0.5735466666666666
+    },
+    {
+     "program": {
+      "kind": "cost",
+      "param": 0.2
+     },
+     "dev": 0.5654444444444444
+    }
+   ],
+   "model": {
+    "status": "OK",
+    "usd": 0.00568
+   }
+  },
+  {
+   "gen": 2,
+   "best_dev": 0.59609,
+   "champion_dev": 0.59609,
+   "promoted": false,
+   "top8": [
+    {
+     "program": {
+      "kind": "random"
+     },
+     "dev": 0.59609
+    },
+    {
+     "program": {
+      "kind": "sequential"
+     },
+     "dev": 0.5766566666666667
+    },
+    {
+     "program": {
+      "kind": "cost",
+      "param": 0.1
+     },
+     "dev": 0.5747922222222223
+    },
+    {
+     "program": {
+      "kind": "cost",
+      "param": 0.15
+     },
+     "dev": 0.5735466666666666
+    },
+    {
+     "program": {
+      "kind": "hybrid",
+      "param": 0.2
+     },
+     "dev": 0.5735466666666666
+    },
+    {
+     "program": {
+      "kind": "cost",
+      "param": 0.2
+     },
+     "dev": 0.5654444444444444
+    },
+    {
+     "program": {
+      "kind": "hybrid",
+      "param": 0.1
+     },
+     "dev": 0.5654444444444444
+    },
+    {
+     "program": {
+      "kind": "hybrid",
+      "param": 0.06
+     },
+     "dev": 0.5654444444444444
+    }
+   ],
+   "model": {
+    "status": "OK",
+    "usd": 0.00568
+   }
+  },
+  {
+   "gen": 3,
+   "best_dev": 0.59609,
+   "champion_dev": 0.59609,
+   "promoted": false,
+   "top8": [
+    {
+     "program": {
+      "kind": "random"
+     },
+     "dev": 0.59609
+    },
+    {
+     "program": {
+      "kind": "sequential"
+     },
+     "dev": 0.5766566666666667
+    },
+    {
+     "program": {
+      "kind": "cost",
+      "param": 0.1
+     },
+     "dev": 0.5747922222222223
+    },
+    {
+     "program": {
+      "kind": "cost",
+      "param": 0.15
+     },
+     "dev": 0.5735466666666666
+    },
+    {
+     "program": {
+      "kind": "hybrid",
+      "param": 0.2
+     },
+     "dev": 0.5735466666666666
+    },
+    {
+     "program": {
+      "kind": "hybrid",
+      "param": 0.16
+     },
+     "dev": 0.5735466666666666
+    },
+    {
+     "program": {
+      "kind": "cost",
+      "param": 0.2
+     },
+     "dev": 0.5654444444444444
+    },
+    {
+     "program": {
+      "kind": "cost",
+      "param": 0.25
+     },
+     "dev": 0.5654444444444444
+    }
+   ],
+   "model": {
+    "status": "SKIP",
+    "usd": 0
+   }
+  }
+ ],
+ "arms": {
+  "G0": {
+   "sealed_mean": 0.6069183333333333,
+   "sealed_per_world": [
+    0.65564,
+    0.5141066666666666,
+    0.5581066666666666,
+    0.5800133333333333,
+    0.5666266666666666,
+    0.5818533333333333,
+    0.5963066666666668,
+    0.7020933333333333,
+    0.46508,
+    0.7446533333333333,
+    0.6612133333333333,
+    0.48744,
+    0.6571733333333334,
+    0.6702,
+    0.5205866666666666,
+    0.7496
+   ],
+   "program": {
+    "kind": "max"
+   }
+  },
+  "final": {
+   "sealed_mean": 0.518285,
+   "sealed_per_world": [
+    0.55636,
+    0.55964,
+    0.5905066666666667,
+    0.3901733333333333,
+    0.4924666666666667,
+    0.5708533333333333,
+    0.49358666666666673,
+    0.5823066666666666,
+    0.53376,
+    0.46843999999999997,
+    0.5733066666666666,
+    0.4323866666666667,
+    0.5993999999999999,
+    0.3061733333333333,
+    0.5145333333333333,
+    0.6286666666666667
+   ],
+   "program": {
+    "kind": "random"
+   }
+  },
+  "compute48": {
+   "sealed_mean": 0.518285,
+   "sealed_per_world": [
+    0.55636,
+    0.55964,
+    0.5905066666666667,
+    0.3901733333333333,
+    0.4924666666666667,
+    0.5708533333333333,
+    0.49358666666666673,
+    0.5823066666666666,
+    0.53376,
+    0.46843999999999997,
+    0.5733066666666666,
+    0.4323866666666667,
+    0.5993999999999999,
+    0.3061733333333333,
+    0.5145333333333333,
+    0.6286666666666667
+   ],
+   "program": {
+    "kind": "random"
+   }
+  },
+  "random": {
+   "sealed_mean": 0.518285,
+   "sealed_per_world": [
+    0.55636,
+    0.55964,
+    0.5905066666666667,
+    0.3901733333333333,
+    0.4924666666666667,
+    0.5708533333333333,
+    0.49358666666666673,
+    0.5823066666666666,
+    0.53376,
+    0.46843999999999997,
+    0.5733066666666666,
+    0.4323866666666667,
+    0.5993999999999999,
+    0.3061733333333333,
+    0.5145333333333333,
+    0.6286666666666667
+   ],
+   "program": {
+    "kind": "random"
+   }
+  }
+ },
+ "hypotheses": {
+  "H1_synth_gt_G0": {
+   "mean_diff": -0.08863333333333333,
+   "ci95": [
+    -0.1462025,
+    -0.03654833333333331
+   ],
+   "p_one_sided": 0.0004997501249375312,
+   "verdict": "NOT_SUPPORTED"
+  },
+  "H2_gt_compute": {
+   "mean_diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p_one_sided": 1.0,
+   "verdict": "NOT_SUPPORTED"
+  },
+  "H3_gt_random": {
+   "mean_diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p_one_sided": 1.0,
+   "verdict": "NOT_SUPPORTED"
+  },
+  "H4_checkpoint_resume": {
+   "verdict": "SUPPORTED",
+   "chain": true,
+   "resume_reconstruction": true
+  },
+  "H5_external_review": {
+   "verdict": "BLOCKED",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "checkpoints": [
+  {
+   "gen": 0,
+   "candidates_sha256": "1a515d0748f10153714a9306ca48540ecce5006afa490b2caa2895e3a5a48ad6",
+   "scores_sha256": "38bd48ab7af00a1f022c1d798079b9b0a3d41a08aa4734da5cb8ded89a0b4a8e",
+   "best": {
+    "program": {
+     "kind": "max"
+    },
+    "dev": 0.5326777777777778
+   },
+   "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+   "hash": "5336c2e8ea19db24ca70f1dac22561ff0de1ac0e428a582a03808931e256b966"
+  },
+  {
+   "gen": 1,
+   "candidates_sha256": "86fc7ca1993b1e3ef9af1e1f330316cd897b74d80ac46797ba079e1412f505dd",
+   "scores_sha256": "0ebac834bae92bbdad0c9c1eac8be655afc0f95da64085430674fcfe27cb4043",
+   "best": {
+    "program": {
+     "kind": "random"
+    },
+    "dev": 0.59609
+   },
+   "prev": "5336c2e8ea19db24ca70f1dac22561ff0de1ac0e428a582a03808931e256b966",
+   "hash": "4452fd51c68a73f9571464e2feea6d8be9dbd8c623f9e033dab04a1a21f313b7"
+  },
+  {
+   "gen": 2,
+   "candidates_sha256": "a2a4bf51a62e5a45fdd6b1bff1a94c231f008d9bd39bf569a81bf61cd7b19834",
+   "scores_sha256": "4671d8f167658a1f2d088bea7d0671290c8d5deae83966020bbacc18947a983a",
+   "best": {
+    "program": {
+     "kind": "random"
+    },
+    "dev": 0.59609
+   },
+   "prev": "4452fd51c68a73f9571464e2feea6d8be9dbd8c623f9e033dab04a1a21f313b7",
+   "hash": "dda54dd6043361f0112c79ddfe01fa86915a9dd575a2c5ec5a5b0dc01a9f969e"
+  },
+  {
+   "gen": 3,
+   "candidates_sha256": "dc4b54fcd796a3d522c5438466658772f86a2302720784d25383daf1af8692cd",
+   "scores_sha256": "14e9899cefffa7c9a74b3a6c038b356f149ac8e53d4a3f2f5a6ff861e437382b",
+   "best": {
+    "program": {
+     "kind": "random"
+    },
+    "dev": 0.59609
+   },
+   "prev": "dda54dd6043361f0112c79ddfe01fa86915a9dd575a2c5ec5a5b0dc01a9f969e",
+   "hash": "a5524f0c60a6bf3d492e9afb9b9a9d665018849d38c274e5e247e21a434223b7"
+  }
+ ],
+ "external_review": {
+  "status": "NOT_OBTAINED"
+ },
+ "resources": {
+  "wall_s": 21.94,
+  "model_calls": 6,
+  "api_spend_usd": 0.03408,
+  "model": "claude-sonnet-5-5",
+  "budget_usd": 5.5
+ },
+ "limits": [
+  "constructed DNF task; 12 dev + 16 sealed worlds",
+  "one model, two trace calls; DSL human-designed",
+  "external reviewer NOT OBTAINED",
+  "same team; no third-party audit"
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "created_at": "2026-12-01T00:59:27Z",
+ "decidability": {
+  "n_per_salt": 72,
+  "note": "the depth curve is reported with the oracle and the per-regime table",
+  "unit": "one held-out world"
+ },
+ "design": {
+  "K": 40,
+  "cap": 4800,
+  "claimed_depth": 100,
+  "dev_worlds": 12,
+  "ladder": [
+   "cv",
+   "material",
+   "guard"
+  ],
+  "max_depth": 3,
+  "note": "depth d = d greedy forward-selection steps on a development split; the improver never sees the held-out split. Depth 0 is the base improver (no cv, no gate, no guard).",
+  "regimes": 6,
+  "salts": 2,
+  "sesoi": 0.1,
+  "test_worlds": 12
+ },
+ "engine_files": {
+  "cain/csp/run.py": "b5a1d9df314a2af66b6a2c8ce637f4523cffadcf66cd71e9fbecd41a9f96b203",
+  "cain/ctd/run.py": "3418d7b262f040b5f461b811fd6cba8db993bc46d1d07329436708940aa4e372",
+  "cain/dg7/run.py": "9fd5dcdfad03db3b5ee2baca1c1008db1fdb5d4eab0ad9a900d0430de0c20bf7",
+  "cain/rdl/run.py": "528e200ac8b630906735ec3bc20433b4f56d176e5a8d1e5616e55558b2a5c5a2",
+  "cain/sia6/run.py": "614104f61e4bd243d88090ae5a33a5aac8d9b747cf15b7bc8179d56316de1c87"
+ },
+ "hypotheses": {
+  "H1": "held-out: depth 3 > depth 0",
+  "H2": "held-out capability is monotone non-decreasing in depth",
+  "H3": "depth 3 == depth 4 == ... == depth 100 exactly",
+  "H4": "the number of distinct states over depths 0..100 is <= max_depth+1",
+  "H5": "the depth-3 state is the same on both salts"
+ },
+ "pilot": {
+  "depth_curve": {
+   "pilot-rdl-alpha": {
+    "d0": 1.625,
+    "d1": 1.625,
+    "d2": 2.2917,
+    "d3": 2.2917
+   },
+   "pilot-rdl-beta": {
+    "d0": 1.625,
+    "d1": 1.625,
+    "d2": 2.125,
+    "d3": 2.125
+   }
+  },
+  "hypotheses_supported": "9/9",
+  "note": "two non-sealed pilot salts, 4 worlds/cell; thresholds and the ladder were fixed before it",
+  "verdict": "DEPTH_SATURATES_AT_LADDER_SIZE"
+ },
+ "prereg_sha256": "573bebe05da032ce25a77ba3b894102594cbef8bd510e4c29e15af1c7900d73f",
+ "question": "A recursion level is functional only if it can add a mechanism the level below did not have. Over this line's three discovered mechanisms (control variate, materiality gate, variance guard), what held-out capability does each additional functional level buy, and where does depth stop? Is a 100-level claim supported by 100 functional levels or by 3 functional levels and 97 identity wrappers?",
+ "salt_commitment": "d8c7b2d0a29e7edd9f967cd105c549d27e540fc95fccd9312fb3cacec38e1556",
+ "schema": "cain42.rdl1.preregistration.v1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "RDL-1",
+ "title": "Does deeper recursion buy anything? The depth ladder of the RSI mechanisms"
+}

@@ -1,0 +1,51 @@
+{
+ "schema": "cain42.lve12.preregistration.v1",
+ "study": "LVE-12",
+ "title": "Frontier-gated acquisition: does a small labelled frontier repair the justification failure?",
+ "created_at": "2026-12-01T16:15:00Z",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "design": {
+  "generations": 6,
+  "lineages": 12,
+  "worlds_per_lineage": 12,
+  "salts": 2,
+  "paired_unit": "world",
+  "successor_rows": 96,
+  "sealed_rows": 256,
+  "meta_rows": 48,
+  "frontier_rows": 24,
+  "successor_types": [
+   9,
+   10,
+   11
+  ],
+  "arms": {
+   "A": "frozen",
+   "BEXT": "random operator",
+   "GATE": "EBEST on known types",
+   "FRONT": "GATE + labelled frontier test for every operator",
+   "ORACLE": "knows the frontier"
+  }
+ },
+ "decidability": {
+  "sesoi": 0.05,
+  "unit": "world",
+  "mde_formula": "2.8016*sd/sqrt(n)",
+  "outcome_rule": [
+   "CONFIRMED",
+   "NEGATIVE",
+   "SIGNIFICANT_BELOW_SESOI",
+   "INFORMATIVE_NULL",
+   "UNDERPOWERED"
+  ]
+ },
+ "hypotheses": {
+  "H1_frontier_repairs": "FRONT-GATE >= 0.05 CONFIRMED",
+  "H2_beats_random": "FRONT-BEXT >= 0.05 CONFIRMED",
+  "H3_beats_frozen": "FRONT-A >= 0.05 CONFIRMED",
+  "H4_adopts_primitive": "cardinality adopted in >=50% of lineage-generations",
+  "H5_near_oracle": "FRONT-ORACLE >= -0.05",
+  "H6_cost_bound": "FRONT cost <= 3x GATE cost"
+ },
+ "model_calls": 0
+}

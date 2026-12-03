@@ -1,0 +1,40 @@
+{
+ "schema": "cain42.e259.preregistration.v1",
+ "evolution": "E259",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T11:59:56Z",
+ "head_at_freeze": "0409f39da3679f306867da041514335fb896189c",
+ "question": "Can a 2-term DNF structure synthesizer, selected on an independent validation split, beat a 2-feature table (G0) and random on sealed DNF worlds, with checkpoint/resume?",
+ "design": {
+  "env": "E247 DNF rule learning, 240 train/120 test, 6 binary features",
+  "dev": 16,
+  "sealed": 24,
+  "rules": "1830 rules: 1 term (60) + 2-term OR (1770); terms are conjunctions of 2 literals on distinct features",
+  "selection": "fit/validation split of train (every 4th row held out); val chooses the rule",
+  "arms": "val-rule, G0 best 2-feature table, train-rule, random rule",
+  "checkpoint": "1830 val scores + hash chain; resume recomputes",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_structure_gt_table": "val-rule beats G0 table",
+  "H2_val_noninferior_train": "val-rule is not worse than train-rule (secondary)",
+  "H3_gt_random": "val-rule beats random rule",
+  "H4_checkpoint_resume": "checkpoint/resume verifies"
+ },
+ "verdict_rule": "DNF_STRUCTURE_SUPPORTED iff H1,H3,H4 (H2 secondary)",
+ "external_review": {
+  "status": "NOT_OBTAINED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e259/rules.py": "f9e70228a6700886e2547550288f77523ca21ba405cb46dfde221731e2a6b445",
+  "cain/cain2027/e259/run.py": "da4a01deed26c82951d80a2c209caadf2eec817ecd90aea80e3a3070fa9393f9",
+  "cain/cain2027/e259/prereg.py": "b8038dab2f3da43c604b90cb243a6d37606ee29242922fe3bc12a9fe8b44b410"
+ },
+ "salt_commitment_sha256": "1612390a6e811b922df0a0e9d7fd4111b3ea41f19e939d0fecedec5ca4e48152",
+ "limits": [
+  "constructed DNF; 16 dev + 24 sealed worlds",
+  "2-literal terms only; no negated literals beyond feature values",
+  "external reviewer NOT OBTAINED",
+  "same team; no third-party audit"
+ ]
+}

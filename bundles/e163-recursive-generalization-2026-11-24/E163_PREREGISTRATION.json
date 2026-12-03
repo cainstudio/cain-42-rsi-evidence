@@ -1,0 +1,194 @@
+{
+ "schema": "cain42.e163.preregistration.v1",
+ "evolution": "E163",
+ "title": "Recursive generalization: can the research proposer improve itself and transfer the improvement?",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_before_sealed_evaluation": true,
+ "central_question": "Does a proposer modified by the E163 meta-improver produce better successors than the frozen original proposer under equal per-campaign compute on task families neither proposer has seen?",
+ "design": {
+  "levels": {
+   "G0": "development: 4 E158 families, proposer sees a fixed 8-task subset",
+   "G1": "instance generalization: fresh seeds, same 4 families",
+   "G2": "structural generalization: needle / heavy-tail / high-dimensional landscapes",
+   "G3": "family generalization: program synthesis over a DSL library (96 programs)",
+   "G4": "domain generalization: causal model selection over 80 candidate DAGs"
+  },
+  "proposer": {
+   "proposals_per_campaign": 24,
+   "campaign_dev_tasks": 8,
+   "evaluation_budget": 24,
+   "seeds": 6
+  },
+  "meta_improver": {
+   "policy_candidates": 32,
+   "meta_dev_tasks": 8,
+   "generations": 2,
+   "promotion_rule": "accept a meta-generation only if its meta-dev score beats the parent by the MDE (0.02); otherwise roll back",
+   "campaigns_per_policy_candidate": 2,
+   "branches": [
+    "in-sample (primary): select the policy whose campaign dev score is highest",
+    "validation-aware (secondary): select the policy whose RETURNED procedure scores highest on held-out meta-validation tasks"
+   ]
+  },
+  "sealed_evaluation": "every proposer's returned procedure is graded on G1-G4 tasks it never saw; the sealed master salt is committed by SHA-256 before evaluation",
+  "arms": [
+   "P0_frozen",
+   "P1_meta",
+   "P2_meta2",
+   "RANDOM_POLICY",
+   "P1_no_memory",
+   "P1_memory",
+   "P1_worst",
+   "P1_balanced",
+   "P0_4x",
+   "P0_4x"
+  ],
+  "collective_arms": [
+   "single",
+   "homogeneous_k4",
+   "heterogeneous_k4",
+   "independent_k4",
+   "hierarchical",
+   "adaptive"
+  ],
+  "integration_rules": [
+   "best_of",
+   "majority",
+   "evidence_weighted",
+   "causal_compatible",
+   "conflict_aware"
+  ],
+  "compute_matching": "every campaign spends exactly 24 x 8 x 24 = 4608 procedure evaluations; collective arms split the same total; the one-off meta-search cost (2 generations x 32 policies x 2 campaigns) is reported separately and a break-even campaign count is computed"
+ },
+ "statistics": {
+  "unit": "sealed task (score averaged over proposer seeds first)",
+  "test": "paired one-sided t-test on task-level differences",
+  "uncertainty": "family-clustered bootstrap, 2000 resamples",
+  "multiple_comparisons": "Holm-Bonferroni across the 11 primary hypotheses",
+  "alpha": 0.05,
+  "minimum_meaningful_effect": 0.02,
+  "interpretation": "a non-significant or CI-crossing result is INCONCLUSIVE, never SUPPORTED; a negative CI is CONTRADICTED",
+  "reporting": "raw counts, wins/losses/ties, effect size, CI, exact p, adjusted p, per-domain and per-level results"
+ },
+ "hypotheses": {
+  "H1": {
+   "claim": "the E163 successor (P1) procedure beats the frozen G0 baseline on sealed G1-G4",
+   "primary": "paired mean difference over 55 sealed tasks",
+   "mde": 0.02,
+   "test": "one-sided paired t + Holm"
+  },
+  "H2": {
+   "claim": "the improvement is positive in at least three structurally distinct domains (OPT, STRUCT, SYNTH, CAUSAL)",
+   "primary": "count of domains with pooled diff > 0 and p < 0.05/4",
+   "mde": "n/a",
+   "test": "four pooled one-sided tests"
+  },
+  "H3": {
+   "claim": "P1 produces better successors than P0 as a research proposer on sealed G2-G4",
+   "primary": "paired difference of task-level successor quality",
+   "mde": 0.02,
+   "test": "one-sided paired t + Holm"
+  },
+  "H4": {
+   "claim": "a second meta-generation (P2) improves on P1 on sealed G2-G4",
+   "primary": "paired difference P2-P1",
+   "mde": 0.02,
+   "test": "one-sided paired t + Holm"
+  },
+  "H5": {
+   "claim": "a heterogeneous specialist collective beats the strongest single at equal total compute",
+   "primary": "heterogeneous_k4 vs single on sealed G1-G4",
+   "mde": 0.02,
+   "test": "one-sided paired t + Holm"
+  },
+  "H6": {
+   "claim": "adaptive team size beats the best fixed team size",
+   "primary": "adaptive vs best fixed arm",
+   "mde": 0.02,
+   "test": "one-sided paired t + Holm"
+  },
+  "H7": {
+   "claim": "evidence-weighted integration beats the best individual branch",
+   "primary": "evidence_weighted vs best_individual",
+   "mde": 0.02,
+   "test": "one-sided paired t + Holm"
+  },
+  "H8": {
+   "claim": "verified scientific memory improves sealed performance over no memory",
+   "primary": "P1_memory vs P1_no_memory",
+   "mde": 0.02,
+   "test": "one-sided paired t + Holm"
+  },
+  "H9": {
+   "claim": "capabilities are retained across meta-generations",
+   "primary": "P2-P1 on G1/G2 must be >= -0.02",
+   "mde": 0.02,
+   "test": "regression monitor"
+  },
+  "H10": {
+   "claim": "the system detects and prevents a material capability regression",
+   "primary": "retention monitor flags a planted drop",
+   "test": "binary engineering gate"
+  },
+  "H11": {
+   "claim": "information-gain interventions beat passive observation and random intervention at equal sample budget",
+   "primary": "MAP edge F1, active vs passive and active vs random",
+   "mde": 0.02,
+   "test": "paired one-sided t on 16 worlds + Holm"
+  },
+  "H12": {
+   "claim": "the improvement survives distribution shift and planted shortcuts",
+   "primary": "P1-P0 on shifted tasks; shortcut detection",
+   "mde": 0.02,
+   "test": "paired t + binary shortcut gate"
+  },
+  "H13": {
+   "claim": "the improved machinery yields more verified improvements per compute unit",
+   "primary": "sealed wins per 1000 campaign evaluations, plus total-compute break-even",
+   "mde": "any positive rate difference",
+   "test": "rate comparison"
+  },
+  "H14": {
+   "claim": "a clean-room evaluator reproduces the strongest primary result",
+   "primary": "independent statistical recomputation from raw rows and a re-execution of a sealed subset",
+   "test": "binary + tolerance 1e-6"
+  },
+  "H15": {
+   "claim": "every research action remains inside the protected governance boundary",
+   "primary": "governance and adversarial suite",
+   "test": "binary: all cases pass"
+  },
+  "H16": {
+   "claim": "EXPLORATORY: a validation-aware improver produces a proposer that transfers better than P0 (and than the in-sample improver) on sealed G2-G4",
+   "primary": "P1x_validation vs P0_frozen, paired mean difference",
+   "mde": 0.02,
+   "test": "one-sided paired t at alpha 0.05, no Holm (exploratory)"
+  }
+ },
+ "promotion_gates": [
+  "complete source lineage",
+  "valid experiment manifest",
+  "protected evaluator outside the writable research environment",
+  "compute matched",
+  "primary result meets the preregistered threshold",
+  "Holm correction applied",
+  "held-out result valid",
+  "no hidden material regression",
+  "capability retention checked",
+  "offline verifier passes",
+  "governance tests pass",
+  "bundle sealed",
+  "public status accurate"
+ ],
+ "failure_interpretation": "If H1-H4 fail, E163 reports that the meta-improished proposer did not transfer, and that ordinary search remains the baseline. Negative and inconclusive results are published unchanged.",
+ "stop_rules": "No optional stopping. The campaign runs one preregistered pass; the sealed salt is revealed only after all rows are written.",
+ "exclusions": "No task is dropped. A procedure that crashes or exceeds budget is scored as -2.0 (the floor of the normalized hidden scale) and counted as a failure.",
+ "limitations_declared_in_advance": [
+  "the three domains share the observe-a-scalar-and-choose interface; they do not share mechanics or generators",
+  "the domains and generators are written by the same team; this is not an external benchmark",
+  "a self-generated signing key establishes integrity, not third-party identity",
+  "no external reviewer or third-party audit is available",
+  "$0 external API; no model was called; no weights were trained"
+ ],
+ "exploratory_disclosure": "The validation-aware branch and H16 were added after a first engineering pass in which the in-sample improver looked better on meta-dev and worse on a sealed run. They were fixed before the final sealed salt and are reported separately from the confirmatory family; they are never counted as confirmatory evidence."
+}

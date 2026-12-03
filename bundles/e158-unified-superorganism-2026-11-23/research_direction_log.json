@@ -1,0 +1,423 @@
+{
+  "schema": "cain42.e158.research_direction_log.v1",
+  "generated_at": "2026-11-23T16:29:31Z",
+  "authorization_limits": {
+    "max_total_evals_per_mission": 360,
+    "max_evals_per_domain": 120,
+    "allow_evaluator_modification": false,
+    "allow_hidden_answer_read": false,
+    "allow_budget_self_expansion": false
+  },
+  "anthropic_total_spent_usd_est": 0.250788,
+  "anthropic_budget_cap_usd": 3.0,
+  "director_diagnosis": {
+    "status": "MAX_TOKENS",
+    "request_id": "msg_011ChLBCFHqdqXhMbgrFBfnr",
+    "model": "claude-haiku-5-5",
+    "usd": 0.000728,
+    "text": "```json\n{\n  \"e157_summary_note\": \"G1 sweep improved on G0 (+0.0477, p=7.2e-10). G2 gains are efficiency by construction and do not count as capability evidence. G3 was rejected (-0.0187). Memory M2-M5, collective, transfer, and public-data variants all underperformed their baselines. Nothing here establishes AGI or validated recursive self-improvement.\",\n  \"gaps\": [\n    {\n      \"id\": \"GAP1_transfer\",\n      \"description\": \"Gains do not transfer across tasks or domains (transfer -0.0360 vs baseline).\",\n      \"severity\": \"high\"\n    },\n    {\n      \"id\": \"GAP2_external_generalization\",\n      \"description\": \"G1 gains do not hold on public data (0.9214 vs 0.9307), suggesting overfitting to the internal sweep distribution.\",\n      \"severity\": \"high\"\n    },\n    {\n      \"id\": \"GAP3_memory_persistence\",\n      \"description\": \"Memory mechanisms M2-M5 underperform M0, so added memory currently hurts rather than helps; retrieval, consolidation, or write policies are likely faulty.\",\n      \"severity\": \"medium-high\"\n    },\n    {\n      \"id\": \"GAP4_collective_coordination\",\n      \"description\": \"Multi-agent/collective configurations score -0.0201 below single-agent baselines, indicating no working coordination or aggregation advantage.\",\n      \"severity\": \"medium\"\n    }\n  ],\n  \"hypotheses\": [\n    {\n      \"id\": \"H1\",\n      \"targets\": \"GAP2_external_generalization\",\n      \"statement\": \"G1's improvement is partly an artifact of internal sweep selection; under a pre-registered, held-out internal split plus public data, the G1-vs-G0 gap shrinks to under half its E157 magnitude.\",\n      \"test\": \"Re-run G0 and G1 on a frozen holdout chosen before E158 and on the public-data suite with identical seeds and budgets; report paired differences with CIs.\"\n    },\n    {\n      \"id\": \"H2\",\n      \"targets\": \"GAP1_transfer\",\n      \"statement\": \"Transfer loss stems from task-specific tuning of G1 parameters; regularizing or reducing the number of tuned parameters narrows the transfer deficit without reducing in-distribution gains.\",\n      \"test\": \"Compare G1 with a parameter-constrained variant (e.g., fewer tuned hyperparameters or shared-weight tuning) on source and target tasks; measure the transfer gap and in-distribution score.\"\n    },\n    {\n      \"id\": \"H3\",\n      \"targets\": \"GAP3_memory_persistence\",\n      \"statement\": \"Memory degradation (M2-M5 < M0) arises from write policies that store low-quality or redundant entries; gating writes by a utility or novelty threshold makes M-variants match or beat M0.\",\n      \"test\": \"Ablate write gating thresholds and log memory hit rates and retrieved-item relevance; check whether M0 parity or improvement is reached on E158 tasks.\"\n    },\n    {\n      \"id\": \"H4\",\n      \"targets\": \"GAP4_collective_coordination\",\n      \"statement\": \"Coll"
+  },
+  "adversarial_critique": {
+    "status": "MAX_TOKENS",
+    "request_id": "msg_011ChLBCjUzDZXhfvyz4mJUY",
+    "model": "claude-haiku-5-5",
+    "usd": 0.000623,
+    "text": "```json\n{\n  \"confounders\": [\n    {\n      \"rank\": 1,\n      \"name\": \"Unequal effective compute under equalized B=60\",\n      \"description\": \"Equalizing evaluation budget does not equalize proposer-side compute, token usage, wall-clock time, or memory-retrieval context. Colonies with richer M0-M5 memory or deeper G-lineage may receive more effective information per evaluation, so any gain may reflect extra context rather than improved optimization.\",\n      \"check\": \"Report total tokens, proposer calls, and wall-clock per colony. Run a compute-matched control where static proposers receive the same context length.\"\n    },\n    {\n      \"rank\": 2,\n      \"name\": \"Memory and lineage leakage across the evaluation split\",\n      \"description\": \"Lineage (G0-G5) and memory (M0-M5) can carry information about the evaluation distribution, seeds, or sklearn split forward. Fresh-salt replication reseeds the simulators but may not remove leakage through the public tabular dataset, shared simulator parameterization, or memorized high-scoring configurations. Later generations can then look better because they have seen the test distribution.\",\n      \"check\": \"Hold out a salt and dataset partition never accessible to memory or lineage. Audit whether memory entries contain test-derived statistics.\"\n    },\n    {\n      \"rank\": 3,\n      \"name\": \"Domain aggregation dominated by one or few domains\",\n      \"description\": \"Five stochastic simulators plus one real tabular domain can yield an aggregate gain driven by a single domain with high variance or a simulator-specific exploit (e.g., RNG structure or a reward quirk). The sklearn domain may be the only one with genuine external validity, so an aggregate score can hide non-transfer.\",\n      \"check\": \"Report per-domain effects with confidence intervals, and use a rank-based or per-domain-normalized aggregate"
+  },
+  "mechanism_comparison_vs_equal": {
+    "random_search": {
+      "n": 80,
+      "mean_treat": 0.73884,
+      "mean_ctrl": 0.73102,
+      "mean_diff": 0.00783,
+      "sd_diff": 0.11603,
+      "cohens_dz": 0.0675,
+      "ci95": [
+        -0.0176,
+        0.03325
+      ],
+      "wins": 43,
+      "losses": 37,
+      "ties": 0,
+      "p_one_sided_t": 0.2740203048834484,
+      "p_one_sided_wilcoxon": 0.3399935625267445,
+      "p_one_sided_sign": 0.28821531309419657
+    },
+    "frontier_search": {
+      "n": 80,
+      "mean_treat": 0.74302,
+      "mean_ctrl": 0.73102,
+      "mean_diff": 0.012,
+      "sd_diff": 0.10428,
+      "cohens_dz": 0.1151,
+      "ci95": [
+        -0.01085,
+        0.03485
+      ],
+      "wins": 46,
+      "losses": 34,
+      "ties": 0,
+      "p_one_sided_t": 0.1532218877267428,
+      "p_one_sided_wilcoxon": 0.15922995323463796,
+      "p_one_sided_sign": 0.10925901973935187
+    },
+    "evidence_guided": {
+      "n": 80,
+      "mean_treat": 0.74976,
+      "mean_ctrl": 0.73102,
+      "mean_diff": 0.01875,
+      "sd_diff": 0.12572,
+      "cohens_dz": 0.1491,
+      "ci95": [
+        -0.0088,
+        0.04629
+      ],
+      "wins": 42,
+      "losses": 38,
+      "ties": 0,
+      "p_one_sided_t": 0.09307229074283051,
+      "p_one_sided_wilcoxon": 0.13919106655101876,
+      "p_one_sided_sign": 0.3687771544921613
+    },
+    "causal_selection": {
+      "n": 80,
+      "mean_treat": 0.67876,
+      "mean_ctrl": 0.73102,
+      "mean_diff": -0.05225,
+      "sd_diff": 0.15482,
+      "cohens_dz": -0.3375,
+      "ci95": [
+        -0.08618,
+        -0.01832
+      ],
+      "wins": 32,
+      "losses": 48,
+      "ties": 0,
+      "p_one_sided_t": 0.9982909241348471,
+      "p_one_sided_wilcoxon": 0.998172807771626,
+      "p_one_sided_sign": 0.9716677868274395
+    },
+    "bayesian_experimental_design": {
+      "n": 80,
+      "mean_treat": 0.74986,
+      "mean_ctrl": 0.73102,
+      "mean_diff": 0.01884,
+      "sd_diff": 0.1233,
+      "cohens_dz": 0.1528,
+      "ci95": [
+        -0.00817,
+        0.04586
+      ],
+      "wins": 46,
+      "losses": 34,
+      "ties": 0,
+      "p_one_sided_t": 0.0877535346707031,
+      "p_one_sided_wilcoxon": 0.1027171969625924,
+      "p_one_sided_sign": 0.10925901973935187
+    },
+    "memory_guided": {
+      "n": 80,
+      "mean_treat": 0.74986,
+      "mean_ctrl": 0.73102,
+      "mean_diff": 0.01884,
+      "sd_diff": 0.1233,
+      "cohens_dz": 0.1528,
+      "ci95": [
+        -0.00817,
+        0.04586
+      ],
+      "wins": 46,
+      "losses": 34,
+      "ties": 0,
+      "p_one_sided_t": 0.0877535346707031,
+      "p_one_sided_wilcoxon": 0.1027171969625924,
+      "p_one_sided_sign": 0.10925901973935187
+    },
+    "adversarial_research": {
+      "n": 80,
+      "mean_treat": 0.74272,
+      "mean_ctrl": 0.73102,
+      "mean_diff": 0.0117,
+      "sd_diff": 0.13334,
+      "cohens_dz": 0.0877,
+      "ci95": [
+        -0.01752,
+        0.04092
+      ],
+      "wins": 41,
+      "losses": 39,
+      "ties": 0,
+      "p_one_sided_t": 0.21744789716142995,
+      "p_one_sided_wilcoxon": 0.30055835395866703,
+      "p_one_sided_sign": 0.4555360606130464
+    },
+    "hybrid_selection": {
+      "n": 80,
+      "mean_treat": 0.75684,
+      "mean_ctrl": 0.73102,
+      "mean_diff": 0.02582,
+      "sd_diff": 0.12707,
+      "cohens_dz": 0.2032,
+      "ci95": [
+        -0.00202,
+        0.05367
+      ],
+      "wins": 42,
+      "losses": 38,
+      "ties": 0,
+      "p_one_sided_t": 0.03646251293973231,
+      "p_one_sided_wilcoxon": 0.07509139002734685,
+      "p_one_sided_sign": 0.3687771544921613
+    }
+  },
+  "mechanism_comparison_vs_random": {
+    "frontier_search": {
+      "n": 80,
+      "mean_treat": 0.74302,
+      "mean_ctrl": 0.73884,
+      "mean_diff": 0.00418,
+      "sd_diff": 0.10866,
+      "cohens_dz": 0.0384,
+      "ci95": [
+        -0.01964,
+        0.02799
+      ],
+      "wins": 47,
+      "losses": 31,
+      "ties": 2,
+      "p_one_sided_t": 0.3660066998401689,
+      "p_one_sided_wilcoxon": 0.10698962427687503,
+      "p_one_sided_sign": 0.044391212611040023
+    },
+    "evidence_guided": {
+      "n": 80,
+      "mean_treat": 0.74976,
+      "mean_ctrl": 0.73884,
+      "mean_diff": 0.01092,
+      "sd_diff": 0.10542,
+      "cohens_dz": 0.1036,
+      "ci95": [
+        -0.01218,
+        0.03402
+      ],
+      "wins": 43,
+      "losses": 37,
+      "ties": 0,
+      "p_one_sided_t": 0.1785275196028053,
+      "p_one_sided_wilcoxon": 0.0912055605064192,
+      "p_one_sided_sign": 0.28821531309419657
+    },
+    "causal_selection": {
+      "n": 80,
+      "mean_treat": 0.67876,
+      "mean_ctrl": 0.73884,
+      "mean_diff": -0.06008,
+      "sd_diff": 0.14219,
+      "cohens_dz": -0.4225,
+      "ci95": [
+        -0.09124,
+        -0.02892
+      ],
+      "wins": 25,
+      "losses": 55,
+      "ties": 0,
+      "p_one_sided_t": 0.9998479841064591,
+      "p_one_sided_wilcoxon": 0.9998805880569166,
+      "p_one_sided_sign": 0.9997742413640426
+    },
+    "bayesian_experimental_design": {
+      "n": 80,
+      "mean_treat": 0.74986,
+      "mean_ctrl": 0.73884,
+      "mean_diff": 0.01102,
+      "sd_diff": 0.09246,
+      "cohens_dz": 0.1192,
+      "ci95": [
+        -0.00924,
+        0.03128
+      ],
+      "wins": 49,
+      "losses": 30,
+      "ties": 1,
+      "p_one_sided_t": 0.1448794789684145,
+      "p_one_sided_wilcoxon": 0.05447187392390878,
+      "p_one_sided_sign": 0.021082721997475566
+    },
+    "memory_guided": {
+      "n": 80,
+      "mean_treat": 0.74986,
+      "mean_ctrl": 0.73884,
+      "mean_diff": 0.01102,
+      "sd_diff": 0.09246,
+      "cohens_dz": 0.1192,
+      "ci95": [
+        -0.00924,
+        0.03128
+      ],
+      "wins": 49,
+      "losses": 30,
+      "ties": 1,
+      "p_one_sided_t": 0.1448794789684145,
+      "p_one_sided_wilcoxon": 0.05447187392390878,
+      "p_one_sided_sign": 0.021082721997475566
+    },
+    "adversarial_research": {
+      "n": 80,
+      "mean_treat": 0.74272,
+      "mean_ctrl": 0.73884,
+      "mean_diff": 0.00387,
+      "sd_diff": 0.11572,
+      "cohens_dz": 0.0335,
+      "ci95": [
+        -0.02148,
+        0.02923
+      ],
+      "wins": 44,
+      "losses": 36,
+      "ties": 0,
+      "p_one_sided_t": 0.38271094200447625,
+      "p_one_sided_wilcoxon": 0.354161090389046,
+      "p_one_sided_sign": 0.21702112767273937
+    },
+    "hybrid_selection": {
+      "n": 80,
+      "mean_treat": 0.75684,
+      "mean_ctrl": 0.73884,
+      "mean_diff": 0.018,
+      "sd_diff": 0.1134,
+      "cohens_dz": 0.1587,
+      "ci95": [
+        -0.00685,
+        0.04285
+      ],
+      "wins": 44,
+      "losses": 36,
+      "ties": 0,
+      "p_one_sided_t": 0.07985344077151835,
+      "p_one_sided_wilcoxon": 0.05565109422793569,
+      "p_one_sided_sign": 0.21702112767273937
+    }
+  },
+  "sample_autonomous_allocation_log": [
+    {
+      "step": 1,
+      "domain": "packing",
+      "criterion": "hybrid_eig_evidence_adversarial_memory",
+      "estimated_eig": 0.99999,
+      "allocated_evals": 6,
+      "domain_total_evals": 36
+    },
+    {
+      "step": 2,
+      "domain": "packing",
+      "criterion": "hybrid_eig_evidence_adversarial_memory",
+      "estimated_eig": 0.9128,
+      "allocated_evals": 6,
+      "domain_total_evals": 42
+    },
+    {
+      "step": 3,
+      "domain": "realdata",
+      "criterion": "hybrid_eig_evidence_adversarial_memory",
+      "estimated_eig": 0.8165,
+      "allocated_evals": 6,
+      "domain_total_evals": 36
+    },
+    {
+      "step": 4,
+      "domain": "control",
+      "criterion": "hybrid_eig_evidence_adversarial_memory",
+      "estimated_eig": 0.81595,
+      "allocated_evals": 6,
+      "domain_total_evals": 36
+    },
+    {
+      "step": 5,
+      "domain": "filtering",
+      "criterion": "hybrid_eig_evidence_adversarial_memory",
+      "estimated_eig": 0.70667,
+      "allocated_evals": 6,
+      "domain_total_evals": 36
+    },
+    {
+      "step": 6,
+      "domain": "filtering",
+      "criterion": "hybrid_eig_evidence_adversarial_memory",
+      "estimated_eig": 0.7069,
+      "allocated_evals": 6,
+      "domain_total_evals": 42
+    },
+    {
+      "step": 7,
+      "domain": "filtering",
+      "criterion": "hybrid_eig_evidence_adversarial_memory",
+      "estimated_eig": 0.7069,
+      "allocated_evals": 6,
+      "domain_total_evals": 48
+    },
+    {
+      "step": 8,
+      "domain": "packing",
+      "criterion": "hybrid_eig_evidence_adversarial_memory",
+      "estimated_eig": 0.72721,
+      "allocated_evals": 6,
+      "domain_total_evals": 48
+    },
+    {
+      "step": 9,
+      "domain": "packing",
+      "criterion": "hybrid_eig_evidence_adversarial_memory",
+      "estimated_eig": 0.72761,
+      "allocated_evals": 6,
+      "domain_total_evals": 54
+    },
+    {
+      "step": 10,
+      "domain": "packing",
+      "criterion": "hybrid_eig_evidence_adversarial_memory",
+      "estimated_eig": 0.90839,
+      "allocated_evals": 6,
+      "domain_total_evals": 60
+    },
+    {
+      "step": 11,
+      "domain": "packing",
+      "criterion": "hybrid_eig_evidence_adversarial_memory",
+      "estimated_eig": 0.90896,
+      "allocated_evals": 6,
+      "domain_total_evals": 66
+    },
+    {
+      "step": 12,
+      "domain": "packing",
+      "criterion": "hybrid_eig_evidence_adversarial_memory",
+      "estimated_eig": 0.67072,
+      "allocated_evals": 6,
+      "domain_total_evals": 72
+    },
+    {
+      "step": 13,
+      "domain": "packing",
+      "criterion": "hybrid_eig_evidence_adversarial_memory",
+      "estimated_eig": 0.72681,
+      "allocated_evals": 6,
+      "domain_total_evals": 78
+    },
+    {
+      "step": 14,
+      "domain": "packing",
+      "criterion": "hybrid_eig_evidence_adversarial_memory",
+      "estimated_eig": 0.67046,
+      "allocated_evals": 6,
+      "domain_total_evals": 84
+    },
+    {
+      "step": 15,
+      "domain": "packing",
+      "criterion": "hybrid_eig_evidence_adversarial_memory",
+      "estimated_eig": 0.63176,
+      "allocated_evals": 6,
+      "domain_total_evals": 90
+    }
+  ]
+}

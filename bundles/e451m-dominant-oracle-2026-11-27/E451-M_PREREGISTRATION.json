@@ -1,0 +1,60 @@
+{
+ "schema": "cain42.e451m.preregistration.v1",
+ "evolution": "E451-M",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T22:25:11Z",
+ "title": "Asymmetric liar rates: does the substrate create a leader?",
+ "question": "E447-M found the five E424-M members tied. Does a dominant bad oracle (A 5%, B 50%, C 5%) create a single leader — the reader that avoids B — symmetric six-regime task did not: a best-vs-second gap >= 0.10 with a paired McNemar p < 0.05?",
+ "design": {
+  "arms": [
+   "majority",
+   "agree2",
+   "single_a",
+   "single_b",
+   "single_c",
+   "pair_ac",
+   "pair_bc"
+  ],
+  "procedure": {
+   "policy": "active",
+   "seed": 16,
+   "audit": 40
+  },
+  "worlds_per_salt": 96,
+  "regimes": [
+   "one_a",
+   "one_b",
+   "one_c",
+   "col_ab",
+   "col_ac",
+   "col_bc"
+  ],
+  "test": "exact two-sided McNemar on the same 96 worlds",
+  "coverage": "any arm correct per world",
+  "thresholds": {
+   "H1": "gap >= 0.10 and McNemar < 0.05",
+   "H2": "same best arm on both salts",
+   "H3": "coverage >= best + 0.10",
+   "H4": "best - majority >= 0.05 and McNemar < 0.05"
+  },
+  "verdict_rule": "PROCEDURE_GAP_SUPPORTED iff H1,H3,H4,H5; PARTIAL iff >=2; else NOT_SUPPORTED"
+ },
+ "hypotheses": {
+  "H1": "a best-vs-second gap exists",
+  "H2": "the best arm is stable across salts",
+  "H3": "the portfolio still adds over the best",
+  "H4": "the best beats majority",
+  "H5": "H1,H3,H4 repeat",
+  "H6": "external review BLOCKED"
+ },
+ "salt_commitment_sha256": {
+  "primary": "6115d114d61eb179e686033d66a43d1602321086cae6837619e942bd9c77513e",
+  "replication": "2bccaa5b46e0d5b8d61c0537b1131cd8e93c84d7453070c17952355116a49751"
+ },
+ "limits": [
+  "Constructed six-regime DNF worlds; eight frozen arms at one parameter point; 96 fresh worlds per salt.",
+  "The procedures are not trained; this is an evaluation of a richer arm set.",
+  "McNemar tests the paired difference; Wilson intervals are descriptive.",
+  "One host; 0 model calls; no external reviewer; no AGI or general-RSI claim."
+ ]
+}

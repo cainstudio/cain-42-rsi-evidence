@@ -1,0 +1,46 @@
+{
+ "schema": "cain42.e251.preregistration.v1",
+ "evolution": "E251",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T11:07:15Z",
+ "head_at_freeze": "fa6cd8d66b67d8312d7b37aabfc47196007e7238",
+ "question": "Can a checkpointed cost-aware sequential feature-acquisition synthesizer, with traces/counterfactuals for the model, beat static max-MI on DNF rule learning under feature costs?",
+ "design": {
+  "env": "DNF rule learning, 6 binary features, 240 train/120 test, feature costs 0.5-1.5; choose 2 features; objective accuracy - 0.08*sum(cost)",
+  "dev_worlds": 12,
+  "sealed_worlds": 16,
+  "generations": 3,
+  "candidates_per_gen": 48,
+  "dsl": "max, sequential conditional-info-per-cost, cost (MI - w*cost), hybrid, min, random",
+  "checkpoint": "gen0..gen3 candidates/scores/best/chain before the next model call; a resume test reconstructs gen2 from gen1",
+  "successor_rule": "promote only if generation best beats best of all prior at equal 48-candidate compute",
+  "controls": "G0 max-MI, compute-matched 48, random",
+  "model": "claude-sonnet-5-5 traces/counterfactuals",
+  "hard_budget_usd": 5.5
+ },
+ "hypotheses": {
+  "H1_synth_gt_G0": "final beats G0 sealed",
+  "H2_gt_compute": "final beats compute-matched 48",
+  "H3_gt_random": "final beats random",
+  "H4_checkpoint_resume": "checkpoint chain and resume reconstruction verify"
+ },
+ "verdict_rule": "COST_SEQ_RSI_SUPPORTED iff H1-H4 supported",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "reason": "no external reviewer engaged"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e251/env.py": "5c2efcb897908a61596155f6be36a4970645e045284a5ecda32835311ba9fee7",
+  "cain/cain2027/e251/policies.py": "7b32cfe22f1446cfa48dad2176a4253457e8c55f4820e5d4a7c69d424cbc15d8",
+  "cain/cain2027/e251/trace.py": "99dcf1e52254a3caa80fbaba3e55dddb68b442f3363f6058f42b5700a486c610",
+  "cain/cain2027/e251/run.py": "6d4ec62cf84a5e549fd715de5f65fe603f51033cc7997a6a0b797c58276d6029",
+  "cain/cain2027/e251/prereg.py": "cd8ec03f20af1599daf1ff8f0c3e8b45644926923a79bcb40d21ecfcb227e852"
+ },
+ "salt_commitment_sha256": "1f7982360c33e50649a8c2ae1c6d457792208fa61e255fffab63feba034331de",
+ "limits": [
+  "constructed DNF task; 12 dev + 16 sealed worlds",
+  "one model, two trace calls; DSL human-designed",
+  "external reviewer NOT OBTAINED",
+  "same team; no third-party audit"
+ ]
+}

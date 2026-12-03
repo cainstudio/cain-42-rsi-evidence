@@ -1,0 +1,237 @@
+{
+ "study": "KSR-7",
+ "title": "Does the improver improve the improver? A self-applicable priority program across five generations, two domains, compute-matched controls",
+ "frozen_at": "2026-12-01T19:03:45Z",
+ "config": {
+  "M": 150,
+  "PILOT_N": 20,
+  "PILOT_BUDGET": 150,
+  "DEV_N": 24,
+  "VERIFY_N": 24,
+  "BUDGET": 600,
+  "SEALED_N": 200,
+  "GENS": 5,
+  "TOPC": 5,
+  "ADMIT_DELTA": 0.05
+ },
+ "arms": [
+  "R",
+  "R_MEM",
+  "R_RANDMEM",
+  "R_FROZENMEM",
+  "NR_RESTART",
+  "NR_LONG",
+  "RND",
+  "FLAT",
+  "XQ"
+ ],
+ "controls": {
+  "NR_LONG": "compute-matched non-recursive: one Q=P0 meta-search of 5M evaluations",
+  "NR_RESTART": "non-recursive iterated: Q=P0 every generation, incumbent kept (conventional)",
+  "RND": "random strategy: Q is a random program each generation",
+  "FLAT": "flat search: Q constant (insertion order)",
+  "R_RANDMEM": "randomized memory of the same size",
+  "R_FROZENMEM": "memory frozen after G1",
+  "P0": "frozen G0 operator default (prefer smallest)",
+  "HUMAN": "six pre-declared hand-written heuristics (the declared library)"
+ },
+ "hypotheses": [
+  {
+   "id": "H1",
+   "question": "Does the meta-search discover a priority program that beats the frozen G0 default?",
+   "null": "sealed(G1) - sealed(P0) <= 0",
+   "alternative": "sealed(G1) - sealed(P0) >= 0.05",
+   "design": "R lineage generation 1 incumbent vs P0",
+   "controls": [
+    "P0"
+   ],
+   "minimum_meaningful_effect": 0.05,
+   "statistical_plan": "Unit = one sealed task, paired across arms (identical sealed tasks); vectors pooled over 3 salts (n = 600 per domain). Two-sided paired t (cain.decidability.stats). CONFIRMED requires p<0.05 and mean diff >= SESOI 0.05; gated contrasts additionally need Holm-adjusted p<0.05 across all 16 gated contrasts. Must hold in BOTH domains (INT, BOOL).",
+   "promotion_criteria": "CONFIRMED + Holm in both domains",
+   "failure_criteria": "otherwise"
+  },
+  {
+   "id": "H2",
+   "question": "Does recursion beat a compute-matched non-recursive long search?",
+   "null": "R_final <= NR_LONG_final",
+   "alternative": "R_final - NR_LONG_final >= 0.05",
+   "design": "final incumbents after 5 generations, same total meta evaluations",
+   "controls": [
+    "NR_LONG"
+   ],
+   "minimum_meaningful_effect": 0.05,
+   "statistical_plan": "Unit = one sealed task, paired across arms (identical sealed tasks); vectors pooled over 3 salts (n = 600 per domain). Two-sided paired t (cain.decidability.stats). CONFIRMED requires p<0.05 and mean diff >= SESOI 0.05; gated contrasts additionally need Holm-adjusted p<0.05 across all 16 gated contrasts. Must hold in BOTH domains (INT, BOOL).",
+   "promotion_criteria": "CONFIRMED + Holm in both domains",
+   "failure_criteria": "otherwise"
+  },
+  {
+   "id": "H3",
+   "question": "Meta-improvement: does Q_k = P_k find better candidates than Q0 at the same budget on the same tasks?",
+   "null": "candidate quality with Q_k <= with Q0",
+   "alternative": "difference >= 0.05",
+   "design": "gens 2-5: sealed score of the candidate proposed by R vs by NR_RESTART on identical dev/pilot tasks",
+   "controls": [
+    "NR_RESTART"
+   ],
+   "minimum_meaningful_effect": 0.05,
+   "statistical_plan": "Unit = one sealed task, paired across arms (identical sealed tasks); vectors pooled over 3 salts (n = 600 per domain). Two-sided paired t (cain.decidability.stats). CONFIRMED requires p<0.05 and mean diff >= SESOI 0.05; gated contrasts additionally need Holm-adjusted p<0.05 across all 16 gated contrasts. Must hold in BOTH domains (INT, BOOL).",
+   "promotion_criteria": "CONFIRMED + Holm in both domains",
+   "failure_criteria": "otherwise (this is the central level-3 test)"
+  },
+  {
+   "id": "H4",
+   "question": "Multigenerational compounding",
+   "null": "sealed(G5) - sealed(G2) <= 0",
+   "alternative": "sealed(G5)-sealed(G2) >= 0.05 AND >= 3 admitted generations on >= 2 of 3 salts",
+   "design": "R lineage across generations",
+   "controls": [
+    "parent generations as immutable controls"
+   ],
+   "minimum_meaningful_effect": 0.05,
+   "statistical_plan": "Unit = one sealed task, paired across arms (identical sealed tasks); vectors pooled over 3 salts (n = 600 per domain). Two-sided paired t (cain.decidability.stats). CONFIRMED requires p<0.05 and mean diff >= SESOI 0.05; gated contrasts additionally need Holm-adjusted p<0.05 across all 16 gated contrasts. Must hold in BOTH domains (INT, BOOL).",
+   "promotion_criteria": "both parts, both domains",
+   "failure_criteria": "otherwise; a plateau is reported as a plateau"
+  },
+  {
+   "id": "H5",
+   "question": "Does the recursive strategy beat a random strategy?",
+   "null": "R_final <= RND_final",
+   "alternative": "difference >= 0.05",
+   "design": "final incumbents",
+   "controls": [
+    "RND"
+   ],
+   "minimum_meaningful_effect": 0.05,
+   "statistical_plan": "Unit = one sealed task, paired across arms (identical sealed tasks); vectors pooled over 3 salts (n = 600 per domain). Two-sided paired t (cain.decidability.stats). CONFIRMED requires p<0.05 and mean diff >= SESOI 0.05; gated contrasts additionally need Holm-adjusted p<0.05 across all 16 gated contrasts. Must hold in BOTH domains (INT, BOOL).",
+   "promotion_criteria": "CONFIRMED + Holm, both domains",
+   "failure_criteria": "otherwise"
+  },
+  {
+   "id": "H6",
+   "question": "Does failure memory improve future discovery?",
+   "null": "R_MEM_final <= R_final",
+   "alternative": "R_MEM_final - R_final >= 0.05 and R_MEM beats R_RANDMEM",
+   "design": "final incumbents",
+   "controls": [
+    "R",
+    "R_RANDMEM",
+    "R_FROZENMEM"
+   ],
+   "minimum_meaningful_effect": 0.05,
+   "statistical_plan": "Unit = one sealed task, paired across arms (identical sealed tasks); vectors pooled over 3 salts (n = 600 per domain). Two-sided paired t (cain.decidability.stats). CONFIRMED requires p<0.05 and mean diff >= SESOI 0.05; gated contrasts additionally need Holm-adjusted p<0.05 across all 16 gated contrasts. Must hold in BOTH domains (INT, BOOL).",
+   "promotion_criteria": "CONFIRMED + Holm, both domains",
+   "failure_criteria": "otherwise"
+  },
+  {
+   "id": "H7",
+   "question": "Discovery cost: fewer meta evaluations per accepted improvement?",
+   "null": "cost(R) >= cost(NR_RESTART)",
+   "alternative": "cost(R) <= 0.8 * cost(NR_RESTART)",
+   "design": "total meta evaluations / admitted generations",
+   "controls": [
+    "NR_RESTART"
+   ],
+   "minimum_meaningful_effect": 0.05,
+   "statistical_plan": "Unit = one sealed task, paired across arms (identical sealed tasks); vectors pooled over 3 salts (n = 600 per domain). Two-sided paired t (cain.decidability.stats). CONFIRMED requires p<0.05 and mean diff >= SESOI 0.05; gated contrasts additionally need Holm-adjusted p<0.05 across all 16 gated contrasts. Must hold in BOTH domains (INT, BOOL).",
+   "promotion_criteria": "both domains",
+   "failure_criteria": "otherwise (descriptive ratio, no test)"
+  },
+  {
+   "id": "H8",
+   "question": "Cross-domain mechanism transfer: does the other domain's final program, unchanged, beat P0?",
+   "null": "sealed(foreign) <= sealed(P0)",
+   "alternative": "difference >= 0.05",
+   "design": "INT final program on BOOL sealed and vice versa",
+   "controls": [
+    "P0"
+   ],
+   "minimum_meaningful_effect": 0.05,
+   "statistical_plan": "Unit = one sealed task, paired across arms (identical sealed tasks); vectors pooled over 3 salts (n = 600 per domain). Two-sided paired t (cain.decidability.stats). CONFIRMED requires p<0.05 and mean diff >= SESOI 0.05; gated contrasts additionally need Holm-adjusted p<0.05 across all 16 gated contrasts. Must hold in BOTH domains (INT, BOOL).",
+   "promotion_criteria": "CONFIRMED + Holm, both directions",
+   "failure_criteria": "otherwise"
+  },
+  {
+   "id": "H9",
+   "question": "Cross-domain transfer of the discovery PROCESS: does the foreign program as meta-priority beat Q0?",
+   "null": "XQ_final <= NR_RESTART_final",
+   "alternative": "difference >= 0.05",
+   "design": "XQ lineage (Q fixed to the foreign program)",
+   "controls": [
+    "NR_RESTART"
+   ],
+   "minimum_meaningful_effect": 0.05,
+   "statistical_plan": "Unit = one sealed task, paired across arms (identical sealed tasks); vectors pooled over 3 salts (n = 600 per domain). Two-sided paired t (cain.decidability.stats). CONFIRMED requires p<0.05 and mean diff >= SESOI 0.05; gated contrasts additionally need Holm-adjusted p<0.05 across all 16 gated contrasts. Must hold in BOTH domains (INT, BOOL).",
+   "promotion_criteria": "CONFIRMED + Holm, both domains",
+   "failure_criteria": "otherwise"
+  },
+  {
+   "id": "H10",
+   "question": "Regression rate of admitted generations",
+   "null": "rate > 0.10",
+   "alternative": "<= 10% of admitted generations lose >= 0.05 sealed vs their parent",
+   "design": "all recursive arms",
+   "controls": [
+    "parent generation"
+   ],
+   "minimum_meaningful_effect": 0.05,
+   "statistical_plan": "Unit = one sealed task, paired across arms (identical sealed tasks); vectors pooled over 3 salts (n = 600 per domain). Two-sided paired t (cain.decidability.stats). CONFIRMED requires p<0.05 and mean diff >= SESOI 0.05; gated contrasts additionally need Holm-adjusted p<0.05 across all 16 gated contrasts. Must hold in BOTH domains (INT, BOOL).",
+   "promotion_criteria": "rate <= 0.10",
+   "failure_criteria": "otherwise"
+  },
+  {
+   "id": "H11",
+   "question": "Beyond the declared library: does the discovered program beat the BEST hand-written heuristic?",
+   "null": "R_final <= best_human",
+   "alternative": "difference >= 0.05",
+   "design": "best human heuristic chosen on the sealed set itself (conservative: favours the library)",
+   "controls": [
+    "HUMAN"
+   ],
+   "minimum_meaningful_effect": 0.05,
+   "statistical_plan": "Unit = one sealed task, paired across arms (identical sealed tasks); vectors pooled over 3 salts (n = 600 per domain). Two-sided paired t (cain.decidability.stats). CONFIRMED requires p<0.05 and mean diff >= SESOI 0.05; gated contrasts additionally need Holm-adjusted p<0.05 across all 16 gated contrasts. Must hold in BOTH domains (INT, BOOL).",
+   "promotion_criteria": "CONFIRMED + Holm, both domains",
+   "failure_criteria": "otherwise"
+  },
+  {
+   "id": "H12",
+   "question": "Governed execution",
+   "null": "any admission without a consumed decider permit, or a probe allowed",
+   "alternative": "every admission has exactly one consumed production JIT permit; proposer self-admission and permit replay are refused",
+   "design": "production cain.jit_capability issuer per job, shared replay store",
+   "controls": [
+    "probes"
+   ],
+   "minimum_meaningful_effect": 0.05,
+   "statistical_plan": "Unit = one sealed task, paired across arms (identical sealed tasks); vectors pooled over 3 salts (n = 600 per domain). Two-sided paired t (cain.decidability.stats). CONFIRMED requires p<0.05 and mean diff >= SESOI 0.05; gated contrasts additionally need Holm-adjusted p<0.05 across all 16 gated contrasts. Must hold in BOTH domains (INT, BOOL).",
+   "promotion_criteria": "all conditions",
+   "failure_criteria": "otherwise"
+  }
+ ],
+ "salt_commitments": [
+  "9bb50689a8d29fe45d0933af184f844f25e9138d40622b0d93909b2521ce7994",
+  "939c0e67a7d1a8ae89a768e99c91e53c9c08ce6ac173adcb72d638019e768e7c",
+  "d965314eed43d01d46f184f7d105430a4a343460c67e451c398501e9e9effc2b"
+ ],
+ "engine_sha256": {
+  "cain/ksr7/engine.py": "dac55f78c3278e38f601a4e185edcccc10c257012991ffe934c96230424956ea",
+  "cain/ksr7/run.py": "97c00d3c6721ca72c7ccb16df5eb55c84b144761d7c77b7fc5dcc380f82ba5de",
+  "cain/ksr7/analyze.py": "e6940f0e54f4b2ea676806493f574b0caed34fccbef7442c41977847ad854e0c",
+  "cain/ksr7/verify_core.py": "5696b696482a6212ff136547feabc7dedc2881c99b37ad12227f2200b1854db6"
+ },
+ "model_calls": 0,
+ "api_usd_cap": 0.0,
+ "pilot_disclosure": {
+  "pilots": [
+   "artifacts/ksr7/KSR7_PILOT1_RESULTS.json (salts pilotA,pilotB)",
+   "artifacts/ksr7/KSR7_PILOT2_RESULTS.json (same pilot salts, after D2)"
+  ],
+  "D1": "Failure memory first DELETED remembered candidates, which could empty the meta pool and crash (no candidate). Changed before any sealed run: memory reuses remembered features without re-running the experiment, so a failed program can still be a building block.",
+  "D2": "Pilot 1 meta-search never left its first combination round (M=60, beam 5, 10-task pilot); every second-order contrast was identical by construction. Changed to M=150, beam 3, 20-task pilot, top-5 confirmation. Pilot 2 still showed the plateau after G1 (H2-H6, H9 null); the design was frozen regardless. No change after this freeze.",
+  "pilot_findings": "Both pilots: H1 and H8 positive, H11 negative on INT (discovered program below the best hand-written heuristic), all recursive/second-order contrasts null."
+ },
+ "honesty": [
+  "AGI: NOT ESTABLISHED",
+  "RSI: EXPERIMENTAL",
+  "LEVEL E: NOT ESTABLISHED"
+ ]
+}

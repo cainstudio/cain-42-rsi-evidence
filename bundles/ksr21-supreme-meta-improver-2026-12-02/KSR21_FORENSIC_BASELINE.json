@@ -1,0 +1,55 @@
+{
+  "schema": "cain42.ksr21.forensic-baseline.v1",
+  "checked_at": "2026-12-02T11:22:07Z",
+  "ksr20": {
+    "implementation": "cain/ksr20/{engine,run,evaluate,stats,api,model_genome}.py present",
+    "artifacts": "artifacts/ksr20 holds the pre-seal pilot; the confirmatory bundle is sealed at clawx-site/evidence/ksr20-governed-rsi-2026-12-02/",
+    "status": "SEALED OMEGA-000001636 ALLOWED (verdict DIAGNOSIS_IMPROVER_SUPPORTED_META_SELECTION_NOT)",
+    "sealed_headline": {
+      "diagnosis_vs_frozen_train": 0.199219,
+      "diagnosis_vs_frozen_transfer": 0.118055,
+      "diagnosis_vs_compute_matched": 0.116537,
+      "diagnosis_vs_2x_compute": 0.019097,
+      "meta_vs_diagnosis": -0.087023,
+      "recursive_vs_once": -0.007595,
+      "memory_causal_vs_shuffled": 0.000217,
+      "cost_ratio_F_over_E": 0.2573,
+      "n_worlds": 96,
+      "model_calls_confirmatory": 0,
+      "api_spent_usd": 0.0
+    },
+    "finding": "KSR-20 is sealed and its own result is narrower than 'recursive improvement': a failure-diagnosis improver beats the frozen improver and compute-matched controls, while the genome meta-step loses to that diagnosis improver (-0.0870) and applying it every generation does not beat applying it once (-0.0076). KSR-21 inherits that sealed negative and targets the improvement procedure itself rather than genome selection.",
+    "reconciliation": "The pilot under artifacts/ksr20 (3 salts x 24 worlds) predicted the same direction and is superseded by the 96-world sealed record; this document cites the sealed numbers."
+  },
+  "ksr19": {
+    "implementation": "cain/ksr19/ present; artifacts/ksr19 has preregistration, generation ledger, intervention results and a 16/16 adversarial report",
+    "status": "ANALYSIS / UNSEALED",
+    "finding": "Narrows KSR-18's H2/H3: ridge fitting alone reproduces the 47/1 win over raw random, and at equal candidate count the engine still wins 36/12 (p=3.6e-4). The KSR-18 sealed record is unchanged."
+  },
+  "ksr18": {
+    "status": "SEALED OMEGA-000001628 ALLOWED",
+    "finding": "48 model-authored held-out tasks; 45W/3L vs linear, 47W/1L vs random AST, 47W/1L vs 2x random; 7/7 Holm; $0.125766 API."
+  },
+  "inherited_claims": [
+    {
+      "claim": "KSR-18 generalises to an external task bank",
+      "source": "OMEGA-000001628",
+      "status": "SEALED, reconciled"
+    },
+    {
+      "claim": "KSR-19 narrows the KSR-18 mechanism claim",
+      "source": "artifacts/ksr19",
+      "status": "UNSEALED, preserved"
+    },
+    {
+      "claim": "KSR-20 diagnosis improver beats frozen/compute-matched; meta-selection does not",
+      "source": "OMEGA-000001636",
+      "status": "SEALED, reconciled"
+    },
+    {
+      "claim": "KSR-20 demonstrates recursive superiority",
+      "source": "OMEGA-000001636",
+      "status": "NOT SUPPORTED by its own sealed record (recursive_vs_once -0.0076)"
+    }
+  ]
+}

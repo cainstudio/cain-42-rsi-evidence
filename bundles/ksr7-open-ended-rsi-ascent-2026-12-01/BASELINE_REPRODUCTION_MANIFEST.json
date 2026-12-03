@@ -1,0 +1,37 @@
+{
+ "schema": "cain42.ksr7.baseline-reproduction-manifest.v1",
+ "inputs": {
+  "freeze": "KSR7_FREEZE.json",
+  "hypotheses": "KSR7_HYPOTHESES.json",
+  "engine_sha256": {
+   "cain/ksr7/engine.py": "dac55f78c3278e38f601a4e185edcccc10c257012991ffe934c96230424956ea",
+   "cain/ksr7/run.py": "97c00d3c6721ca72c7ccb16df5eb55c84b144761d7c77b7fc5dcc380f82ba5de",
+   "cain/ksr7/analyze.py": "e6940f0e54f4b2ea676806493f574b0caed34fccbef7442c41977847ad854e0c",
+   "cain/ksr7/verify_core.py": "5696b696482a6212ff136547feabc7dedc2881c99b37ad12227f2200b1854db6"
+  },
+  "salt_commitments": [
+   "9bb50689a8d29fe45d0933af184f844f25e9138d40622b0d93909b2521ce7994",
+   "939c0e67a7d1a8ae89a768e99c91e53c9c08ce6ac173adcb72d638019e768e7c",
+   "d965314eed43d01d46f184f7d105430a4a343460c67e451c398501e9e9effc2b"
+  ],
+  "sealed_rows": "KSR7_SEALED_RESULTS.json",
+  "analysis": "KSR7_STATISTICAL_AUDIT.json"
+ },
+ "commands": [
+  "python3 KSR7_OFFLINE_VERIFIER/verify_ksr7_offline.py .",
+  "python3 KSR7_OFFLINE_VERIFIER/verify_ksr7_offline.py . --tamper"
+ ],
+ "expected": {
+  "verifier": "all checks pass",
+  "tamper": "all mutations rejected",
+  "headline": "H1 both domains, H8 both domains, H3/H4/H7/H11 not supported"
+ },
+ "environment": {
+  "python": "3.11+",
+  "third_party": "none for the verifier; cryptography for the signature check if installed",
+  "network": "none",
+  "model_calls": 0
+ },
+ "engine_source_status": "WITHHELD from the public bundle under the IP rule; a named external reviewer receives the engine under an agreement. The public verifier is record-level and re-derives every reported number from the sealed rows.",
+ "external_reproduction": "EXTERNAL_REPRODUCTION_PENDING"
+}

@@ -1,0 +1,144 @@
+{
+ "schema": "cain42.e183.run_ledger.v1",
+ "evolution": "E183",
+ "label": "EXPLORATORY",
+ "confirmatory": false,
+ "generated_at": "2026-11-24T16:00:34Z",
+ "design_iterations": [
+  {
+   "id": "D0",
+   "domain": "random primitive-string sequences",
+   "dev_tasks": 10,
+   "sealed_tasks": 12,
+   "curve": [
+    0.25,
+    0.333333,
+    0.333333,
+    0.333333,
+    0.333333
+   ],
+   "status": "abandoned design iteration; macro vocabulary too sparse; not a run of the final engine"
+  },
+  {
+   "id": "D1",
+   "domain": "four-concept compositional domain",
+   "dev_tasks": 28,
+   "sealed_tasks": "12 then 24",
+   "status": "final engine; exploratory"
+  }
+ ],
+ "runs": [
+  {
+   "id": "A",
+   "sealed_tasks": 12,
+   "seeds": "500-502 per concept count",
+   "curve": [
+    0.416667,
+    0.5,
+    0.666667,
+    0.666667,
+    0.666667
+   ],
+   "per_step": [
+    {
+     "child_only": 1,
+     "parent_only": 0,
+     "n": 1,
+     "p_one_sided": 0.5,
+     "step": "G1 vs G0"
+    },
+    {
+     "child_only": 2,
+     "parent_only": 0,
+     "n": 2,
+     "p_one_sided": 0.25,
+     "step": "G2 vs G1"
+    },
+    {
+     "child_only": 0,
+     "parent_only": 0,
+     "n": 0,
+     "p_one_sided": 1.0,
+     "step": "G3 vs G2"
+    },
+    {
+     "child_only": 0,
+     "parent_only": 0,
+     "n": 0,
+     "p_one_sided": 1.0,
+     "step": "G4 vs G3"
+    }
+   ],
+   "cumulative_g2_vs_g0": {
+    "child_only": 3,
+    "parent_only": 0,
+    "n": 3,
+    "p_one_sided": 0.125
+   },
+   "status": "EXPLORATORY"
+  },
+  {
+   "id": "B",
+   "sealed_tasks": 24,
+   "seeds": "500-505 per concept count",
+   "curve": [
+    0.333333,
+    0.416667,
+    0.541667,
+    0.541667,
+    0.541667
+   ],
+   "per_step": [
+    {
+     "child_only": 2,
+     "parent_only": 0,
+     "n": 2,
+     "p_one_sided": 0.25,
+     "step": "G1 vs G0"
+    },
+    {
+     "child_only": 3,
+     "parent_only": 0,
+     "n": 3,
+     "p_one_sided": 0.125,
+     "step": "G2 vs G1"
+    },
+    {
+     "child_only": 0,
+     "parent_only": 0,
+     "n": 0,
+     "p_one_sided": 1.0,
+     "step": "G3 vs G2"
+    },
+    {
+     "child_only": 0,
+     "parent_only": 0,
+     "n": 0,
+     "p_one_sided": 1.0,
+     "step": "G4 vs G3"
+    }
+   ],
+   "cumulative_g2_vs_g0": {
+    "child_only": 5,
+    "parent_only": 0,
+    "n": 5,
+    "p_one_sided": 0.03125
+   },
+   "status": "EXPLORATORY"
+  }
+ ],
+ "what_changed_between_A_and_B": {
+  "sealed_tasks": "12 -> 24",
+  "seeds": "500-502 -> 500-505 per concept count",
+  "code": "only the C04 task-count check/detail; domain, concepts, solver, budget and promotion rule unchanged",
+  "reason": "increase power for the sealed comparison",
+  "effect": "the curves differ because the denominator and the included tasks changed; Run B was run after seeing Run A, so it is not confirmatory"
+ },
+ "freeze_order": {
+  "results_at": "2026-11-24T15:51:24Z",
+  "freeze_at": "2026-11-24T15:53:09Z",
+  "conclusion": "the freeze came after the results; E183 is exploratory, not confirmatory"
+ },
+ "confirmatory_test": "E184: new preregistration, fresh salts committed by hash before the run, 3 independent replications, 48 sealed tasks each (144 total), per-step McNemar",
+ "e183_confirmatory_prereg_status": "SUPERSEDED \u2014 the 15:56Z E183-C preregistration was not run; the confirmatory study moved to E184 per the coordination rule (E180-E182 belong to another session)."
+}

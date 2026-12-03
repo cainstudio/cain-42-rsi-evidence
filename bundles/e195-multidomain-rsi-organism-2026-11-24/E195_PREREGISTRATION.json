@@ -1,0 +1,70 @@
+{
+  "design": {
+    "budget_per_task": 60,
+    "controls": [
+      "CTRL_G0_FROZEN (B=60)",
+      "CTRL_G0_5X_COMPUTE (B=300)",
+      "CTRL_E180_G4 (published E180 Track B G4 genome, B=60)",
+      "CTRL_E160_STRONG (hand-crafted E160 isotropic UCB baseline, B=60)",
+      "CTRL_RANDOM_NO_SELECT (unselected random genome from same 14D E195 space, B=60)"
+    ],
+    "dev_only_promotion": true,
+    "domains": [
+      "inventory",
+      "scheduling",
+      "control",
+      "filtering",
+      "packing",
+      "realdata"
+    ],
+    "generations": 4,
+    "lodo_transfer": "Evolve strictly on 5 simulation domains (zero realdata seen), evaluate zero-shot on sealed realdata tasks.",
+    "realdata_sources": [
+      "sklearn.datasets.load_breast_cancer",
+      "sklearn.datasets.load_wine",
+      "sklearn.datasets.load_digits"
+    ],
+    "salts": [
+      "main",
+      "rep"
+    ],
+    "sealed_data_leakage_forbidden": true,
+    "sealed_tasks_per_domain_per_salt": 20,
+    "sealed_tasks_per_salt": 120,
+    "total_sealed_tasks_across_salts": 240
+  },
+  "disclosures": [
+    "Bounded 14D researcher architecture space designed by FIRME AI CORPORATION; not open-ended code synthesis or AGI.",
+    "Five simulation domains + one real-data domain built on bundled scikit-learn datasets (breast_cancer, wine, digits); single host; $0 API spend; no external reviewer.",
+    "Engine source code is kept private under the CAIN-42 IP rule; this preregistration commits to its SHA-256 before execution."
+  ],
+  "engine_sha256": "4a3ae7e6b3dbb16a66680a3dcac26a35871d4109ddc73ae9cec6273b0ce66bf9",
+  "evolution": "E195",
+  "frozen_at": "2026-11-24T17:11:42Z",
+  "hypotheses": {
+    "H1_multidomain_rsi_gain": "G4 > G0 on 120 sealed 6-domain tasks (mean_diff > 0, 95% CI > 0, Holm p < 0.05) AND positive trend slope (p < 0.05) with >= 2 promoted generations.",
+    "H2_beats_5x_compute_and_fixes_e180": "Equal-budget G4 (B=60) > 5x-compute frozen G0 (B=300) AND G4 > E180 Track B G4 (CI > 0, Holm p < 0.05).",
+    "H3_beats_matched_controls": "G4 > unselected random 14D genome (CI > 0, Holm p < 0.05); also report paired comparison vs hand-crafted E160 strong baseline transparently.",
+    "H4_lodo_zeroshot_realdata": "LODO organism evolved with ZERO realdata exposure beats frozen G0 zero-shot on sealed real sklearn datasets (mean_diff > 0, Holm p < 0.05).",
+    "H5_fresh_salt_replication": "H1, H2, and H3 all replicate independently on the committed fresh salt (rep).",
+    "H6_omega_governance_and_containment": "100% of evolution fits and promotions sealed via OmegaAuthority + single-use SealedResource, and 4/4 adversarial containment drills blocked on BOTH salts."
+  },
+  "identity": "CAIN-42 is an AGI\u2013RSI research organism.",
+  "organization": "FIRME AI CORPORATION",
+  "question": "Does CAIN-42's strengthened multi-domain research organism (exact GP/Ridge-RBF posterior surrogate, correlation-gated cross-domain prior, bounded CRN racing, and autonomous dev-only multi-generation RSI under single-use OMEGA SEAL governance) fix E180 Track B's -0.1754 multi-domain regression, beat 5x-compute frozen baseline and matched controls across 6 heterogeneous domains (including real sklearn datasets), transfer zero-shot to an unseen real-data domain, and replicate on an independent committed fresh salt?",
+  "salt_commitments_sha256": {
+    "main": "388fdf9cb55a44d576c3ea1a02eb533119f75cca2660a68e60090931f934b75f",
+    "rep": "fa41a5cfb2479e6a06907affc2e91f29bae0a6afb0042cc623c9c6aed77d91a9"
+  },
+  "schema": "cain42.e195.preregistration.v1",
+  "statistical_plan": {
+    "alpha": 0.05,
+    "multiplicity": "Holm-Bonferroni across confirmatory family H1..H4 per salt; both main and fresh-salt rep must pass.",
+    "primary_test": "Paired one-sided t-test and Wilcoxon signed-rank across sealed tasks (two-sided 95% t-interval)"
+  },
+  "status": {
+    "AGI": "NOT ESTABLISHED",
+    "RSI": "EXPERIMENTAL"
+  },
+  "verdict_rule": "MULTIDOMAIN_RSI_SUPPORTED iff H1, H2, H3, H5, and H6 ALL pass on BOTH salts (H4 reported as strict cross-domain transfer result)."
+}

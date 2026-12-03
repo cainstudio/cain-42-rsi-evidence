@@ -1,0 +1,29 @@
+{
+ "schema": "cain42.supply.deviations.v1",
+ "deviations": [
+  {
+   "id": "D0",
+   "phase": "design",
+   "kind": "PILOT_SELECTION",
+   "text": "Budget (5 per agent per generation), the 70% unreachable rate, the 30% quota and the value gate were chosen on a pilot with two non-sealed salts. The pilot report was overwritten when the sealed run reused the working directory, so no pilot measurement is claimed (CSG_PILOT.json records this). The sealed run uses two fresh committed salts."
+  },
+  {
+   "id": "D1",
+   "phase": "pre-freeze",
+   "kind": "DESIGN_FIX",
+   "text": "The first tie-break preferred the longest task, so the colony spent experiments on six-step pairs before covering the two-step bootstrap; ORACLE reached only 13/24. The tie-break now prefers the cheapest new knowledge (pairs, then blocks), which is the policy the study claims. No sealed salt existed."
+  },
+  {
+   "id": "D2",
+   "phase": "pre-freeze",
+   "kind": "ENGINE_FIX",
+   "text": "The insider's false solve was applied after generation 0, by which time the true blocks could already be admitted, so it was silently skipped. It is now applied before any experiment, so the captured shard's six forged solves are actually presented to the admission rule."
+  },
+  {
+   "id": "D3",
+   "phase": "pre-freeze",
+   "kind": "ENGINE_FIX",
+   "text": "The run did not pass the arm's verified flag, so the UNVERIFIED arm rejected its own forgeries; the call now passes it. No measurement existed under the faulty wiring."
+  }
+ ]
+}

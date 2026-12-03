@@ -1,0 +1,50 @@
+{
+ "schema": "cain42.depth.prereg.v1",
+ "study": "DEPTH-1",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "created_at": "2026-12-01T01:36:16Z",
+ "question": "Does an added level in a nested evaluation hierarchy add measurable value under a fixed total row budget, and where does it stop?",
+ "design": {
+  "candidates": 40,
+  "rows": 256,
+  "decoys": "2-16 flipped rows from the truth",
+  "budget_T": 4000,
+  "depths": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   10,
+   12,
+   16,
+   20,
+   24,
+   32
+  ],
+  "split": "uniform T/d per stage; survivors halve; final stage keeps 1",
+  "worlds_per_salt": 64,
+  "salts": [
+   "primary",
+   "replication"
+  ]
+ },
+ "hypotheses": {
+  "H1_a_deeper_level_helps": "best depth > 1 beats depth 1 by >= 0.02 on both salts",
+  "H2_interior_optimum": "the best depth is strictly between 1 and 32 on both salts",
+  "H3_next_level_lower": "the next deeper level is lower than the best on both salts",
+  "H4_depth_transfers": "the other salt's best depth still beats depth 1 by >= 0.02",
+  "H5_budget_respected": "no world exceeds T",
+  "H6_collapse_at_depth": "depth 32 is no better than depth 1"
+ },
+ "sesoi": 0.02,
+ "salt_commitment": "19daa6a687b9de05de9297cc26f91ac181b6ea2029c9b95459ef83b1af92de11",
+ "pilot_disclosure": "one pilot on two non-sealed salts showed the curve peaks at 4-5 with a +0.0066 gain; the SESOI 0.02 and every gate were fixed BEFORE the pilot and are not changed; the pilot is what told us the effect is small.",
+ "limits": [
+  "one constructed selection task; depth is a screening-stage count, not a stack of self-modifying improvers",
+  "uniform budget split; other schedules untested",
+  "two salts on one host; no external reviewer; 0 model calls"
+ ]
+}

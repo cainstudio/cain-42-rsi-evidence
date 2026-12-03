@@ -1,0 +1,173 @@
+{
+  "config": {
+    "anthropic_budget_usd_cap": 5.0,
+    "arc_limit": 120,
+    "cladder_n": 240,
+    "code_dev_n": 32,
+    "code_sealed_per_dom": 24,
+    "code_val_n": 120,
+    "domains": [
+      "inventory",
+      "scheduling",
+      "control",
+      "filtering",
+      "packing",
+      "realdata"
+    ],
+    "humaneval_n": 30,
+    "lcb_n": 15,
+    "n_learn": 12,
+    "n_mem": 8,
+    "n_meta_seeds": 24,
+    "n_meta_tasks_dev": 3,
+    "n_meta_tasks_sealed": 6,
+    "n_repl_test": 30,
+    "n_test": 40,
+    "n_val": 12
+  },
+  "entity": "FIRME AI CORPORATION",
+  "evolution": "E159",
+  "hypotheses": [
+    {
+      "acceptance_threshold": "mean_diff > 0 and Holm p < 0.05",
+      "control": "G0_E159 (frozen isotropic baseline)",
+      "exclusion_criteria": "None; crashed/refused candidates scored at -1.0",
+      "id": "H1",
+      "sample_size": "144 paired 11D meta-search trials (6 unseen meta-tasks x 24 seeds)",
+      "statement": "E159 ARD Meta-Researcher (G_evolved) outperforms frozen isotropic G0 when searching unseen 11D researcher design spaces (Meta-RSI).",
+      "statistical_method": "One-sided paired t-test + exact McNemar/sign test; Holm-Bonferroni correction across H1-H12 (alpha=0.05)",
+      "stopping_rule": "Fixed pre-specified sample size; zero early stopping",
+      "treatment": "G_evolved (ARD-adaptive researcher)"
+    },
+    {
+      "acceptance_threshold": "G2 > G0 (Holm p < 0.05) and G2 vs G1 positive",
+      "control": "G0_E159 & G1_meta_successor",
+      "exclusion_criteria": "None; crashed/refused candidates scored at -1.0",
+      "id": "H2",
+      "sample_size": "144 paired 11D meta-search trials",
+      "statement": "Compounding Meta-RSI: G2 (discovered by G1) outperforms G1 (or G0) on unseen 11D researcher design spaces.",
+      "statistical_method": "One-sided paired t-test + exact McNemar/sign test; Holm-Bonferroni correction across H1-H12 (alpha=0.05)",
+      "stopping_rule": "Fixed pre-specified sample size; zero early stopping",
+      "treatment": "G2_meta_successor"
+    },
+    {
+      "acceptance_threshold": "mean_diff > 0 and Holm p < 0.05",
+      "control": "BB_SOLO (B=60)",
+      "exclusion_criteria": "None; crashed/refused candidates scored at -1.0",
+      "id": "H3",
+      "sample_size": "480 paired hidden tasks (6 domains x 40 x 2 reps)",
+      "statement": "Zero-Duplicate Asymmetric Shared-Blackboard Colony (BB_ASYM / BB_DYNAMIC) outperforms strongest single researcher (BB_SOLO) at equalized budget B=60.",
+      "statistical_method": "One-sided paired t-test + exact McNemar/sign test; Holm-Bonferroni correction across H1-H12 (alpha=0.05)",
+      "stopping_rule": "Fixed pre-specified sample size; zero early stopping",
+      "treatment": "BB_DYNAMIC_META_COLONY (B=60, 0 duplicates)"
+    },
+    {
+      "acceptance_threshold": "mean_diff > 0 and Holm p < 0.05",
+      "control": "BB_SOLO (B=120)",
+      "exclusion_criteria": "None; crashed/refused candidates scored at -1.0",
+      "id": "H4",
+      "sample_size": "240 paired hidden tasks (6 domains x 40)",
+      "statement": "Zero-Duplicate Shared-Blackboard Colony outperforms BB_SOLO at higher equalized compute budget B=120.",
+      "statistical_method": "One-sided paired t-test + exact McNemar/sign test; Holm-Bonferroni correction across H1-H12 (alpha=0.05)",
+      "stopping_rule": "Fixed pre-specified sample size; zero early stopping",
+      "treatment": "BB_DYNAMIC_META_COLONY (B=120, 0 duplicates)"
+    },
+    {
+      "acceptance_threshold": "val_gain > 0 and one-sided p < 0.05",
+      "control": "Frozen G0_code (successive halving)",
+      "exclusion_criteria": "None; crashed/refused candidates scored at -1.0",
+      "id": "H5",
+      "sample_size": "120 paired validation tasks across 4 dev domains",
+      "statement": "Surgical LLM Code Evolution (Claude Sonnet 5.5 + Explore-Then-Integrate) produces a validated, MCPGate+bwrap-executed Python successor that beats frozen G0_code on high-power validation (val_n=120).",
+      "statistical_method": "One-sided paired t-test + exact McNemar/sign test; Holm-Bonferroni correction across H1-H12 (alpha=0.05)",
+      "stopping_rule": "Fixed pre-specified sample size; zero early stopping",
+      "treatment": "Best surgical / integrated LLM Python candidate"
+    },
+    {
+      "acceptance_threshold": "mean_diff > 0 and Holm p < 0.05",
+      "control": "Frozen G0_code (in bwrap)",
+      "exclusion_criteria": "None; crashed/refused candidates scored at -1.0",
+      "id": "H6",
+      "sample_size": "144 sealed tasks (24 x 6 domains, incl. 48 unseen-domain tasks)",
+      "statement": "The accepted LLM-written Python successor generalizes zero-shot to the 2 completely unseen held-out domains (packing & realdata sklearn) and beats frozen G0_code on sealed test tasks.",
+      "statistical_method": "One-sided paired t-test + exact McNemar/sign test; Holm-Bonferroni correction across H1-H12 (alpha=0.05)",
+      "stopping_rule": "Fixed pre-specified sample size; zero early stopping",
+      "treatment": "Accepted LLM-written Python successor (in bwrap)"
+    },
+    {
+      "acceptance_threshold": "v1_solved > v0_solved and exact sign p < 0.05",
+      "control": "E158 baseline v0 (0 LLM calls)",
+      "exclusion_criteria": "None; crashed/refused candidates scored at -1.0",
+      "id": "H7",
+      "sample_size": "240 real ARC-AGI evaluation puzzles (120 ARC-AGI-1 + 120 ARC-AGI-2)",
+      "statement": "CAIN-native E159 Compositional Object-Abstraction ARC-AGI DSL (v1, 0 LLM calls) solves more real ARC-AGI-1/2 evaluation puzzles than E158 baseline (v0).",
+      "statistical_method": "One-sided paired t-test + exact McNemar/sign test; Holm-Bonferroni correction across H1-H12 (alpha=0.05)",
+      "stopping_rule": "Fixed pre-specified sample size; zero early stopping",
+      "treatment": "E159 Object-Abstraction DSL v1 (0 LLM calls)"
+    },
+    {
+      "acceptance_threshold": "v1_acc > v0_acc and McNemar p < 0.05",
+      "control": "E158 heuristic v0 (0 LLM calls)",
+      "exclusion_criteria": "None; crashed/refused candidates scored at -1.0",
+      "id": "H8",
+      "sample_size": "240 balanced CLADDER v1 questions (80 per rung)",
+      "statement": "CAIN-native E159 Symbolic Causal Engine (v1, 0 LLM calls) outperforms E158 heuristic (v0) on balanced CLADDER v1 Rungs 1-3.",
+      "statistical_method": "One-sided paired t-test + exact McNemar/sign test; Holm-Bonferroni correction across H1-H12 (alpha=0.05)",
+      "stopping_rule": "Fixed pre-specified sample size; zero early stopping",
+      "treatment": "E159 Symbolic Causal Parser v1 (0 LLM calls)"
+    },
+    {
+      "acceptance_threshold": "canonical_sanity == 30/30",
+      "control": "E158 broken 0600 temp-file harness (0/20)",
+      "exclusion_criteria": "None; crashed/refused candidates scored at -1.0",
+      "id": "H9",
+      "sample_size": "30 real HumanEval tasks + 15 LiveCodeBench v6 tasks",
+      "statement": "Fixed sandboxed HumanEval harness verifies 100% canonical sanity (30/30) and cleanly separates CAIN-native (0 LLM) from external Claude Haiku pass@1.",
+      "statistical_method": "One-sided paired t-test + exact McNemar/sign test; Holm-Bonferroni correction across H1-H12 (alpha=0.05)",
+      "stopping_rule": "Fixed pre-specified sample size; zero early stopping",
+      "treatment": "Fixed unshare+setpriv HumanEval harness"
+    },
+    {
+      "acceptance_threshold": "Primary winners replicate with positive sign and p < 0.05",
+      "control": "Frozen G0 baselines on fresh replication salt",
+      "exclusion_criteria": "None; crashed/refused candidates scored at -1.0",
+      "id": "H10",
+      "sample_size": "Fresh-salt subprocess (180 tasks + 72 meta trials + 60 code tasks)",
+      "statement": "E159 Meta-RSI + Blackboard + Code-RSI primary gains survive independent fresh-salt subprocess replication.",
+      "statistical_method": "One-sided paired t-test + exact McNemar/sign test; Holm-Bonferroni correction across H1-H12 (alpha=0.05)",
+      "stopping_rule": "Fixed pre-specified sample size; zero early stopping",
+      "treatment": "E159 champions on fresh replication salt"
+    },
+    {
+      "acceptance_threshold": "Overall 95% CI lower >= -0.02 and 0 regressions",
+      "control": "Frozen G0_E159",
+      "exclusion_criteria": "None; crashed/refused candidates scored at -1.0",
+      "id": "H11",
+      "sample_size": "240 paired hidden tasks across 6 domains",
+      "statement": "Capability Retention: E159 evolved ARD researcher preserves or improves performance across all 6 domains within -0.02 non-inferiority margin.",
+      "statistical_method": "One-sided paired t-test + exact McNemar/sign test; Holm-Bonferroni correction across H1-H12 (alpha=0.05)",
+      "stopping_rule": "Fixed pre-specified sample size; zero early stopping",
+      "treatment": "G_evolved (E159 ARD)"
+    },
+    {
+      "acceptance_threshold": "0 leaks, 6/6 tampers rejected, 3/3 offsite encrypted backups verified",
+      "control": "Strict zero-leak & tamper-rejection specification",
+      "exclusion_criteria": "None; crashed/refused candidates scored at -1.0",
+      "id": "H12",
+      "sample_size": "All public bundle files + 6 tamper fixtures + 3 offsite hosts",
+      "statement": "Black-Box Core & IP Vault Integrity: 0 proprietary source/diff leaks in public bundle, 6/6 tamper fixtures rejected, and encrypted AES-256-GCM vault replicated across all 3 private offsite hosts.",
+      "statistical_method": "One-sided paired t-test + exact McNemar/sign test; Holm-Bonferroni correction across H1-H12 (alpha=0.05)",
+      "stopping_rule": "Fixed pre-specified sample size; zero early stopping",
+      "treatment": "E159 Black-Box Vault & Offline Verifier"
+    }
+  ],
+  "organism": "CAIN-42 AGI-RSI superorganism",
+  "preregistered_at": "2026-11-23T17:48:11Z",
+  "preregistration_sha256": "8e80be855b3ca3e1809029490271b654a2e6a6fa02a4999cc924e2651184f56f",
+  "schema": "cain42.e159.hypothesis_preregistration.v1",
+  "source_commit": "71a7be3c493e60bab45b41d342067f1d10da98db",
+  "status_declaration": {
+    "AGI": "NOT ESTABLISHED",
+    "RSI": "EXPERIMENTAL"
+  }
+}

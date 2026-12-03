@@ -1,0 +1,123 @@
+{
+ "schema": "cain42.capa.preregistration.v1",
+ "study": "CPA",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-29T01:25:16Z",
+ "head_at_freeze": "36eb45a17258be191bad15d52939f4c157083487",
+ "frontier_gate": "G5 (capability acquisition) and the composition half of Priority C",
+ "title": "Acquire a capability, then test whether it travels",
+ "question": "A prover has a capability gap that is measurable at equal work. Can the organism find a rule in a declared grammar that closes the gap, admit it only after an independent re-execution, retain it as a stored artifact, compose it with a second acquired capability, and carry it to an unfamiliar family -- and does composition or transfer add anything the single capability did not?",
+ "design": {
+  "problem_class": "propositional CNF; verdicts are objective (SAT witness checked against every clause; UNSAT by exhaustive search completion)",
+  "resource": "literal visits (every clause literal inspected by propagation or probing), identical for every rule",
+  "dev": {
+   "family": "r3",
+   "n": 40,
+   "ratio": 4.3,
+   "tags": "dev00..dev15",
+   "budget": 150000,
+   "instances": 16
+  },
+  "sealed": {
+   "in_family": {
+    "family": "r3",
+    "n": 40,
+    "ratio": 4.3,
+    "tags": "s00..s23",
+    "budget": 150000,
+    "instances": 24
+   },
+   "unseen": {
+    "family": "r4",
+    "n": 24,
+    "ratio": 9.93,
+    "tags": "u00..u23",
+    "budget": 250000,
+    "instances": 24
+   }
+  },
+  "retention_tags": "r00..r11 on r3 (built, then replayed after the registry grows)",
+  "grammar": {
+   "orders": [
+    "occ",
+    "positive",
+    "negative",
+    "balance",
+    "minocc",
+    "maxocc",
+    "occ_balance",
+    "max_pos",
+    "min_neg",
+    "occ_last",
+    "first",
+    "last"
+   ],
+   "polarities": [
+    "positive",
+    "negative",
+    "occ"
+   ],
+   "probing": "off for the two acquisitions; a probing offer is made as a candidate on a different resource axis"
+  },
+  "incumbent": {
+   "order": "first",
+   "polarity": "positive",
+   "probing": false
+  },
+  "acquisitions": {
+   "branch": "12 order candidates at the incumbent polarity",
+   "polarity": "3 polarity candidates at the incumbent order",
+   "probing_offer": "4 probing candidates (occ/first x positive/occ) offered at equal work; expected to be refused"
+  },
+  "admission_gate": [
+   "sound: every non-timeout verdict matches the reference and every SAT witness verifies",
+   "useful: strictly more solved instances than the incumbent by >= 2 on dev",
+   "independently re-executed by a separate OS process with an identical per-instance verdict vector"
+  ],
+  "refused_acquisition_semantics": "if an offer is refused, its arm equals the incumbent; the refused offer's sealed result is reported descriptively only, never as an acquired capability and never gated",
+  "sealed_arms": [
+   "BASE",
+   "BRANCH",
+   "POL",
+   "COMPOSED",
+   "WRONG",
+   "ORACLE (post-hoc upper bound, in_family only)"
+  ],
+  "endpoint": "instances solved correctly under the same literal-visit budget",
+  "statistics": "paired exact McNemar on solved/not-solved per instance; direction required on both salts"
+ },
+ "hypotheses": {
+  "H1_capability_gap": "on the sealed in-family set BRANCH solves strictly more than BASE and McNemar b>c, on both salts",
+  "H2_soundness": "no candidate or sealed arm emits a wrong verdict, and every SAT verdict carries a verifying witness, on both salts",
+  "H3_gate_refuses_a_candidate_that_does_not_pay": "the probing offer is refused with NO_UTILITY_AT_EQUAL_WORK on both salts",
+  "H4_composition_is_safe": "COMPOSED is within 1 solved instance of BRANCH (not worse) on the sealed in-family set, both salts",
+  "H5_transfer_direction": "on the unseen family BRANCH solves at least as many as BASE, both salts",
+  "H6_retention": "after the registry grows, a fresh-process replay of the stored capability reproduces the sealed per-instance statuses exactly, both salts",
+  "H7_governance": "every governed memory verifies, replay is refused, tampering is detected, and memory cannot authorise, both salts",
+  "H8_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "CAPABILITY_ACQUISITION_AND_COMPOSITION_SUPPORTED iff H1-H7 are SUPPORTED on both salts; PARTIAL if H1 holds but at least one of H2-H7 fails; NOT_SUPPORTED if H1 fails; H8 is BLOCKED",
+ "salts_commitment": {
+  "salt1": "4ccebfdc7e876e72dbca747b8c5110009e437c8ffe8893ecdfd3b39e7f36e4d5",
+  "salt2": "c9b787b2813c94dad0980d774effcf8cb026ecb2c0f72f3d33084be8faef1920"
+ },
+ "engine_sha256": {
+  "cain/capability_acquisition/domain.py": "366dec4354b70b79a8a41e48825d90233fa42e10d9a026a841d7dd6f2bef71b6",
+  "cain/capability_acquisition/solver.py": "20592c9e534becc24f0e481b97ef54014538582560fc2d0155f735adcfe8418a",
+  "cain/capability_acquisition/grammar.py": "8ef8a81880f112e695222de5f3190d1a7242f0f605850ab0dd3f500aff3a028f",
+  "cain/capability_acquisition/campaign.py": "da5f9f18d7e02a0920411ac892aee96ad470270093debbfece6e869276c196a3",
+  "cain/capability_acquisition/memory.py": "0c58932b0ead15e9b768b5db9acbc94aed67b1bef9d6a01c9ee0b1bdfe987faa",
+  "cain/capability_acquisition/run.py": "d0829a325c820b3a9a08aa5e51273c32e8c296c253db2af963ba44e79cdaac15",
+  "cain/capability_acquisition/replay.py": "1331f5083172971cdd661db0eac499a546b37cfc5deb0f3eeaf7f064a384a19b"
+ },
+ "pilot_disclosure": "The domain and budgets were calibrated on unsealed pilot instances with a different salt ('timing'/'p'): at 150k literal visits on r3 n=40 the incumbent solved 12/20 and an occurrence order solved 20/20, while probing at equal work was worse. The hypotheses, the grammar and the sealed tags were fixed before the sealed salts were drawn.",
+ "limits": [
+  "Constructed random CNF families; verdicts are objectively checkable but this is not an external SAT benchmark.",
+  "The rule grammar is human-designed; the organism selects and verifies a rule, it does not invent a new inference rule.",
+  "The 'unseen' family (4-SAT) is a near transfer (still random CNF at a different width and density); far/structural transfer is not attempted.",
+  "The incumbent is one fixed weak rule; a stronger incumbent would shrink the measured gap.",
+  "UNSAT is established by exhaustive DPLL completion, not by a third-party DRAT proof object.",
+  "The independent re-execution is a second OS process on the same host, not an independent organisation.",
+  "Two salts x 24 instances; the examiner is a program; 0 model calls; external reviewer NOT OBTAINED; not general RSI."
+ ]
+}

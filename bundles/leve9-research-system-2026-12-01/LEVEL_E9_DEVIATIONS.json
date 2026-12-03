@@ -1,0 +1,32 @@
+{
+ "schema": "cain42.level_e9.deviations.v1",
+ "study": "LEVEL-E-9",
+ "deviations": [
+  {
+   "id": "D1",
+   "stage": "pre-seal",
+   "what": "The compute audit found that `fresh` systems promoting fewer than top-k candidates spent fewer than 480 campaign evaluations (360/384/416 observed).",
+   "fix": "The campaign now confirms the full shortlist of exactly top-k candidates (a candidate below the screen threshold is still confirmed but cannot be promoted), so every campaign spends exactly BUDGET=480 evaluations.",
+   "effect": "Engine changed; the pre-fix sealed run was discarded before sealing and preserved under artifacts/level_e9/v1/. Fresh salts were committed and the sealed set was re-run. No design, hypothesis, SESOI, n or verdict rule changed.",
+   "prior_run_preserved": "artifacts/level_e9/v1/"
+  },
+  {
+   "id": "D2",
+   "stage": "pre-seal",
+   "what": "After the D1 fix, the compute audit still saw campaigns spending 360-480 of 480 because integer allocation left a remainder (uniform 416//40, two-stage/halving/frontier remainders).",
+   "fix": "All four allocations now spread the exact remainder across their targets (`_spread`), so every campaign spends exactly 480 evaluations.",
+   "effect": "Engine changed; the pre-fix sealed set was discarded before sealing and preserved under artifacts/level_e9/v2/. Fresh salts were committed and the sealed set re-run. No design, hypothesis, SESOI, n or verdict rule changed.",
+   "scientific_note": "The unequal-spend pilot/v2 produced a much larger apparent E-C effect (+0.43) than the equal-spend design (+0.10). This is a compute-accounting artifact that the audit caught; it is reported, not hidden.",
+   "prior_run_preserved": "artifacts/level_e9/v2/"
+  },
+  {
+   "id": "D3",
+   "stage": "pre-seal (reporting-only)",
+   "what": "The campaign performed confirmation evaluations but did not count them in the `evals` field, so `fresh` systems reported 384/416 instead of 480.",
+   "fix": "Confirmation rows are now counted in `used`; the decision is unchanged because the counter is updated after the promotion decision.",
+   "effect": "Engine accounting changed; the run was repeated on the SAME committed salts. All 56,160 per-family utilities are bit-identical to the pre-fix run (0 differences); only `evals` changed.",
+   "verification": "scripts/level_e9/audit.py now reports exactly [480] and all_ok=true."
+  }
+ ],
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL"
+}

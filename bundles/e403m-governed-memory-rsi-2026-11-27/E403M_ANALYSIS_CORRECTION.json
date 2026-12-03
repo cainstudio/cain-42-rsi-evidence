@@ -1,0 +1,58 @@
+{
+ "schema": "cain42.e403m.analysis_correction.v1",
+ "evolution": "E403-M",
+ "raw_rows_changed": false,
+ "reason": "The shipped isolated aggregate summed the maximum gen-2 count and the maximum gen-3 count, which can be achieved by different agents. The frozen H2/H6 rule is about the best isolated agent (one agent's total). Recomputed from the same raw rows.",
+ "as_shipped": {
+  "isolated_best": {
+   "salt1": {
+    "gen2": 2,
+    "gen3": 1,
+    "best_agent": "borealis",
+    "total": 3
+   },
+   "salt2": {
+    "gen2": 5,
+    "gen3": 2,
+    "best_agent": "borealis",
+    "total": 7
+   }
+  },
+  "H6": "NOT_SUPPORTED",
+  "verdict": "NOT_SUPPORTED"
+ },
+ "corrected": {
+  "isolated_best": {
+   "salt1": {
+    "agent": "borealis",
+    "gen2": 2,
+    "gen3": 0,
+    "total": 2
+   },
+   "salt2": {
+    "agent": "borealis",
+    "gen2": 4,
+    "gen3": 2,
+    "total": 6
+   }
+  },
+  "H2": "SUPPORTED",
+  "H6": "SUPPORTED",
+  "verdict": "GOVERNED_SHARED_MEMORY_COMPOSITION_SUPPORTED",
+  "per_agent_totals": {
+   "salt1": {
+    "atlas": 0,
+    "borealis": 2,
+    "cetus": 2,
+    "draco": 2
+   },
+   "salt2": {
+    "atlas": 5,
+    "borealis": 6,
+    "cetus": 2,
+    "draco": 4
+   }
+  }
+ },
+ "note": "The transmitted direction is unchanged: shared 24/24 on both salts. The shipped aggregate made the isolated baseline look one episode stronger than any single agent."
+}

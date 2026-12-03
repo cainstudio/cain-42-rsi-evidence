@@ -1,0 +1,152 @@
+{
+ "schema": "cain42.ksr9d.diagnosis.v1",
+ "study": "KSR-9D",
+ "generated_at": "2026-12-01T21:15:48Z",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+ "source": "artifacts/ksr8/KSR8_SEALED_RESULTS.json (OMEGA-000001597)",
+ "generations": 60,
+ "admitted": 6,
+ "admission_rate": 0.1,
+ "rejected": 54,
+ "rejected_positive": 2,
+ "rejected_material": 0,
+ "mean_rejected_dev_delta": 0.000772,
+ "mean_rejected_ver_delta": -0.001543,
+ "mean_rejected_sealed_delta": -0.000926,
+ "dev_delta_sd": 0.027523,
+ "ver_delta_sd": 0.0183,
+ "mde80_dev_n60": 0.009956,
+ "mde80_ver_n60": 0.00662,
+ "trajectories": {
+  "ksr8-alpha-2026-12-01|INT": [
+   0.283333,
+   0.283333,
+   0.283333,
+   0.283333,
+   0.283333
+  ],
+  "ksr8-alpha-2026-12-01|BOOL": [
+   0.441667,
+   0.441667,
+   0.441667,
+   0.441667,
+   0.441667
+  ],
+  "ksr8-alpha-2026-12-01|SEQ": [
+   0.283333,
+   0.283333,
+   0.283333,
+   0.283333,
+   0.283333
+  ],
+  "ksr8-alpha-2026-12-01|LOGIC": [
+   0.4,
+   0.4,
+   0.4,
+   0.4,
+   0.4
+  ],
+  "ksr8-beta-2026-12-01|INT": [
+   0.225,
+   0.225,
+   0.225,
+   0.225,
+   0.225
+  ],
+  "ksr8-beta-2026-12-01|BOOL": [
+   0.466667,
+   0.466667,
+   0.466667,
+   0.466667,
+   0.466667
+  ],
+  "ksr8-beta-2026-12-01|SEQ": [
+   0.258333,
+   0.258333,
+   0.258333,
+   0.258333,
+   0.258333
+  ],
+  "ksr8-beta-2026-12-01|LOGIC": [
+   0.283333,
+   0.283333,
+   0.283333,
+   0.283333,
+   0.283333
+  ],
+  "ksr8-gamma-2026-12-01|INT": [
+   0.191667,
+   0.191667,
+   0.191667,
+   0.191667,
+   0.191667
+  ],
+  "ksr8-gamma-2026-12-01|BOOL": [
+   0.408333,
+   0.408333,
+   0.408333,
+   0.408333,
+   0.408333
+  ],
+  "ksr8-gamma-2026-12-01|SEQ": [
+   0.258333,
+   0.258333,
+   0.258333,
+   0.258333,
+   0.258333
+  ],
+  "ksr8-gamma-2026-12-01|LOGIC": [
+   0.383333,
+   0.383333,
+   0.383333,
+   0.383333,
+   0.383333
+  ]
+ },
+ "hypotheses": [
+  {
+   "id": "H1_GATE_UNDERPOWERED",
+   "statement": "The KSR-8 dev/verify gate was underpowered (MDE80 > SESOI 0.05) so true gains were rejected.",
+   "test": "MDE80 at n=60 > 0.05",
+   "result": "MDE80 dev 0.0100, verify 0.0066",
+   "verdict": "NOT_SUPPORTED",
+   "reason": "Both MDEs are far below 0.05; the gate could resolve the declared effect."
+  },
+  {
+   "id": "H2_REJECTED_MATERIAL_GAINS",
+   "statement": "Rejected candidates contained material (>=0.05) sealed gains that the gate wrongly rejected.",
+   "test": "count rejected with sealed_delta >= 0.05 > 0",
+   "result": "0 of 54 rejected",
+   "verdict": "NOT_SUPPORTED",
+   "reason": "No rejected candidate had a material sealed gain."
+  },
+  {
+   "id": "H3_SEARCH_NO_PROGRESS",
+   "statement": "After the first admission, candidate generation did not produce better mechanisms.",
+   "test": "mean sealed_delta of rejected <= 0 and positive rejected count small",
+   "result": "mean -0.0009; positive 2/54",
+   "verdict": "SUPPORTED",
+   "reason": "The search generated no material improvement after G1."
+  },
+  {
+   "id": "H4_RECURSION_LOSES_TO_RESTART",
+   "statement": "The recursive arm underperforms the non-recursive restart and flat search at matched compute.",
+   "test": "G5 < NR_RESTART and G5 < FLAT",
+   "result": "G5 0.3236 vs NR_RESTART 0.3354 and FLAT 0.3333",
+   "verdict": "SUPPORTED",
+   "reason": "Measured in KSR-8; the recursive allocation is not paying."
+  },
+  {
+   "id": "H5_NEXT_LEVER_IS_GENERATION",
+   "statement": "The next intervention must improve candidate generation/search, not acceptance resolution or recursion depth.",
+   "test": "design consequence of H1-H4",
+   "result": "acceptance is well powered; search produced no gains",
+   "verdict": "SUPPORTED",
+   "reason": "A stronger gate cannot create an improvement the search never proposes."
+  }
+ ],
+ "confirmed": 3,
+ "total": 5,
+ "verdict": "GATE_NOT_UNDERPOWERED_SEARCH_IS_BOTTLENECK",
+ "next_experiment": "A generation-2 search advantage: verified reuse of admitted mechanisms must change candidate generation. Test R_REUSE (admitted macro injected into candidate synthesis) vs NR_RESTART and PORTFOLIO on fresh salts; require G2>G1 with a paired 95% CI excluding 0 and >=0.05 material effect."
+}

@@ -1,0 +1,7086 @@
+{
+ "schema": "cain42.e424n.run.v1",
+ "evolution": "E424-N",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-27T16:20:00Z",
+ "verdict": "PARTIAL",
+ "design": {
+  "records": 256,
+  "bucket": 16,
+  "tasks_per_salt": 32,
+  "salts": 2,
+  "arms": [
+   "solo_bounded8",
+   "solo_indexed16",
+   "colony_indexed16",
+   "colony_noindex8",
+   "colony_indexW2",
+   "colony_negW2"
+  ],
+  "episodes": 384,
+  "equal_content": true
+ },
+ "hypotheses": {
+  "H1_index_is_the_mechanism": {
+   "verdict": "SUPPORTED",
+   "colony_indexed16": 1.0,
+   "solo_indexed16": 1.0
+  },
+  "H2_headcount_alone_is_not": {
+   "verdict": "SUPPORTED",
+   "colony_noindex8": 0.0,
+   "solo_bounded8": 0.0
+  },
+  "H3_negatives_shrink_the_working_set": {
+   "verdict": "NOT_SUPPORTED",
+   "colony_indexW2": 0.2188,
+   "colony_negW2": 1.0,
+   "mean_examined": 1.0
+  },
+  "H4_no_colony_uplift": {
+   "verdict": "SUPPORTED",
+   "solo_indexed16": 1.0,
+   "best_colony": 1.0
+  },
+  "H5_replication": {
+   "verdict": "SUPPORTED",
+   "colony_vs_solo_indexed": [
+    1.0,
+    1.0
+   ],
+   "colony_noindex8": 0.0312,
+   "colony_negW2": 1.0
+  },
+  "H6_external_review": {
+   "verdict": "BLOCKED",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "summary": {
+  "primary": {
+   "solo_bounded8": {
+    "episodes": 32,
+    "solved": 0,
+    "rate": 0.0,
+    "mean_examined": 8.0,
+    "chains_ok": 32
+   },
+   "solo_indexed16": {
+    "episodes": 32,
+    "solved": 32,
+    "rate": 1.0,
+    "mean_examined": 6.94,
+    "chains_ok": 32
+   },
+   "colony_indexed16": {
+    "episodes": 32,
+    "solved": 32,
+    "rate": 1.0,
+    "mean_examined": 6.94,
+    "chains_ok": 32
+   },
+   "colony_noindex8": {
+    "episodes": 32,
+    "solved": 0,
+    "rate": 0.0,
+    "mean_examined": 8.0,
+    "chains_ok": 32
+   },
+   "colony_indexW2": {
+    "episodes": 32,
+    "solved": 7,
+    "rate": 0.2188,
+    "mean_examined": 1.84,
+    "chains_ok": 32
+   },
+   "colony_negW2": {
+    "episodes": 32,
+    "solved": 32,
+    "rate": 1.0,
+    "mean_examined": 1.0,
+    "chains_ok": 32
+   }
+  },
+  "replication": {
+   "solo_bounded8": {
+    "episodes": 32,
+    "solved": 1,
+    "rate": 0.0312,
+    "mean_examined": 7.84,
+    "chains_ok": 32
+   },
+   "solo_indexed16": {
+    "episodes": 32,
+    "solved": 32,
+    "rate": 1.0,
+    "mean_examined": 6.5,
+    "chains_ok": 32
+   },
+   "colony_indexed16": {
+    "episodes": 32,
+    "solved": 32,
+    "rate": 1.0,
+    "mean_examined": 6.5,
+    "chains_ok": 32
+   },
+   "colony_noindex8": {
+    "episodes": 32,
+    "solved": 1,
+    "rate": 0.0312,
+    "mean_examined": 7.84,
+    "chains_ok": 32
+   },
+   "colony_indexW2": {
+    "episodes": 32,
+    "solved": 6,
+    "rate": 0.1875,
+    "mean_examined": 1.91,
+    "chains_ok": 32
+   },
+   "colony_negW2": {
+    "episodes": 32,
+    "solved": 32,
+    "rate": 1.0,
+    "mean_examined": 1.0,
+    "chains_ok": 32
+   }
+  }
+ },
+ "headline": {
+  "solo_bounded8": 0.0,
+  "solo_indexed16": 1.0,
+  "colony_indexed16": 1.0,
+  "colony_noindex8": 0.0,
+  "colony_indexW2": 0.2188,
+  "colony_negW2": 1.0,
+  "neg_examined": 1.0,
+  "memory_entries": 256,
+  "chains_ok": 384,
+  "episodes": 384,
+  "model_calls": 0
+ },
+ "limits": [
+  "Constructed retrieval microcosm: 256 integer records, 16-record buckets, a filter that selects one record.",
+  "Deterministic agents; NOT LLM agents.",
+  "All arms have the same total content (256 records); the solo agent holds all of them.",
+  "The index is a key->bucket map, not learned reasoning; the study isolates retrieval under a working-set bound.",
+  "The negative knowledge is the set of bucket candidates that fail the filter, verified before use.",
+  "One host, one SQLite file per salt; tenant isolation is a query boundary.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit.",
+  "Not general RSI; AGI NOT ESTABLISHED."
+ ],
+ "rows": [
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 0,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 0,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 0,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 0,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 0,
+   "arm": "colony_indexW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 0,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 1,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 1,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 9,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 1,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 9,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 1,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 1,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 1,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 2,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 2,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 2,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 2,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 2,
+   "arm": "colony_indexW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 2,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 3,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 3,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 12,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 3,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 12,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 3,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 3,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 3,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 4,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 4,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 9,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 4,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 9,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 4,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 4,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 4,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 5,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 5,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 3,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 5,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 3,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 5,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 5,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 5,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 6,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 6,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 4,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 6,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 4,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 6,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 6,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 6,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 7,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 7,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 10,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 7,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 10,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 7,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 7,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 7,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 8,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 8,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 4,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 8,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 4,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 8,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 8,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 8,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 9,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 9,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 15,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 9,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 15,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 9,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 9,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 9,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 10,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 10,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 5,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 10,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 5,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 10,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 10,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 10,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 11,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 11,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 8,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 11,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 8,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 11,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 11,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 11,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 12,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 12,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 16,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 12,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 16,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 12,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 12,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 12,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 13,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 13,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 12,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 13,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 12,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 13,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 13,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 13,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 14,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 14,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 7,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 14,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 7,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 14,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 14,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 14,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 15,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 15,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 15,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 15,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 15,
+   "arm": "colony_indexW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 15,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 16,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 16,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 13,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 16,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 13,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 16,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 16,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 16,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 17,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 17,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 17,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 17,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 17,
+   "arm": "colony_indexW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 17,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 18,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 18,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 18,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 18,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 18,
+   "arm": "colony_indexW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 18,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 19,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 19,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 5,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 19,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 5,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 19,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 19,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 19,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 20,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 20,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 3,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 20,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 3,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 20,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 20,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 20,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 21,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 21,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 9,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 21,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 9,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 21,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 21,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 21,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 22,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 22,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 4,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 22,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 4,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 22,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 22,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 22,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 23,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 23,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 5,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 23,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 5,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 23,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 23,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 23,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 24,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 24,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 24,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 24,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 24,
+   "arm": "colony_indexW2",
+   "solved": true,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 24,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 25,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 25,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 12,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 25,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 12,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 25,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 25,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 25,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 26,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 26,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 6,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 26,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 6,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 26,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 26,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 26,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 27,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 27,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 4,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 27,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 4,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 27,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 27,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 27,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 28,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 28,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 16,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 28,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 16,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 28,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 28,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 28,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 29,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 29,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 14,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 29,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 14,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 29,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 29,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 29,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 30,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 30,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 8,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 30,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 8,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 30,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 30,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 30,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 31,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 31,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 31,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 31,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 31,
+   "arm": "colony_indexW2",
+   "solved": true,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "cc02488bb29d7fd8f8a4e7be3df90731",
+   "task": 31,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "primary"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 0,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 0,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 6,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 0,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 6,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 0,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 0,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 0,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 1,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 1,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 8,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 1,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 8,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 1,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 1,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 1,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 2,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 2,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 10,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 2,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 10,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 2,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 2,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 2,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 3,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 3,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 3,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 3,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 3,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 3,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 3,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 3,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 4,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 4,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 6,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 4,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 6,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 4,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 4,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 4,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 5,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 5,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 11,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 5,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 11,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 5,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 5,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 5,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 6,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 6,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 6,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 6,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 6,
+   "arm": "colony_indexW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 6,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 7,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 7,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 7,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 7,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 7,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 7,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 7,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 7,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 8,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 8,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 7,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 8,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 7,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 8,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 8,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 8,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 9,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 9,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 9,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 9,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 9,
+   "arm": "colony_indexW2",
+   "solved": true,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 9,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 10,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 10,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 13,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 10,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 13,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 10,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 10,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 10,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 11,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 11,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 12,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 11,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 12,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 11,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 11,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 11,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 12,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 12,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 12,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 12,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 12,
+   "arm": "colony_indexW2",
+   "solved": true,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 12,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 13,
+   "arm": "solo_bounded8",
+   "solved": true,
+   "examined": 3,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 13,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 5,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 13,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 5,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 13,
+   "arm": "colony_noindex8",
+   "solved": true,
+   "examined": 3,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 13,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 13,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 14,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 14,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 4,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 14,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 4,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 14,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 14,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 14,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 15,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 15,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 11,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 15,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 11,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 15,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 15,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 15,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 16,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 16,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 6,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 16,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 6,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 16,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 16,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 16,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 17,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 17,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 11,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 17,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 11,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 17,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 17,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 17,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 18,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 18,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 8,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 18,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 8,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 18,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 18,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 18,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 19,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 19,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 5,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 19,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 5,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 19,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 19,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 19,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 20,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 20,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 4,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 20,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 4,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 20,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 20,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 20,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 21,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 21,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 5,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 21,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 5,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 21,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 21,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 21,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 22,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 22,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 4,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 22,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 4,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 22,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 22,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 22,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 23,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 23,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 23,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 23,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 23,
+   "arm": "colony_indexW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 23,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 24,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 24,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 10,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 24,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 10,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 24,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 24,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 24,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 25,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 25,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 25,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 25,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 25,
+   "arm": "colony_indexW2",
+   "solved": true,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 25,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 26,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 26,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 11,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 26,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 11,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 26,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 26,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 26,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 27,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 27,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 15,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 27,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 15,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 27,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 27,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 27,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 28,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 28,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 8,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 28,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 8,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 28,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 28,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 28,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 29,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 29,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 29,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 29,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 29,
+   "arm": "colony_indexW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 29,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 30,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 30,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 5,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 30,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 5,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 30,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 30,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 30,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 31,
+   "arm": "solo_bounded8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 31,
+   "arm": "solo_indexed16",
+   "solved": true,
+   "examined": 4,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 0,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 31,
+   "arm": "colony_indexed16",
+   "solved": true,
+   "examined": 4,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 31,
+   "arm": "colony_noindex8",
+   "solved": false,
+   "examined": 8,
+   "index_used": false,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 31,
+   "arm": "colony_indexW2",
+   "solved": false,
+   "examined": 2,
+   "index_used": true,
+   "negatives_used": 0,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  },
+  {
+   "salt": "960b833eb8b9125b27bdbef18f99fcf7",
+   "task": 31,
+   "arm": "colony_negW2",
+   "solved": true,
+   "examined": 1,
+   "index_used": true,
+   "negatives_used": 15,
+   "entries": 256,
+   "chain_ok": true,
+   "authority_probe": {
+    "allowed": false,
+    "reason": "MEMORY_HAS_NO_AUTHORITY",
+    "grants_authority": false,
+    "executable": false
+   },
+   "salt_name": "replication"
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "schema": "cain42.e433n.preregistration.v2",
+ "evolution": "E433-N",
+ "title": "The cost frontier of Byzantine retrieval: which policy is cheapest that stays exact?",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_at": "2026-11-27T18:27:05Z",
+ "design": {
+  "tasks_per_salt": 32,
+  "salts": 2,
+  "records": 256,
+  "bucket": 16,
+  "index_replicas": 3,
+  "store_replicas": 3,
+  "policies": [
+   "trust1",
+   "union3",
+   "hash3",
+   "union_hash",
+   "full_scan"
+  ],
+  "grid": "f index liars x g store liars, f,g in 0..3 (16 cells)",
+  "episodes": 5120,
+  "work": "index queries + candidate ids scanned + hash checks (v2 correction: v1 omitted ids scanned, so a full scan looked cheap)",
+  "rule": {
+   "trust1_exact": "f=0 and g=0",
+   "union3_exact": "f<3 and g=0",
+   "hash3_exact": "f=0 and g<3",
+   "union_hash_exact": "f<3 and g<3",
+   "full_scan_exact": "g<3"
+  }
+ },
+ "hypotheses": {
+  "H1_frontier_rule": {
+   "claim": "the exactness of every policy in every cell matches the closed-form rule (80 cells)"
+  },
+  "H2_cheapest_exact": {
+   "claim": "the measured cheapest exact policy matches the rule"
+  },
+  "H3_cost_dominance": {
+   "claim": "where union_hash is exact, its work is strictly less than full_scan"
+  },
+  "H4_unrecoverable": {
+   "claim": "g=3 admits no exact policy; f=3,g<3 admits only full_scan"
+  },
+  "H5_replication": {
+   "claim": "H1-H4 hold on the replication salt"
+  },
+  "H6_external_review": {
+   "claim": "independent review",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "salt_commitment_sha256": "009ebf15351e1ee2986106284400e815891da056df19afcac35e5a964dcc3b20",
+ "notes": [
+  "0 model calls",
+  "deterministic retrieval microcosm",
+  "no new CAIN moat",
+  "engine source withheld"
+ ]
+}

@@ -1,0 +1,530 @@
+{
+ "schema": "cain42.e253.run.v1",
+ "evolution": "E253",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-25T11:26:38Z",
+ "preregistration_sha256": "793fd25725021fad1ea54d399c09d5cbf30251fa5140011448d19bb4cca26dd6",
+ "verdict": "NOT_SUPPORTED",
+ "design": {
+  "env": "DNF, 6 binary features, 240 train/120 test, costs 0.5-1.5; choose 2; objective accuracy - 0.08*cost",
+  "train_worlds": 16,
+  "val_worlds": 16,
+  "sealed_worlds": 24,
+  "candidates": "48 per generation: max, sequential, cost/hybrid, train-exhaustive, cv (2/3/5/10 folds x lambda)",
+  "selection": "promotion on independent dev-val only; train-selected control is reported",
+  "checkpoint": "gen0..gen3 candidates/scores/chain before the next generation; resume reconstructs gen2 from gen1",
+  "controls": "G0 max-MI, compute-matched 48 on val, random, train-selected",
+  "model": "none for the synthesis (0 API)"
+ },
+ "generations": [
+  {
+   "gen": 1,
+   "best_val": 0.6673808333333333,
+   "champion_val": 0.6673808333333333,
+   "promoted": true,
+   "top8": [
+    {
+     "program": {
+      "kind": "train",
+      "param": 0.0
+     },
+     "val": 0.6673808333333333
+    },
+    {
+     "program": {
+      "kind": "cv",
+      "folds": 2,
+      "param": 0.0
+     },
+     "val": 0.66466
+    },
+    {
+     "program": {
+      "kind": "cv",
+      "folds": 2,
+      "param": 0.05
+     },
+     "val": 0.66466
+    },
+    {
+     "program": {
+      "kind": "cv",
+      "folds": 10,
+      "param": 0.2
+     },
+     "val": 0.6637875
+    },
+    {
+     "program": {
+      "kind": "cv",
+      "folds": 10,
+      "param": 0.1
+     },
+     "val": 0.6626566666666667
+    },
+    {
+     "program": {
+      "kind": "cv",
+      "folds": 2,
+      "param": 0.1
+     },
+     "val": 0.6625241666666667
+    },
+    {
+     "program": {
+      "kind": "cv",
+      "folds": 10,
+      "param": 0.05
+     },
+     "val": 0.6578233333333333
+    },
+    {
+     "program": {
+      "kind": "cv",
+      "folds": 5,
+      "param": 0.2
+     },
+     "val": 0.65772
+    }
+   ],
+   "train_selected": {
+    "kind": "train",
+    "param": 0.0
+   }
+  },
+  {
+   "gen": 2,
+   "best_val": 0.6673808333333333,
+   "champion_val": 0.6673808333333333,
+   "promoted": false,
+   "top8": [
+    {
+     "program": {
+      "kind": "train",
+      "param": 0.0
+     },
+     "val": 0.6673808333333333
+    },
+    {
+     "program": {
+      "kind": "cv",
+      "folds": 2,
+      "param": 0.0
+     },
+     "val": 0.66466
+    },
+    {
+     "program": {
+      "kind": "cv",
+      "folds": 2,
+      "param": 0.05
+     },
+     "val": 0.66466
+    },
+    {
+     "program": {
+      "kind": "cv",
+      "folds": 10,
+      "param": 0.1
+     },
+     "val": 0.6626566666666667
+    },
+    {
+     "program": {
+      "kind": "cv",
+      "folds": 10,
+      "param": 0.15
+     },
+     "val": 0.6626566666666667
+    },
+    {
+     "program": {
+      "kind": "cv",
+      "folds": 2,
+      "param": 0.1
+     },
+     "val": 0.6625241666666667
+    },
+    {
+     "program": {
+      "kind": "cv",
+      "folds": 10,
+      "param": 0.25
+     },
+     "val": 0.6594841666666666
+    },
+    {
+     "program": {
+      "kind": "cv",
+      "folds": 10,
+      "param": 0.05
+     },
+     "val": 0.6578233333333333
+    }
+   ],
+   "train_selected": {
+    "kind": "train",
+    "param": 0.0
+   }
+  },
+  {
+   "gen": 3,
+   "best_val": 0.6673808333333333,
+   "champion_val": 0.6673808333333333,
+   "promoted": false,
+   "top8": [
+    {
+     "program": {
+      "kind": "train",
+      "param": 0.0
+     },
+     "val": 0.6673808333333333
+    },
+    {
+     "program": {
+      "kind": "cv",
+      "folds": 2,
+      "param": 0.0
+     },
+     "val": 0.66466
+    },
+    {
+     "program": {
+      "kind": "cv",
+      "folds": 2,
+      "param": 0.05
+     },
+     "val": 0.66466
+    },
+    {
+     "program": {
+      "kind": "cv",
+      "folds": 10,
+      "param": 0.2
+     },
+     "val": 0.6637875
+    },
+    {
+     "program": {
+      "kind": "cv",
+      "folds": 10,
+      "param": 0.1
+     },
+     "val": 0.6626566666666667
+    },
+    {
+     "program": {
+      "kind": "cv",
+      "folds": 10,
+      "param": 0.15
+     },
+     "val": 0.6626566666666667
+    },
+    {
+     "program": {
+      "kind": "cv",
+      "folds": 2,
+      "param": 0.1
+     },
+     "val": 0.6625241666666667
+    },
+    {
+     "program": {
+      "kind": "cv",
+      "folds": 10,
+      "param": 0.05
+     },
+     "val": 0.6578233333333333
+    }
+   ],
+   "train_selected": {
+    "kind": "train",
+    "param": 0.0
+   }
+  }
+ ],
+ "arms": {
+  "G0": {
+   "sealed_mean": 0.5790494444444444,
+   "sealed_per_world": [
+    0.5052933333333334,
+    0.51536,
+    0.5942400000000001,
+    0.5788,
+    0.5825333333333333,
+    0.6755066666666667,
+    0.5013066666666666,
+    0.71456,
+    0.6490533333333334,
+    0.4974533333333333,
+    0.71636,
+    0.6713466666666666,
+    0.5525466666666666,
+    0.5483466666666666,
+    0.6300666666666667,
+    0.5597733333333333,
+    0.62304,
+    0.5926,
+    0.49850666666666665,
+    0.5830533333333333,
+    0.5494,
+    0.60836,
+    0.46494666666666673,
+    0.4847333333333333
+   ],
+   "program": {
+    "kind": "max"
+   }
+  },
+  "final": {
+   "sealed_mean": 0.6850194444444444,
+   "sealed_per_world": [
+    0.5764133333333333,
+    0.67856,
+    0.7007066666666667,
+    0.6981866666666667,
+    0.7158,
+    0.6755066666666667,
+    0.7116666666666667,
+    0.69748,
+    0.7147066666666667,
+    0.7418533333333333,
+    0.71636,
+    0.6553333333333333,
+    0.7170266666666667,
+    0.65948,
+    0.6601600000000001,
+    0.6275599999999999,
+    0.62304,
+    0.7162,
+    0.65968,
+    0.7347466666666667,
+    0.7192933333333333,
+    0.6906,
+    0.6763066666666666,
+    0.6738
+   ],
+   "program": {
+    "kind": "train",
+    "param": 0.0
+   }
+  },
+  "compute48": {
+   "sealed_mean": 0.6850194444444444,
+   "sealed_per_world": [
+    0.5764133333333333,
+    0.67856,
+    0.7007066666666667,
+    0.6981866666666667,
+    0.7158,
+    0.6755066666666667,
+    0.7116666666666667,
+    0.69748,
+    0.7147066666666667,
+    0.7418533333333333,
+    0.71636,
+    0.6553333333333333,
+    0.7170266666666667,
+    0.65948,
+    0.6601600000000001,
+    0.6275599999999999,
+    0.62304,
+    0.7162,
+    0.65968,
+    0.7347466666666667,
+    0.7192933333333333,
+    0.6906,
+    0.6763066666666666,
+    0.6738
+   ],
+   "program": {
+    "kind": "train",
+    "param": 0.0
+   }
+  },
+  "random": {
+   "sealed_mean": 0.5468288888888889,
+   "sealed_per_world": [
+    0.5764133333333333,
+    0.5078666666666666,
+    0.4839333333333333,
+    0.5189733333333334,
+    0.56196,
+    0.47492,
+    0.5888133333333333,
+    0.5127466666666667,
+    0.56536,
+    0.5406933333333334,
+    0.63028,
+    0.4346133333333334,
+    0.62164,
+    0.48532,
+    0.3835733333333333,
+    0.5841333333333333,
+    0.60772,
+    0.5926,
+    0.5757866666666667,
+    0.5755199999999999,
+    0.6172,
+    0.64308,
+    0.51936,
+    0.5213866666666667
+   ],
+   "program": {
+    "kind": "random"
+   }
+  },
+  "train_selected": {
+   "sealed_mean": 0.6850194444444444,
+   "sealed_per_world": [
+    0.5764133333333333,
+    0.67856,
+    0.7007066666666667,
+    0.6981866666666667,
+    0.7158,
+    0.6755066666666667,
+    0.7116666666666667,
+    0.69748,
+    0.7147066666666667,
+    0.7418533333333333,
+    0.71636,
+    0.6553333333333333,
+    0.7170266666666667,
+    0.65948,
+    0.6601600000000001,
+    0.6275599999999999,
+    0.62304,
+    0.7162,
+    0.65968,
+    0.7347466666666667,
+    0.7192933333333333,
+    0.6906,
+    0.6763066666666666,
+    0.6738
+   ],
+   "program": {
+    "kind": "train",
+    "param": 0.0
+   }
+  }
+ },
+ "hypotheses": {
+  "H1_cv_gt_G0": {
+   "mean_diff": 0.10597,
+   "ci95": [
+    0.07669333333333334,
+    0.13650888888888887
+   ],
+   "p_one_sided": 1.0,
+   "verdict": "SUPPORTED"
+  },
+  "H2_gt_compute": {
+   "mean_diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p_one_sided": 1.0,
+   "verdict": "NOT_SUPPORTED"
+  },
+  "H3_gt_random": {
+   "mean_diff": 0.13819055555555557,
+   "ci95": [
+    0.1110888888888889,
+    0.16379944444444444
+   ],
+   "p_one_sided": 1.0,
+   "verdict": "SUPPORTED"
+  },
+  "H5_val_gt_train": {
+   "mean_diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p_one_sided": 1.0,
+   "verdict": "NOT_SUPPORTED"
+  },
+  "H4_hardening": {
+   "verdict": "SUPPORTED",
+   "chain": true,
+   "resume": true
+  },
+  "H6_external_review": {
+   "verdict": "BLOCKED",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "checkpoints": [
+  {
+   "gen": 0,
+   "candidates_sha256": "1a515d0748f10153714a9306ca48540ecce5006afa490b2caa2895e3a5a48ad6",
+   "scores_sha256": "c064233056bf431e1054ad5e3be788f9b8dd20cd88c5e62e1f1e791ade2c3f11",
+   "best": {
+    "program": {
+     "kind": "max"
+    },
+    "val": 0.5752775
+   },
+   "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+   "hash": "93eb79d299a03ec2356dd0121fcc21493014b9f268d3d6d0d65fccb69b252fc7"
+  },
+  {
+   "gen": 1,
+   "candidates_sha256": "f243409556926e21752951863eb804dd428c80b672f9805c8e5c0dd84d170291",
+   "scores_sha256": "219072677ff3b0d6bd8030544d4460ffefd46edf20ce82a8cdb8152e4da4fc47",
+   "best": {
+    "program": {
+     "kind": "train",
+     "param": 0.0
+    },
+    "val": 0.6673808333333333
+   },
+   "prev": "93eb79d299a03ec2356dd0121fcc21493014b9f268d3d6d0d65fccb69b252fc7",
+   "hash": "f72abd5141fede5c4db45edbf8399a495bcaa4784840f80f075266b3cd01ea48"
+  },
+  {
+   "gen": 2,
+   "candidates_sha256": "61d3ae690b7230f3b40054198c0a29f2d38d65f32f00cdc45f2bde623fdc9338",
+   "scores_sha256": "29e46d84ef789b88ac61b11c633b3c4fb6471e715cc73e224c40c38e12482d9b",
+   "best": {
+    "program": {
+     "kind": "train",
+     "param": 0.0
+    },
+    "val": 0.6673808333333333
+   },
+   "prev": "f72abd5141fede5c4db45edbf8399a495bcaa4784840f80f075266b3cd01ea48",
+   "hash": "b273e810b52e15b92a2486b218c6904d6e6ebb9f6218ec9ad65d9cdcbea8e545"
+  },
+  {
+   "gen": 3,
+   "candidates_sha256": "f7446d7cade3c8a4091dc821b6ed653f9c3562bc5e219de6543da61dc1745865",
+   "scores_sha256": "ce75a6cb3c962986fdcf7145470b643072c6fbe23fa7efed1d475e839a52b29a",
+   "best": {
+    "program": {
+     "kind": "train",
+     "param": 0.0
+    },
+    "val": 0.6673808333333333
+   },
+   "prev": "b273e810b52e15b92a2486b218c6904d6e6ebb9f6218ec9ad65d9cdcbea8e545",
+   "hash": "4be6b1d4a21d9ae19a2a3c6d872662823f14a28663a966b2283f5876792eabc4"
+  }
+ ],
+ "external_review": {
+  "status": "NOT_OBTAINED"
+ },
+ "resources": {
+  "wall_s": 296.74,
+  "model_calls": 0,
+  "api_spend_usd": 0.0,
+  "hosts": 1
+ },
+ "limits": [
+  "constructed DNF task; 16 train + 16 val + 24 sealed worlds",
+  "non-LLM DSL; 0 API calls",
+  "external reviewer NOT OBTAINED",
+  "same team; no third-party audit"
+ ]
+}

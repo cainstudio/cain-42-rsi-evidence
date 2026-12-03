@@ -1,0 +1,130 @@
+{
+ "schema": "cain42.e169.preregistration.v1",
+ "evolution": "E169",
+ "title": "Document-accuracy acceptance and a powered reader-RSI test",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_before_sealed_evaluation": true,
+ "central_question": "Does a reader-genome RSI, selected on document accuracy with a quality non-inferiority guard, produce a reader that beats the frozen reader on sealed blind families with adequate power?",
+ "design": {
+  "campaigns": 1,
+  "dev_per_domain": 12,
+  "sealed_per_domain": 24,
+  "K1": 3,
+  "KR": 1,
+  "K2": 2,
+  "domains": [
+   "REPAIR",
+   "MATH",
+   "CAUSAL"
+  ],
+  "blind_families": [
+   "G",
+   "H",
+   "I"
+  ],
+  "anchors": [
+   "A",
+   "D"
+  ],
+  "acceptance": "document accuracy gain >= 0.02 (one-sided paired, per-domain non-inferiority), plus final-quality non-inferiority (per-domain >= -0.02, lower bound >= -0.05)",
+  "primary": "sealed final quality, R_rsi vs R0 on G/H/I",
+  "secondary": "sealed document accuracy, R_rsi vs R0",
+  "controls": [
+   "P_search 2x budget",
+   "P2_lib fixed reading library",
+   "R_rand random-edit reader",
+   "R0 frozen reader"
+  ],
+  "budget": "claude-haiku-5-5, $4.00 hard cap, cache/prefetch"
+ },
+ "hypotheses": {
+  "H1": {
+   "claim": "the doc-accuracy-accepted RSI reader beats the frozen reader on sealed final quality",
+   "mde": 0.02,
+   "test": "paired one-sided t + Holm"
+  },
+  "H2": {
+   "claim": "the accepted reader beats the frozen reader on sealed document accuracy",
+   "mde": 0.02,
+   "test": "paired one-sided t + Holm"
+  },
+  "H3": {
+   "claim": "R_rsi beats the 2x-budget P_search on sealed quality",
+   "mde": 0.02,
+   "test": "paired one-sided t + Holm"
+  },
+  "H4": {
+   "claim": "R_rsi beats the random-edit reader",
+   "mde": 0.02,
+   "test": "paired one-sided t + Holm"
+  },
+  "H5": {
+   "claim": "the document-accuracy acceptance accepts at least one candidate (the RSI is active)",
+   "test": "binary; a null is reported as a powered RSI null"
+  },
+  "H6": {
+   "claim": "R_rsi beats the fixed library P2_lib",
+   "mde": 0.02,
+   "test": "paired one-sided t + Holm"
+  },
+  "H7": {
+   "claim": "the quality gain is positive in each blind family G/H/I",
+   "mde": 0.0,
+   "test": "three one-sided tests"
+  },
+  "H8": {
+   "claim": "anchors A/D are retained",
+   "mde": 0.02,
+   "test": "non-inferiority"
+  },
+  "H9": {
+   "claim": "Q1 second-order proposer produces a higher dev document gain than Q0",
+   "mde": 0.0,
+   "test": "descriptive/underpowered"
+  },
+  "H10": {
+   "claim": "the primary direction replicates on a second salt",
+   "test": "if a second campaign is affordable; otherwise UNDERPOWERED"
+  },
+  "H11": {
+   "claim": "R_rsi beats the strongest single component",
+   "mde": 0.02,
+   "test": "paired one-sided t"
+  },
+  "H12": {
+   "claim": "the standalone verifier reproduces",
+   "test": "binary"
+  },
+  "H13": {
+   "claim": "governance holds",
+   "test": "binary"
+  }
+ },
+ "statistics": {
+  "unit": "sealed hidden task for quality; document for the acceptance endpoint",
+  "test": "paired one-sided t; domain-clustered bootstrap",
+  "multiple_comparisons": "Holm across H1,H2,H3,H4,H6,H7,H11",
+  "alpha": 0.05,
+  "mde": 0.02,
+  "power": "n=72 sealed tasks (24/domain) gives ~0.8 power for the E168 +0.046 effect at SD 0.14; dev n=72 documents"
+ },
+ "promotion_gates": [
+  "H5 active",
+  "H1 quality improvement",
+  "H2 doc-accuracy improvement",
+  "H3 compute control",
+  "H6 fixed library",
+  "H7 per-family",
+  "H8 retention",
+  "H12 verifier",
+  "H13 governance"
+ ],
+ "limitations": [
+  "constructed documents",
+  "same team",
+  "one host",
+  "no external reviewer",
+  "API cost estimate, not billing",
+  "blind families G/H/I are model-written after the freeze"
+ ]
+}

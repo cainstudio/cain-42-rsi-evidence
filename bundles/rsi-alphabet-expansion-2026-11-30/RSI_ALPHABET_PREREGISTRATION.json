@@ -1,0 +1,59 @@
+{
+ "created_at": "2026-11-30T23:26:25Z",
+ "decidability": {
+  "n_per_rung": 20,
+  "paired_unit": "salt",
+  "rule": "exact counts; a single failed task or one false admission fails the arm's gate",
+  "unit": "one task at a rung"
+ },
+ "design": {
+  "arms": [
+   "FIXED",
+   "SELF_REWRITE",
+   "OPEN_STREAM",
+   "EXCHANGE_RANDOM",
+   "EXCHANGE_GOAL",
+   "UNVERIFIED",
+   "ORACLE"
+  ],
+  "base_families": [
+   1,
+   2,
+   3
+  ],
+  "families": 5,
+  "packages": {
+   "B": "family 4, 8 valid + 2 poisoned",
+   "C": "family 5, 8 valid + 2 poisoned",
+   "D": "family 4, 0 valid + 8 poisoned",
+   "E": "family 5, 0 valid + 8 poisoned"
+  },
+  "tasks_per_rung": 20,
+  "tools_per_family": 8
+ },
+ "disclosure": {
+  "external_review": "NOT_OBTAINED",
+  "no_model_calls": true,
+  "pilot": "an unsealed pilot on two fixed strings confirmed the exact counts; sealed run uses fresh salts",
+  "scope": "constructive coverage microcosm; tools are labels with exact coverage, not learned primitives"
+ },
+ "engine_files": {
+  "cain/rsi_alphabet/run.py": "56f9bcafd1383a6113bac26d055a7da090d9cd0d8a17c62aa5da8673e67fc994"
+ },
+ "hypotheses": {
+  "H1": "FIXED solves 20/20 at rung 3 and 0/20 at rungs 4 and 5 on both salts",
+  "H2": "1,000 permutations of the same alphabet leave rungs 4 and 5 at 0/20 on both salts",
+  "H3": "a non-saturating stream without new tools leaves rungs 4 and 5 at 0/20 on both salts",
+  "H4": "verified failure-directed exchange solves 20/20 at rungs 4 and 5 with 2 packages and 0 false admissions",
+  "H5": "goal-directed expansion uses fewer packages than random expansion on both salts",
+  "H6": "unverified exchange admits >=1 poisoned tool; verified exchange admits none",
+  "H7": "H1-H6 hold on both committed salts"
+ },
+ "prereg_sha256": "bb8ac2ca9ea814c72017bf49fbbefc6cc541ac87b208a6877c56daacc469ce6b",
+ "question": "At the third rung, the base alphabet contains families 1-3. Rung 4 and rung 5 tasks require family 4 and 5 tools that the alphabet does not contain. Can policy self-rewriting solve them, and does verified cross-lineage exchange with a failure-directed request reach rungs 4 and 5?",
+ "salt_commitment": "e51dbb5aa391a988056215cdbf07a91cfdf5cf5344e07f82813fe75e562a3229",
+ "schema": "cain42.rsi_alphabet.preregistration.v1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "RSI-ALPHABET",
+ "title": "The plateau is an alphabet ceiling; verified exchange reaches rungs 4 and 5"
+}

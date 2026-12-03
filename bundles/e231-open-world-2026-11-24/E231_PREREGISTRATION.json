@@ -1,0 +1,45 @@
+{
+ "schema": "cain42.e231.preregistration.v1",
+ "evolution": "E231",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-24T19:24:05Z",
+ "question": "Does the E202/E205 dev-only macro-learning METHOD, learned on string families, transfer to the structurally different E186 integer-tuple domain better than scratch, and does context-aware method reuse beat raw random memory?",
+ "design": {
+  "source": "E205 string families (method)",
+  "target": "E186 integer-tuple hierarchy, 3 fresh domains, 30 dev/30 sealed each",
+  "generations": 4,
+  "search": "macro library max_len=4, 24,000 candidates; scratch depth-4 24,000; compute 48,000",
+  "arms": [
+   "context (method, no raw)",
+   "raw (method + 16 random macros)",
+   "scratch (primitive depth-4 24k)",
+   "compute (primitive depth-4 48k)"
+  ],
+  "promotion": "development only; accept iff dev examples improve and G0 dev retained",
+  "sealed": "3 examples + 7 held-out; strict held-out"
+ },
+ "hypotheses": {
+  "H1": "context-aware method beats raw random memory",
+  "H2": "method beats scratch on the integer target",
+  "H11": "method does not cause negative transfer vs scratch across domains"
+ },
+ "verdict_rule": "TRANSFER_SUPPORTED iff H1 and H2; NEGATIVE_TRANSFER if scratch > method; otherwise NOT_SUPPORTED",
+ "engine_sha256": {
+  "e231/engine.py": "f6dee1d42bbb2db9dc9eb9d0289e2b9342a5ad6d1bca2df5e645b1350a6b14f1",
+  "e186/engine.py": "3ce180d90c0a8b30460110d5f6ebf0823df0b106f09004a1c6ca8fddaf40e742"
+ },
+ "salt_commitments_sha256": {
+  "d0": "2f41a7e2c66141ed14e1dc46c1081342c342c69a2abefcaad9b5fbc520fc1bd6",
+  "d1": "130fe6d57fdb22918f8af3bd0639509a95a309cf7f9d7fcecce19dbd467ec0f0",
+  "d2": "1a42ae1c2ea45c9a2b0029c5269140c8a88fefc9465d596cee46ab8904c7c28d"
+ },
+ "salt_master_commitment_sha256": "34322f3f61bfa7ac289bbf894ab30dd5ef1194220544af4d0e4e2efdc4bf59f9",
+ "limits": [
+  "constructed integer domain from E186",
+  "source string and target integer are structurally different",
+  "no external benchmark access",
+  "no remote models",
+  "same team",
+  "no external reviewer"
+ ]
+}

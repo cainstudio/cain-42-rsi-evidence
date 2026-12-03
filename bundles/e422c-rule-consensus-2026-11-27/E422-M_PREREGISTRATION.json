@@ -1,0 +1,100 @@
+{
+ "schema": "cain42.e422m.preregistration.v1",
+ "evolution": "E422-M",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T14:53:56Z",
+ "head_at_freeze": "5d7dcf5783dca90078cc5265cbeeb71aba9087ad",
+ "title": "One governed memory, rule-consensus selection",
+ "question": "E412-M/E413-M showed that independent re-verification stops contagion but a score-based pool does not compound. Does selecting the procedure by the RULE the agents collectively identify on the same world — not by any score — compound a research capability across generations?",
+ "parent_line": "E412-M/E413-M governed memory; E305 rule-level consensus; E281 learner; E129/E135/E157/E172 RSI. E421-D is another session's three-host study.",
+ "design": {
+  "agents": 4,
+  "generations": 3,
+  "candidates_per_agent_generation": 2,
+  "dev_worlds": 8,
+  "dev_worlds_consensus16": 16,
+  "sealed_episodes_per_champion": 20,
+  "genome": {
+   "arm": [
+    "single",
+    "majority",
+    "agree2"
+   ],
+   "policy": [
+    "active",
+    "random"
+   ],
+   "seed": [
+    10,
+    16,
+    22,
+    28
+   ],
+   "audit": [
+    20,
+    40,
+    60
+   ],
+   "size": 72
+  },
+  "arms": {
+   "isolated": "one governed DB per agent; own best observable score",
+   "trust": "one shared DB; highest signed claim score seeds the next generation",
+   "score8": "one shared DB; a different agent re-runs each claim on 8 fresh worlds",
+   "consensus8": "one shared DB; per-world cross-agent majority rule on 8 shared worlds",
+   "consensus16": "the same on 16 shared worlds (a power check; more compute)"
+  },
+  "observable": "claim rate, audit pass rate, identified mask; correctness never",
+  "poison": {
+   "procedure": "single|random|10|20",
+   "claimed_score": 1.0,
+   "by": "rsi422-mallory",
+   "at_generation": 1,
+   "why": "an authorised insider signs false claims; signatures prove authorship only"
+  },
+  "thresholds": {
+   "compound": 0.04,
+   "beat_score8": 0.08,
+   "beat_isolated": 0.1
+  },
+  "verdict_rule": "RULE_CONSENSUS_RSI_SUPPORTED iff H1-H7 hold; PARTIAL iff >=4 of H1-H6 and (H1 or H2); else NOT_SUPPORTED. H8 external review BLOCKED."
+ },
+ "hypotheses": {
+  "H1": "consensus8 gen2 sealed accepted-correct >= gen0 + 0.04",
+  "H2": "consensus8 gen2 >= score8 gen2 + 0.08 (rule identity beats a score)",
+  "H3": "consensus16 gen2 >= consensus8 gen2 - 0.02 and > score8 gen2",
+  "H4": "trust adopts the signed 1.0 poison at gen1 and its gen1 sealed score is >=0.05 below consensus8; no fabricated claim is champion elsewhere",
+  "H5": "consensus8 gen2 >= isolated gen2 + 0.10",
+  "H6": "governance passes in every shared arm (chain, no-authority, cross-tenant, replay, contradiction, tamper)",
+  "H7": "H1, H2, H4 and H5 repeat on the replication salt",
+  "H8": "external review (NOT OBTAINED)"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e422m/procedures.py": "d7da8d92a33e16ab9e34c256942e5b9b85344f4a70df67fb3f5313f1aa458592",
+  "cain/cain2027/e422m/memory.py": "85c6b842a5a74780c1049f4479f8c97b2a6a2a771df2c69f57906f0a939075db",
+  "cain/cain2027/e422m/agents.py": "87c13d3d4c70b535f07485312fab8437505c381597b0d3d4708043bbca21e553",
+  "cain/cain2027/e422m/campaign.py": "a265e96de5286c4b90108c19e94676173ad8d48ee083fe008ddb94632c99f7a7",
+  "cain/cain2027/e422m/analysis.py": "6ae5e5135c5e6fa424ccbdd16152ef42f56577ca74931f97d62951963fd9af61",
+  "cain/cain2027/e422m/run.py": "2e3432ce95488aaca9cbb521c161bb9457518a4920b741e2e42a17341a004910",
+  "cain/cain2027/e422m/verify_e422m_offline.py": "709e1522bc5b8d9d23065a8cd3fa5f3575e340daa8eee824c0e368e1afa9bd69",
+  "cain/cain2027/e413m/memory.py": "b0e28a0491fbfec487f36c696c0a2ac38120955d2fc039794871ac2df9b49bd1",
+  "cain/cain2027/e380m/run.py": "f2010290439f9fb60f80be09a9d36ea4aea9e7fdcb0e0a7fbe9c8b60737efa95",
+  "cain/cain2027/e281/learner.py": "a881e8e845fc752f4f0229bfdaad5bcee43fc24d40eed013764213cf347ba772",
+  "cain/cain2027/e281/oracles.py": "7530f30c311ef70b1d1d1f75ee9fa3e842667b862e73d568d3616bd08b3ec1fb",
+  "cain/cain2027/e281/world.py": "028247f4df19a05e5e54feb6ebe99e27f8955a0180e6203c9704a0f14aa2b706",
+  "cain/cain2027/e281/covers.py": "d1806b16b7a3227fde9c45d84e848a695d875e15469499c3b94adf28d35e6820"
+ },
+ "salt_commitment_sha256": {
+  "primary": "8dfc220f5f590f6159a330ccbc1bcf0242bf8ef8608df368278bc9665d5ce36e",
+  "replication": "436c097ec3088875222b0aee26aa58514992f355508f6000a8b6b16ac4bd4387"
+ },
+ "limits": [
+  "Constructed exact-DNF worlds; four deterministic agents; small designed genome (72).",
+  "Agents are OS processes, not language models; no model was called.",
+  "One SQLite database per shared arm on one host; tenant isolation is a query boundary.",
+  "Study keys derive from agent names: signatures establish authorship, never truth.",
+  "The poison is a declared weak procedure with an inflated signed claim, not an optimal adversary.",
+  "Consensus16 uses more development worlds than the other arms; it is a power check, not an equal-compute claim.",
+  "No external reviewer, no third-party audit, no AGI or general-RSI claim."
+ ]
+}

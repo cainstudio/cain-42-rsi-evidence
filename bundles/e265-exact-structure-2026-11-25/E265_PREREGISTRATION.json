@@ -1,0 +1,85 @@
+{
+ "schema": "cain42.e265.preregistration.v1",
+ "evolution": "E265",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T13:03:24Z",
+ "head_at_freeze": "a105705b7456fe66686bd5b5ef83c9ba12b6d969",
+ "title": "Exact structure recovery at scale: consistency-first identification vs accuracy-greedy",
+ "question": "Can a consistency-first exact-cover synthesizer recover the exact DNF rule on sealed worlds with more features and longer terms than development, where accuracy-greedy locks in locally accurate but spurious terms?",
+ "forensic_motivation": "E264 reported 5/24 exact on a '3-literal, 3-term' sealed grammar. Its world generator reused features across terms and silently collapsed terms to 1-2 literals, so the intended structure was not tested. E265 measures that defect and tests the intended structure with exact-length terms.",
+ "design": {
+  "env": "noise-free DNF; exact-length terms; one negated literal per sealed rule",
+  "dev": {
+   "worlds": 16,
+   "features": 8,
+   "terms": 2,
+   "term_len": 2,
+   "train": 240,
+   "test": 120
+  },
+  "sealed_primary": {
+   "worlds": 48,
+   "features": 12,
+   "terms": 4,
+   "term_len": 3,
+   "train": 160,
+   "test": 200
+  },
+  "sealed_secondary": {
+   "worlds": 48,
+   "features": 12,
+   "terms": 4,
+   "term_len": 4,
+   "train": 200,
+   "test": 200
+  },
+  "salts": [
+   "primary",
+   "replication"
+  ],
+  "seed_rule": "seed = int.from_bytes(sha256(set_label + salt + index)[:8], 'big')",
+  "exact": "recovered rule mask equals the true rule mask on all 2**12 assignments",
+  "arms": [
+   "exact_cover",
+   "consistent_greedy",
+   "accuracy_greedy",
+   "table",
+   "random"
+  ],
+  "selection": "exact_cover: keep terms no negative row satisfies; cover held-out positives; rank candidate covers on the remaining positive rows",
+  "checkpoint": "gen0 candidate hash + single-term validation scores + hash chain; resume recompute",
+  "external": "NOT_OBTAINED",
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_primary_exact": "exact_cover solves >= 44/48 primary (3-literal) sealed worlds exactly",
+  "H2_beats_accuracy_greedy": "exact_cover exact > accuracy_greedy exact (McNemar one-sided p < 0.05) and mean test accuracy is higher with a paired-bootstrap CI lower bound > 0",
+  "H3_secondary_exact": "exact_cover solves >= 40/48 secondary (4-literal) sealed worlds exactly",
+  "H4_replication": "the replication salt repeats H1 and H3",
+  "H5_consistency_mechanism": "consistent_greedy exact > accuracy_greedy exact (McNemar one-sided p < 0.05) on the primary set: the consistency filter is the driver, reported whether or not exact cover adds more",
+  "H6_e264_forensic": "E264's sealed generator collapsed at least one term below its declared 3 literals",
+  "H7_checkpoint_resume": "checkpoint chain and resume recompute verify"
+ },
+ "verdict_rule": "EXACT_STRUCTURE_RECOVERY_SUPPORTED iff H1-H7 are all SUPPORTED; H8 external review is BLOCKED and is not required to run",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "hypothesis": "H8_external_review"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e265/world.py": "80b89e6347debc85d3a536a892840e297b061d9518f52c1855e585da5b0cee2b",
+  "cain/cain2027/e265/rules.py": "1fbab1a9ea60226bdd206c71fe03d82342b87db48f10f3b34f43e48fd5930cd6",
+  "cain/cain2027/e265/run.py": "e6c349818a89dd960da4abe51c8add5009e9b87ca8b4b049c8d239b944d3693f",
+  "cain/cain2027/e265/prereg.py": "7f37c205cc220eb248bcf07217186f95797b635bd9f21466795c431705700960"
+ },
+ "salt_commitment_sha256": {
+  "primary": "6e074664001b57de75425c648f6970a4c87b66bacc64601212e860e2d1653a4a",
+  "replication": "63f188fa0bcb48673ece23d2c3a5aebe7d7a678ec4cedd08a9ec62b89238cdbf"
+ },
+ "limits": [
+  "constructed noise-free DNF; the inductive bias (an exact consistent rule exists) is true by construction",
+  "development exposes only 8 features / 2-literal terms; sealed uses 12 features / 3-4 literal terms",
+  "48 sealed worlds per set per salt; 192 sealed worlds total",
+  "external reviewer NOT OBTAINED; same team wrote worlds, arms and verifier",
+  "no third-party audit; no model call; no API spend"
+ ]
+}

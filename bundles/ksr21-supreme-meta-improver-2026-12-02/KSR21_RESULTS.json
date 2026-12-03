@@ -1,0 +1,583 @@
+{
+  "schema": "cain42.ksr21.results.v1",
+  "n_pairs": 48,
+  "salts": [
+    "ksr21-c-5a32e3d3f9898c635ce5ab08",
+    "ksr21-c-431f1e6e05bcb88450238332"
+  ],
+  "arms": {
+    "A_frozen": {
+      "train_mean": 0.536024,
+      "transfer_mean": 0.333333,
+      "evals_mean": 539.81,
+      "admitted_mean": 10.354,
+      "useful_rate": 0.731908,
+      "label": "frozen KSR-20 improver"
+    },
+    "B_ksr20_meta": {
+      "train_mean": 0.492188,
+      "transfer_mean": 0.275174,
+      "evals_mean": 539.9,
+      "admitted_mean": 6.938,
+      "useful_rate": 0.83006,
+      "label": "KSR-20 meta-step at equal budget"
+    },
+    "C_random": {
+      "train_mean": 0.522135,
+      "transfer_mean": 0.28559,
+      "evals_mean": 537.75,
+      "admitted_mean": 8.625,
+      "useful_rate": 0.737153,
+      "label": "random operator"
+    },
+    "D_double_compute": {
+      "train_mean": 0.606771,
+      "transfer_mean": 0.352431,
+      "evals_mean": 1080,
+      "admitted_mean": 9.875,
+      "useful_rate": 0.830683,
+      "label": "2x-compute frozen control"
+    },
+    "F_strong": {
+      "train_mean": 0.597656,
+      "transfer_mean": 0.358507,
+      "evals_mean": 537.27,
+      "admitted_mean": 8.667,
+      "useful_rate": 0.84432,
+      "label": "strongest hand-designed operator"
+    },
+    "G_full": {
+      "train_mean": 0.639323,
+      "transfer_mean": 0.388021,
+      "evals_mean": 566.69,
+      "admitted_mean": 17.396,
+      "useful_rate": 0.616757,
+      "label": "KSR-21 full"
+    },
+    "G_no_diagnosis": {
+      "train_mean": 0.598524,
+      "transfer_mean": 0.34809,
+      "evals_mean": 493.12,
+      "admitted_mean": 15.604,
+      "useful_rate": 0.595446,
+      "label": "KSR-21 without causal diagnosis"
+    },
+    "G_no_invention": {
+      "train_mean": 0.588108,
+      "transfer_mean": 0.366319,
+      "evals_mean": 625.79,
+      "admitted_mean": 19.75,
+      "useful_rate": 0.471128,
+      "label": "KSR-21 without invention"
+    },
+    "G_no_memory": {
+      "train_mean": 0.588108,
+      "transfer_mean": 0.366319,
+      "evals_mean": 625.79,
+      "admitted_mean": 19.75,
+      "useful_rate": 0.471128,
+      "label": "KSR-21 without memory"
+    },
+    "G_no_selection": {
+      "train_mean": 0.650608,
+      "transfer_mean": 0.40191,
+      "evals_mean": 575.25,
+      "admitted_mean": 17.625,
+      "useful_rate": 0.616788,
+      "label": "KSR-21 without charged selection"
+    }
+  },
+  "hypotheses": [
+    {
+      "n": 48,
+      "mean": 0.103299,
+      "sd": 0.115153,
+      "ci95": [
+        0.069862,
+        0.136735
+      ],
+      "p_one_sided": 6.357042880988928e-08,
+      "wins": 38,
+      "losses": 9,
+      "ties": 1,
+      "sign_test_p": 1.2452015312192087e-05,
+      "mde80": 0.042005,
+      "class": "CONFIRMED",
+      "id": "H01",
+      "statement": "full > frozen (train)",
+      "bootstrap95": [
+        0.070747,
+        0.136285
+      ],
+      "holm_p": 7.628451457186713e-07,
+      "supported": true
+    },
+    {
+      "n": 48,
+      "mean": 0.041667,
+      "sd": 0.084215,
+      "ci95": [
+        0.017213,
+        0.06612
+      ],
+      "p_one_sided": 0.0006373361251293952,
+      "wins": 28,
+      "losses": 7,
+      "ties": 13,
+      "sign_test_p": 0.0002541302237659693,
+      "mde80": 0.03072,
+      "class": "SIGNIFICANT_BELOW_SESOI",
+      "id": "H02",
+      "statement": "full > strongest fixed operator (train)",
+      "bootstrap95": [
+        0.018229,
+        0.065104
+      ],
+      "holm_p": 0.003824016750776371,
+      "supported": false
+    },
+    {
+      "n": 48,
+      "mean": 0.032552,
+      "sd": 0.106308,
+      "ci95": [
+        0.001683,
+        0.063421
+      ],
+      "p_one_sided": 0.019593196279552028,
+      "wins": 27,
+      "losses": 16,
+      "ties": 5,
+      "sign_test_p": 0.06314473719271518,
+      "mde80": 0.038779,
+      "class": "SIGNIFICANT_BELOW_SESOI",
+      "id": "H03",
+      "statement": "full > 2x-compute control (train)",
+      "bootstrap95": [
+        0.003038,
+        0.062934
+      ],
+      "holm_p": 0.09796598139776014,
+      "supported": false
+    },
+    {
+      "n": 48,
+      "mean": 0.147135,
+      "sd": 0.101918,
+      "ci95": [
+        0.117542,
+        0.176729
+      ],
+      "p_one_sided": 1.5909495942878493e-13,
+      "wins": 43,
+      "losses": 2,
+      "ties": 3,
+      "sign_test_p": 2.944489096989855e-11,
+      "mde80": 0.037177,
+      "class": "CONFIRMED",
+      "id": "H04",
+      "statement": "full > KSR-20 meta at equal budget (train)",
+      "bootstrap95": [
+        0.119358,
+        0.174913
+      ],
+      "holm_p": 2.068234472574204e-12,
+      "supported": true
+    },
+    {
+      "n": 48,
+      "mean": 0.117188,
+      "sd": 0.141926,
+      "ci95": [
+        0.075976,
+        0.158399
+      ],
+      "p_one_sided": 3.554724025134348e-07,
+      "wins": 36,
+      "losses": 4,
+      "ties": 8,
+      "sign_test_p": 9.285122359870002e-08,
+      "mde80": 0.051772,
+      "class": "CONFIRMED",
+      "id": "H05",
+      "statement": "full > random operator (train)",
+      "bootstrap95": [
+        0.078993,
+        0.15842
+      ],
+      "holm_p": 3.910196427647783e-06,
+      "supported": true
+    },
+    {
+      "n": 48,
+      "mean": 0.029514,
+      "sd": 0.123949,
+      "ci95": [
+        -0.006477,
+        0.065505
+      ],
+      "p_one_sided": 0.05283678354135801,
+      "wins": 24,
+      "losses": 8,
+      "ties": 16,
+      "sign_test_p": 0.0035001833457499743,
+      "mde80": 0.045214,
+      "class": "UNDERPOWERED",
+      "id": "H06",
+      "statement": "full > strongest fixed operator (transfer)",
+      "bootstrap95": [
+        -0.00434,
+        0.065972
+      ],
+      "holm_p": 0.21134713416543205,
+      "supported": false
+    },
+    {
+      "n": 48,
+      "mean": 0.03559,
+      "sd": 0.163758,
+      "ci95": [
+        -0.01196,
+        0.083141
+      ],
+      "p_one_sided": 0.0694127851878803,
+      "wins": 23,
+      "losses": 9,
+      "ties": 16,
+      "sign_test_p": 0.010030803503468633,
+      "mde80": 0.059735,
+      "class": "UNDERPOWERED",
+      "id": "H07",
+      "statement": "full > 2x-compute control (transfer)",
+      "bootstrap95": [
+        -0.009549,
+        0.082465
+      ],
+      "holm_p": 0.21134713416543205,
+      "supported": false
+    },
+    {
+      "n": 48,
+      "mean": 0.051215,
+      "sd": 0.096285,
+      "ci95": [
+        0.023257,
+        0.079174
+      ],
+      "p_one_sided": 0.0002951340050711959,
+      "wins": 31,
+      "losses": 11,
+      "ties": 6,
+      "sign_test_p": 0.001443623987142928,
+      "mde80": 0.035123,
+      "class": "CONFIRMED",
+      "id": "H08",
+      "statement": "memory contributes (train)",
+      "bootstrap95": [
+        0.02474,
+        0.077257
+      ],
+      "holm_p": 0.0023610720405695673,
+      "supported": true
+    },
+    {
+      "n": 48,
+      "mean": 0.051215,
+      "sd": 0.096285,
+      "ci95": [
+        0.023257,
+        0.079174
+      ],
+      "p_one_sided": 0.0002951340050711959,
+      "wins": 31,
+      "losses": 11,
+      "ties": 6,
+      "sign_test_p": 0.001443623987142928,
+      "mde80": 0.035123,
+      "class": "CONFIRMED",
+      "id": "H09",
+      "statement": "invention contributes (train)",
+      "bootstrap95": [
+        0.02474,
+        0.077257
+      ],
+      "holm_p": 0.0023610720405695673,
+      "supported": true
+    },
+    {
+      "n": 48,
+      "mean": -0.011285,
+      "sd": 0.035428,
+      "ci95": [
+        -0.021572,
+        -0.000998
+      ],
+      "p_one_sided": 0.9838759626385499,
+      "wins": 1,
+      "losses": 8,
+      "ties": 39,
+      "sign_test_p": 0.998046875,
+      "mde80": 0.012923,
+      "class": "NEGATIVE",
+      "id": "H10",
+      "statement": "charged selection contributes (train)",
+      "bootstrap95": [
+        -0.022135,
+        -0.002604
+      ],
+      "holm_p": 1.0,
+      "supported": false
+    },
+    {
+      "n": 48,
+      "mean": 0.040799,
+      "sd": 0.066711,
+      "ci95": [
+        0.021428,
+        0.060169
+      ],
+      "p_one_sided": 5.238252009520661e-05,
+      "wins": 23,
+      "losses": 4,
+      "ties": 21,
+      "sign_test_p": 0.0001553744077682495,
+      "mde80": 0.024335,
+      "class": "CONFIRMED",
+      "id": "H11",
+      "statement": "causal diagnosis contributes (train)",
+      "bootstrap95": [
+        0.023438,
+        0.06033
+      ],
+      "holm_p": 0.0005238252009520661,
+      "supported": true
+    },
+    {
+      "n": 48,
+      "mean": 0.417101,
+      "sd": 0.109693,
+      "ci95": [
+        0.385249,
+        0.448952
+      ],
+      "p_one_sided": 0.0,
+      "wins": 48,
+      "losses": 0,
+      "ties": 0,
+      "sign_test_p": 3.552713678800501e-15,
+      "mde80": 0.040014,
+      "class": "CONFIRMED",
+      "id": "H12",
+      "statement": "within-run compounding (gen3 > gen1, full)",
+      "bootstrap95": [
+        0.385851,
+        0.447917
+      ],
+      "holm_p": 0.0,
+      "supported": true
+    },
+    {
+      "n": 48,
+      "mean": 0.019965,
+      "sd": 0.035688,
+      "ci95": [
+        0.009603,
+        0.030328
+      ],
+      "p_one_sided": 0.00016419802888767432,
+      "wins": 17,
+      "losses": 1,
+      "ties": 30,
+      "sign_test_p": 7.2479248046875e-05,
+      "mde80": 0.013018,
+      "class": "SIGNIFICANT_BELOW_SESOI",
+      "id": "H13",
+      "statement": "collaboration > isolated (train_mean)",
+      "bootstrap95": [
+        0.010634,
+        0.030816
+      ],
+      "holm_p": 0.0014777822599890689,
+      "supported": false
+    },
+    {
+      "n": 48,
+      "mean": 0.001736,
+      "sd": 0.022262,
+      "ci95": [
+        -0.004728,
+        0.0082
+      ],
+      "p_one_sided": 0.29576638366728725,
+      "wins": 5,
+      "losses": 5,
+      "ties": 38,
+      "sign_test_p": 0.623046875,
+      "mde80": 0.008121,
+      "class": "NONINFERIOR",
+      "id": "H14",
+      "statement": "collaboration non-inferior on union",
+      "bootstrap95": [
+        -0.003906,
+        0.008681
+      ],
+      "holm_p": null,
+      "supported": true
+    },
+    {
+      "n": 48,
+      "mean": -0.227563,
+      "sd": 0.143607,
+      "ci95": [
+        -0.269262,
+        -0.185864
+      ],
+      "p_one_sided": 0.9999999999999928,
+      "wins": 4,
+      "losses": 44,
+      "ties": 0,
+      "sign_test_p": 0.9999999999343707,
+      "mde80": 0.052385,
+      "class": "NEGATIVE",
+      "id": "H15",
+      "statement": "full's mechanisms more useful than F's",
+      "bootstrap95": [
+        -0.267231,
+        -0.186615
+      ],
+      "holm_p": 1.0,
+      "supported": false
+    },
+    {
+      "n": 48,
+      "mean": 0.103299,
+      "sd": 0.115153,
+      "ci95": [
+        0.069862,
+        0.136735
+      ],
+      "p_one_sided": 6.357042880988928e-08,
+      "wins": 38,
+      "losses": 9,
+      "ties": 1,
+      "sign_test_p": 1.2452015312192087e-05,
+      "mde80": 0.042005,
+      "class": "NONINFERIOR",
+      "id": "H16",
+      "statement": "no regression on development families",
+      "bootstrap95": [
+        0.070747,
+        0.136285
+      ],
+      "holm_p": null,
+      "supported": true
+    }
+  ],
+  "replication": {
+    "H02": {
+      "contrast": "G_full-F_strong",
+      "key": "train",
+      "per_salt": {
+        "ksr21-c-5a32e3d3f9898c635ce5ab08": 0.017361,
+        "ksr21-c-431f1e6e05bcb88450238332": 0.065972
+      },
+      "same_direction": true
+    },
+    "H03": {
+      "contrast": "G_full-D_double_compute",
+      "key": "train",
+      "per_salt": {
+        "ksr21-c-5a32e3d3f9898c635ce5ab08": 0.001736,
+        "ksr21-c-431f1e6e05bcb88450238332": 0.063368
+      },
+      "same_direction": true
+    },
+    "H06": {
+      "contrast": "G_full-F_strong",
+      "key": "transfer",
+      "per_salt": {
+        "ksr21-c-5a32e3d3f9898c635ce5ab08": 0.001736,
+        "ksr21-c-431f1e6e05bcb88450238332": 0.057292
+      },
+      "same_direction": true
+    },
+    "H10": {
+      "contrast": "G_full-G_no_selection",
+      "key": "train",
+      "per_salt": {
+        "ksr21-c-5a32e3d3f9898c635ce5ab08": -0.015625,
+        "ksr21-c-431f1e6e05bcb88450238332": -0.006944
+      },
+      "same_direction": true
+    }
+  },
+  "holm_family": [
+    "H01",
+    "H02",
+    "H03",
+    "H04",
+    "H05",
+    "H06",
+    "H07",
+    "H08",
+    "H09",
+    "H10",
+    "H11",
+    "H12",
+    "H13",
+    "H15"
+  ],
+  "hypotheses_summary": {
+    "supported": 9,
+    "total": 16,
+    "confirmed_strict": 6
+  },
+  "exploratory": {
+    "H17_bank_used_frac": 1.0,
+    "H17_bank_used_worlds": 48,
+    "H17_final_bank_mean": 40,
+    "H17_supported": true
+  },
+  "cost": {
+    "A_frozen": {
+      "evals_mean": 539.81,
+      "admitted_mean": 10.354
+    },
+    "B_ksr20_meta": {
+      "evals_mean": 539.9,
+      "admitted_mean": 6.938
+    },
+    "C_random": {
+      "evals_mean": 537.75,
+      "admitted_mean": 8.625
+    },
+    "D_double_compute": {
+      "evals_mean": 1080,
+      "admitted_mean": 9.875
+    },
+    "F_strong": {
+      "evals_mean": 537.27,
+      "admitted_mean": 8.667
+    },
+    "G_full": {
+      "evals_mean": 566.69,
+      "admitted_mean": 17.396
+    },
+    "G_no_diagnosis": {
+      "evals_mean": 493.12,
+      "admitted_mean": 15.604
+    },
+    "G_no_invention": {
+      "evals_mean": 625.79,
+      "admitted_mean": 19.75
+    },
+    "G_no_memory": {
+      "evals_mean": 625.79,
+      "admitted_mean": 19.75
+    },
+    "G_no_selection": {
+      "evals_mean": 575.25,
+      "admitted_mean": 17.625
+    }
+  }
+}

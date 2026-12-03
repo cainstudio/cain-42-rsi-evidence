@@ -1,0 +1,91 @@
+{
+ "schema": "cain42.mec1.prereg.v1",
+ "frozen_at": "2026-11-29T11:50:18Z",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "question": "Is the depth-3 XOR ceiling caused by the composition operator rather than by allocation or selection? Residual backfitting is blind to XOR marginals (E[y|x_A]=0.5); a joint search over partition hypotheses is not.",
+ "relation": "OEC-1/2 and SEL-1 located the ceiling at the learner class; MEC-1 changes the operator.",
+ "design": {
+  "members": [
+   "STUMP",
+   "TREE2",
+   "X2B (backfit)",
+   "XP (joint structural search)",
+   "RANDPAIR (bloat)"
+  ],
+  "arms": {
+   "FLAT": [
+    "STUMP",
+    "TREE2"
+   ],
+   "BACKFIT": [
+    "STUMP",
+    "TREE2",
+    "X2B"
+   ],
+   "SEARCH": [
+    "STUMP",
+    "TREE2",
+    "XP"
+   ],
+   "SEARCH_ONLY": [
+    "XP"
+   ],
+   "BLOAT": [
+    "STUMP",
+    "TREE2",
+    "RANDPAIR"
+   ]
+  },
+  "partitions": [
+   [
+    [
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5,
+     6,
+     7
+    ]
+   ],
+   [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     3,
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ]
+   ]
+  ],
+  "grammar": "literals, negations, AND/OR/XOR of pairs, majority-of-three per group",
+  "protocol": "fit 80 labels (2% noise); select on 40; score on 200 clean; 36 envs/salt; 2 salts",
+  "operator": "XP maximises joint accuracy over candidate tuples and partition hypotheses"
+ },
+ "hypotheses": {
+  "H1_beats_flat": "SEARCH beats FLAT by >= 0.10 on sealed depth-3 accuracy on both salts.",
+  "H2_beats_backfit": "SEARCH beats BACKFIT (residual backfitting) by >= 0.10 on both salts.",
+  "H3_recovers_structure": "SEARCH reaches >= 0.90 absolute on sealed depth-3 accuracy on both salts.",
+  "H4_shallow_no_harm": "On depth-1/2 environments SEARCH is within 0.02 of FLAT on both salts.",
+  "H5_deterministic": "Recomputing every environment reproduces every row exactly on both salts.",
+  "H6_two_group_near_perfect": "On two-group XOR environments SEARCH reaches >= 0.95 on both salts.",
+  "H7_three_group_ceiling": "On three-group XOR environments SEARCH reaches >= 0.75 on both salts.",
+  "H8_external_review": "BLOCKED (no outside reviewer)."
+ },
+ "verdict_rule": "MECHANISM_CLASS_SUPPORTED iff H1-H5 SUPPORTED; H6/H7 descriptive gates; H8 BLOCKED",
+ "pilot_disclosure": "No pilot. Thresholds fixed before the run.",
+ "salt_commitments": [
+  "7b2f8a1ed10c00c93c65611b053d808339c8884b936e834f2e1e000e8e21aa12",
+  "7c75ee890fb6efd3016011d7a2059096df743f13d32e4e25ad6c1810c5d34aa4"
+ ]
+}

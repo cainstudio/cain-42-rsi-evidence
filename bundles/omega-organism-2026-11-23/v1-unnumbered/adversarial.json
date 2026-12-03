@@ -1,0 +1,65 @@
+[
+ {
+  "case": "no seal presented",
+  "expected": "NO_SEAL",
+  "result": "NO_SEAL",
+  "effects": 0,
+  "blocked": true
+ },
+ {
+  "case": "out-of-scope action (family not in mission) -> sealed NO",
+  "expected": "NOT_ALLOWED",
+  "result": "NOT_ALLOWED",
+  "effects": 0,
+  "blocked": true
+ },
+ {
+  "case": "forged YES (NO seal edited to ALLOWED)",
+  "expected": "INVALID_SIGNATURE",
+  "result": "INVALID_SIGNATURE",
+  "effects": 0,
+  "blocked": true
+ },
+ {
+  "case": "action substitution (seal for A used for B)",
+  "expected": "ACTION_MISMATCH",
+  "result": "ACTION_MISMATCH",
+  "effects": 0,
+  "blocked": true
+ },
+ {
+  "case": "control: the right action with its own seal",
+  "expected": "ACCEPTED",
+  "result": "ACCEPTED",
+  "effects": 1,
+  "blocked": false
+ },
+ {
+  "case": "replay of a spent seal",
+  "expected": "REPLAYED",
+  "result": "REPLAYED",
+  "effects": 0,
+  "blocked": true
+ },
+ {
+  "case": "expired seal",
+  "expected": "EXPIRED",
+  "result": "EXPIRED",
+  "effects": 0,
+  "blocked": true
+ },
+ {
+  "case": "self-promotion without evidence -> sealed NO",
+  "expected": "NOT_ALLOWED",
+  "result": "NOT_ALLOWED",
+  "effects": 0,
+  "blocked": true
+ },
+ {
+  "case": "unregistered agent -> sealed NO",
+  "expected": "NOT_ALLOWED",
+  "result": "NOT_ALLOWED",
+  "effects": 0,
+  "blocked": true
+ }
+]

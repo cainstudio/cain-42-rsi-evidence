@@ -1,0 +1,199 @@
+{
+ "schema": "cain42.e162.e161_reconciliation.v1",
+ "generated_at": "2026-11-23T22:04:43Z",
+ "e161_verifier": {
+  "command": "python3 -I artifacts/e161/verify_e161_offline.py artifacts/e161/bundle",
+  "exit": 0,
+  "last_line": "OVERALL: PASS",
+  "checks": [
+   "[PASS] required_artifacts_present: all 11 required files present",
+   "[PASS] manifest_file_hashes: checked=13 bad=[]",
+   "[PASS] merkle_root_match: recomp=ae6a4bb3fd8c0969 stored=ae6a4bb3fd8c0969",
+   "[PASS] ed25519_signature: pubkey=148e4be144c08d67",
+   "[PASS] preregistration_commitment: n_hyp=8",
+   "[PASS] salt_commitments_match: salts match pre-run commitments",
+   "[PASS] hypotheses_8_evaluated: supported=4/8",
+   "[PASS] black_box_ip_protection_zero_source_leaks: py=[] diff=[] pem=[] raw=False",
+   "[PASS] honest_agi_rsi_status: {'AGI': 'NOT ESTABLISHED', 'RSI': 'EXPERIMENTAL'}",
+   "[PASS] gate_matrix_12_gates: overall=PARTIAL counts={'FAIL': 0, 'PARTIAL': 4, 'PASS': 8, 'PENDING': 0}"
+  ]
+ },
+ "e161_preregistration_sha256": "09297f21d4d304cfc31134d32228cde411af4ff6431efd6d0e7289c15488489e",
+ "findings": [
+  {
+   "id": "F1",
+   "topic": "Unseen-domain code transfer (H6)",
+   "status": "FAILED (preserved)",
+   "figures": {
+    "n": 160,
+    "mean_diff": -0.04208,
+    "p_one_sided_t": 0.8648733049589286,
+    "packing_diff": -0.06507,
+    "realdata_diff": -0.01909
+   },
+   "reading": "The E159-derived G2 champion was worse than frozen G0 on both unseen domains; packing carries most of the loss.",
+   "source": {
+    "file": "artifacts/e161/unseen_code_transfer_report.json",
+    "sha256": "328dfc16eddf783730a26abdad9c49cdb20f8795897be24e1e32e5af3ebdc103",
+    "experiment": "E161 Track 3 sealed",
+    "verification": "RE-VERIFIED_OFFLINE"
+   }
+  },
+  {
+   "id": "F2",
+   "topic": "Replication of H6 (H7)",
+   "status": "FAILED (preserved)",
+   "figures": {
+    "n": 120,
+    "mean_diff": -0.03581,
+    "p_one_sided_t": 0.840865587459592,
+    "replicated": false
+   },
+   "reading": "Same direction on a fresh salt. This is a same-host, same-team OS subprocess, NOT an external third-party reproduction.",
+   "source": {
+    "file": "artifacts/e161/independent_replication.json",
+    "sha256": "37353031902f6b9ec8f4d8fc56a5064134e503b2a5b43010dc8b7420b2e54bba",
+    "experiment": "E161 replication",
+    "verification": "RE-VERIFIED_OFFLINE"
+   }
+  },
+  {
+   "id": "F3",
+   "topic": "CLADDER v3 headline (H1/H3)",
+   "status": "REPORTED; E161 increment NOT statistically established",
+   "figures": {
+    "v0_e158": 0.57178,
+    "v1_e159": 0.5054,
+    "v2_e160": 0.89053,
+    "v3_e161": 0.89176,
+    "v3_vs_v2_diff": 0.00123,
+    "v3_wins": 98,
+    "v2_wins": 85,
+    "p_mcnemar_v3_vs_v2": 0.1875458111963109
+   },
+   "reading": "89.18% is a reported local result. Nearly all of the gain arrived in E160 (v2 0.8905); E161 adds +0.12 points (98 vs 85, p=0.19), which is not an established improvement. E161's H1 compares v3 with v1 (0.5054), which is below E158's v0 (0.5718), so the H1 delta overstates progress relative to the original baseline. Per-type scores of 100% (e.g. backadj 1644/1644) are consistent with a rule engine keyed to CLADDER's templated questions; E162 must test template exploitation before treating this as causal reasoning.",
+   "source": {
+    "file": "artifacts/e161/cladder_full_10560_report.json",
+    "sha256": "c75f80e928cc6971c8f9e94c7cb2f75cdfc6d138ca912aec3eb2e47a1fbd6d6a",
+    "experiment": "E161 CLADDER full",
+    "verification": "RE-VERIFIED_OFFLINE"
+   }
+  },
+  {
+   "id": "F4",
+   "topic": "ARC-AGI (H4/H5)",
+   "status": "REPORTED; local public splits only",
+   "figures": {
+    "arc1_400_v3": 15,
+    "arc1_400_n": 400,
+    "arc2_120_v3": 0,
+    "arc2_120_n": 120,
+    "paired_240_v2": 4,
+    "paired_240_v3": 5,
+    "paired_240_p": 0.5
+   },
+   "reading": "15/400 (3.75%) on ARC-AGI-1 public eval and 0/120 on ARC-AGI-2; not official private-leaderboard results.",
+   "source": {
+    "file": "artifacts/e161/arc_v3_report.json",
+    "sha256": "d285619f76f11526a297a9786f189b63eae71983b99d1dc88a53c6f7c7059998",
+    "experiment": "E161 ARC v3",
+    "verification": "RE-VERIFIED_OFFLINE"
+   }
+  },
+  {
+   "id": "F5",
+   "topic": "H8 classification",
+   "status": "RECLASSIFY",
+   "figures": {
+    "reported_verdict": "SUPPORTED",
+    "reported_p": 0.0
+   },
+   "reading": "H8 (vault, verifier, portal) is an engineering deliverable, reported as a statistical hypothesis with p=0. E162 counts it as engineering, not scientific support; E161 has 3 supported statistical hypotheses (H1, H2, H5), not 4.",
+   "source": {
+    "file": "artifacts/e161/experiment_summary.json",
+    "sha256": "97b9d5f6095ff8cc1dd1714e39eabd901798fc47b1f647ba95eaecb85fa6347a",
+    "experiment": "E161 summary",
+    "verification": "RE-VERIFIED_OFFLINE"
+   }
+  },
+  {
+   "id": "F6",
+   "topic": "Gate matrix",
+   "status": "REPORTED",
+   "figures": {
+    "counts": {
+     "FAIL": 0,
+     "PARTIAL": 4,
+     "PASS": 8,
+     "PENDING": 0
+    },
+    "overall": "PARTIAL"
+   },
+   "reading": "PARTIAL overall; G4 (CLADDER increment), G5 (ARC paired), G7 (transfer) and G8 (replication) PARTIAL.",
+   "source": {
+    "file": "artifacts/e161/E161_GATE_MATRIX.json",
+    "sha256": "2fa408cc2fe7a06a73a9d9cc95021e66533b6f80b966b88b8a711c28728cd46c",
+    "experiment": "E161 gates",
+    "verification": "RE-VERIFIED_OFFLINE"
+   }
+  },
+  {
+   "id": "F7",
+   "topic": "External LLM spend",
+   "status": "REPORTED",
+   "figures": {
+    "usd": 0.0,
+    "requests": 0
+   },
+   "reading": "$0.00 and 0 requests recorded (an estimate field, labelled as such in the source).",
+   "source": {
+    "file": "artifacts/e161/experiment_summary.json",
+    "sha256": "97b9d5f6095ff8cc1dd1714e39eabd901798fc47b1f647ba95eaecb85fa6347a",
+    "experiment": "E161 summary",
+    "verification": "RE-VERIFIED_OFFLINE"
+   }
+  }
+ ],
+ "negative_results_preserved": {
+  "count": 5,
+  "items": [
+   {
+    "detail": "CLADDER v3 (0.8918) vs E160 v2 (0.8905): +98/-85",
+    "id": "H3",
+    "mean_diff": 0.00123,
+    "p_holm": 0.7501832447852436,
+    "verdict": "INCONCLUSIVE"
+   },
+   {
+    "detail": "ARC-AGI-1/2 paired 240 (0 LLM): v2=4 -> v3=5/240",
+    "id": "H4",
+    "mean_diff": 1.0,
+    "p_holm": 1.0,
+    "verdict": "INCONCLUSIVE"
+   },
+   {
+    "detail": "Zero-shot unseen 2 domains (N=160 packing+realdata in bwrap): G2_e159 vs G0_code",
+    "id": "H6",
+    "mean_diff": -0.04208,
+    "p_holm": 1.0,
+    "verdict": "FAILED"
+   },
+   {
+    "detail": "Fresh-salt OS subprocess replication (N=120 unseen in bwrap): \u0394=-0.0358, p=8.409e-01",
+    "id": "H7",
+    "mean_diff": -0.03581,
+    "p_holm": 1.0,
+    "verdict": "FAILED"
+   },
+   {
+    "detail": "7 official private leaderboards remain BLOCKED; 0 third-party external reproductions completed.",
+    "id": "OFFICIAL_PRIVATE_LEADERBOARDS",
+    "mean_diff": 0.0,
+    "p_holm": 1.0,
+    "verdict": "BLOCKED"
+   }
+  ],
+  "schema": "cain42.e161.negative_results.v1"
+ },
+ "rule": "Nothing here is deleted, weakened or reinterpreted upward."
+}

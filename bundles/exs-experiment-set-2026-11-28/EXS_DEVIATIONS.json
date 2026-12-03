@@ -1,0 +1,23 @@
+{
+ "schema": "cain42.exs.deviations.v1",
+ "deviations": [
+  {
+   "id": "D0",
+   "phase": "design",
+   "kind": "PILOT_SELECTION",
+   "text": "Design constants (twelve 64-row designs, 16-row scan, 48-row fresh confirmation, eight committed designs at 30 rows, alpha 0.01, 200 campaigns, three world regimes) were chosen on a pilot with two non-sealed salts (artifacts/exs/pilot/, EXS_PILOT.json). The sealed run uses two fresh committed salts."
+  },
+  {
+   "id": "D1",
+   "phase": "pre-freeze",
+   "kind": "DESIGN_CHANGE",
+   "text": "The first draft drew the 48 'fresh' confirmation rows independently of the design's 64 rows, so they overlapped the 16 scan rows (the provenance probe showed overlap in 100% of campaigns). The fresh set is now the winner's 48 unread rows, and a separate arm ('topup_reused') deliberately re-reads the scan rows and calls them fresh. Before the freeze; no sealed result existed."
+  },
+  {
+   "id": "D2",
+   "phase": "post-run/pre-publication",
+   "kind": "NAMING_FIX",
+   "text": "The declared verdict name in the preregistration said FRESH_CONFIRMATION_SUPPORTED while the engine returned EXPERIMENT_SET_COMMITMENT_SUPPORTED. The two are aligned to EXPERIMENT_SET_COMMITMENT_SUPPORTED and the auditor's expected string is updated. Metadata/verifier only: no measurement, arm, threshold, salt or hypothesis changed; the freeze record's verifier hash is amended."
+  }
+ ]
+}

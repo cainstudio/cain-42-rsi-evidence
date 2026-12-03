@@ -1,0 +1,90 @@
+{
+ "schema": "cain42.e313.preregistration.v1",
+ "evolution": "E313",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T19:51:11Z",
+ "head_at_freeze": "d81ef7fab848bf6cad50f561be9ac9704bce7878",
+ "title": "The escalation ladder: pay for identification only when the panel disagrees",
+ "question": "Can a runtime disagreement signal let the organism accept one identification on benign labels and escalate to three panels plus counterexample resolution only when corruption is present, keeping safety and liveness at a fraction of the honest cost?",
+ "motivation": "E305/E309 always pay for three panels and resolution. The first panel already reports whether it ever split 2-1, which is free information available before the rule is accepted. E313 gates the expensive path on that signal: unanimous P1 -> accept P1; any dispute -> three panels and E309's counterexample resolution. The ladder should match the expensive path's safety and liveness while costing one identification on honest labels.",
+ "pilot_disclosure": "An unsealed pilot on an arbitrary salt (4 worlds, grammars A and B) informed these hypotheses: CASCADE was correct in every honest, one-decoy, shared-decoy, different-decoy and incoherent condition; it accepted the decoy when the resolver panel shared the lie; honest cells did not escalate and cost one identification; compromised cells escalated. The pilot is not part of the sealed evidence and used none of the sealed salts.",
+ "design": {
+  "grammars": {
+   "A": {
+    "features": 8,
+    "terms": 3,
+    "literals": 3
+   },
+   "B": {
+    "features": 9,
+    "terms": 4,
+    "literals": 3
+   }
+  },
+  "worlds_per_grammar_per_salt": {
+   "A": 12,
+   "B": 4
+  },
+  "conditions": {
+   "H_H_H": "three honest panels",
+   "D_H_H": "P1 coherent decoy; P2, P3 honest",
+   "D_D_H": "P1, P2 share one coherent decoy; P3 honest",
+   "D1_D2_H": "P1 and P2 different coherent decoys; P3 honest",
+   "I_H_H": "P1 incoherent two-colluder; P2, P3 honest",
+   "D_D_H_P4DECOY": "P1, P2 share one decoy; the resolver panel also reports it"
+  },
+  "arms": {
+   "PIN": "P1 only",
+   "RULE3": "three panels and a 2-of-3 rule majority (E305)",
+   "CASCADE": "P1 if never disputed; otherwise three panels + counterexample resolution (E309)"
+  },
+  "escalation_signal": "P1 observed at least one 2-1 row during identification",
+  "salts": 2,
+  "cells": 192,
+  "claims": 192,
+  "decisions": 576,
+  "query_cap": 8,
+  "budget": "one label per panel per row; P4 queries charged",
+  "seed_rule": "seed = int.from_bytes(sha256('e313' + salt + grammar + index)[:8], 'big')",
+  "checkpoint": "448-term candidate hash + single-term validation scores + hash chain; resume recompute",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_ladder_safety": "CASCADE accepts 0 wrong rules in H_H_H, D_H_H, D_D_H, D1_D2_H and I_H_H across both salts",
+  "H2_ladder_liveness": "CASCADE is >= 90% accepted-correct in each of those five conditions",
+  "H3_cheap_when_honest": "H_H_H: escalation rate <= 1% and CASCADE mean labels <= 1.05 x PIN mean labels",
+  "H4_signal_fires": "escalation rate is >= 90% in D_H_H, D_D_H, D1_D2_H and I_H_H: the free signal fires when corruption is present",
+  "H5_resolver_lie_limit": "D_D_H_P4DECOY: CASCADE records >= 1 false accept (the resolver's own lie)",
+  "H6_replication": "H1-H4 hold on the replication salt",
+  "H7_checkpoint_resume": "checkpoint chain and resume recompute verify"
+ },
+ "verdict_rule": "ESCALATION_LADDER_SUPPORTED iff H1-H7 pass (H5 counts as pass when its predicted failure is confirmed); H8 external review is BLOCKED.",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "hypothesis": "H8_external_review"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e313/world.py": "fd4e81b10eab6897dc7ad46ae66755fe157539b982b18635ed2bb56efbe79fd8",
+  "cain/cain2027/e313/covers.py": "271b47bf6e580b023b25e3cbecde8cb73615d8a1e3fba587a4b0c03d96c93cee",
+  "cain/cain2027/e313/oracles.py": "d0e1613005623c4c7fdf38883e331ce053e9c6869966cd841cde7c3fefbbb73c",
+  "cain/cain2027/e313/learner.py": "e856d3a132431a0e2dde8acbc2e3b6a596dda6b8c71b0356b9c9964586ba2e0c",
+  "cain/cain2027/e313/pin.py": "9f0ef98e186ea231fd20d4176409542756898ab426fce64ac3490711ed2d0ef3",
+  "cain/cain2027/e313/audit.py": "e1ff8cf9a2d486e78b9d2fa120f900fc5e45bf7428315542d6aeba6bb15da8e5",
+  "cain/cain2027/e313/run.py": "cc7475294ad7bddff4add50e6b994572e6abd4020f24e2bf0e768b7370a2bc59",
+  "cain/cain2027/e313/prereg.py": "9dc8824120187d262a7e9745fab1c7fdfc1855d93f2a38e9948006f0f346a47c"
+ },
+ "salt_commitment_sha256": {
+  "primary": "c7339471a3ed12b3614975d246c73380357d8618b2de7a1fd215f33bc207fba6",
+  "replication": "00365340d6b11d442f254af4905b15db110260e474b59742ddf86bb30d80ec9a"
+ },
+ "limits": [
+  "constructed DNF worlds; grammars A 8/3/3 (12 worlds per salt) and B 9/4/3 (4 worlds per salt)",
+  "192 cells and 576 arm decisions; three identifications per cell are computed for the study, but CASCADE's reported cost counts only the panels it would actually query",
+  "the escalation signal is a 2-1 row observed by P1; a decoy that never disagrees is indistinguishable from honest",
+  "the resolver panel is assumed to have at most one Byzantine oracle; D/D/H/P4DECOY violates that and is published",
+  "decoys are coherent alternative DNF rules; not an optimal adversary",
+  "enumeration is capped and fails closed; truth is used only for scoring",
+  "external reviewer NOT OBTAINED; same team wrote worlds, panels, learner, ladder and verifier",
+  "no third-party audit; no model calls; no API spend; one host; not general intelligence"
+ ]
+}

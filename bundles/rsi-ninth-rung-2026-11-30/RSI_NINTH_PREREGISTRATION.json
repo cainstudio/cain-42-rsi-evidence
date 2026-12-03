@@ -1,0 +1,65 @@
+{
+ "created_at": "2026-11-30T23:49:07Z",
+ "decidability": {
+  "n_per_rung": 20,
+  "rule": "exact counts; one failed task or one false admission fails the arm gate",
+  "unit": "one task at a rung"
+ },
+ "design": {
+  "arms": [
+   "FIXED",
+   "SELF_REWRITE",
+   "OPEN_STREAM",
+   "EXCHANGE_RANDOM",
+   "EXCHANGE_GOAL",
+   "UNVERIFIED",
+   "ORACLE"
+  ],
+  "base_families": [
+   1,
+   2,
+   3
+  ],
+  "decoys": [
+   "D4",
+   "D5",
+   "D6"
+  ],
+  "families": 9,
+  "tasks_per_rung": 20,
+  "tools_per_family": 8,
+  "valid_packages": [
+   "P4",
+   "P5",
+   "P6",
+   "P7",
+   "P8",
+   "P9"
+  ]
+ },
+ "disclosure": {
+  "external_review": "NOT_OBTAINED",
+  "no_model_calls": true,
+  "pilot": "unsealed pilot confirmed exact counts; sealed run uses fresh salts",
+  "scope": "constructive coverage microcosm; tools are exact labels; not a production mech_* operator"
+ },
+ "engine_files": {
+  "cain/rsi_ninth/run.py": "59b1a77105f745ef1c18350f00008d10c5f157de454cb3ff43f6eea31a17e73f"
+ },
+ "hypotheses": {
+  "H1": "base 20/20 at rung 3 and 0/20 at rungs 4-9",
+  "H2": "1,000 same-alphabet rewrites stay 0/20 at rungs 4-9",
+  "H3": "non-saturating stream without new tools stays 0/20",
+  "H4": "goal-directed verified exchange solves 20/20 at rungs 4..9 in 6 packages with 0 false admissions",
+  "H5": "goal uses fewer packages than random mean",
+  "H6": "unverified exchange admits poison; verified admits none",
+  "H7": "H1-H6 on both salts"
+ },
+ "prereg_sha256": "76968f9fcfa818df749c8e7f46935c1c01eb7e6aab5d6d4fd1159744ab49e3c5",
+ "question": "Can verified representation expansion reach the ninth rung after the base alphabet saturates at rung 3?",
+ "salt_commitment": "ff7ad79d794e35f977d00bf97d258fd6e1c6a3eb9b3458148187193729395a63",
+ "schema": "cain42.rsi_ninth.preregistration.v1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "RSI-NINTH",
+ "title": "Representation expansion reaches the ninth rung"
+}

@@ -1,0 +1,44 @@
+{
+ "mapping": {
+  "xor": [
+   "par_2",
+   "par_3",
+   "par_4",
+   "par3_feat4",
+   "par4_feat4",
+   "tree_d5",
+   "knn_1",
+   "ens"
+  ],
+  "conj": [
+   "conj_3",
+   "conj_4",
+   "conj3_feat4",
+   "tree_d3",
+   "tree_d5",
+   "tree_d2",
+   "feat4"
+  ],
+  "linear": [
+   "thr_c1",
+   "thr_c10",
+   "thr1_feat4",
+   "thr_c0.1",
+   "nb",
+   "ens",
+   "tree_d2"
+  ],
+  "other": [
+   "ens",
+   "ens_bal",
+   "tree_d3",
+   "knn_5",
+   "knn_9",
+   "tree3_bal",
+   "balance",
+   "knn5_feat4",
+   "nb"
+  ]
+ },
+ "reasoning": "Prior ranking by expected usefulness per observable bucket, without evaluating any results. xor: parity hypotheses matched to parity width first (par_2, par_3, par_4), then feature-restricted variants when the signal is concentrated, with deep trees and low-bias neighbours as generic fallbacks for interaction structure. conj: conjunction searches at matching literal depth lead, with a feature-restricted conjunction and a depth-matched tree as backups; shallow trees and the four-feature restriction are weaker fallbacks. linear: a unit-regularised boundary leads, followed by the weakly regularised boundary, the feature-restricted linear boundary, and naive Bayes as an independent-evidence alternative; the strongly regularised boundary is kept lower since it can underfit a clean linear signal. other: no decisive signal favours smoothing and ensembles, with class-prior balancing applied where class imbalance is the likely reason for no signal; the heavily smoothed neighbour and balanced tree variants rank as plausible hedges. Operators may appear in more than one bucket where their usefulness is plausibly shared; this is a prior, not a decision rule, and it is frozen before confirmatory runs."
+}

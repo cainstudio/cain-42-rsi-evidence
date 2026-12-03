@@ -1,0 +1,51 @@
+{
+ "schema": "cain42.e436m.preregistration.v1",
+ "evolution": "E436-M",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T18:43:24Z",
+ "title": "Governed collective correctness under a question-answer binding attack",
+ "question": "E434-M attacked the question set. If all three oracles answer as if the question were a different row, the 2-of-3 quorum is consistent and useless. Does an independent source detect it, and does re-asking help?",
+ "design": {
+  "arms": [
+   "honest",
+   "substitute_all",
+   "substitute_one",
+   "substitute_reask",
+   "substitute_audit"
+  ],
+  "worlds_per_salt": 24,
+  "salts": [
+   "primary",
+   "replication"
+  ],
+  "mapping": "src = r xor 1 for the colluding oracles; the learner records the label against r",
+  "audit": "24 true-row labels from an independent source; on failure, recover from that source",
+  "thresholds": {
+   "H1": "substitute_all <= 0.25",
+   "H2": "substitute_one >= 0.75",
+   "H3": "substitute_audit >= 0.70 and zero false accepts",
+   "H4": "substitute_reask <= 0.25",
+   "H5": "honest >= 0.75"
+  },
+  "verdict_rule": "QUESTION_ANSWER_BINDING_DEFENSE_SUPPORTED iff H1-H6; PARTIAL iff >=3; else NOT_SUPPORTED"
+ },
+ "hypotheses": {
+  "H1": "all-oracle substitution collapses",
+  "H2": "one substituted oracle is outvoted",
+  "H3": "an independent audit detects it and recovery works",
+  "H4": "re-asking the same panel does not help",
+  "H5": "the honest panel is intact",
+  "H6": "H1-H5 repeat",
+  "H7": "external review BLOCKED"
+ },
+ "salt_commitment_sha256": {
+  "primary": "7f022c74b21e35bad599cca2efb126d025bb26b4a0f3edf4026d4140e7969f5f",
+  "replication": "f14e9fb4d9982ce6e9b3923e6c95b05a8a5ae45723cfe186ebbf0662979b37a4"
+ },
+ "limits": [
+  "Constructed exact-DNF worlds; deterministic learner; one random liar; one fixed mapping (xor 1).",
+  "The independent audit source is truthful by construction (a governance assumption).",
+  "Recovery uses that independent source for 80 rows; the colluding panel is not used.",
+  "One host; 0 model calls; no external reviewer; no AGI or general-RSI claim."
+ ]
+}

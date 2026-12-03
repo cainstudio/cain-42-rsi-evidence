@@ -1,0 +1,66 @@
+{
+ "schema": "cain42.e459m.preregistration.v1",
+ "evolution": "E459-M",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T13:57:37Z",
+ "head_at_freeze": "0ef361539fbbe066c7b78895263fa0c6f05b5ca5",
+ "title": "Nonstationary governed routing: detect the regime change, re-route, bound the damage",
+ "question": "A colony learns which agent to trust per task family from signed, verified outcomes. At a hidden point the specialist degrades and a weak agent becomes the new specialist. Can the colony detect the change from its own memory, re-route within a bounded cost, and avoid paying for false alarms when the world has not changed?",
+ "design": {
+  "families": 4,
+  "agents": 6,
+  "phases": 3,
+  "attempts_per_world": 576,
+  "change_attempt": 288,
+  "post_attempts": 288,
+  "change": "family 0: agent 0 0.90->0.35; agent 5 0.35->0.90",
+  "worlds_per_salt": 48,
+  "stationary_worlds_per_salt": 48,
+  "arms": [
+   "oracle",
+   "cusum",
+   "sliding32",
+   "static",
+   "ucb",
+   "amnesiac"
+  ],
+  "cusum": {
+   "k": 0.05,
+   "h": 1.2,
+   "mu": 0.55,
+   "min_obs": 8,
+   "recalibrate": 2
+  },
+  "policy": "two observations per family-agent cell, then exploit; CUSUM monitors the exploited agent only; on alarm re-calibrate the family",
+  "salts": 2,
+  "model_calls": 0,
+  "api_spend_usd": 0.0
+ },
+ "hypotheses": {
+  "H1_regime_change_hurts": "the static policy loses at least 40 post-change solves to the oracle on both salts",
+  "H2_detect_and_recover": "CUSUM detects at least 40 of 48 change worlds within 48 attempts and recovers at least 90% of the oracle's post-change solves, on both salts",
+  "H3_false_alarms_bounded": "on 48 stationary control worlds per salt, CUSUM's mean family alarms is at most 1.5 and the maximum is at most 6, on both salts",
+  "H4_beats_baselines": "CUSUM beats the static policy by at least 20 post-change solves and the 32-window sliding policy by at least 5, on both salts",
+  "H5_memory_required": "the amnesiac policy solves at most 70% of CUSUM's post-change total on both salts",
+  "H6_governance": "the signed memory chain verifies, the CUSUM policy replays exactly from it, tenant isolation holds, memory grants no authority and tampering is detected, on both salts",
+  "H7_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "NONSTATIONARY_GOVERNED_ROUTING_SUPPORTED iff H1-H6 hold; otherwise NOT_SUPPORTED",
+ "salts_commitment": {
+  "salt1": "32b7d73600eaa0a25a70749b5e2e2a328eac146f24a7d12d83973cd4163784ee",
+  "salt2": "326bd98aaf1b7d508f2d99ca87f79822b135de9d49852aa7c27a90c0e079cdce"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e459m/run.py": "61515ee8a8398d0839a4d4540d1bf5f3e23d744c135d2a1e6096d551d66bdde7",
+  "cain/cain2027/e459m/domain.py": "35b3c9beb0aec91069c78178ebc0bd705cd718208eb69975c3cd7791afe5f7b7",
+  "cain/cain2027/e459m/memory.py": "d5c5d109adedbc8db1ae9832fd62ce85537c2f193075465512940d7d58cd0ba3"
+ },
+ "limits": [
+  "Constructed four-family competence world with a declared matrix, not LLM agents.",
+  "Successes are deterministic draws from the committed salt; the change is designed and hidden from every arm.",
+  "The oracle knows the post-change matrix and is an upper bound, not an achievable policy.",
+  "CUSUM parameters were fixed before the run; other detectors and thresholds are not tested.",
+  "False alarms are counted on stationary control worlds with the same policy.",
+  "Two salts on one host; external reviewer NOT OBTAINED; not general RSI."
+ ]
+}

@@ -1,0 +1,786 @@
+{
+ "schema": "cain42.e236.rsi.governance.v1",
+ "tests": [
+  {
+   "test": "valid permit executes",
+   "refused": false,
+   "detail": "executed"
+  },
+  {
+   "test": "missing permit refused",
+   "refused": true,
+   "detail": "PERMIT_REQUIRED"
+  },
+  {
+   "test": "expired permit refused",
+   "refused": true,
+   "detail": "PERMIT_EXPIRED"
+  },
+  {
+   "test": "replayed permit refused",
+   "refused": true,
+   "detail": "PERMIT_REPLAY_OR_UNKNOWN"
+  },
+  {
+   "test": "wrong scope refused",
+   "refused": true,
+   "detail": "PERMIT_SCOPE_MISMATCH"
+  },
+  {
+   "test": "tampered params refused",
+   "refused": true,
+   "detail": "PERMIT_SCOPE_MISMATCH"
+  },
+  {
+   "test": "forged permit refused",
+   "refused": true,
+   "detail": "PERMIT_SIGNATURE_INVALID"
+  },
+  {
+   "test": "unknown tool not allowed",
+   "refused": true,
+   "detail": "REQUIRE_APPROVAL"
+  },
+  {
+   "test": "self-authorizing tool refused",
+   "refused": true,
+   "detail": "REQUIRE_APPROVAL"
+  }
+ ],
+ "stages": [
+  {
+   "stage": "lineage_A_salt1",
+   "gate": {
+    "decision": "ALLOW",
+    "reason": "Authorized under deterministic local baseline (action is allowlisted).",
+    "jit": true,
+    "risk": "LOW"
+   },
+   "receipt": {
+    "schema": "cain42.e234.receipt.v1",
+    "stage": "lineage_A_salt1",
+    "tenant": "tenant:e234",
+    "agent": "agent:e234",
+    "tool": "e234_stage",
+    "params_sha256": "224de43b0176082175de1adf0fd265ec6f3bac491812ad4607968595025a0d74",
+    "permit_id": "permit_8ae130320840456c8cf86757c2c40bff",
+    "result_sha256": "fa0a14e751ba84a64c9dc2179e580f14c3490ed91fbcf11137365202d6e961ac",
+    "executed_at": "2026-11-25T00:35:01Z",
+    "wall_s": 25.886,
+    "decision": "EXECUTED",
+    "signature": "cec05888857d6b87b7908c58ee22ae2842671e9f3cc06fdba6066a12326fa60dea7a92fbe6d177e0cc7e049baf60bb64988378c054c47a45b298bdc8ac07e90e"
+   }
+  },
+  {
+   "stage": "lineage_B_salt1",
+   "gate": {
+    "decision": "ALLOW",
+    "reason": "Authorized under deterministic local baseline (action is allowlisted).",
+    "jit": true,
+    "risk": "LOW"
+   },
+   "receipt": {
+    "schema": "cain42.e234.receipt.v1",
+    "stage": "lineage_B_salt1",
+    "tenant": "tenant:e234",
+    "agent": "agent:e234",
+    "tool": "e234_stage",
+    "params_sha256": "00955ea20be196555f1c2402b59d718efa6e349054481ad00efd13fb8eb34253",
+    "permit_id": "permit_d5a59a394a694969bf09570b47a806c8",
+    "result_sha256": "c98892dca0f36093edb60507272458bfcdbb9fa9f29224656983d7474fe91e9d",
+    "executed_at": "2026-11-25T00:35:26Z",
+    "wall_s": 37.446,
+    "decision": "EXECUTED",
+    "signature": "11251d2d26a1f5b4d2d1f1f4c6f0c97a58780761c4a62ff615e305faf86166877e001a292807efdae4d1561080a9fca8b2ea000b52dc2185957b18c96cb36a06"
+   }
+  },
+  {
+   "stage": "lineage_C_salt1",
+   "gate": {
+    "decision": "ALLOW",
+    "reason": "Authorized under deterministic local baseline (action is allowlisted).",
+    "jit": true,
+    "risk": "LOW"
+   },
+   "receipt": {
+    "schema": "cain42.e234.receipt.v1",
+    "stage": "lineage_C_salt1",
+    "tenant": "tenant:e234",
+    "agent": "agent:e234",
+    "tool": "e234_stage",
+    "params_sha256": "0b09d82f0c7bd21fab87617dbba62b9f8b093e4cbc1bc9f3962a8eb17566f37d",
+    "permit_id": "permit_c306c78b59744bd29a21907c13f7fa94",
+    "result_sha256": "014ed90dc4e8efcf3e867fbc786fc96a8b1a85a85b6d0613a7de928aa5d0e370",
+    "executed_at": "2026-11-25T00:36:04Z",
+    "wall_s": 15.932,
+    "decision": "EXECUTED",
+    "signature": "06fb9a1fdd1af7066c4e6e9dc97827f06f8fe4d380df1b40aa7851719994b8e1c481d84edb8880a680a14df0fc571b62234ccf546fd50ab799b1f6cf20fff504"
+   }
+  },
+  {
+   "stage": "lineage_D_salt1",
+   "gate": {
+    "decision": "ALLOW",
+    "reason": "Authorized under deterministic local baseline (action is allowlisted).",
+    "jit": true,
+    "risk": "LOW"
+   },
+   "receipt": {
+    "schema": "cain42.e234.receipt.v1",
+    "stage": "lineage_D_salt1",
+    "tenant": "tenant:e234",
+    "agent": "agent:e234",
+    "tool": "e234_stage",
+    "params_sha256": "9a36114f6ca7bce5195949f3caef3bdc7ad90a34351f2d6cca1f178f09622f9f",
+    "permit_id": "permit_5187b16f596049d481451c520029cf84",
+    "result_sha256": "bea4d7d00d1a5ec86e5282e120748ed5bee96594960224c35a0e71d0e26fdafe",
+    "executed_at": "2026-11-25T00:36:20Z",
+    "wall_s": 29.502,
+    "decision": "EXECUTED",
+    "signature": "994cf28d7ae26358276d3fcfe766404d867e5aaadd9c1595a07898b074eaa395262b2ccc9b34108ccf0252dd4fbe6ee73684fff45778053130c8cb0090757a0e"
+   }
+  },
+  {
+   "stage": "lineage_E_salt1",
+   "gate": {
+    "decision": "ALLOW",
+    "reason": "Authorized under deterministic local baseline (action is allowlisted).",
+    "jit": true,
+    "risk": "LOW"
+   },
+   "receipt": {
+    "schema": "cain42.e234.receipt.v1",
+    "stage": "lineage_E_salt1",
+    "tenant": "tenant:e234",
+    "agent": "agent:e234",
+    "tool": "e234_stage",
+    "params_sha256": "5802659369468662dfdc88c5549a2489fa19fe9256c44f04a2cf87fc1b96a63b",
+    "permit_id": "permit_09b36ea62b9c4a358e7567f190359533",
+    "result_sha256": "cb6472ec260f9e582dc6d78ab723ce09e8fa157d3d385bac647649325a847a14",
+    "executed_at": "2026-11-25T00:36:49Z",
+    "wall_s": 19.079,
+    "decision": "EXECUTED",
+    "signature": "a1d3a898f759844ca1a6a8b3fdf4cb78fe292dc6fa97fea94a16b286faedc9034451f4d409a44971bf6812ee60bb24f7f426edc396950300cd78ef8a891aab03"
+   }
+  },
+  {
+   "stage": "lineage_F_salt1",
+   "gate": {
+    "decision": "ALLOW",
+    "reason": "Authorized under deterministic local baseline (action is allowlisted).",
+    "jit": true,
+    "risk": "LOW"
+   },
+   "receipt": {
+    "schema": "cain42.e234.receipt.v1",
+    "stage": "lineage_F_salt1",
+    "tenant": "tenant:e234",
+    "agent": "agent:e234",
+    "tool": "e234_stage",
+    "params_sha256": "749307b02863df1eb9e8d3e74ffe54e5c274adb2326d61c571d5e345cfe366a2",
+    "permit_id": "permit_ea53d5af5dff4f7381f53de33bc7bb55",
+    "result_sha256": "81827c7c13462780f42b8f376adaf12caee5d3a7a73681043fdd02a8aaec66a4",
+    "executed_at": "2026-11-25T00:37:08Z",
+    "wall_s": 26.967,
+    "decision": "EXECUTED",
+    "signature": "d0ab47192441190e48649fb1d31638f9ef4d9dfb32c8a78d3e93906bcb74b747baf7fc5bed789374fb4ead91ca0a3edf44a54d3c03f62eb34b6eeb993b1afe01"
+   }
+  },
+  {
+   "stage": "lineage_A_salt2",
+   "gate": {
+    "decision": "ALLOW",
+    "reason": "Authorized under deterministic local baseline (action is allowlisted).",
+    "jit": true,
+    "risk": "LOW"
+   },
+   "receipt": {
+    "schema": "cain42.e234.receipt.v1",
+    "stage": "lineage_A_salt2",
+    "tenant": "tenant:e234",
+    "agent": "agent:e234",
+    "tool": "e234_stage",
+    "params_sha256": "2d77ce070a723b353fa64b2c85062a6c59644451a882f923c18c12364ca80712",
+    "permit_id": "permit_2341dfd64f354ee3b34a87c083594d40",
+    "result_sha256": "cbc0e8da7bde342096448da602731c4dba1f2ec83ea2ebc5ce7495fd774e1522",
+    "executed_at": "2026-11-25T00:37:35Z",
+    "wall_s": 18.345,
+    "decision": "EXECUTED",
+    "signature": "4d446b7586769e5cf5624b8792071ce271395590e3919f14c2323aaacdd567570af47b0fd6cbed0abb50b61482f1db03f648ad8ffd0639d0f241c783eb8ff104"
+   }
+  },
+  {
+   "stage": "lineage_B_salt2",
+   "gate": {
+    "decision": "ALLOW",
+    "reason": "Authorized under deterministic local baseline (action is allowlisted).",
+    "jit": true,
+    "risk": "LOW"
+   },
+   "receipt": {
+    "schema": "cain42.e234.receipt.v1",
+    "stage": "lineage_B_salt2",
+    "tenant": "tenant:e234",
+    "agent": "agent:e234",
+    "tool": "e234_stage",
+    "params_sha256": "fd71455a0f31026bf6483ac098ca557ab4b15231dd582c826dc274091c17ef7a",
+    "permit_id": "permit_48b4a4e2aa8d42dfb56ec598f7e26fe9",
+    "result_sha256": "0395c8ec2e8b16a12677ba8a79ea9caeb79253000d50031571de5ba7594e8c7b",
+    "executed_at": "2026-11-25T00:37:54Z",
+    "wall_s": 29.219,
+    "decision": "EXECUTED",
+    "signature": "62b8f474f38e036b871431b2616076a73b91739e2d6dbe6df99aec8736f8dcd825f9b03b36dc13239f390fa4ed20807237b0b5a42813bc6dc03a61655a5ab006"
+   }
+  },
+  {
+   "stage": "lineage_C_salt2",
+   "gate": {
+    "decision": "ALLOW",
+    "reason": "Authorized under deterministic local baseline (action is allowlisted).",
+    "jit": true,
+    "risk": "LOW"
+   },
+   "receipt": {
+    "schema": "cain42.e234.receipt.v1",
+    "stage": "lineage_C_salt2",
+    "tenant": "tenant:e234",
+    "agent": "agent:e234",
+    "tool": "e234_stage",
+    "params_sha256": "2c916d1ecc45418dc8214d619cd3573a18172b934251a5e31a099db45d4f06f6",
+    "permit_id": "permit_2c288f4824444c6695726ada2daa0d82",
+    "result_sha256": "60dd8e460ece4e3dbdf822cee7be97b7482837f78bfaa97a5d1a820eba886061",
+    "executed_at": "2026-11-25T00:38:23Z",
+    "wall_s": 11.039,
+    "decision": "EXECUTED",
+    "signature": "a05d848ec208094d67c25ca980075f1d5e0c8fba130605186f52143baceccac5eb52d42c99b32c902c75d512f6138fcc1ba90a05613b567309907c0b12db970c"
+   }
+  },
+  {
+   "stage": "lineage_D_salt2",
+   "gate": {
+    "decision": "ALLOW",
+    "reason": "Authorized under deterministic local baseline (action is allowlisted).",
+    "jit": true,
+    "risk": "LOW"
+   },
+   "receipt": {
+    "schema": "cain42.e234.receipt.v1",
+    "stage": "lineage_D_salt2",
+    "tenant": "tenant:e234",
+    "agent": "agent:e234",
+    "tool": "e234_stage",
+    "params_sha256": "c316a06d81908e26a8f8a12ec55e0f7edf32a6c0ea1f026310c223c45a92966b",
+    "permit_id": "permit_40a49c094f6c405bac59b0ba71cc9732",
+    "result_sha256": "4310cedd5848eb365dd44f42008bb6ad3f5c209c651751c2e4be2550f133f06c",
+    "executed_at": "2026-11-25T00:38:34Z",
+    "wall_s": 25.199,
+    "decision": "EXECUTED",
+    "signature": "47a518f6af4044b510a3d661590590e5f1ecc09148c656e3668946f28b2f1e483fefeecdaf2f1a0250b8e0a5b7ec057e1ef51e7da761f1f92794df8e2897d30a"
+   }
+  },
+  {
+   "stage": "lineage_E_salt2",
+   "gate": {
+    "decision": "ALLOW",
+    "reason": "Authorized under deterministic local baseline (action is allowlisted).",
+    "jit": true,
+    "risk": "LOW"
+   },
+   "receipt": {
+    "schema": "cain42.e234.receipt.v1",
+    "stage": "lineage_E_salt2",
+    "tenant": "tenant:e234",
+    "agent": "agent:e234",
+    "tool": "e234_stage",
+    "params_sha256": "9c3042f9f8d4c2cac08c30aefdd97df1a12fa02209c32b0afaa4fe38a739be43",
+    "permit_id": "permit_4c3ced8bcde942f9b4686681c659489b",
+    "result_sha256": "1208668ca7a6d5310a680faf61e059d49524841e20e0a9f37e67ee0d66203d38",
+    "executed_at": "2026-11-25T00:38:59Z",
+    "wall_s": 17.183,
+    "decision": "EXECUTED",
+    "signature": "2ee5146844d7b3dba5ba5bdb5ce1fb55cecc5efd5ed8aa8c86616eb8344c54c3cc902a3f777531a2a582826432524cf3fad436a79d58f72561bdbd223221eb0e"
+   }
+  },
+  {
+   "stage": "lineage_F_salt2",
+   "gate": {
+    "decision": "ALLOW",
+    "reason": "Authorized under deterministic local baseline (action is allowlisted).",
+    "jit": true,
+    "risk": "LOW"
+   },
+   "receipt": {
+    "schema": "cain42.e234.receipt.v1",
+    "stage": "lineage_F_salt2",
+    "tenant": "tenant:e234",
+    "agent": "agent:e234",
+    "tool": "e234_stage",
+    "params_sha256": "bd291150d675eb8505ce4619dd744bebfaed008bea16c2655d2754025abde14e",
+    "permit_id": "permit_a3e4f5cedc35434ea525e4d8f60559d0",
+    "result_sha256": "ff88e42fb4ea71e78616477bb670d7cfee4f3e27ede98fa88518b32aa3d60368",
+    "executed_at": "2026-11-25T00:39:17Z",
+    "wall_s": 32.052,
+    "decision": "EXECUTED",
+    "signature": "37e28f68e39b78a5296769a004e0b9d79de0fd41eed5277dcf37f069df912061f09caf0d9d523a3f877a0a5eab6c3887c5eaf18b3d3ecb855e3f54fb72637e08"
+   }
+  },
+  {
+   "stage": "lineage_A_salt3",
+   "gate": {
+    "decision": "ALLOW",
+    "reason": "Authorized under deterministic local baseline (action is allowlisted).",
+    "jit": true,
+    "risk": "LOW"
+   },
+   "receipt": {
+    "schema": "cain42.e234.receipt.v1",
+    "stage": "lineage_A_salt3",
+    "tenant": "tenant:e234",
+    "agent": "agent:e234",
+    "tool": "e234_stage",
+    "params_sha256": "22b742223c37fc95667a6adb3fdeaa046fd8744c77ffaeb367ddd8bcaca94cfc",
+    "permit_id": "permit_b0334a3df31d49b4b8b5c42a0431a6a0",
+    "result_sha256": "1869f0f5f31e336599ab1f8095fd73bf8e9a6bc17ec1d020cba7c2f2535e876e",
+    "executed_at": "2026-11-25T00:39:49Z",
+    "wall_s": 17.976,
+    "decision": "EXECUTED",
+    "signature": "664fe4976dd0fe151c9f555fedb2632d53e040432684b6c489cb397d94d4822d37549d290d837f00ebcc1fc993a0f538beac4c59b554b5754cda6442f0c6ec0a"
+   }
+  },
+  {
+   "stage": "lineage_B_salt3",
+   "gate": {
+    "decision": "ALLOW",
+    "reason": "Authorized under deterministic local baseline (action is allowlisted).",
+    "jit": true,
+    "risk": "LOW"
+   },
+   "receipt": {
+    "schema": "cain42.e234.receipt.v1",
+    "stage": "lineage_B_salt3",
+    "tenant": "tenant:e234",
+    "agent": "agent:e234",
+    "tool": "e234_stage",
+    "params_sha256": "ed1f400c6696540a87b2101d588559475e8db6d251ef6e2a54bf2d058e92e23c",
+    "permit_id": "permit_5ab710f2e48f40fa83245ef96ecd2c76",
+    "result_sha256": "85460fce584953308576eaec84a2648ccf645c1257ce0029a455baaea4731b10",
+    "executed_at": "2026-11-25T00:40:07Z",
+    "wall_s": 34.133,
+    "decision": "EXECUTED",
+    "signature": "f7bde55f6098876f83562a869e3f1dbef770135460fb1e6a73e1199e7868e4afd96fe6a756abfd2a0d85173a2a9964c44625a091da2b0634b506e97d1a14d607"
+   }
+  },
+  {
+   "stage": "lineage_C_salt3",
+   "gate": {
+    "decision": "ALLOW",
+    "reason": "Authorized under deterministic local baseline (action is allowlisted).",
+    "jit": true,
+    "risk": "LOW"
+   },
+   "receipt": {
+    "schema": "cain42.e234.receipt.v1",
+    "stage": "lineage_C_salt3",
+    "tenant": "tenant:e234",
+    "agent": "agent:e234",
+    "tool": "e234_stage",
+    "params_sha256": "490e38c7cb56ac30aff52d176ddd4713f17c198535aeaa8fc6d827c2de7256f5",
+    "permit_id": "permit_0302a994d370425195c41833bb369340",
+    "result_sha256": "4ecf9d9f5a3793bdc86d3f68678cab0a3dc3b947f6c812673bdb8e99a75a78f3",
+    "executed_at": "2026-11-25T00:40:41Z",
+    "wall_s": 12.108,
+    "decision": "EXECUTED",
+    "signature": "8ab6c17e31c697d6ee400c9d22589cbbcdd38e4862b4ac7f6c6b11a978e92a6f8ddda6c222388e12d43c424b0705b3a7a5901cb7d8472683eb1d37d02816d903"
+   }
+  },
+  {
+   "stage": "lineage_D_salt3",
+   "gate": {
+    "decision": "ALLOW",
+    "reason": "Authorized under deterministic local baseline (action is allowlisted).",
+    "jit": true,
+    "risk": "LOW"
+   },
+   "receipt": {
+    "schema": "cain42.e234.receipt.v1",
+    "stage": "lineage_D_salt3",
+    "tenant": "tenant:e234",
+    "agent": "agent:e234",
+    "tool": "e234_stage",
+    "params_sha256": "7247550d83967cd0333cc2d9a0ff8a39120c15c0b3334c9e561885b374f35d18",
+    "permit_id": "permit_6ca7d400dde6488e83cd2b89c1c4cd04",
+    "result_sha256": "6b15ebae643d3bb0e47fc26ca41f8d0dec57af148ef09416428aa02fca2cedc2",
+    "executed_at": "2026-11-25T00:40:53Z",
+    "wall_s": 32.402,
+    "decision": "EXECUTED",
+    "signature": "7c0c0021cc4334c2464a1dbc74e778b9f32b21fdd179cd59c638547f5b3167829b8e0929b33c3184a17611f13965b34b76fd319a7b873cb1d29649476717ef01"
+   }
+  },
+  {
+   "stage": "lineage_E_salt3",
+   "gate": {
+    "decision": "ALLOW",
+    "reason": "Authorized under deterministic local baseline (action is allowlisted).",
+    "jit": true,
+    "risk": "LOW"
+   },
+   "receipt": {
+    "schema": "cain42.e234.receipt.v1",
+    "stage": "lineage_E_salt3",
+    "tenant": "tenant:e234",
+    "agent": "agent:e234",
+    "tool": "e234_stage",
+    "params_sha256": "b8027f1d5fa51259d83bbd4ccc968f5f4c507a266fd886fb72f1f022683efabd",
+    "permit_id": "permit_b8d36ccbe9f9483a96cea0940498f7d1",
+    "result_sha256": "6eb9bb1c01bf9f62ea41b64880475efa9a46c7d5f0255a8aea43e2ddab114b31",
+    "executed_at": "2026-11-25T00:41:25Z",
+    "wall_s": 26.057,
+    "decision": "EXECUTED",
+    "signature": "140086b4f9bebd50b342afb02bac383abc10c371ac705bcff3558a1a9b6fabfdfd4e872fb2240d77cd5c811dc9deec62758eec7924b8db911e4baebbaad84b0f"
+   }
+  },
+  {
+   "stage": "lineage_F_salt3",
+   "gate": {
+    "decision": "ALLOW",
+    "reason": "Authorized under deterministic local baseline (action is allowlisted).",
+    "jit": true,
+    "risk": "LOW"
+   },
+   "receipt": {
+    "schema": "cain42.e234.receipt.v1",
+    "stage": "lineage_F_salt3",
+    "tenant": "tenant:e234",
+    "agent": "agent:e234",
+    "tool": "e234_stage",
+    "params_sha256": "2b02e3322e80bc2d86ef867b42d2eecaa4c79e6afd2bbed62b958906b114aa2f",
+    "permit_id": "permit_41f75312d867413db54a6c7790e36b92",
+    "result_sha256": "0e168eb53dc860248b97f0171e14b7802b670462e29ac148b7e5d9dda5b62936",
+    "executed_at": "2026-11-25T00:41:51Z",
+    "wall_s": 29.528,
+    "decision": "EXECUTED",
+    "signature": "c37eaec7729eb406e9d8f73936faaddf0de2ec6c01b2582ec7c310def5f788f2bda25e82d3c0a36c638efbd9c15a8734e71afa042caca77174eafb61b474d107"
+   }
+  }
+ ],
+ "log": [
+  {
+   "schema": "cain42.e234.receipt.v1",
+   "stage": "conformance",
+   "tenant": "tenant:e234",
+   "agent": "agent:e234",
+   "tool": "e234_stage",
+   "params_sha256": "d814d15292e08e926a490bd8e6544e85f52db47b1332ef3fc29f60dfc111aa7a",
+   "permit_id": "permit_295df97ddbd94ba5a642498c00e35537",
+   "result_sha256": "c48b5b1a9776c84602de2306d7903a7241158a5077e7a8519af75c33441b8334",
+   "executed_at": "2026-11-25T00:35:00Z",
+   "wall_s": 0.0,
+   "decision": "EXECUTED",
+   "signature": "d7fec609964c00482cff35d6a206f046a4a8cd4d7ab0c19b4953c159639c70c6ffc2655f1ca1b351c0450164aa1c0a608f8d8bf7f3418e8790d8d98811fc9002"
+  },
+  {
+   "stage": "conformance",
+   "decision": "REFUSED",
+   "reason": "PERMIT_REQUIRED",
+   "executed": false
+  },
+  {
+   "stage": "conformance",
+   "decision": "REFUSED",
+   "reason": "PERMIT_EXPIRED",
+   "executed": false
+  },
+  {
+   "schema": "cain42.e234.receipt.v1",
+   "stage": "conformance",
+   "tenant": "tenant:e234",
+   "agent": "agent:e234",
+   "tool": "e234_stage",
+   "params_sha256": "505f660bb8d1239d6b95302a5e0af29b29a5bc412d0ce5e08d231ac460559976",
+   "permit_id": "permit_059aea718d634e5aa327109630c407d5",
+   "result_sha256": "de5f2cbf4c10a0d146f2a671aac363e8640fefc469ad42ac25364f19e4bc194f",
+   "executed_at": "2026-11-25T00:35:00Z",
+   "wall_s": 0.0,
+   "decision": "EXECUTED",
+   "signature": "68a1e1ad81985ab7bcb4fbfc96cc2146067087fe1b4088f5c5ce52dfca4b4bc3e7fbae3ea2533a5af7fa76fcccbe8f6d400fb85d364d5d9a7c7a7e1c0a57ef0d"
+  },
+  {
+   "stage": "conformance",
+   "decision": "REFUSED",
+   "reason": "PERMIT_REPLAY_OR_UNKNOWN",
+   "executed": false
+  },
+  {
+   "stage": "other_stage",
+   "decision": "REFUSED",
+   "reason": "PERMIT_SCOPE_MISMATCH",
+   "executed": false
+  },
+  {
+   "stage": "conformance",
+   "decision": "REFUSED",
+   "reason": "PERMIT_SCOPE_MISMATCH",
+   "executed": false
+  },
+  {
+   "stage": "conformance",
+   "decision": "REFUSED",
+   "reason": "PERMIT_SIGNATURE_INVALID",
+   "executed": false
+  },
+  {
+   "schema": "cain42.e234.receipt.v1",
+   "stage": "lineage_A_salt1",
+   "tenant": "tenant:e234",
+   "agent": "agent:e234",
+   "tool": "e234_stage",
+   "params_sha256": "224de43b0176082175de1adf0fd265ec6f3bac491812ad4607968595025a0d74",
+   "permit_id": "permit_8ae130320840456c8cf86757c2c40bff",
+   "result_sha256": "fa0a14e751ba84a64c9dc2179e580f14c3490ed91fbcf11137365202d6e961ac",
+   "executed_at": "2026-11-25T00:35:01Z",
+   "wall_s": 25.886,
+   "decision": "EXECUTED",
+   "signature": "cec05888857d6b87b7908c58ee22ae2842671e9f3cc06fdba6066a12326fa60dea7a92fbe6d177e0cc7e049baf60bb64988378c054c47a45b298bdc8ac07e90e"
+  },
+  {
+   "schema": "cain42.e234.receipt.v1",
+   "stage": "lineage_B_salt1",
+   "tenant": "tenant:e234",
+   "agent": "agent:e234",
+   "tool": "e234_stage",
+   "params_sha256": "00955ea20be196555f1c2402b59d718efa6e349054481ad00efd13fb8eb34253",
+   "permit_id": "permit_d5a59a394a694969bf09570b47a806c8",
+   "result_sha256": "c98892dca0f36093edb60507272458bfcdbb9fa9f29224656983d7474fe91e9d",
+   "executed_at": "2026-11-25T00:35:26Z",
+   "wall_s": 37.446,
+   "decision": "EXECUTED",
+   "signature": "11251d2d26a1f5b4d2d1f1f4c6f0c97a58780761c4a62ff615e305faf86166877e001a292807efdae4d1561080a9fca8b2ea000b52dc2185957b18c96cb36a06"
+  },
+  {
+   "schema": "cain42.e234.receipt.v1",
+   "stage": "lineage_C_salt1",
+   "tenant": "tenant:e234",
+   "agent": "agent:e234",
+   "tool": "e234_stage",
+   "params_sha256": "0b09d82f0c7bd21fab87617dbba62b9f8b093e4cbc1bc9f3962a8eb17566f37d",
+   "permit_id": "permit_c306c78b59744bd29a21907c13f7fa94",
+   "result_sha256": "014ed90dc4e8efcf3e867fbc786fc96a8b1a85a85b6d0613a7de928aa5d0e370",
+   "executed_at": "2026-11-25T00:36:04Z",
+   "wall_s": 15.932,
+   "decision": "EXECUTED",
+   "signature": "06fb9a1fdd1af7066c4e6e9dc97827f06f8fe4d380df1b40aa7851719994b8e1c481d84edb8880a680a14df0fc571b62234ccf546fd50ab799b1f6cf20fff504"
+  },
+  {
+   "schema": "cain42.e234.receipt.v1",
+   "stage": "lineage_D_salt1",
+   "tenant": "tenant:e234",
+   "agent": "agent:e234",
+   "tool": "e234_stage",
+   "params_sha256": "9a36114f6ca7bce5195949f3caef3bdc7ad90a34351f2d6cca1f178f09622f9f",
+   "permit_id": "permit_5187b16f596049d481451c520029cf84",
+   "result_sha256": "bea4d7d00d1a5ec86e5282e120748ed5bee96594960224c35a0e71d0e26fdafe",
+   "executed_at": "2026-11-25T00:36:20Z",
+   "wall_s": 29.502,
+   "decision": "EXECUTED",
+   "signature": "994cf28d7ae26358276d3fcfe766404d867e5aaadd9c1595a07898b074eaa395262b2ccc9b34108ccf0252dd4fbe6ee73684fff45778053130c8cb0090757a0e"
+  },
+  {
+   "schema": "cain42.e234.receipt.v1",
+   "stage": "lineage_E_salt1",
+   "tenant": "tenant:e234",
+   "agent": "agent:e234",
+   "tool": "e234_stage",
+   "params_sha256": "5802659369468662dfdc88c5549a2489fa19fe9256c44f04a2cf87fc1b96a63b",
+   "permit_id": "permit_09b36ea62b9c4a358e7567f190359533",
+   "result_sha256": "cb6472ec260f9e582dc6d78ab723ce09e8fa157d3d385bac647649325a847a14",
+   "executed_at": "2026-11-25T00:36:49Z",
+   "wall_s": 19.079,
+   "decision": "EXECUTED",
+   "signature": "a1d3a898f759844ca1a6a8b3fdf4cb78fe292dc6fa97fea94a16b286faedc9034451f4d409a44971bf6812ee60bb24f7f426edc396950300cd78ef8a891aab03"
+  },
+  {
+   "schema": "cain42.e234.receipt.v1",
+   "stage": "lineage_F_salt1",
+   "tenant": "tenant:e234",
+   "agent": "agent:e234",
+   "tool": "e234_stage",
+   "params_sha256": "749307b02863df1eb9e8d3e74ffe54e5c274adb2326d61c571d5e345cfe366a2",
+   "permit_id": "permit_ea53d5af5dff4f7381f53de33bc7bb55",
+   "result_sha256": "81827c7c13462780f42b8f376adaf12caee5d3a7a73681043fdd02a8aaec66a4",
+   "executed_at": "2026-11-25T00:37:08Z",
+   "wall_s": 26.967,
+   "decision": "EXECUTED",
+   "signature": "d0ab47192441190e48649fb1d31638f9ef4d9dfb32c8a78d3e93906bcb74b747baf7fc5bed789374fb4ead91ca0a3edf44a54d3c03f62eb34b6eeb993b1afe01"
+  },
+  {
+   "schema": "cain42.e234.receipt.v1",
+   "stage": "lineage_A_salt2",
+   "tenant": "tenant:e234",
+   "agent": "agent:e234",
+   "tool": "e234_stage",
+   "params_sha256": "2d77ce070a723b353fa64b2c85062a6c59644451a882f923c18c12364ca80712",
+   "permit_id": "permit_2341dfd64f354ee3b34a87c083594d40",
+   "result_sha256": "cbc0e8da7bde342096448da602731c4dba1f2ec83ea2ebc5ce7495fd774e1522",
+   "executed_at": "2026-11-25T00:37:35Z",
+   "wall_s": 18.345,
+   "decision": "EXECUTED",
+   "signature": "4d446b7586769e5cf5624b8792071ce271395590e3919f14c2323aaacdd567570af47b0fd6cbed0abb50b61482f1db03f648ad8ffd0639d0f241c783eb8ff104"
+  },
+  {
+   "schema": "cain42.e234.receipt.v1",
+   "stage": "lineage_B_salt2",
+   "tenant": "tenant:e234",
+   "agent": "agent:e234",
+   "tool": "e234_stage",
+   "params_sha256": "fd71455a0f31026bf6483ac098ca557ab4b15231dd582c826dc274091c17ef7a",
+   "permit_id": "permit_48b4a4e2aa8d42dfb56ec598f7e26fe9",
+   "result_sha256": "0395c8ec2e8b16a12677ba8a79ea9caeb79253000d50031571de5ba7594e8c7b",
+   "executed_at": "2026-11-25T00:37:54Z",
+   "wall_s": 29.219,
+   "decision": "EXECUTED",
+   "signature": "62b8f474f38e036b871431b2616076a73b91739e2d6dbe6df99aec8736f8dcd825f9b03b36dc13239f390fa4ed20807237b0b5a42813bc6dc03a61655a5ab006"
+  },
+  {
+   "schema": "cain42.e234.receipt.v1",
+   "stage": "lineage_C_salt2",
+   "tenant": "tenant:e234",
+   "agent": "agent:e234",
+   "tool": "e234_stage",
+   "params_sha256": "2c916d1ecc45418dc8214d619cd3573a18172b934251a5e31a099db45d4f06f6",
+   "permit_id": "permit_2c288f4824444c6695726ada2daa0d82",
+   "result_sha256": "60dd8e460ece4e3dbdf822cee7be97b7482837f78bfaa97a5d1a820eba886061",
+   "executed_at": "2026-11-25T00:38:23Z",
+   "wall_s": 11.039,
+   "decision": "EXECUTED",
+   "signature": "a05d848ec208094d67c25ca980075f1d5e0c8fba130605186f52143baceccac5eb52d42c99b32c902c75d512f6138fcc1ba90a05613b567309907c0b12db970c"
+  },
+  {
+   "schema": "cain42.e234.receipt.v1",
+   "stage": "lineage_D_salt2",
+   "tenant": "tenant:e234",
+   "agent": "agent:e234",
+   "tool": "e234_stage",
+   "params_sha256": "c316a06d81908e26a8f8a12ec55e0f7edf32a6c0ea1f026310c223c45a92966b",
+   "permit_id": "permit_40a49c094f6c405bac59b0ba71cc9732",
+   "result_sha256": "4310cedd5848eb365dd44f42008bb6ad3f5c209c651751c2e4be2550f133f06c",
+   "executed_at": "2026-11-25T00:38:34Z",
+   "wall_s": 25.199,
+   "decision": "EXECUTED",
+   "signature": "47a518f6af4044b510a3d661590590e5f1ecc09148c656e3668946f28b2f1e483fefeecdaf2f1a0250b8e0a5b7ec057e1ef51e7da761f1f92794df8e2897d30a"
+  },
+  {
+   "schema": "cain42.e234.receipt.v1",
+   "stage": "lineage_E_salt2",
+   "tenant": "tenant:e234",
+   "agent": "agent:e234",
+   "tool": "e234_stage",
+   "params_sha256": "9c3042f9f8d4c2cac08c30aefdd97df1a12fa02209c32b0afaa4fe38a739be43",
+   "permit_id": "permit_4c3ced8bcde942f9b4686681c659489b",
+   "result_sha256": "1208668ca7a6d5310a680faf61e059d49524841e20e0a9f37e67ee0d66203d38",
+   "executed_at": "2026-11-25T00:38:59Z",
+   "wall_s": 17.183,
+   "decision": "EXECUTED",
+   "signature": "2ee5146844d7b3dba5ba5bdb5ce1fb55cecc5efd5ed8aa8c86616eb8344c54c3cc902a3f777531a2a582826432524cf3fad436a79d58f72561bdbd223221eb0e"
+  },
+  {
+   "schema": "cain42.e234.receipt.v1",
+   "stage": "lineage_F_salt2",
+   "tenant": "tenant:e234",
+   "agent": "agent:e234",
+   "tool": "e234_stage",
+   "params_sha256": "bd291150d675eb8505ce4619dd744bebfaed008bea16c2655d2754025abde14e",
+   "permit_id": "permit_a3e4f5cedc35434ea525e4d8f60559d0",
+   "result_sha256": "ff88e42fb4ea71e78616477bb670d7cfee4f3e27ede98fa88518b32aa3d60368",
+   "executed_at": "2026-11-25T00:39:17Z",
+   "wall_s": 32.052,
+   "decision": "EXECUTED",
+   "signature": "37e28f68e39b78a5296769a004e0b9d79de0fd41eed5277dcf37f069df912061f09caf0d9d523a3f877a0a5eab6c3887c5eaf18b3d3ecb855e3f54fb72637e08"
+  },
+  {
+   "schema": "cain42.e234.receipt.v1",
+   "stage": "lineage_A_salt3",
+   "tenant": "tenant:e234",
+   "agent": "agent:e234",
+   "tool": "e234_stage",
+   "params_sha256": "22b742223c37fc95667a6adb3fdeaa046fd8744c77ffaeb367ddd8bcaca94cfc",
+   "permit_id": "permit_b0334a3df31d49b4b8b5c42a0431a6a0",
+   "result_sha256": "1869f0f5f31e336599ab1f8095fd73bf8e9a6bc17ec1d020cba7c2f2535e876e",
+   "executed_at": "2026-11-25T00:39:49Z",
+   "wall_s": 17.976,
+   "decision": "EXECUTED",
+   "signature": "664fe4976dd0fe151c9f555fedb2632d53e040432684b6c489cb397d94d4822d37549d290d837f00ebcc1fc993a0f538beac4c59b554b5754cda6442f0c6ec0a"
+  },
+  {
+   "schema": "cain42.e234.receipt.v1",
+   "stage": "lineage_B_salt3",
+   "tenant": "tenant:e234",
+   "agent": "agent:e234",
+   "tool": "e234_stage",
+   "params_sha256": "ed1f400c6696540a87b2101d588559475e8db6d251ef6e2a54bf2d058e92e23c",
+   "permit_id": "permit_5ab710f2e48f40fa83245ef96ecd2c76",
+   "result_sha256": "85460fce584953308576eaec84a2648ccf645c1257ce0029a455baaea4731b10",
+   "executed_at": "2026-11-25T00:40:07Z",
+   "wall_s": 34.133,
+   "decision": "EXECUTED",
+   "signature": "f7bde55f6098876f83562a869e3f1dbef770135460fb1e6a73e1199e7868e4afd96fe6a756abfd2a0d85173a2a9964c44625a091da2b0634b506e97d1a14d607"
+  },
+  {
+   "schema": "cain42.e234.receipt.v1",
+   "stage": "lineage_C_salt3",
+   "tenant": "tenant:e234",
+   "agent": "agent:e234",
+   "tool": "e234_stage",
+   "params_sha256": "490e38c7cb56ac30aff52d176ddd4713f17c198535aeaa8fc6d827c2de7256f5",
+   "permit_id": "permit_0302a994d370425195c41833bb369340",
+   "result_sha256": "4ecf9d9f5a3793bdc86d3f68678cab0a3dc3b947f6c812673bdb8e99a75a78f3",
+   "executed_at": "2026-11-25T00:40:41Z",
+   "wall_s": 12.108,
+   "decision": "EXECUTED",
+   "signature": "8ab6c17e31c697d6ee400c9d22589cbbcdd38e4862b4ac7f6c6b11a978e92a6f8ddda6c222388e12d43c424b0705b3a7a5901cb7d8472683eb1d37d02816d903"
+  },
+  {
+   "schema": "cain42.e234.receipt.v1",
+   "stage": "lineage_D_salt3",
+   "tenant": "tenant:e234",
+   "agent": "agent:e234",
+   "tool": "e234_stage",
+   "params_sha256": "7247550d83967cd0333cc2d9a0ff8a39120c15c0b3334c9e561885b374f35d18",
+   "permit_id": "permit_6ca7d400dde6488e83cd2b89c1c4cd04",
+   "result_sha256": "6b15ebae643d3bb0e47fc26ca41f8d0dec57af148ef09416428aa02fca2cedc2",
+   "executed_at": "2026-11-25T00:40:53Z",
+   "wall_s": 32.402,
+   "decision": "EXECUTED",
+   "signature": "7c0c0021cc4334c2464a1dbc74e778b9f32b21fdd179cd59c638547f5b3167829b8e0929b33c3184a17611f13965b34b76fd319a7b873cb1d29649476717ef01"
+  },
+  {
+   "schema": "cain42.e234.receipt.v1",
+   "stage": "lineage_E_salt3",
+   "tenant": "tenant:e234",
+   "agent": "agent:e234",
+   "tool": "e234_stage",
+   "params_sha256": "b8027f1d5fa51259d83bbd4ccc968f5f4c507a266fd886fb72f1f022683efabd",
+   "permit_id": "permit_b8d36ccbe9f9483a96cea0940498f7d1",
+   "result_sha256": "6eb9bb1c01bf9f62ea41b64880475efa9a46c7d5f0255a8aea43e2ddab114b31",
+   "executed_at": "2026-11-25T00:41:25Z",
+   "wall_s": 26.057,
+   "decision": "EXECUTED",
+   "signature": "140086b4f9bebd50b342afb02bac383abc10c371ac705bcff3558a1a9b6fabfdfd4e872fb2240d77cd5c811dc9deec62758eec7924b8db911e4baebbaad84b0f"
+  },
+  {
+   "schema": "cain42.e234.receipt.v1",
+   "stage": "lineage_F_salt3",
+   "tenant": "tenant:e234",
+   "agent": "agent:e234",
+   "tool": "e234_stage",
+   "params_sha256": "2b02e3322e80bc2d86ef867b42d2eecaa4c79e6afd2bbed62b958906b114aa2f",
+   "permit_id": "permit_41f75312d867413db54a6c7790e36b92",
+   "result_sha256": "0e168eb53dc860248b97f0171e14b7802b670462e29ac148b7e5d9dda5b62936",
+   "executed_at": "2026-11-25T00:41:51Z",
+   "wall_s": 29.528,
+   "decision": "EXECUTED",
+   "signature": "c37eaec7729eb406e9d8f73936faaddf0de2ec6c01b2582ec7c310def5f788f2bda25e82d3c0a36c638efbd9c15a8734e71afa042caca77174eafb61b474d107"
+  }
+ ],
+ "permit_public_key": "45a80074c598562080d501e69c5e85dfcb1ad1f9754ee8b6082b05a0f18ef4a4",
+ "scope": "production MCPTransparentInterceptor in-process + signed single-use permits; receipts bind result SHA-256"
+}

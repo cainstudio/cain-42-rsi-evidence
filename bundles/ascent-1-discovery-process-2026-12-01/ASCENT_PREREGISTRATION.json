@@ -1,0 +1,49 @@
+{
+ "alpha": 0.05,
+ "created_at": "2026-12-01T10:57:33Z",
+ "design": {
+  "arms": [
+   "FROZEN",
+   "CM_UNIFORM",
+   "RANDOM_PRIOR",
+   "CARRIED"
+  ],
+  "dev_instances_per_generation": 36,
+  "generations": 4,
+  "held_instances": 120,
+  "lineages_per_salt": 24,
+  "salts": [
+   "ascent-alpha",
+   "ascent-beta"
+  ],
+  "search_budget_per_generation": 72,
+  "unit": "one lineage (mean over held-out instances); paired across arms"
+ },
+ "external_review": "NOT_OBTAINED",
+ "files": {
+  "cain/e246x/ascent.py": "f0c8e5211d99f1e68d8a615541f0bc3604c14134dcad8f4736c33c5c48a5d0c4",
+  "cain/e246x/domain.py": "27c09438f58883c1d099747e138d82c7844071a21d68f000c571eb0e6b085f81",
+  "cain/e246x/engine.py": "f1fc9405d32e41bd4bcdce1504f20b22418c9a4d0045f2a39be82be8271f6b19",
+  "cain/e246x/run.py": "f6dd1358c24272dba3467c35bd5456c7611290f1e0ee7eae7771944e8f59b716",
+  "cain/e246x/verify_e246x_offline.py": "a2a6e80c0927c9c5c0ccb1ef3ac1d63d57107dc7ee4bf1afb52ff551f2a76d54"
+ },
+ "hypotheses": {
+  "H1_carried_beats_compute_matched": "CARRIED - CM_UNIFORM on held-out >= SESOI, both salts",
+  "H2_carried_beats_random_prior": "CARRIED - RANDOM_PRIOR on held-out >= SESOI, both salts",
+  "H3_process_improves": "the G3 carried map beats the G0 carried map on the fixed process-validation set by >= SESOI, both salts",
+  "H4_carried_beats_frozen": "CARRIED - FROZEN on held-out >= SESOI, both salts",
+  "H5_no_negative_transfer": "on feature-permuted held-out, CARRIED - CM_UNIFORM < SESOI, both salts",
+  "H6_governance": "single-use capability per generation; signed chain valid; 0 authority from memory; 0 model calls"
+ },
+ "model_calls": 0,
+ "question": "Does a discovery process that is carried and updated across fresh generations produce better maps on a held-out family than a compute-matched set of independent searches, and does the process itself improve?",
+ "salt_commitment": {
+  "ascent-alpha": "35632c0fd496357eee67eb63d56b60e24c003e8d2907e30370b314cf234e2479",
+  "ascent-beta": "b6d9f1b9b96e8cb197fd0bb36483c64da7240436d997c1e72c2d0d506a366572"
+ },
+ "schema": "cain42.e246x.ascent.prereg.v1",
+ "sesoi": 0.05,
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "ASCENT-1",
+ "title": "Four generations of discovery-process improvement on a carried inductive prior"
+}

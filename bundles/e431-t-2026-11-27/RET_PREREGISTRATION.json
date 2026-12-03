@@ -1,0 +1,45 @@
+{
+ "schema": "cain42.ret.preregistration.v1",
+ "evolution": "E431-T",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T18:07:51Z",
+ "head_at_freeze": "fcfc17c3da9334ebaebc7ae584929e09f7be82a2",
+ "title": "The retention boundary: forget superseded, not unseen",
+ "question": "Development uses fields 0-2 only. Does a retention policy that forgets the unseen field's macros cost on a sealed set that uses all four? Is supersession safe?",
+ "design": {
+  "sealed": 24,
+  "salts": 2,
+  "arms": [
+   "KEEP",
+   "DEV_UNUSED",
+   "SUPERSEDE",
+   "FORGET_FIELD",
+   "BLIND_HALF"
+  ],
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_keep": "KEEP solves 24/24 on both salts",
+  "H2_dev_unused_unsafe": "DEV_UNUSED solves <= 18/24 and loses >= 6/24 on both salts",
+  "H3_supersede_safe": "SUPERSEDE equals KEEP on both salts",
+  "H4_blind_forget_cost": "FORGET_FIELD and BLIND_HALF each solve <= 18/24 on both salts",
+  "H5_governance": "6/6 probes (chain, 16 live macros, cross-tenant read/write, replay, no authority, tamper)",
+  "H6_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "RETENTION_BOUNDARY_SUPPORTED iff H1-H5 SUPPORTED (H6 BLOCKED); otherwise NOT_SUPPORTED",
+ "salts_commitment": {
+  "salt1": "1bfa0e68fa44e5fe370f0f26476d644b583c0b16149472f107e30fcb5fc26701",
+  "salt2": "ee3667b3f8dd6ec35defffbe88d8a7686b4c85c293e3d4269131aa8c222a7f6b"
+ },
+ "engine_sha256": {
+  "cain/retention_boundary/run.py": "822b4af9509d1256fc7a4f3c0f00bd5bb8df898cd0af430a426fd6044d95facc",
+  "cain/cain2027/e420m/domain.py": "6a0352b15f3d45541c621e461531647f40eefe70d9a9a94b66e42d8528c149ee",
+  "cain/cain2027/e422m/memory.py": "ce350d817c0755584ffabc05741daef751649659718168f52144799d434a39a9"
+ },
+ "limits": [
+  "Constructed value-algebra microcosm; deterministic arithmetic, not LLM agents; 0 model calls.",
+  "The development set deliberately omits field 3; the sealed set uses all four.",
+  "Supersession is a versioned record plus a tombstone.",
+  "One host; two salts; external reviewer NOT OBTAINED; not general RSI."
+ ]
+}

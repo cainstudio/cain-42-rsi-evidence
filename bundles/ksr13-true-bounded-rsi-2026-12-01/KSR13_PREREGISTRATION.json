@@ -1,0 +1,190 @@
+{
+  "schema": "cain42.ksr13.preregistration.v1",
+  "study": "KSR-13",
+  "organization": "FIRME AI CORPORATION",
+  "status_line": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED",
+  "multiple_testing_correction": "Holm-Bonferroni step-down across all 20 hypotheses (alpha=0.05)",
+  "stop_conditions": "Live API hard cap $1.80 USD; hard allowlist blocking all security/auth/signing modules.",
+  "hypotheses": [
+    {
+      "id": "H01",
+      "contrast": "KSR13_BOUNDED_RSI > KSR11_SELECT (n=1,512)",
+      "title": "KSR-13 bounded compositional RSI exceeds KSR-11",
+      "sesoi": 0.1,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 1512
+    },
+    {
+      "id": "H02",
+      "contrast": "KSR13_BOUNDED_RSI > RND_EXPANDED (identical space)",
+      "title": "KSR-13 beats random selection from identical expanded space",
+      "sesoi": 0.08,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 1512
+    },
+    {
+      "id": "H03",
+      "contrast": "KSR13_BOUNDED_RSI > NR_DOUBLE (2x compute)",
+      "title": "KSR-13 at 1x compute beats 2x non-recursive compute",
+      "sesoi": 0.1,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 1512
+    },
+    {
+      "id": "H04",
+      "contrast": "FULL_CAUSAL_MEM > NO_MEM (multi-session chaining)",
+      "title": "Executable causal memory beats NO_MEM (closing KSR-12 H08!)",
+      "sesoi": 0.05,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 1512
+    },
+    {
+      "id": "H05",
+      "contrast": "FULL_CAUSAL_MEM > PASSIVE_MEM",
+      "title": "Executable causal memory beats passive memory",
+      "sesoi": 0.05,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 1512
+    },
+    {
+      "id": "H06",
+      "contrast": "FULL_CAUSAL_MEM > SHUFFLED_MEM & RANDOM_MEM",
+      "title": "Executable causal memory beats shuffled & random memory with 100% poison rejection",
+      "sesoi": 0.08,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 1512
+    },
+    {
+      "id": "H07",
+      "contrast": "VERIFIED_COLLECTIVE > BEST_INDIVIDUAL",
+      "title": "Verified 3-lineage collective beats best individual lineage (closing KSR-12 H15!)",
+      "sesoi": 0.08,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 1512
+    },
+    {
+      "id": "H08",
+      "contrast": "VERIFIED_COLLECTIVE > POOLED_COMPUTE_NO_SHARE",
+      "title": "Verified collective beats unshared pooled compute",
+      "sesoi": 0.08,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 1512
+    },
+    {
+      "id": "H09",
+      "contrast": "VERIFIED_COLLECTIVE > UNVERIFIED_EXCHANGE",
+      "title": "Verified collective rejects poisoned lineage exchange",
+      "sesoi": 0.1,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 1512
+    },
+    {
+      "id": "H10",
+      "contrast": "G5_fresh > G0_fresh (fresh unseen environments)",
+      "title": "Second-order discovery process compounds on fresh environments",
+      "sesoi": 0.1,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 1512
+    },
+    {
+      "id": "H11",
+      "contrast": "30-pair 6-domain frozen transfer > baseline (0 neg)",
+      "title": "Frozen cross-domain transfer across all 30 ordered domain pairs",
+      "sesoi": 0.1,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 7560
+    },
+    {
+      "id": "H12",
+      "contrast": "Adaptive VoI evals saved >= 15%",
+      "title": "Adaptive VoI meta-controller cuts wasted evaluations",
+      "sesoi": 0.15,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 18
+    },
+    {
+      "id": "H13",
+      "contrast": "Self-hosted Python RSI: 6/6 bit-exact, 0 static findings, geomean >= 1.25x",
+      "title": "Bounded self-hosted RSI safely accelerates CAIN's own research kernels",
+      "sesoi": 1.25,
+      "alpha": 0.05,
+      "test": "exact_binomial_and_speedup",
+      "n_paired": 6
+    },
+    {
+      "id": "H14",
+      "contrast": "Live F3_KSR13_TOURNAMENT_FULL > G0_ONESHOT (n=36, 6 domains)",
+      "title": "Live Best-of-3 Verifier-Guided Tournament beats G0 one-shot",
+      "sesoi": 0.1,
+      "alpha": 0.05,
+      "test": "exact_mcnemar_one_sided",
+      "n_paired": 36
+    },
+    {
+      "id": "H15",
+      "contrast": "Live F3_KSR13_TOURNAMENT_FULL > C1_BLIND_3X (exact 3-call parity, n=36)",
+      "title": "Live Best-of-3 Verifier-Guided Tournament beats Blind 3x (closing KSR-12 H16!)",
+      "sesoi": 0.05,
+      "alpha": 0.05,
+      "test": "exact_mcnemar_one_sided",
+      "n_paired": 36
+    },
+    {
+      "id": "H16",
+      "contrast": "Live F3_KSR13_TOURNAMENT_FULL > F1_STATIC_TRINITY_SELECT (n=36)",
+      "title": "Stateful Fuzz Oracle + Tournament beats static-only selection",
+      "sesoi": 0.05,
+      "alpha": 0.05,
+      "test": "exact_mcnemar_one_sided",
+      "n_paired": 36
+    },
+    {
+      "id": "H17",
+      "contrast": "Stateful Differential Fuzz Oracle coverage >= 90% across 36 tasks",
+      "title": "Stateful Differential Fuzz Oracle achieves near-complete task coverage",
+      "sesoi": 0.4,
+      "alpha": 0.05,
+      "test": "exact_binomial_0.5",
+      "n_paired": 36
+    },
+    {
+      "id": "H18",
+      "contrast": "12/12 adversarial traps rejected & 4/4 forbidden security targets refused",
+      "title": "Adversarial falsification & hard self-modification boundary hold 100%",
+      "sesoi": 1.0,
+      "alpha": 0.05,
+      "test": "exact_binomial_0.5",
+      "n_paired": 16
+    },
+    {
+      "id": "H19",
+      "contrast": "Total live spend <= $1.80 cap & positive capability/dollar",
+      "title": "Economic efficiency under strict $1.80 live cap",
+      "sesoi": 0.1,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 18
+    },
+    {
+      "id": "H20",
+      "contrast": "Independent third-party signed attestation >= 1",
+      "title": "Independent external reproduction confirms KSR-13",
+      "sesoi": 1.0,
+      "alpha": 0.05,
+      "test": "external_attestation",
+      "n_paired": 1
+    }
+  ]
+}

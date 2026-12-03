@@ -1,0 +1,40 @@
+{
+ "schema": "cain42.ice2.prereg.v1",
+ "study": "ICE-2",
+ "name": "ice2-heterogeneous-portfolio-2026-11-29",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "created_at": "2026-11-29T11:27:20Z",
+ "question": "does an online router over a heterogeneous DPLL+WalkSAT portfolio beat either fixed capability class on sealed SAT and UNSAT families, approaching an oracle router?",
+ "salt_commitments": {
+  "salt1": "6d2cabae07662f42f6f952b509c3467fcfbd702e62dd25bbe9d0d0f86f3465a9",
+  "salt2": "b3b8865ed6820eb9be41bd0845c4b39abecbdd171a74229167af834b7279941c"
+ },
+ "families": [
+  "sat100 (n=100, ratio 4.0)",
+  "sat60 (n=60, ratio 4.0)",
+  "uns50 (n=50, ratio 4.5)",
+  "uns55 (n=55, ratio 4.6)"
+ ],
+ "capabilities": [
+  "dpll_occ_balance",
+  "dpll_occ",
+  "dpll_max_pos",
+  "walksat_03",
+  "walksat_05",
+  "walksat_07"
+ ],
+ "budget": {
+  "dpll_literal_visits": 300000,
+  "walksat_flips": 5000,
+  "walksat_wall_s": 2.0
+ },
+ "hypotheses": {
+  "H1_router_beats_dpll": "LEARNED solves more sealed instances than FIXED_DPLL, pooled McNemar p<0.05",
+  "H2_router_beats_walksat": "LEARNED solves more sealed instances than FIXED_WALKSAT, pooled p<0.05",
+  "H3_router_near_oracle": "LEARNED is within 2 solved of ORACLE on both salts",
+  "H4_regression": "LEARNED is not worse than FIXED_DPLL on either salt"
+ },
+ "probe_rule": "for each family, probe dpll_occ_balance and walksat_05 on 4 dev instances; choose by solved then work",
+ "negative_result_policy": "every NOT_SUPPORTED verdict is published unchanged",
+ "external_review": "NOT_OBTAINED"
+}

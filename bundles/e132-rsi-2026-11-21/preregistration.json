@@ -1,0 +1,61 @@
+{
+ "commitment_method": "sha256(canonical JSON of sealed query answers), before any run",
+ "commitment_sha256": "e3d62649002f19036cb600278b7f4900e83216ce14160f8a070a47676f4c312a",
+ "curriculum": {
+  "mode": "rotating balanced development slices",
+  "probe_tasks": 24,
+  "slice_mix": {
+   "1": 8,
+   "2": 16,
+   "3": 20,
+   "4": 16,
+   "6": 8,
+   "8": 4
+  }
+ },
+ "decision_rule": "positive RSI claim requires self-written macros, depth growth, emergent sealed solves, and beating every control; a positive meta claim additionally requires beating the fixed-strategy arm. Otherwise the result is reported as negative or partial.",
+ "dev_pool_size": 355,
+ "engine": {
+  "evaluation_budget": 150000,
+  "max_steps": 3,
+  "top_k": 64
+ },
+ "frozen_at": "2026-11-21T15:34:22Z",
+ "generations": 3,
+ "honesty": [
+  "Constructed integer-rule domain; not professional work or an external benchmark.",
+  "Macros are data programs, not model weights; no model was trained or called.",
+  "Sealed answers are never passed to the engine or used for promotion.",
+  "The meta-selector uses a development probe only.",
+  "The same team wrote the engine, generator and verifier; no external reviewer.",
+  "The evidence key is self-generated: integrity, not identity."
+ ],
+ "improver": {
+  "library_bound": 512,
+  "max_new_per_generation": 48,
+  "research_budget": 450000,
+  "research_steps": 4,
+  "strategies": [
+   "pairs",
+   "subchains",
+   "support2",
+   "deep"
+  ]
+ },
+ "meta_endpoint": "the meta arm beats the fixed-strategy arm at the final generation, and the system selects more than one improvement strategy across generations",
+ "primary_endpoint": "sealed tasks fully solved at generation 7 vs generation 0, against frozen, fixed-strategy, flat, random and compute controls",
+ "schema": "cain.e132.preregistration.v1",
+ "sealed_per_tier": 6,
+ "sealed_tiers": [
+  1,
+  2,
+  3,
+  4,
+  6,
+  8,
+  12,
+  16
+ ],
+ "seed": 130,
+ "title": "E132 - open-ended meta-recursive self-improvement (RSI-2)"
+}

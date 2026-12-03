@@ -1,0 +1,45 @@
+{
+ "schema": "cain42.e437r.preregistration.v1",
+ "evolution": "E437-R",
+ "title": "Lineage retraction and repair of poisoned experience in a governed shared memory",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "created_at": "2026-11-27T18:46:03Z",
+ "question": "When one admitted macro in a governed shared memory is found to be wrong, does deleting that entry repair the memory, or must the memory retract the whole lineage and rebuild it from verified parts?",
+ "design": {
+  "domain": "unary functions on Z/64; six primitives; table-valued macros",
+  "generations": "G0 36 verified two-op macros; one trusted opaque import; G1 16 composed; G2 12 composed",
+  "poison": "the opaque import stores a corrupted copy of the behaviour it claims; descendants inherit it",
+  "tasks_per_salt": {
+   "clean": 24,
+   "affected": 24
+  },
+  "policies": [
+   "NONE",
+   "DELETE_ONLY",
+   "LINEAGE",
+   "REBUILD",
+   "QUARANTINE"
+  ],
+  "salts": [
+   "primary",
+   "replication"
+  ]
+ },
+ "hypotheses": {
+  "H1_hazard": "NONE: affected solved <= 10% and false usable entries >= 1",
+  "H2_delete_is_not_repair": "DELETE_ONLY: affected solved <= 10% and dangling descendants >= 1",
+  "H3_lineage_removes_corruption": "LINEAGE: false usable entries == 0 and all descendants removed and affected solved <= 10%",
+  "H4_rebuild_restores": "REBUILD: affected solved >= 90%, clean >= 95%, false usable == 0, and >= 80 points above LINEAGE",
+  "H5_quarantine_keeps_records": "QUARANTINE: false usable == 0, false records >= 1, affected solved <= 10%",
+  "H6_replication": "replication repeats H1, H3, H4 and H5 directions",
+  "H7_external_review": "BLOCKED (NOT OBTAINED)"
+ },
+ "thresholds": {
+  "affected_bad": 0.1,
+  "affected_good": 0.9,
+  "clean_good": 0.95,
+  "rebuild_gain": 0.8
+ },
+ "salt_commitment": "2de636fc0c1d8191b56291eee45b681593933eed97d2af299b05e4230d721af4",
+ "note": "Salts are sampled before any run and committed by SHA-256; they are revealed in the bundle."
+}

@@ -1,0 +1,107 @@
+{
+ "schema": "cain42.ksr25l.freeze.v1",
+ "frozen_at": "2026-12-02T21:52:45Z",
+ "study": "KSR-25L-LONG-HORIZON-MEMORY-RSI",
+ "salts": [
+  "ksr25l-longhorizon-salt-alpha-2026-12-02",
+  "ksr25l-longhorizon-salt-beta-2026-12-02"
+ ],
+ "worlds_per_salt": 64,
+ "generations": 6,
+ "planned_sd_depth3": 0.1284,
+ "planned_mde80": 0.0318,
+ "sesoi": 0.05,
+ "hypotheses": [
+  {
+   "id": "H01",
+   "name": "CONSOLIDATION_BEATS_NO_CONSOLIDATION",
+   "contrast": "CONSOLIDATE - SG6",
+   "endpoint": "sealed_depth3",
+   "sesoi": 0.05,
+   "direction": "greater",
+   "unit": "world"
+  },
+  {
+   "id": "H02",
+   "name": "CONSOLIDATION_BEATS_FROZEN_AT_6_GENERATIONS",
+   "contrast": "CONSOLIDATE - FROZEN6",
+   "endpoint": "sealed_depth3",
+   "sesoi": 0.05,
+   "direction": "greater",
+   "unit": "world"
+  },
+  {
+   "id": "H03",
+   "name": "SUBGOAL_GAIN_SURVIVES_SIX_GENERATIONS",
+   "contrast": "SG6 - FROZEN6",
+   "endpoint": "sealed_depth3",
+   "sesoi": 0.05,
+   "direction": "greater",
+   "unit": "world"
+  },
+  {
+   "id": "H04",
+   "name": "CONSOLIDATION_BEATS_RANDOM_BRIDGES",
+   "contrast": "CONSOLIDATE - CONSOLIDATE_RANDOM",
+   "endpoint": "sealed_depth3",
+   "sesoi": 0.05,
+   "direction": "greater",
+   "unit": "world"
+  },
+  {
+   "id": "H05",
+   "name": "CONSOLIDATION_BEATS_2X_COMPUTE",
+   "contrast": "CONSOLIDATE - FROZEN6_2X",
+   "endpoint": "sealed_depth3",
+   "sesoi": 0.05,
+   "direction": "greater",
+   "unit": "world"
+  },
+  {
+   "id": "H06",
+   "name": "CONSOLIDATION_HARMS_PRIMARY_AT_MOST_0.02",
+   "contrast": "CONSOLIDATE - SG6",
+   "endpoint": "sealed_primary",
+   "sesoi": 0.02,
+   "direction": "non_inferior",
+   "unit": "world"
+  },
+  {
+   "id": "H07",
+   "name": "CURVE_GROWS_FROM_GEN3_TO_GEN6",
+   "contrast": "CURVE6 - CURVE3",
+   "endpoint": "depth3_curve",
+   "sesoi": 0.03,
+   "direction": "greater",
+   "unit": "world"
+  }
+ ],
+ "integrity_gates": [
+  {
+   "id": "G1",
+   "name": "EXACT_CHARGE_PARITY",
+   "rule": "every 1x row is charged exactly 960 (6 generations x 160, mining charges paid inside the budget); every 2x row exactly 1920"
+  },
+  {
+   "id": "G2",
+   "name": "LEAKAGE_GUARD",
+   "rule": "mining receives only world.dev(g) hashes; a sealed task hash raises"
+  },
+  {
+   "id": "G3",
+   "name": "LIBRARY_CAP_NEVER_EXCEEDED",
+   "rule": "0 <= len(lib) <= 32 in every row"
+  }
+ ],
+ "engine_sha256": {
+  "cain/ksr25l/__init__.py": "c885760628524c29e8fcd10585af0c130fee889cdd141287bf387337e92fc9a5",
+  "cain/ksr25l/prereg.py": "c854c29c3bfb7348b2f3db3bd2d0e534bf763431a833aa273b1aacaf98e528ec",
+  "cain/ksr25l/campaign.py": "ee9e8b077706bec32b073ae0fdfa0eede89685e8c3a90715e6d87336a596b8d5",
+  "cain/ksr25l/run.py": "d40658fdc4977440f831f49d473366a338ca4e4a67e9090cfac7b6ca90022d35",
+  "cain/ksr25/campaign.py": "7cc62cfa7aeafea549af76d11adae504674aa0a7acd332e2f26f6ec28a4a41bf",
+  "cain/ksr25/subgoal.py": "5e6aa0c12d224a181c687e97b5fa058f887e6007932a78d78a575b6fd3d90027",
+  "cain/ksr24/ir_synthesis.py": "d1070f94e930fb0e6fb44c14471ef6e210e3624b0e7d79d1885932a2e4479c56",
+  "cain/ksr24/substrate.py": "6f2c1c45d1cff1039ec5c4dc08df87ee26c8955a440dbccea5c8964988ee4a5f"
+ },
+ "selection_rule": "all arms are charged exactly 960 (1x) or 1920 (2x) over six generations; sealed tasks are never passed to mining; no result existed at freeze"
+}

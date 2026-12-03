@@ -1,0 +1,52 @@
+{
+ "schema": "cain42.oec.prereg.v1",
+ "frozen_at": "2026-11-29T10:59:40Z",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "question": "Can an organism that composes only *verified* learning procedures reach a function class it cannot represent otherwise, and does each verified discovery make the next composition constructible at an equal experiment budget?",
+ "design": {
+  "domain": "boolean decision trees over 8 features; depth-3 targets are the XOR of two or three trees over disjoint feature groups; label noise 0.02",
+  "mechanisms": "STUMP and TREE2 are innate. X2 = tree(A) XOR tree(B) over disjoint feature groups, fitted by residual backfitting. X3 = X2 XOR tree(C). X3 is constructible only after X2 has been verified: the dependency is the stepping stone.",
+  "arms": {
+   "FLAT": "no composition; the budget is spent re-measuring innate mechanisms",
+   "UNVERIFIED": "compose and admit on training fit only",
+   "COMPOSE": "one verified composition step (X2)",
+   "DEEP": "verified composition chained across cycles (X2 then X3)",
+   "BLOAT": "a library of equal size built from non-composed depth-2 trees",
+   "NEG_CTRL": "a deliberately refused composition (the verifier must admit it zero times)",
+   "ORACLE": "X3 fitted on the same 80 sealed samples (upper bound)"
+  },
+  "budget": {
+   "trials_per_cycle": 6,
+   "cycles": 3,
+   "dev_train": 96,
+   "dev_holdout": 64,
+   "dev_verify": 96,
+   "sealed_fit": 80,
+   "sealed_val": 40,
+   "sealed_test": 200
+  },
+  "admission": {
+   "holdout_margin": 0.03,
+   "independent_verify_margin": 0.01
+  },
+  "sealed_protocol": "each library procedure is fitted on 80 sealed samples, selected on 40, and scored on 200 fresh noise-free labels; the same protocol for every arm",
+  "development": "6 random depth-3 trees per salt; the organism is never shown the sealed trees",
+  "analysis": "deterministic recomputation; two independent salts; no p-values because every arm is a fixed computation, not a sample"
+ },
+ "hypotheses": {
+  "H1_composition_reaches_depth": "DEEP reaches at least 0.10 higher mean accuracy on sealed depth-3 trees than FLAT, on both salts (equal experiment budget).",
+  "H2_verification_necessary": "DEEP beats UNVERIFIED by at least 0.03 on sealed depth-3 trees on both salts; admitting a composition on training fit alone must not be enough.",
+  "H3_ancestor_necessary": "For depth-3 sealed environments where DEEP selected X3, removing its parent X2 (and therefore X3) lowers accuracy by >= 0.10 in at least 50% of them.",
+  "H4_open_ended_growth": "DEEP's admitted library is strictly larger than FLAT's, and its sealed depth-3 accuracy after cycle 1 is at least 0.05 below its final accuracy, on both salts (a later discovery unlocks a later capability).",
+  "H5_size_is_not_mechanism": "DEEP beats BLOAT (a library of the same size built from non-composed random depth-3 learners) by at least 0.10 on sealed depth-3 trees, on both salts.",
+  "H6_restart_reproduces": "Rebuilding from the exported library reproduces DEEP's sealed per-environment scores exactly, on both salts.",
+  "H7_negative_transfer_refused": "The deliberately invalid composition (NEG_CTRL) is admitted zero times on both salts.",
+  "H8_external_review": "BLOCKED (no outside reviewer)."
+ },
+ "verdict_rule": "OPEN_ENDED_COMPOSITION_SUPPORTED iff H1-H7 SUPPORTED; H8 is BLOCKED and does not gate",
+ "pilot_disclosure": "v2. No pilot was run for v2. v1 (preserved under artifacts/oec/v1/) used a residual-boosting composition (TREE2 XOR stump) that had no headroom on these trees: the verifier refused every candidate and every arm was identical. v1 is a published negative, not relabelled. v2 changes the domain and the composition to cross-group XOR, where a single tree cannot represent the target; fresh salts; margins unchanged (0.03/0.01).",
+ "salt_commitments": [
+  "1b045a780070488650e8744dde27e11b0c62f2b19affe6a94b69163974478d65",
+  "7cadfc9747bceb925252b1b178f8f4b75a3c22e323e58230845906eecfef7af3"
+ ]
+}

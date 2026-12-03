@@ -1,0 +1,47 @@
+{
+ "schema": "cain42.e447m.preregistration.v1",
+ "evolution": "E447-M",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T20:16:39Z",
+ "title": "The endpoint was the bug: 96 fresh worlds resolve the ranking",
+ "question": "E446-M found the endpoint size is the binding constraint. Does the 24-world ranking of the five frozen portfolio procedures predict a 96-world ranking, is the 96-world ranking stable, and does the best member change?",
+ "source": {
+  "evolution": "E424-M",
+  "report_sha256": "8f5a9587558f2eff45c2a9848e50089b5162257767ea008dbfbd977796b88502",
+  "seal": "OMEGA-000000594",
+  "note": "the five procedures are frozen from the sealed E424-M portfolio; no training on the new worlds"
+ },
+ "design": {
+  "fresh_worlds": 96,
+  "panels": "the six regimes, 16 each",
+  "ranking_24": "the E424-M sealed accuracy of each member",
+  "ranking_96": "accuracy on 96 fresh held-out worlds",
+  "split_half": "Spearman between the first 48 and the second 48 worlds",
+  "coverage": "any member correct on each fresh world",
+  "thresholds": {
+   "H1": "Spearman(24,96) < 0.8",
+   "H2": "split-half >= 0.8",
+   "H3": "best24 != best96",
+   "H4": "coverage96 >= 0.85"
+  },
+  "verdict_rule": "ENDPOINT_RESOLUTION_SUPPORTED iff H1,H2,H4,H5; H3 descriptive; H6 BLOCKED"
+ },
+ "hypotheses": {
+  "H1": "24 worlds do not predict 96",
+  "H2": "96 worlds are stable",
+  "H3": "the best member changes",
+  "H4": "portfolio coverage at 96 is high",
+  "H5": "H1,H2,H4 repeat",
+  "H6": "external review BLOCKED"
+ },
+ "salt_commitment_sha256": {
+  "primary": "118d13f956f4ed05b61353873ee5b46322aa48f3bae0056c61e94681401a52fb",
+  "replication": "d585980a58d2320e277ad7204a9b940545f6243eac9652a7ac3b4d7b92640960"
+ },
+ "limits": [
+  "Fresh evaluation of frozen E424-M procedures; no new training.",
+  "Constructed six-regime DNF worlds; 96 fresh worlds per salt; 5 members.",
+  "Spearman over 5 points is coarse; the split-half is 48/48.",
+  "One host; 0 model calls; no external reviewer."
+ ]
+}

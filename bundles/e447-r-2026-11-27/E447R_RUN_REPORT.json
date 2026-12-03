@@ -1,0 +1,44 @@
+{
+ "schema": "cain42.e447r.run.v1",
+ "evolution": "E447-R",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-27T20:16:59Z",
+ "verdict": "REVIEWER_KIT_READY",
+ "hypotheses": {
+  "H1_kit_verifies_bundle": {
+   "verdict": "SUPPORTED",
+   "output": "KIT OK: bundle manifest signature, file hashes, Merkle, verifier 20/20 checks passed \u00b7 AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL"
+  },
+  "H2_tamper_rejected": {
+   "verdict": "SUPPORTED",
+   "output": "TAMPER REJECTED: E445-M_RUN_REPORT.json"
+  },
+  "H3_attestation_verifies": {
+   "verdict": "SUPPORTED",
+   "output": "ATTESTATION OK: e445m-measurement-gate-2026-11-27 PARTIAL 9775452e2cf3fba2"
+  },
+  "H4_tampered_attestation_rejected": {
+   "verdict": "SUPPORTED",
+   "output": "canon({k: v for k, v in a.items() if k != \"signature\"}))\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ncryptography.exceptions.InvalidSignature"
+  },
+  "H5_no_external_verdict": {
+   "verdict": "SUPPORTED",
+   "status": "AWAITING_EXTERNAL_REVIEWER",
+   "reviewer_key": "NOT_OBTAINED"
+  },
+  "H6_external_review": {
+   "verdict": "BLOCKED",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "model_calls": 0,
+ "target_bundle": "e445m-measurement-gate-2026-11-27",
+ "external_review": "AWAITING_EXTERNAL_REVIEWER",
+ "doctrine": "The reviewer kit is ready. It verifies a sealed bundle without importing CAIN code, rejects a one-byte tamper, and verifies a signed external attestation. No external reviewer has signed yet; no external verdict is claimed.",
+ "limits": [
+  "The kit self-test uses a study key; it is not an external review.",
+  "The target is one sealed bundle (E445-M), not the whole corpus.",
+  "A signature proves the reviewer signed this attestation; it does not prove the reviewer is qualified.",
+  "External reviewer NOT OBTAINED; not general RSI."
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "schema": "cain42.e317.preregistration.v1",
+ "evolution": "E317",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T20:15:00Z",
+ "head_at_freeze": "f8a5419d19c2dced255c56d10771129adc4b0102",
+ "title": "The certificate family's hitting number: overlap decides the denial price",
+ "question": "E316 reported one-lie denial = 1/k for k independent certificates. The certificates come from the same learner and can share rows, so one lie may deny several. How much overlap is there, what is the true one-lie denial price, and what is the real cost of guaranteed denial?",
+ "motivation": "A lie at row r denies every certificate whose row set contains r. That makes E316's 1/k a best case. The correct quantities are the family's maximum one-row coverage and its hitting number tau: one lie denies max_cover/k of the time, and tau lies guarantee denial. E317 measures both directly from the certificate row sets, so the correction is exact rather than an estimate.",
+ "design": {
+  "grammars": {
+   "A": {
+    "features": 8,
+    "terms": 3,
+    "literals": 3
+   },
+   "B": {
+    "features": 9,
+    "terms": 4,
+    "literals": 3
+   }
+  },
+  "identification_panels": {
+   "honest3": "no liar",
+   "two_decoy3": "two coherent one-literal decoy colluders (majority captured)"
+  },
+  "certificates": {
+   "per_world": 4,
+   "how": "re-run the pinned E306 identification with different query orders"
+  },
+  "k_values": [
+   2,
+   4
+  ],
+  "model": "coverage mask of each row across the k certificates; a min-rows table over the 2^k masks; denial(b) = max covered certificates by <= b rows / k; hitting number tau = min rows covering all k",
+  "forgery": "greedy whole-certificate purchase at the per-certificate contamination m_i, as E316",
+  "worlds": {
+   "per_grammar_per_salt": 6,
+   "salts": 2,
+   "runs": 48
+  },
+  "seed_rule": "seed = int.from_bytes(sha256('e317|<salt>|<grammar>|<index>')[:8], 'big'); certificate i uses the identification salt '<salt>|c<i>'",
+  "checkpoint": "SHA-256 hash chain over every run row; mid-chain and head recomputed",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_overlap_exists": "at k=4 at least half of the captured families have a row in two or more certificates, and mean Jaccard > 0",
+  "H2_one_lie_beats_one_over_k": "mean one-lie denial at k=4 is above 0.30 (the 1/k value is 0.25)",
+  "H3_hitting_number_below_k": "at least half of the k=4 captured families have hitting number tau < 4",
+  "H4_denial_equals_max_cover_over_k": "for every family, denial(1).covered equals max_cover and denial(1).rate equals max_cover/k",
+  "H5_forgery_price_unchanged": "mean forgery at the cheapest contamination at k=4 is 1/4 within 0.08",
+  "H6_replication": "the replication salt meets H1 and H2",
+  "H7_external_review": "external review is BLOCKED"
+ },
+ "verdict_rule": "OVERLAP_GOVERNED_DENIAL_SUPPORTED iff H1-H6; H7 external review is BLOCKED. A denial is a refusal and is never counted as an accept.",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "hypothesis": "H7_external_review"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e317/family.py": "98eadab579675a6bef0c374a97b73b5416a2c72cc0e3446010330d96f366f2d6",
+  "cain/cain2027/e317/run.py": "6ba0a7aad39514e318b2a530f86b9a2f984a20317ef8116401a65140e9a4f930"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788",
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1",
+  "cain/cain2027/e306/oracles.py": "df90253a63874430769471163d3b570d224d29a23dd4627272325ca6cd0fe456",
+  "cain/cain2027/e306/learner.py": "ab78bf53e9257ef7d47fb5178d0e95be0e52ba63eecd743a70c1ec84a7f88693",
+  "cain/cain2027/e306/certificate.py": "afefa4919c25bb33a0e07cb8c696debe1cdcc183580fe85e2663c837c8ec0700"
+ },
+ "salt_commitment_sha256": {
+  "primary": "429363e29c2493231d0debe8d0666bf7b00c16672f86275a9250db6aa0fe8c6b",
+  "replication": "6a9ee268f1f0a8266b9130fb9db55b017614aabbf821c23f6b6d7aa363f3eb19"
+ },
+ "limits": [
+  "constructed exact-length DNF worlds; two grammars; E306 identification and certificate engines pinned by SHA-256",
+  "the certificates come from the same learner and are deliberately not disjoint; E317 measures that overlap rather than removing it",
+  "the denial price is combinatorial given the published row sets; it assumes the verifier audits one certificate uniformly and the attacker may place a lie at any row",
+  "the attacker knows the certificate row sets (they are the public certificates); it does not need to know which certificate will be audited",
+  "forgery is priced per certificate and is not reduced by overlap in this design",
+  "6 worlds per grammar per salt; 48 runs; up to 4 certificates per run; one host; 0 model calls",
+  "truth is used only for scoring and to compute the per-certificate contamination",
+  "external reviewer NOT OBTAINED; same team wrote worlds, certificates, attacker model and verifier",
+  "no third-party audit; no model call; no API spend; not general intelligence"
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "schema": "cain42.rl2p.v1",
+ "study": "RL-2D-POWERED",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "design": {
+  "sesoi": 0.15,
+  "sample_rows": 32,
+  "candidates": 28,
+  "primary_worlds": 256,
+  "heldout_worlds": 96,
+  "controls": [
+   "none",
+   "old_agreement",
+   "joint_fit",
+   "random_pair",
+   "oracle"
+  ],
+  "fresh_salts": true
+ },
+ "primary": {
+  "n": 256,
+  "mean": 0.375,
+  "sd": 0.48602517675625084,
+  "mde": 0.12037101233368529,
+  "ci95": [
+   0.29080043391362487,
+   0.45919956608637513
+  ],
+  "required_n": 83,
+  "solved": {
+   "none": 128,
+   "old_solved": 151,
+   "joint_solved": 224,
+   "rand_solved": 137,
+   "oracle": 256
+  },
+  "ident": {
+   "old_ok": 0.07421875,
+   "joint_ok": 0.2109375,
+   "rand_ok": 0.03125
+  }
+ },
+ "heldout": {
+  "n": 96,
+  "mean": 0.6354166666666667,
+  "sd": 0.486283580020072,
+  "mde": 0.196669547056872,
+  "ci95": [
+   0.49784624831139573,
+   0.7729870850219376
+  ],
+  "required_n": 84,
+  "solved": {
+   "none": 31,
+   "old_solved": 57,
+   "joint_solved": 92,
+   "rand_solved": 31,
+   "oracle": 96
+  },
+  "ident": {
+   "old_ok": 0.28125,
+   "joint_ok": 0.34375,
+   "rand_ok": 0.010416666666666666
+  }
+ },
+ "primary_verdict": "CONFIRMED",
+ "heldout_verdict": "UNDERPOWERED",
+ "finding": "Powered replication of the authoritative RL-2D design. The advantage is measured against a matched random-pair control and a held-out family.",
+ "elapsed_s": 1746.9,
+ "model_calls": 0,
+ "hypotheses": [
+  {
+   "id": "H1",
+   "claim": "joint-fit scoring beats the no-primitive baseline on the primary family (SESOI 0.15)",
+   "supported": true,
+   "value": 0.375
+  },
+  {
+   "id": "H2",
+   "claim": "joint-fit beats the agreement-based scorer",
+   "supported": true,
+   "value": "224 vs 151"
+  },
+  {
+   "id": "H3",
+   "claim": "joint-fit beats a matched random-pair control",
+   "supported": true,
+   "value": "224 vs 137"
+  },
+  {
+   "id": "H4",
+   "claim": "the advantage transfers to a held-out family",
+   "supported": true,
+   "value": 0.6354166666666667
+  },
+  {
+   "id": "H5",
+   "claim": "the held-out replication is adequately powered",
+   "supported": false,
+   "value": 0.196669547056872
+  }
+ ]
+}

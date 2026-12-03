@@ -1,0 +1,53 @@
+{
+ "schema": "cain42.e457c.preregistration.v1",
+ "evolution": "E457-C",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T13:02:24Z",
+ "head_at_freeze": "b7dfb9632de369b726c22b6351b398a5070ce8ef",
+ "title": "The Skill Card: distilling a governed memory into a portable signed transfer artifact",
+ "question": "After a multi-agent campaign has filled one governed memory with verified two-step chunks, can the colony distil it into a small signed card that a cold-start agent uses to solve four-step tasks, and does the distillation preserve capability that a random subset of the same size loses?",
+ "design": {
+  "domain": "unary functions on Z/64; eight primitives; a chunk is an ordered pair (two steps); a task is a four-step composition",
+  "library": "120 entries: every ordered pair (63 distinct behaviours) once, plus 57 duplicates",
+  "card": "one representative per behaviour (deduplicated), signed by the coordinator",
+  "solver": "at most two items; two chunks reach four steps, two primitives reach two",
+  "arms": [
+   "FULL (120 entries)",
+   "CARD (63 behaviours)",
+   "RANDOM (63 entries sampled from 120)",
+   "PRIMITIVES (8 one-step items)",
+   "CARD_UNVERIFIED (insider's corrupted chunk admitted)",
+   "CARD_VERIFIED (a different agent recomputes the chunk and rejects it)"
+  ],
+  "tasks": "24 sealed four-step tasks per committed salt (2 salts)",
+  "poison": "the insider corrupts the behaviour used by the most sealed tasks",
+  "salts": 2,
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_card_exact": "CARD solves 24/24 on both salts",
+  "H2_compression": "card <= 60% of library entries on both salts",
+  "H3_selection_matters": "CARD >= RANDOM + 0.15 on both salts",
+  "H4_cold_start_transfer": "CARD >= 0.95*24 and PRIMITIVES <= 0.10*24 on both salts",
+  "H5_poison_rejected": "CARD_VERIFIED = 24/24 and CARD_UNVERIFIED < 24 on both salts",
+  "H6_governance": "chain, signatures, cross-tenant read/write, replay, no-authority and tamper detection pass on both salts",
+  "H7_external_review": "independent review (BLOCKED; NOT_OBTAINED)"
+ },
+ "verdict_rule": "SKILL_CARD_TRANSFER_SUPPORTED iff H1-H6 are SUPPORTED; otherwise NOT_SUPPORTED",
+ "salts_commitment": {
+  "salt1": "af4338f8a1ff180778c569091d2993a087ea516e2b0ad06dc004ab1b327ef4ec",
+  "salt2": "db0c5c74992445f43a48f0b21bf4fe5e7c6b4bd97bb9d8b9815b9accff09d8bc"
+ },
+ "engine_sha256": {
+  "cain/skill_card/run.py": "47de923a5ad8e7ccb607cbf79a710986bf89de0564df2d05208607b46df218cd",
+  "cain/skill_card/domain.py": "9c6549a24b31140cf71e2eef149b5a36eb82fb424f52fc0dcd7410292e39aac2",
+  "cain/skill_card/memory.py": "d7feecdbe71ccd57de9c6fb99e8141de9a9f70d2f194cf28528f90086315050b"
+ },
+ "limits": [
+  "Constructed unary-function microcosm on Z/64; deterministic arithmetic, not LLM agents.",
+  "A solver may use at most two items; this is why a chunk card lets a cold agent reach four steps.",
+  "The library contains every ordered pair plus duplicates, so the ladder is by construction; the measured questions are distillation, selection and transfer.",
+  "The insider is a declared weak adversary (one corrupted chunk); not an optimal adversary.",
+  "One host; two committed salts; external reviewer NOT OBTAINED."
+ ]
+}

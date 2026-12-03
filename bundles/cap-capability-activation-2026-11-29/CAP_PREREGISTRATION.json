@@ -1,0 +1,69 @@
+{
+ "schema": "cain42.cap.preregistration.v1",
+ "evolution": "CAP",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "name": "cap-capability-activation-2026-11-29",
+ "frozen_at": "2026-11-29T02:35:53Z",
+ "question": "Does an evidence-derived registry actually gate and drive operational execution, and does a research policy learned from the organism's own outcomes beat a fixed policy at equal cost?",
+ "design": {
+  "component_A": "legacy snapshot normalization (schema repair only; no re-judging)",
+  "component_B": "5 operational tasks x 2 salts x 24 worlds x arms {NAIVE, PLANE, GATED} + fresh-plane REPLAY",
+  "component_C": "improver: 20 arms, 240 pulls/campaign, 80 campaigns/seed, 6 seeds, 2 salts, equal total pulls",
+  "tasks": [
+   "T1 cross-shard lookup (C08)",
+   "T2 calibrated promotion (C12)",
+   "T3 scope refusal (C14)",
+   "T4 verification budget (C15)",
+   "T5 quorum decision (C10)"
+  ],
+  "salts": [
+   "cap-salt-a-1f4b9c",
+   "cap-salt-b-7d02e5"
+  ],
+  "randomisation": "deterministic streams from the committed salts",
+  "network": "none",
+  "model_calls": 0,
+  "pilot_disclosure": "Thresholds were calibrated on a disclosed pilot before this freeze: T2 uses a 0.58 Wilson gate (97.5% success over 200 pilot worlds) and T4 succeeds on a strict loss reduction. The improver design was not tuned to force a positive result."
+ },
+ "hypotheses": {
+  "H1_activation": "PLANET solves at least 4 of 5 operational tasks at >=0.90 success on both salts and beats NAIVE by >=0.30 mean success.",
+  "H2_gate_blocks": "When C12 is downgraded to EXPERIMENTAL, the plane refuses every T2 world with zero executions; NAIVE executes and fails.",
+  "H3_traces_complete": "Every plane invocation emits a signed, hash-chained trace carrying capability id, function, reason and result; the chain verifies; count equals (5 tasks + 1 gated task) x worlds x salts.",
+  "H4_persistence": "A fresh plane recovers every signed memory record and re-solves T2/T4 at >=0.85 on fresh worlds.",
+  "H5_normalization": "At least two legacy snapshots are normalized from their own declared fields with zero originals edited, and at least two capabilities move off PROPOSED.",
+  "H6_improver_level2": "Learning the research policy from its own pilot outcomes (M1) beats a fixed policy (M0) by >=0.05 successes per campaign at an equal total pull budget.",
+  "H7_improver_level3": "Re-learning from M1's outcomes (M2) beats M1 by >=0.02 at the same total pull budget."
+ },
+ "verdict_rule": {
+  "core": [
+   "H1_activation",
+   "H2_gate_blocks",
+   "H3_traces_complete",
+   "H4_persistence",
+   "H5_normalization"
+  ],
+  "core_plus_level2_plus_level3": "CAPABILITY_ACTIVATION_LEVEL3_SUPPORTED",
+  "core_plus_level2": "CAPABILITY_ACTIVATION_LEVEL2_SUPPORTED",
+  "core_only": "CAPABILITY_ACTIVATION_VERIFIED_IMPROVER_NOT_SUPPORTED",
+  "otherwise": "NOT_SUPPORTED"
+ },
+ "engine": {
+  "__init__.py": "59e0dee26eb6f19683a663c2f5a2b6d0b4912ad5ee49dd9fd3427efcc7a18ce8",
+  "contracts.py": "268b30af4c107527c3ffd32cabf602ff36748a41f09dc58f66aa2793e149d65f",
+  "normalize.py": "8545c21ed7aa08abf882f0707510dc4bfd91d7a266793c8b28d6205241c78a47",
+  "experiment.py": "84a4a4fedaceab16c16f247f084808f0e81153937c016a411dfe624c37b776ec"
+ },
+ "environment": {
+  "python": "3.14.4",
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+  "git_head": "7d45fda981c11a0f061781c4e67751749a3be2d3"
+ },
+ "honesty": [
+  "The five contracts are spec-faithful reference implementations of capabilities that sealed studies established; they are not the sealed engines.",
+  "Co-listing or invocation is not evidence that a capability generalises; the tasks are constructed microcosms.",
+  "The improver test is a policy-space experiment on a designed landscape, not general RSI.",
+  "No external reviewer. AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL."
+ ],
+ "signature": "93d71f3bbb5cee6cd388cd7ae81fa856c6214553eb6445daee221286cb99b2c8c06fe8cada2b05bde31f625c6a9c226c089b8d942c59fd401323e2d8a6f6e809",
+ "pubkey_ed25519": "620cd5d036b10dd0eef28bc467500205fc6df66468cb27947304d371f05870a4"
+}

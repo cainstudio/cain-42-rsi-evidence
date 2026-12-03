@@ -1,0 +1,445 @@
+{
+ "schema": "cain42.rsi_ascent.report.v1",
+ "study": "RSI-ASCENT",
+ "sealed": true,
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-30T23:16:17Z",
+ "title": "The third-rung plateau is memorylessness; governed cross-campaign memory reaches the fifth rung",
+ "engine_sha256": "92adeba2eefcb8930c14ae1fc6cce46bc00ad99bea305ecdce790f2105d085b3",
+ "prereg_sha256": "aeb89339c38520b9ea401a025330c1437f42e0b85b202486653caa6e82191cc6",
+ "design": {
+  "n_policies": 40,
+  "n_dev": 8,
+  "n_campaigns": 100,
+  "n_fresh": 64,
+  "prior_weight": 4.0,
+  "policies": [
+   "uniform|mean|raw",
+   "uniform|mean|calibrated",
+   "uniform|factor|raw",
+   "uniform|factor|calibrated",
+   "uniform|conjugate|raw",
+   "uniform|conjugate|calibrated",
+   "uniform|robust|raw",
+   "uniform|robust|calibrated",
+   "halving|mean|raw",
+   "halving|mean|calibrated",
+   "halving|factor|raw",
+   "halving|factor|calibrated",
+   "halving|conjugate|raw",
+   "halving|conjugate|calibrated",
+   "halving|robust|raw",
+   "halving|robust|calibrated",
+   "sequential|mean|raw",
+   "sequential|mean|calibrated",
+   "sequential|factor|raw",
+   "sequential|factor|calibrated",
+   "sequential|conjugate|raw",
+   "sequential|conjugate|calibrated",
+   "sequential|robust|raw",
+   "sequential|robust|calibrated",
+   "adaptive|mean|raw",
+   "adaptive|mean|calibrated",
+   "adaptive|factor|raw",
+   "adaptive|factor|calibrated",
+   "adaptive|conjugate|raw",
+   "adaptive|conjugate|calibrated",
+   "adaptive|robust|raw",
+   "adaptive|robust|calibrated",
+   "oracle_alloc|mean|raw",
+   "oracle_alloc|mean|calibrated",
+   "oracle_alloc|factor|raw",
+   "oracle_alloc|factor|calibrated",
+   "oracle_alloc|conjugate|raw",
+   "oracle_alloc|conjugate|calibrated",
+   "oracle_alloc|robust|raw",
+   "oracle_alloc|robust|calibrated"
+  ],
+  "arms": [
+   "FROZEN",
+   "M0",
+   "TWO_X",
+   "M1",
+   "M1_SHUFFLED",
+   "RANDOM",
+   "ORACLE"
+  ]
+ },
+ "verdict": "RSI_FIFTH_RUNG_SUPPORTED",
+ "hypotheses": {
+  "H1_current_rung_beats_frozen": {
+   "claim": "M0 selected true capability exceeds FROZEN by >=0.05 on both salts",
+   "value": {
+    "salt1": 0.110459,
+    "salt2": 0.102699
+   },
+   "supported": true
+  },
+  "H2_third_rung_plateaus": {
+   "claim": "2x development samples add <0.010 selected capability over M0 and |M0 campaign slope| < 0.0002 on both salts",
+   "value": {
+    "salt1": [
+     0.0,
+     -2.423e-05
+    ],
+    "salt2": [
+     0.0,
+     -6.651e-05
+    ]
+   },
+   "supported": true
+  },
+  "H3_memory_improves_the_process": {
+   "claim": "M1 selected true capability exceeds M0 by >=0.012 on both salts with a paired 95% CI above zero",
+   "value": {
+    "salt1": [
+     0.020934,
+     0.030431
+    ],
+    "salt2": [
+     0.014404,
+     0.024031
+    ]
+   },
+   "supported": true
+  },
+  "H4_improved_process_produces_better_improvements": {
+   "claim": "on 64 fresh tasks per campaign, M1's gain over M0 is >=0.015 on both salts with a paired 95% CI above zero",
+   "value": {
+    "salt1": [
+     0.021663,
+     0.03267
+    ],
+    "salt2": [
+     0.014273,
+     0.024274
+    ]
+   },
+   "supported": true
+  },
+  "H5_final_rung_retention": {
+   "claim": "in the last 20 campaigns M1 retains >=98% of the oracle's selected capability; M0 does not",
+   "value": {
+    "salt1": [
+     1.0,
+     0.954391
+    ],
+    "salt2": [
+     1.0,
+     0.951182
+    ]
+   },
+   "supported": true
+  },
+  "H6_history_is_the_cause": {
+   "claim": "shuffled history gains <0.005 over M0 and M1 beats 2x compute by >=0.010 on both salts",
+   "value": {
+    "salt1": [
+     -0.056011,
+     0.025683
+    ],
+    "salt2": [
+     -0.061964,
+     0.019217
+    ]
+   },
+   "supported": true
+  },
+  "H7_replication": {
+   "claim": "H1-H6 hold on both committed salts",
+   "value": {},
+   "supported": true
+  }
+ },
+ "hypotheses_supported": 7,
+ "hypotheses_total": 7,
+ "summary": {
+  "salt1": {
+   "FROZEN": {
+    "selected_true_mean": 0.5,
+    "selected_true_last20": 0.5,
+    "downstream_mean": 0.502217,
+    "downstream_ci95": [
+     0.500004,
+     0.50443
+    ],
+    "downstream_last20": 0.504029
+   },
+   "M0": {
+    "selected_true_mean": 0.610459,
+    "selected_true_last20": 0.607971,
+    "downstream_mean": 0.608948,
+    "downstream_ci95": [
+     0.603592,
+     0.614305
+    ],
+    "downstream_last20": 0.607842
+   },
+   "TWO_X": {
+    "selected_true_mean": 0.610459,
+    "selected_true_last20": 0.607971,
+    "downstream_mean": 0.610579,
+    "downstream_ci95": [
+     0.60518,
+     0.615978
+    ],
+    "downstream_last20": 0.607552
+   },
+   "M1": {
+    "selected_true_mean": 0.636142,
+    "selected_true_last20": 0.637025,
+    "downstream_mean": 0.636115,
+    "downstream_ci95": [
+     0.633523,
+     0.638707
+    ],
+    "downstream_last20": 0.638918
+   },
+   "M1_SHUFFLED": {
+    "selected_true_mean": 0.554448,
+    "selected_true_last20": 0.546761,
+    "downstream_mean": 0.554679,
+    "downstream_ci95": [
+     0.548907,
+     0.560451
+    ],
+    "downstream_last20": 0.550138
+   },
+   "RANDOM": {
+    "selected_true_mean": 0.545669,
+    "selected_true_last20": 0.556431,
+    "downstream_mean": 0.545489,
+    "downstream_ci95": [
+     0.53752,
+     0.553459
+    ],
+    "downstream_last20": 0.558819
+   },
+   "ORACLE": {
+    "selected_true_mean": 0.637025,
+    "selected_true_last20": 0.637025,
+    "downstream_mean": 0.636944,
+    "downstream_ci95": [
+     0.634914,
+     0.638974
+    ],
+    "downstream_last20": 0.639309
+   },
+   "M0_slope": -2.423e-05,
+   "M1_slope_after_10": 0.0,
+   "difference": {
+    "M1": {
+     "selected_mean": 0.025682,
+     "selected_ci95": [
+      0.020934,
+      0.030431
+     ],
+     "selected_wins": 63,
+     "downstream_mean": 0.027167,
+     "downstream_ci95": [
+      0.021663,
+      0.03267
+     ],
+     "downstream_wins": 83
+    },
+    "TWO_X": {
+     "selected_mean": 0.0,
+     "selected_ci95": [
+      0.0,
+      0.0
+     ],
+     "selected_wins": 0,
+     "downstream_mean": 0.001631,
+     "downstream_ci95": [
+      -0.001046,
+      0.004308
+     ],
+     "downstream_wins": 53
+    },
+    "M1_SHUFFLED": {
+     "selected_mean": -0.056011,
+     "selected_ci95": [
+      -0.062864,
+      -0.049159
+     ],
+     "selected_wins": 3,
+     "downstream_mean": -0.054269,
+     "downstream_ci95": [
+      -0.061295,
+      -0.047243
+     ],
+     "downstream_wins": 5
+    },
+    "RANDOM": {
+     "selected_mean": -0.06479,
+     "selected_ci95": [
+      -0.073363,
+      -0.056218
+     ],
+     "selected_wins": 7,
+     "downstream_mean": -0.063459,
+     "downstream_ci95": [
+      -0.072611,
+      -0.054306
+     ],
+     "downstream_wins": 12
+    }
+   },
+   "memory_head": "5926e56bab24639e6be0b64ad4fec42583d5efcd7fed400bcc587437674663ab"
+  },
+  "salt2": {
+   "FROZEN": {
+    "selected_true_mean": 0.5,
+    "selected_true_last20": 0.5,
+    "downstream_mean": 0.500623,
+    "downstream_ci95": [
+     0.49857,
+     0.502677
+    ],
+    "downstream_last20": 0.502516
+   },
+   "M0": {
+    "selected_true_mean": 0.602699,
+    "selected_true_last20": 0.5948,
+    "downstream_mean": 0.602733,
+    "downstream_ci95": [
+     0.597927,
+     0.607539
+    ],
+    "downstream_last20": 0.59484
+   },
+   "TWO_X": {
+    "selected_true_mean": 0.602699,
+    "selected_true_last20": 0.5948,
+    "downstream_mean": 0.601931,
+    "downstream_ci95": [
+     0.59692,
+     0.606942
+    ],
+    "downstream_last20": 0.596625
+   },
+   "M1": {
+    "selected_true_mean": 0.621916,
+    "selected_true_last20": 0.625327,
+    "downstream_mean": 0.622007,
+    "downstream_ci95": [
+     0.619002,
+     0.625011
+    ],
+    "downstream_last20": 0.625608
+   },
+   "M1_SHUFFLED": {
+    "selected_true_mean": 0.540735,
+    "selected_true_last20": 0.560817,
+    "downstream_mean": 0.54098,
+    "downstream_ci95": [
+     0.532881,
+     0.549078
+    ],
+    "downstream_last20": 0.563323
+   },
+   "RANDOM": {
+    "selected_true_mean": 0.531362,
+    "selected_true_last20": 0.531822,
+    "downstream_mean": 0.53013,
+    "downstream_ci95": [
+     0.524466,
+     0.535794
+    ],
+    "downstream_last20": 0.528531
+   },
+   "ORACLE": {
+    "selected_true_mean": 0.625327,
+    "selected_true_last20": 0.625327,
+    "downstream_mean": 0.626878,
+    "downstream_ci95": [
+     0.624686,
+     0.629069
+    ],
+    "downstream_last20": 0.62914
+   },
+   "M0_slope": -6.651e-05,
+   "M1_slope_after_10": 3.678e-05,
+   "difference": {
+    "M1": {
+     "selected_mean": 0.019217,
+     "selected_ci95": [
+      0.014404,
+      0.024031
+     ],
+     "selected_wins": 54,
+     "downstream_mean": 0.019273,
+     "downstream_ci95": [
+      0.014273,
+      0.024274
+     ],
+     "downstream_wins": 81
+    },
+    "TWO_X": {
+     "selected_mean": 0.0,
+     "selected_ci95": [
+      0.0,
+      0.0
+     ],
+     "selected_wins": 0,
+     "downstream_mean": -0.000802,
+     "downstream_ci95": [
+      -0.003849,
+      0.002245
+     ],
+     "downstream_wins": 49
+    },
+    "M1_SHUFFLED": {
+     "selected_mean": -0.061964,
+     "selected_ci95": [
+      -0.070153,
+      -0.053774
+     ],
+     "selected_wins": 5,
+     "downstream_mean": -0.061754,
+     "downstream_ci95": [
+      -0.070295,
+      -0.053212
+     ],
+     "downstream_wins": 12
+    },
+    "RANDOM": {
+     "selected_mean": -0.071336,
+     "selected_ci95": [
+      -0.078622,
+      -0.064051
+     ],
+     "selected_wins": 5,
+     "downstream_mean": -0.072603,
+     "downstream_ci95": [
+      -0.079678,
+      -0.065528
+     ],
+     "downstream_wins": 6
+    }
+   },
+   "memory_head": "ba71d0baf0197a07595f4595d9f7e2cdc9a841d8c322a89ea72a8f8ea66f69e5"
+  }
+ },
+ "rungs": {
+  "R1_frozen": 0.5,
+  "R2_current_selection": 0.610459,
+  "R3_2x_meta_step": 0.610459,
+  "R4_governed_memory_selection": 0.636142,
+  "R5_downstream_gain": 0.027167
+ },
+ "diagnosis": {
+  "cause": "each campaign reselects the winner from a small noisy development sample; a second meta-step with 2x samples adds almost nothing, and the selected policy does not improve across campaigns",
+  "fix": "carry the prior campaigns' signed development evidence in one governed memory and select by a posterior that shrinks this campaign toward that prior",
+  "control": "shuffled history removes the gain; 2x current samples does not reproduce it; the gain is therefore the cross-campaign evidence, not more search"
+ },
+ "limits": [
+  "constructed microcosm: 40 declared research-policy labels with latent capability, not real algorithms",
+  "one host; two salts; the downstream tasks are simulated from the latent capability plus noise",
+  "the prior is a simple shrinkage weight (4 pseudo-observations); other meta-learners are not tested",
+  "0 model calls; no external reviewer"
+ ],
+ "external_review": "NOT_OBTAINED",
+ "model_calls": 0,
+ "wall_seconds": 0.27
+}

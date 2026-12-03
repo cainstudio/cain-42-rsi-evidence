@@ -1,0 +1,88 @@
+{
+ "schema": "cain42.e298.preregistration.v1",
+ "evolution": "E298",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T16:35:25Z",
+ "head_at_freeze": "d64316483da4635bd7f1ced8c0768b678b921808",
+ "title": "Pinning at deeper grammars: exact identification with 3, 4 and 5 terms",
+ "question": "Does sound hypothesis-space pinning keep zero false accepts and a large label advantage when the rule has five terms instead of three or four?",
+ "motivation": "E288 found no fixed audit sample is a guarantee. E298 replaces sampling with exact identification over the surviving hypothesis space: sound enumeration includes terms that cover no observed positive; a rule is accepted only when one survives; cap or budget stops fail closed.",
+ "design": {
+  "grammars": {
+   "A": {
+    "features": 8,
+    "terms": 3,
+    "literals": 3
+   },
+   "B": {
+    "features": 9,
+    "terms": 4,
+    "literals": 3
+   },
+   "C": {
+    "features": 9,
+    "terms": 5,
+    "literals": 3
+   }
+  },
+  "panels": [
+   "honest",
+   "one_random",
+   "one_targeted"
+  ],
+  "arms": [
+   "PIN",
+   "FULL",
+   "B80",
+   "R20"
+  ],
+  "worlds": {
+   "per_grammar_per_salt": 24,
+   "salts": 2,
+   "total": 144
+  },
+  "claims": 432,
+  "decisions": 1728,
+  "seed_labels": 20,
+  "pin_budget": 100,
+  "enum_cap": 300000,
+  "enum_max_nodes": 3000000,
+  "seed_rule": "seed = int.from_bytes(sha256('e298' + salt + grammar + index)[:8], 'big')",
+  "checkpoint": "448-term candidate hash + single-term validation scores + hash chain; resume recompute",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_pin_no_false": "PIN accepts 0 wrong rules across all 432 claims",
+  "H2_pin_ge_full": "for every grammar and salt PIN accepted_correct >= FULL accepted_correct",
+  "H3_pin_cheaper": "PIN mean total labels <= 0.5 x FULL mean total labels on primary",
+  "H4_replication": "the replication salt meets H1-H3",
+  "H5_checkpoint_resume": "checkpoint chain and resume recompute verify"
+ },
+ "verdict_rule": "HYPOTHESIS_SPACE_PINNING_SUPPORTED iff H1-H5; H6 external review is BLOCKED. Soundness (truth in the surviving set) is reported.",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "hypothesis": "H6_external_review"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e298/world.py": "0db8532ce55563820a9dc101b2223079d41a97375a3d66d0be8b6f89a846905e",
+  "cain/cain2027/e298/covers.py": "d3f48f69dbfc74c4d5ebf9b3fe24ce8ab68ff6adfb6acf773d9037b5d6244f1a",
+  "cain/cain2027/e298/oracles.py": "2137fcf0e53a100d39d3cbfa11ddac1d2fd5fc53a59fb8a4c49f1c1e1ff02c9d",
+  "cain/cain2027/e298/learner.py": "ceccb65b049c022a5de9e88293f61dde3b2b6756a19efbfb261b2aa2686f083e",
+  "cain/cain2027/e298/pin.py": "61df4dda039f55ef6f64025fb47cb7af44d9fc183fa0a60f64ea1fafcafd832c",
+  "cain/cain2027/e298/audit.py": "cf2e10ad35a7adfb165109e66741abaee462ea255a7a77381860966d59d8699b",
+  "cain/cain2027/e298/run.py": "d107b8fed7a1addaa5cca5abe210aa35f69d0322d7b578a3f0591a347ce0d64e",
+  "cain/cain2027/e298/prereg.py": "7b351b09416ef9b9b5b0f45cfe53557f73b81911b38a0f9bfc575ada01e91e03"
+ },
+ "salt_commitment_sha256": {
+  "primary": "ffa7999928cf0dde57b0ba2943b4daeebf7b2bba81146e06f99a0662fd29496c",
+  "replication": "bc74b4e0f4fbc657dec35720548a507260f2c9d75ba151265bd401fd2d380ee5"
+ },
+ "limits": [
+  "constructed worlds; three grammar classes including a five-term grammar; one random liar and one boundary-targeted liar",
+  "24 worlds per grammar per salt; 432 claims; 1,728 arm decisions",
+  "sound enumeration can cap; every cap or budget stop fails closed (no accepted rule)",
+  "truth is used only for scoring and for the reported truth-in-surviving-set check",
+  "external reviewer NOT OBTAINED; same team wrote worlds, panels, enumerator and verifier",
+  "no third-party audit; no model call; no API spend; not general intelligence"
+ ]
+}

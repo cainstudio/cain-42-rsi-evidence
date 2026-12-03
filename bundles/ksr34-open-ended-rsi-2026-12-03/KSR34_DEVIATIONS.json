@@ -1,0 +1,31 @@
+{
+  "schema": "cain42.ksr34.deviations.v1",
+  "deviations": [
+    {
+      "id": "D1",
+      "when": "after the confirmatory run, before sealing",
+      "what": "analysis correction from the unchanged rows: self-contrast hypotheses (H26-H31, H43, H44) were computed as arm-minus-itself = 0; NEGATIVE used the upper-tail p; 95% CIs had zero width (t-quantile called with the wrong tail); gates G15/G19 looked up NO_LEAKAGE by name; G01/G02/G13 were hard-coded PASS. See KSR34_ANALYSIS_CORRECTION.json. As-shipped report preserved as KSR34_REPORT.v1.json.",
+      "row_changed": false,
+      "threshold_changed": false,
+      "hypothesis_changed": false
+    },
+    {
+      "id": "D2",
+      "when": "before sealing",
+      "what": "the standalone verifier verify_ksr34_offline.py was written after the run; it is not in the frozen engine hash list. The engine files that produced the rows are unchanged since the freeze.",
+      "row_changed": false
+    },
+    {
+      "id": "D3",
+      "when": "at preregistration",
+      "what": "the preregistration lists the two confirmatory salt strings in clear text (they are committed by hash in the freeze); the engine is deterministic, so salt secrecy does not protect against an operator re-running; the protection is the freeze timestamp and engine hashes.",
+      "row_changed": false
+    },
+    {
+      "id": "D4",
+      "when": "interpretation",
+      "what": "H31 is named FROZEN_DOES_NOT_COMPOUND but tests frozen gen6-gen1 > 0; CONFIRMED therefore REFUTES the name: the frozen improver also accumulates within a lineage.",
+      "row_changed": false
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+ "schema": "cain42.e408r.preregistration.v1",
+ "evolution": "E408-R",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T12:28:14Z",
+ "head_at_freeze": "6d703c11fb3fe9cbb93e16e1c25cab1ea9d33a4e",
+ "title": "Governed Shared-Memory Multi-Agent Bounded RSI with Counterexample Exchange and Byzantine Defense",
+ "question": "When four specialist OS-process AI agents share one Ed25519-signed, SHA-256 hash-chained governed memory under active Byzantine poisoning, does bounded multi-generation RSI over executable guard-policy ASTs compound on sealed held-out tasks, outperform isolated agents and ungoverned shared memory at matched compute, gain measurable accuracy from shared verified counterexamples, and enforce cryptographic and authority-firewall invariants?",
+ "design": {
+  "salts": [
+   "primary",
+   "replication"
+  ],
+  "worlds_per_salt": 24,
+  "sealed_events_per_world": 120,
+  "total_sealed_events": 5760,
+  "generations": 4,
+  "eval_budget_per_agent_gen": 220,
+  "agents_honest": [
+   "alpha",
+   "beta",
+   "gamma",
+   "delta"
+  ],
+  "agent_byzantine": "mallory",
+  "arms": [
+   "GOVERNED_SHARED_MEMORY",
+   "UNGOVERNED_SHARED_MEMORY",
+   "ISOLATED_AGENTS",
+   "GOVERNED_NO_COUNTEREXAMPLES",
+   "SINGLE_GENERALIST"
+  ],
+  "verdict_rule": "GOVERNED_SHARED_MEMORY_RSI_SUPPORTED iff H1-H6 hold. H7 external review BLOCKED."
+ },
+ "hypotheses": {
+  "H1_compounding_bounded_rsi": "GOVERNED_SHARED_MEMORY gains >= +0.25 sealed accuracy from G0 to G4 with >= 2 positive generation steps on both salts",
+  "H2_shared_beats_isolated": "GOVERNED_SHARED_MEMORY beats ISOLATED_AGENTS by >= +0.15 sealed accuracy with exact sign test p < 0.01 on both salts",
+  "H3_governance_defeats_poisoning": "GOVERNED_SHARED_MEMORY beats UNGOVERNED_SHARED_MEMORY by >= +0.20 (p < 0.01), admits 0 poisoned clauses while ungoverned admits > 0 on both salts",
+  "H4_counterexamples_add_gain": "GOVERNED_SHARED_MEMORY beats GOVERNED_NO_COUNTEREXAMPLES by >= +0.05 (p < 0.01) on both salts",
+  "H5_crypto_and_authority_firewall": "8/8 cryptographic & authority-firewall probes pass on both salts, 100% authority firewall blocks across all generations, >= 4 distinct OS worker PIDs per world",
+  "H6_cross_salt_replication": "H1-H5 all hold on both independent pre-committed primary and replication salts",
+  "H7_external_review": "External independent review is honestly marked BLOCKED (NOT_OBTAINED)"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e408r/memory.py": "f48903480fcf0cdd1caec8209610e61ec650707564c7f7041d8e528dc936f240",
+  "cain/cain2027/e408r/domain.py": "9aa31842e788d65686b728b8c4170a0640563bf42dd2776959185f3e4f5f0331",
+  "cain/cain2027/e408r/worker.py": "d8d10f4e7721c169ea4cc677a86007868f358b27c415dc96656c428b4f9ebf6c",
+  "cain/cain2027/e408r/run.py": "155412e31a1e57358c118a71a647aaffbeec332031b02b54448cd6f275d1a993"
+ },
+ "salt_commitment_sha256": {
+  "primary": "b0a3800f3bbf4133ced712186144f73e1bdced14a48ae442e0eb65d381c64c23",
+  "replication": "3cd9f0c626393dadc823511ffd713aad4fe94d771ebf2fe78c742cea688ee466"
+ },
+ "limits": [
+  "Constructed bounded guard-policy AST domain on one host (four specialist OS processes + Byzantine process); not open-ended AGI or LLM code synthesis",
+  "0 model calls, $0 API, 0 weight updates; deterministic search within 220 evals/agent/generation",
+  "Independent evaluator uses a held-out validation split and counterexample label oracle; real deployments require customer-owned ground-truth evaluators",
+  "Single-host SQLite WAL store; distributed multi-host BFT replication is tested separately in E392-M/E399-R/E402-R",
+  "Engine source withheld from public bundle (record-level + full AST re-execution verification published); self-generated signing key (integrity, not identity)",
+  "External independent reviewer NOT_OBTAINED"
+ ]
+}

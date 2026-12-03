@@ -1,0 +1,54 @@
+{
+ "schema": "cain42.e295.preregistration.v1",
+ "evolution": "E295",
+ "written_at": "2026-11-25T16:29:52Z",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "identity": "CAIN-42 is an AGI\u2013RSI research organism.",
+ "head_at_freeze": "c908d760ee9063edcd12915e6ba620cf78ba117a",
+ "title": "Complete 3-term version space against the E293 audit blind spot",
+ "question": "Do the 6 wrong claims that passed the E293 true audit survive a check over all consistent 3-term covers?",
+ "design": {
+  "source": "E293 revealed salts and episodes; deterministic re-run; no new worlds",
+  "select_failures": "E293 rows with accepted_false_indep=true (all salts)",
+  "controls": "24 deterministic accepted-correct primary claims",
+  "check": "enumerate all unions of 3 candidate terms that cover every observed positive; unique iff exactly one distinct mask and it equals the claim",
+  "cap_combinations": 400000,
+  "api_calls": 0,
+  "api_spend_usd": 0.0,
+  "new_labels": 0
+ },
+ "engine_sha256": {
+  "cain/cain2027/e295/study.py": "9c3438bdbf6188ec32e0ca0d4c5413a6d13ccf021cc560a2d52f6fb9a8adbe44"
+ },
+ "input_sha256": {
+  "E293_ROWS": "cdd685578adf61d3fe31572f6ee3cdd69f96b256af6c6710d60da41014c991c7",
+  "E293_SALT": "46d402389c597d9e4b898f3f00cd205a359e3eaad3448412758025ee873b7e36"
+ },
+ "hypotheses": {
+  "H1_rejects_all_false": "all E293 true-audit false accepts are not complete-space unique (>=2 distinct masks).",
+  "H2_keeps_controls": "at least 22/24 accepted-correct controls remain unique.",
+  "H3_zero_labels": "no new labels are queried (only the saved observations are used).",
+  "H4_blind_spot": "the complete check rejects every claim that the 40-row audit accepted wrongly.",
+  "H5_replication": "every false accept in the replication salt is also rejected."
+ },
+ "decision_rule": {
+  "COMPLETE_VERSION_SPACE_CATCHES_BLIND_SPOT": "H1..H5 SUPPORTED.",
+  "PARTIAL": "H1 SUPPORTED and H2 NOT_SUPPORTED (safe but too strict).",
+  "NOT_SUPPORTED": "H1 NOT_SUPPORTED."
+ },
+ "amendments": [
+  {
+   "at": "2026-11-25T16:29:52Z",
+   "reason": "pre-run missing random import",
+   "scope": "import only; design, cases, caps and hypotheses unchanged; 0 cases before fix"
+  }
+ ],
+ "limits": [
+  "8/3/3 only",
+  "enumeration cap 400k combinations per claim; capped = rejected (fail closed)",
+  "the re-run must reproduce E293 exactly; any mismatch is reported, not hidden",
+  "constructed DNF",
+  "same team",
+  "external reviewer NOT OBTAINED"
+ ]
+}

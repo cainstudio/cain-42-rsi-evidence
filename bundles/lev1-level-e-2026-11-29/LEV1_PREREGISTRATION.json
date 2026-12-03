@@ -1,0 +1,45 @@
+{
+ "schema": "cain42.lev1.prereg.v1",
+ "frozen_at": "2026-11-29T22:36:17.989340+00:00",
+ "question": "Does an improved research process produce better SUBSEQUENT improvements (Level E), and does improving it again help (third order)?",
+ "design": {
+  "lineages": 12,
+  "seeds_commitment": "0d87ec60b597db533d29bd498a7e54fdbb46fc7db6eaff41de0cd7a3e91c6208",
+  "meta_world": "World(seed-meta) only; meta-search never sees the eval world",
+  "eval_world": "World(seed-eval): unseen task grammar, 64 sealed tasks, 6 generations, 60 solver calls/gen for every arm",
+  "arms": {
+   "R0": "original process (whole, random, all)",
+   "R1": "one meta-step from R0 (local search, 6 candidates x 4 gens on meta-dev)",
+   "R2": "one meta-step from R1 (the improved process is improved again)",
+   "RAND1": "random pick among R0's neighbourhood, same meta budget as R1",
+   "RAND2": "random pick among RAND1's neighbourhood: same total meta budget as R2",
+   "EXH": "best of all 18 configs on meta-dev (3x R2 meta budget; descriptive upper bound)"
+  },
+  "metric": "AUC = mean sealed solve rate over eval generations 1..6; LATER = curve[6]-curve[3]"
+ },
+ "hypotheses": {
+  "H1": "R1 AUC > R0 AUC: paired sign test one-sided p<0.05 and mean diff >= 0.03",
+  "H2": "Later improvements: R1 LATER > R0 LATER: sign test p<0.05 and mean diff > 0",
+  "H3": "Selection, not change: R1 AUC > RAND1 AUC: sign test p<0.05",
+  "H4": "Third order: R2 AUC > R1 AUC: sign test p<0.05 and mean diff >= 0.02",
+  "H5": "Matched meta budget: R2 AUC > RAND2 AUC: sign test p<0.05"
+ },
+ "correction": "Holm over H1-H5 at family alpha 0.05; ties are dropped from sign tests",
+ "verdicts": {
+  "LEVEL_E_SUPPORTED": "H1,H2,H3 pass",
+  "THIRD_ORDER_SUPPORTED": "H4,H5 also pass",
+  "else": "report each hypothesis as is; no relabelling"
+ },
+ "pilot_disclosure": "Design chosen after a non-sealed pilot on seeds pilotX1, pilotX2 (R1>R0 and R2>=R1 in both; RAND1=R0). Pilot showed two controls were missing (RAND2, EXH); both added before this freeze.",
+ "limits": [
+  "constructed permutation world with a planted motif hierarchy (finite, though not saturated within 6 generations)",
+  "process space is operator-declared: 3 extraction x 3 curriculum x 2 admission = 18 configs",
+  "no model calls, no weights; library is monotone so retention is trivial and not tested",
+  "single host; same team wrote world, engine and analysis; no external reviewer"
+ ],
+ "engine_sha256": {
+  "engine.py": "cb48e4f4dd7eeb18d158dce7e31cf206625ca18641d5ca5711d3044bd017a465",
+  "run.py": "f0d6c1b2b775d423765c6bc4704f0bb3d20c593cccb0ecb2057ebea354a653c2"
+ },
+ "commit": "7e8ab44ead70056ad580eb687cb589b0103d72ed"
+}

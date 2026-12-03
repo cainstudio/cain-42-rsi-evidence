@@ -1,0 +1,88 @@
+{
+ "schema": "cain42.e324.preregistration.v1",
+ "evolution": "E324",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T20:59:40Z",
+ "head_at_freeze": "71be40c11945474d87e004d56bc7a9bf5f94b717",
+ "title": "The fractional hitting number: the optimal audit distribution",
+ "question": "E317 priced one-lie denial under a uniform choice of certificate (max_cover/k). The verifier chooses the distribution. What is the minimax one-lie denial, and how much does an optimal audit distribution buy over uniform?",
+ "motivation": "The defender's choice of which certificate to audit is a distribution. Minimising the worst one-lie denial over that distribution is a small linear program; by strong duality its value is 1/tau*, the family's fractional hitting number. E324 computes the primal distribution and the dual row distribution, stores both certificates, and measures the improvement over the uniform policy measured in E317.",
+ "design": {
+  "grammars": {
+   "A": {
+    "features": 8,
+    "terms": 3,
+    "literals": 3
+   },
+   "B": {
+    "features": 9,
+    "terms": 4,
+    "literals": 3
+   }
+  },
+  "identification_panels": {
+   "honest3": "no liar",
+   "two_decoy3": "two coherent one-literal decoy colluders"
+  },
+  "certificates": {
+   "per_world": 4,
+   "how": "re-run the pinned E306 identification with different query orders"
+  },
+  "k_values": [
+   2,
+   4
+  ],
+  "primal": "min t s.t. A p - t 1 <= 0, sum p = 1, p >= 0",
+  "dual": "max lam s.t. sum_r w_r = 1, A^T w >= lam 1, w >= 0",
+  "solver": "scipy.optimize.linprog (HiGHS); the primal and dual solutions are both stored",
+  "worlds": {
+   "per_grammar_per_salt": 6,
+   "salts": 2,
+   "runs": 48
+  },
+  "seed_rule": "seed = int.from_bytes(sha256('e324|<salt>|<grammar>|<index>')[:8], 'big'); certificate i uses '<salt>|c<i>'",
+  "checkpoint": "SHA-256 hash chain over every run row; mid-chain and head recomputed",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_optimal_audit_beats_uniform": "for every family with max_cover > 1 the optimal t is strictly below uniform max_cover/k",
+  "H2_primal_dual_equal": "for every family |t - lam| <= 1e-6 (strong duality)",
+  "H3_cannot_beat_disjoint": "for every family t >= 1/k - 1e-9",
+  "H4_improvement_k4": "the mean (uniform - t) at k=4 is at least 0.05",
+  "H5_nonuniform_policy": "in at least half of the k=4 families the optimal p is non-uniform (max p - min p > 0.01)",
+  "H6_replication": "the replication salt has primal-dual equality and a mean improvement above 0.02 at k=4",
+  "H7_external_review": "external review is BLOCKED"
+ },
+ "verdict_rule": "FRACTIONAL_HITTING_SUPPORTED iff H1-H6; H7 external review is BLOCKED. A denial is a refusal and is never counted as an accept.",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "hypothesis": "H7_external_review"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e324/fractional.py": "9ebe982a7de92962a1ef92c0dc674e0b23adca77dd38390b274ca04d01e1568a",
+  "cain/cain2027/e324/run.py": "da8789df771cf87a36da855e1f6d2bfa18a75605cd6bcc66d1de78a172033992"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788",
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1",
+  "cain/cain2027/e306/oracles.py": "df90253a63874430769471163d3b570d224d29a23dd4627272325ca6cd0fe456",
+  "cain/cain2027/e306/learner.py": "ab78bf53e9257ef7d47fb5178d0e95be0e52ba63eecd743a70c1ec84a7f88693",
+  "cain/cain2027/e306/certificate.py": "afefa4919c25bb33a0e07cb8c696debe1cdcc183580fe85e2663c837c8ec0700",
+  "cain/cain2027/e317/run.py": "6ba0a7aad39514e318b2a530f86b9a2f984a20317ef8116401a65140e9a4f930"
+ },
+ "salt_commitment_sha256": {
+  "primary": "75fe17609e7f455d207ef7f1733065f3729091851fcc1c3548529b5a0a0f74f2",
+  "replication": "4430f86141e591346f424e0f5669caeb331181ffe5bbd4e45cb3121a3e6fa726"
+ },
+ "limits": [
+  "constructed exact-length DNF worlds; two grammars; E306 identification/certificate engines and the E317 certificate generator pinned by SHA-256",
+  "the LP is solved on the stored certificate row sets; optimality is conditional on those sets and on the modelled one-lie denial",
+  "the audit distribution is over certificates, not over rows; a real deployment must be able to randomise accordingly",
+  "the minimax assumes the attacker knows the audit distribution; a hidden or changing distribution is not tested",
+  "the fractional solution may be non-integral; integral audit schedules are not priced here",
+  "6 worlds per grammar per salt; 48 runs; k = 2/4; one host; 0 model calls",
+  "truth is used only for scoring and to compute the per-certificate contamination",
+  "external reviewer NOT OBTAINED; same team wrote worlds, certificates, LP and verifier",
+  "no third-party audit; no model call; no API spend; not general intelligence"
+ ]
+}

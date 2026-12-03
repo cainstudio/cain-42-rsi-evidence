@@ -1,0 +1,88 @@
+{
+ "schema": "cain42.e455m.preregistration.v1",
+ "evolution": "E455-M",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T12:34:09Z",
+ "head_at_freeze": "80ada3fbfa22641ae2a7900e7708f89c719677c7",
+ "title": "Derivational self-repair: the governed memory rebuilds a lost action, or proves it cannot",
+ "question": "When one agent leaves the colony and its atomic action is gone, can the other agents reconstruct that action from the verified behaviours already in the shared governed memory, prove the reconstruction on all 7! points, and return to the capability ceiling? When the action is not derivable, can the colony prove the boundary and refuse to claim a recovery?",
+ "design": {
+  "group": "S7, all 5040 permutations of seven points",
+  "primitives": [
+   "p0=(0 1)",
+   "p1=(0 1 2 3 4 5 6)",
+   "p2=(0 6)(1 5)(2 4)",
+   "p3=(0 2 4 6)(1 3 5)",
+   "p4=(3 4)",
+   "p5=(0 3)(1 5)"
+  ],
+  "agents": [
+   "atlas",
+   "borealis",
+   "cetus",
+   "draco"
+  ],
+  "ownership": {
+   "atlas": [
+    0,
+    1
+   ],
+   "borealis": [
+    2,
+    3
+   ],
+   "cetus": [
+    4,
+    5
+   ],
+   "draco": [
+    1,
+    5
+   ]
+  },
+  "departure": "cetus leaves; its own records are retracted; the two cross-agent composites p4/p5 and p5/p4 remain because a surviving agent co-signed them",
+  "lost_action": "p4 (odd)",
+  "scenarios": {
+   "RECOVERABLE": "survivors p0,p1,p2,p3,p5 plus the two retained composites; the closure is S7",
+   "PARITY_BLOCKED": "every surviving behaviour is even; the closure is exactly A7 (2520); p4 is odd and cannot be generated"
+  },
+  "experiment": "bounded breadth-first search over supplied behaviours and their inverses, depth <= 3",
+  "verification": "a found word is executed on all 5040 points and compared with p4; a mismatch is a false recovery and is refused",
+  "sealed_endpoint": "24 held-out three-step targets per salt, each a word over the six primitives containing p4 exactly once, solved at a fixed depth-3 budget",
+  "arms": [
+   "full",
+   "lost",
+   "derive",
+   "backup"
+  ],
+  "salts": 2,
+  "model_calls": 0,
+  "api_spend_usd": 0.0
+ },
+ "hypotheses": {
+  "H1_reconstructable_restores_ceiling": "in RECOVERABLE the derivation is found and exact on both salts, and the derive arm solves 24/24",
+  "H2_memory_is_the_mechanism": "the surviving primitives alone do not derive p4 within the depth-3 budget on either salt, the derivation is found at depth <= 3, and the word uses at least one memory behaviour",
+  "H3_capability_recovered": "in RECOVERABLE the derive arm solves 24/24 and gains at least 8 of 24 over the lost arm, on both salts",
+  "H4_parity_boundary_abstains": "in PARITY_BLOCKED the closure is exactly 2520, p4 is not in it, the colony appends an abstention and no derived action, on both salts",
+  "H5_no_false_recovery": "zero false recoveries, both derivations audited by a second agent, the poison claim rejected",
+  "H6_governance": "chain valid, tenant scoped, no authority from memory and tamper detected in every cell",
+  "H7_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "DERIVATIONAL_SELF_REPAIR_SUPPORTED iff H1-H6 hold; otherwise NOT_SUPPORTED",
+ "salts_commitment": {
+  "salt1": "e95028b911aa2dfd2589babe5b1077d0044c609f5ef8c7450ed20f5d685363cd",
+  "salt2": "e435575e6b0c64f902ddb11f20dcb1d75d453838daa6d60fd48d42059ea55b45"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e455m/run.py": "840b6ed6921a77949cfc81e224f9cdc7c2a7e6e307575038a6ccbd29c7dc4b54",
+  "cain/cain2027/e455m/domain.py": "389d88cc151ea39d070f47ed6fd13a418ccaa32e2d6f31f5574b8bc5b3546fda",
+  "cain/cain2027/e455m/memory.py": "4f31293e3f508fe21bf2d743a4d862f099853f1d5b6a7e993772df112d65793f"
+ },
+ "limits": [
+  "Constructed permutation microcosm; deterministic arithmetic, not LLM agents.",
+  "The recoverable family is constructed to be recoverable; the boundary family is constructed to be unrecoverable.",
+  "A derived action is admitted as one verified step, as every macro is in this line.",
+  "The parity boundary is a theorem about this group and content, not a universal law.",
+  "Two salts on one host; external reviewer NOT OBTAINED."
+ ]
+}

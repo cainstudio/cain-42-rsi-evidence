@@ -1,0 +1,157 @@
+{
+ "created_at": "2026-12-01T02:46:56Z",
+ "decidability": {
+  "n_per_salt": 48,
+  "note": "thresholds are pre-specified; the curves and per-generation marginals are exported",
+  "plateau_threshold": 0.02,
+  "unit": "one generation-6 capability on one world"
+ },
+ "design": {
+  "arms": [
+   "A_FROZEN",
+   "B_RANDOM",
+   "D_HUMAN",
+   "E_GUIDED",
+   "ORACLE"
+  ],
+  "cap": 4800,
+  "dev_worlds": 8,
+  "endpoint": "next-generation success (one required true component)",
+  "generations": 6,
+  "library": [
+   "cv",
+   "material",
+   "guard",
+   "tq",
+   "shrink",
+   "abandon"
+  ],
+  "salts": 2,
+  "test_worlds": 8
+ },
+ "engine_files": {
+  "cain/csp/run.py": "b5a1d9df314a2af66b6a2c8ce637f4523cffadcf66cd71e9fbecd41a9f96b203",
+  "cain/ctd/run.py": "3418d7b262f040b5f461b811fd6cba8db993bc46d1d07329436708940aa4e372",
+  "cain/dg7/run.py": "9fd5dcdfad03db3b5ee2baca1c1008db1fdb5d4eab0ad9a900d0430de0c20bf7",
+  "cain/leve2/run.py": "e8889a9917df66243efcfdae3658c0ce6b12081647e69777416ef85abcb55bc3",
+  "cain/mal/run.py": "6c91be4944f4c3acd74302a22a67bedf38ef97787bafd36ee524cd0d5d317245"
+ },
+ "hypotheses": {
+  "H1": "human order: generation-6 capability exceeds generation-0 by >= 0.25",
+  "H2": "experience-guided order reaches within 0.05 of the human order at generation 6",
+  "H3": "experience-guided order exceeds random order at generation 6",
+  "H4": "the frozen process gains nothing across six generations",
+  "H5": "at least one generation adds <= 0.02 (a plateau is measured, not assumed)",
+  "H6": "the endpoint requires a true component, so no false capability is credited"
+ },
+ "pilot": {
+  "headline": {
+   "pilot-leve2-alpha": {
+    "curve": {
+     "A_FROZEN": [
+      0.8333
+     ],
+     "B_RANDOM": [
+      0.8333,
+      1.1667,
+      0.7083,
+      0.875,
+      1.375,
+      2.4583,
+      2.4583
+     ],
+     "D_HUMAN": [
+      0.8333,
+      1.1667,
+      2.1667,
+      2.1667,
+      2.1667,
+      2.0833,
+      2.4583
+     ],
+     "E_GUIDED": [
+      0.8333,
+      2.125,
+      2.5,
+      2.5,
+      2.5417,
+      2.5417,
+      2.5417
+     ]
+    },
+    "guided_order": [
+     "material",
+     "abandon",
+     "cv",
+     "tq"
+    ],
+    "human_order": [
+     "cv",
+     "material",
+     "guard",
+     "tq",
+     "shrink",
+     "abandon"
+    ],
+    "oracle": 2.5417
+   },
+   "pilot-leve2-beta": {
+    "curve": {
+     "A_FROZEN": [
+      1.0833
+     ],
+     "B_RANDOM": [
+      1.0833,
+      2.0833,
+      2.0417,
+      2.1667,
+      2.1667,
+      2.1667,
+      2.4167
+     ],
+     "D_HUMAN": [
+      1.0833,
+      1.25,
+      2.2083,
+      2.2083,
+      2.2083,
+      2.1667,
+      2.4167
+     ],
+     "E_GUIDED": [
+      1.0833,
+      2.0833,
+      2.375,
+      2.375,
+      2.375,
+      2.375,
+      2.375
+     ]
+    },
+    "guided_order": [
+     "material",
+     "abandon"
+    ],
+    "human_order": [
+     "cv",
+     "material",
+     "guard",
+     "tq",
+     "shrink",
+     "abandon"
+    ],
+    "oracle": 2.4167
+   }
+  },
+  "hypotheses_supported": "11/12",
+  "note": "two non-sealed pilot salts, 4 worlds/cell. The pilot showed the gain lands in generations 1-2 and then plateaus, and that guided and human orders disagree on one salt; the sealed run uses 8 worlds/cell on fresh salts.",
+  "verdict": "NOT_SUPPORTED"
+ },
+ "prereg_sha256": "74c6867d30b1b5d75ca3cf96457ae803635610c408f4cf7be2f40a3f3b32ac70",
+ "question": "LEV-E1 established one Level-E step. Six generations test whether the trajectory compounds, where it plateaus, and whether the organism can discover the ORDER of a declared mechanism library rather than following an operator script.",
+ "salt_commitment": "876675433550d994ba7b929f7c257572cf018a7f056d7f2597c8a0f34754b82a",
+ "schema": "cain42.leve2.preregistration.v1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "LEV-E2",
+ "title": "Six generations: does each generation improve the next, and can the order be discovered?"
+}

@@ -1,0 +1,40 @@
+{
+ "schema": "cain42.ice.prereg.v1",
+ "study": "ICE",
+ "name": "ice-intelligence-compounding-2026-11-29",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "created_at": "2026-11-29T10:50:46Z",
+ "question": "can a persistent organism acquire a rule capability on one CNF family, transfer and retain it, learn a better research allocation from its own signed outcomes, and improve again on a third family at matched budgets on sealed tasks?",
+ "salt_commitments": {
+  "salt1": "380b439042a82a4f0435019c39a978957be10c49887d82fb12425b8574c00c87",
+  "salt2": "9a63e4b13757def81f8c66720be1cc8492dcb514dc8931147245202e73307e83"
+ },
+ "families": [
+  "r3 (random 3-SAT)",
+  "r4 (random 4-SAT)",
+  "col (graph 3-colouring)"
+ ],
+ "generations": 3,
+ "arms": [
+  "FROZEN",
+  "NO_MEMORY",
+  "TRANSFER",
+  "M0",
+  "M1",
+  "M2"
+ ],
+ "budget": {
+  "research_evaluations_per_arm_per_generation": 16,
+  "dev_instances": 12,
+  "sealed_instances": 16
+ },
+ "hypotheses": {
+  "L1_compounding": "M0 (transfer+research) solves more sealed instances than NO_MEMORY on G2 and G3, pooled McNemar p<0.05",
+  "L2_research_policy": "M1 (allocation learned from G1 outcomes) solves more sealed instances than M0 on G2, pooled p<0.05",
+  "L3_meta_policy": "M2 (allocation learned from G1+G2 outcomes) solves more sealed instances than M1 (G2 only) on G3, on BOTH salts, pooled p<0.05",
+  "H4_retention": "the G1 capability is recovered after G3 and matches its original sealed performance"
+ },
+ "promotion_rule": "a capability is admitted only if sound (every non-timeout verdict matches the reference and every SAT witness verifies) and useful (>=2 more dev instances than the base)",
+ "negative_result_policy": "every NOT_SUPPORTED verdict is published unchanged",
+ "external_review": "NOT_OBTAINED"
+}

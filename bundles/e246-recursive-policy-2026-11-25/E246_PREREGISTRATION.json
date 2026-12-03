@@ -1,0 +1,38 @@
+{
+ "schema": "cain42.e246.preregistration.v1",
+ "evolution": "E246",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T02:41:19Z",
+ "head_at_freeze": "2da749d53d76a08ad339fe1207b6d5cf80213a17",
+ "question": "Can three generations of executable experiment-selection policy evolution beat the strongest frozen predecessor, a compute-matched 192-candidate search, greedy, random and marginal baselines on fresh-salt confounded causal worlds?",
+ "design": {
+  "worlds": "7 observed nodes, 2 hidden confounders, Y=node 6; 16 development worlds and 16 sealed worlds from a committed salt",
+  "budget": "3 interventions per world; 0/1 interventions, 120 samples each; MAE of absolute total effects",
+  "predecessor": "partial-correlation / cost-free selector (strongest port of the E243 causal_graph_guided family)",
+  "generations": "G1 best of 64 random weight vectors on dev; G2 best of 64 mutations of G1; G3 best of 64 mutations of G2",
+  "controls": "G0 frozen predecessor, compute-matched 192-candidate search, independent 192-candidate search, greedy, random, marginal",
+  "promotion": "development MAE only; sealed worlds never used for selection",
+  "statistics": "paired bootstrap over worlds, 2000 resamples, one-sided 95% CI"
+ },
+ "hypotheses": {
+  "H1_gt_predecessor": "G3 lower MAE than G0 on sealed",
+  "H2_gt_compute_matched": "G3 lower than the best of 192 random policies selected on dev",
+  "H3_gt_greedy": "G3 lower than greedy",
+  "H4_gt_random": "G3 lower than random",
+  "H5_gt_marginal": "G3 lower than marginal correlation"
+ },
+ "verdict_rule": "RSI_POLICY_SUPPORTED iff H1-H5 all supported",
+ "engine_sha256": {
+  "cain/cain2027/e246/scm.py": "81e2ee433ecdba064a4cc76ec9d0126975530f02bb999fe3e6984db4c8f65a07",
+  "cain/cain2027/e246/run.py": "d17470af5f7ff95492a89d7e3079a5070fa9808955a60111dd6002cabd7a1a47",
+  "cain/cain2027/e246/prereg.py": "5409b4aee0e0d53c6a0404995cd146a70dad6819a6b3feaf5c74a338b78a0eef"
+ },
+ "salt_commitment_sha256": "3f710c2ff5696dc19a79c57061099f6d8c449f5c7f40a9d470f4b211b5141cdb",
+ "limits": [
+  "constructed linear SCM; 7 nodes; 16 sealed worlds",
+  "selection policy only, no model calls",
+  "the predecessor is a port of the E243 causal policy family, not a bit-identical E243 model",
+  "same team wrote environment, policies and verifier; no external reviewer",
+  "negative results are published unchanged"
+ ]
+}

@@ -1,0 +1,68 @@
+{
+  "schema": "cain42.ksr16.zero-cost-formal-oracles.v1",
+  "organization": "FIRME AI CORPORATION",
+  "status_line": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED",
+  "cost_usd": 0.0,
+  "oracles_total": 8,
+  "buggy_defects_caught": 8,
+  "all_caught": true,
+  "rows": [
+    {
+      "oracle_id": "O1_Z3_CDCL_SAT_SOUNDNESS",
+      "task_id": "k14_xf_math_01_cdcl_sat",
+      "method": "Z3 SMT reference solver differential oracle on random 3-SAT & pigeonhole formulas",
+      "caught_buggy_code": true,
+      "counterexample_preview": "AssertionError: Z3 proved SAT on trial 0 but solve_sat returned None!"
+    },
+    {
+      "oracle_id": "O2_SCIPY_Z3_SIMPLEX_LP",
+      "task_id": "k14_xf_math_02_simplex_lp",
+      "method": "SciPy HiGHS + exact primal feasibility & optimality differential oracle on negative-RHS LPs",
+      "caught_buggy_code": true,
+      "counterexample_preview": "AssertionError: Expected OPTIMAL (SciPy ref=-6.0), got {'status': 'INFEASIBLE', 'obj': None, 'x': None}"
+    },
+    {
+      "oracle_id": "O3_BRUTEFORCE_MINCOST_MAXFLOW",
+      "task_id": "k14_xf_math_03_mincost_maxflow",
+      "method": "Exact Z3 integer linear-program reference oracle for min-cost max-flow with reverse cancellation",
+      "caught_buggy_code": true,
+      "counterexample_preview": "AssertionError: Z3 exact=(2, 4) vs got=(1, 0)"
+    },
+    {
+      "oracle_id": "O4_SYMPY_INTERVAL_NEWTON_ROOTS",
+      "task_id": "k14_xf_math_04_interval_newton",
+      "method": "SymPy exact real-root solver differential oracle on multi-root & even-multiplicity polynomials",
+      "caught_buggy_code": true,
+      "counterexample_preview": "AssertionError: SymPy found 4 roots [0.5, 1.5, 2.5, 3.5], got []"
+    },
+    {
+      "oracle_id": "O5_HYPOTHESIS_BPLUSTREE_MODEL",
+      "task_id": "k14_xf_swe_03_bplustree",
+      "method": "Hypothesis stateful model-based differential fuzzer (BPlusTree vs reference Python dict + check_invariants)",
+      "caught_buggy_code": true,
+      "counterexample_preview": "AssertionError: BPlusTree invariant check failed!"
+    },
+    {
+      "oracle_id": "O6_HYPOTHESIS_PERSISTENT_AVL",
+      "task_id": "k14_xf_swe_04_persistent_avl",
+      "method": "Hypothesis persistent snapshot immutability & AVL balance oracle",
+      "caught_buggy_code": true,
+      "counterexample_preview": "AssertionError: AVL balance invariant failed!"
+    },
+    {
+      "oracle_id": "O7_Z3_DEADLOCK_EXACT_FVS",
+      "task_id": "k14_xf_mac_04_deadlock_cmh",
+      "method": "Z3 Optimize exact minimum-weight Feedback Vertex Set reference oracle on overlapping cycles",
+      "caught_buggy_code": true,
+      "counterexample_preview": "AssertionError: Z3 exact FVS cost=7 vs got={'has_deadlock': False, 'deadlocked_txns': [], 'victims': [], 'total_victim_cost': 0}"
+    },
+    {
+      "oracle_id": "O8_EXACT_SHAMIR_MODULAR_FIELD",
+      "task_id": "k14_xf_sec_02_shamir_bw",
+      "method": "Exact 127-bit prime field modular polynomial consistency & cheating-share detection oracle",
+      "caught_buggy_code": true,
+      "counterexample_preview": "AssertionError: Exact 127-bit modular reconstruction failed!"
+    }
+  ],
+  "elapsed_sec": 7.616
+}

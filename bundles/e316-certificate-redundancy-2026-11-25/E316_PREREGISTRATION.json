@@ -1,0 +1,93 @@
+{
+ "schema": "cain42.e316.preregistration.v1",
+ "evolution": "E316",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T19:53:32Z",
+ "head_at_freeze": "d81ef7fab848bf6cad50f561be9ac9704bce7878",
+ "title": "Certificate redundancy: raising the price of denial",
+ "question": "E312 showed that denial costs one lie while forgery costs the certificate's contamination m, and that a 2-of-3 audit quorum doubles the forgery price but not the denial price. Can independent certificates raise the denial price instead, and what does that cost the defender?",
+ "motivation": "E312's price table is asymmetric: a defender can make forgery expensive with an audit quorum, but one lie still silences the proof. Certificate redundancy attacks the other side: issue k certificates for the same rule and audit one at random, so a fixed adversary budget is spread over k targets. The experiment prices the redundancy trade directly: denial and forgery success at a fixed budget, the guarantee costs, and the defender's k-fold verification cost.",
+ "design": {
+  "grammars": {
+   "A": {
+    "features": 8,
+    "terms": 3,
+    "literals": 3
+   },
+   "B": {
+    "features": 9,
+    "terms": 4,
+    "literals": 3
+   }
+  },
+  "identification_panels": {
+   "honest3": "no liar",
+   "two_decoy3": "two coherent one-literal decoy colluders (majority captured)"
+  },
+  "redundancy": {
+   "k_values": [
+    1,
+    2,
+    4
+   ],
+   "certificates_per_world": 4,
+   "how": "re-run the pinned E306 identification with different query orders"
+  },
+  "budgets": {
+   "max": 8,
+   "unit": "oracle lie rows"
+  },
+  "draws_per_cell": 200,
+  "verifier": "audits one of the k certificates uniformly at random, full certificate row set",
+  "denial_model": "the adversary spreads b lies as evenly as possible; denial iff the selected certificate has at least one lie",
+  "forgery_model": "the adversary buys whole certificates in increasing contamination m_i; forgery iff the selected captured certificate is fully bought",
+  "worlds": {
+   "per_grammar_per_salt": 6,
+   "salts": 2,
+   "runs": 48
+  },
+  "seed_rule": "seed = int.from_bytes(sha256('e316|<salt>|<grammar>|<index>')[:8], 'big'); certificate i uses the identification salt '<salt>|c<i>'",
+  "checkpoint": "SHA-256 hash chain over every run row; mid-chain and head recomputed",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_single_certificate_denial": "with one certificate and one lie, denial is 100% (E312 replication)",
+  "H2_redundancy_divides_denial": "with one lie, denial probability is 1/k for k = 2 and 4 (within 0.08)",
+  "H3_denial_guarantee_costs_k": "denial is 100% at budget k and below 98% at budget k-1 for k = 2 and 4",
+  "H4_forgery_price_divided_by_k": "at budget min m forgery is 1/k (within 0.08) and at min m - 1 it is below 2%, for k = 2 and 4",
+  "H5_defender_cost": "the mean total certificate rows for k = 4 is more than 3x the k = 1 cost",
+  "H6_replication": "the replication salt meets H2, H3 and the denial half of H4 at k = 4",
+  "H7_external_review": "external review is BLOCKED"
+ },
+ "verdict_rule": "CERTIFICATE_REDUNDANCY_SUPPORTED iff H1-H6; H7 external review is BLOCKED. A denial is a refusal and is never counted as an accept.",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "hypothesis": "H7_external_review"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e316/redundancy.py": "d05456d6a5dd6052928d54fcb6e64fc3cdc237cb1039dce7fda2f73208dc9b27",
+  "cain/cain2027/e316/run.py": "ef8bd12b2be5b73588367311f73902ab884e2dd778cc1e9c164e73e6ecc0e082"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788",
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1",
+  "cain/cain2027/e306/oracles.py": "df90253a63874430769471163d3b570d224d29a23dd4627272325ca6cd0fe456",
+  "cain/cain2027/e306/learner.py": "ab78bf53e9257ef7d47fb5178d0e95be0e52ba63eecd743a70c1ec84a7f88693",
+  "cain/cain2027/e306/certificate.py": "afefa4919c25bb33a0e07cb8c696debe1cdcc183580fe85e2663c837c8ec0700"
+ },
+ "salt_commitment_sha256": {
+  "primary": "f480b75bbd62c8e7ca21cdec38b36236c2522f205dae623f858be8d80a6bc7c6",
+  "replication": "2c9768d5d7a3b1ee8319c0449dca2d66cd6037f0e785d71dc1cd9fa6b8773a57"
+ },
+ "limits": [
+  "constructed exact-length DNF worlds; two grammars; E306 identification and certificate engines pinned by SHA-256",
+  "certificates differ by query order; they are not guaranteed row-disjoint, and overlap is not measured here",
+  "the adversary models are designed (even spread for denial, greedy whole-certificate purchase for forgery); they are not optimal adversaries for every correlated certificate set",
+  "budgets are oracle lie rows, not money, latency or a general cost model",
+  "the verifier audits exactly one certificate uniformly; a mixed policy is not tested",
+  "6 worlds per grammar per salt; 48 runs; up to 4 certificates per run; 200 draws per cell; one host; 0 model calls",
+  "truth is used only for scoring and to build the modelled reference lie sets",
+  "external reviewer NOT OBTAINED; same team wrote worlds, certificates, attacker model and verifier",
+  "no third-party audit; no model call; no API spend; not general intelligence"
+ ]
+}

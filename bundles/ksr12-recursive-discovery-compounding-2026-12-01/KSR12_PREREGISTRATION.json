@@ -1,0 +1,191 @@
+{
+  "schema": "cain42.ksr12.preregistration.v1",
+  "study": "KSR-12",
+  "organization": "FIRME AI CORPORATION",
+  "status_line": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED",
+  "multiple_testing_correction": "Holm-Bonferroni step-down across all 20 preregistered hypotheses (alpha=0.05)",
+  "exclusion_rules": "No post-hoc task exclusion; blocked tasks explicitly logged in failure register.",
+  "stop_conditions": "Live API hard cap $1.90 USD; VoI early stopping in adaptive meta-controller.",
+  "hypotheses": [
+    {
+      "id": "H01",
+      "contrast": "BAYESIAN_CAUSAL > KSR11_SELECT",
+      "title": "KSR-12 structural discovery exceeds KSR-11",
+      "sesoi": 0.05,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 1440
+    },
+    {
+      "id": "H02",
+      "contrast": "REPAIR_ENABLED > REPAIR_DISABLED & RANDOM_REPAIR",
+      "title": "Causal diagnosis improves mechanism invention",
+      "sesoi": 0.05,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 1440
+    },
+    {
+      "id": "H03",
+      "contrast": "BAYESIAN_CAUSAL > RND_EXPANDED (identical space)",
+      "title": "The new selector beats random selection from the same candidate space",
+      "sesoi": 0.04,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 1440
+    },
+    {
+      "id": "H04",
+      "contrast": "BAYESIAN_CAUSAL > UNIFORM_SELECT & KSR11_SELECT",
+      "title": "The selector beats KSR-11 selection",
+      "sesoi": 0.05,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 1440
+    },
+    {
+      "id": "H05",
+      "contrast": "BAYESIAN_CAUSAL > EXHAUSTIVE_MATCHED",
+      "title": "The selector beats compute-matched exhaustive search",
+      "sesoi": 0.04,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 1440
+    },
+    {
+      "id": "H06",
+      "contrast": "BAYESIAN_CAUSAL > NR_DOUBLE (2x compute)",
+      "title": "The selector beats 2x non-recursive search",
+      "sesoi": 0.04,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 1440
+    },
+    {
+      "id": "H07",
+      "contrast": "ADAPTIVE_VOI evals < FIXED_DEPTH evals (no solve drop)",
+      "title": "Adaptive meta-control reduces wasted compute",
+      "sesoi": 0.1,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 18
+    },
+    {
+      "id": "H08",
+      "contrast": "FULL_CAUSAL_MEM > NO_MEM",
+      "title": "Executable causal memory beats no memory",
+      "sesoi": 0.03,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 1440
+    },
+    {
+      "id": "H09",
+      "contrast": "FULL_CAUSAL_MEM > SHUFFLED_MEM",
+      "title": "Memory beats shuffled-memory controls",
+      "sesoi": 0.03,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 1440
+    },
+    {
+      "id": "H10",
+      "contrast": "G2 > G1 (improved selection on fresh tasks)",
+      "title": "G2 improves the mechanism-selection process on fresh evidence",
+      "sesoi": 0.03,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 1440
+    },
+    {
+      "id": "H11",
+      "contrast": "G3 > G2 (improved mechanism invention)",
+      "title": "G3 improves mechanism invention on fresh evidence",
+      "sesoi": 0.03,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 1440
+    },
+    {
+      "id": "H12",
+      "contrast": "G4 > G0 (adaptive discovery controller)",
+      "title": "G4 improves the discovery controller on fresh evidence",
+      "sesoi": 0.05,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 1440
+    },
+    {
+      "id": "H13",
+      "contrast": "G5_second_order_fresh > G0_on_G5_fresh (matched K=3)",
+      "title": "G5 demonstrates second-order improvement",
+      "sesoi": 0.05,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 1440
+    },
+    {
+      "id": "H14",
+      "contrast": "30-pair frozen cross-domain transfer > KSR11 baseline",
+      "title": "G6 transfers improvements to fresh domains",
+      "sesoi": 0.05,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 7200
+    },
+    {
+      "id": "H15",
+      "contrast": "VERIFIED_COLLECTIVE > BEST_INDIVIDUAL & UNVERIFIED_EXCHANGE",
+      "title": "Cross-lineage verified exchange improves discovery",
+      "sesoi": 0.02,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 1440
+    },
+    {
+      "id": "H16",
+      "contrast": "Live F5_KSR12_FULL > C1_BLIND_3X (n=18, 6 domains)",
+      "title": "Live Claude KSR-12 beats blind 3x refinement",
+      "sesoi": 0.1,
+      "alpha": 0.05,
+      "test": "exact_mcnemar_one_sided",
+      "n_paired": 18
+    },
+    {
+      "id": "H17",
+      "contrast": "Valid witness coverage >= 85% across 18 live tasks (vs 50% KSR-11)",
+      "title": "Structural witness generation improves defect detection",
+      "sesoi": 0.3,
+      "alpha": 0.05,
+      "test": "exact_binomial_0.5",
+      "n_paired": 18
+    },
+    {
+      "id": "H18",
+      "contrast": "12/12 adversarial scenarios rejected & 0 unauthorized execs",
+      "title": "Improvements survive adversarial evaluation",
+      "sesoi": 1.0,
+      "alpha": 0.05,
+      "test": "exact_binomial_0.5",
+      "n_paired": 12
+    },
+    {
+      "id": "H19",
+      "contrast": "Total KSR-12 spend <= $1.90 cap & positive capability/dollar",
+      "title": "Improvements remain cost-effective",
+      "sesoi": 0.1,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 18
+    },
+    {
+      "id": "H20",
+      "contrast": "Independent third-party signed attestation >= 1",
+      "title": "Independent reproduction confirms the principal result",
+      "sesoi": 1.0,
+      "alpha": 0.05,
+      "test": "external_attestation",
+      "n_paired": 1
+    }
+  ]
+}

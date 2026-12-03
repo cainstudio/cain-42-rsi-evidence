@@ -1,0 +1,52 @@
+{
+ "schema": "cain42.e429m.preregistration.v1",
+ "evolution": "E429-M",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T17:15:04Z",
+ "title": "Who audits the audit? Coherent and captured auditors",
+ "question": "E428-M's 12-label audit survived an independent 20% liar. Does it survive a coherent liar (the same rows wrong in every world), a captured auditor (labels made to match a wrong member), and does a second independent auditor repair it?",
+ "source": {
+  "evolution": "E428-M",
+  "report": "artifacts/e428m/E428-M_RUN_REPORT.json",
+  "report_sha256": "a8431d74f25c887588f0d3c1a0c4e96802ea4e8554ab909bb090f80b977b352c",
+  "seal": "OMEGA-000000596",
+  "note": "the sealed E428-M rows are reused; the portfolio and agents are not re-run"
+ },
+ "audit_rule": {
+  "rows": 12,
+  "selection": "12 rows, hash order by (salt, world, row)",
+  "independent_20": "truth xor a per-(world,row) 20% flip",
+  "coherent_20/50": "truth xor a fixed per-row 20%/50% flip, identical in every world",
+  "captured_target": "labels made to match the first incorrect portfolio member on all 12 rows",
+  "two_independent": "two independent 20% auditors, 12 rows each, summed agreement",
+  "tie_break": "fewer member labels, then fixed portfolio order"
+ },
+ "arms": [
+  "no_audit",
+  "independent_20",
+  "coherent_20",
+  "coherent_50",
+  "captured_target",
+  "two_independent",
+  "oracle"
+ ],
+ "hypotheses": {
+  "H1": "independent_20 >= 0.80 (replicates E428-M)",
+  "H2": "coherent_20 >= independent_20 - 0.05 (an untargeted channel does not change the ranking)",
+  "H3": "captured_target <= independent_20 - 0.20 (a captured auditor defeats the audit)",
+  "H4": "two_independent >= independent_20 - 0.02 (diversity repairs/does not harm)",
+  "H5": "no_audit <= 0.55",
+  "H6": "H1-H5 repeat",
+  "H7": "external review BLOCKED"
+ },
+ "salt_commitment_sha256": {
+  "audit": "5cbd1410f6fc7f5986548673ed70cd93c85a32d453f53aee5d55ce19a5773ee2"
+ },
+ "limits": [
+  "Reuses sealed E428-M rows; the agent campaign is not re-run.",
+  "Constructed six-regime DNF worlds; the audit source is a designed label oracle.",
+  "Coherent error is a fixed hash-selected row set; captured error is one designed target member.",
+  "12 labels is a design cost, not money or latency.",
+  "No external reviewer, no third-party audit, no AGI or general-RSI claim."
+ ]
+}

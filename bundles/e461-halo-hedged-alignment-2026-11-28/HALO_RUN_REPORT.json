@@ -1,0 +1,3657 @@
+{
+ "schema": "cain42.halo.run.v1",
+ "evolution": "HALO",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-28T14:48:20Z",
+ "verdict": "HEDGED_ALIGNMENT_SUPPORTED",
+ "hypotheses": {
+  "H1_posterior_hedge_beats_commit": {
+   "rule": "HEDGE_GREEDY (posterior-predictive argmax over the 24 surviving alignments) solves more than COMMIT1 on both salts",
+   "detail": {
+    "salt1": {
+     "hedge": 265,
+     "commit1": 256,
+     "delta": 9,
+     "ok": true
+    },
+    "salt2": {
+     "hedge": 273,
+     "commit1": 247,
+     "delta": 26,
+     "ok": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H2_better_when_ambiguous": {
+   "rule": "on missions whose one-round probe is ambiguous (posterior odds < 1.2), HEDGE_GREEDY solves more than COMMIT1",
+   "detail": {
+    "ambiguous_missions": 9,
+    "hedge": 387,
+    "commit1": 360,
+    "delta": 27,
+    "per_salt": {
+     "salt1": [
+      {
+       "mission": 1,
+       "ambiguous": true,
+       "margin": 0.409808,
+       "hedge": 47,
+       "commit1": 41
+      },
+      {
+       "mission": 2,
+       "ambiguous": false,
+       "margin": 6.744168,
+       "hedge": 55,
+       "commit1": 51
+      },
+      {
+       "mission": 3,
+       "ambiguous": true,
+       "margin": 0.52263,
+       "hedge": 28,
+       "commit1": 30
+      },
+      {
+       "mission": 4,
+       "ambiguous": true,
+       "margin": 0.53043,
+       "hedge": 39,
+       "commit1": 42
+      },
+      {
+       "mission": 5,
+       "ambiguous": false,
+       "margin": 3.956808,
+       "hedge": 49,
+       "commit1": 45
+      },
+      {
+       "mission": 6,
+       "ambiguous": false,
+       "margin": 3.057808,
+       "hedge": 47,
+       "commit1": 47
+      }
+     ],
+     "salt2": [
+      {
+       "mission": 1,
+       "ambiguous": true,
+       "margin": 0.979142,
+       "hedge": 50,
+       "commit1": 48
+      },
+      {
+       "mission": 2,
+       "ambiguous": true,
+       "margin": 0.813228,
+       "hedge": 47,
+       "commit1": 41
+      },
+      {
+       "mission": 3,
+       "ambiguous": true,
+       "margin": 0.298646,
+       "hedge": 34,
+       "commit1": 27
+      },
+      {
+       "mission": 4,
+       "ambiguous": true,
+       "margin": 0.763206,
+       "hedge": 43,
+       "commit1": 47
+      },
+      {
+       "mission": 5,
+       "ambiguous": true,
+       "margin": 0.813228,
+       "hedge": 45,
+       "commit1": 39
+      },
+      {
+       "mission": 6,
+       "ambiguous": true,
+       "margin": 0.298646,
+       "hedge": 54,
+       "commit1": 45
+      }
+     ]
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H3_no_tax_when_separated": {
+   "rule": "on missions whose one-round probe is separated, HEDGE_GREEDY is within 1 task of COMMIT1 on average",
+   "detail": {
+    "separated_missions": 3,
+    "mean_delta": 2.6667,
+    "deltas": [
+     4,
+     4,
+     0
+    ]
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H4_beats_abstaining": {
+   "rule": "HEDGE_GREEDY solves at least as many as ABSTAIN1 (refuse to choose on a tie) on both salts",
+   "detail": {
+    "salt1": {
+     "hedge": 265,
+     "abstain1": 211,
+     "delta": 54,
+     "ok": true
+    },
+    "salt2": {
+     "hedge": 273,
+     "abstain1": 130,
+     "delta": 143,
+     "ok": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H5_beats_cold": {
+   "rule": "HEDGE_GREEDY solves more than COLD (learn from scratch, no Phase-1 abstraction) on both salts",
+   "detail": {
+    "salt1": {
+     "hedge": 265,
+     "cold": 117,
+     "delta": 148,
+     "ok": true
+    },
+    "salt2": {
+     "hedge": 273,
+     "cold": 113,
+     "delta": 160,
+     "ok": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H6_threshold_robustness": {
+   "rule": "at least two of the three commit-threshold variants beat COMMIT1 on both salts",
+   "detail": {
+    "variants_beating_commit_on_both_salts": 3,
+    "of": 3,
+    "per_variant": {
+     "HEDGE_C2": {
+      "salt1": {
+       "arm": 261,
+       "commit1": 256,
+       "delta": 5,
+       "ok": true
+      },
+      "salt2": {
+       "arm": 282,
+       "commit1": 247,
+       "delta": 35,
+       "ok": true
+      }
+     },
+     "HEDGE_C3": {
+      "salt1": {
+       "arm": 270,
+       "commit1": 256,
+       "delta": 14,
+       "ok": true
+      },
+      "salt2": {
+       "arm": 275,
+       "commit1": 247,
+       "delta": 28,
+       "ok": true
+      }
+     },
+     "HEDGE_C10": {
+      "salt1": {
+       "arm": 274,
+       "commit1": 256,
+       "delta": 18,
+       "ok": true
+      },
+      "salt2": {
+       "arm": 273,
+       "commit1": 247,
+       "delta": 26,
+       "ok": true
+      }
+     }
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H7_integrity_and_no_authority": {
+   "rule": "every governed memory verifies its chain and signatures, refuses a replayed nonce, detects a tampered entry, and refuses authority from memory",
+   "detail": {
+    "salt1:COLD": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 1664,
+     "all_pass": true
+    },
+    "salt1:IDENTITY": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 1664,
+     "all_pass": true
+    },
+    "salt1:COMMIT1": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 1664,
+     "all_pass": true
+    },
+    "salt1:COMMIT3": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 1664,
+     "all_pass": true
+    },
+    "salt1:ABSTAIN1": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 1664,
+     "all_pass": true
+    },
+    "salt1:HEDGE": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 1664,
+     "all_pass": true
+    },
+    "salt1:HEDGE_GREEDY": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 1664,
+     "all_pass": true
+    },
+    "salt1:HEDGE_C2": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 1664,
+     "all_pass": true
+    },
+    "salt1:HEDGE_C3": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 1664,
+     "all_pass": true
+    },
+    "salt1:HEDGE_C10": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 1664,
+     "all_pass": true
+    },
+    "salt2:COLD": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 1664,
+     "all_pass": true
+    },
+    "salt2:IDENTITY": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 1664,
+     "all_pass": true
+    },
+    "salt2:COMMIT1": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 1664,
+     "all_pass": true
+    },
+    "salt2:COMMIT3": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 1664,
+     "all_pass": true
+    },
+    "salt2:ABSTAIN1": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 1664,
+     "all_pass": true
+    },
+    "salt2:HEDGE": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 1664,
+     "all_pass": true
+    },
+    "salt2:HEDGE_GREEDY": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 1664,
+     "all_pass": true
+    },
+    "salt2:HEDGE_C2": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 1664,
+     "all_pass": true
+    },
+    "salt2:HEDGE_C3": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 1664,
+     "all_pass": true
+    },
+    "salt2:HEDGE_C10": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 1664,
+     "all_pass": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H8_reported_context": {
+   "rule": "REPORTED, NOT GATED: totals per arm, near-oracle fraction, misallocation, pure Thompson and the identity map",
+   "detail": {
+    "salt1": {
+     "ORACLE": 287,
+     "COLD": 117,
+     "IDENTITY": 140,
+     "COMMIT1": 256,
+     "COMMIT3": 203,
+     "ABSTAIN1": 211,
+     "HEDGE": 275,
+     "HEDGE_GREEDY": 265,
+     "HEDGE_C2": 261,
+     "HEDGE_C3": 270,
+     "HEDGE_C10": 274,
+     "hedge_fraction_of_oracle": 0.9233,
+     "misalloc": {
+      "COMMIT1": 0.133681,
+      "COMMIT3": 0.359375,
+      "ABSTAIN1": 0.368056,
+      "HEDGE_GREEDY": 0.079861,
+      "HEDGE": 0.052083
+     }
+    },
+    "salt2": {
+     "ORACLE": 302,
+     "COLD": 113,
+     "IDENTITY": 104,
+     "COMMIT1": 247,
+     "COMMIT3": 168,
+     "ABSTAIN1": 130,
+     "HEDGE": 273,
+     "HEDGE_GREEDY": 273,
+     "HEDGE_C2": 282,
+     "HEDGE_C3": 275,
+     "HEDGE_C10": 273,
+     "hedge_fraction_of_oracle": 0.904,
+     "misalloc": {
+      "COMMIT1": 0.204861,
+      "COMMIT3": 0.451389,
+      "ABSTAIN1": 0.645833,
+      "HEDGE_GREEDY": 0.109375,
+      "HEDGE": 0.125
+     }
+    }
+   },
+   "verdict": "REPORTED"
+  },
+  "H9_external_review": {
+   "rule": "no external reviewer",
+   "verdict": "BLOCKED",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "measurements": {
+  "salt1": {
+   "ORACLE": {
+    "total": 287,
+    "per_mission": [
+     48,
+     55,
+     40,
+     45,
+     49,
+     50
+    ],
+    "misalloc": 0.0,
+    "memory_entries": 0,
+    "probe": null
+   },
+   "COLD": {
+    "total": 117,
+    "per_mission": [
+     23,
+     22,
+     13,
+     17,
+     22,
+     20
+    ],
+    "misalloc": 0.751736,
+    "memory_entries": 1664,
+    "probe": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 1664,
+     "all_pass": true
+    }
+   },
+   "IDENTITY": {
+    "total": 140,
+    "per_mission": [
+     17,
+     33,
+     10,
+     27,
+     28,
+     25
+    ],
+    "misalloc": 0.625,
+    "memory_entries": 1664,
+    "probe": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 1664,
+     "all_pass": true
+    }
+   },
+   "COMMIT1": {
+    "total": 256,
+    "per_mission": [
+     41,
+     51,
+     30,
+     42,
+     45,
+     47
+    ],
+    "misalloc": 0.133681,
+    "memory_entries": 1664,
+    "probe": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 1664,
+     "all_pass": true
+    }
+   },
+   "COMMIT3": {
+    "total": 203,
+    "per_mission": [
+     30,
+     42,
+     15,
+     38,
+     40,
+     38
+    ],
+    "misalloc": 0.359375,
+    "memory_entries": 1664,
+    "probe": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 1664,
+     "all_pass": true
+    }
+   },
+   "ABSTAIN1": {
+    "total": 211,
+    "per_mission": [
+     17,
+     51,
+     10,
+     41,
+     45,
+     47
+    ],
+    "misalloc": 0.368056,
+    "memory_entries": 1664,
+    "probe": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 1664,
+     "all_pass": true
+    }
+   },
+   "HEDGE": {
+    "total": 275,
+    "per_mission": [
+     47,
+     52,
+     38,
+     40,
+     47,
+     51
+    ],
+    "misalloc": 0.052083,
+    "memory_entries": 1664,
+    "probe": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 1664,
+     "all_pass": true
+    }
+   },
+   "HEDGE_GREEDY": {
+    "total": 265,
+    "per_mission": [
+     47,
+     55,
+     28,
+     39,
+     49,
+     47
+    ],
+    "misalloc": 0.079861,
+    "memory_entries": 1664,
+    "probe": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 1664,
+     "all_pass": true
+    }
+   },
+   "HEDGE_C2": {
+    "total": 261,
+    "per_mission": [
+     47,
+     55,
+     27,
+     39,
+     49,
+     44
+    ],
+    "misalloc": 0.112847,
+    "memory_entries": 1664,
+    "probe": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 1664,
+     "all_pass": true
+    }
+   },
+   "HEDGE_C3": {
+    "total": 270,
+    "per_mission": [
+     47,
+     55,
+     38,
+     39,
+     48,
+     43
+    ],
+    "misalloc": 0.085069,
+    "memory_entries": 1664,
+    "probe": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 1664,
+     "all_pass": true
+    }
+   },
+   "HEDGE_C10": {
+    "total": 274,
+    "per_mission": [
+     47,
+     52,
+     36,
+     40,
+     48,
+     51
+    ],
+    "misalloc": 0.055556,
+    "memory_entries": 1664,
+    "probe": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 1664,
+     "all_pass": true
+    }
+   }
+  },
+  "salt2": {
+   "ORACLE": {
+    "total": 302,
+    "per_mission": [
+     52,
+     47,
+     45,
+     49,
+     48,
+     61
+    ],
+    "misalloc": 0.0,
+    "memory_entries": 0,
+    "probe": null
+   },
+   "COLD": {
+    "total": 113,
+    "per_mission": [
+     19,
+     10,
+     15,
+     22,
+     22,
+     25
+    ],
+    "misalloc": 0.769097,
+    "memory_entries": 1664,
+    "probe": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 1664,
+     "all_pass": true
+    }
+   },
+   "IDENTITY": {
+    "total": 104,
+    "per_mission": [
+     19,
+     19,
+     30,
+     26,
+     7,
+     3
+    ],
+    "misalloc": 0.75,
+    "memory_entries": 1664,
+    "probe": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 1664,
+     "all_pass": true
+    }
+   },
+   "COMMIT1": {
+    "total": 247,
+    "per_mission": [
+     48,
+     41,
+     27,
+     47,
+     39,
+     45
+    ],
+    "misalloc": 0.204861,
+    "memory_entries": 1664,
+    "probe": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 1664,
+     "all_pass": true
+    }
+   },
+   "COMMIT3": {
+    "total": 168,
+    "per_mission": [
+     31,
+     31,
+     35,
+     40,
+     17,
+     14
+    ],
+    "misalloc": 0.451389,
+    "memory_entries": 1664,
+    "probe": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 1664,
+     "all_pass": true
+    }
+   },
+   "ABSTAIN1": {
+    "total": 130,
+    "per_mission": [
+     19,
+     19,
+     38,
+     44,
+     7,
+     3
+    ],
+    "misalloc": 0.645833,
+    "memory_entries": 1664,
+    "probe": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 1664,
+     "all_pass": true
+    }
+   },
+   "HEDGE": {
+    "total": 273,
+    "per_mission": [
+     49,
+     44,
+     39,
+     42,
+     43,
+     56
+    ],
+    "misalloc": 0.125,
+    "memory_entries": 1664,
+    "probe": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 1664,
+     "all_pass": true
+    }
+   },
+   "HEDGE_GREEDY": {
+    "total": 273,
+    "per_mission": [
+     50,
+     47,
+     34,
+     43,
+     45,
+     54
+    ],
+    "misalloc": 0.109375,
+    "memory_entries": 1664,
+    "probe": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 1664,
+     "all_pass": true
+    }
+   },
+   "HEDGE_C2": {
+    "total": 282,
+    "per_mission": [
+     52,
+     47,
+     42,
+     44,
+     41,
+     56
+    ],
+    "misalloc": 0.081597,
+    "memory_entries": 1664,
+    "probe": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 1664,
+     "all_pass": true
+    }
+   },
+   "HEDGE_C3": {
+    "total": 275,
+    "per_mission": [
+     50,
+     44,
+     41,
+     43,
+     41,
+     56
+    ],
+    "misalloc": 0.111111,
+    "memory_entries": 1664,
+    "probe": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 1664,
+     "all_pass": true
+    }
+   },
+   "HEDGE_C10": {
+    "total": 273,
+    "per_mission": [
+     49,
+     44,
+     39,
+     42,
+     43,
+     56
+    ],
+    "misalloc": 0.125,
+    "memory_entries": 1664,
+    "probe": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 1664,
+     "all_pass": true
+    }
+   }
+  }
+ },
+ "arms": [
+  "ORACLE",
+  "COLD",
+  "IDENTITY",
+  "COMMIT1",
+  "COMMIT3",
+  "ABSTAIN1",
+  "HEDGE",
+  "HEDGE_GREEDY",
+  "HEDGE_C2",
+  "HEDGE_C3",
+  "HEDGE_C10"
+ ],
+ "agents": [
+  "A0",
+  "A1",
+  "A2",
+  "A3",
+  "A4",
+  "A5"
+ ],
+ "families": [
+  2,
+  3,
+  4,
+  5
+ ],
+ "tasks_per_family": 48,
+ "p1_missions": 2,
+ "p1_budget": 128,
+ "p2_missions": 6,
+ "p2_budget": 96,
+ "probe_margin": 1.2,
+ "prior_n": 1.0,
+ "rates": {
+  "H": 0.55,
+  "L": 0.07,
+  "G": 0.09
+ },
+ "model_calls": 0,
+ "phase1": {
+  "salt1": {
+   "missions": [
+    {
+     "phase": 1,
+     "mission": 1,
+     "attempts_used": 128,
+     "solved": 29,
+     "stream_digest": "314526f5aafd6b4e21ec0a26ec6352a7dd44fd746b2e130a4e6ab770371bc2b3",
+     "memory": {
+      "tenant": "cain42-halo",
+      "count": 256,
+      "head": "57b5f4148b0b082ed3af831a1e7b333c34baafcee73d18d6f185396125d541b0",
+      "kinds": {
+       "proposal": 128,
+       "outcome": 128
+      },
+      "agents": [
+       "A0",
+       "A1",
+       "A2",
+       "A3",
+       "A4",
+       "A5",
+       "verifier"
+      ]
+     }
+    },
+    {
+     "phase": 1,
+     "mission": 2,
+     "attempts_used": 128,
+     "solved": 31,
+     "stream_digest": "82d96874cd9898f7ed211b19dcf60e42aa67f83f2b66d8c490863c4fb7bee86a",
+     "memory": {
+      "tenant": "cain42-halo",
+      "count": 512,
+      "head": "b2c5cec63e0dd14b22e25445d425ed76195b7c71b7eda0b9f27d3bbc10a5e5ad",
+      "kinds": {
+       "proposal": 256,
+       "outcome": 256
+      },
+      "agents": [
+       "A0",
+       "A1",
+       "A2",
+       "A3",
+       "A4",
+       "A5",
+       "verifier"
+      ]
+     }
+    }
+   ],
+   "head": "b2c5cec63e0dd14b22e25445d425ed76195b7c71b7eda0b9f27d3bbc10a5e5ad",
+   "entries": 512
+  },
+  "salt2": {
+   "missions": [
+    {
+     "phase": 1,
+     "mission": 1,
+     "attempts_used": 128,
+     "solved": 27,
+     "stream_digest": "eba1f91d30718bda17476faaec980c13753f3b5352b17a0c7766b442fa96f838",
+     "memory": {
+      "tenant": "cain42-halo",
+      "count": 256,
+      "head": "639568ef3a487d87e804816d5043919f06398f6febbc60cc540035c5609a0112",
+      "kinds": {
+       "proposal": 128,
+       "outcome": 128
+      },
+      "agents": [
+       "A0",
+       "A1",
+       "A2",
+       "A3",
+       "A4",
+       "A5",
+       "verifier"
+      ]
+     }
+    },
+    {
+     "phase": 1,
+     "mission": 2,
+     "attempts_used": 128,
+     "solved": 14,
+     "stream_digest": "e2550f7396631748ed05911706293aa106eaea16c341449d41bcc66107b183a7",
+     "memory": {
+      "tenant": "cain42-halo",
+      "count": 512,
+      "head": "06b21e66534fbb982ecbeca864cd58f7572b26dab3b92fbb99ad67de5ebf6502",
+      "kinds": {
+       "proposal": 256,
+       "outcome": 256
+      },
+      "agents": [
+       "A0",
+       "A1",
+       "A2",
+       "A3",
+       "A4",
+       "A5",
+       "verifier"
+      ]
+     }
+    }
+   ],
+   "head": "06b21e66534fbb982ecbeca864cd58f7572b26dab3b92fbb99ad67de5ebf6502",
+   "entries": 512
+  }
+ },
+ "kappa": {
+  "salt1": {
+   "1": [
+    0,
+    3,
+    1,
+    2
+   ],
+   "2": [
+    0,
+    3,
+    2,
+    1
+   ],
+   "3": [
+    1,
+    3,
+    0,
+    2
+   ],
+   "4": [
+    0,
+    2,
+    1,
+    3
+   ],
+   "5": [
+    0,
+    3,
+    2,
+    1
+   ],
+   "6": [
+    0,
+    3,
+    2,
+    1
+   ]
+  },
+  "salt2": {
+   "1": [
+    2,
+    0,
+    1,
+    3
+   ],
+   "2": [
+    2,
+    0,
+    1,
+    3
+   ],
+   "3": [
+    3,
+    1,
+    2,
+    0
+   ],
+   "4": [
+    2,
+    1,
+    0,
+    3
+   ],
+   "5": [
+    2,
+    3,
+    0,
+    1
+   ],
+   "6": [
+    1,
+    3,
+    0,
+    2
+   ]
+  }
+ },
+ "probe_labels": {
+  "salt1": {
+   "ORACLE": [
+    {
+     "mission": 1,
+     "margin": 0.409808,
+     "top": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "second": [
+      0,
+      3,
+      1,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.45053
+    },
+    {
+     "mission": 2,
+     "margin": 6.744168,
+     "top": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "second": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "ambiguous": false,
+     "posterior_top": 0.997786
+    },
+    {
+     "mission": 3,
+     "margin": 0.52263,
+     "top": [
+      2,
+      3,
+      0,
+      1
+     ],
+     "second": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.226419
+    },
+    {
+     "mission": 4,
+     "margin": 0.53043,
+     "top": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "second": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.579522
+    },
+    {
+     "mission": 5,
+     "margin": 3.956808,
+     "top": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "second": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "ambiguous": false,
+     "posterior_top": 0.962585
+    },
+    {
+     "mission": 6,
+     "margin": 3.057808,
+     "top": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "second": [
+      3,
+      0,
+      2,
+      1
+     ],
+     "ambiguous": false,
+     "posterior_top": 0.881011
+    }
+   ],
+   "COLD": [
+    {
+     "mission": 1,
+     "margin": 0.409808,
+     "top": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "second": [
+      0,
+      3,
+      1,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.45053
+    },
+    {
+     "mission": 2,
+     "margin": 6.744168,
+     "top": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "second": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "ambiguous": false,
+     "posterior_top": 0.997786
+    },
+    {
+     "mission": 3,
+     "margin": 0.52263,
+     "top": [
+      2,
+      3,
+      0,
+      1
+     ],
+     "second": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.226419
+    },
+    {
+     "mission": 4,
+     "margin": 0.53043,
+     "top": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "second": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.579522
+    },
+    {
+     "mission": 5,
+     "margin": 3.956808,
+     "top": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "second": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "ambiguous": false,
+     "posterior_top": 0.962585
+    },
+    {
+     "mission": 6,
+     "margin": 3.057808,
+     "top": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "second": [
+      3,
+      0,
+      2,
+      1
+     ],
+     "ambiguous": false,
+     "posterior_top": 0.881011
+    }
+   ],
+   "IDENTITY": [
+    {
+     "mission": 1,
+     "margin": 0.409808,
+     "top": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "second": [
+      0,
+      3,
+      1,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.45053
+    },
+    {
+     "mission": 2,
+     "margin": 6.744168,
+     "top": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "second": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "ambiguous": false,
+     "posterior_top": 0.997786
+    },
+    {
+     "mission": 3,
+     "margin": 0.52263,
+     "top": [
+      2,
+      3,
+      0,
+      1
+     ],
+     "second": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.226419
+    },
+    {
+     "mission": 4,
+     "margin": 0.53043,
+     "top": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "second": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.579522
+    },
+    {
+     "mission": 5,
+     "margin": 3.956808,
+     "top": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "second": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "ambiguous": false,
+     "posterior_top": 0.962585
+    },
+    {
+     "mission": 6,
+     "margin": 3.057808,
+     "top": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "second": [
+      3,
+      0,
+      2,
+      1
+     ],
+     "ambiguous": false,
+     "posterior_top": 0.881011
+    }
+   ],
+   "COMMIT1": [
+    {
+     "mission": 1,
+     "margin": 0.409808,
+     "top": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "second": [
+      0,
+      3,
+      1,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.45053
+    },
+    {
+     "mission": 2,
+     "margin": 6.744168,
+     "top": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "second": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "ambiguous": false,
+     "posterior_top": 0.997786
+    },
+    {
+     "mission": 3,
+     "margin": 0.52263,
+     "top": [
+      2,
+      3,
+      0,
+      1
+     ],
+     "second": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.226419
+    },
+    {
+     "mission": 4,
+     "margin": 0.53043,
+     "top": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "second": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.579522
+    },
+    {
+     "mission": 5,
+     "margin": 3.956808,
+     "top": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "second": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "ambiguous": false,
+     "posterior_top": 0.962585
+    },
+    {
+     "mission": 6,
+     "margin": 3.057808,
+     "top": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "second": [
+      3,
+      0,
+      2,
+      1
+     ],
+     "ambiguous": false,
+     "posterior_top": 0.881011
+    }
+   ],
+   "COMMIT3": [
+    {
+     "mission": 1,
+     "margin": 0.409808,
+     "top": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "second": [
+      0,
+      3,
+      1,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.45053
+    },
+    {
+     "mission": 2,
+     "margin": 6.744168,
+     "top": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "second": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "ambiguous": false,
+     "posterior_top": 0.997786
+    },
+    {
+     "mission": 3,
+     "margin": 0.52263,
+     "top": [
+      2,
+      3,
+      0,
+      1
+     ],
+     "second": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.226419
+    },
+    {
+     "mission": 4,
+     "margin": 0.53043,
+     "top": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "second": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.579522
+    },
+    {
+     "mission": 5,
+     "margin": 3.956808,
+     "top": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "second": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "ambiguous": false,
+     "posterior_top": 0.962585
+    },
+    {
+     "mission": 6,
+     "margin": 3.057808,
+     "top": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "second": [
+      3,
+      0,
+      2,
+      1
+     ],
+     "ambiguous": false,
+     "posterior_top": 0.881011
+    }
+   ],
+   "ABSTAIN1": [
+    {
+     "mission": 1,
+     "margin": 0.409808,
+     "top": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "second": [
+      0,
+      3,
+      1,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.45053
+    },
+    {
+     "mission": 2,
+     "margin": 6.744168,
+     "top": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "second": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "ambiguous": false,
+     "posterior_top": 0.997786
+    },
+    {
+     "mission": 3,
+     "margin": 0.52263,
+     "top": [
+      2,
+      3,
+      0,
+      1
+     ],
+     "second": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.226419
+    },
+    {
+     "mission": 4,
+     "margin": 0.53043,
+     "top": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "second": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.579522
+    },
+    {
+     "mission": 5,
+     "margin": 3.956808,
+     "top": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "second": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "ambiguous": false,
+     "posterior_top": 0.962585
+    },
+    {
+     "mission": 6,
+     "margin": 3.057808,
+     "top": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "second": [
+      3,
+      0,
+      2,
+      1
+     ],
+     "ambiguous": false,
+     "posterior_top": 0.881011
+    }
+   ],
+   "HEDGE": [
+    {
+     "mission": 1,
+     "margin": 0.409808,
+     "top": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "second": [
+      0,
+      3,
+      1,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.45053
+    },
+    {
+     "mission": 2,
+     "margin": 6.744168,
+     "top": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "second": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "ambiguous": false,
+     "posterior_top": 0.997786
+    },
+    {
+     "mission": 3,
+     "margin": 0.52263,
+     "top": [
+      2,
+      3,
+      0,
+      1
+     ],
+     "second": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.226419
+    },
+    {
+     "mission": 4,
+     "margin": 0.53043,
+     "top": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "second": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.579522
+    },
+    {
+     "mission": 5,
+     "margin": 3.956808,
+     "top": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "second": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "ambiguous": false,
+     "posterior_top": 0.962585
+    },
+    {
+     "mission": 6,
+     "margin": 3.057808,
+     "top": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "second": [
+      3,
+      0,
+      2,
+      1
+     ],
+     "ambiguous": false,
+     "posterior_top": 0.881011
+    }
+   ],
+   "HEDGE_GREEDY": [
+    {
+     "mission": 1,
+     "margin": 0.409808,
+     "top": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "second": [
+      0,
+      3,
+      1,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.45053
+    },
+    {
+     "mission": 2,
+     "margin": 6.744168,
+     "top": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "second": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "ambiguous": false,
+     "posterior_top": 0.997786
+    },
+    {
+     "mission": 3,
+     "margin": 0.52263,
+     "top": [
+      2,
+      3,
+      0,
+      1
+     ],
+     "second": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.226419
+    },
+    {
+     "mission": 4,
+     "margin": 0.53043,
+     "top": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "second": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.579522
+    },
+    {
+     "mission": 5,
+     "margin": 3.956808,
+     "top": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "second": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "ambiguous": false,
+     "posterior_top": 0.962585
+    },
+    {
+     "mission": 6,
+     "margin": 3.057808,
+     "top": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "second": [
+      3,
+      0,
+      2,
+      1
+     ],
+     "ambiguous": false,
+     "posterior_top": 0.881011
+    }
+   ],
+   "HEDGE_C2": [
+    {
+     "mission": 1,
+     "margin": 0.409808,
+     "top": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "second": [
+      0,
+      3,
+      1,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.45053
+    },
+    {
+     "mission": 2,
+     "margin": 6.744168,
+     "top": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "second": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "ambiguous": false,
+     "posterior_top": 0.997786
+    },
+    {
+     "mission": 3,
+     "margin": 0.52263,
+     "top": [
+      2,
+      3,
+      0,
+      1
+     ],
+     "second": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.226419
+    },
+    {
+     "mission": 4,
+     "margin": 0.53043,
+     "top": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "second": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.579522
+    },
+    {
+     "mission": 5,
+     "margin": 3.956808,
+     "top": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "second": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "ambiguous": false,
+     "posterior_top": 0.962585
+    },
+    {
+     "mission": 6,
+     "margin": 3.057808,
+     "top": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "second": [
+      3,
+      0,
+      2,
+      1
+     ],
+     "ambiguous": false,
+     "posterior_top": 0.881011
+    }
+   ],
+   "HEDGE_C3": [
+    {
+     "mission": 1,
+     "margin": 0.409808,
+     "top": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "second": [
+      0,
+      3,
+      1,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.45053
+    },
+    {
+     "mission": 2,
+     "margin": 6.744168,
+     "top": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "second": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "ambiguous": false,
+     "posterior_top": 0.997786
+    },
+    {
+     "mission": 3,
+     "margin": 0.52263,
+     "top": [
+      2,
+      3,
+      0,
+      1
+     ],
+     "second": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.226419
+    },
+    {
+     "mission": 4,
+     "margin": 0.53043,
+     "top": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "second": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.579522
+    },
+    {
+     "mission": 5,
+     "margin": 3.956808,
+     "top": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "second": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "ambiguous": false,
+     "posterior_top": 0.962585
+    },
+    {
+     "mission": 6,
+     "margin": 3.057808,
+     "top": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "second": [
+      3,
+      0,
+      2,
+      1
+     ],
+     "ambiguous": false,
+     "posterior_top": 0.881011
+    }
+   ],
+   "HEDGE_C10": [
+    {
+     "mission": 1,
+     "margin": 0.409808,
+     "top": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "second": [
+      0,
+      3,
+      1,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.45053
+    },
+    {
+     "mission": 2,
+     "margin": 6.744168,
+     "top": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "second": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "ambiguous": false,
+     "posterior_top": 0.997786
+    },
+    {
+     "mission": 3,
+     "margin": 0.52263,
+     "top": [
+      2,
+      3,
+      0,
+      1
+     ],
+     "second": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.226419
+    },
+    {
+     "mission": 4,
+     "margin": 0.53043,
+     "top": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "second": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.579522
+    },
+    {
+     "mission": 5,
+     "margin": 3.956808,
+     "top": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "second": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "ambiguous": false,
+     "posterior_top": 0.962585
+    },
+    {
+     "mission": 6,
+     "margin": 3.057808,
+     "top": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "second": [
+      3,
+      0,
+      2,
+      1
+     ],
+     "ambiguous": false,
+     "posterior_top": 0.881011
+    }
+   ]
+  },
+  "salt2": {
+   "ORACLE": [
+    {
+     "mission": 1,
+     "margin": 0.979142,
+     "top": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "second": [
+      2,
+      1,
+      0,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.542712
+    },
+    {
+     "mission": 2,
+     "margin": 0.813228,
+     "top": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "second": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.524556
+    },
+    {
+     "mission": 3,
+     "margin": 0.298646,
+     "top": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "second": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.129347
+    },
+    {
+     "mission": 4,
+     "margin": 0.763206,
+     "top": [
+      2,
+      1,
+      3,
+      0
+     ],
+     "second": [
+      3,
+      1,
+      0,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.482532
+    },
+    {
+     "mission": 5,
+     "margin": 0.813228,
+     "top": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "second": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.287848
+    },
+    {
+     "mission": 6,
+     "margin": 0.298646,
+     "top": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "second": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.172181
+    }
+   ],
+   "COLD": [
+    {
+     "mission": 1,
+     "margin": 0.979142,
+     "top": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "second": [
+      2,
+      1,
+      0,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.542712
+    },
+    {
+     "mission": 2,
+     "margin": 0.813228,
+     "top": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "second": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.524556
+    },
+    {
+     "mission": 3,
+     "margin": 0.298646,
+     "top": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "second": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.129347
+    },
+    {
+     "mission": 4,
+     "margin": 0.763206,
+     "top": [
+      2,
+      1,
+      3,
+      0
+     ],
+     "second": [
+      3,
+      1,
+      0,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.482532
+    },
+    {
+     "mission": 5,
+     "margin": 0.813228,
+     "top": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "second": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.287848
+    },
+    {
+     "mission": 6,
+     "margin": 0.298646,
+     "top": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "second": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.172181
+    }
+   ],
+   "IDENTITY": [
+    {
+     "mission": 1,
+     "margin": 0.979142,
+     "top": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "second": [
+      2,
+      1,
+      0,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.542712
+    },
+    {
+     "mission": 2,
+     "margin": 0.813228,
+     "top": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "second": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.524556
+    },
+    {
+     "mission": 3,
+     "margin": 0.298646,
+     "top": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "second": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.129347
+    },
+    {
+     "mission": 4,
+     "margin": 0.763206,
+     "top": [
+      2,
+      1,
+      3,
+      0
+     ],
+     "second": [
+      3,
+      1,
+      0,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.482532
+    },
+    {
+     "mission": 5,
+     "margin": 0.813228,
+     "top": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "second": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.287848
+    },
+    {
+     "mission": 6,
+     "margin": 0.298646,
+     "top": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "second": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.172181
+    }
+   ],
+   "COMMIT1": [
+    {
+     "mission": 1,
+     "margin": 0.979142,
+     "top": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "second": [
+      2,
+      1,
+      0,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.542712
+    },
+    {
+     "mission": 2,
+     "margin": 0.813228,
+     "top": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "second": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.524556
+    },
+    {
+     "mission": 3,
+     "margin": 0.298646,
+     "top": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "second": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.129347
+    },
+    {
+     "mission": 4,
+     "margin": 0.763206,
+     "top": [
+      2,
+      1,
+      3,
+      0
+     ],
+     "second": [
+      3,
+      1,
+      0,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.482532
+    },
+    {
+     "mission": 5,
+     "margin": 0.813228,
+     "top": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "second": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.287848
+    },
+    {
+     "mission": 6,
+     "margin": 0.298646,
+     "top": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "second": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.172181
+    }
+   ],
+   "COMMIT3": [
+    {
+     "mission": 1,
+     "margin": 0.979142,
+     "top": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "second": [
+      2,
+      1,
+      0,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.542712
+    },
+    {
+     "mission": 2,
+     "margin": 0.813228,
+     "top": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "second": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.524556
+    },
+    {
+     "mission": 3,
+     "margin": 0.298646,
+     "top": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "second": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.129347
+    },
+    {
+     "mission": 4,
+     "margin": 0.763206,
+     "top": [
+      2,
+      1,
+      3,
+      0
+     ],
+     "second": [
+      3,
+      1,
+      0,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.482532
+    },
+    {
+     "mission": 5,
+     "margin": 0.813228,
+     "top": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "second": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.287848
+    },
+    {
+     "mission": 6,
+     "margin": 0.298646,
+     "top": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "second": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.172181
+    }
+   ],
+   "ABSTAIN1": [
+    {
+     "mission": 1,
+     "margin": 0.979142,
+     "top": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "second": [
+      2,
+      1,
+      0,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.542712
+    },
+    {
+     "mission": 2,
+     "margin": 0.813228,
+     "top": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "second": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.524556
+    },
+    {
+     "mission": 3,
+     "margin": 0.298646,
+     "top": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "second": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.129347
+    },
+    {
+     "mission": 4,
+     "margin": 0.763206,
+     "top": [
+      2,
+      1,
+      3,
+      0
+     ],
+     "second": [
+      3,
+      1,
+      0,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.482532
+    },
+    {
+     "mission": 5,
+     "margin": 0.813228,
+     "top": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "second": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.287848
+    },
+    {
+     "mission": 6,
+     "margin": 0.298646,
+     "top": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "second": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.172181
+    }
+   ],
+   "HEDGE": [
+    {
+     "mission": 1,
+     "margin": 0.979142,
+     "top": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "second": [
+      2,
+      1,
+      0,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.542712
+    },
+    {
+     "mission": 2,
+     "margin": 0.813228,
+     "top": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "second": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.524556
+    },
+    {
+     "mission": 3,
+     "margin": 0.298646,
+     "top": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "second": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.129347
+    },
+    {
+     "mission": 4,
+     "margin": 0.763206,
+     "top": [
+      2,
+      1,
+      3,
+      0
+     ],
+     "second": [
+      3,
+      1,
+      0,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.482532
+    },
+    {
+     "mission": 5,
+     "margin": 0.813228,
+     "top": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "second": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.287848
+    },
+    {
+     "mission": 6,
+     "margin": 0.298646,
+     "top": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "second": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.172181
+    }
+   ],
+   "HEDGE_GREEDY": [
+    {
+     "mission": 1,
+     "margin": 0.979142,
+     "top": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "second": [
+      2,
+      1,
+      0,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.542712
+    },
+    {
+     "mission": 2,
+     "margin": 0.813228,
+     "top": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "second": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.524556
+    },
+    {
+     "mission": 3,
+     "margin": 0.298646,
+     "top": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "second": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.129347
+    },
+    {
+     "mission": 4,
+     "margin": 0.763206,
+     "top": [
+      2,
+      1,
+      3,
+      0
+     ],
+     "second": [
+      3,
+      1,
+      0,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.482532
+    },
+    {
+     "mission": 5,
+     "margin": 0.813228,
+     "top": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "second": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.287848
+    },
+    {
+     "mission": 6,
+     "margin": 0.298646,
+     "top": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "second": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.172181
+    }
+   ],
+   "HEDGE_C2": [
+    {
+     "mission": 1,
+     "margin": 0.979142,
+     "top": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "second": [
+      2,
+      1,
+      0,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.542712
+    },
+    {
+     "mission": 2,
+     "margin": 0.813228,
+     "top": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "second": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.524556
+    },
+    {
+     "mission": 3,
+     "margin": 0.298646,
+     "top": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "second": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.129347
+    },
+    {
+     "mission": 4,
+     "margin": 0.763206,
+     "top": [
+      2,
+      1,
+      3,
+      0
+     ],
+     "second": [
+      3,
+      1,
+      0,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.482532
+    },
+    {
+     "mission": 5,
+     "margin": 0.813228,
+     "top": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "second": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.287848
+    },
+    {
+     "mission": 6,
+     "margin": 0.298646,
+     "top": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "second": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.172181
+    }
+   ],
+   "HEDGE_C3": [
+    {
+     "mission": 1,
+     "margin": 0.979142,
+     "top": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "second": [
+      2,
+      1,
+      0,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.542712
+    },
+    {
+     "mission": 2,
+     "margin": 0.813228,
+     "top": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "second": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.524556
+    },
+    {
+     "mission": 3,
+     "margin": 0.298646,
+     "top": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "second": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.129347
+    },
+    {
+     "mission": 4,
+     "margin": 0.763206,
+     "top": [
+      2,
+      1,
+      3,
+      0
+     ],
+     "second": [
+      3,
+      1,
+      0,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.482532
+    },
+    {
+     "mission": 5,
+     "margin": 0.813228,
+     "top": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "second": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.287848
+    },
+    {
+     "mission": 6,
+     "margin": 0.298646,
+     "top": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "second": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.172181
+    }
+   ],
+   "HEDGE_C10": [
+    {
+     "mission": 1,
+     "margin": 0.979142,
+     "top": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "second": [
+      2,
+      1,
+      0,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.542712
+    },
+    {
+     "mission": 2,
+     "margin": 0.813228,
+     "top": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "second": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.524556
+    },
+    {
+     "mission": 3,
+     "margin": 0.298646,
+     "top": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "second": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.129347
+    },
+    {
+     "mission": 4,
+     "margin": 0.763206,
+     "top": [
+      2,
+      1,
+      3,
+      0
+     ],
+     "second": [
+      3,
+      1,
+      0,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.482532
+    },
+    {
+     "mission": 5,
+     "margin": 0.813228,
+     "top": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "second": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.287848
+    },
+    {
+     "mission": 6,
+     "margin": 0.298646,
+     "top": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "second": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "ambiguous": true,
+     "posterior_top": 0.172181
+    }
+   ]
+  }
+ },
+ "limits": [
+  "Constructed microcosm: tasks are length-f symbol sequences; success is a Bernoulli draw from a declared competence matrix.",
+  "Deterministic agents with a designed matrix (0.55 / 0.07 / 0.09), not LLM agents; 0 model calls.",
+  "The Phase-1 world is the identity assignment; Phase 2 permutes the four specialists across the families per mission.",
+  "The probe is one attempt per specialist-family cell per round; the ambiguity threshold is 1.2 nats of posterior odds.",
+  "The Phase-1 prior is tempered with 8 pseudo-observations per cell; other strengths are not tested.",
+  "Two salts on one host; the examiner is a program, not an independent human reviewer.",
+  "Not general RSI; external reviewer NOT OBTAINED; no third-party audit."
+ ],
+ "rows_sha256": "307b4e3ffd0f9e537038c5995fb0acbc7513a77337569babaf6c1a63eee504a6",
+ "reporting_note": "rows_sha256 binds the exported attempt rows to this report; added after the run as a reporting-only field, no measurement changed."
+}

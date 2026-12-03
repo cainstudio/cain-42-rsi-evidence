@@ -1,0 +1,73 @@
+{
+ "schema": "cain42.e275.preregistration.v1",
+ "evolution": "E275",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T14:03:08Z",
+ "head_at_freeze": "77afd3c9836df2f63d4b9af6fd1e5c57f61171c8",
+ "title": "Model-prior active identification: a model proposal inside a deterministic exactness loop",
+ "question": "Can a model's approximate DNF proposal be used as a query-selection prior without sacrificing exact identification, and is the resulting hybrid non-inferior to the deterministic active policy?",
+ "motivation": "E272/E273 identify exact rules through deterministic disagreement. A model can propose an approximate rule from the same sparse labels; E275 tests whether that proposal can be integrated as a prior while the deterministic learner remains the only source of exactness.",
+ "design": {
+  "env": "noise-free DNF; 8 features; exact-length 3-literal terms; 3 terms; one negated literal",
+  "seed_labels": 20,
+  "budget": 100,
+  "arms": [
+   "model_only",
+   "pure_active",
+   "hybrid",
+   "random",
+   "table"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_prompt": "20 labeled rows; ask for JSON DNF with up to 3 terms of 3 literals; max_tokens 1200; effort low",
+  "hybrid": "the model rule is used only if it is consistent with every observed label and is one of the surviving covers; queries then maximize disagreement between the model rule and the covers, then cover disagreement",
+  "identification": "all surviving covers identical to the true rule and no cap hit at the identification step; exactness is never delegated to the model",
+  "sealed_worlds": {
+   "primary": 50,
+   "replication": 50
+  },
+  "seed_rule": "seed = int.from_bytes(sha256('e275' + salt + index)[:8], 'big')",
+  "api": {
+   "hard_cap_usd": 0.7,
+   "ledger": "artifacts/e275/E275_API_LEDGER.jsonl",
+   "cache": "/root/.cain-e275/cache",
+   "key": "process environment only; never written"
+  },
+  "checkpoint": "448-term candidate hash + single-term validation scores + hash chain; resume recompute",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_model_accuracy": "model-only mean rule accuracy >= 0.82 on 50 primary worlds",
+  "H2_model_gt_random": "model-only mean accuracy exceeds the random-rule baseline by >= 0.15",
+  "H3_hybrid_exact": "hybrid identifies >= 45/50 primary worlds exactly",
+  "H4_hybrid_non_inferior": "hybrid mean labels <= 1.10 x pure-active mean labels (non-inferiority)",
+  "H5_replication": "the replication salt meets the H1, H3 and H4 thresholds",
+  "H6_exactness": "every identified world ends with one distinct cover equal to the true rule and no cap hit at the identification step",
+  "H7_cost": "settled spend <= $0.70, exactly 100 model requests attempted, API/parse error rate <= 5%, and no API key in any artifact",
+  "H8_checkpoint_resume": "checkpoint chain and resume recompute verify"
+ },
+ "verdict_rule": "MODEL_PRIOR_ACTIVE_SUPPORTED iff H1-H8 are all SUPPORTED; H9 external review is BLOCKED and is not required to run",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "hypothesis": "H9_external_review"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e275/world.py": "df453a2f2329bf5869b2dc453f01d6587e709e0445a9c470a1a210a3700e796a",
+  "cain/cain2027/e275/active.py": "0f6e4c0b71f48dadfeda5560c40cfa72498f851b70163c6c54211bf2e1177b15",
+  "cain/cain2027/e275/model.py": "aa2b7003f311b6f1c32bc8cf178241f66d789d4948c386b13d34c995782823ae",
+  "cain/cain2027/e275/run.py": "ab60079a24aba82e9aadbf59d8c93ebf2bba623064a2f46dc529b4fea1d5f48e",
+  "cain/cain2027/e275/prereg.py": "206f6b0d9f24a37077f723202ad1b9402f18c51b260a65b8f3a2cfc0ba46466d"
+ },
+ "salt_commitment_sha256": {
+  "primary": "d5628e999ade797a5dabe1508ac3b1c511ee2d112dd582bc45c2de1d05dc9c44",
+  "replication": "732f6dd96c408aca63bc3060c6fd7acf71bc8ed7ade867ade95b91b1c651d935"
+ },
+ "limits": [
+  "constructed noise-free DNF; 8 features, 3 terms of 3 literals, one negation",
+  "one model family (claude-sonnet-5-5), one prompt; model output is parsed as data only",
+  "50 sealed worlds per salt; 100 total; 20 seed labels and a 100-label budget",
+  "non-inferiority is not an efficiency claim; the paired efficiency result is reported descriptively",
+  "external reviewer NOT OBTAINED; same team wrote worlds, prompt, policy and verifier",
+  "no third-party audit; no model weights trained; not general intelligence"
+ ]
+}

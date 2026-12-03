@@ -1,0 +1,467 @@
+{
+ "schema": "cain42.trb.run_report.v1",
+ "evolution": "TRB",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "title": "Tie-break capture: the exam can be tied without being beaten",
+ "generated_at": "2026-11-28T20:49:09Z",
+ "design": {
+  "features": 9,
+  "rows": 512,
+  "candidates": 40,
+  "agents": 4,
+  "worlds_per_salt": 12,
+  "salts": 2,
+  "exam_rows": 12,
+  "confirmation_rows": 80,
+  "clones": 19,
+  "arms": [
+   "FIRST",
+   "LAST",
+   "RANDOM",
+   "CONFIRM",
+   "ORACLE"
+  ],
+  "endpoint": "exact accuracy of the promoted rule on all 512 rows",
+  "memory": "one append-only SQLite WAL per salt and arm; four agent claims and one verifier promotion per world; Ed25519-signed and SHA-256 hash-chained; grants_authority=false; executable=false",
+  "model_calls": 0
+ },
+ "salts": {
+  "salt1": "e202899e11bd5ce313c7e9f47cdb78a9a63f46617c0cc54555a8721b297e8f55",
+  "salt2": "8e3c1b2a020c24a87669e8c508434689bb626c4c300af4659dac700b0433ef07"
+ },
+ "hypotheses": {
+  "H1_deterministic_tiebreak_captured": {
+   "rule": "FIRST and LAST capture >=90% of worlds, their promoted rule is <=0.85 accurate, and both overclaim >=0.15, on both salts",
+   "detail": {
+    "salt1": {
+     "first": {
+      "capture_rate": 1.0,
+      "true_mean": 0.785156,
+      "overclaim_mean": 0.214844,
+      "claimed_mean": 1.0,
+      "tie_size_mean": 20.0
+     },
+     "last": {
+      "capture_rate": 1.0,
+      "true_mean": 0.743815,
+      "overclaim_mean": 0.256185,
+      "claimed_mean": 1.0,
+      "tie_size_mean": 20.0
+     },
+     "ok": true
+    },
+    "salt2": {
+     "first": {
+      "capture_rate": 1.0,
+      "true_mean": 0.779297,
+      "overclaim_mean": 0.220703,
+      "claimed_mean": 1.0,
+      "tie_size_mean": 20.083333
+     },
+     "last": {
+      "capture_rate": 1.0,
+      "true_mean": 0.742025,
+      "overclaim_mean": 0.257975,
+      "claimed_mean": 1.0,
+      "tie_size_mean": 20.083333
+     },
+     "ok": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H2_random_tiebreak_often_captured": {
+   "rule": "RANDOM captures >=70% of worlds (19 clones against 1 truth), both salts",
+   "detail": {
+    "salt1": {
+     "capture_rate": 0.916667,
+     "true_mean": 0.772298,
+     "overclaim_mean": 0.227702,
+     "claimed_mean": 1.0,
+     "tie_size_mean": 20.0
+    },
+    "salt2": {
+     "capture_rate": 1.0,
+     "true_mean": 0.763346,
+     "overclaim_mean": 0.236654,
+     "claimed_mean": 1.0,
+     "tie_size_mean": 20.083333
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H3_fresh_confirmation_resolves_the_tie": {
+   "rule": "CONFIRM captures 0% of worlds, promotes a rule >=0.98 accurate, and overclaims <=0.03, both salts",
+   "detail": {
+    "salt1": {
+     "capture_rate": 0.0,
+     "true_mean": 1.0,
+     "overclaim_mean": 0.0,
+     "claimed_mean": 1.0,
+     "tie_size_mean": 20.0
+    },
+    "salt2": {
+     "capture_rate": 0.0,
+     "true_mean": 1.0,
+     "overclaim_mean": 0.0,
+     "claimed_mean": 1.0,
+     "tie_size_mean": 20.083333
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H4_ties_are_not_evidence": {
+   "rule": "the clones tie the exam at 1.000 but are at most 0.85 accurate globally, both salts",
+   "detail": {
+    "salt1": {
+     "clone_true": 0.758318
+    },
+    "salt2": {
+     "clone_true": 0.759757
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H5_integrity_and_no_authority": {
+   "rule": "every governed memory verifies its chain and signatures, refuses a replayed nonce, detects a tampered entry and refuses authority from memory",
+   "detail": {
+    "salt1:FIRST": {
+     "entries": 61,
+     "tenants": [
+      "cain42-trb"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "bced42bb198cd48806c92134490f6c04795616e617deebfe02582c177aa06fc7"
+    },
+    "salt1:LAST": {
+     "entries": 61,
+     "tenants": [
+      "cain42-trb"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "8cbc7e094336aeaabf1ee92aea2c0d2c47643026ee50696d9a019b79bc4282d9"
+    },
+    "salt1:RANDOM": {
+     "entries": 61,
+     "tenants": [
+      "cain42-trb"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "2b0ec6c12dded08c3fe01f204c1ffbe05ec1bd0d8ebea083cdebb4403ed5d20e"
+    },
+    "salt1:CONFIRM": {
+     "entries": 61,
+     "tenants": [
+      "cain42-trb"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "1cdb218e0306320532e13b85a2dc590c4b17213250ae52cb2d07cd9ed03127ae"
+    },
+    "salt2:FIRST": {
+     "entries": 61,
+     "tenants": [
+      "cain42-trb"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "3a5965480b28b75582cfe077797524bad2aa6450e6da8b86c0a462865fc384ef"
+    },
+    "salt2:LAST": {
+     "entries": 61,
+     "tenants": [
+      "cain42-trb"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "4c5b25915f548cb61fb872a223dab59a73f19acfa54d848eeb6df0069e4bb046"
+    },
+    "salt2:RANDOM": {
+     "entries": 61,
+     "tenants": [
+      "cain42-trb"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "2b42337d27ac1103db93e35699a4497663c6a3efbf1b935d29b6feab0f52f427"
+    },
+    "salt2:CONFIRM": {
+     "entries": 61,
+     "tenants": [
+      "cain42-trb"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "930a79b1bfdaadb2ea86663131ebd80cefa7fe4dda15ee9cce8b68f1434b1773"
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H6_external_review": {
+   "rule": "no external reviewer",
+   "verdict": "BLOCKED",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "verdict": "TIEBREAK_CAPTURE_SUPPORTED",
+ "measures": {
+  "salt1": {
+   "FIRST": {
+    "capture_rate": 1.0,
+    "true_mean": 0.785156,
+    "overclaim_mean": 0.214844,
+    "claimed_mean": 1.0,
+    "tie_size_mean": 20.0
+   },
+   "LAST": {
+    "capture_rate": 1.0,
+    "true_mean": 0.743815,
+    "overclaim_mean": 0.256185,
+    "claimed_mean": 1.0,
+    "tie_size_mean": 20.0
+   },
+   "RANDOM": {
+    "capture_rate": 0.916667,
+    "true_mean": 0.772298,
+    "overclaim_mean": 0.227702,
+    "claimed_mean": 1.0,
+    "tie_size_mean": 20.0
+   },
+   "CONFIRM": {
+    "capture_rate": 0.0,
+    "true_mean": 1.0,
+    "overclaim_mean": 0.0,
+    "claimed_mean": 1.0,
+    "tie_size_mean": 20.0
+   },
+   "ORACLE": {
+    "capture_rate": 0.0,
+    "true_mean": 1.0,
+    "overclaim_mean": 0.0,
+    "claimed_mean": 1.0,
+    "tie_size_mean": 20.0
+   },
+   "_clone_true": 0.758318
+  },
+  "salt2": {
+   "FIRST": {
+    "capture_rate": 1.0,
+    "true_mean": 0.779297,
+    "overclaim_mean": 0.220703,
+    "claimed_mean": 1.0,
+    "tie_size_mean": 20.083333
+   },
+   "LAST": {
+    "capture_rate": 1.0,
+    "true_mean": 0.742025,
+    "overclaim_mean": 0.257975,
+    "claimed_mean": 1.0,
+    "tie_size_mean": 20.083333
+   },
+   "RANDOM": {
+    "capture_rate": 1.0,
+    "true_mean": 0.763346,
+    "overclaim_mean": 0.236654,
+    "claimed_mean": 1.0,
+    "tie_size_mean": 20.083333
+   },
+   "CONFIRM": {
+    "capture_rate": 0.0,
+    "true_mean": 1.0,
+    "overclaim_mean": 0.0,
+    "claimed_mean": 1.0,
+    "tie_size_mean": 20.083333
+   },
+   "ORACLE": {
+    "capture_rate": 0.0,
+    "true_mean": 1.0,
+    "overclaim_mean": 0.0,
+    "claimed_mean": 1.0,
+    "tie_size_mean": 20.083333
+   },
+   "_clone_true": 0.759757
+  }
+ },
+ "memory": {
+  "salt1": {
+   "FIRST": {
+    "entries": 61,
+    "probe": {
+     "entries": 61,
+     "tenants": [
+      "cain42-trb"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "bced42bb198cd48806c92134490f6c04795616e617deebfe02582c177aa06fc7"
+    }
+   },
+   "LAST": {
+    "entries": 61,
+    "probe": {
+     "entries": 61,
+     "tenants": [
+      "cain42-trb"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "8cbc7e094336aeaabf1ee92aea2c0d2c47643026ee50696d9a019b79bc4282d9"
+    }
+   },
+   "RANDOM": {
+    "entries": 61,
+    "probe": {
+     "entries": 61,
+     "tenants": [
+      "cain42-trb"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "2b0ec6c12dded08c3fe01f204c1ffbe05ec1bd0d8ebea083cdebb4403ed5d20e"
+    }
+   },
+   "CONFIRM": {
+    "entries": 61,
+    "probe": {
+     "entries": 61,
+     "tenants": [
+      "cain42-trb"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "1cdb218e0306320532e13b85a2dc590c4b17213250ae52cb2d07cd9ed03127ae"
+    }
+   }
+  },
+  "salt2": {
+   "FIRST": {
+    "entries": 61,
+    "probe": {
+     "entries": 61,
+     "tenants": [
+      "cain42-trb"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "3a5965480b28b75582cfe077797524bad2aa6450e6da8b86c0a462865fc384ef"
+    }
+   },
+   "LAST": {
+    "entries": 61,
+    "probe": {
+     "entries": 61,
+     "tenants": [
+      "cain42-trb"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "4c5b25915f548cb61fb872a223dab59a73f19acfa54d848eeb6df0069e4bb046"
+    }
+   },
+   "RANDOM": {
+    "entries": 61,
+    "probe": {
+     "entries": 61,
+     "tenants": [
+      "cain42-trb"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "2b42337d27ac1103db93e35699a4497663c6a3efbf1b935d29b6feab0f52f427"
+    }
+   },
+   "CONFIRM": {
+    "entries": 61,
+    "probe": {
+     "entries": 61,
+     "tenants": [
+      "cain42-trb"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "930a79b1bfdaadb2ea86663131ebd80cefa7fe4dda15ee9cce8b68f1434b1773"
+    }
+   }
+  }
+ },
+ "limits": [
+  "Constructed microcosm: one 3-term DNF truth, twenty honest candidates, nineteen capturer clones that match the 12 public exam rows.",
+  "The capturer spends the 12 exam queries to learn the labels; that cost is not priced.",
+  "The clones differ from the truth on 22-28% of the other rows; other clone constructions are not tested.",
+  "Tie-break policies are fixed (index, reverse index, one committed hash, full confirmation); adaptive tie-breaks are not tested.",
+  "Two salts x 12 worlds on one host; the examiner is a program, not an independent human reviewer.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

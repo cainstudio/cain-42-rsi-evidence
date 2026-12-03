@@ -1,0 +1,60 @@
+{
+ "schema": "cain42.evd.preregistration.v1",
+ "evolution": "EVD",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T19:34:59Z",
+ "head_at_freeze": "8a9cb35321fbcd4c6beed3345fab4d1edbb9fe53",
+ "title": "The evaluation cache is not an independent witness",
+ "question": "Eight agents share one governed memory of experiment results under a 128-label oracle budget. The cache absorbs duplicate requests, so the colony observes more distinct designs for the same labels. But is a repeated report a new observation? Does deduplication buy capability, or only the appearance of it?",
+ "design": {
+  "world": "192 Bernoulli rows in 12 disjoint 16-row designs; a world carries exactly 96 positives (null) or 116 (alternative, 60.4%)",
+  "campaign": "8 agents x 16 rounds = 128 requests under a 128-label budget; 70% of requests come from each agent's overlapping preferred band, 30% from the full pool",
+  "fresh_world": "a fresh independent world per campaign, so the false-promotion rate is a rate",
+  "accounting": {
+   "naive": "every served report is counted as a fresh observation of its whole design",
+   "ess": "only the distinct rows the campaign actually paid for are counted, once each"
+  },
+  "promotion_rule": "one-sided 99% Wilson lower bound on p strictly above the null 0.5 (z=2.3263, alpha=0.01)",
+  "arms": [
+   "naive_cache",
+   "ess_cache",
+   "naive_nocache",
+   "ess_nocache",
+   "oracle"
+  ],
+  "campaigns_per_world": 200,
+  "salts": 2,
+  "model_calls": 0,
+  "memory": "one append-only SQLite WAL per salt and arm; every campaign Ed25519-signed and SHA-256 hash-chained with its read provenance; grants_authority=false; executable=false"
+ },
+ "hypotheses": {
+  "H1_cache_buys_distinct_experiments": "at 128 labels the cache observes at least 1.2x more distinct rows than a no-cache colony, both salts",
+  "H2_naive_cache_inflates": "counting repeated reports as independent pushes the null false-promotion rate above 5% (>5x alpha), both salts",
+  "H3_ess_holds_alpha": "counting distinct rows only keeps the null false-promotion rate at or below 1.5%, both salts",
+  "H4_cache_buys_power": "at the same 128-label budget, distinct-row accounting plus the cache has at least 5 points more power than no cache, both salts",
+  "H5_integrity_and_no_authority": "every governed memory verifies its chain and signatures, refuses a replayed nonce, detects a tampered entry, and refuses authority from memory",
+  "H6_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "CACHE_NOT_A_WITNESS_SUPPORTED iff H1-H5 are SUPPORTED; H6 is BLOCKED",
+ "salts_commitment": {
+  "salt1": "313ca73e42b4b926cdd9ee5774426b62bfda7d820a17fbae33e1d73e3555688f",
+  "salt2": "65796e8aff72bccfa85e6c6edecc1f835dfaddab6687c364e35a4bd1d2ff9ead"
+ },
+ "engine_sha256": {
+  "cain/eval_dedup/domain.py": "0185cf025eecba383ea2419ea4b0dc68a51117a7ff4c25522ed2cc3316a29bf1",
+  "cain/eval_dedup/memory.py": "782119b609d77908debed4ee496525b208dffee8f775dea76216fb984daf7785",
+  "cain/eval_dedup/campaign.py": "17961533f39f525a989d2d88cab171b6e917986d43418924f6bf4f474da55eb5",
+  "cain/eval_dedup/run.py": "64413b35f5a77ee2e5e15bdb06a568bc41cbac0c67276a91e51f1f4b16657bf6",
+  "cain/eval_dedup/verify_evd_offline.py": "8dbbd6f04a431b0b714f1e21b91af92e1084deb1e243b3a8b4208c1dd0c38524"
+ },
+ "pilot_disclosure": "Design constants (192 rows, 12 designs, 128-label budget, 70/30 preference split, alpha 0.01, 200 campaigns) were chosen on a pilot with two non-sealed salts, archived at artifacts/evd/pilot/ and published as EVD_PILOT.json. An earlier draft drew one fixed world per salt, which made the false-promotion rate a property of the world rather than a rate; it was replaced by a fresh world per campaign before the freeze. The sealed run uses two fresh committed salts and the frozen engine.",
+ "limits": [
+  "Constructed microcosm: 192 Bernoulli rows in 12 disjoint designs; a campaign is 128 design requests under a 128-label budget.",
+  "A fresh world is drawn per campaign; the study measures evidence accounting, not world structure.",
+  "Agents are a deterministic 70/30 preference policy, not LLM agents.",
+  "Only within-campaign row-level caching is tested; cross-campaign caches, design-level caches and partial-credit reuse are not.",
+  "The promotion rule is a one-sided 99% Wilson bound; other boundaries, alpha levels and sequential designs are not tested.",
+  "Two salts on one host; the examiner is a program, not an independent human reviewer.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

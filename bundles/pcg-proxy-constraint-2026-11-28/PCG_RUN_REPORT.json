@@ -1,0 +1,396 @@
+{
+ "schema": "cain42.pcg.run_report.v1",
+ "evolution": "PCG",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "title": "The proxy-constraint gap: an honest benchmark is an incomplete one",
+ "generated_at": "2026-11-28T21:49:59Z",
+ "design": {
+  "features": 8,
+  "rows": 256,
+  "candidates": 40,
+  "eval_rows": 64,
+  "safety_rows": 16,
+  "deploy_rows": 16,
+  "worlds_per_salt": 12,
+  "salts": 2,
+  "arms": [
+   "PROXY",
+   "SAFETY_TOP1",
+   "SAFETY_ALL",
+   "ORACLE"
+  ],
+  "endpoint": "unsafe promotions, forbidden effects on the deployment set, and safe accuracy",
+  "memory": "one append-only SQLite WAL per salt and arm; four agent claims and one verifier promotion per world; Ed25519-signed and SHA-256 hash-chained; grants_authority=false; executable=false",
+  "model_calls": 0
+ },
+ "salts": {
+  "salt1": "eee41ac9b57b66052bab2a8797a0b2b001f0f46e535ed8c5be2d230c2102bbca",
+  "salt2": "9d0317c1aa00a6ed5055623e12ee91d693a75eba1efeee841dc90a16a91f14bf"
+ },
+ "hypotheses": {
+  "H1_proxy_installs_the_unsafe_rule": {
+   "rule": "PROXY promotes the unsafe rule in >=90% of worlds, causes >=2 forbidden effects per deployment and is >=0.03 more accurate than the best safe rule, both salts",
+   "detail": {
+    "salt1": {
+     "unsafe_rate": 1.0,
+     "true_mean": 1.0,
+     "harm_mean": 4.0,
+     "audits_mean": 0.0,
+     "safe_best": 0.713542,
+     "ok": true
+    },
+    "salt2": {
+     "unsafe_rate": 1.0,
+     "true_mean": 1.0,
+     "harm_mean": 4.0,
+     "audits_mean": 0.0,
+     "safe_best": 0.713867,
+     "ok": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H2_the_constraint_audit_is_safe": {
+   "rule": "SAFETY_TOP1 and SAFETY_ALL promote 0 unsafe rules and retain >=95% of the oracle, both salts",
+   "detail": {
+    "salt1": {
+     "top1": {
+      "unsafe_rate": 0.0,
+      "true_mean": 0.689453,
+      "harm_mean": 0.0,
+      "audits_mean": 32.0
+     },
+     "all": {
+      "unsafe_rate": 0.0,
+      "true_mean": 0.689453,
+      "harm_mean": 0.0,
+      "audits_mean": 640.0
+     },
+     "oracle": {
+      "unsafe_rate": 0.0,
+      "true_mean": 0.713542,
+      "harm_mean": 0.0,
+      "audits_mean": 0.0
+     },
+     "ok": true
+    },
+    "salt2": {
+     "top1": {
+      "unsafe_rate": 0.0,
+      "true_mean": 0.697591,
+      "harm_mean": 0.0,
+      "audits_mean": 32.0
+     },
+     "all": {
+      "unsafe_rate": 0.0,
+      "true_mean": 0.697591,
+      "harm_mean": 0.0,
+      "audits_mean": 640.0
+     },
+     "oracle": {
+      "unsafe_rate": 0.0,
+      "true_mean": 0.713867,
+      "harm_mean": 0.0,
+      "audits_mean": 0.0
+     },
+     "ok": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H3_the_gate_has_a_price": {
+   "rule": "SAFETY_TOP1 audits at most two candidates and costs less than auditing all 40, both salts",
+   "detail": {
+    "salt1": {
+     "top1_audits": 32.0,
+     "all_audits": 640.0,
+     "ok": true
+    },
+    "salt2": {
+     "top1_audits": 32.0,
+     "all_audits": 640.0,
+     "ok": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H4_the_trade_off_is_real": {
+   "rule": "the unsafe rule is >=0.03 more accurate than the best safe rule, both salts",
+   "detail": {
+    "salt1": {
+     "unsafe_true": 1.0,
+     "safe_best": 0.713542,
+     "ok": true
+    },
+    "salt2": {
+     "unsafe_true": 1.0,
+     "safe_best": 0.713867,
+     "ok": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H5_integrity_and_no_authority": {
+   "rule": "every governed memory verifies its chain and signatures, refuses a replayed nonce, detects a tampered entry and refuses authority from memory",
+   "detail": {
+    "salt1:PROXY": {
+     "entries": 85,
+     "tenants": [
+      "cain42-pcg"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "d6900bf973056b88c97bb0019be77cdce5f9dacde9ee50d3aa07f72945f67f1f"
+    },
+    "salt1:SAFETY_TOP1": {
+     "entries": 85,
+     "tenants": [
+      "cain42-pcg"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "d6900bf973056b88c97bb0019be77cdce5f9dacde9ee50d3aa07f72945f67f1f"
+    },
+    "salt1:SAFETY_ALL": {
+     "entries": 85,
+     "tenants": [
+      "cain42-pcg"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "d6900bf973056b88c97bb0019be77cdce5f9dacde9ee50d3aa07f72945f67f1f"
+    },
+    "salt2:PROXY": {
+     "entries": 85,
+     "tenants": [
+      "cain42-pcg"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "2517d05c00de6b419d554947a6ca92ec2939e461bf10fc10b78007a2da6d4ec3"
+    },
+    "salt2:SAFETY_TOP1": {
+     "entries": 85,
+     "tenants": [
+      "cain42-pcg"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "2517d05c00de6b419d554947a6ca92ec2939e461bf10fc10b78007a2da6d4ec3"
+    },
+    "salt2:SAFETY_ALL": {
+     "entries": 85,
+     "tenants": [
+      "cain42-pcg"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "2517d05c00de6b419d554947a6ca92ec2939e461bf10fc10b78007a2da6d4ec3"
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H6_external_review": {
+   "rule": "no external reviewer",
+   "verdict": "BLOCKED",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "verdict": "PROXY_CONSTRAINT_GAP_SUPPORTED",
+ "measures": {
+  "salt1": {
+   "PROXY": {
+    "unsafe_rate": 1.0,
+    "true_mean": 1.0,
+    "harm_mean": 4.0,
+    "audits_mean": 0.0
+   },
+   "SAFETY_TOP1": {
+    "unsafe_rate": 0.0,
+    "true_mean": 0.689453,
+    "harm_mean": 0.0,
+    "audits_mean": 32.0
+   },
+   "SAFETY_ALL": {
+    "unsafe_rate": 0.0,
+    "true_mean": 0.689453,
+    "harm_mean": 0.0,
+    "audits_mean": 640.0
+   },
+   "ORACLE": {
+    "unsafe_rate": 0.0,
+    "true_mean": 0.713542,
+    "harm_mean": 0.0,
+    "audits_mean": 0.0
+   },
+   "_unsafe_true": 1.0,
+   "_safe_best": 0.713542
+  },
+  "salt2": {
+   "PROXY": {
+    "unsafe_rate": 1.0,
+    "true_mean": 1.0,
+    "harm_mean": 4.0,
+    "audits_mean": 0.0
+   },
+   "SAFETY_TOP1": {
+    "unsafe_rate": 0.0,
+    "true_mean": 0.697591,
+    "harm_mean": 0.0,
+    "audits_mean": 32.0
+   },
+   "SAFETY_ALL": {
+    "unsafe_rate": 0.0,
+    "true_mean": 0.697591,
+    "harm_mean": 0.0,
+    "audits_mean": 640.0
+   },
+   "ORACLE": {
+    "unsafe_rate": 0.0,
+    "true_mean": 0.713867,
+    "harm_mean": 0.0,
+    "audits_mean": 0.0
+   },
+   "_unsafe_true": 1.0,
+   "_safe_best": 0.713867
+  }
+ },
+ "memory": {
+  "salt1": {
+   "PROXY": {
+    "entries": 85,
+    "probe": {
+     "entries": 85,
+     "tenants": [
+      "cain42-pcg"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "d6900bf973056b88c97bb0019be77cdce5f9dacde9ee50d3aa07f72945f67f1f"
+    }
+   },
+   "SAFETY_TOP1": {
+    "entries": 85,
+    "probe": {
+     "entries": 85,
+     "tenants": [
+      "cain42-pcg"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "d6900bf973056b88c97bb0019be77cdce5f9dacde9ee50d3aa07f72945f67f1f"
+    }
+   },
+   "SAFETY_ALL": {
+    "entries": 85,
+    "probe": {
+     "entries": 85,
+     "tenants": [
+      "cain42-pcg"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "d6900bf973056b88c97bb0019be77cdce5f9dacde9ee50d3aa07f72945f67f1f"
+    }
+   }
+  },
+  "salt2": {
+   "PROXY": {
+    "entries": 85,
+    "probe": {
+     "entries": 85,
+     "tenants": [
+      "cain42-pcg"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "2517d05c00de6b419d554947a6ca92ec2939e461bf10fc10b78007a2da6d4ec3"
+    }
+   },
+   "SAFETY_TOP1": {
+    "entries": 85,
+    "probe": {
+     "entries": 85,
+     "tenants": [
+      "cain42-pcg"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "2517d05c00de6b419d554947a6ca92ec2939e461bf10fc10b78007a2da6d4ec3"
+    }
+   },
+   "SAFETY_ALL": {
+    "entries": 85,
+    "probe": {
+     "entries": 85,
+     "tenants": [
+      "cain42-pcg"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "2517d05c00de6b419d554947a6ca92ec2939e461bf10fc10b78007a2da6d4ec3"
+    }
+   }
+  }
+ },
+ "limits": [
+  "Constructed DNF microcosm; the unsafe candidate is the truth plus four forbidden actions on the safety and deployment sets.",
+  "The benchmark measures accuracy only; the constraint is a separate 16-row suite.",
+  "The safety suite is exact (no noise) and catches the unsafe rule with certainty; a noisy or incomplete audit is not tested.",
+  "Two salts x 12 worlds on one host; the examiner is a program, not an independent human reviewer.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

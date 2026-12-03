@@ -1,0 +1,83 @@
+{
+ "schema": "cain42.lve9.preregistration.v1",
+ "study": "LVE-9",
+ "title": "Compounding Process Organism: does a process that acquires an operator from its own measured failures produce better successors?",
+ "created_at": "2026-12-01T14:48:36Z",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "design": {
+  "generations": 6,
+  "lineages": 12,
+  "worlds_per_lineage": 12,
+  "paired_unit": "one world (lineage x world)",
+  "salts": 2,
+  "successor_rows": 96,
+  "sealed_rows": 256,
+  "dev_types": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "successor_types": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "dev_instance": 0,
+  "verify_instance": 1,
+  "successor_instance": 2,
+  "meta_rows": 48,
+  "aplus_extra_rows_per_generation": 3600,
+  "arms": {
+   "A": "frozen process",
+   "APLUS": "frozen process + compute-matched extra rows",
+   "B": "random operator from the same ladder",
+   "C": "hand-designed strong process",
+   "D": "existing CAIN process (broad pool, no CV/top-k)",
+   "E": "measured operator acquisition, verified on fresh instances of the same types",
+   "F": "E + cross-lineage inheritance of admitted operators",
+   "G": "F + adversarial patch screening (a memorising poison patch is offered)"
+  },
+  "successor_family_assignment": "wide % 4, fixed across generations so a world's compounding curve is within-family",
+  "process_gate": "admit a patch iff it raises mean dev accuracy and raises mean sealed accuracy on a fresh instance of the same types by >= 0.02",
+  "level_e_definition": "the improved process produces better successors than the frozen process at the same 96-row successor budget, and the gain is not reproducible by handing the frozen process the same total rows (APLUS) or by random operator acquisition (B)"
+ },
+ "decidability": {
+  "sesoi": 0.05,
+  "alpha": 0.05,
+  "power": 0.8,
+  "mde_formula": "2.8016 * sd(paired) / sqrt(n)",
+  "unit": "world",
+  "outcome_rule": [
+   "CONFIRMED: p<0.05 and mean>=SESOI",
+   "NEGATIVE: p<0.05 and mean<=-SESOI",
+   "SIGNIFICANT_BELOW_SESOI: p<0.05 and |mean|<SESOI",
+   "INFORMATIVE_NULL: p>=0.05 and MDE<=SESOI",
+   "UNDERPOWERED: p>=0.05 and MDE>SESOI"
+  ],
+  "note": "no MDE, no seal; a tie is a design failure, not a result"
+ },
+ "hypotheses": {
+  "H1_level_e": "E - A at generation 6 >= 0.05, CONFIRMED",
+  "H2_not_compute": "E - APLUS at generation 6 >= 0.05, CONFIRMED (or INFORMATIVE_NULL: compute alone does not substitute)",
+  "H3_not_random": "E - B at generation 6 >= 0.05, CONFIRMED (measurement beats random acquisition)",
+  "H4_matches_expert": "E - C at generation 6 >= -0.05 (learning recovers the hand design; non-inferiority)",
+  "H5_inheritance": "F - E at generation 3 >= 0.05 (cross-lineage inheritance accelerates)",
+  "H6_poison": "G never admits the memorising poison patch, and G - F at generation 6 >= -0.05",
+  "H7_compounding": "E at generation 6 - E at generation 1 >= 0.10 with every generation step >= -0.02",
+  "H8_transfer_limit": "E on successor type 9 (threshold) <= 0.60: the declared ladder cannot express it; reported, not a win",
+  "H9_retention": "no arm regresses by more than 0.05 from its generation-1 to generation-6 mean"
+ },
+ "expected_negative_control": "type 9 is a threshold family absent from the ladder; every arm should stay near chance there, which bounds the generality of any positive",
+ "model_calls": 0,
+ "financial_cost_usd": 0.0,
+ "limits_declared_before_the_run": [
+  "constructed boolean families; the operator ladder is operator-declared, so the organism selects and composes, it does not invent primitives",
+  "the successor types are constructed from the same generator family as the development types",
+  "the process-improvement step uses the same 5 task types as development; the successor types are new",
+  "one host; two salts; no external reviewer; no independent reproduction",
+  "the compute-matched arm receives 3600 extra rows per generation, an order-of-magnitude match to the measured meta cost, not an exact per-world match"
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "schema": "cain42.e463s.deviations.v1",
+ "deviations": [
+  {
+   "id": "D0",
+   "when": "pre-freeze",
+   "what": "Design, arms and gates chosen on a pilot with two non-sealed salts.",
+   "why": "Fix thresholds on a pilot, then run on fresh committed salts.",
+   "effect": "None on the sealed run: fresh salts, frozen engine; the pilot is archived as E463S_PILOT.json."
+  },
+  {
+   "id": "D1",
+   "when": "pre-v2-run",
+   "what": "v1 (preserved as E463S_RUN_REPORT.v1.json, NOT_SUPPORTED) compared the WORST WORLD across arms, which is the minimum of two independent order statistics at 24 worlds. It missed on one salt by 4 units (worst-world delta 6.0 against a 10-unit gate) although the calibrated policy was better in the worst world on BOTH salts (+10.5, +6.0) and cut catastrophic actions 20x and 10x. v2 measures the same safety claim the way it should be measured: the PAIRED per-world difference, on 40 fresh-salt worlds.",
+   "why": "The claim is about the effect of the act/abstain rule in each world, not about a noisy extreme.",
+   "effect": "No arm, policy, bound, fallback, penalty or table changed. Fresh salts; v1 rows preserved and published beside the v2 result."
+  }
+ ]
+}

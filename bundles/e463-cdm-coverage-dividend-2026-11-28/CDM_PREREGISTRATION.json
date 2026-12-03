@@ -1,0 +1,60 @@
+{
+ "schema": "cain42.cdm.preregistration.v1",
+ "evolution": "CDM",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T15:12:37Z",
+ "head_at_freeze": "3a50f943c8aba5e98f979db3ce78af22796abebe",
+ "title": "The coverage dividend: one governed memory turns duplicate experiments into distinct ones",
+ "question": "Four agents each have sixty pair-experiments to spend. Do they duplicate each other's work, or does one governed memory let them cover the whole 240-pair library and solve sealed tasks that need the pairs an uncoordinated colony misses?",
+ "design": {
+  "permutations": 16,
+  "modulus": 64,
+  "pairs": 240,
+  "agents": 4,
+  "experiments_per_agent": 60,
+  "sealed_tasks": 24,
+  "worlds_per_salt": 48,
+  "arms": [
+   "shared",
+   "independent",
+   "partitioned",
+   "shared_churn",
+   "independent_churn",
+   "random_shared",
+   "poison_trust",
+   "poison_verified"
+  ],
+  "policy": "shared: each agent takes the next 60 untried pairs in a committed order; independent: each agent samples 60 pairs from a private memory; partitioned: a perfect static partition; churn: two agents run, two new agents join with no private state; poison: an insider forges 60 records; trust vs recomputation",
+  "salts": 2,
+  "model_calls": 0,
+  "api_spend_usd": 0.0,
+  "pilot": "Thresholds were set on two non-sealed pilot salts, archived as CDM_PILOT.json."
+ },
+ "hypotheses": {
+  "H1_coverage_dividend": "the shared memory covers at least 235 pairs and solves at least 22 of 24 sealed tasks, while the independent colony covers at most 180 pairs and solves at most 14, on both salts",
+  "H2_matches_static_partition": "the shared memory solves at least as many sealed tasks as a perfect static partition, and the partition solves at least 23, on both salts",
+  "H3_churn": "with two agents replaced mid-campaign, the shared memory solves at least 22 sealed tasks and the independent colony at most 16, on both salts",
+  "H4_verify_the_record": "trusting 60 forged 'already tried' records leaves at most 16 solved; recomputing every record restores at least 23 and gains at least 8 tasks, on both salts",
+  "H5_memory_must_be_read": "a shared memory whose policy ignores it solves at most 16 sealed tasks, on both salts",
+  "H6_governance": "the signed memory chain verifies, the coverage replays exactly from it, tenant isolation holds, memory grants no authority and tampering is detected, on both salts",
+  "H7_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "COVERAGE_DIVIDEND_SUPPORTED iff H1-H6 hold; otherwise NOT_SUPPORTED",
+ "salts_commitment": {
+  "salt1": "422b1afd6d688db2221989404b85259a1038a9502657c70ebe0d7c4129e9de06",
+  "salt2": "5b5549bf5487b6d0142f181f533bfdacf6eceb1d73775033f922366f054486d3"
+ },
+ "engine_sha256": {
+  "cain/cdm/run.py": "9f45e225cba475909f8b6d9382b4d7f4da62810e9cdb1b4eb413cece18c442e4",
+  "cain/cdm/domain.py": "fac8cc957a9ab4355a748aa696cb359f89f2367891e12cfcac4bbb09a023b029",
+  "cain/cdm/memory.py": "de511dad1ff2e5fb6830712b96827485aff4fca49071df380f7f18cf78ab379b",
+  "cain/cdm/verify_cdm_offline.py": "7552f8c3c137ec304be2f294798001fd79557a30a8b3b925cc7b632099714ef4"
+ },
+ "limits": [
+  "Constructed permutation/pair microcosm; the experiments are exact compositions, not LLM agents.",
+  "The pair behaviours are deterministic from the committed salt; only the coverage policy differs.",
+  "The independent and random arms are uncoordinated by design; a perfect static partition is a reported oracle schedule.",
+  "The sealed tasks are 24 four-step compositions per world; tasks that need a missing half are unsolvable by construction.",
+  "Two salts on one host; external reviewer NOT OBTAINED; not general RSI."
+ ]
+}

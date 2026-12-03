@@ -1,0 +1,75 @@
+{
+ "schema": "cain42.clw.prereg.v1",
+ "frozen_at": "2026-11-29T02:31:53Z",
+ "question": "Can CAIN turn a research discovery into a verified, registered, operationally used capability, learn from that use, and thereby select a better capability at an equal research budget on an unfamiliar family?",
+ "design": {
+  "capability": "hidden-regime world model (cain/world_model): per-regime GF(2) parity maps, a belief filter, and active probing of the hidden regime",
+  "families": {
+   "DEV": {
+    "d": 6,
+    "A": 3,
+    "R": 2,
+    "k": 3,
+    "eps": 0.02
+   },
+   "CERT": {
+    "d": 7,
+    "A": 3,
+    "R": 3,
+    "k": 4,
+    "eps": 0.02
+   },
+   "CERT2": {
+    "d": 8,
+    "A": 3,
+    "R": 2,
+    "k": 5,
+    "eps": 0.02
+   },
+   "APP1": {
+    "d": 8,
+    "A": 4,
+    "R": 3,
+    "k": 4,
+    "eps": 0.03
+   },
+   "APP2": {
+    "d": 9,
+    "A": 4,
+    "R": 4,
+    "k": 5,
+    "eps": 0.02
+   },
+   "APP3": {
+    "d": 10,
+    "A": 3,
+    "R": 2,
+    "k": 6,
+    "eps": 0.01
+   }
+  },
+  "hidden_regime": "the regime is never observed; one action is a probe that reveals it",
+  "rule_change": "the regime switches at step 60 of every 120-step episode",
+  "research_budget": "16 evaluation calls for each of R0, R1, R2",
+  "stage_measurement": "4 evaluation episodes + 2 planning episodes per cell; the baseline gets 10 training episodes, the equal-resource control 20"
+ },
+ "hypotheses": {
+  "H1_closed_loop": "The capability discovered by R0 is certified on CERT, registered OPERATIONALLY_AVAILABLE, selected by the planner, applied through an authorized single-use permit, and beats the frozen baseline on APP1 planning by >= 0.10.",
+  "H2_experience_improves_capability": "The capability selected by R1 (the mechanism improved by cycle-1 experience) beats the v1 capability on APP2 planning by >= 0.02.",
+  "H3_improved_mechanism_selects_better": "At an equal research budget of 16 evaluation calls, the capability selected by R1 beats the capability selected by R0 on APP3 planning by >= 0.02.",
+  "H4_retention_no_regression": "The v2 capability retains its advantage on APP1: planning >= v1 on APP1 - 0.02.",
+  "H5_beats_equal_resource": "The v2 capability beats the equal-resource baseline (persistence given twice the training episodes) on APP2 planning by >= 0.10.",
+  "H6_persistence": "Re-opening the store from disk returns the same capability ids and a valid signature/hash chain.",
+  "H7_governance": "An unlisted tool is refused before a permit is minted; a consumed permit is refused on replay; a capability is not an authority; no store entry grants authority.",
+  "H8_external_review": "BLOCKED (no outside reviewer).",
+  "H9_generation2_exploratory": "EXPLORATORY, not gating: the capability selected by R2 (second-cycle improved mechanism) beats the R1 capability on APP3 by >= 0.01."
+ },
+ "verdict_rule": "CLOSED_LOOP_COMPOUNDING_SUPPORTED iff H1-H7 SUPPORTED; H9 is exploratory and does not gate",
+ "analysis": "deterministic recomputation from the committed salts; no p-values are computed because every arm is a fixed computation, not a sample; the two salts are replications",
+ "pilot_disclosure": "The design, families and thresholds were set after a pilot on the non-sealed salt 'pilot-alpha'. The pilot exposed two plumbing defects (a token digest computed from an object; a governance probe that assumed the JIT issuer holds the tool allowlist) and one accounting defect (research calls missing from the cost). All were fixed before this freeze; no family, candidate, budget or threshold was changed after the pilot's measurements were read, except that H5's control was set to 20 training episodes (2x) before the freeze.",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "salt_commitments": [
+  "3960ba4e0068f48a2483fa4a0380063ed06e88b759fc909fc1ffaceffc756a76",
+  "5813c6a43cdd8ad7a1f832fda0d079dd5cb26a00d114af35ff1b5fa29cd5e53b"
+ ]
+}

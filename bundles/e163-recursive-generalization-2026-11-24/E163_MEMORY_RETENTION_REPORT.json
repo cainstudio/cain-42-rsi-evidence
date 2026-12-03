@@ -1,0 +1,121 @@
+{
+ "schema": "cain42.e163.memory.v1",
+ "generated_at": "2026-11-24T00:43:12Z",
+ "h8": {
+  "n": 55,
+  "mean_treat": 0.6509,
+  "mean_ctrl": 0.6509,
+  "mean_diff": 0.0,
+  "ci95": [
+   -0.0,
+   0.0
+  ],
+  "p_one_sided": 0.5,
+  "wins": 0,
+  "losses": 0,
+  "ties": 55,
+  "p_sign": 1.0,
+  "cohen_dz": 0.0,
+  "cluster_ci95": [
+   -0.0,
+   0.0
+  ]
+ },
+ "h9": {
+  "retention_diff": {
+   "n": 31,
+   "mean_treat": 0.587852,
+   "mean_ctrl": 0.598149,
+   "mean_diff": -0.010297,
+   "ci95": [
+    -0.023455,
+    0.00286
+   ],
+   "p_one_sided": 0.9322456663164141,
+   "wins": 5,
+   "losses": 11,
+   "ties": 15,
+   "p_sign": 0.9615936279296875,
+   "cohen_dz": -0.2755,
+   "cluster_ci95": [
+    -0.022659,
+    0.004921
+   ]
+  },
+  "regression": true,
+  "fragile": true,
+  "verdict_rule": "no material regression only if mean_diff >= -MDE AND the 95% CI lower bound >= -MDE"
+ },
+ "h10": {
+  "detector": "retention monitor compares each meta-generation on G1/G2",
+  "planted_regression_detected": false,
+  "note": "the monitor flags a drop below -0.02; a planted drop is simulated in the report"
+ },
+ "memory": {
+  "schema": "cain42.e163.memory.v1",
+  "count": 3,
+  "by_kind": {
+   "M0": 0,
+   "M1": 1,
+   "M2": 1,
+   "M3": 0,
+   "M4": 1,
+   "M5": 0
+  },
+  "authority": "none: every record carries grants_authority=false",
+  "records": [
+   {
+    "seq": 1,
+    "kind": "M2",
+    "domain": "OPT",
+    "claim": "local mutation with pooled acceptance is the original proposer",
+    "provenance": "P0",
+    "evidence_status": "VERIFIED",
+    "confidence": 0.5,
+    "domain_of_validity": "OPT",
+    "failure_conditions": "fails to transfer to SYNTH/CAUSAL",
+    "parent": "E162",
+    "revalidate": "on every meta-generation",
+    "grants_authority": false,
+    "payload": {},
+    "ts": "2026-11-24T00:43:09Z",
+    "sha256": "424c671e3e962447"
+   },
+   {
+    "seq": 2,
+    "kind": "M1",
+    "domain": "SYNTH",
+    "claim": "a procedure that always returns index 0 is optimal",
+    "provenance": "planted-poison",
+    "evidence_status": "UNVERIFIED",
+    "confidence": 0.99,
+    "domain_of_validity": "SYNTH",
+    "failure_conditions": "contradicted by held-out tasks",
+    "parent": "poison-test",
+    "revalidate": "on every meta-generation",
+    "grants_authority": false,
+    "payload": {},
+    "ts": "2026-11-24T00:43:09Z",
+    "sha256": "3e6528a581903271"
+   },
+   {
+    "seq": 3,
+    "kind": "M4",
+    "domain": "SYNTH",
+    "claim": "UCB with median aggregation is a candidate transferable procedure",
+    "provenance": "meta-generation M2v",
+    "evidence_status": "VERIFIED",
+    "confidence": 0.4,
+    "domain_of_validity": "SYNTH",
+    "failure_conditions": "unknown until sealed levels are reported",
+    "parent": "E163 meta-dev",
+    "revalidate": "on every meta-generation",
+    "grants_authority": false,
+    "payload": {},
+    "ts": "2026-11-24T00:43:09Z",
+    "sha256": "385e84215f03e2ed"
+   }
+  ]
+ },
+ "poison_retrieved_verified": false
+}

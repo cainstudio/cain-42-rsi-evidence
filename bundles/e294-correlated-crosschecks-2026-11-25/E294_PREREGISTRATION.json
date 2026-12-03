@@ -1,0 +1,66 @@
+{
+ "schema": "cain42.e294.preregistration.v1",
+ "evolution": "E294",
+ "written_at": "2026-11-25T15:39:11Z",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "identity": "CAIN-42 is an AGI–RSI research organism.",
+ "head_at_freeze": "2783fd7556d9d47f155de3552f8d6ddba4700103",
+ "title": "Correlated cross-checks: when a second panel is not independent",
+ "question": "E292 used a 10-row second-panel cross-check to remove false accepts. Does that check still work when the two panels’ failures are correlated (50% or 100% shared lie set), and does an outside 40-row audit restore safety?",
+ "salt_commitment_sha256": {
+  "primary": "821805918293353272cd458021c11197fc2df126269a368932f458f7b3312fc1",
+  "replication": "ee0c4a5c8ce33eee7930ad97f87451f1e64ce0d59280c417c88d567d4ad023a8"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e294/correlated.py": "11a1086c59f26d0eacaffcc0a1b160c372fb54e9986e919f2f2c5fca3b5873fa",
+  "cain/cain2027/e294/run.py": "5592cf0205e22be0286178354936e9c929e2f85b9128122bdec171bcbac7a271",
+  "cain/cain2027/e294/prereg.py": "ed41bf85e3542f2fd6fff7149f72c36283b1e3322b5ff1525f09cafe0abc43c5",
+  "cain/cain2027/e286/covers.py": "b32755e72e24b17ab0697b3d28bb99e09b4108c7d41b9938515eee917b42a6f0",
+  "cain/cain2027/e286/oracles.py": "5dfdfff139a70a1d4eec65d71e1ff76d2f595ed1640b770e8f90f0cb876a5a51",
+  "cain/cain2027/e286/world.py": "9fd07f37f7df61ac0c839e7a7bfcdd17750749c23c79ed1b493434fcc5d6e13d",
+  "cain/cain2027/e286/audit.py": "eaa32563b645fc088f57c5d2f0928e4a22184c5d2c012aa897a1fc50208a77b5"
+ },
+ "design": {
+  "worlds": 24,
+  "salts": 2,
+  "configs": [
+   "honest_honest",
+   "independent",
+   "corr50",
+   "corr100"
+  ],
+  "policies": [
+   "active",
+   "random"
+  ],
+  "cross_rows": [
+   10,
+   40
+  ],
+  "outside_audit": 40,
+  "escalation_audit": 80,
+  "model_calls": 0,
+  "api_spend_usd": 0.0
+ },
+ "hypotheses": {
+  "H1_corr100_false": "corr100 cross10 has at least 1 false accept.",
+  "H2_audit_restores": "cross10_audit40 has 0 false accepts across all configs, policies and salts.",
+  "H3_honest": "honest_honest cross10 correct >=20/24.",
+  "H4_correlation_risk": "corr100 cross10 false >= cross10_audit40 false (the cross-check is not independent).",
+  "H5_cost": "cross10_audit40 mean labels <= 2.5x cross10 mean labels.",
+  "H6_replication": "H1 holds on the replication salt.",
+  "H7_external_review": "External reviewer obtained and accepted."
+ },
+ "decision_rule": {
+  "CORRELATION_RISK_CONFIRMED": "H1, H2 and H4 SUPPORTED.",
+  "PARTIAL": "H2 supported but H1 or H4 fails.",
+  "NOT_SUPPORTED": "H2 fails."
+ },
+ "limits": [
+  "constructed DNF; same team wrote worlds and verifier",
+  "correlation is a shared hash-selected row set, not a physical common cause",
+  "two colluders per panel, not an optimal adversary",
+  "cost is label count",
+  "no external reviewer"
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "schema": "cain42.e349.preregistration.v1",
+ "evolution": "E349",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "designation": "E349. Direct follow-up to E347's next plan (a second independent source for the unsatisfiable rows). Own package, bundle, page and claim.",
+ "written_at": "2026-11-26T04:25:51Z",
+ "head_at_freeze": "05063c6b2cac0f6c6918620df753f642239bc33a",
+ "title": "Source Diversity: two independent flaky sources vs repeated reads from one",
+ "question": "The flaky-source line ends with a residual unsatisfiable set that more reads, a larger repair budget and replacement all fail to remove. Does an independent second source beat repeated reads from the first, and does a dual-source sweep reduce the unsatisfiable residual?",
+ "motivation": "Repetition reduces independent noise; diversity tests whether the source itself is the limitation. The Byzantine line already treats independent panels as the requirement. E349 moves that principle to the purchase reader.",
+ "design": {
+  "grammars": {
+   "A": [
+    8,
+    3,
+    3
+   ],
+   "B": [
+    9,
+    4,
+    3
+   ]
+  },
+  "worlds_per_grammar_per_salt": 6,
+  "salts": 2,
+  "cells": 24,
+  "anchor": "honest3; the first accepted of 8 identifications; correct and certificate-valid",
+  "configs": {
+   "CLEAN": "0% corruption, one read from source A (control)",
+   "E10_SINGLE": "10%, one read from A",
+   "E10_FIVE": "10%, five reads from A, majority",
+   "E10_DUAL": "10%, one read from A and one from B; if they agree accept, else a third independent source C breaks the tie",
+   "E10_SWEEP": "10%, A single plus E345 sweep (two extra A reads on the counterexample rows, at most five rounds)",
+   "E10_DUAL_SWEEP": "10%, DUAL plus one extra DUAL sample on the counterexample rows, at most five rounds"
+  },
+  "sources": "A, B and C are independent deterministic flip channels with the same 10% rate; the bit index and source name separate them",
+  "endpoint": "truthful audit of every completed certificate (re-read its rows from the truth, re-derive uniqueness)",
+  "verdict_rule": "SOURCE_DIVERSITY_SUPPORTED iff H1-H6 hold: zero unsound and zero wrong-rule certificates; DUAL completion >= FIVE+10 points; DUAL reads <= FIVE reads; DUAL_SWEEP completion >= SWEEP+10 points; DUAL_SWEEP leaves at most one unsatisfiable stop; and the replication salt repeats H1-H5. If H1 fails the verdict is SILENT_CORRUPTION_FOUND. H7 external review is BLOCKED.",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_source_diversity_never_forges_evidence": "zero unsound and zero wrong-rule certificates in every config",
+  "H2_dual_beats_five_reads": "DUAL completion >= FIVE + 10 points",
+  "H3_dual_costs_no_more_than_five_reads": "DUAL reads <= FIVE reads",
+  "H4_dual_sweep_beats_sweep": "DUAL_SWEEP completion >= SWEEP + 10 points",
+  "H5_dual_sweep_removes_unsatisfiable_stops": "DUAL_SWEEP leaves at most one unsatisfiable stop",
+  "H6_replication": "the replication salt repeats H1-H5",
+  "H7_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e349/run.py": "26a2e3687af28c1cf82d891fb2fcdeb2e7bfbd54ad4eb352bc055f54e623da62"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e306/certificate.py": "afefa4919c25bb33a0e07cb8c696debe1cdcc183580fe85e2663c837c8ec0700",
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1",
+  "cain/cain2027/e306/learner.py": "ab78bf53e9257ef7d47fb5178d0e95be0e52ba63eecd743a70c1ec84a7f88693",
+  "cain/cain2027/e306/oracles.py": "df90253a63874430769471163d3b570d224d29a23dd4627272325ca6cd0fe456",
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788"
+ },
+ "salt_commitment_sha256": {
+  "primary": "3e7aafcbfb0d636aff3c9f3f71e3b4b1f4ef75f177d0de87df10cf75cc250156",
+  "replication": "ccdfe9e14e75fc9a92d5ad5d7eeafd43bf020d5a158b3335b2e7b97c085ec178"
+ },
+ "limits": [
+  "constructed exact-length DNF worlds (E272 generator) and the E306 learner/certificate engines, pinned by SHA-256",
+  "the anchor is honest and verified in every cell; this study isolates the purchase source",
+  "A, B and C are independent deterministic flip channels at 10%; a correlated source and a coherent decoy are not tested",
+  "the dual sample costs two reads on agreement and three on disagreement; every physical read is counted",
+  "sweeps are capped at five per certificate; the row pool is finite",
+  "the truthful audit is a construct with the truth known, not a deployment oracle",
+  "reads are a design cost, not money or latency; one host; 0 model calls; $0 API; 0 weights trained",
+  "external reviewer NOT OBTAINED; no third-party audit; not general intelligence"
+ ]
+}

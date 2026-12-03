@@ -1,0 +1,37 @@
+{
+ "schema": "cain42.e255.preregistration.v1",
+ "evolution": "E255",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T11:40:33Z",
+ "head_at_freeze": "a8d23a77ddb0a1a5731c1f69bdf3371755cc9c22",
+ "question": "Does cross-validated edge-triple selection transfer to the graph action grammar and beat static max-MI, the exhaustive train-120 control, and random, with checkpoint/resume?",
+ "design": {
+  "env": "5-node graph, 10 edges, choose 3, property triangle/connected/isolated",
+  "dev": 16,
+  "sealed": 24,
+  "arms": "max-MI, 5-fold CV over all 120 triples, exhaustive train-120, random",
+  "checkpoint": "120 CV candidates/scores + chain; resume recomputes the table",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_cv_gt_G0": "CV beats max-MI",
+  "H2_gt_train": "CV beats exhaustive train-120",
+  "H3_gt_random": "CV beats random",
+  "H4_checkpoint_resume": "checkpoint/resume verifies"
+ },
+ "verdict_rule": "GRAPH_CV_SUPPORTED iff H1-H4 supported",
+ "external_review": {
+  "status": "NOT_OBTAINED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e255/run.py": "d686974e19313bbb5044724862baa07d5691ae26a197a4f65147d69b83e4963f",
+  "cain/cain2027/e255/prereg.py": "a9403339b8a4b113cea8577dad1d0b2c8a2e15378bd22cbd5665b88f543bb8f0"
+ },
+ "salt_commitment_sha256": "f611eb156936d60fb5e564998cea852af5a085164cfdcda32ec04a73bf8cc604",
+ "limits": [
+  "constructed graph task; 16 dev + 24 sealed worlds",
+  "non-LLM; 0 API",
+  "external reviewer NOT OBTAINED",
+  "same team; no third-party audit"
+ ]
+}

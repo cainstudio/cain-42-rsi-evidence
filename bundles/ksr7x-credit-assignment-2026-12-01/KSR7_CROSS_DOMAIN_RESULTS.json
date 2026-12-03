@@ -1,0 +1,127 @@
+{
+ "schema": "cain42.ksr7.cross-domain.v1",
+ "H8_mechanism_transfer": {
+  "INT": {
+   "n": 600,
+   "mean_diff": 0.363333,
+   "ci95": [
+    0.324462082966997,
+    0.40220458369966966
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "mde80": 0.055541,
+   "class": "CONFIRMED"
+  },
+  "BOOL": {
+   "n": 600,
+   "mean_diff": 0.261667,
+   "ci95": [
+    0.2215555421228747,
+    0.3017777912104586
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "mde80": 0.057313,
+   "class": "CONFIRMED"
+  }
+ },
+ "H9_process_transfer": {
+  "INT": {
+   "n": 600,
+   "mean_diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p": 1.0,
+   "p_holm": 1.0,
+   "mde80": 0.0,
+   "class": "IDENTICAL_BY_CONSTRUCTION"
+  },
+  "BOOL": {
+   "n": 600,
+   "mean_diff": -0.066667,
+   "ci95": [
+    -0.09103528364496304,
+    -0.042298049688370296
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "mde80": 0.034819,
+   "class": "CONFIRMED"
+  }
+ },
+ "programs": [
+  {
+   "domain": "INT",
+   "foreign_program": [
+    "v",
+    1
+   ],
+   "foreign_program_sealed_mean": 0.765,
+   "xq_final_sealed_mean": 0.785
+  },
+  {
+   "domain": "BOOL",
+   "foreign_program": [
+    "v",
+    2
+   ],
+   "foreign_program_sealed_mean": 0.62,
+   "xq_final_sealed_mean": 0.59
+  },
+  {
+   "domain": "INT",
+   "foreign_program": [
+    "mul",
+    [
+     "v",
+     1
+    ],
+    [
+     "v",
+     3
+    ]
+   ],
+   "foreign_program_sealed_mean": 0.82,
+   "xq_final_sealed_mean": 0.755
+  },
+  {
+   "domain": "BOOL",
+   "foreign_program": [
+    "v",
+    2
+   ],
+   "foreign_program_sealed_mean": 0.625,
+   "xq_final_sealed_mean": 0.51
+  },
+  {
+   "domain": "INT",
+   "foreign_program": [
+    "add",
+    [
+     "v",
+     1
+    ],
+    [
+     "v",
+     3
+    ]
+   ],
+   "foreign_program_sealed_mean": 0.725,
+   "xq_final_sealed_mean": 0.745
+  },
+  {
+   "domain": "BOOL",
+   "foreign_program": [
+    "v",
+    2
+   ],
+   "foreign_program_sealed_mean": 0.615,
+   "xq_final_sealed_mean": 0.58
+  }
+ ],
+ "verdict": "PARTIAL",
+ "reading": "A mechanism found in one domain works unchanged in the other (H8). The *discovery process* does not transfer (H9): identical on INT, negative on BOOL."
+}

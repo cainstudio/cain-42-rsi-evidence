@@ -1,0 +1,62 @@
+{
+ "schema": "cain42.iop2.preregistration.v1",
+ "study": "IOP-2",
+ "title": "Third-order meta-research, competing lineages, and collective routing",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "frozen_before_run": true,
+ "design": {
+  "families": {
+   "PAR4": "parity of four features (solved by a spectral character)",
+   "DNF2": "OR of two three-literal conjunctions (solved by a two-term cover)",
+   "XORPARAND": "parity of three XOR a conjunction of two (requires composing the two constructions)"
+  },
+  "budget": "4 mechanism evaluations per task for every policy; each policy is an ordered list",
+  "base_policy": ["WALSH", "TREE2", "PARITY3", "LINEAR"],
+  "declared_ladder": ["TERM2", "COMPOSE"],
+  "meta_operator": "append the ladder mechanism that most improves development coverage; development tasks only; sealed tasks touched once after the lineage freezes",
+  "lineages": {
+   "greedy": "accept any development coverage gain",
+   "cost": "accept only if the gain per extra evaluation is at least 0.10"
+  },
+  "generations": "three meta-generations per lineage per salt, each in a separate OS process, policies carried in a signed hash-chained registry",
+  "sealed": "36 tasks per salt (12 per family), fresh salt, after the lineage freezes",
+  "collective": "four specialists each holding one mechanism, 20-label probe over a shared registry, versus a single all-content agent and a fixed single specialist",
+  "salts": "two committed 128-bit salts, revealed after the run",
+  "model_calls": 0,
+  "external_benchmark": false
+ },
+ "hypotheses": {
+  "H1_first_order_capability": "final policy covers >= 0.30 more sealed tasks than the base policy and does not lose > 0.05 on any family, on both salts",
+  "H2_second_order_research_process": "the first meta step changes the policy from the base using development coverage only, on both salts",
+  "H3_third_order_meta_research": "the second meta step adds >= 0.10 sealed coverage over the first, covers at least one new family, and loses no more than 0.05 on any family, on both salts",
+  "H4_competing_lineages": "greedy and cost lineages are compared on sealed coverage and meta cost; equality is reported as the observed result",
+  "H5_collective_content_boundary": "routing over a shared registry beats the best fixed single specialist by >= 0.20 and is within 0.02 of a single all-content agent",
+  "H6_governance": "both lineage registries verify",
+  "H7_external_review": "reported as BLOCKED unless an actual reviewer signs an attestation"
+ },
+ "verdict_rule": "All gated hypotheses (H1,H2,H3,H5,H6) supported on both salts => THIRD_ORDER_META_RESEARCH_SUPPORTED; H1,H2,H6 plus one of H3/H5 => PARTIAL; otherwise NOT_SUPPORTED.",
+ "what_this_cannot_establish": [
+  "Not AGI and not open-ended RSI: the meta-operator appends from a declared ladder.",
+  "Not an external benchmark: the families are constructed.",
+  "Not third-party reproduction: study keys, one host.",
+  "Two meta-generations are not a compounding curve; a plateau after generation 2 is reported as a plateau."
+ ],
+ "gates": {
+  "A_control_plane": "policy registries are the only channel between meta-generations",
+  "B_gap_detection": "meta-operator acts on measured development failures",
+  "C_capability_factory": "TERM2 and COMPOSE are constructed and appended",
+  "D_validation": "sealed evaluation after the lineage freezes",
+  "E_inheritance": "policy entries chain parent -> child in a signed registry",
+  "F_reuse": "each generation loads the previous policy",
+  "G_composition": "COMPOSE is itself a composition of WALSH and TERM",
+  "H_transfer": "XORPARAND is unseen by the base policy",
+  "I_first_order": "H1",
+  "J_second_order": "H2",
+  "K_third_order": "H3",
+  "L_continuity": "separate OS process per meta-generation; registry reload",
+  "M_collective": "H5",
+  "N_governance": "H6",
+  "O_verifiability": "standalone verifier recomputes worlds, predictions and hypotheses from revealed salts",
+  "P_publication": "published record and snapshot on three domains and the HF Space"
+ }
+}

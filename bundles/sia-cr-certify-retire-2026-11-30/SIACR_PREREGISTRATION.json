@@ -1,0 +1,84 @@
+{
+ "created_at": "2026-11-30T15:10:39Z",
+ "decidability": {
+  "contrast": "retire - adapt true discoveries",
+  "n_per_salt": 640,
+  "paired_unit": "one world in a sparse cell",
+  "pilot": {
+   "ci95": [
+    0.1694010488561847,
+    0.3305989511438153
+   ],
+   "mde80": 0.11520865308763108,
+   "mean": 0.25,
+   "n": 240,
+   "n_for_80pct": 142,
+   "outcome": "CONFIRMED",
+   "sd": 0.6370696512829457,
+   "sesoi": 0.15
+  },
+  "rule": "CONFIRMED / INFORMATIVE_NULL / UNDERPOWERED / NEGATIVE / SIGNIFICANT_BELOW_SESOI",
+  "sesoi": 0.15
+ },
+ "design": {
+  "K": 40,
+  "budgets": [
+   1200,
+   2400,
+   4800,
+   9600
+  ],
+  "deltas": [
+   0.15,
+   0.2
+  ],
+  "incumbent": "SIA-5 adapt (OMEGA-000001025), imported unchanged from cain/sia5/run.py",
+  "keep_guard": 8,
+  "min_n": 8,
+  "policies": [
+   "halving",
+   "adapt (incumbent)",
+   "retire (primary)",
+   "retire_noaccept (attribution)",
+   "oracle"
+  ],
+  "reference_panel": 4,
+  "regimes": "identical to SIA-5: 8 sparse, 4 all-null, 1 dense, 2 no-shock",
+  "reps": 4,
+  "sesoi": 0.1,
+  "worlds": 80,
+  "z_accept": 3.0,
+  "z_drop": 1.645
+ },
+ "disclosure": {
+  "pilot": "an unsealed pilot on labels pilotcr-alpha/pilotcr-beta (30 worlds) was run before this preregistration; z_drop, z_accept, min_n, reps and the H thresholds were fixed after it; the sealed run uses two fresh committed random salts",
+  "pilot_headline": {
+   "adapt": 1.6875,
+   "halving": 1.4166666666666667,
+   "retire": 1.9375,
+   "retire_noaccept": 1.9083333333333334
+  },
+  "pilot_verdict": "CERTIFY_AND_RETIRE_PARTIAL"
+ },
+ "engine_files": {
+  "cain/sia5/run.py": "1dce9df86f54349b25daeb00ad5d79e43ddf5e3066de3289832c4d48215c68aa",
+  "cain/sia_cr/run.py": "df3bc694038c19303bd54c12bfed5f8fdcf5d7274e1faf37fe5bd5ffc727d9c0"
+ },
+ "hypotheses": {
+  "H1": "retire >= adapt - 0.05 in every sparse cell, strictly greater in >= 5 of 8",
+  "H2": "avg over sparse cells retire - adapt >= 0.15",
+  "H3": "retire mean false <= 0.10 on all-null worlds at every budget",
+  "H4": "retire precision >= 0.90 in every sparse cell",
+  "H5": "0.15 effect reaches >= 2/3 at a budget <= 4,800",
+  "H6": "dense and no-shock: retire >= adapt - 0.30",
+  "H7": "no policy exceeds its budget",
+  "H8": "H2, H3, H4 repeat on salt 2"
+ },
+ "prereg_sha256": "b704f1f5c280754b785ee8435cc0892530bea7d392609370229b39e678dc6610",
+ "question": "SIA-5 halved the cost of a 0.20 sparse discovery but still spreads its final budget evenly over 8 rank survivors. Does retiring candidates whose bound settles them, and concentrating repeated blocks on the ambiguous set, find more true improvements at the same budget without more false ones - and does the 0.15 frontier move below 9,600?",
+ "salt_commitment": "5f81823f424688ac02e9ec7d7f29df612d85e9c0f2867b3e7938390f8ad09cdd",
+ "schema": "cain42.siacr.preregistration.v1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "SIA-CR",
+ "title": "Certify-and-retire: concentrating the discovery budget on ambiguous candidates"
+}

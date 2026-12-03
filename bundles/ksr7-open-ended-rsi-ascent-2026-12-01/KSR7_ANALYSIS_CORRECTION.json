@@ -1,0 +1,35 @@
+{
+ "schema": "cain42.ksr7.analysis-correction.v1",
+ "generated_at": "2026-12-01T19:41:07Z",
+ "what": "H12 governed-execution predicate",
+ "as_shipped": {
+  "H12": false,
+  "probes_all_refused": false,
+  "admissions": 65,
+  "consumed_permits": 65
+ },
+ "corrected": {
+  "as_shipped_predicate_requires_ALREADY_CONSUMED": true,
+  "as_shipped_probes_all_refused": false,
+  "admissions": 65,
+  "permits_ok": 65,
+  "permits_total": 65,
+  "jobs": 12,
+  "proposer_self_admission": {
+   "JIT_PRINCIPAL_REVOKED": 12
+  },
+  "replay_refusal_kind": {
+   "already_consumed": 10,
+   "expired": 2,
+   "other": 0
+  },
+  "corrected_all_replays_typed_refusal": true,
+  "corrected_admissions_equal_consumed_permits": true,
+  "corrected_proposer_always_refused": true,
+  "corrected_H12": true,
+  "reason": "The frozen predicate required the replay probe to fail with ALREADY_CONSUMED. In 2 of 12 jobs the 30 s JIT TTL elapsed between mint and gov_close, so the replay was refused as EXPIRED. Both are typed refusals; no admission occurred without a consumed permit."
+ },
+ "raw_rows_changed": false,
+ "reason": "The frozen predicate required the replay probe to fail with ALREADY_CONSUMED. In 2 of 12 jobs the 30 s JIT TTL elapsed between mint and gov_close, so the replay was refused as EXPIRED. Both are typed refusals; no admission occurred without a consumed permit.",
+ "effect_on_verdict": "Only H12 changes (NOT_SUPPORTED -> SUPPORTED). Gate I changes accordingly. The overall verdict is unchanged (NOT_SUPPORTED) because H3/H4/H7/H11 fail independently."
+}

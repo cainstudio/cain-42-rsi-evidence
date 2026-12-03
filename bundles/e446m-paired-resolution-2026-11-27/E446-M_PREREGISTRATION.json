@@ -1,0 +1,45 @@
+{
+ "schema": "cain42.e446m.preregistration.v1",
+ "evolution": "E446-M",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T20:11:17Z",
+ "title": "Paired selection raises the resolution of the evidence",
+ "question": "E445-M found the bottleneck is evidence resolution, not the observable. Does a paired comparison of the portfolio members, on the same selection worlds, choose a leader with higher held-out accuracy than a point estimate, and does more selection data help?",
+ "source": {
+  "evolution": "E424-M",
+  "report_sha256": "8f5a9587558f2eff45c2a9848e50089b5162257767ea008dbfbd977796b88502",
+  "seal": "OMEGA-000000594",
+  "note": "the sealed E424-M portfolio rows are reused; the agent campaign is not re-run"
+ },
+ "design": {
+  "selection_worlds": [
+   8,
+   12,
+   16
+  ],
+  "draws": 300,
+  "point": "highest accuracy on the selection worlds",
+  "paired": "start at member 0; replace only if a challenger wins by wins >= losses + 2, left to right",
+  "endpoint": "the chosen member's accuracy on the held-out worlds",
+  "n23": "leave-one-out, 24 folds",
+  "oracle": "best member on the same selection worlds, held-out evaluation"
+ },
+ "hypotheses": {
+  "H1": "point n16 >= point n8 + 0.05",
+  "H2": "paired n12 >= point n12 + 0.05",
+  "H3": "paired n12 >= 0.80",
+  "H4": "paired n8 >= point n8 + 0.10",
+  "H5": "H1-H4 repeat",
+  "H6": "external review BLOCKED"
+ },
+ "salt_commitment_sha256": {
+  "primary": "d460c53bd699565da5da252174c6829199a9435526438506b70e4e9d59a81187",
+  "replication": "5ee229ef0a22f97f4509fa3a453e0115b26b4dcdca748cb54afbf3dc8f96d58a"
+ },
+ "limits": [
+  "Reuses sealed E424-M rows; the agent campaign is not re-run.",
+  "Constructed six-regime DNF worlds; 24 held-out worlds per salt; 5 members.",
+  "The paired rule and margin are pre-specified; the member order is fixed.",
+  "One host; 0 model calls; no external reviewer; no AGI or general-RSI claim."
+ ]
+}

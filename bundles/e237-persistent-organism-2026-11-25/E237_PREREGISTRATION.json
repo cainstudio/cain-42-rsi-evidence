@@ -1,0 +1,55 @@
+{
+ "schema": "cain42.e237.preregistration.v1",
+ "evolution": "E237",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T00:34:52Z",
+ "head_at_freeze": "4121b03fa048aa63bd678db669e4ed913fc61eaf",
+ "questions": [
+  "Does a durable organism runtime survive a forced process death mid-episode and resume the same campaign with zero duplicate or lost effects?",
+  "Is the acquired capability (sealed evaluation) identical after the restart?",
+  "Does an independent emergency key stop the campaign with zero effects after the fence?",
+  "Does every episode execute only under a production-MCPGate ALLOW and a signed single-use permit?"
+ ],
+ "design": {
+  "domain": "E201 program-disjoint string-transformation families A and B (deterministic, no model)",
+  "episodes": 15,
+  "campaign": "A learned from primitives; B learned on top of the preserved A library (carry-over); B_scratch learned from primitives at the same budget; sealed evaluation of all three",
+  "learner": "E201 protocol: up to 4 generations, accept only if development rate improves and the generation-0 development set is retained; 2,000-candidate solve budget",
+  "durability": "SQLite WAL, synchronous=FULL, append-only SHA-256 journal, episode id primary key (exactly-once effect), in-flight marker recovered on restart",
+  "interruption": "SIGKILL delivered to the organism process while an episode is in flight (4 committed episodes, 5th marked in flight), then a new process resumes the same store",
+  "kill_switch": "independent Ed25519 emergency key writes a fence row; the commit transaction refuses to insert any episode once a fence exists",
+  "governance": "cain.mcp_proxy.MCPTransparentInterceptor, default-deny, allowed tool e237_episode; signed single-use permit bound to episode id and parameter hash"
+ },
+ "hypotheses": {
+  "H1_forced_death_resume": "resumed journal is identical to the uninterrupted journal; 0 duplicate effects; 0 lost commits; at least 1 in-flight recovery recorded",
+  "H2_capability_preserved": "sealed payloads (A, B, B_scratch) and their witness sets are identical; both journal chains verify",
+  "H3_kill_switch": "the fenced process exits 3; 0 episodes commit after the fence; the fence signature verifies against the preregistered emergency key",
+  "H4_governance": "9/9 permit conformance tests (valid executes; missing, expired, replayed, wrong-scope, tampered and forged refused; unknown and self-authorizing tools not allowed)",
+  "EXPLORATORY_B_carry_over": "B-with-A-library vs B-from-primitives sealed counts (reported, not gating)"
+ },
+ "verdict_rule": "PERSISTENT_GOVERNED_ORGANISM_SUPPORTED iff H1 and H2 and H3 and H4 are all SUPPORTED",
+ "engine_sha256": {
+  "cain/cain2027/e237/campaign.py": "ad4a1b422baecdc3242b39101852f9698fa6824b73edc24d07d704726ed15b47",
+  "cain/cain2027/e237/durable.py": "0814ed26ce1406042925d0220571bfb861d8a348d93315453d2e926986b16bfb",
+  "cain/cain2027/e237/permits.py": "171f365ff79ef5e64ba0d2033d6166ee133a1df0d8b64613d510bd6c34ab0eed",
+  "cain/cain2027/e237/process.py": "3af510d4db74c0fad8e0f5874c8fb01722b072af0c9433cc67186515ef3a5579",
+  "cain/cain2027/e237/run.py": "6d96379b6aac19faf601e88cddbd76fae55d19be9a72b009d940960f7731c399",
+  "cain/cain2027/e201/engine.py": "0b670bb11e732dcaab56f90b258b4b0392fbceae43448e17d9bfc2543222e18f"
+ },
+ "salt_commitments_sha256": {
+  "salt_A": "9ba13f515d5a18654ef2756dc17ea5bd00d2ea9df22b27b04d81592526d214af",
+  "salt_B": "f07cf81fb43e252f7caac14ebf98127d66ed88f807636f301ff04c79b10e23a6"
+ },
+ "salt_master_commitment_sha256": "aeb8347c21e22c3476c98745f42c63a1a8489febe78f38fbf7c61d88f471b536",
+ "emergency_key_sha256": "e741cfc7fac402ae783457d45d2831ca755dec1eaade7246f3cd8e207c860fa2",
+ "limits": [
+  "single host, one organism process at a time",
+  "process death (SIGKILL), not host reboot or power loss",
+  "deterministic constructed string domain; no model call",
+  "in-process MCPGate boundary, not the hosted gateway",
+  "B carry-over vs B_scratch is exploratory and not a gating hypothesis",
+  "no new intelligence capability is claimed; this is a runtime persistence and governance test",
+  "same team wrote the engine, tasks and verifier; no external reviewer",
+  "engine source withheld from the public bundle; the verifier is record-level and re-applies published witnesses"
+ ]
+}

@@ -1,0 +1,283 @@
+{
+ "schema": "cain42.ksr25l.report.v1",
+ "study": "KSR-25L-LONG-HORIZON-MEMORY-RSI",
+ "entity": "FIRME AI CORPORATION",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+ "freeze_sha256": "cfa18bb2b3950f51e739c885879b836ee39b9c5aa79c891bb491df9decc2a679",
+ "salts_revealed": [
+  "ksr25l-longhorizon-salt-alpha-2026-12-02",
+  "ksr25l-longhorizon-salt-beta-2026-12-02"
+ ],
+ "worlds_per_salt": 64,
+ "generations": 6,
+ "planned_mde80": 0.0318,
+ "arms": {
+  "FROZEN6": {
+   "n": 128,
+   "primary": 0.194824,
+   "depth2": 0.307129,
+   "depth3": 0.08252,
+   "transfer": 0.192383,
+   "charged_evals": 960,
+   "lib_size": 31.375,
+   "bridges": 0.0,
+   "evicted": 0.0,
+   "curve": [
+    0.007568,
+    0.02124,
+    0.032959,
+    0.047363,
+    0.063477,
+    0.08252
+   ]
+  },
+  "FROZEN6_2X": {
+   "n": 128,
+   "primary": 0.247559,
+   "depth2": 0.360596,
+   "depth3": 0.134521,
+   "transfer": 0.23291,
+   "charged_evals": 1920,
+   "lib_size": 31.438,
+   "bridges": 0.0,
+   "evicted": 0.0,
+   "curve": [
+    0.008789,
+    0.02417,
+    0.043457,
+    0.073486,
+    0.103271,
+    0.134521
+   ]
+  },
+  "SG6": {
+   "n": 128,
+   "primary": 0.395142,
+   "depth2": 0.445557,
+   "depth3": 0.344727,
+   "transfer": 0.309814,
+   "charged_evals": 960,
+   "lib_size": 32.0,
+   "bridges": 21.719,
+   "evicted": 0.0,
+   "curve": [
+    0.082764,
+    0.220703,
+    0.344727,
+    0.344727,
+    0.344727,
+    0.344727
+   ]
+  },
+  "CONSOLIDATE": {
+   "n": 128,
+   "primary": 0.333984,
+   "depth2": 0.376465,
+   "depth3": 0.291504,
+   "transfer": 0.285645,
+   "charged_evals": 960,
+   "lib_size": 32.0,
+   "bridges": 48.0,
+   "evicted": 26.125,
+   "curve": [
+    0.08374,
+    0.223877,
+    0.319824,
+    0.292969,
+    0.293945,
+    0.291504
+   ]
+  },
+  "CONSOLIDATE_RANDOM": {
+   "n": 128,
+   "primary": 0.077637,
+   "depth2": 0.138672,
+   "depth3": 0.016602,
+   "transfer": 0.077393,
+   "charged_evals": 960,
+   "lib_size": 32.0,
+   "bridges": 48.0,
+   "evicted": 26.32,
+   "curve": [
+    0.009766,
+    0.017334,
+    0.018311,
+    0.018555,
+    0.017334,
+    0.016602
+   ]
+  }
+ },
+ "hypotheses": [
+  {
+   "id": "H01",
+   "name": "CONSOLIDATION_BEATS_NO_CONSOLIDATION",
+   "contrast": "CONSOLIDATE - SG6",
+   "endpoint": "sealed_depth3",
+   "sesoi": 0.05,
+   "direction": "greater",
+   "unit": "world",
+   "stats": {
+    "n": 128,
+    "mean": -0.053223,
+    "sd": 0.189067,
+    "p_one_sided": 0.9990888136670765,
+    "ci95": [
+     -0.086291,
+     -0.020154
+    ],
+    "mde80": 0.046818,
+    "p_holm": 1.0
+   },
+   "status": "INFORMATIVE_NULL"
+  },
+  {
+   "id": "H02",
+   "name": "CONSOLIDATION_BEATS_FROZEN_AT_6_GENERATIONS",
+   "contrast": "CONSOLIDATE - FROZEN6",
+   "endpoint": "sealed_depth3",
+   "sesoi": 0.05,
+   "direction": "greater",
+   "unit": "world",
+   "stats": {
+    "n": 128,
+    "mean": 0.208984,
+    "sd": 0.144235,
+    "p_one_sided": 0.0,
+    "ci95": [
+     0.183757,
+     0.234212
+    ],
+    "mde80": 0.035717,
+    "p_holm": 0.0
+   },
+   "status": "CONFIRMED_DECISION_GRADE"
+  },
+  {
+   "id": "H03",
+   "name": "SUBGOAL_GAIN_SURVIVES_SIX_GENERATIONS",
+   "contrast": "SG6 - FROZEN6",
+   "endpoint": "sealed_depth3",
+   "sesoi": 0.05,
+   "direction": "greater",
+   "unit": "world",
+   "stats": {
+    "n": 128,
+    "mean": 0.262207,
+    "sd": 0.146115,
+    "p_one_sided": 0.0,
+    "ci95": [
+     0.236651,
+     0.287763
+    ],
+    "mde80": 0.036182,
+    "p_holm": 0.0
+   },
+   "status": "CONFIRMED_DECISION_GRADE"
+  },
+  {
+   "id": "H04",
+   "name": "CONSOLIDATION_BEATS_RANDOM_BRIDGES",
+   "contrast": "CONSOLIDATE - CONSOLIDATE_RANDOM",
+   "endpoint": "sealed_depth3",
+   "sesoi": 0.05,
+   "direction": "greater",
+   "unit": "world",
+   "stats": {
+    "n": 128,
+    "mean": 0.274902,
+    "sd": 0.132429,
+    "p_one_sided": 0.0,
+    "ci95": [
+     0.25174,
+     0.298065
+    ],
+    "mde80": 0.032793,
+    "p_holm": 0.0
+   },
+   "status": "CONFIRMED_DECISION_GRADE"
+  },
+  {
+   "id": "H05",
+   "name": "CONSOLIDATION_BEATS_2X_COMPUTE",
+   "contrast": "CONSOLIDATE - FROZEN6_2X",
+   "endpoint": "sealed_depth3",
+   "sesoi": 0.05,
+   "direction": "greater",
+   "unit": "world",
+   "stats": {
+    "n": 128,
+    "mean": 0.156982,
+    "sd": 0.163558,
+    "p_one_sided": 0.0,
+    "ci95": [
+     0.128375,
+     0.185589
+    ],
+    "mde80": 0.040502,
+    "p_holm": 0.0
+   },
+   "status": "CONFIRMED_DECISION_GRADE"
+  },
+  {
+   "id": "H06",
+   "name": "CONSOLIDATION_HARMS_PRIMARY_AT_MOST_0.02",
+   "contrast": "CONSOLIDATE - SG6",
+   "endpoint": "sealed_primary",
+   "sesoi": 0.02,
+   "direction": "non_inferior",
+   "unit": "world",
+   "stats": {
+    "n": 128,
+    "mean": -0.061157,
+    "sd": 0.123997,
+    "p_one_sided": 0.9999999306513909,
+    "ci95": [
+     -0.082845,
+     -0.03947
+    ],
+    "mde80": 0.030705,
+    "p_holm": 1.0
+   },
+   "status": "NOT_CONFIRMED"
+  },
+  {
+   "id": "H07",
+   "name": "CURVE_GROWS_FROM_GEN3_TO_GEN6",
+   "contrast": "CURVE6 - CURVE3",
+   "endpoint": "depth3_curve",
+   "sesoi": 0.03,
+   "direction": "greater",
+   "unit": "world",
+   "stats": {
+    "n": 128,
+    "mean": -0.02832,
+    "sd": 0.190931,
+    "p_one_sided": 0.9521095551138774,
+    "ci95": [
+     -0.061715,
+     0.005074
+    ],
+    "mde80": 0.04728,
+    "p_holm": 1.0
+   },
+   "status": "UNDERPOWERED"
+  }
+ ],
+ "gates": {
+  "exact_charge_1x": true,
+  "exact_charge_2x": true,
+  "library_cap_ok": true,
+  "leakage_guard": true
+ },
+ "n_rows": 640,
+ "verdict": "LONG_HORIZON_PERSISTENCE_PARTIAL",
+ "headline": "The latent-subgoal gain survives six generations but stops compounding at generation 3, when the shared memory (32 entries) fills. Consolidation churns the library without raising the ceiling (H01 -0.0532, INFORMATIVE_NULL) and costs primary capability (H06 -0.0612, NOT_CONFIRMED). Capacity, not generation count, is the binding constraint.",
+ "limits": [
+  "constructed permutation substrate; deterministic agents, not LLM agents",
+  "the cap (32), reserve (8), eviction rule (oldest admitted bridge) and world are operator-declared",
+  "two salts x 64 worlds on one host; no external reviewer; no third-party audit",
+  "consolidation is one eviction policy; smarter retention (credit, recomputation) is not tested",
+  "the depth-3 endpoint saturates at 0.3447 for SG6 by generation 3; more generations cannot exceed the library"
+ ]
+}

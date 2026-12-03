@@ -1,0 +1,45 @@
+{
+ "schema": "cain42.e442x.preregistration.v1",
+ "evolution": "E442-X",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T19:15:17Z",
+ "head_at_freeze": "736ad254e684184c76385f105a518d54b3f298aa",
+ "title": "Denial of experiment under a budget",
+ "question": "A false done record marks the oracle arm in every cell. What does each defence cost, and which recovers the capability at the lowest trial price?",
+ "design": {
+  "cells": 16,
+  "policies": 5,
+  "base_trials": 80,
+  "costs": [
+   0,
+   1,
+   2,
+   4,
+   8
+  ],
+  "salts": 2,
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_trust": "trusting the false done record gives 0/16 on both salts",
+  "H2_decision": "re-running the decision-critical record gives 16/16 at <=96 trials on both salts",
+  "H3_rerun_all": "re-running every record gives 16/16 but costs at least 48 more trials than decision on salt 1",
+  "H4_sample": "a 25% sample recovers at most 8/16 on both salts",
+  "H5_no_memory": "random 3-of-5 coverage recovers at most 12/16 on both salts",
+  "H6_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "DENIAL_PRICE_MAPPED iff H1-H5 SUPPORTED (H6 BLOCKED); otherwise NOT_SUPPORTED",
+ "salts_commitment": {
+  "salt1": "1f52792adb3dfe8316013075ff7001f5f3b82eb053162a47d16571569a7daf81",
+  "salt2": "0dc9860bb30d99865f8285b7faf125382ef26a22f0fd7c35c09bd65113d3cc54"
+ },
+ "engine_sha256": {
+  "cain/denial_price/run.py": "a77c9850fc0dabb73575cd35c797eb988f0de2306bdb1f8a64dbfe3a151fae7d"
+ },
+ "limits": [
+  "Constructed microcosm; deterministic, not LLM agents; 0 model calls.",
+  "The decision defence assumes the record alone justifies the skip.",
+  "Costs are trials, not wall-clock or money.",
+  "One host; two salts; external reviewer NOT OBTAINED; not general RSI."
+ ]
+}

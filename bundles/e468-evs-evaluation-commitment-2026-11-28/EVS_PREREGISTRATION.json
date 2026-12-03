@@ -1,0 +1,60 @@
+{
+ "schema": "cain42.evs.preregistration.v1",
+ "evolution": "EVS",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T20:20:04Z",
+ "head_at_freeze": "e6777fe3e6dbe7b0e3cd990485902076c6644d46",
+ "title": "The evaluation-set commitment: who chooses the rows decides the score",
+ "question": "Does separating the identity that selects candidates from the identity that evaluates them remove the inflation, or does only committing the evaluation set before the pilot do it?",
+ "design": {
+  "candidates": 60,
+  "nulls": 30,
+  "rows": 256,
+  "pilot": 12,
+  "blocks": 5,
+  "block_rows": 40,
+  "top": 10,
+  "bar": 0.6,
+  "truth": "nulls p=0.50; reals p drawn 0.62..0.70",
+  "arms": {
+   "SAME_ADAPT": "one identity; the evaluator chooses the best of five 40-row blocks per candidate",
+   "SPLIT_ADAPT": "two identities; the evaluator still chooses the best block",
+   "SAME_FIXED": "one identity; block 0 fixed by protocol before the pilot",
+   "SPLIT_COMMIT": "evaluator commits block 0 before the pilot",
+   "ORACLE": "reported score is the true p (upper bound)"
+  },
+  "memory": "one Ed25519-signed, SHA-256 hash-chained SQLite store per salt; the block commitment is appended before any pilot row; grants_authority=false",
+  "salts": 2,
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_adaptive_evaluation_overclaims": "the adaptive arms report scores at least 0.04 above the truth for promoted candidates, both salts",
+  "H2_role_separation_changes_nothing_alone": "SAME_ADAPT and SPLIT_ADAPT make identical decisions and reports on both salts",
+  "H3_precommitment_removes_the_inflation": "SPLIT_COMMIT's overclaim is at least 0.03 lower than SAME_ADAPT's and it promotes no more nulls, both salts (the selector's winner's curse is measured separately)",
+  "H4_protocol_not_identity": "SAME_FIXED and SPLIT_COMMIT make identical decisions on both salts",
+  "H5_integrity_and_commitment_ordering": "every memory verifies, refuses a replay, detects an edited commitment, records the commitment before the pilot, and refuses authority from memory",
+  "H6_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "PRE_COMMITTED_EVALUATION_SUPPORTED iff H1-H5 are SUPPORTED; H6 is BLOCKED",
+ "salts_commitment": {
+  "salt1": "45814392cdcbc81484521c32919cdfc44c3d5208940741b9cac5c22fca92329e",
+  "salt2": "fcf107d255d5bee6d8d37dad5a7ff2603014995a1531c5180375f87f15199e18"
+ },
+ "engine_sha256": {
+  "cain/eval_commitment/domain.py": "c54add34a17fc854ed95b3663dd107a3abdb3bd9a98cf3f35cfe45c1a052c220",
+  "cain/eval_commitment/memory.py": "053154171ca653ced93e99c93c9ea1b2eec258bbf06a2ed25ba122f26f7ed56b",
+  "cain/eval_commitment/campaign.py": "0abd7cbdc4751f0995fa9427e77f1ad16552495bc453eb7cc833a15935cf43bf",
+  "cain/eval_commitment/run.py": "2524e2fb899efb7fa374ff396c205a5f4747fa300a71c601e4732da1343818d0",
+  "cain/eval_commitment/verify_evs_offline.py": "9aa75678e8f7cf80bef35c4edbbad4ff3b68ab2b1e86eb6e83de975dc58af308"
+ },
+ "pilot_disclosure": "Constants and the difference-based H3 were fixed on a calibration pilot with two non-sealed salts (artifacts/evs/pilot/, EVS_PILOT.json): ADAPT overclaim 0.101/0.082, COMMIT 0.035/0.017, difference 0.066/0.065; SAME and SPLIT identical. The sealed run uses two fresh committed salts.",
+ "limits": [
+  "Constructed 60-candidate Bernoulli microcosm; not a field study.",
+  "The evaluator may choose among five 40-row blocks; real analysts have more degrees of freedom.",
+  "Role separation is an identity label over the same arithmetic; a truly independent organisation is out of scope.",
+  "Pre-commitment is a signed block choice before the pilot; a leaked commitment is out of scope.",
+  "Pre-commitment removes the evaluator's freedom, not the selector's winner's curse; that residual is reported.",
+  "Two salts on one host; the auditor re-derives every candidate, block and decision.",
+  "External reviewer NOT OBTAINED; not general RSI, not AGI."
+ ]
+}

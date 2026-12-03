@@ -1,0 +1,44 @@
+{
+ "schema": "cain42.e253.preregistration.v1",
+ "evolution": "E253",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T11:21:30Z",
+ "head_at_freeze": "36412ad84262e314d441f0c79d9c9e8b531d2f48",
+ "question": "Does nested validation plus cross-validated feature-pair selection beat static max-MI on DNF rule learning under feature costs, with checkpoint/resume hardening?",
+ "design": {
+  "env": "DNF, 6 binary features, 240 train/120 test, costs 0.5-1.5; choose 2; objective accuracy - 0.08*cost",
+  "train_worlds": 16,
+  "val_worlds": 16,
+  "sealed_worlds": 24,
+  "candidates": "48 per generation: max, sequential, cost/hybrid, train-exhaustive, cv (2/3/5/10 folds x lambda)",
+  "selection": "promotion on independent dev-val only; train-selected control is reported",
+  "checkpoint": "gen0..gen3 candidates/scores/chain before the next generation; resume reconstructs gen2 from gen1",
+  "controls": "G0 max-MI, compute-matched 48 on val, random, train-selected",
+  "model": "none for the synthesis (0 API)"
+ },
+ "hypotheses": {
+  "H1_cv_gt_G0": "final beats G0 sealed",
+  "H2_gt_compute": "final beats compute-matched 48",
+  "H3_gt_random": "final beats random",
+  "H4_hardening": "checkpoint chain and resume verify",
+  "H5_val_gt_train": "val-selected beats train-selected on sealed"
+ },
+ "verdict_rule": "CV_SELECTION_SUPPORTED iff H1-H4 supported (H5 reported)",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "reason": "no external reviewer engaged"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e253/env.py": "47716f075f79d85c893f8a521fb5495bbc0419389de197cb6ec85ea454093458",
+  "cain/cain2027/e253/policies.py": "70cd53a1ef5b637dab1efaee900a57426ec887f2be4041dc57ec7ce05af8012a",
+  "cain/cain2027/e253/run.py": "a7436ce031ad1cfe8d3f754aca29774e3401f299e4ce5448a7b197446580341f",
+  "cain/cain2027/e253/prereg.py": "9366c02fd5dd840b9d9983ef785a2a1d0722c8b7435fabebd14f540729a0fd1a"
+ },
+ "salt_commitment_sha256": "594031b8f7bc9a57b9ceaa8777a4eba150c9a4b248611795ca4a4c356b7c5a20",
+ "limits": [
+  "constructed DNF task; 16 train + 16 val + 24 sealed worlds",
+  "non-LLM DSL; 0 API calls",
+  "external reviewer NOT OBTAINED",
+  "same team; no third-party audit"
+ ]
+}

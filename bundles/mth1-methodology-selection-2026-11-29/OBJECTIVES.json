@@ -1,0 +1,265 @@
+{
+ "schema": "cain42.iocp.objectives.v1",
+ "ranking_policy": {
+  "name": "iocp-rank-v1",
+  "weights": {
+   "impact": 0.35,
+   "information": 0.25,
+   "transfer": 0.15,
+   "cost_ease": 0.15,
+   "risk_ease": 0.1
+  },
+  "rule": "score = 0.35*impact + 0.25*information + 0.15*transfer + 0.15*cost_ease + 0.10*risk_ease; ties by id",
+  "known_bias": "The policy under-weights work the organism cannot do alone (external review), because impact is weighted above cost and risk; O6 is therefore flagged `blocked_on_external` instead of being silently buried."
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "title": "Break the one-step meta plateau without hand-written ladders",
+   "evidence": {
+    "KPI5": {
+     "step1": "SUPPORTED",
+     "step2": "NOT_SUPPORTED",
+     "iop2_third_order": "NOT_SUPPORTED"
+    },
+    "META_H4": "NOT_SUPPORTED",
+    "IOP2_H7": "NOT_SUPPORTED"
+   },
+   "hypothesis": "The plateau is a property of the operator-authored candidate library, not of recursive improvement; an open candidate source will produce a second replicated meta-step.",
+   "baseline": "SUPPORTED on step 1, NOT_SUPPORTED on step 2 (consecutive replicated meta-steps = 1)",
+   "intervention": "Replace the fixed ladder with typed enumeration whose productions are selected by the lineage's own measured tables (GENESIS-1 G-ENUM), at equal fits.",
+   "prediction": "A second consecutive meta-step improves the research process on held-out tasks on >=2 of 3 lineages and both salts.",
+   "independent_evaluation": "Sealed families opened once per generation; a separate OS process reproduces each verdict vector; comparisons at equal fit budget.",
+   "falsifier": "G-ENUM still plateaus at one step: then the plateau is not the ladder and the next target is the selection signal.",
+   "resource_estimate": {
+    "fits": "equal per arm per generation",
+    "wall_clock": "hours",
+    "money_usd": 0,
+    "model_calls": 0
+   },
+   "failure_condition": "No second step on either salt, or a step that only raises the internal score without a held-out gain.",
+   "reproducibility": "Preregistration + committed salts + exported rows + standalone verifier.",
+   "impact": 0.9,
+   "information": 0.85,
+   "transfer": 0.6,
+   "cost": 3,
+   "risk": 3,
+   "score": 0.7425,
+   "score_inputs": {
+    "weights": {
+     "impact": 0.35,
+     "information": 0.25,
+     "transfer": 0.15,
+     "cost_ease": 0.15,
+     "risk_ease": 0.1
+    },
+    "cost_ease": 0.5,
+    "risk_ease": 0.5
+   }
+  },
+  {
+   "id": "O2",
+   "title": "Replace constructed worlds with real, labelled work on two domains",
+   "evidence": {
+    "KPI3": 1.0,
+    "atlas": 0.012048,
+    "state_bottleneck": "most capability evidence is constructed"
+   },
+   "hypothesis": "Capability gains measured on constructed families understate or overstate real-work behaviour; the gap is measurable on at least one real labelled corpus per domain.",
+   "baseline": "3 operational activations across sealed capabilities; real workloads are few and single-host.",
+   "intervention": "Run the ORG-1/ACX/UNITS capability stack on two real labelled corpora with a licensed or public label source, at the same scoring rule.",
+   "prediction": "Real-work accuracy differs from the constructed estimate by more than the constructed 95% interval on at least one domain.",
+   "independent_evaluation": "Held-out rows never used for capability selection; labels from the corpus, not from the organism.",
+   "falsifier": "Real-work accuracy falls inside the constructed interval on both domains: then the constructed estimate transfers.",
+   "resource_estimate": {
+    "rows": "<= 10k per domain",
+    "wall_clock": "hours",
+    "money_usd": 0,
+    "model_calls": 0
+   },
+   "failure_condition": "No public labelled corpus is available without new authorization.",
+   "reproducibility": "Corpus SHA-256 + row export + evaluator script.",
+   "impact": 0.8,
+   "information": 0.7,
+   "transfer": 0.9,
+   "cost": 3,
+   "risk": 2,
+   "score": 0.74,
+   "score_inputs": {
+    "weights": {
+     "impact": 0.35,
+     "information": 0.25,
+     "transfer": 0.15,
+     "cost_ease": 0.15,
+     "risk_ease": 0.1
+    },
+    "cost_ease": 0.5,
+    "risk_ease": 0.75
+   }
+  },
+  {
+   "id": "O3",
+   "title": "Raise operational activation coverage of verified capabilities",
+   "evidence": {
+    "operational": 3,
+    "verified_bounded": 249,
+    "fraction": 0.012048
+   },
+   "hypothesis": "Most verified capabilities are never activated because there is no adapter contract; a registry + adapter layer raises coverage without new science.",
+   "baseline": "3 of 249 verified-bounded studies are activated (0.012048).",
+   "intervention": "Add adapter contracts for the top-10 verified capabilities with deterministic, offline-scoreable outputs.",
+   "prediction": "Activation coverage >= 5% with exact parity on every dispatched task and zero refused-path effects.",
+   "independent_evaluation": "Parity against the offline reference on held-out tasks; refusal classes each produce zero executions.",
+   "falsifier": "Parity fails on any adapter: then the capability does not survive its operational wrapper.",
+   "resource_estimate": {
+    "adapters": 10,
+    "wall_clock": "days",
+    "money_usd": 0,
+    "model_calls": 0
+   },
+   "failure_condition": "A capability has no deterministic output to score.",
+   "reproducibility": "Adapter SHA-256 + parity rows + journal chain.",
+   "impact": 0.7,
+   "information": 0.6,
+   "transfer": 0.8,
+   "cost": 2,
+   "risk": 1,
+   "score": 0.7275,
+   "score_inputs": {
+    "weights": {
+     "impact": 0.35,
+     "information": 0.25,
+     "transfer": 0.15,
+     "cost_ease": 0.15,
+     "risk_ease": 0.1
+    },
+    "cost_ease": 0.75,
+    "risk_ease": 1.0
+   }
+  },
+  {
+   "id": "O4",
+   "title": "Evaluator independence when the audit panel itself colludes",
+   "evidence": {
+    "CEV": "2-of-3 fails with two colluders",
+    "E363": "audit quorum is the real dependency"
+   },
+   "hypothesis": "A 5-of-7 evaluator quorum over independent processes tolerates two colluders at a measurable latency and label cost.",
+   "baseline": "2-of-3 evaluator panel: 0% false accepts with one liar, 100% with two (CEV, seal 845).",
+   "intervention": "Extend the evaluator panel to 7 real OS processes and vary the colluder count 0..3 at a fixed task budget.",
+   "prediction": "5-of-7 tolerance = 2 colluders and a live path at 0-2; cost per decision rises by the extra read.",
+   "independent_evaluation": "Task outcomes from the sealed corpus; colluders chosen by committed salt.",
+   "falsifier": "5-of-7 fails at 2 colluders: then only a non-label channel can arbitrate.",
+   "resource_estimate": {
+    "processes": 7,
+    "wall_clock": "hours",
+    "money_usd": 0,
+    "model_calls": 0
+   },
+   "failure_condition": "The panel cannot be made independent on one host.",
+   "reproducibility": "Committed colluder sets + per-process PID log + chain.",
+   "impact": 0.75,
+   "information": 0.7,
+   "transfer": 0.5,
+   "cost": 2,
+   "risk": 2,
+   "score": 0.7,
+   "score_inputs": {
+    "weights": {
+     "impact": 0.35,
+     "information": 0.25,
+     "transfer": 0.15,
+     "cost_ease": 0.15,
+     "risk_ease": 0.1
+    },
+    "cost_ease": 0.75,
+    "risk_ease": 0.75
+   }
+  },
+  {
+   "id": "O5",
+   "title": "Reduce the resource cost of one verified improvement",
+   "evidence": {
+    "KPI1": 0.23055555,
+    "KPI2": 0.33333333
+   },
+   "hypothesis": "A cost-aware stopping rule produces the same verified gain with fewer fits per improvement.",
+   "baseline": "KPI1 gain 0.23055555 at the META-1 fit budget; KPI2 0.33333333 capability per generation.",
+   "intervention": "Sequential halving over the declared candidate set at the same total budget, compared with uniform allocation.",
+   "prediction": "Equal sealed capability at <=70% of the fits, or strictly more capability at equal fits.",
+   "independent_evaluation": "Same sealed tasks and seeds for both arms; per-world paired comparison.",
+   "falsifier": "The saving disappears on the replication salt: then it is a schedule artefact.",
+   "resource_estimate": {
+    "fits": "equal total per arm",
+    "wall_clock": "hours",
+    "money_usd": 0,
+    "model_calls": 0
+   },
+   "failure_condition": "Capability is lost at the lower cost.",
+   "reproducibility": "Preregistration + salts + exported per-world rows.",
+   "impact": 0.6,
+   "information": 0.6,
+   "transfer": 0.5,
+   "cost": 1,
+   "risk": 1,
+   "score": 0.685,
+   "score_inputs": {
+    "weights": {
+     "impact": 0.35,
+     "information": 0.25,
+     "transfer": 0.15,
+     "cost_ease": 0.15,
+     "risk_ease": 0.1
+    },
+    "cost_ease": 1.0,
+    "risk_ease": 1.0
+   }
+  },
+  {
+   "id": "O6",
+   "title": "Obtain an external reviewer for one sealed record",
+   "evidence": {
+    "RVP": "AWAITING_EXTERNAL_REVIEWER",
+    "atlas": "no external reviewer for any line"
+   },
+   "hypothesis": "An outside reviewer will run the shipped verifier and sign the attestation if the packet is self-contained and cheap to run.",
+   "baseline": "0 external reviews; the reviewer packet exists (RVP, seal 846).",
+   "intervention": "Send the packet to a qualified outsider; publish the signed attestation unedited or record the refusal.",
+   "prediction": "One signed `cain42.external-review.v1` attestation over a sealed bundle.",
+   "independent_evaluation": "The reviewer's own key and execution; CAIN publishes the result unedited.",
+   "falsifier": "No reviewer responds: then the bottleneck is external and cannot be closed by engineering.",
+   "resource_estimate": {
+    "human_hours": "2-4",
+    "money_usd": 0,
+    "model_calls": 0
+   },
+   "failure_condition": "No qualified reviewer is reachable within the mission window.",
+   "reproducibility": "Packet SHA-256 + attestation + public key.",
+   "impact": 0.85,
+   "information": 0.4,
+   "transfer": 0.2,
+   "cost": 4,
+   "risk": 2,
+   "blocked_on_external": true,
+   "score": 0.54,
+   "score_inputs": {
+    "weights": {
+     "impact": 0.35,
+     "information": 0.25,
+     "transfer": 0.15,
+     "cost_ease": 0.15,
+     "risk_ease": 0.1
+    },
+    "cost_ease": 0.25,
+    "risk_ease": 0.75
+   }
+  }
+ ],
+ "derived_from": [
+  "KPI1",
+  "KPI2",
+  "KPI3",
+  "KPI4",
+  "KPI5"
+ ]
+}

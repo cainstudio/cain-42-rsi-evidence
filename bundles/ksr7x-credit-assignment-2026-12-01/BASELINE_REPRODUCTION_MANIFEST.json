@@ -1,0 +1,43 @@
+{
+ "schema": "cain42.ksr7.baseline-reproduction-manifest.v1",
+ "engine_sha256": {
+  "cain/ksr7/engine.py": "dac55f78c3278e38f601a4e185edcccc10c257012991ffe934c96230424956ea",
+  "cain/ksr7/run.py": "97c00d3c6721ca72c7ccb16df5eb55c84b144761d7c77b7fc5dcc380f82ba5de",
+  "cain/ksr7/analyze.py": "e6940f0e54f4b2ea676806493f574b0caed34fccbef7442c41977847ad854e0c",
+  "cain/ksr7/verify_core.py": "5696b696482a6212ff136547feabc7dedc2881c99b37ad12227f2200b1854db6"
+ },
+ "ksr7b_engine_sha256": {
+  "cain/ksr7/engine.py": "dac55f78c3278e38f601a4e185edcccc10c257012991ffe934c96230424956ea",
+  "cain/ksr7/run.py": "97c00d3c6721ca72c7ccb16df5eb55c84b144761d7c77b7fc5dcc380f82ba5de",
+  "cain/ksr7b/run.py": "5b8fc88e1b29fab00be974f0f0a81b2c1349e78cf40fd2150bd5084444f60715",
+  "cain/ksr7b/analyze.py": "4ac99261be63386ca4868ca3c15adbdec9e8d0911704df0d80b44b6a64c90d7f"
+ },
+ "ksr7c_engine_sha256": {
+  "cain/ksr7/engine.py": "dac55f78c3278e38f601a4e185edcccc10c257012991ffe934c96230424956ea",
+  "cain/ksr7/run.py": "97c00d3c6721ca72c7ccb16df5eb55c84b144761d7c77b7fc5dcc380f82ba5de",
+  "cain/ksr7c/run.py": "9d2973f00885dc11b773fd61d1ea2b73919dd760bedb3612239bebe7254e1d2c",
+  "cain/ksr7c/analyze.py": "a947b64b1212a6a56102b54f97d8414599b82ce576a500271be12aeb3228c454"
+ },
+ "salts": {
+  "KSR7": [
+   "dd45bc64ebd10e8f198ead156cb3b240",
+   "7becdebb179f1e8e654acf543edf7d2c",
+   "26d14168505a6f53a547c12216670373"
+  ],
+  "KSR7B": [
+   "4dd9974e0229828fffa24d6ef1a92a2b",
+   "799964b2e48725c8cad6fa2438343441"
+  ],
+  "KSR7C": [
+   "040b2b9730acef1b9f6855a2008a5460",
+   "4964caf5e323da5decdcf2843fc2b62c"
+  ]
+ },
+ "commands": {
+  "analyse_KSR7": "python3 cain/ksr7/analyze.py artifacts/ksr7/KSR7_SEALED_RESULTS.json",
+  "analyse_KSR7B": "python3 cain/ksr7b/analyze.py artifacts/ksr7b/KSR7B_SEALED_RESULTS.json",
+  "analyse_KSR7C": "python3 cain/ksr7c/analyze.py artifacts/ksr7c/KSR7C_SEALED_RESULTS.json",
+  "verify": "python3 -I verify_ksr7_offline.py"
+ },
+ "note": "The sealed rows and the engine hashes are shipped; a reproducer can re-derive every reported number with the standalone verifier."
+}

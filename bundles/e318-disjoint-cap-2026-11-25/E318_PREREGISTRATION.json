@@ -1,0 +1,83 @@
+{
+ "schema": "cain42.e318.preregistration.v1",
+ "evolution": "E318",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T20:46:14Z",
+ "head_at_freeze": "d84212aefd646228cda699e76750b8a35e508ea2",
+ "title": "Disjointness is scarce: the cap on disjoint certificate redundancy",
+ "question": "E317 showed that overlapping certificates let one lie deny several. Can the learner make the certificates row-disjoint, how large a disjoint sub-family exists, and does the disjoint family buy a better denial price than the overlapping family it came from?",
+ "motivation": "Disjointness is the obvious defence against a shared-row denial. E318 measures the supply side: four certificates from the same learner, and the largest sub-family with pairwise row-disjoint sets. A disjoint family has max one-row coverage 1 and hitting number k, so its one-lie denial is exactly 1/k; the question is how large k can be.",
+ "design": {
+  "grammars": {
+   "A": {
+    "features": 8,
+    "terms": 3,
+    "literals": 3
+   },
+   "B": {
+    "features": 9,
+    "terms": 4,
+    "literals": 3
+   }
+  },
+  "identification_panels": {
+   "honest3": "no liar",
+   "two_decoy3": "two coherent one-literal decoy colluders (majority captured)"
+  },
+  "certificates": {
+   "per_world": 4,
+   "how": "re-run the pinned E306 identification with different query orders"
+  },
+  "disjoint_measure": "largest sub-family with pairwise row-disjoint certificate sets, by brute force over the 4 certificates",
+  "price": "a disjoint family of size k has max_cover 1, hitting number k and one-lie denial 1/k",
+  "comparison": "the disjoint family's denial versus the full overlapping family's denial on the same world",
+  "worlds": {
+   "per_grammar_per_salt": 6,
+   "salts": 2,
+   "runs": 48
+  },
+  "seed_rule": "seed = int.from_bytes(sha256('e318|<salt>|<grammar>|<index>')[:8], 'big'); certificate i uses the identification salt '<salt>|c<i>'",
+  "checkpoint": "SHA-256 hash chain over every run row; mid-chain and head recomputed",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_disjoint_pair_exists": "at least 60% of captured families contain a row-disjoint pair",
+  "H2_no_disjoint_quad": "fewer than 10% of captured families contain four pairwise disjoint certificates",
+  "H3_disjoint_price_law": "every disjoint sub-family has max one-row coverage 1 and hitting number equal to its size",
+  "H4_disjoint_not_worse": "in at least 80% of captured families the largest disjoint family's one-lie denial is no more than 0.05 worse than the full overlapping family's",
+  "H5_disjoint_family_is_small": "the mean largest disjoint sub-family size is below 4 (and at most 3)",
+  "H6_replication": "the replication salt meets H1 and H4",
+  "H7_external_review": "external review is BLOCKED"
+ },
+ "verdict_rule": "DISJOINT_CAP_SUPPORTED iff H1-H6; H7 external review is BLOCKED. A denial is a refusal and is never counted as an accept.",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "hypothesis": "H7_external_review"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e318/disjoint.py": "39ff2e35e6c979882d64885563db5c848940aac51de9754010243728be8d4083",
+  "cain/cain2027/e318/run.py": "7aa85bfeac53e23ba923ed0c3f520e4e5f243495cd304666d32eccec2225edd9"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788",
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1",
+  "cain/cain2027/e306/oracles.py": "df90253a63874430769471163d3b570d224d29a23dd4627272325ca6cd0fe456",
+  "cain/cain2027/e306/learner.py": "ab78bf53e9257ef7d47fb5178d0e95be0e52ba63eecd743a70c1ec84a7f88693",
+  "cain/cain2027/e306/certificate.py": "afefa4919c25bb33a0e07cb8c696debe1cdcc183580fe85e2663c837c8ec0700",
+  "cain/cain2027/e317/family.py": "98eadab579675a6bef0c374a97b73b5416a2c72cc0e3446010330d96f366f2d6"
+ },
+ "salt_commitment_sha256": {
+  "primary": "b41cc8d442520d26a8b1b2bc477fb8c81326484b7e760ae650d8773879d01091",
+  "replication": "f7a6b1bf139e4bcaf4e4302097a466ef425b9a7ef80eb77067fa1346da5be22c"
+ },
+ "limits": [
+  "constructed exact-length DNF worlds; two grammars; E306 engines and the E317 family analysis pinned by SHA-256",
+  "the disjoint sub-family is selected from four certificates produced with different query orders; a learner explicitly constrained to unused rows might find larger disjoint families at a higher label cost",
+  "the denial price is combinatorial given the published row sets; the verifier audits one certificate uniformly",
+  "a disjoint family's denial is 1/k by construction; the empirical question is the supply of disjoint certificates, not the price formula",
+  "6 worlds per grammar per salt; 48 runs; up to 4 certificates per run; one host; 0 model calls",
+  "truth is used only for scoring and to compute the per-certificate contamination",
+  "external reviewer NOT OBTAINED; same team wrote worlds, certificates, disjoint selection and verifier",
+  "no third-party audit; no model call; no API spend; not general intelligence"
+ ]
+}

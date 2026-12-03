@@ -1,0 +1,349 @@
+{
+ "schema": "cain42.iocp.kpis.v1",
+ "kpis": [
+  {
+   "id": "KPI1",
+   "name": "Improver effectiveness",
+   "question": "Does the improved procedure produce better improvements than its predecessor under matched conditions?",
+   "definition": "Final sealed accuracy of the process-selected policy minus the frozen baseline policy, same tasks, same campaign seed.",
+   "formula": "mean(finals) - frozen",
+   "inputs": {
+    "frozen": 0.73555556,
+    "finals": [
+     0.96777778,
+     0.96611111,
+     0.96444444
+    ],
+    "deltas": [
+     0.23222222,
+     0.23055555,
+     0.22888888
+    ],
+    "lineages": 3
+   },
+   "value": 0.23055555,
+   "uncertainty": {
+    "min_delta": 0.22888888,
+    "max_delta": 0.23222222,
+    "spread": 0.00333334
+   },
+   "sample_size": {
+    "lineages": 3,
+    "families": 6,
+    "worlds_per_family_per_lineage": 6
+   },
+   "resource_budget": {
+    "declared": "equal fits per arm per generation (META-1)",
+    "model_calls": 0
+   },
+   "failed_runs": [
+    "META-1 H4 (second meta-step) NOT_SUPPORTED",
+    "META-1 H8 collective NOT_SUPPORTED"
+   ],
+   "limitations": [
+    "constructed boolean families",
+    "one ceiling on salt 1",
+    "no external reviewer"
+   ],
+   "provenance": [
+    {
+     "source": "meta",
+     "path": "artifacts/meta/META_RUN_REPORT.json",
+     "sha256": "6dce086aafd32851126cc10e0a1542e34dc7edb6deb273132072c099269cc4a4",
+     "field": "arms.frozen.sealed_mean",
+     "value": 0.73555556
+    },
+    {
+     "source": "meta",
+     "path": "artifacts/meta/META_RUN_REPORT.json",
+     "sha256": "6dce086aafd32851126cc10e0a1542e34dc7edb6deb273132072c099269cc4a4",
+     "field": "by_lineage.*.generations[-1].sealed_mean",
+     "value": [
+      0.96777778,
+      0.96611111,
+      0.96444444
+     ]
+    }
+   ],
+   "status": "MEASURED"
+  },
+  {
+   "id": "KPI2",
+   "name": "Recursive research productivity",
+   "question": "Does the organism produce more verified capability per research generation at a fixed per-generation budget?",
+   "definition": "Gain in held-out capability from generation G0 to G3 divided by the number of generations, per salt.",
+   "formula": "mean((G3 - G0) / generations)",
+   "inputs": {
+    "g0": {
+     "primary": 0.0,
+     "replication": 0.0
+    },
+    "g3": {
+     "primary": 1.0,
+     "replication": 1.0
+    },
+    "generations": 3
+   },
+   "value": 0.33333333,
+   "uncertainty": {
+    "per_salt": [
+     0.33333333,
+     0.33333333
+    ]
+   },
+   "sample_size": {
+    "salts": 2,
+    "holdout_tasks": 140,
+    "generations": 3
+   },
+   "resource_budget": {
+    "declared": "fixed rows per generation per lineage (ORG-2)",
+    "model_calls": 0
+   },
+   "failed_runs": [
+    "ORG-2 RSI-2 NOT_SUPPORTED (VOI used more measurements)",
+    "ORG-2 RSI-3 NOT_TESTABLE"
+   ],
+   "limitations": [
+    "constructed unit-conversion domain",
+    "one host",
+    "capability gain, not cost-adjusted"
+   ],
+   "provenance": [
+    {
+     "source": "org2",
+     "path": "artifacts/org2/ORG2_RUN_REPORT.json",
+     "sha256": "e78817d48a4071a21324e2c8b0971b58090b6fad68d6d62397420c4a90d648cb",
+     "field": "rsi1.holdout_mean_by_generation",
+     "value": {
+      "primary": {
+       "G0": 0.0,
+       "G1": 0.3629,
+       "G2": 0.69,
+       "G3": 1.0
+      },
+      "replication": {
+       "G0": 0.0,
+       "G1": 0.3657,
+       "G2": 0.6829,
+       "G3": 1.0
+      }
+     }
+    }
+   ],
+   "status": "MEASURED"
+  },
+  {
+   "id": "KPI3",
+   "name": "Inheritance and reproduction",
+   "question": "Do validated mechanisms survive reproduction and transfer into an independent lineage?",
+   "definition": "Share of the declared cross-campaign imports actually loaded into a fresh registry, and the transfer gain on unseen targets.",
+   "formula": "imported / declared",
+   "inputs": {
+    "imported": 4,
+    "declared": 4,
+    "transfer_gain": {
+     "primary": 1.0,
+     "replication": 1.0
+    }
+   },
+   "value": 1.0,
+   "uncertainty": {
+    "transfer_gain_min": 1.0
+   },
+   "sample_size": {
+    "imports": 4,
+    "holdout_tasks": 140
+   },
+   "resource_budget": {
+    "declared": "fresh registry, no shared private state",
+    "model_calls": 0
+   },
+   "failed_runs": [
+    "IOP-1 campaign A salt 1 NOT_SUPPORTED (absolute Walsh cut-off)"
+   ],
+   "limitations": [
+    "same team, same host",
+    "constructed domains"
+   ],
+   "provenance": [
+    {
+     "source": "org2",
+     "path": "artifacts/org2/ORG2_RUN_REPORT.json",
+     "sha256": "e78817d48a4071a21324e2c8b0971b58090b6fad68d6d62397420c4a90d648cb",
+     "field": "cross_campaign_import.imported + transfer.holdout",
+     "value": {
+      "imported": [
+       "ORG1-C_SPELLED-G1",
+       "ORG1-C_UNIT-G2",
+       "ORG1-RSI2-C_COLON-META",
+       "ORG1-RSI3-C_PEREVERY-META"
+      ],
+      "transfer": {
+       "primary": {
+        "seed": 0.0,
+        "inherited": 1.0,
+        "gain": 1.0,
+        "n": 140
+       },
+       "replication": {
+        "seed": 0.0,
+        "inherited": 1.0,
+        "gain": 1.0,
+        "n": 140
+       }
+      }
+     }
+    }
+   ],
+   "status": "MEASURED"
+  },
+  {
+   "id": "KPI4",
+   "name": "Generalization",
+   "question": "Do improvements transfer to a family not used to develop them?",
+   "definition": "Sealed accuracy on the unfamiliar family N5 minus the non-transferring baseline on the same family.",
+   "formula": "transfer_sealed - transfer_baseline",
+   "inputs": {
+    "transfer_sealed": 1.0,
+    "transfer_baseline": 0.4875,
+    "family": "N5"
+   },
+   "value": 0.5125,
+   "uncertainty": {
+    "single_family": true
+   },
+   "sample_size": {
+    "families": 1,
+    "worlds": 4
+   },
+   "resource_budget": {
+    "declared": "same fits per world as the development arms",
+    "model_calls": 0
+   },
+   "failed_runs": [
+    "ORG-2 compound family 0.100/0.079 (declared out of scope)"
+   ],
+   "limitations": [
+    "near transfer only",
+    "one unfamiliar family",
+    "constructed generator"
+   ],
+   "provenance": [
+    {
+     "source": "meta",
+     "path": "artifacts/meta/META_RUN_REPORT.json",
+     "sha256": "6dce086aafd32851126cc10e0a1542e34dc7edb6deb273132072c099269cc4a4",
+     "field": "transfer.sealed_mean / transfer.baseline_sealed",
+     "value": {
+      "sealed": 1.0,
+      "baseline": 0.4875
+     }
+    }
+   ],
+   "status": "MEASURED"
+  },
+  {
+   "id": "KPI5",
+   "name": "Recursive compounding",
+   "question": "Does each improved improver become more effective at producing the next improved improver?",
+   "definition": "The number of consecutive meta-steps whose improvement replicated, counted from the first.",
+   "formula": "count of leading SUPPORTED steps in [step1, step2]",
+   "inputs": {
+    "step1": "SUPPORTED",
+    "step2": "NOT_SUPPORTED",
+    "iop2_third_order": "NOT_SUPPORTED"
+   },
+   "value": 1,
+   "uncertainty": {
+    "compounding": "NOT_ESTABLISHED"
+   },
+   "sample_size": {
+    "lineages": 3,
+    "salts": 2
+   },
+   "resource_budget": {
+    "declared": "equal fits per arm (META-1); equal mechanism evaluations (IOP-2)",
+    "model_calls": 0
+   },
+   "failed_runs": [
+    "META-1 H4 NOT_SUPPORTED",
+    "IOP-2 H7 NOT_SUPPORTED",
+    "ORG-1/ORG-2 report the same plateau"
+   ],
+   "limitations": [
+    "two independent lines agree the plateau is real so far",
+    "not tested against an open candidate source (GENESIS-1)"
+   ],
+   "provenance": [
+    {
+     "source": "meta",
+     "path": "artifacts/meta/META_RUN_REPORT.json",
+     "sha256": "6dce086aafd32851126cc10e0a1542e34dc7edb6deb273132072c099269cc4a4",
+     "field": "hypotheses.H3_level3_improver_improved.verdict",
+     "value": "SUPPORTED"
+    },
+    {
+     "source": "meta",
+     "path": "artifacts/meta/META_RUN_REPORT.json",
+     "sha256": "6dce086aafd32851126cc10e0a1542e34dc7edb6deb273132072c099269cc4a4",
+     "field": "hypotheses.H4_compounding_second_step.verdict",
+     "value": "NOT_SUPPORTED"
+    },
+    {
+     "source": "iop2",
+     "path": "artifacts/iop2/IOP2_RUN_REPORT.json",
+     "sha256": "2391519d12ed2630d7051a357e83c65f9929915b0e9c8a51042a477dea7d6e5d",
+     "field": "hypotheses.H7_rsi3_meta_operator_improvement.verdict",
+     "value": "NOT_SUPPORTED"
+    }
+   ],
+   "status": "MEASURED"
+  }
+ ],
+ "atlas": {
+  "sealed_studies": 482,
+  "verified_bounded": 249,
+  "negative": 102,
+  "partial": 37,
+  "operational_activations": 3,
+  "operational_fraction": 0.012048,
+  "provenance": {
+   "path": "artifacts/state/CAIN42_INTELLIGENCE_STATE.json",
+   "sha256": "8d24c9399f6568fcac2349dda14be7d852c4c9a5130f0812bcd65e8d986ff5d9",
+   "field": "counts",
+   "value": {
+    "PARTIAL": 37,
+    "NEGATIVE": 102,
+    "VERIFIED_BOUNDED": 249,
+    "REPORTED": 43,
+    "MEASURED": 11,
+    "UNCLASSIFIED": 40
+   }
+  }
+ },
+ "sources": {
+  "meta": {
+   "path": "artifacts/meta/META_RUN_REPORT.json",
+   "sha256": "6dce086aafd32851126cc10e0a1542e34dc7edb6deb273132072c099269cc4a4",
+   "missing": false
+  },
+  "iop2": {
+   "path": "artifacts/iop2/IOP2_RUN_REPORT.json",
+   "sha256": "2391519d12ed2630d7051a357e83c65f9929915b0e9c8a51042a477dea7d6e5d",
+   "missing": false
+  },
+  "org2": {
+   "path": "artifacts/org2/ORG2_RUN_REPORT.json",
+   "sha256": "e78817d48a4071a21324e2c8b0971b58090b6fad68d6d62397420c4a90d648cb",
+   "missing": false
+  },
+  "state": {
+   "path": "artifacts/state/CAIN42_INTELLIGENCE_STATE.json",
+   "sha256": "8d24c9399f6568fcac2349dda14be7d852c4c9a5130f0812bcd65e8d986ff5d9",
+   "missing": false
+  }
+ },
+ "composite_score": null,
+ "note": "No composite score is published. A generation may improve one dimension and regress another."
+}

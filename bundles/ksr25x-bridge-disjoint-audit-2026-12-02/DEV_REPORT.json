@@ -1,0 +1,165 @@
+{
+ "schema": "cain42.ksr25x.report.v1",
+ "study": "KSR-25X-BRIDGE-DISJOINT-AUDIT",
+ "entity": "FIRME AI CORPORATION",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+ "salts": [
+  "ksr25x-dev-0",
+  "ksr25x-dev-1"
+ ],
+ "worlds_per_salt": 4,
+ "arms": {
+  "FROZEN": {
+   "d3_shared": 0.078125,
+   "d3_disjoint": 0.011719,
+   "depth2": 0.285156,
+   "lib_shared_bridges": 0.625,
+   "lib_disjoint_bridges": 0.0,
+   "charged_evals": 1120.0
+  },
+  "FROZEN_2X": {
+   "d3_shared": 0.117188,
+   "d3_disjoint": 0.015625,
+   "depth2": 0.339844,
+   "lib_shared_bridges": 1.0,
+   "lib_disjoint_bridges": 0.0,
+   "charged_evals": 2240.0
+  },
+  "SG": {
+   "d3_shared": 0.304688,
+   "d3_disjoint": 0.027344,
+   "depth2": 0.449219,
+   "lib_shared_bridges": 3.875,
+   "lib_disjoint_bridges": 0.0,
+   "charged_evals": 1120.0
+  },
+  "SG_RANDOM": {
+   "d3_shared": 0.039062,
+   "d3_disjoint": 0.011719,
+   "depth2": 0.183594,
+   "lib_shared_bridges": 0.125,
+   "lib_disjoint_bridges": 0.125,
+   "charged_evals": 1120.0
+  }
+ },
+ "hypotheses": [
+  {
+   "id": "X1",
+   "name": "REPLICATE_SHARED_GAIN",
+   "endpoint": "d3_shared",
+   "contrast": "SG - FROZEN",
+   "sesoi": 0.05,
+   "stats": {
+    "n": 8,
+    "mean": 0.226562,
+    "sd": 0.143449,
+    "p_one_sided": 0.001455350035406422,
+    "ci95": [
+     0.106636,
+     0.346489
+    ],
+    "mde80": 0.142088,
+    "p_holm": 0.005821400141625688
+   },
+   "status": "CONFIRMED_UNDERPOWERED"
+  },
+  {
+   "id": "X2",
+   "name": "GAIN_TRANSFERS_TO_DISJOINT_BRIDGES",
+   "endpoint": "d3_disjoint",
+   "contrast": "SG - FROZEN",
+   "sesoi": 0.05,
+   "stats": {
+    "n": 8,
+    "mean": 0.015625,
+    "sd": 0.033408,
+    "p_one_sided": 0.11372640902988151,
+    "ci95": [
+     -0.012304,
+     0.043554
+    ],
+    "mde80": 0.033091,
+    "p_holm": 0.34117922708964454
+   },
+   "status": "INFORMATIVE_NULL"
+  },
+  {
+   "id": "X3",
+   "name": "DISJOINT_GAIN_BEATS_2X",
+   "endpoint": "d3_disjoint",
+   "contrast": "SG - FROZEN_2X",
+   "sesoi": 0.05,
+   "stats": {
+    "n": 8,
+    "mean": 0.011719,
+    "sd": 0.028629,
+    "p_one_sided": 0.14246569042116097,
+    "ci95": [
+     -0.012216,
+     0.035653
+    ],
+    "mde80": 0.028357,
+    "p_holm": 0.34117922708964454
+   },
+   "status": "INFORMATIVE_NULL"
+  },
+  {
+   "id": "X4",
+   "name": "DISJOINT_MINED_BEATS_RANDOM",
+   "endpoint": "d3_disjoint",
+   "contrast": "SG - SG_RANDOM",
+   "sesoi": 0.05,
+   "stats": {
+    "n": 8,
+    "mean": 0.015625,
+    "sd": 0.033408,
+    "p_one_sided": 0.11372640902988151,
+    "ci95": [
+     -0.012304,
+     0.043554
+    ],
+    "mde80": 0.033091,
+    "p_holm": 0.34117922708964454
+   },
+   "status": "INFORMATIVE_NULL"
+  }
+ ],
+ "verdict": "KSR25_GAIN_IS_BRIDGE_REUSE",
+ "disjoint_pairs": [
+  [
+   0,
+   2
+  ],
+  [
+   1,
+   3
+  ],
+  [
+   2,
+   4
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   4,
+   6
+  ],
+  [
+   5,
+   7
+  ],
+  [
+   6,
+   8
+  ],
+  [
+   7,
+   9
+  ]
+ ],
+ "n_rows": 32,
+ "rows_sha256": "e38b754f735469f6e0aedb9fda844e475bdf884bfc1952e30765bed9d72cc52c",
+ "model_calls": 0
+}

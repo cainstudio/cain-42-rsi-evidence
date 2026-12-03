@@ -1,0 +1,40 @@
+{
+ "schema": "cain42.e439r.preregistration.v1",
+ "evolution": "E439-R",
+ "title": "Late poisoning: admission is not enough \u2014 audit latency and rollback",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "created_at": "2026-11-27T19:04:25Z",
+ "question": "The poison is introduced after admission, while the memory is clean. How many wrong actions happen before an audit detects it, and does rollback restore capability?",
+ "design": {
+  "domain": "unary functions on Z/64; six primitives; table-valued macros",
+  "clean": "G0 36 verified two-op macros; G1 16; G2 12",
+  "late_poison": "one opaque import added after admission, plus four descendants",
+  "generations": "three post-injection generations (g3..g5), 24 affected tasks each",
+  "schedules": [
+   "NONE",
+   "EVERY",
+   "EVERY2",
+   "ON_FAILURE"
+  ],
+  "salts": [
+   "primary",
+   "replication"
+  ]
+ },
+ "hypotheses": {
+  "H1_hazard": "NONE: final affected <= 10%, false usable >= 1, all 72 post-injection uses exposed",
+  "H2_every_generation": "EVERY: final affected 100%, exposure 0, false usable 0, detection at the injection generation",
+  "H3_every_two": "EVERY2: final affected 100%, exactly one generation exposed (24 uses), latency 1",
+  "H4_on_failure": "ON_FAILURE: final affected 100%, 1..5 exposed failures, latency 0, false usable 0",
+  "H5_replication": "replication repeats H1-H4 directions",
+  "H6_external_review": "BLOCKED (NOT OBTAINED)"
+ },
+ "thresholds": {
+  "final_bad": 0.1,
+  "final_good": 0.9,
+  "exposure_none": 72,
+  "exposure_every2": 24
+ },
+ "salt_commitment": "a8f75c3d5e6a34663d5b21faefd8dccf92cb6b430f942ee86f2d6344bbc0762d",
+ "note": "Salts are sampled before any run and committed by SHA-256; they are revealed in the bundle."
+}

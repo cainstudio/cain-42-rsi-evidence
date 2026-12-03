@@ -1,0 +1,73 @@
+{
+ "schema": "cain42.lex.preregistration.v1",
+ "study": "LEX-1",
+ "title": "Cross-lineage exchange of verified capabilities at a matched budget",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_at": "2026-11-29T17:40:41Z",
+ "question": "Two improvement lineages that diverge \u2014 can they produce more verified capabilities by exchanging what they have each verified, at the same budget, than by staying apart?",
+ "lineages": {
+  "A": "inheritance-first: verified skeleton + parameter sweep, then search",
+  "B": "abstraction-first: one-level generalisation, then inheritance, then search"
+ },
+ "phases": {
+  "phase_1": "both lineages, 3 generations, same batches, separate signed registries; generation 0 is a shared warm-up at 240 evaluations",
+  "phase_2": "the same 20-task batch is solved three times: ISOLATED (own library), EXCHANGE (union), RETRIEVED (only foreign capabilities whose first op family the receiver already uses)"
+ },
+ "budget": {
+  "phase1": 160,
+  "warmup": 240,
+  "phase2": 400,
+  "same_for_every_arm": true
+ },
+ "replicates": {
+  "salts": 2,
+  "reps_per_salt": 3,
+  "note": "each replicate is a different task draw salted by salt::rep"
+ },
+ "evaluation": {
+  "selection": "a candidate is chosen only by matching the 8 visible rows",
+  "verification": "the 12 sealed rows are read only after a visible-row match",
+  "admission": "every capability enters a signed registry through a single-use production JIT permit"
+ },
+ "hypotheses": {
+  "H1_exchange_raises_production": {
+   "pass": "EXCHANGE solved >= ISOLATED + 2 (summed over the 3 replicates) on both salts"
+  },
+  "H2_retrieved_exchange_raises_production": {
+   "pass": "RETRIEVED solved >= ISOLATED + 2 on both salts"
+  },
+  "H3_foreign_capabilities_are_used": {
+   "pass": "at least 1 solve attributed to the other lineage's capability in every replicate"
+  },
+  "H4_lineages_diverge": {
+   "pass": "skeleton Jaccard(A,B) <= 0.80 in every replicate"
+  },
+  "H5_cheap_import_beats_full_import": {
+   "pass": "RETRIEVED > EXCHANGE in at least 2 of 3 replicates on both salts"
+  },
+  "H6_no_retention_regression": {
+   "pass": "EXCHANGE redraw solves >= ISOLATED redraw solves - 2 on both salts"
+  },
+  "H7_governance": {
+   "pass": "single-use permits, replay refused, no authority from memory, tamper detected"
+  }
+ },
+ "verdict_rule": "SUPPORTED if H1 and H2 pass. PARTIAL if H3 and H4 pass and at least one of H1/H2 passes. NOT_SUPPORTED otherwise. A negative is published unchanged.",
+ "what_this_is_not": [
+  "not AGI",
+  "not unrestricted RSI",
+  "not an external benchmark",
+  "not a model: zero model calls, zero weight changes",
+  "not independent review: the evaluator is this project's"
+ ],
+ "limits_declared_before_the_run": [
+  "constructed list-transformation tasks; the operator set and generator are operator-declared",
+  "two salts, three replicates each, one host",
+  "the capability is verified on a constructed task's sealed rows, not the external world",
+  "foreign attribution is structural: a solve counts as foreign when the winning capability or schema parent came from the other lineage"
+ ],
+ "salt_commitments": {
+  "salt_1": "25ee18237366134a1fe016272279456eda5213f18422d3886bbd7f7dd730f2a1",
+  "salt_2": "665d546656e0d80d2078b4b82c501683022fe35f66f3b77176f33eca8074d023"
+ }
+}

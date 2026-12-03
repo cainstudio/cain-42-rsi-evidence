@@ -1,0 +1,42 @@
+{
+ "schema": "cain42.ksr14.preregistration.v1",
+ "study": "KSR-14",
+ "bundle": "ksr14-ensemble-controlled-2026-12-01",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+ "frozen_at": "2026-12-01T21:57:01Z",
+ "salts": [
+  "ksr14-theta-2026-12-01",
+  "ksr14-iota-2026-12-01",
+  "ksr14-kappa-2026-12-01"
+ ],
+ "dev_families": [
+  "PAR4",
+  "XORAND",
+  "XORMAJ",
+  "DNF2"
+ ],
+ "held_families": [
+  "HELD_NEST",
+  "HELD_MUX"
+ ],
+ "treatment": "diag = diagnose2 (composition-aware structural diagnosis) + structural search",
+ "controls": [
+  "human library",
+  "restart",
+  "2x compute (double)",
+  "scalar (KSR-8)",
+  "undirected structural"
+ ],
+ "ensemble_definition": "ENSEMBLE(k) = max(human(k), restart(k), double(k)) per sealed world k; pre-registered derived control, not post-hoc.",
+ "sgates": {
+  "no_regression": "diag >= human - 0.03 in every dev family",
+  "vs_ensemble": "diag - ENSEMBLE >= 0.10 AND CI95 lower >= 0.10",
+  "vs_double": "diag - double CI95 lower >= 0.10",
+  "vs_human": "diag - human CI95 lower >= 0.10",
+  "transfer": "held-out diag - cold >= 0.05"
+ },
+ "sesoi": 0.1,
+ "generations": 4,
+ "candidates": 16,
+ "worlds": 24
+}

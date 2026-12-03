@@ -1,0 +1,62 @@
+{
+ "cost": {
+  "api_usd": 0.0,
+  "model_calls": 0
+ },
+ "created_at": "2026-12-01T01:44:44Z",
+ "design": {
+  "alpha": 0.05,
+  "arms": [
+   "none",
+   "old (max overlap pair)",
+   "old_wide (4x sample rows, still max overlap)",
+   "joint (best sample fit over pruned candidates)",
+   "random",
+   "oracle"
+  ],
+  "exact_check": "all 256 rows; a rule is solved iff its accuracy is 1.0",
+  "families": {
+   "F1": "XOR(a,b) OR c OR d (the original RL-2D world)",
+   "F2": "XOR(a,b) (the XOR alone; held out)",
+   "F3": "XOR(a,b) OR c OR d OR e (three literals; held out)"
+  },
+  "four_outcomes": {
+   "CONFIRMED": "CI excludes 0 and |mean| >= SESOI",
+   "INFORMATIVE_NULL": "not significant and MDE80 <= SESOI",
+   "NEGATIVE": "CI entirely below 0 and |mean| >= SESOI",
+   "UNDERPOWERED": "not significant and MDE80 > SESOI"
+  },
+  "hypotheses": {
+   "H1_F1_powered": "F1 joint - old >= 0.15, CONFIRMED, n >= 174 per family",
+   "H2_F1_vs_random": "F1 joint - random >= 0.30, CONFIRMED",
+   "H3_heldout_F3": "F3 joint - old >= 0.15, CONFIRMED",
+   "H4_heldout_F2_no_harm": "F2 joint is not worse than old by more than 0.05, and both solve >= 0.95",
+   "H5_not_budget_artifact": "F1 joint - old_wide >= 0.10",
+   "H6_replication": "F1 joint - old is CONFIRMED on both fresh salts"
+  },
+  "n_world_per_family_per_salt": 96,
+  "power": 0.8,
+  "primary": "all six hypotheses",
+  "salts": [
+   "rl2-rep-alpha",
+   "rl2-rep-beta"
+  ],
+  "sample_rows": 32,
+  "sesoi": 0.15,
+  "test": "paired difference over worlds; exact McNemar on discordant pairs; 95% CI = mean +/- 1.96 SE; MDE80 = 2.802 SE",
+  "unit": "one synthetic Boolean world"
+ },
+ "limits": [
+  "constructed Boolean family; not a benchmark",
+  "the candidate alphabet is operator-declared (8 literals, 28 pair-XORs)",
+  "one host; two fresh salts; no external reviewer",
+  "the 32-row sample is the only selection signal; the 256-row check is deterministic"
+ ],
+ "motivation": "RL-2D's authoritative record is UNDERPOWERED (n=96, MDE 0.2019 > SESOI 0.15, required n=174). The only 'CONFIRMED' entry in RL2D_V2_REPORT.json is explicitly marked superseded: it is a declared-class estimator that changes the no-XOR baseline. This study settles the question with power, fresh salts and held-out families.",
+ "prereg_sha256": "e52442955817a3f5db520800d8e15f47a609af7498c28871c8ffd355357ed98d",
+ "schema": "cain42.rl2d.rep.prereg.v1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "stop_rule": "run once on the frozen engine; no re-run to improve the result",
+ "study": "RL-2D-REP",
+ "title": "Powered, fresh-salt, held-out-family replication of the RL-2D primitive-scoring advantage"
+}

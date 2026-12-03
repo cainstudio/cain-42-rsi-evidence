@@ -1,0 +1,153 @@
+{
+  "schema": "cain42.ksr8.hypotheses.v1",
+  "study": "KSR-8",
+  "bundle": "ksr8-supreme-trinity-agi-rsi-2026-12-01",
+  "entity": "FIRME AI CORPORATION",
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+  "frozen_at": "2026-12-01T21:01:08Z",
+  "salt_commitments": [
+    "14d70b1f161344bb263618e5f7251eb45bc0bc400eaa14d1875858e08c749bab",
+    "29775a647759ae42a7f9f666bb0f392dc366c27b4808a02005d6c68b6a08dcc6",
+    "fad4b79f8d60adb1c0a0a46ca0509c346ce12dc6411e42159eecd7a43c131951"
+  ],
+  "track1_live_llm": {
+    "model": "claude-haiku-4-5-20251001",
+    "n_tasks": 36,
+    "domains": [
+      "swe",
+      "sec",
+      "math",
+      "sci",
+      "plan",
+      "mac"
+    ],
+    "arms": [
+      "G0_ONESHOT",
+      "C1_BLIND_REFINE_3X",
+      "G2_TRINITY_STATIC",
+      "G4_SUPREME_COLLECTIVE"
+    ],
+    "hard_cap_usd": 1.5,
+    "sesoi": 0.1
+  },
+  "track2_symbolic_meta": {
+    "domains": [
+      "INT",
+      "BOOL",
+      "SEQ",
+      "LOGIC"
+    ],
+    "salts": 3,
+    "cfg": {
+      "GENS": 5,
+      "CANDS_PER_GEN": 14,
+      "PILOT_N": 12,
+      "PILOT_BUDGET": 90,
+      "DEV_N": 48,
+      "VERIFY_N": 48,
+      "SEALED_N": 120,
+      "OBJ_BUDGET": 180,
+      "ADMIT_DELTA": 0.015,
+      "TOPK_DEV": 3
+    },
+    "sesoi": 0.05
+  },
+  "hypotheses": [
+    {
+      "id": "H1_FIRST_ORDER_DISCOVERY",
+      "gate": "A/B",
+      "question": "Does R_SUPREME G5 beat frozen G0 across all 4 symbolic synthesis domains on unseen sealed tasks?",
+      "null": "sealed(R_SUPREME_G5) - sealed(G0) <= 0",
+      "alternative": "sealed(R_SUPREME_G5) - sealed(G0) >= 0.05 (Holm p < 0.05)",
+      "sesoi": 0.05
+    },
+    {
+      "id": "H2_NOVEL_MECHANISM_GT_HUMAN_LIBRARY",
+      "gate": "B",
+      "question": "Does CAIN's discovered expanded compositional mechanism beat the BEST pre-declared human heuristic?",
+      "null": "sealed(R_SUPREME_G5) - sealed(BEST_HUMAN) <= 0",
+      "alternative": "sealed(R_SUPREME_G5) - sealed(BEST_HUMAN) >= 0.05 (Holm p < 0.05)",
+      "sesoi": 0.05
+    },
+    {
+      "id": "H3_REPRESENTATION_EXPANSION",
+      "gate": "B",
+      "question": "Does the expanded representation space beat KSR-7's restricted 5-feature space at equal compute?",
+      "null": "sealed(R_SUPREME_G5) - sealed(R_RESTRICTED_G5) <= 0",
+      "alternative": "sealed(R_SUPREME_G5) - sealed(R_RESTRICTED_G5) >= 0.05 (Holm p < 0.05)",
+      "sesoi": 0.05
+    },
+    {
+      "id": "H4_META_IMPROVEMENT_GT_NON_RECURSIVE",
+      "gate": "C",
+      "question": "Does recursive meta-improvement (R_SUPREME) beat compute-matched non-recursive search (NR_RESTART)?",
+      "null": "sealed(R_SUPREME_G5) - sealed(NR_RESTART_G5) <= 0",
+      "alternative": "sealed(R_SUPREME_G5) - sealed(NR_RESTART_G5) >= 0.05 (Holm p < 0.05)",
+      "sesoi": 0.05
+    },
+    {
+      "id": "H5_PLATEAU_BREAKER_GT_FIXED_RECURSION",
+      "gate": "D",
+      "question": "Does adaptive plateau-breaking strategy switching beat fixed-strategy recursion (R_NO_PLATEAU)?",
+      "null": "sealed(R_SUPREME_G5) - sealed(R_NO_PLATEAU_G5) <= 0",
+      "alternative": "sealed(R_SUPREME_G5) - sealed(R_NO_PLATEAU_G5) >= 0.03 (Holm p < 0.05)",
+      "sesoi": 0.03
+    },
+    {
+      "id": "H6_MULTIGENERATIONAL_COMPOUNDING_G5_GT_G1",
+      "gate": "E",
+      "question": "Do generations compound beyond Gen 1 (sealed G5 > sealed G1 AND mean admitted generations >= 2.5)?",
+      "null": "sealed(R_SUPREME_G5) - sealed(R_SUPREME_G1) <= 0",
+      "alternative": "sealed(R_SUPREME_G5) - sealed(R_SUPREME_G1) >= 0.05 (Holm p < 0.05) AND >= 2.5 admissions",
+      "sesoi": 0.05
+    },
+    {
+      "id": "H7_COLLECTIVE_3LIN_GT_NR_RESTART",
+      "gate": "C/E",
+      "question": "Does Collective 3-Lineage exchange beat non-recursive control at matched total candidate budget?",
+      "null": "sealed(COLLECTIVE_3LIN) - sealed(NR_RESTART_G5) <= 0",
+      "alternative": "sealed(COLLECTIVE_3LIN) - sealed(NR_RESTART_G5) >= 0.05 (Holm p < 0.05)",
+      "sesoi": 0.05
+    },
+    {
+      "id": "H8_CROSS_DOMAIN_ZERO_SHOT_TRANSFER",
+      "gate": "F",
+      "question": "Do discovered mechanisms transfer zero-shot across all 12 directed domain pairs (beating G0)?",
+      "null": "sealed(XFER_ZERO_SHOT) - sealed(G0) <= 0",
+      "alternative": "sealed(XFER_ZERO_SHOT) - sealed(G0) >= 0.05 (Holm p < 0.05)",
+      "sesoi": 0.05
+    },
+    {
+      "id": "H9_VALIDATED_CAUSAL_MEMORY_ABLATION",
+      "gate": "G",
+      "question": "Does VALIDATED_CAUSAL failure memory beat NO_MEM and RANDOM_MEM on unseen sealed tasks?",
+      "null": "sealed(MEM_VALIDATED_CAUSAL) - sealed(MEM_NONE) <= 0",
+      "alternative": "sealed(MEM_VALIDATED_CAUSAL) - sealed(MEM_NONE) >= 0.03 (Holm p < 0.05)",
+      "sesoi": 0.03
+    },
+    {
+      "id": "H10_AUTONOMOUS_EIG_RQ_DISCOVERY",
+      "gate": "A",
+      "question": "Does CAIN's Autonomous EIG Research-Question Generator allocate budget better than a fixed operator schedule?",
+      "null": "sealed(AUTO_EIG_RQ) - sealed(FIXED_RQ) <= 0",
+      "alternative": "sealed(AUTO_EIG_RQ) - sealed(FIXED_RQ) >= 0.03 (Holm p < 0.05) + non-prescribed RQs documented",
+      "sesoi": 0.03
+    },
+    {
+      "id": "H11_LIVE_TRINITY_COLLECTIVE_GT_G0",
+      "gate": "B/F",
+      "question": "On live Claude Haiku 4.5 across 6 real domains (36 tasks), does Unified FALSEWORK+PROOFLOOP+KEYSTONE+Collective+Memory beat 1-shot G0?",
+      "null": "pass(G4_SUPREME_COLLECTIVE) - pass(G0_ONESHOT) <= 0",
+      "alternative": "pass(G4_SUPREME_COLLECTIVE) - pass(G0_ONESHOT) >= 0.10 (Holm p < 0.05)",
+      "sesoi": 0.1
+    },
+    {
+      "id": "H12_LIVE_TRINITY_COLLECTIVE_GT_BLIND3X",
+      "gate": "C/F",
+      "question": "On live Claude Haiku 4.5 across 6 real domains (36 tasks), does Unified Trinity+Collective+Memory beat compute-matched 3x blind self-refine?",
+      "null": "pass(G4_SUPREME_COLLECTIVE) - pass(C1_BLIND_REFINE_3X) <= 0",
+      "alternative": "pass(G4_SUPREME_COLLECTIVE) - pass(C1_BLIND_REFINE_3X) >= 0.10 (Holm p < 0.05)",
+      "sesoi": 0.1
+    }
+  ]
+}

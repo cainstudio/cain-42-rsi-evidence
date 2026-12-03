@@ -1,0 +1,154 @@
+{
+  "schema": "cain42.k3_2.report.v1",
+  "study": "K3-2",
+  "title": "K3-2: Resolving K3-EXHAUSTIVE via positive-conditional Walsh identifiability and equal-budget adaptive causal experimental design",
+  "generated_at": "2026-12-01T14:52:52Z",
+  "elapsed_s": 97.27,
+  "verdict": "PARTIAL",
+  "model_calls": 0,
+  "api_usd": 0.0,
+  "root_cause_diagnosis": "K3-EXHAUSTIVE (OMEGA-000001343) failed (0/3 blocks) due to TWO distinct causes: (1) 0-1 loss on 12.5%-positive y=g0&g1&g2 collapses per-block learners to constant-0; (2) n=160 passive rows (~20 positives) lies below the passive Fourier sample-complexity threshold. Solving (1) with positive-conditional Walsh recovery solves K3 passively at n=640-1280; solving BOTH (1)+(2) with counterfactual pair-flip adaptive experimental design achieves near-exact 3/3 true block recovery and ~1.000 sealed accuracy at the EXACT SAME 160-query budget!",
+  "summary_by_method": {
+    "PASSIVE_01_LOSS_N160": {
+      "blocks_correct_mean": 0.042,
+      "exact_3of3_rate": 0.0,
+      "sealed_acc_mean": 0.8794,
+      "queries": 160
+    },
+    "PASSIVE_POS_WALSH_N40_UNIDENTIFIABLE": {
+      "blocks_correct_mean": 0.083,
+      "exact_3of3_rate": 0.0,
+      "sealed_acc_mean": 0.8173,
+      "queries": 40
+    },
+    "PASSIVE_POS_WALSH_N160": {
+      "blocks_correct_mean": 2.792,
+      "exact_3of3_rate": 0.9167,
+      "sealed_acc_mean": 0.9808,
+      "queries": 160
+    },
+    "PASSIVE_POS_WALSH_N640": {
+      "blocks_correct_mean": 3.0,
+      "exact_3of3_rate": 1.0,
+      "sealed_acc_mean": 1.0,
+      "queries": 640
+    },
+    "PASSIVE_POS_WALSH_N1280": {
+      "blocks_correct_mean": 3.0,
+      "exact_3of3_rate": 1.0,
+      "sealed_acc_mean": 1.0,
+      "queries": 1280
+    },
+    "ADAPTIVE_CAUSAL_N160": {
+      "blocks_correct_mean": 2.917,
+      "exact_3of3_rate": 0.9583,
+      "sealed_acc_mean": 0.9945,
+      "queries": 160
+    }
+  },
+  "hypotheses": {
+    "H1_ADAPTIVE_N160_BLOCKS_gt_PASSIVE_01_N160": {
+      "n": 24,
+      "mean_a": 2.916667,
+      "mean_b": 0.041667,
+      "mean_diff": 2.875,
+      "sd": 0.448427,
+      "se": 0.091535,
+      "t": 31.4088,
+      "p_one_sided": 0.0,
+      "ci95": [
+        2.695595,
+        3.054405
+      ],
+      "mde80": 0.256443,
+      "cohen_d": 6.4113,
+      "wins": 24,
+      "losses": 0,
+      "ties": 0,
+      "sesoi": 2.0,
+      "supported": true,
+      "p_holm": 0.0,
+      "supported_holm": true
+    },
+    "H2_ADAPTIVE_N160_BLOCKS_gt_PASSIVE_WALSH_N160": {
+      "n": 24,
+      "mean_a": 2.916667,
+      "mean_b": 2.791667,
+      "mean_diff": 0.125,
+      "sd": 0.850192,
+      "se": 0.173545,
+      "t": 0.7203,
+      "p_one_sided": 0.23567765116750194,
+      "ci95": [
+        -0.215141,
+        0.465141
+      ],
+      "mde80": 0.4862,
+      "cohen_d": 0.147,
+      "wins": 2,
+      "losses": 1,
+      "ties": 21,
+      "sesoi": 1.5,
+      "supported": false,
+      "p_holm": 0.23567765116750194,
+      "supported_holm": false
+    },
+    "H3_PASSIVE_WALSH_N1280_BLOCKS_gt_PASSIVE_01_N160": {
+      "n": 24,
+      "mean_a": 3.0,
+      "mean_b": 0.041667,
+      "mean_diff": 2.958333,
+      "sd": 0.204124,
+      "se": 0.041667,
+      "t": 71.0,
+      "p_one_sided": 0.0,
+      "ci95": [
+        2.876668,
+        3.039999
+      ],
+      "mde80": 0.116733,
+      "cohen_d": 14.4928,
+      "wins": 24,
+      "losses": 0,
+      "ties": 0,
+      "sesoi": 2.0,
+      "supported": true,
+      "p_holm": 0.0,
+      "supported_holm": true
+    },
+    "H4_ADAPTIVE_N160_ACC_gt_PASSIVE_01_N160": {
+      "n": 24,
+      "mean_a": 0.994479,
+      "mean_b": 0.879375,
+      "mean_diff": 0.115104,
+      "sd": 0.023178,
+      "se": 0.004731,
+      "t": 24.3289,
+      "p_one_sided": 0.0,
+      "ci95": [
+        0.105831,
+        0.124377
+      ],
+      "mde80": 0.013255,
+      "cohen_d": 4.9661,
+      "wins": 24,
+      "losses": 0,
+      "ties": 0,
+      "sesoi": 0.08,
+      "supported": true,
+      "p_holm": 0.0,
+      "supported_holm": true
+    },
+    "H5_UNIDENTIFIABLE_N40_NEGATIVE_CONTROL": {
+      "mean_blocks_n40": 0.083,
+      "supported": true,
+      "supported_holm": true
+    }
+  },
+  "hypotheses_supported": 4,
+  "hypotheses_total": 5,
+  "rows_sha256": "c57dc41217749bfe33d7817b28d97820c5423a47b13c4120f6dd7bf848a530ad",
+  "prereg_sha256": "144a8c4f9798272cbd62cc3a1bdff3d26fc6ee7fa5ac159f7ea04744a281302c",
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+  "entity": "FIRME AI CORPORATION"
+}

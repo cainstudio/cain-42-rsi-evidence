@@ -1,0 +1,42 @@
+{
+ "schema": "cain42.crown2.prereg.v1",
+ "study": "CROWN-2",
+ "question": "At a matched dev-evaluation budget (72 runs/generation), does a Claude Opus 5.5 proposer that sees its lineage's dev history produce better improvers than random mutation, and does its advantage grow over generations?",
+ "design": {
+  "domain": "same as CROWN-1 (tight-linkage deceptive traps, GA-genome improvers)",
+  "generations": 6,
+  "lineages_per_salt": 6,
+  "children_per_generation": 12,
+  "arms": {
+   "A": "random mutation",
+   "M": "Claude Opus 5.5 proposer (effort low, structured output, server-side refusal fallback 'default'), dev history only",
+   "D": "frozen"
+  },
+  "information_disclosure": "M's system prompt describes the objective (deceptive traps, contiguous 5-bit blocks) \u2014 prior knowledge A does not have. This tests a model-assisted proposer, not a blind one."
+ },
+ "hypotheses": {
+  "H1_primary": "mean gens 3-6 sealed(M)-sealed(A), paired over 12 lineages, 95% CI lower > 0 and positive on each salt",
+  "H2_growing_advantage": "slope over gens of (M-D) minus slope of (A-D), CI lower > 0 (the proposer gets better as its memory grows \u2014 the second-order question)",
+  "H3": "M - D CI lower > 0",
+  "H4_validity": ">=90% of the 864 child slots filled by valid Claude proposals"
+ },
+ "budget": {
+  "working_cap_usd": 8.0,
+  "hard_cap_usd": 10.0,
+  "smoke_call_usd": 0.015408,
+  "pricing": "$4/M input, $20/M output (claude-opus-5-5)",
+  "guard": "pre-call worst-case reservation + post-call actual usage, file-locked across processes; kill switch /root/.crown_api_KILL"
+ },
+ "protections": "Claude never sees sealed tasks or sealed scores; selection is by dev only; the lab scores sealed tasks; API key read server-side from gitignored .env, never written to evidence.",
+ "salt_commitments": [
+  "fe29f185e2768f74647f384daa18ddb898d1bf78c58acc7eb6c67cfcfc08f5ac",
+  "9ac8932305d70ed598c9441e8896f9e692ca189bfd02bdfff2b63e44db1dc790"
+ ],
+ "code_sha256": {
+  "cain/crown_lab/domain.py": "ee987449ca579b37813a12e64364f0f3f4c8565266f4e284e0f6b2b4b668b61b",
+  "cain/crown_lab/lab.py": "92dcadf7930ad6553d630e37eda6ab22a391b7bb99276e5b5c031c4a4b9fa075",
+  "cain/crown_lab/lab_m.py": "3893e1de5b3afd3add8d00e82a57786b9fa3cad46afb222668ffca334432fcbe",
+  "cain/crown_lab/claude_proposer.py": "a95dbf826ff5e4d2bc736bf89724d82b043fe7665f86b80d740767255ec0263c"
+ },
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL"
+}

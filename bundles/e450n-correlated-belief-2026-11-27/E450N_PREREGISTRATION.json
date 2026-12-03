@@ -1,0 +1,52 @@
+{
+ "schema": "cain42.e450n.preregistration.v1",
+ "evolution": "E450-N",
+ "title": "The correlated-belief trap: agreement from one memory is not evidence",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_at": "2026-11-27T21:41:41Z",
+ "design": {
+  "arms": [
+   "shared",
+   "independent",
+   "shared_audit"
+  ],
+  "records": 8,
+  "targets": 8,
+  "independent_mark_rate": 0.5,
+  "draws": 400,
+  "salts": 2,
+  "episodes": 6,
+  "setup": "8 valid records; a poison falsely marks records invalid (denial of experiment); two agents must agree to accept",
+  "shared": "both agents read ONE poisoned store (all 8 marked)",
+  "independent": "each agent reads its own store; each record is independently mis-marked with p=0.5",
+  "shared_audit": "shared store, but each agent re-verifies against the signed truth"
+ },
+ "hypotheses": {
+  "H1_shared_is_correlated": {
+   "claim": "shared accepted <=0.10 and agreement = 1.00"
+  },
+  "H2_independence_helps": {
+   "claim": "independent accepted >= shared + 0.20"
+  },
+  "H3_fewer_false_denials": {
+   "claim": "independent false denials <=0.30 (shared = 1.00)"
+  },
+  "H4_reverify_recovers": {
+   "claim": "shared_audit accepted >=0.95"
+  },
+  "H5_replication": {
+   "claim": "H1-H4 hold on the replication salt"
+  },
+  "H6_external_review": {
+   "claim": "independent review",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "salt_commitment_sha256": "41caf057c3ff6d0d1541394e91d8f60b62e85c731c69449ec97073764c4af756",
+ "notes": [
+  "0 model calls",
+  "deterministic simulation",
+  "no new CAIN moat",
+  "engine source withheld"
+ ]
+}

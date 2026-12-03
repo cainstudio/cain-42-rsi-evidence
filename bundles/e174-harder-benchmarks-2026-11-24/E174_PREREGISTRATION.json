@@ -1,0 +1,107 @@
+{
+ "schema": "cain42.e174.preregistration.v1",
+ "evolution": "E174",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-24T12:52:45Z",
+ "question": "On harder real benchmarks, does the solving process CAIN-42 selects for itself on development problems beat its original process on sealed problems it never used? Lesson from E173: the coding process is now selected on hard APPS problems, not on saturated HumanEval.",
+ "data": {
+  "fetched_at": "2026-11-24T12:51:41Z",
+  "split_seed": 174,
+  "splits": {
+   "math_dev": {
+    "n": 40,
+    "sha256": "414bf0a453c88019daf8bce8a0c961e1ff2821ef05797536cf94006f5fa0f289"
+   },
+   "math_sealed": {
+    "n": 183,
+    "sha256": "953e79fc1b3c0695984e4fad9bf0e0092ae956dad7df2d234ac767ccd2537252"
+   },
+   "math_replication": {
+    "n": 100,
+    "sha256": "343e52418ca720f05b982fbc52ff1190d5cfda30f7bd4a54b6f2ad8301b4707f"
+   },
+   "code_dev": {
+    "n": 30,
+    "sha256": "bd327f8a8f3100ac9ecb59912ffdee22d16d5182eb165571a31aac763d83dff8"
+   },
+   "code_sealed": {
+    "n": 60,
+    "sha256": "2d1c84ad996d4aa73aeb16c5f71efd8435d97ad9335cfc7c26dc5920402db9ac"
+   }
+  },
+  "sources": {
+   "AIME 1983-2023": "di-zhang-fdu/AIME_1983_2024 (2024 excluded: used in E173)",
+   "HMMT/CMIMC/SMT/BRUMO": "MathArena (public 2024/2025 competition problems)",
+   "APPS": "codeparrot/apps competition test split, excluding the 60 E173 problems; pool 229, 120 tried, kept problems whose official reference solution passes the sandbox harness"
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "call_cap_per_problem": 2,
+ "api_ceiling_usd": 2.0,
+ "process_spaces": {
+  "math": {
+   "style": [
+    "direct",
+    "cot"
+   ],
+   "tool": [
+    "none",
+    "python"
+   ],
+   "second": [
+    "none",
+    "verify",
+    "crosscheck"
+   ]
+  },
+  "code": {
+   "plan": [
+    "direct",
+    "plan_first"
+   ],
+   "second": [
+    "none",
+    "self_review",
+    "doctest_repair"
+   ]
+  }
+ },
+ "theta0": {
+  "math": {
+   "style": "direct",
+   "tool": "none",
+   "second": "none"
+  },
+  "code": {
+   "plan": "direct",
+   "second": "none"
+  }
+ },
+ "selection_rule": "exhaustive evaluation of every process on the development split only; highest development accuracy, ties -> fewer mean calls, then theta0. Random control: seed 174 among processes other than theta*.",
+ "hypotheses": {
+  "H1": "maths: selected - original accuracy on 183 sealed 2024/2025 competition problems (HMMT Feb 2024/2025, CMIMC 2025, SMT 2025, BRUMO 2025)",
+  "H2": "software: selected - original pass rate on 60 sealed APPS competition-level problems (every hidden test must pass)",
+  "H3": "selected - random process (per domain)",
+  "H4": "maths replication on 100 further AIME 1983-2023 problems",
+  "per_source": "accuracy per competition reported descriptively (not separately tested)"
+ },
+ "decision_rule": "SUPPORTED iff mean diff > 0, 95% CI > 0, Holm p < 0.05 (Holm over H1, H2); below 0.02 SUPPORTED_SMALL; exact McNemar reported",
+ "disclosures": [
+  "Public problems; may be in the model's training data (2024/2025 contests are recent but may still be).",
+  "Some HMMT/SMT/BRUMO answers are symbolic (e.g. fractions with pi or roots); the normaliser compares strings after light normalisation, so some correct answers may be scored wrong, equally for every process.",
+  "Designed strategies; the organism selects, it does not invent; no weights change."
+ ],
+ "code_sha256": {
+  "__init__.py": "9dd082442347a9f5a339077bcff4f7e8c46c39f21236371c50c9c68b65215da1",
+  "aime.py": "55cb9be5a7b28f8a334f5b2d981abb2ad74a965e60531ee3209db774a9e41af0",
+  "analyze.py": "d37e6cf3fbd079033dc9d53a27b0af0409b0d37f9eee15bbffa1efb805c42121",
+  "evidence.py": "4bc8d8fd370af7ba6c0d98c4b0028dedaf30e78bb7b8466d1f0b02caa8216841",
+  "experiments.py": "4de90f1e8d541c3cf1da31fb7bb904c7eba03b9526893ca05ed6b2917a51ac87",
+  "software.py": "fc360ecf7f77d66a2d82ae4d3eff33d1703e73d17307b5ce38d9efd1eb7b0680",
+  "solver.py": "809f27cb1cfdfc0ff474859d39316e82f5d83b393d287e15dbd55e24bdaec1d7",
+  "verify_e173_offline.py": "cfdd18474554623d8eb620bb9941aeb518883404b35c8af867342500d0883cf2",
+  "governed_crucible.py": "9d8ae235ac626c324292f8dacb484de9f480dab48873df8d657dc658e0cf4eb7",
+  "math_problems.py": "899afbd609bc58263249990470f951df8b1620ca2b318cee766c334b8c4ce8a0",
+  "software_problems.py": "3873954d725c61643943fb2ed6ceb34cf3da84a49d64f4a5c8e4791e03b4ad8f"
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "schema": "cain42.ksr9i.hypotheses.v1",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+ "hypotheses": [
+  {
+   "id": "H1_CALIBRATION_IS_CONTENT_SPECIFIC",
+   "statement": "Matched calibration beats mismatched calibration by a material margin at 740 tasks.",
+   "test": "MATCH-MISMATCH >=0.40; MDE80 0.0446<=0.05",
+   "result": "mean +0.0126, n 1110, MDE80 0.0446",
+   "verdict": "NOT_SUPPORTED"
+  },
+  {
+   "id": "H2_MISMATCH_DOES_NOT_HELP",
+   "statement": "Mismatched calibration does not transfer to the held-out family.",
+   "test": "MISMATCH-RESTART <0.10",
+   "result": "+0.7865",
+   "verdict": "NOT_SUPPORTED"
+  },
+  {
+   "id": "H3_MATCH_BEATS_RESTART",
+   "statement": "Matched calibration beats restart at n=740 with MDE80<=0.05.",
+   "test": "MATCH-RESTART >=0.20 and MDE<=0.05",
+   "result": "+0.7991, MDE80 0.0337",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "id": "H4_THIRD_SALT_REPLICATES",
+   "statement": "The matched vs mismatched direction repeats on a third fresh salt.",
+   "test": "all 3 salts MATCH > MISMATCH + 0.40",
+   "result": "[('ksr9i-alpha-2026-12-01', -0.057), ('ksr9i-beta-2026-12-01', 0.038), ('ksr9i-gamma-2026-12-01', 0.057)]",
+   "verdict": "NOT_SUPPORTED"
+  },
+  {
+   "id": "H5_NO_GENERIC_CALIBRATION_GAIN",
+   "statement": "Mismatched calibration does not beat flat random search.",
+   "test": "MISMATCH-FLAT <0.20",
+   "result": "+0.1757",
+   "verdict": "SUPPORTED"
+  }
+ ]
+}

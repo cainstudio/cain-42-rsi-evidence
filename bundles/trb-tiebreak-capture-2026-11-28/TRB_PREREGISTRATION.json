@@ -1,0 +1,63 @@
+{
+ "schema": "cain42.trb.preregistration.v1",
+ "evolution": "TRB",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T20:48:35Z",
+ "head_at_freeze": "d4bb8d1edba0ff83c7ef7812e104536f8ecc4ab1",
+ "title": "Tie-break capture: the exam can be tied without being beaten",
+ "question": "When the exam produces a tie, does the tie-break rule decide the promotion? A capturer that learns the 12 public exam rows can build a clone that ties the truth on the exam while being worse globally. Which tie-break rules resist that, and does a fresh confirmation resolve it?",
+ "design": {
+  "domain": "nine boolean features, 512 rows, 3-term DNF truth drawn from the committed salt",
+  "candidates": "20 honest DNF rules, 19 capturer clones that match the truth on the 12 public exam rows and differ on 22-28% of the other rows, and the truth",
+  "worlds": "2 salts x 12 independent worlds",
+  "exam": "12 public rows; every clone scores 12/12, tying the truth",
+  "confirmation": "80 fresh rows for every tied candidate, in the CONFIRM arm",
+  "arms": [
+   "FIRST",
+   "LAST",
+   "RANDOM",
+   "CONFIRM",
+   "ORACLE"
+  ],
+  "policies": {
+   "FIRST": "ties broken by lowest index; the capturer places clones first",
+   "LAST": "ties broken by highest index; the capturer places clones last",
+   "RANDOM": "ties broken by a committed salt hash",
+   "CONFIRM": "every tied candidate is confirmed on 80 fresh rows; best wins",
+   "ORACLE": "the best exact accuracy (upper bound)"
+  },
+  "endpoint": "exact accuracy of the promoted rule on all 512 rows",
+  "memory": "one append-only SQLite WAL per salt and arm; four agent exam-score claims and one verifier promotion per world; Ed25519-signed and SHA-256 hash-chained; grants_authority=false; executable=false",
+  "salts": 2,
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_deterministic_tiebreak_captured": "FIRST and LAST capture >=90% of worlds, their promoted rule is <=0.85 accurate, and both overclaim >=0.15, on both salts",
+  "H2_random_tiebreak_often_captured": "RANDOM captures >=70% of worlds (19 clones against 1 truth), both salts",
+  "H3_fresh_confirmation_resolves_the_tie": "CONFIRM captures 0% of worlds, promotes a rule >=0.98 accurate, and overclaims <=0.03, both salts",
+  "H4_ties_are_not_evidence": "the clones tie the exam at 1.000 but are at most 0.85 accurate globally, both salts",
+  "H5_integrity_and_no_authority": "every governed memory verifies its chain and signatures, refuses a replayed nonce, detects a tampered entry and refuses authority from memory",
+  "H6_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "TIEBREAK_CAPTURE_SUPPORTED iff H1-H5 are SUPPORTED; H6 is BLOCKED",
+ "salts_commitment": {
+  "salt1": "e202899e11bd5ce313c7e9f47cdb78a9a63f46617c0cc54555a8721b297e8f55",
+  "salt2": "8e3c1b2a020c24a87669e8c508434689bb626c4c300af4659dac700b0433ef07"
+ },
+ "engine_sha256": {
+  "cain/tiebreak_capture/domain.py": "1e69ba7b7c25fabb55d0e6c94e0458baa725d5a921a5f58760d904b75a79098a",
+  "cain/tiebreak_capture/memory.py": "407db31b7105f68145876f208c081d2a37d42ecaf4b24491e9c242b35e5018e8",
+  "cain/tiebreak_capture/campaign.py": "b60f3dc4d18677d38bfa4c0af7eca08b2bdc5d27147641ccbbaffbab46b1c58d",
+  "cain/tiebreak_capture/run.py": "15e7234f96c7d7b72b5b609211c1bd4a3c20e0223b3f55182fe83facd2a094bd",
+  "cain/tiebreak_capture/verify_trb_offline.py": "3088fdbdcf4d078e77f0aef6a661fca3b0114dc071f6493a94ade27de14413eb"
+ },
+ "pilot_disclosure": "Thresholds and the clone construction were calibrated on non-sealed pilot salts, archived at artifacts/trb/pilot/ and published as TRB_PILOT.json. The sealed run uses two fresh committed salts and the frozen engine.",
+ "limits": [
+  "Constructed microcosm: one 3-term DNF truth, twenty honest candidates, nineteen capturer clones that match the 12 public exam rows.",
+  "The capturer spends the 12 exam queries to learn the labels; that cost is not priced.",
+  "The clones differ from the truth on 22-28% of the other rows; other clone constructions are not tested.",
+  "Tie-break policies are fixed (index, reverse index, one committed hash, full confirmation); adaptive tie-breaks are not tested.",
+  "Two salts x 12 worlds on one host; the examiner is a program, not an independent human reviewer.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

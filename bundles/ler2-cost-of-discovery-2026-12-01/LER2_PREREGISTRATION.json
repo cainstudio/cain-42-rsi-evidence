@@ -1,0 +1,101 @@
+{
+ "api_usd": 0.0,
+ "created_at": "2026-12-01T15:06:36Z",
+ "design": {
+  "arms": [
+   "supplied",
+   "oracle",
+   "frozen",
+   "screen_1200x1",
+   "screen_1200x2",
+   "screen_1200x4",
+   "screen_1200x8"
+  ],
+  "cap": 4800,
+  "gates": [
+   "old",
+   "m100",
+   "m125",
+   "n24"
+  ],
+  "generations": 6,
+  "lineages_per_salt": 12,
+  "meta": [
+   {
+    "M": 4800,
+    "cap": 1200,
+    "worlds": 1
+   },
+   {
+    "M": 9600,
+    "cap": 1200,
+    "worlds": 2
+   },
+   {
+    "M": 19200,
+    "cap": 1200,
+    "worlds": 4
+   },
+   {
+    "M": 38400,
+    "cap": 1200,
+    "worlds": 8
+   }
+  ],
+  "salts": 2
+ },
+ "engine_files": {
+  "cain/csp/run.py": "b5a1d9df314a2af66b6a2c8ce637f4523cffadcf66cd71e9fbecd41a9f96b203",
+  "cain/ctd/run.py": "3418d7b262f040b5f461b811fd6cba8db993bc46d1d07329436708940aa4e372",
+  "cain/dg7/run.py": "9fd5dcdfad03db3b5ee2baca1c1008db1fdb5d4eab0ad9a900d0430de0c20bf7",
+  "cain/level_e_replication/run.py": "4a84bf97554fa54180ba3968621051a8de44b6f93c5434869cf00af2cce067c6",
+  "cain/level_e_replication/run2.py": "ce84c6df501c2f411e6df5ea47a8af161d986d256c5aa8a9e221965e23682890",
+  "cain/mgt/run.py": "07a29b0918e1fcef370a80962787e28008a80a3cb19372ff78e447775a8863c0",
+  "cain/sia6/run.py": "614104f61e4bd243d88090ae5a33a5aac8d9b747cf15b7bc8179d56316de1c87"
+ },
+ "external_review": "NOT_OBTAINED",
+ "hypotheses": {
+  "H1_selection_rises_with_M": "selection accuracy is non-decreasing in M",
+  "H2_identifiable": "some M reaches >=0.90 selection accuracy",
+  "H3_no_cum_gain": "no screen arm exceeds supplied cumulative true by >0.5",
+  "H4_efficiency_cost": "every M>0 has lower true-per-10k-evaluations than supplied",
+  "H5_oracle_ceiling": "supplied is within 0.5 of the oracle",
+  "H6_regime_variation": "the best gate differs across at least two regimes (exploratory)"
+ },
+ "model_calls": 0,
+ "pilot": {
+  "eff": {
+   "frozen": 0.09,
+   "oracle": 2.95,
+   "screen_1200x1": 0.89,
+   "screen_1200x2": 1.82,
+   "screen_1200x4": 1.77,
+   "screen_1200x8": 1.04,
+   "supplied": 2.95
+  },
+  "sel_acc": {
+   "frozen": 0.0,
+   "oracle": 1.0,
+   "screen_1200x1": 0.25,
+   "screen_1200x2": 0.75,
+   "screen_1200x4": 1.0,
+   "screen_1200x8": 0.75,
+   "supplied": 1.0
+  },
+  "verdict": "DISCOVERY_IDENTIFIABLE_BUT_UNECONOMIC"
+ },
+ "prereg_sha256": "b298f7b5325f3166e5d7a716370316a5a628d920ff1b57f66c8bf57935755240",
+ "primary_endpoint": "cumulative true components over six sealed generations, with the meta-budget charged in full; selection accuracy is the secondary endpoint",
+ "question": "LER-1 showed the supplied materiality repair replicates and that two discovery procedures lose to it. How many meta-evaluations identify the repair from the organism's own confirmed outcomes, and does any meta-budget pay for itself?",
+ "salt_commitment": "cc81be418f6d4c117b09a740612bad34bc70cb4c802e81e05b2db356bcab0a5d",
+ "schema": "cain42.ler2.preregistration.v1",
+ "sesoi": 0.5,
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+ "study": "LER-2",
+ "title": "The cost of discovering the repair: identifiability without economics",
+ "verdict_rule": {
+  "DISCOVERY_ECONOMIC": "some M>0 matches or beats the supplied efficiency",
+  "DISCOVERY_IDENTIFIABLE_BUT_UNECONOMIC": "some M reaches >=0.90 accuracy and no M>0 matches the supplied efficiency (within 0.05)",
+  "DISCOVERY_NOT_IDENTIFIABLE": "no M reaches 0.90"
+ }
+}

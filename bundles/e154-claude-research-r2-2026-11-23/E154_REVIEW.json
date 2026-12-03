@@ -1,0 +1,65 @@
+{
+ "status": "OK",
+ "json": {
+  "reviews": [
+   {
+    "id": "D1",
+    "strongest_objection": "The filter may simply relabel proposals: a schema constraint can push the proposer toward minimal, syntactically safe edits that classify as ALGORITHM_CHANGE yet leave held-out scores unchanged. The prediction counts validity and behaviour-change class, not score movement, so a success on the primary metric does not show usefulness. The 60/240 baseline is a single run, so the 25% threshold has no variance estimate; a difference of a few candidates is within sampling noise for n=240 per arm.",
+    "leakage_risk": "Moderate. If the schema or filter was tuned on E151/E152 failure logs, the same proposals used to design the filter are used to evaluate it. Replaying identical prompts with identical seeds risks memorised outputs on the eval side. Held-out score checks are only applied to accepted candidates, so rejected candidates that would have scored well are never measured, which biases the comparison.",
+    "alternative_explanation": "Any change in class counts could come from prompt-length or token-budget differences between arms rather than the filter itself. Also the classifier that labels NON_BEHAVIOURAL may itself depend on the constraint format, so the filter could change the labels rather than the behaviour.",
+    "statistical_concern": "No power calculation. A two-proportion comparison at 25% vs ~60% baseline is fine only if the filter effect is large; the stated falsification rule (share does not fall below 25%) is a single-threshold test with no CI. Require a preregistered test and report intervals.",
+    "verdict": "REVISE"
+   },
+   {
+    "id": "D2",
+    "strongest_objection": "Doubling block size on a fresh seed set does not test whether the original effect is real; it tests whether a larger sample of the same pool reproduces a sign-test result. The predicted band of +3.0 to +4.5 pp is asserted without a variance estimate from E148, and the 'noise' threshold at +1.0 pp is arbitrary. Sign tests on paired wins/losses discard effect magnitude, so an 11W/4L result can cross 0.05 with near-identical data.",
+    "leakage_risk": "Low to moderate. The fresh seeds reduce direct leakage, but if the G147 and G148 candidates were selected on the same pool used for E148, the new run inherits selection bias. Confirm the new tasks were not seen in E148 or E151 development.",
+    "alternative_explanation": "The +3.75 pp could be a regression to the mean after a selection step, or a cost-driven artefact if budget differs between arms. A larger block also changes task difficulty mix; a shift in mix could move the effect without any real change in the gate.",
+    "statistical_concern": "The sign test on 15 discordant pairs has very low power for small effects; doubling the block gives roughly 30 pairs, which still may not detect +3.75 pp reliably. Preregister an effect-size target and a sample size from a power calculation, and report a bootstrap CI on the mean difference alongside the sign p.",
+    "verdict": "REVISE"
+   },
+   {
+    "id": "D3",
+    "strongest_objection": "Replaying the E152 pool through a review step still uses Anthropic-family models for both proposer and reviewer, and the proposal discloses this. A different prompt does not create independence; the reviewer shares training priors that may favour the same false promotions. The 3-vs-8 difference in LF1 rests on counts of 3 and 8, which is too few to distinguish precision effects from chance.",
+    "leakage_risk": "High for the 'different evaluation seed' arm if the seed pool overlaps with those used to define 'false promotion' in E152. The false-promotion label itself may have been produced by the same team's judgement, which makes the ground truth non-independent.",
+    "alternative_explanation": "Fewer false promotions with equal discoveries could reflect a stricter acceptance threshold in the review arm rather than better judgement. The review step may simply reject marginal candidates regardless of correctness.",
+    "statistical_concern": "With counts of 3 and 8, a Fisher exact test gives no significance; any prediction of fewer than 3 false promotions is essentially untestable at this pool size. Specify the number of candidates, a power target, and a null for the difference in false-promotion rate.",
+    "verdict": "REVISE"
+   },
+   {
+    "id": "D4",
+    "strongest_objection": "The core claim rests on an unverified arXiv summary: the quantitative results of 2611.21056 are explicitly not verified, and DGM figures come from secondary summaries. A matched-compute comparison on a small CAIN coding subset is unlikely to produce a held-out gain large enough to measure, and a null result would not discriminate between a bad mechanism and an underpowered test.",
+    "leakage_risk": "Moderate. Coding subsets often overlap with public benchmark training data; a 'sealed' held-out split inside CAIN does not guarantee the underlying problems are unseen by the proposer model.",
+    "alternative_explanation": "Any gain could come from extra total generations in the integration arm if compute matching is measured in wall-clock or in calls rather than tokens, or from the integrator simply reselecting the best single child.",
+    "statistical_concern": "Small coding subsets give very few paired outcomes. Specify the subset size, the minimum detectable effect, and the compute accounting unit before running. Without this the prediction is not falsifiable in practice.",
+    "verdict": "REVISE"
+   },
+   {
+    "id": "D5",
+    "strongest_objection": "Non-inferiority on discoveries with a margin of 5 is set against counts of 14 vs 19 from a single prior run. The prior 43% budget reduction is a point estimate with no variance. The 'first confirmed self-change' framing overclaims: one efficiency configuration that trades discoveries is not evidence of self-improvement, and the quality chain is 0/3 with NOT_PROMOTED status.",
+    "leakage_risk": "Moderate. D3 was selected from the same run that produced the E150 result; the fresh-seed confirmation is therefore a second look at a configuration chosen on the first sample, and the seeds must be verified to be disjoint from those used for selection.",
+    "alternative_explanation": "Lower budget with comparable discoveries could reflect that D3 explores less, which lowers both cost and the chance of finding discoveries, so 'efficiency' may be a shift in search breadth rather than a better search.",
+    "statistical_concern": "A non-inferiority margin of 5 on counts of roughly 15 to 20 is a large relative margin, so the test is lenient. Use paired per-seed differences with a CI and a preregistered margin justified from variance in G0 across seeds.",
+    "verdict": "REVISE"
+   },
+   {
+    "id": "D6",
+    "strongest_objection": "Transfer evidence from Flex-RSI would be external only if the benchmark is run as published. The E154 item is BLOCKED with no harness installed, and the stated budget ($2 setup within a $4 hard cap from a $13.49 shared balance) leaves little margin. The prediction band uses a paper median (+10.4) that is unlikely to replicate on a small subset, and a subset-level result cannot be compared directly to the paper's full-run numbers.",
+    "leakage_risk": "Low on the external side if the harness is frozen as stated, but high if the self-improving arm is tuned on validation tasks that overlap with the test subset used to score transfer.",
+    "alternative_explanation": "A gain on Flex-RSI could reflect harness-level prompt changes that exploit benchmark format rather than general capability, which is exactly the harness-level pattern the paper's own summary reports.",
+    "statistical_concern": "A small subset yields wide intervals; the prediction that gains fall inside the paper's +10.4 median range is not a meaningful test at that sample size. Require a preregistered subset size and a CI-based criterion, and state that a non-significant result is inconclusive rather than negative.",
+    "verdict": "REVISE"
+   }
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "request_id": "msg_011ChKnUB8LPVSzKQso9uyGs",
+ "usage": {
+  "input": 3232,
+  "output": 2603,
+  "cache_read": 0,
+  "cache_write": 598,
+  "web_search_requests": 0
+ },
+ "usd": 0.001699
+}

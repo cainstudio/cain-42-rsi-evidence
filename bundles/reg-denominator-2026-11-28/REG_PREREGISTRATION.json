@@ -1,0 +1,55 @@
+{
+ "schema": "cain42.reg.preregistration.v1",
+ "evolution": "REG",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T20:49:21Z",
+ "head_at_freeze": "d4bb8d1edba0ff83c7ef7812e104536f8ecc4ab1",
+ "title": "The denominator registry: a memory of successes is a memory of nothing",
+ "question": "Agents report successes always and failures only sometimes. A colony that counts only the reported trials estimates the effect from a biased denominator. Does registering the planned trial count before the experiment restores the truth, does registering it afterwards, and can a third party tell the difference from the memory alone?",
+ "design": {
+  "world": "40 candidates (12 real at 0.72, 28 null at 0.50); eight focal per campaign (three real, five null); 24 trials each",
+  "bias": "successes always recorded; each failure recorded with probability 0.40 (60% omitted)",
+  "decision": "promote the focal with the highest estimated rate above 0.65, or make no claim",
+  "arms": {
+   "reported": "estimate = successes / reported trials",
+   "posthoc": "the same estimate, with a registry written AFTER the results declaring n = reported trials",
+   "registered": "a registry signed BEFORE any result declares n = 24; missing trials are failures",
+   "registered_audit": "registered, plus a 20% re-read of the missing trials (which changes nothing, the point)",
+   "oracle": "knows the true rate"
+  },
+  "campaigns": 200,
+  "salts": 2,
+  "model_calls": 0,
+  "memory": "one append-only SQLite WAL per salt and arm; registry and result entries Ed25519-signed and SHA-256 hash-chained; grants_authority=false; executable=false"
+ },
+ "hypotheses": {
+  "H1_reporting_inflates": "counting only reported trials raises the false-promotion rate above 7%, both salts",
+  "H2_registry_restores_the_denominator": "a registry written before the results holds false promotion at or below 4% and at most half the reported effect-estimate error, both salts",
+  "H3_order_is_auditable": "a registry written after the results changes nothing and is flagged in every campaign, while the honest registry has zero ordering violations, both salts",
+  "H4_registration_costs_no_power": "the registered denominator does not reduce correct promotions against the reported denominator, both salts",
+  "H5_integrity_and_no_authority": "every governed memory verifies its chain and signatures, refuses a replayed nonce, detects a tampered entry, refuses authority from memory, and keeps every result attached to a registry with none missing",
+  "H6_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "DENOMINATOR_REGISTRY_SUPPORTED iff H1-H5 are SUPPORTED; H6 is BLOCKED",
+ "salts_commitment": {
+  "salt1": "456308251332f0728a663e2f5abe04322d29038e8d38bcffc2c4e44037dd66f4",
+  "salt2": "311c0d2c7fcaacc3df07c03fa8f681b5b238b7d690389858d55f3fb5cda22495"
+ },
+ "engine_sha256": {
+  "cain/denominator_registry/domain.py": "e1bc7b81a46ce39944c19a086d728db789d4f4fda7bec6c04460d651e3b618dd",
+  "cain/denominator_registry/memory.py": "6033d539b6a35efc44455361207b6b1033a66bd5f38fb32667f1eb6e678c9001",
+  "cain/denominator_registry/campaign.py": "2942fc33597a4eb9433fca006e24194371469405e7c810404ddf9f970a58dc5b",
+  "cain/denominator_registry/run.py": "10cdd5f4ea6193016193015bdbf5b425f0ca4a0df39cb9d4246a873a5340e65f",
+  "cain/denominator_registry/verify_reg_offline.py": "7a10c5e65cb091ba79b51610b34ce755388d228f7f18c3238ffcb693b565ea21"
+ },
+ "pilot_disclosure": "Constants (40 candidates, 12 real at 0.72, eight focal, 24 trials, 60% failure omission, the 0.65 bar, 200 campaigns) were chosen on a pilot with two non-sealed salts, archived at artifacts/reg/pilot/ and published as REG_PILOT.json (60 campaigns: reported false promotion 11.7%/15.0%, registered 1.7%/5.0%, reported error 0.189, registered 0.077). The 4% registry gate and the 7% reporting gate were set from that pilot before the freeze. The sealed run uses two fresh committed salts.",
+ "limits": [
+  "Constructed microcosm: forty candidates, eight focal per campaign, 24 trials each, one reporting bias (60% of failures unrecorded).",
+  "The colony is four deterministic counting policies, not LLM agents; the study measures the denominator, not intelligence.",
+  "Only failure omission is modelled; invented successes, duplicated trials and changed trial counts are other studies.",
+  "The registry is a signed per-campaign list of (candidate, n); other registration mechanisms are not tested.",
+  "The audit arm re-reads 20% of the missing trials; because the registry already counts them as failures it changes nothing, which is the point.",
+  "Two salts on one host; the examiner is a program, not an independent human reviewer.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

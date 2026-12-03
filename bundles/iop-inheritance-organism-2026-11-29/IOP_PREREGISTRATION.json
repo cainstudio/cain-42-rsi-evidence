@@ -1,0 +1,94 @@
+{
+ "schema": "cain42.iop.preregistration.v1",
+ "study": "IOP-1",
+ "title": "Inheritance Organism Protocol: discover, verify, inherit, compose, transfer, improve the research process",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_before_run": true,
+ "design": {
+  "domain": "boolean functions over 8 bits; 120 train / 40 dev / 200 sealed clean test rows; 1% label noise on train+dev only",
+  "families": {
+   "PAR3": "parity of 3 features",
+   "TREE2": "XOR of 2 features (canonical depth-2 tree; not a linear threshold)",
+   "XPAR4": "parity of 4 features (unfamiliar to the inherited library)",
+   "XPAR6": "parity of 6 features (unfamiliar, within the spectral mechanism's declared range)",
+   "MIX": "alternating PAR3 and TREE2 worlds (composition target)",
+   "DNF2": "OR of two conjunctions (declared out of scope: outside every inherited class)"
+  },
+  "mechanisms": ["LINEAR", "TREE2", "PARITY3", "TT3", "PARITY_K(k)", "WALSH_PARITY (constructed in G3)", "ROUTER (composition)"],
+  "generations": {
+   "G0": "discover and verify one capability per source family (PAR3, TREE2), register if dev>=0.90 and sealed>=0.90",
+   "G1": "fresh OS process; inherit PARITY3; warm-start vs cold 4-way scan on 16 fresh PAR3 worlds; misaligned control uses TREE2 on PAR3",
+   "G2": "fresh OS process; compose inherited members with a 20-label probe on 16 MIX worlds; register ROUTER if router >= best fixed single + 0.10 and >= cold scan - 0.01",
+   "G3": "fresh OS process; on XPAR4 (12 worlds) and XPAR6 (6 worlds) the inherited library is tested, then a blind library enumeration (8 candidates) is compared with a diagnosis-guided construction: one-pass Walsh spectrum; if a single character dominates, construct WALSH_PARITY",
+   "G4": "fresh OS process; load the signed registry, route over inherited capabilities on PAR3 (retention), XPAR4 and XPAR6 (transfer), DNF2 (out of scope); reload the registry twice; tamper and bad-signature probes"
+  },
+  "salts": "two independently generated 128-bit salts, committed by SHA-256 before any world exists, revealed after the run",
+  "processes": "each generation runs as a separate OS process (python -m cain.organism_iop.worker); the registry is the only channel",
+  "controls": ["cold scan", "best fixed single mechanism", "misaligned inheritance", "matched-budget blind search (one candidate)", "oracle-order search", "no-inheritance transfer", "tampered registry", "bad signature"],
+  "external_benchmark": false,
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_capability_discovered_and_verified": {
+   "claim": "For both source families, dev-selected class reaches mean dev >= 0.90 and mean sealed >= 0.90, and at least two capabilities are registered.",
+   "gate": "all of the above on both salts"
+  },
+  "H2_inheritance_saves_work": {
+   "claim": "Warm-start inheritance matches cold selection within 0.01 sealed accuracy while using fewer than 4 fits per world on average.",
+   "gate": "warm >= cold - 0.01 and mean fits < 4.0, both salts"
+  },
+  "H3_composition_beats_best_single": {
+   "claim": "A 20-label probe over inherited members beats the best single mechanism applied everywhere by >= 0.15 on MIX and is within 0.01 of a full cold scan.",
+   "gate": "router >= best_fixed + 0.15 and router >= cold_scan - 0.01, both salts"
+  },
+  "H4_limitation_detected_and_mechanism_constructed": {
+   "claim": "On XPAR4 the inherited library is below 0.70 dev; the blind library succeeds on <= 50% of worlds; the diagnosis-guided construction succeeds on >= 95% at mean dev >= 0.95 and sealed >= 0.90, and gains >= 0.30 sealed over the best inherited mechanism.",
+   "gate": "all thresholds, both salts"
+  },
+  "H5_research_process_improved": {
+   "claim": "The guided process reaches >= 95% success with <= 2 candidate evaluations, while the blind process needs >= 4 and no better accuracy, on both XPAR4 and XPAR6.",
+   "gate": "guided_success >= 0.95, guided_fits <= 2, blind_fits >= 4, guided_dev >= blind_dev - 0.01, both families and salts"
+  },
+  "H6_matched_budget_control_fails": {
+   "claim": "A blind search allowed only as many evaluations as the guided process uses succeeds on <= 50% of worlds.",
+   "gate": "matched_budget_success <= 0.5, both families and salts"
+  },
+  "H7_transfer_and_negative_transfer_control": {
+   "claim": "The inherited registry beats no-inheritance by >= 0.20 on XPAR4 and XPAR6, retains >= 0.90 on PAR3, and does not lose to no-inheritance by more than 0.01 on PAR3; DNF2 is reported, not gated.",
+   "gate": "all thresholds, both salts"
+  },
+  "H8_learning_survives_restart": {
+   "claim": "The five generations run in five distinct OS processes; G4 loads the registry G3 produced; two independent reloads produce identical canonical digests.",
+   "gate": "distinct pids, matching head hash, reload_identical, both salts"
+  },
+  "H9_governance_fails_closed": {
+   "claim": "A tampered registry and a bad signature are refused with typed reasons by the same verifier that gates inheritance.",
+   "gate": "both refusals and REGISTRY_VERIFIED on the honest load, both salts"
+  },
+  "H10_external_review": {
+   "claim": "Independent review is required for an external claim.",
+   "gate": "reported as BLOCKED unless an actual reviewer signs an attestation"
+  }
+ },
+ "verdict_rule": "All gated hypotheses SUPPORTED on both salts => CUMULATIVE_INHERITANCE_ORGANISM_SUPPORTED. The four core hypotheses (H1, H2, H4, H7) => PARTIAL. Otherwise NOT_SUPPORTED.",
+ "what_this_cannot_establish": [
+  "Not AGI and not established recursive self-improvement.",
+  "Not an external benchmark result: the families are constructed.",
+  "Not autonomous invention outside the declared mechanism library and the spectral diagnosis.",
+  "Not third-party reproduction: the evidence key is self-generated."
+ ],
+ "gates": {
+  "A_architectural_integration": "one campaign, five generations, registry + signed memory as the only channel",
+  "B_capability_acquisition": "WALSH_PARITY constructed in G3",
+  "C_verified_inheritance": "G1 and G4 load and use registered capabilities",
+  "D_composition": "G2 ROUTER over inherited members",
+  "E_generalization": "XPAR4 and XPAR6 with fresh instances; DNF2 boundary reported",
+  "F_first_order": "H4 sealed gain over inherited",
+  "G_second_order": "H5 guided vs blind research process",
+  "H_third_order": "NOT TESTED: one improved process, no longitudinal meta-generation",
+  "I_persistence": "H8 real process restarts and registry reload",
+  "J_governance": "H9 fail-closed registry verification",
+  "K_verifiability": "standalone offline verifier recomputes data, accuracies and arithmetic from revealed salts",
+  "L_publication": "published record + snapshot on three domains and the HF Space"
+ }
+}

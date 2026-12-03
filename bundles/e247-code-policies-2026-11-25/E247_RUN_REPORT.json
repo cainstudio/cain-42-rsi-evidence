@@ -1,0 +1,332 @@
+{
+ "schema": "cain42.e247.run.v1",
+ "evolution": "E247",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-25T03:02:56Z",
+ "preregistration_sha256": "2c519743d60ce352c07f4686189257d21ca27365eb05ce361ddcbb67378ebbe8",
+ "verdict": "NOT_SUPPORTED",
+ "design": {
+  "envA": "6-node discrete nonlinear SCM (probit mechanisms, hidden confounder); 3 interventions; score 1-MAE",
+  "envB": "DNF rule-learning with 6 binary features; choose 2 features; score test accuracy",
+  "dev": "8 worlds per environment",
+  "sealed": "12 fresh-salt worlds per environment",
+  "code_policy": "def policy(state) -> int; sandboxed AST + restricted subprocess",
+  "generations": "G1..G3, 16 candidates each (12 model + 4 deterministic variants), equal generation compute",
+  "successor_rule": "promote only if the generation best beats the best of ALL prior candidates on development at equal compute",
+  "controls": "G0 reference, best of 16 random/variant candidates (compute-matched), random policy",
+  "statistics": "paired bootstrap over 24 sealed worlds, 2000 resamples"
+ },
+ "generations": [
+  {
+   "generation": 1,
+   "best_dev": 0.8513020833333333,
+   "prior_best_dev": null,
+   "champion_dev": 0.8513020833333333,
+   "promoted": false,
+   "champion_sha256": "9def7ca3ae8502ef15ce31cfd336ead7864341b25269fd33fd2a1601974b0fe4",
+   "champion_code": "def policy(state):\n    best = -1.0\n    pick = 0\n    for i in range(len(state[\"scores\"])):\n        if i not in state[\"chosen\"] and state[\"scores\"][i] > best:\n            best = state[\"scores\"][i]\n            pick = i\n    return pick\n",
+   "candidates": 17,
+   "best_sha256": "3804d3f4ddbb5e9043b6862e9bb6bb3edd5c3a0daf86611e125d45244118413f"
+  },
+  {
+   "generation": 2,
+   "best_dev": 0.8513020833333333,
+   "prior_best_dev": 0.8513020833333333,
+   "champion_dev": 0.8513020833333333,
+   "promoted": false,
+   "champion_sha256": "9def7ca3ae8502ef15ce31cfd336ead7864341b25269fd33fd2a1601974b0fe4",
+   "champion_code": "def policy(state):\n    best = -1.0\n    pick = 0\n    for i in range(len(state[\"scores\"])):\n        if i not in state[\"chosen\"] and state[\"scores\"][i] > best:\n            best = state[\"scores\"][i]\n            pick = i\n    return pick\n",
+   "candidates": 17,
+   "best_sha256": "3804d3f4ddbb5e9043b6862e9bb6bb3edd5c3a0daf86611e125d45244118413f"
+  },
+  {
+   "generation": 3,
+   "best_dev": 0.8513020833333333,
+   "prior_best_dev": 0.8513020833333333,
+   "champion_dev": 0.8513020833333333,
+   "promoted": false,
+   "champion_sha256": "9def7ca3ae8502ef15ce31cfd336ead7864341b25269fd33fd2a1601974b0fe4",
+   "champion_code": "def policy(state):\n    best = -1.0\n    pick = 0\n    for i in range(len(state[\"scores\"])):\n        if i not in state[\"chosen\"] and state[\"scores\"][i] > best:\n            best = state[\"scores\"][i]\n            pick = i\n    return pick\n",
+   "candidates": 17,
+   "best_sha256": "3804d3f4ddbb5e9043b6862e9bb6bb3edd5c3a0daf86611e125d45244118413f"
+  }
+ ],
+ "arms": {
+  "G0": {
+   "dev_mean": 0.8513020833333333,
+   "sealed_mean": 0.8587586805555555,
+   "sealed_per_world": [
+    0.9747916666666666,
+    0.97125,
+    0.976875,
+    0.9802083333333333,
+    0.9954166666666666,
+    0.9966666666666667,
+    0.9808333333333333,
+    0.995,
+    0.955,
+    0.9933333333333333,
+    0.9804166666666667,
+    0.99375,
+    0.725,
+    0.7333333333333333,
+    0.825,
+    0.6833333333333333,
+    0.8666666666666667,
+    0.675,
+    0.7333333333333333,
+    0.6666666666666666,
+    0.7583333333333333,
+    0.6916666666666667,
+    0.8,
+    0.6583333333333333
+   ],
+   "code_sha256": "9def7ca3ae8502ef15ce31cfd336ead7864341b25269fd33fd2a1601974b0fe4"
+  },
+  "final": {
+   "dev_mean": 0.8513020833333333,
+   "sealed_mean": 0.8587586805555555,
+   "sealed_per_world": [
+    0.9747916666666666,
+    0.97125,
+    0.976875,
+    0.9802083333333333,
+    0.9954166666666666,
+    0.9966666666666667,
+    0.9808333333333333,
+    0.995,
+    0.955,
+    0.9933333333333333,
+    0.9804166666666667,
+    0.99375,
+    0.725,
+    0.7333333333333333,
+    0.825,
+    0.6833333333333333,
+    0.8666666666666667,
+    0.675,
+    0.7333333333333333,
+    0.6666666666666666,
+    0.7583333333333333,
+    0.6916666666666667,
+    0.8,
+    0.6583333333333333
+   ],
+   "code_sha256": "9def7ca3ae8502ef15ce31cfd336ead7864341b25269fd33fd2a1601974b0fe4"
+  },
+  "compute16": {
+   "dev_mean": 0.8662760416666667,
+   "sealed_mean": 0.8471527777777778,
+   "sealed_per_world": [
+    0.9558333333333333,
+    0.98375,
+    0.976875,
+    0.9802083333333333,
+    0.9822916666666667,
+    0.9995833333333334,
+    0.9808333333333333,
+    0.9927083333333333,
+    0.9477083333333334,
+    0.9960416666666667,
+    0.9766666666666667,
+    0.9924999999999999,
+    0.725,
+    0.6583333333333333,
+    0.825,
+    0.825,
+    0.675,
+    0.675,
+    0.725,
+    0.6666666666666666,
+    0.7666666666666667,
+    0.7,
+    0.6666666666666666,
+    0.6583333333333333
+   ],
+   "code_sha256": "ab5637ae3c9d117f75c468759a2960ef91411b8a08c8dd9035b179b931e93849"
+  },
+  "random": {
+   "dev_mean": 0.8627083333333333,
+   "sealed_mean": 0.8196354166666667,
+   "sealed_per_world": [
+    0.9662499999999999,
+    0.9816666666666667,
+    0.976875,
+    0.9802083333333333,
+    0.9954166666666666,
+    0.9966666666666667,
+    0.9706250000000001,
+    0.99125,
+    0.9627083333333334,
+    0.9939583333333333,
+    0.9785416666666666,
+    0.99375,
+    0.6833333333333333,
+    0.5833333333333334,
+    0.6666666666666666,
+    0.675,
+    0.7333333333333333,
+    0.675,
+    0.675,
+    0.6416666666666667,
+    0.75,
+    0.49166666666666664,
+    0.65,
+    0.6583333333333333
+   ],
+   "code_sha256": "b111e0d515f37e7433838caa0892e24e02e90d9af81025a84c47149235a1e15b"
+  },
+  "G1": {
+   "dev_mean": 0.8513020833333333,
+   "sealed_mean": 0.8587586805555555,
+   "sealed_per_world": [
+    0.9747916666666666,
+    0.97125,
+    0.976875,
+    0.9802083333333333,
+    0.9954166666666666,
+    0.9966666666666667,
+    0.9808333333333333,
+    0.995,
+    0.955,
+    0.9933333333333333,
+    0.9804166666666667,
+    0.99375,
+    0.725,
+    0.7333333333333333,
+    0.825,
+    0.6833333333333333,
+    0.8666666666666667,
+    0.675,
+    0.7333333333333333,
+    0.6666666666666666,
+    0.7583333333333333,
+    0.6916666666666667,
+    0.8,
+    0.6583333333333333
+   ],
+   "code_sha256": "9def7ca3ae8502ef15ce31cfd336ead7864341b25269fd33fd2a1601974b0fe4"
+  },
+  "G2": {
+   "dev_mean": 0.8513020833333333,
+   "sealed_mean": 0.8587586805555555,
+   "sealed_per_world": [
+    0.9747916666666666,
+    0.97125,
+    0.976875,
+    0.9802083333333333,
+    0.9954166666666666,
+    0.9966666666666667,
+    0.9808333333333333,
+    0.995,
+    0.955,
+    0.9933333333333333,
+    0.9804166666666667,
+    0.99375,
+    0.725,
+    0.7333333333333333,
+    0.825,
+    0.6833333333333333,
+    0.8666666666666667,
+    0.675,
+    0.7333333333333333,
+    0.6666666666666666,
+    0.7583333333333333,
+    0.6916666666666667,
+    0.8,
+    0.6583333333333333
+   ],
+   "code_sha256": "9def7ca3ae8502ef15ce31cfd336ead7864341b25269fd33fd2a1601974b0fe4"
+  },
+  "G3": {
+   "dev_mean": 0.8513020833333333,
+   "sealed_mean": 0.8587586805555555,
+   "sealed_per_world": [
+    0.9747916666666666,
+    0.97125,
+    0.976875,
+    0.9802083333333333,
+    0.9954166666666666,
+    0.9966666666666667,
+    0.9808333333333333,
+    0.995,
+    0.955,
+    0.9933333333333333,
+    0.9804166666666667,
+    0.99375,
+    0.725,
+    0.7333333333333333,
+    0.825,
+    0.6833333333333333,
+    0.8666666666666667,
+    0.675,
+    0.7333333333333333,
+    0.6666666666666666,
+    0.7583333333333333,
+    0.6916666666666667,
+    0.8,
+    0.6583333333333333
+   ],
+   "code_sha256": "9def7ca3ae8502ef15ce31cfd336ead7864341b25269fd33fd2a1601974b0fe4"
+  }
+ },
+ "hypotheses": {
+  "H1_gt_best_prior": {
+   "control": "H1_gt_best_prior",
+   "mean_diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p_one_sided": 1.0,
+   "verdict": "NOT_SUPPORTED"
+  },
+  "H2_gt_compute_matched": {
+   "control": "H2_gt_compute_matched",
+   "mean_diff": 0.011605902777777769,
+   "ci95": [
+    -0.01019965277777779,
+    0.03539062500000001
+   ],
+   "p_one_sided": 0.8540729635182409,
+   "verdict": "NOT_SUPPORTED"
+  },
+  "H3_gt_random": {
+   "control": "H3_gt_random",
+   "mean_diff": 0.03912326388888887,
+   "ci95": [
+    0.01548611111111109,
+    0.06582465277777776
+   ],
+   "p_one_sided": 1.0,
+   "verdict": "SUPPORTED"
+  },
+  "H4_code_validity": {
+   "valid": 36,
+   "attempted": 36,
+   "verdict": "SUPPORTED"
+  },
+  "H5_promotion_rule": {
+   "verdict": "SUPPORTED",
+   "note": "promotion compared each generation to the best of all prior candidates at equal 16-candidate compute"
+  }
+ },
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "reviewer": null
+ },
+ "resources": {
+  "wall_s": 312.04,
+  "model_calls": 12,
+  "hosts": 1,
+  "api_spend_usd": 0.003264
+ },
+ "limits": [
+  "constructed environments; 8 dev + 12 sealed worlds each",
+  "one model, one run; 36 model policies across 3 generations",
+  "code withheld; SHA-256 and per-world results published",
+  "the external reviewer is BLOCKED, not claimed",
+  "same team wrote environments, policies and verifier",
+  "negative results are published unchanged"
+ ]
+}

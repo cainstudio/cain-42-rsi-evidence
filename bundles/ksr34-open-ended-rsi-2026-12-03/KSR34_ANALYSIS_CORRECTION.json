@@ -1,0 +1,129 @@
+{
+ "schema": "cain42.ksr34.analysis-correction.v1",
+ "id": "D1",
+ "reason": "KSR-34 analysis correction (D1) \u2014 recompute from the UNCHANGED sealed rows.\n\nTwo defects in the as-shipped analysis (cain/ksr34/run.py), found after the run:\n  D1a  Within-arm hypotheses (treatment == control: H26-H31, H43, H44) were computed\n       as a paired contrast of an arm against itself, so every difference was 0 and\n       every one was labelled INFORMATIVE_NULL. The preregistered quantity is the\n       per-world metric itself (gen6-gen3, gen6-gen1, library growth, adoptions)\n       tested against 0. Corrected: one-sample paired test of the per-world value.\n  D1d  95% CIs had zero width (t-quantile helper called with the wrong tail); recomputed.\n  D1b  decide() tested NEGATIVE with the upper-tail p-value, so a large negative\n       effect (H24/H25 collective, -0.39) could never be NEGATIVE. Corrected: the\n       NEGATIVE branch uses the lower-tail p-value (1 - p_upper).\nNo raw row, salt, world, arm, threshold, SESOI or hypothesis changed. The as-shipped\nreport is preserved as KSR34_REPORT.v1.json.",
+ "changed": [
+  {
+   "id": "H11",
+   "name": "KSR34_BEATS_FIXED_M8_HELDOUT",
+   "as_shipped": "INFORMATIVE_NULL",
+   "corrected": "INCONCLUSIVE",
+   "mean": 0.086371
+  },
+  {
+   "id": "H19",
+   "name": "FIXED16_BEATS_FIXED8_PRIMARY",
+   "as_shipped": "INFORMATIVE_NULL",
+   "corrected": "INCONCLUSIVE",
+   "mean": 0.083659
+  },
+  {
+   "id": "H24",
+   "name": "MULTI_BEATS_KSR34_PRIMARY",
+   "as_shipped": "INCONCLUSIVE",
+   "corrected": "NEGATIVE",
+   "mean": -0.393229
+  },
+  {
+   "id": "H25",
+   "name": "MULTI_BEATS_STRONGEST_SINGLE_PRIMARY",
+   "as_shipped": "INCONCLUSIVE",
+   "corrected": "NEGATIVE",
+   "mean": -0.367513
+  },
+  {
+   "id": "H26",
+   "name": "KSR34_COMPOUNDS_PRIMARY",
+   "as_shipped": "INFORMATIVE_NULL",
+   "corrected": "CONFIRMED",
+   "mean": 0.154297
+  },
+  {
+   "id": "H27",
+   "name": "KSR34_COMPOUNDS_FROM_GEN1",
+   "as_shipped": "INFORMATIVE_NULL",
+   "corrected": "CONFIRMED",
+   "mean": 0.664062
+  },
+  {
+   "id": "H28",
+   "name": "KSR34_COMPOUNDS_DEPTH3",
+   "as_shipped": "INFORMATIVE_NULL",
+   "corrected": "CONFIRMED",
+   "mean": 0.182943
+  },
+  {
+   "id": "H29",
+   "name": "KSR34_COMPOUNDS_DEPTH3_FROM_GEN1",
+   "as_shipped": "INFORMATIVE_NULL",
+   "corrected": "CONFIRMED",
+   "mean": 0.794271
+  },
+  {
+   "id": "H30",
+   "name": "KSR34_COMPOUNDS_TRANSFER",
+   "as_shipped": "INFORMATIVE_NULL",
+   "corrected": "CONFIRMED",
+   "mean": 0.18099
+  },
+  {
+   "id": "H31",
+   "name": "FROZEN_DOES_NOT_COMPOUND",
+   "as_shipped": "INFORMATIVE_NULL",
+   "corrected": "CONFIRMED",
+   "mean": 0.142904
+  },
+  {
+   "id": "H34",
+   "name": "POISON_VERIFIED_BEATS_TRUST",
+   "as_shipped": "INFORMATIVE_NULL",
+   "corrected": "INCONCLUSIVE",
+   "mean": 0.079102
+  },
+  {
+   "id": "H40",
+   "name": "KSR34_NARROWER_TRANSFER_GAP",
+   "as_shipped": "INCONCLUSIVE",
+   "corrected": "NEGATIVE",
+   "mean": -0.102214
+  },
+  {
+   "id": "H43",
+   "name": "KNOWLEDGE_ACCUMULATES",
+   "as_shipped": "INFORMATIVE_NULL",
+   "corrected": "CONFIRMED",
+   "mean": 107.9375
+  },
+  {
+   "id": "H44",
+   "name": "META_ADAPTS",
+   "as_shipped": "INFORMATIVE_NULL",
+   "corrected": "CONFIRMED",
+   "mean": 3.041667
+  }
+ ],
+ "as_shipped_verdicts": {
+  "CAPABILITY_DISCOVERY": "SUPPORTED",
+  "ARCHITECTURE_INVENTION": "PARTIAL",
+  "ALGORITHM_INVENTION": "SUPPORTED",
+  "CAUSAL_IMPROVEMENT": "SUPPORTED",
+  "META_IMPROVEMENT": "PARTIAL",
+  "KNOWLEDGE_COMPOUNDING": "PARTIAL",
+  "CROSS_DOMAIN_TRANSFER": "PARTIAL",
+  "RECURSIVE_COMPOUNDING": "PARTIAL",
+  "LEVEL_E": "LEVEL_E_NOT_ESTABLISHED"
+ },
+ "corrected_verdicts": {
+  "CAPABILITY_DISCOVERY": "SUPPORTED",
+  "ARCHITECTURE_INVENTION": "NOT_SUPPORTED",
+  "ALGORITHM_INVENTION": "SUPPORTED",
+  "CAUSAL_IMPROVEMENT": "SUPPORTED",
+  "META_IMPROVEMENT": "PARTIAL",
+  "KNOWLEDGE_COMPOUNDING": "SUPPORTED",
+  "CROSS_DOMAIN_TRANSFER": "PARTIAL",
+  "RECURSIVE_COMPOUNDING": "NOT_SUPPORTED_TASK_LEVEL_ACCUMULATION_ONLY",
+  "COLLECTIVE": "NEGATIVE",
+  "LEVEL_E": "LEVEL_E_NOT_ESTABLISHED"
+ },
+ "raw_rows_unchanged": true
+}

@@ -1,0 +1,54 @@
+{
+ "schema": "cain42.cbt.preregistration.v1",
+ "evolution": "E426-C",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T16:20:30Z",
+ "head_at_freeze": "99196e47f575adcbbcd3cec445da44d1bbe54e14",
+ "title": "The content boundary test: does a colony beat one agent that holds everything?",
+ "question": "E425-L's falsifier. Give one agent all eight primitives and the same experience; four specialists hold two each and share one governed memory. Does the colony beat the all-content single on four-step cross-field tasks?",
+ "design": {
+  "tasks": "four-step cross-field programs",
+  "sealed": 24,
+  "dev": 32,
+  "macros": 16,
+  "salts": 2,
+  "arms": [
+   "COLONY",
+   "SOLO_ALL_PRIMS",
+   "SOLO_ALL_MACROS",
+   "SOLO_FIELD",
+   "SILOED"
+  ],
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_content_parity": "colony and the all-content depth-4 single solve the same number on both salts",
+  "H2_search_efficiency": "colony expansions < all-content depth-4 single expansions on both salts",
+  "H3_content_boundary": "colony minus field-limited single >= 18/24 on both salts, and the field-limited single <= 8/24 (collisions allowed)",
+  "H4_all_content_single": "colony equals a single agent given the same 16 macros exactly (solves and expansions)",
+  "H5_governance": "6/6 probes; the insider's false macro claim is rejected",
+  "H6_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "CONTENT_BOUNDARY_PARITY_SUPPORTED iff H1-H5 SUPPORTED (H6 BLOCKED); otherwise NOT_SUPPORTED",
+ "salts_commitment": {
+  "salt1": "795e071b462b990c71d98d7962f023203902cd69725296021b00fa6e0de9f894",
+  "salt2": "d034b792b2b0a045b73497ef5df66a025be62a81ad8b1c747a4ba1c2b931301b"
+ },
+ "engine_sha256": {
+  "cain/content_boundary/run.py": "41f50fed19eb9c1924c0cd8f9ad7529975f7c84b6857d7495e6fa8ce3a56acbc",
+  "cain/cain2027/e420m/domain.py": "6a0352b15f3d45541c621e461531647f40eefe70d9a9a94b66e42d8528c149ee",
+  "cain/cain2027/e422m/memory.py": "ce350d817c0755584ffabc05741daef751649659718168f52144799d434a39a9"
+ },
+ "pilot": {
+  "file": "CBT_PILOT_RUN_REPORT.json",
+  "salts": "SALTS.pilot.json",
+  "note": "A development run on separate salts preceded this freeze; H3's collision allowance and the gap threshold were set after it. No arm, task or metric changed."
+ },
+ "limits": [
+  "Constructed value-algebra microcosm; deterministic arithmetic, not LLM agents; 0 model calls.",
+  "The all-content single is given the same 16 macros; H4 is exact by construction.",
+  "Specialists can collide with a cross-field target; the boundary is not a hard zero.",
+  "Parity is solved tasks; efficiency counts solver expansions, not wall-clock.",
+  "One host; two salts; external reviewer NOT OBTAINED; not general RSI."
+ ]
+}

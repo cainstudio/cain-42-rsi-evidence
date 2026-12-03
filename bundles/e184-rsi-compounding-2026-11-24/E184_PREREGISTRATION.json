@@ -1,0 +1,55 @@
+{
+ "schema": "cain42.e184.preregistration.v1",
+ "evolution": "E184",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-24T16:06:03Z",
+ "question": "Does the E183 RSI capability stack compound PER STEP on fresh sealed tasks across three independent replications?",
+ "substrate": "deterministic four-concept compositional engine (E183 domain + stack), no model calls, $0",
+ "engine_sha256": {
+  "engine_domain.py": "dc0a9e51aa3e4024ea41384a3b12d8b015f36324ba9d710ac1ea0b532782d201",
+  "engine_stack.py": "394af59edd2dca43d7f17e9a2d81c9b8d34296263679971e2a6dd182ebfdf5fe"
+ },
+ "design": {
+  "replications": 3,
+  "dev_tasks_per_rep": 28,
+  "dev_seed_offsets": {
+   "rep1": 10000,
+   "rep2": 20000,
+   "rep3": 30000
+  },
+  "sealed_tasks_per_rep": 48,
+  "sealed_total": 144,
+  "sealed_concept_counts": "12 per concept count 1-4",
+  "sealed_generation": "deterministic from the committed 32-byte salt; salt revealed only after the run",
+  "generations": 4,
+  "solver": "up to two library entries, 2,000-candidate budget",
+  "promotion": "strict sealed-rate improvement plus G0 retention",
+  "control": "frozen primitive library at 2x budget"
+ },
+ "salt_commitments_sha256": {
+  "rep1": "cf580da5e872fd59d3f4b166ffd1e1ce16b434a0132397e25889439e41013f6a",
+  "rep2": "56f90fa75f5c27c3921803de1ee862da8a3bf4514d29ffe8406ad212f1d7441d",
+  "rep3": "416115a43ab8b76cd8e8595565897bf7ea4437782721578a1c89c9ef8c72614a"
+ },
+ "salt_master_commitment_sha256": "5e23401f49742baf8509caed28e48a2f9c9852591e0045bd887683fabdb826f3",
+ "hypotheses": {
+  "H1": "COMPOUNDING: both per-step effects (G1-G0 and G2-G1) are positive in the pooled 144 sealed tasks and both Holm-adjusted one-sided exact McNemar p-values are < 0.05",
+  "H2": "CONTROL: the 2x-budget frozen library stays flat and is lower than G2 in every replication",
+  "H3": "RETENTION: all G0-solved sealed tasks remain solved at G2 in every replication",
+  "H4": "DIAGNOSIS: C01 precision and recall are >= 0.50 in every replication (expected to fail; E179 blind-spot convergence)",
+  "H5": "CAPABILITIES: report the 12-feature audit per replication (no threshold)",
+  "H6": "EVIDENCE: the standalone verifier re-executes the engine from the revealed salts and rejects every tamper fixture",
+  "H7": "CLAIMS: no AGI/general-RSI claim; status line everywhere",
+  "H8": "PLATEAU: G2-G3 and G3-G4 are reported (expected null or rollback); no claim of indefinite compounding"
+ },
+ "per_step_rule": "Report per-replication and pooled exact McNemar for G1-G0, G2-G1, G3-G2, G4-G3 and cumulative G2-G0. If a per-step result is not individually significant, say so. H1 uses the pooled per-step tests with Holm across the two steps.",
+ "verdict_rule": "COMPOUNDING_SUPPORTED iff H1; otherwise COMPOUNDING_NOT_ESTABLISHED. Report the result exactly as it comes out; no changes after this freeze.",
+ "limits": [
+  "constructed four-concept compositional domain",
+  "same team wrote domain, solver, tasks and verifier",
+  "no external reviewer",
+  "no model calls",
+  "one host",
+  "finite macro library (saturation expected)"
+ ]
+}

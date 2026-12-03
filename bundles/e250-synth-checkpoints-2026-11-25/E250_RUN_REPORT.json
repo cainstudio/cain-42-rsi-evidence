@@ -1,0 +1,438 @@
+{
+ "schema": "cain42.e250.run.v1",
+ "evolution": "E250",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-25T10:42:43Z",
+ "preregistration_sha256": "12c56632917316def5f702644c1ddc0e629b05e671fa39e338c80eb2d6a06fef",
+ "verdict": "NOT_SUPPORTED",
+ "design": {
+  "env": "graph edge queries: 5 nodes, 10 edges, choose 3, predict triangle/connected/isolated",
+  "dev_worlds": 12,
+  "sealed_worlds": 16,
+  "generations": 3,
+  "candidates": "48 per generation: 40 DSL grid + 8 model trace programs",
+  "dsl": "max, sequential conditional information, hybrid (MI + w*conditional), diverse (MI - w*overlap), min, random",
+  "checkpoint": "after each generation, candidates/scores/best/chain are written and fsynced before the next model call",
+  "successor_rule": "promote only if generation best beats the best of all prior candidates on dev at equal 48-candidate compute",
+  "controls": "G0 max-score, compute-matched best of 48 DSL programs, random",
+  "model": "claude-sonnet-5-5 (traces/counterfactuals, not scalar)",
+  "hard_budget_usd": 5.6
+ },
+ "generations": [
+  {
+   "gen": 1,
+   "best_dev": 0.6749999999999999,
+   "champion_dev": 0.6749999999999999,
+   "promoted": true,
+   "top8": [
+    {
+     "program": {
+      "kind": "hybrid",
+      "param": 2.0
+     },
+     "dev": 0.6749999999999999
+    },
+    {
+     "program": {
+      "kind": "hybrid",
+      "param": 0.3
+     },
+     "dev": 0.6694444444444444
+    },
+    {
+     "program": {
+      "kind": "hybrid",
+      "param": 0.4
+     },
+     "dev": 0.6694444444444444
+    },
+    {
+     "program": {
+      "kind": "hybrid",
+      "param": 0.5
+     },
+     "dev": 0.6694444444444444
+    },
+    {
+     "program": {
+      "kind": "hybrid",
+      "param": 0.6
+     },
+     "dev": 0.6694444444444444
+    },
+    {
+     "program": {
+      "kind": "hybrid",
+      "param": 0.7
+     },
+     "dev": 0.6694444444444444
+    },
+    {
+     "program": {
+      "kind": "hybrid",
+      "param": 0.8
+     },
+     "dev": 0.6694444444444444
+    },
+    {
+     "program": {
+      "kind": "hybrid",
+      "param": 0.9
+     },
+     "dev": 0.6694444444444444
+    }
+   ],
+   "model": {
+    "status": "OK",
+    "usd": 0.013338
+   }
+  },
+  {
+   "gen": 2,
+   "best_dev": 0.6749999999999999,
+   "champion_dev": 0.6749999999999999,
+   "promoted": false,
+   "top8": [
+    {
+     "program": {
+      "kind": "hybrid",
+      "param": 1.9
+     },
+     "dev": 0.6749999999999999
+    },
+    {
+     "program": {
+      "kind": "hybrid",
+      "param": 1.95
+     },
+     "dev": 0.6749999999999999
+    },
+    {
+     "program": {
+      "kind": "hybrid",
+      "param": 2.05
+     },
+     "dev": 0.6749999999999999
+    },
+    {
+     "program": {
+      "kind": "hybrid",
+      "param": 2.1
+     },
+     "dev": 0.6749999999999999
+    },
+    {
+     "program": {
+      "kind": "hybrid",
+      "param": 2.0
+     },
+     "dev": 0.6749999999999999
+    },
+    {
+     "program": {
+      "kind": "hybrid",
+      "param": 1.05
+     },
+     "dev": 0.6701388888888888
+    },
+    {
+     "program": {
+      "kind": "hybrid",
+      "param": 0.25
+     },
+     "dev": 0.6694444444444444
+    },
+    {
+     "program": {
+      "kind": "hybrid",
+      "param": 0.35
+     },
+     "dev": 0.6694444444444444
+    }
+   ],
+   "model": {
+    "status": "OK",
+    "usd": 0.013278
+   }
+  },
+  {
+   "gen": 3,
+   "best_dev": 0.6749999999999999,
+   "champion_dev": 0.6749999999999999,
+   "promoted": false,
+   "top8": [
+    {
+     "program": {
+      "kind": "hybrid",
+      "param": 1.8
+     },
+     "dev": 0.6749999999999999
+    },
+    {
+     "program": {
+      "kind": "hybrid",
+      "param": 1.85
+     },
+     "dev": 0.6749999999999999
+    },
+    {
+     "program": {
+      "kind": "hybrid",
+      "param": 1.95
+     },
+     "dev": 0.6749999999999999
+    },
+    {
+     "program": {
+      "kind": "hybrid",
+      "param": 2.0
+     },
+     "dev": 0.6749999999999999
+    },
+    {
+     "program": {
+      "kind": "hybrid",
+      "param": 1.9
+     },
+     "dev": 0.6749999999999999
+    },
+    {
+     "program": {
+      "kind": "hybrid",
+      "param": 2.05
+     },
+     "dev": 0.6749999999999999
+    },
+    {
+     "program": {
+      "kind": "hybrid",
+      "param": 2.1
+     },
+     "dev": 0.6749999999999999
+    },
+    {
+     "program": {
+      "kind": "hybrid",
+      "param": 2.15
+     },
+     "dev": 0.6749999999999999
+    }
+   ],
+   "model": {
+    "status": "OK",
+    "usd": 0.013338
+   }
+  }
+ ],
+ "arms": {
+  "G0": {
+   "sealed_mean": 0.6885416666666667,
+   "sealed_per_world": [
+    0.7083333333333334,
+    0.7166666666666667,
+    0.6583333333333333,
+    0.8083333333333333,
+    0.7333333333333333,
+    0.5833333333333334,
+    0.7083333333333334,
+    0.6916666666666667,
+    0.65,
+    0.675,
+    0.65,
+    0.6,
+    0.7333333333333333,
+    0.7,
+    0.7416666666666667,
+    0.6583333333333333
+   ],
+   "program": {
+    "kind": "max"
+   }
+  },
+  "final": {
+   "sealed_mean": 0.6921875,
+   "sealed_per_world": [
+    0.7083333333333334,
+    0.7166666666666667,
+    0.6666666666666666,
+    0.8083333333333333,
+    0.6916666666666667,
+    0.6,
+    0.7083333333333334,
+    0.7166666666666667,
+    0.5666666666666667,
+    0.7083333333333334,
+    0.7166666666666667,
+    0.6833333333333333,
+    0.7333333333333333,
+    0.6416666666666667,
+    0.725,
+    0.6833333333333333
+   ],
+   "program": {
+    "kind": "hybrid",
+    "param": 2.0
+   }
+  },
+  "compute48": {
+   "sealed_mean": 0.6916666666666667,
+   "sealed_per_world": [
+    0.7083333333333334,
+    0.7166666666666667,
+    0.6666666666666666,
+    0.8083333333333333,
+    0.6916666666666667,
+    0.625,
+    0.7083333333333334,
+    0.6916666666666667,
+    0.5666666666666667,
+    0.7083333333333334,
+    0.65,
+    0.6833333333333333,
+    0.7333333333333333,
+    0.7,
+    0.725,
+    0.6833333333333333
+   ],
+   "program": {
+    "kind": "hybrid",
+    "param": 1.05
+   }
+  },
+  "random": {
+   "sealed_mean": 0.6682291666666667,
+   "sealed_per_world": [
+    0.6583333333333333,
+    0.6583333333333333,
+    0.6,
+    0.7416666666666667,
+    0.725,
+    0.6416666666666667,
+    0.7333333333333333,
+    0.6583333333333333,
+    0.5583333333333333,
+    0.6166666666666667,
+    0.65,
+    0.6416666666666667,
+    0.7583333333333333,
+    0.65,
+    0.7083333333333334,
+    0.6916666666666667
+   ],
+   "program": {
+    "kind": "random"
+   }
+  }
+ },
+ "hypotheses": {
+  "H1_synth_gt_G0": {
+   "mean_diff": 0.0036458333333333343,
+   "ci95": [
+    -0.015624999999999986,
+    0.022916666666666655
+   ],
+   "p_one_sided": 0.6346826586706646,
+   "verdict": "NOT_SUPPORTED"
+  },
+  "H2_gt_compute": {
+   "mean_diff": 0.0005208333333333384,
+   "ci95": [
+    -0.010937499999999982,
+    0.012499999999999997
+   ],
+   "p_one_sided": 0.5577211394302849,
+   "verdict": "NOT_SUPPORTED"
+  },
+  "H3_gt_random": {
+   "mean_diff": 0.02395833333333333,
+   "ci95": [
+    0.004687499999999983,
+    0.04322916666666666
+   ],
+   "p_one_sided": 0.9900049975012494,
+   "verdict": "SUPPORTED"
+  },
+  "H4_checkpoints": {
+   "verdict": "SUPPORTED",
+   "generations": 4
+  },
+  "H5_external_review": {
+   "verdict": "BLOCKED",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "checkpoints": [
+  {
+   "gen": 0,
+   "candidates_sha256": "1a515d0748f10153714a9306ca48540ecce5006afa490b2caa2895e3a5a48ad6",
+   "scores_sha256": "d3650bf9f064257244a11f66ea4a118415da644d46acb2ad31696efc258356c9",
+   "best": {
+    "program": {
+     "kind": "max"
+    },
+    "dev": 0.6576388888888889
+   },
+   "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+   "hash": "10c164cec700fbee2f1a6d7f2ac67ee6cffd41f3d414e30bb4fab8663b50f9dc"
+  },
+  {
+   "gen": 1,
+   "candidates_sha256": "d2c33d1fcb4ee67809ba622cf7b54077f6b2530cec80b00df1fd18d5a3b09058",
+   "scores_sha256": "814745358162b437083818b07ca96ce5a18408c66bd335b289591e419fa886fd",
+   "best": {
+    "program": {
+     "kind": "hybrid",
+     "param": 2.0
+    },
+    "dev": 0.6749999999999999
+   },
+   "prev": "10c164cec700fbee2f1a6d7f2ac67ee6cffd41f3d414e30bb4fab8663b50f9dc",
+   "hash": "dc21c011e6fa6cbd902765522bc659f65571c2412bfe252f56e1319cfa6c65f7"
+  },
+  {
+   "gen": 2,
+   "candidates_sha256": "30957079bd735cef21b2343ba330389d17ffc1e3988f07055911622be4f65b49",
+   "scores_sha256": "ffb532d2e5ff4076bbc2120a1ad2369996a1f7b9e29a916fec471630bc232dc0",
+   "best": {
+    "program": {
+     "kind": "hybrid",
+     "param": 2.0
+    },
+    "dev": 0.6749999999999999
+   },
+   "prev": "dc21c011e6fa6cbd902765522bc659f65571c2412bfe252f56e1319cfa6c65f7",
+   "hash": "d9d94b16d50b9762aa0ae8664f11654b35a5364602b1196070025ed92f55ffb8"
+  },
+  {
+   "gen": 3,
+   "candidates_sha256": "ab0a1213aa07614f2eda02861acbaaf3e19961b79691fd4fa57feccc38ac65dd",
+   "scores_sha256": "a6885b53b21a4b577268716518b4249009c2c979772a411525d60f01e730c6a8",
+   "best": {
+    "program": {
+     "kind": "hybrid",
+     "param": 2.0
+    },
+    "dev": 0.6749999999999999
+   },
+   "prev": "d9d94b16d50b9762aa0ae8664f11654b35a5364602b1196070025ed92f55ffb8",
+   "hash": "65cca6069a0e4f760edbf645e7524b73832b8cf415f6bfcae680bfc1a9ea16cc"
+  }
+ ],
+ "external_review": {
+  "status": "NOT_OBTAINED"
+ },
+ "resources": {
+  "wall_s": 93.17,
+  "model_calls": 3,
+  "api_spend_usd": 0.039954,
+  "model": "claude-sonnet-5-5",
+  "budget_usd": 5.6
+ },
+ "limits": [
+  "constructed graph property task; 12 dev + 16 sealed worlds",
+  "one model; 24 trace calls at most; DSL is human-designed",
+  "external reviewer NOT OBTAINED; gate BLOCKED",
+  "same team; no third-party audit",
+  "negative results preserved"
+ ]
+}

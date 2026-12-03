@@ -1,0 +1,60 @@
+{
+ "schema": "cain42.e448m.preregistration.v1",
+ "evolution": "E448-M",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T21:31:43Z",
+ "title": "Is there a gap larger than the noise?",
+ "question": "E447-M found the five E424-M members tied. Does a richer eight-arm procedure set create a leader on the six-regime task: a best-vs-second gap >= 0.05 with a paired McNemar p < 0.05, and a best-vs-majority gap?",
+ "design": {
+  "arms": [
+   "majority",
+   "agree2",
+   "single_a",
+   "single_b",
+   "single_c",
+   "pair_ac",
+   "pair_bc"
+  ],
+  "procedure": {
+   "policy": "active",
+   "seed": 16,
+   "audit": 40
+  },
+  "worlds_per_salt": 96,
+  "regimes": [
+   "one_a",
+   "one_b",
+   "one_c",
+   "col_ab",
+   "col_ac",
+   "col_bc"
+  ],
+  "test": "exact two-sided McNemar on the same 96 worlds",
+  "coverage": "any arm correct per world",
+  "thresholds": {
+   "H1": "gap >= 0.05 and McNemar < 0.05",
+   "H2": "same best arm on both salts",
+   "H3": "coverage >= best + 0.10",
+   "H4": "best - majority >= 0.05 and McNemar < 0.05"
+  },
+  "verdict_rule": "PROCEDURE_GAP_SUPPORTED iff H1,H3,H4,H5; PARTIAL iff >=2; else NOT_SUPPORTED"
+ },
+ "hypotheses": {
+  "H1": "a best-vs-second gap exists",
+  "H2": "the best arm is stable across salts",
+  "H3": "the portfolio still adds over the best",
+  "H4": "the best beats majority",
+  "H5": "H1,H3,H4 repeat",
+  "H6": "external review BLOCKED"
+ },
+ "salt_commitment_sha256": {
+  "primary": "8947be82ab2dd862b947de60da71e5eb93c1142fb683d2839efb3fa00e8450eb",
+  "replication": "f45dc18aecf5f2a63e7060cbe426e0bf8b319721446a740b56718c5796c8753e"
+ },
+ "limits": [
+  "Constructed six-regime DNF worlds; eight frozen arms at one parameter point; 96 fresh worlds per salt.",
+  "The procedures are not trained; this is an evaluation of a richer arm set.",
+  "McNemar tests the paired difference; Wilson intervals are descriptive.",
+  "One host; 0 model calls; no external reviewer; no AGI or general-RSI claim."
+ ]
+}

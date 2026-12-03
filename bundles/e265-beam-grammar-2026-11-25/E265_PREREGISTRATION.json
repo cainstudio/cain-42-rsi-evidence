@@ -1,0 +1,44 @@
+{
+ "schema": "cain42.e265.preregistration.v1",
+ "evolution": "E265",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T12:54:37Z",
+ "head_at_freeze": "5746e5d8b1b9eddd36a462d9f3974af2d1de9600",
+ "question": "Does a beam search over 3-term rules at equal compute solve the larger held-out grammar that greedy missed, beating greedy, a compute-matched random search, the table and random?",
+ "design": {
+  "env": "DNF, 6 binary features, 240 train/120 test",
+  "dev": 16,
+  "sealed": 24,
+  "dev_rules": "2 terms x 2 literals, positive",
+  "sealed_rules": "3 terms x 3 literals, one negated literal",
+  "beam": "width 6, 3 terms, 286 terms -> ~3,960 candidate evaluations",
+  "greedy": "3 terms, ~660 evaluations",
+  "compute_matched": "3,960 random 1-3-term rules selected on validation",
+  "arms": "beam, greedy, compute_random, G0 table, random",
+  "checkpoint": "first-step term scores + chain; resume recompute",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_beam_gt_G0": "beam beats G0 table",
+  "H2_beam_gt_greedy": "beam beats greedy",
+  "H3_exact": "beam solves 24/24 sealed exactly",
+  "H4_checkpoint_resume": "checkpoint/resume verifies"
+ },
+ "verdict_rule": "BEAM_STRUCTURE_SUPPORTED iff H1-H4",
+ "external_review": {
+  "status": "NOT_OBTAINED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e265/world.py": "bb60664778a68909fa8a31764335cab876333bbbe0d8f8b7e500a3814492721b",
+  "cain/cain2027/e265/rules.py": "134bfad4db321dc3219e2377c1c427038b881b716f1f7186875d3474dbfdf416",
+  "cain/cain2027/e265/run.py": "84d67abf564d9ad52d76e9006f2321ea76c6a9f4ea7273850a6369810d56c763",
+  "cain/cain2027/e265/prereg.py": "22f2e18646e325c759a034a6f99341fa807f764766b85d91b4b94705d05a2a78"
+ },
+ "salt_commitment_sha256": "dfc9ccecab52ff68485cbaeb3aadc67f21546083551ffb7d78e7db1336c8236c",
+ "limits": [
+  "constructed DNF; 16 dev + 24 sealed",
+  "held-out structure inside the grammar",
+  "external reviewer NOT OBTAINED",
+  "same team; no third-party audit"
+ ]
+}

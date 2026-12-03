@@ -1,0 +1,37 @@
+{
+ "schema": "cain42.classel.prereg.v1",
+ "frozen_at": "2026-11-29T12:42:46Z",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "question": "Can the organism choose the learner class from held-out evidence instead of having one fixed?",
+ "relation": "COV-1/2 fixed the family and recovered the partition; CLASSEL makes the family a decision.",
+ "design": {
+  "classes": [
+   "LINEAR (logistic on 6)",
+   "PARITY3 (best of 20 triples)",
+   "TREE2 (depth-2 tree)",
+   "TT3 (best of 20 triples x 8-entry table)"
+  ],
+  "generators": [
+   "LINEAR",
+   "PARITY3",
+   "TREE2"
+  ],
+  "protocol": "fit 120 (2% noise); hold out 40 for selection; score 200 clean; 18 envs/salt; 2 salts",
+  "selection": "highest hold-out accuracy, ties broken toward the simpler class",
+  "oracle": "the model of the true class"
+ },
+ "hypotheses": {
+  "E1_class_selected": "The selection rule names the true class in >= 80% of 18 environments on both salts.",
+  "E2_within_oracle": "SRM is within 0.03 of an arm given the true class, on both salts.",
+  "E3_beats_fixed_tree": "SRM beats always-tree2 by >= 0.05 on both salts.",
+  "E4_no_truth_table_overfit": "SRM beats always-truth-table by >= 0.02 on both salts (the full table fits noise).",
+  "E5_deterministic": "Recomputing every environment reproduces every row exactly on both salts.",
+  "E6_external_review": "BLOCKED (no outside reviewer)."
+ },
+ "verdict_rule": "CLASS_SELECTION_SUPPORTED iff E1-E5 SUPPORTED",
+ "pilot_disclosure": "No pilot. Thresholds fixed before the run.",
+ "salt_commitments": [
+  "c71eecfe57ce00022ba582e1440b7adec5d2d315416bcb742d7440d03a280bf1",
+  "70204d485b1eb6b57c1547c4cc6f72d6834a81cc676e94463cae5eafdfefe194"
+ ]
+}

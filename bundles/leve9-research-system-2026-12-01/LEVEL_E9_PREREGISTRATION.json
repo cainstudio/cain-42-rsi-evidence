@@ -1,0 +1,119 @@
+{
+ "schema": "cain42.level_e9.preregistration.v1",
+ "study": "LEVEL-E-9",
+ "title": "Autonomous discovery of the research system: adaptive depth vs compute-matched exhaustive breadth, six generations",
+ "mission": "E246 successor: improvement of improvement under matched compute",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "question": "At an identical development meta-budget, does a research process that learns which research system to test discover more verified improvements than a frozen system, a random search, and a compute-matched exhaustive search, and does it keep improving after its early generations on genuinely unseen task families?",
+ "independent_unit": "one sealed research campaign (a family)",
+ "design": {
+  "world": {
+   "candidates": 40,
+   "true_beneficial": 3,
+   "effects": [
+    0.22,
+    0.18,
+    0.14
+   ],
+   "base_success": 0.5,
+   "campaign_budget_evals": 480,
+   "campaign_evaluation": "Bernoulli sampled rows, deterministic per (salt,family,candidate)",
+   "utility": "+1 per true promotion, -0.5 per false promotion"
+  },
+  "research_system_space": {
+   "size": 64,
+   "axes": {
+    "allocation": [
+     "uniform",
+     "two_stage",
+     "halving",
+     "frontier"
+    ],
+    "confirmation": [
+     "none",
+     "fresh"
+    ],
+    "ranking": [
+     "mean",
+     "lcb"
+    ],
+    "top_k": [
+     2,
+     3
+    ],
+    "threshold": [
+     0.55,
+     0.6
+    ]
+   }
+  },
+  "arms": [
+   "A_FROZEN",
+   "B_RANDOM",
+   "C_MATCHED",
+   "D_GUIDED",
+   "E_RECURSIVE",
+   "F_DEPTH_RANDOM"
+  ],
+  "primary_arms": [
+   "A_FROZEN",
+   "B_RANDOM",
+   "C_MATCHED",
+   "E_RECURSIVE"
+  ],
+  "attribution_arm": "F_DEPTH_RANDOM (same two-stage depth as E, random candidates, no learner)",
+  "meta_budget_per_generation": 256,
+  "generations": 6,
+  "salts": 2,
+  "sealed_families_per_generation_per_salt": 360,
+  "fresh_families": "every generation uses previously unseen sealed families; dev and sealed splits are disjoint",
+  "compute_matching": "every arm spends exactly 256 development campaign-evaluations per generation and 480 campaign evaluations per sealed campaign; exhaustiveness is limited by the same meta-budget"
+ },
+ "primary_hypotheses": {
+  "H1_E_gt_A_frozen": "E generation 6 > A generation 6 by at least the SESOI (paired, Holm)",
+  "H2_E_gt_C_compute_matched": "E generation 6 > C generation 6 by at least the SESOI (paired, Holm)",
+  "H4_E_gen6_gt_gen2_recursive": "E generation 6 > E generation 2 on the same final sealed families by at least the SESOI (paired, Holm)"
+ },
+ "secondary_hypotheses": {
+  "H3_E_gt_B_random": "E > B at generation 6",
+  "H5_E_no_negative_transfer": "E loses no more than the frozen system on a shifted family (6 true, effects 0.18..0.08)",
+  "H6_E_gen6_gt_gen0_total": "E generation 6 > E generation 0 on the same final sealed families",
+  "H7_E_gt_F_depth_random": "the learned ranker adds at least the SESOI over the depth-random control"
+ },
+ "statistics": {
+  "sesoi": 0.1,
+  "alpha_one_sided": 0.05,
+  "power": 0.8,
+  "paired_unit": "sealed family, shared across arms (common random numbers)",
+  "n_per_salt": 360,
+  "pairs_total": 720,
+  "pilot_sd_primary": 0.838607,
+  "planned_mde80": 0.087571,
+  "required_n_per_salt": 277,
+  "multiplicity": "Holm across the seven hypotheses; primary gate uses H1, H2, H4",
+  "ci": "two-sided 95% CI reported for every contrast"
+ },
+ "stopping": "fixed six generations, fixed n, no early stopping, no post-hoc threshold changes",
+ "promotion": "each arm promotes the system its own development rule selects; the sealed set is never used in selection; no arm may inspect the hidden effects",
+ "verdict_rule": {
+  "SUPPORTED": "H1 and H2 and H4 supported after Holm, and every adversarial audit passes",
+  "PARTIAL": "at least one primary supported / the others decisive, or audits partially informative",
+  "NOT_SUPPORTED": "no primary supported or an audit invalidates the run"
+ },
+ "failure_conditions": [
+  "dev/sealed leakage",
+  "compute inequality",
+  "non-reproducible rows",
+  "sealed data used in selection",
+  "post-hoc threshold change"
+ ],
+ "pilot_disclosure": "pilot-alpha and pilot-beta (non-sealed, 48 sealed families per salt) calibrated the design; the pilot exposed and removed a cold-start prior that encoded the winning system. The sealed run uses two fresh random salts and the frozen engine. No sealed salt existed at freeze.",
+ "historical_note": "E246 (2026-11-25) is a preserved 3-generation causal-policy study, NOT_SUPPORTED. LEV-E9 is its Level-E successor; no historical evidence is modified.",
+ "engine_sha256": {
+  "cain/level_e9/domain.py": "c1faf1ba2b3640eb93a04be11135d7f5bfed4442be0a3b711a4629fa93c8f42e",
+  "cain/level_e9/meta.py": "07977fbd766524f0653b6ff7f1438b36af5cb93a93346c51ffcc0897658f05c6",
+  "cain/level_e9/run.py": "d9122425747e04ac6d6fdbd5fba14807fcbd21f406dd2bffd24699164e454fd8"
+ },
+ "salt_commitment": "2ff571a812972b60d4a9d785912e8f32500f665c579549cab42687aee8c89f49",
+ "generated_at": "2026-12-01T10:53:36Z"
+}

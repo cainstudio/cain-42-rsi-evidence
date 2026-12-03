@@ -1,0 +1,69 @@
+{
+ "cost": {
+  "api_usd": 0.0,
+  "model_calls": 0
+ },
+ "created_at": "2026-12-01T02:43:51Z",
+ "design": {
+  "arms": {
+   "FROZEN": "3 operators x 20 dev worlds, take the best",
+   "ORACLE": "best policy on the held-out set (upper bound)",
+   "POLICY": "screen 4 x 5, confirm top 2 x 20 fresh, gate vs base else fall back",
+   "RANDOM": "4 policies x 15 dev worlds, no confirmation"
+  },
+  "budget": 60,
+  "dev_worlds": 60,
+  "forced_xor": "joint and overlap must include the XOR atom; only litmax may omit it",
+  "heldout_worlds": 40,
+  "improvement_produced": "product solved rate - fixed random selector solved rate, on unseen worlds",
+  "mixtures": {
+   "H1": 0.5,
+   "H2": 0.3,
+   "dev": 0.5
+  },
+  "operators": [
+   "litmax",
+   "joint",
+   "overlap"
+  ],
+  "policy": "litmax if the best literals-only sample fit >= theta else joint",
+  "salts": [
+   "leve4-alpha",
+   "leve4-beta"
+  ],
+  "sesoi": 0.1,
+  "thetas": [
+   0.5,
+   0.85,
+   0.95,
+   0.999
+  ],
+  "worlds": {
+   "X": "XOR(a,b) OR c OR d",
+   "Z": "c OR d OR e (literals only)"
+  }
+ },
+ "hypotheses": {
+  "H1_policy_beats_frozen_H1": "POLICY improvement - FROZEN >= 0.10 on H1 (50/50), both salts",
+  "H2_policy_beats_frozen_shifted": "the same on H2 (30/70 shifted), both salts",
+  "H3_beats_random_policy": "POLICY > RANDOM by >= 0.05 on both families, both salts",
+  "H4_budget_matched": "FROZEN, RANDOM and POLICY each spend exactly 60 evaluations",
+  "H5_product_differs": "POLICY returns a different product from FROZEN on both salts",
+  "H6_replicated": "H1 and H2 hold on both fresh salts"
+ },
+ "limits": [
+  "constructed Boolean mixture; not a benchmark",
+  "operator and policy class are operator-declared",
+  "the policy gain is attributable to the conditional product class, not a better single operator",
+  "near transfer (fresh worlds of the same generator)",
+  "one host; two salts; no external reviewer"
+ ],
+ "pilot_disclosure": "D0: the three operators, the forced-XOR correction, the four thresholds and the 60-evaluation budget were chosen during development on non-sealed worlds; the sealed run uses two fresh salts. An earlier unsealed development run is preserved as LEVEL_E4_EXPLORATORY.json and is not evidence.",
+ "prereg_sha256": "41fab604f6f6323e84b0fa29ebdc896c768aadeb15904a739dbf4845287dc394",
+ "question": "Does a research process that returns a conditional policy produce better improvements on unseen families than a process that returns a single operator, at a matched 60-evaluation meta-budget?",
+ "schema": "cain42.level_e4.prereg.v1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "stop_rule": "one run on the frozen engine; no re-run to improve the result",
+ "study": "LEVEL-E4",
+ "title": "Level-E with a heterogeneous product space: conditional policy vs single operator"
+}

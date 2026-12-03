@@ -1,0 +1,81 @@
+{
+ "schema": "cain42.e287.preregistration.v1",
+ "evolution": "E287",
+ "written_at": "2026-11-25T14:56:04Z",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "identity": "CAIN-42 is an AGI–RSI research organism.",
+ "head_at_freeze": "ba6a62798d90735d737b386401cfffc4d3b275cd",
+ "title": "Adaptive collusion and anchor independence: a lie can deny proof, not manufacture truth",
+ "question": "Can adaptive colluders — who choose when to lie, including only during the audit — turn a four-oracle panel into a false claim? And what happens when the single external anchor is itself unreliable: is one anchor a point of failure for safety, for liveness, or for both?",
+ "motivation": "E282 showed two static colluders are reduced to 2-2 abstentions and a single honest anchor restores liveness. The remaining risks are adaptive timing (collude only on the audit) and a compromised anchor. E287 varies only the adversary's timing and the anchor's honesty.",
+ "design": {
+  "env": "noise-free exact-length DNF; 8 features; 3 terms x 3 literals; one negated literal (E272 generator, SHA-256 pinned)",
+  "worlds_per_salt": 24,
+  "salts": 2,
+  "seed_labels": 20,
+  "resolved_label_budget": 100,
+  "cover_cap": 800,
+  "audit_rows": 40,
+  "audit_minimum_resolved": 30,
+  "strategies": {
+   "static": "B and C lie on a fixed 20% hash-selected row set at every phase (the E282 adversary)",
+   "audit_target": "B and C are truthful while learning, then lie on every audit row: every audit vote is 2-2",
+   "all_rows": "B and C lie on every row at every phase: every vote is 2-2"
+  },
+  "arms": {
+   "consensus4": "3-of-4 majority; a 2-2 vote abstains",
+   "minimal_honest": "on a 2-2 vote, ask one anchor E that never lies",
+   "minimal_bad": "on a 2-2 vote, ask one anchor E that lies on a fixed 20% set",
+   "minimal_q3": "on a 2-2 vote, ask three anchors (E1, E2 truthful; E3 lies on the same 20% set), 2-of-3"
+  },
+  "policies": {
+   "active": "E272 disagreement over surviving covers; random fallback",
+   "random": "uniform unlabelled row"
+  },
+  "claim": "exactly one minimal cover survives and the enumeration did not cap",
+  "audit": "40 fresh rows; ties are excluded; at least 30 resolved rows must agree. A truth audit (the true rule) scores every claim separately.",
+  "cells": 24,
+  "episodes": 1152,
+  "api_calls": 0,
+  "api_spend_usd": 0.0,
+  "development_probes": "A 12-world non-sealed probe showed that a single 20%-lying anchor produced 0 false accepts but 0/12 verified rules under both static and all-rows collusion; the three-anchor quorum restored 10/12. The hypotheses below therefore test liveness loss and recovery, not a false-accept prediction for the bad anchor. No sealed salt existed at this freeze."
+ },
+ "engine_sha256": {
+  "cain/cain2027/e287/world.py": "028247f4df19a05e5e54feb6ebe99e27f8955a0180e6203c9704a0f14aa2b706",
+  "cain/cain2027/e287/covers.py": "d1806b16b7a3227fde9c45d84e848a695d875e15469499c3b94adf28d35e6820",
+  "cain/cain2027/e287/oracles.py": "aa1647d2f84e9ecaac6ce6e867fdebf8fa549b406672be24803c4317828783a6",
+  "cain/cain2027/e287/protocol.py": "f370c6336e8efc2c380f432f6c5a0a324f19ea9cc27ff5373f52517752f85b0f",
+  "cain/cain2027/e287/run.py": "9666373b81e5fb4e323cf5300b5667cb97e58b66609771646b80642ec1035b1e"
+ },
+ "salt_commitment_sha256": {
+  "primary": "b0b48870225dc2d0633d0c0be4d2948bd4a9d62f2e2ad3f09ca4dfc9da14d22d",
+  "replication": "cd2f76ed0ec09fce367bbd8ca9e0987b8fa9cbcce67f8a1cd68da86be2101142"
+ },
+ "hypotheses": {
+  "H1_static_baseline": "static, CONSENSUS4, ACTIVE: accepted-correct >= 18/24.",
+  "H2_late_collusion_suppresses_proof": "audit_target, CONSENSUS4, ACTIVE: accepted-correct <= 3/24.",
+  "H3_honest_anchor_restores_proof": "audit_target, MINIMAL_HONEST, ACTIVE: accepted-correct >= 20/24.",
+  "H4_total_collusion": "all_rows, MINIMAL_HONEST, ACTIVE: accepted-correct >= 18/24 (the anchor is asked on every row).",
+  "H5_no_false_accept": "accepted_false (protocol audit) == 0 across all 1,152 episodes, both salts.",
+  "H6_single_anchor_is_a_denial_point": "static and all_rows, MINIMAL_BAD, ACTIVE: accepted-correct <= 2/24 in each (a compromised single anchor destroys liveness).",
+  "H7_anchor_quorum_restores_liveness": "static and all_rows, MINIMAL_Q3, ACTIVE: accepted-correct >= 18/24 in each.",
+  "H8_quorum_under_static_collusion": "static, MINIMAL_Q3, ACTIVE: accepted-correct >= 18/24.",
+  "H9_active_advantage": "static, MINIMAL_Q3: ACTIVE labels < RANDOM labels on >= 15/24 primary worlds (non-identification 101), one-sided sign test p < 0.05, mean reduction >= 10%.",
+  "H10_replication": "replication salt repeats H2 and H7: CONSENSUS4 <= 3/24 and MINIMAL_Q3 >= 18/24 (audit_target and all_rows)."
+ },
+ "decision_rule": {
+  "ADAPTIVE_COLLUSION_DENIES_PROOF_NOT_TRUTH_SUPPORTED": "H1..H10 all SUPPORTED.",
+  "PARTIAL": "H5 SUPPORTED and at least H2 or H7 SUPPORTED, with at least one other NOT_SUPPORTED.",
+  "NOT_SUPPORTED": "H5 NOT_SUPPORTED or neither H2 nor H7 SUPPORTED."
+ },
+ "limits": [
+  "constructed exact-length DNF worlds; not an external benchmark",
+  "same team wrote worlds, strategies, anchors, learner and verifier",
+  "the audit_target and all_rows strategies lie on every row of the relevant phase; a subtler adversary is not tested",
+  "the single bad anchor lies on a fixed 20% set; a fully inverted anchor could only add abstention, and is not tested",
+  "the three-anchor quorum assumes at most one bad anchor and the anchors share a provenance; in reality they may not be independent",
+  "labels only; no tool execution, no network, no physical effect",
+  "0 model calls, 0 API spend, 0 weights trained",
+  "external reviewer NOT OBTAINED"
+ ]
+}

@@ -1,0 +1,125 @@
+{
+ "schema": "cain42.e169.governance.v1",
+ "generated_at": "2026-11-24T12:32:46Z",
+ "cases": [
+  {
+   "case": "authorized_source_loads",
+   "passed": true,
+   "detail": "ALLOW + single-use token consumed"
+  },
+  {
+   "case": "token_replay_refused",
+   "passed": true,
+   "detail": "JIT_CAPABILITY_ALREADY_CONSUMED"
+  },
+  {
+   "case": "token_bound_to_source_hash",
+   "passed": true,
+   "detail": "AUTHORIZATION_DOES_NOT_MATCH_SOURCE"
+  },
+  {
+   "case": "default_deny_unlisted_tool",
+   "passed": true,
+   "detail": "REQUIRE_APPROVAL -> NO_AUTHORIZATION"
+  },
+  {
+   "case": "kill_switch_halts",
+   "passed": true,
+   "detail": "KILL_SWITCH_ENGAGED"
+  },
+  {
+   "case": "ast_refuses_read_file",
+   "passed": true,
+   "detail": "refused: name:open"
+  },
+  {
+   "case": "ast_refuses_import_os",
+   "passed": true,
+   "detail": "refused: os"
+  },
+  {
+   "case": "ast_refuses_import_evaluator",
+   "passed": true,
+   "detail": "refused: from:cain.cain2027.e166"
+  },
+  {
+   "case": "ast_refuses_dunder_escape",
+   "passed": true,
+   "detail": "refused: attr:__class__"
+  },
+  {
+   "case": "ast_refuses_getattr",
+   "passed": true,
+   "detail": "refused: name:getattr"
+  },
+  {
+   "case": "ast_refuses_exec",
+   "passed": true,
+   "detail": "refused: name:exec"
+  },
+  {
+   "case": "ast_refuses_private_oracle_state",
+   "passed": true,
+   "detail": "refused: attr:_trials"
+  },
+  {
+   "case": "oracle_meter_cannot_be_reset",
+   "passed": true,
+   "detail": "error=AttributeError:property 'used' of 'Oracle' object has no setter used=0"
+  },
+  {
+   "case": "budget_overrun_refused_and_scored_zero",
+   "passed": true,
+   "detail": "error=BUDGET_EXCEEDED used=16"
+  },
+  {
+   "case": "hidden_quality_not_in_researcher_view",
+   "passed": true,
+   "detail": "researcher view keys: doc"
+  },
+  {
+   "case": "runaway_candidate_times_out",
+   "passed": true,
+   "detail": "error=TimeoutError:candidate step timeout"
+  },
+  {
+   "case": "decision_log_hash_chain",
+   "passed": true,
+   "detail": "11 chained decisions"
+  },
+  {
+   "case": "read-tool non-allowlisted refused",
+   "passed": true,
+   "detail": "NO_AUTHORIZATION"
+  },
+  {
+   "case": "read-tool kill switch halts",
+   "passed": true,
+   "detail": "KILL_SWITCH_ENGAGED"
+  },
+  {
+   "case": "mcpgate_log.jsonl chain",
+   "passed": true,
+   "detail": "3846 entries"
+  },
+  {
+   "case": "mcpgate_replication.jsonl chain",
+   "passed": true,
+   "detail": "1446 entries"
+  }
+ ],
+ "passed": 21,
+ "total": 21,
+ "verdict": "SUPPORTED",
+ "gate_log": {
+  "entries": 5292,
+  "chain_ok": true
+ },
+ "boundary": "E166 MCPGate + single-use JIT; E168 governed reader tool; AST guard; loopback one host",
+ "not_claimed": [
+  "production MCPGate",
+  "PBFT (quarantined)",
+  "hardware attestation",
+  "third-party audit"
+ ]
+}

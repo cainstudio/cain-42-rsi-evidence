@@ -1,0 +1,64 @@
+{
+ "schema": "cain42.cmp.preregistration.v1",
+ "study": "CMP-1",
+ "title": "Composition of two validated mechanisms: super-additive, additive, or interfering?",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_at": "2026-11-29T18:25:15Z",
+ "question": "M1 (inheritance, PRS-1 +25/+24) and M2 (grammar extension, XGR-1 +5/+13) are validated separately. Does composing them produce capability that neither explains, or do they compete for the same budget?",
+ "mechanisms": {
+  "M1": "declared-alphabet inheritance: a verified program's skeleton with its parameters swept",
+  "M2": "extended alphabet: cyclic rotation, which the declared alphabet cannot express"
+ },
+ "arms": {
+  "MEMO": "M1 only (declared alphabet)",
+  "GRAMMAR": "M2 only (extended alphabet, no inheritance)",
+  "COMPOSED": "M1 x M2, inheritance probe first and unbounded",
+  "COMPOSED_SPLIT": "M1 x M2 with the probe capped at half the budget",
+  "ORACLE": "the hidden program (upper bound)"
+ },
+ "budget": {
+  "per_task": 300,
+  "library_phase": 3000,
+  "same_for_every_arm": true
+ },
+ "tasks": {
+  "per_rep": 24,
+  "repeat": 12,
+  "palette": 6,
+  "new": 6
+ },
+ "replicates": {
+  "salts": 2,
+  "reps": 3
+ },
+ "hypotheses": {
+  "H1_composition_beats_each_component": {
+   "pass": "COMPOSED_SPLIT >= max(MEMO, GRAMMAR) + 2 on both salts"
+  },
+  "H2_naive_composition_starves_the_grammar": {
+   "pass": "COMPOSED solves fewer palette tasks than GRAMMAR on both salts"
+  },
+  "H3_a_budget_split_recovers_the_gain": {
+   "pass": "COMPOSED_SPLIT > COMPOSED on both salts"
+  },
+  "H4_split_does_not_lose_repeats": {
+   "pass": "COMPOSED_SPLIT repeats >= COMPOSED repeats - 2 on both salts"
+  },
+  "H5_super_additivity": {
+   "pass": "COMPOSED_SPLIT >= MEMO + GRAMMAR - BASELINE + 2 (no baseline arm; reported, not claimed)"
+  },
+  "H6_governance": {
+   "pass": "deterministic; sealed rows never read while choosing"
+  }
+ },
+ "verdict_rule": "COMPOSITION_SUPERADDITIVE if H5; ADDITIVE_OR_INTERFERING if H1 and H2 and H3; PARTIAL if H1 or H3; NOT_SUPPORTED otherwise.",
+ "salt_commitments": {
+  "salt_1": "6d88ebffa679c8a71c729a6d0ea942886f3afc66c02bb14dc6bbe3c1ae9fe886",
+  "salt_2": "e1210aaa31eca5801b5849e36e8fce89a28cb21ac68850564eaef0e50f4a73bc"
+ },
+ "limits": [
+  "constructed tasks; both mechanisms were validated on this same substrate",
+  "no BASELINE (declared alphabet, no inheritance) arm, so H5 is reported, never claimed",
+  "two salts x three replicates on one host; no external reviewer"
+ ]
+}

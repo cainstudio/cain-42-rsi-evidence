@@ -1,0 +1,204 @@
+{
+ "schema": "cain42.ksr7c.preregistration.v1",
+ "study": "KSR-7C",
+ "title": "Representation expansion of the priority-program space",
+ "frozen_at": "2026-12-01T19:56:57Z",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+ "research_question": "KSR-7B sealed rows show the candidate space exhausts at ~59 distinct behaviours: M=264 evaluated the same 59 candidates as M=150. Does expanding the behaviour signature (32 -> 256 probe vectors) create new candidates and unlock discovery?",
+ "design": {
+  "domains": [
+   "INT",
+   "BOOL"
+  ],
+  "salts": 2,
+  "generations": 5,
+  "arms": [
+   "BASE32",
+   "BASE_RES",
+   "EXP256_RES",
+   "NR_RESTART_EXP",
+   "EXP256"
+  ],
+  "profiles": {
+   "BASE32": {
+    "M": 150,
+    "PILOT_N": 20,
+    "PILOT_BUDGET": 150,
+    "DEV_N": 24,
+    "VERIFY_N": 24,
+    "EXP": false
+   },
+   "BASE_RES": {
+    "M": 30,
+    "PILOT_N": 20,
+    "PILOT_BUDGET": 600,
+    "DEV_N": 96,
+    "VERIFY_N": 96,
+    "EXP": false
+   },
+   "EXP256_RES": {
+    "M": 30,
+    "PILOT_N": 20,
+    "PILOT_BUDGET": 600,
+    "DEV_N": 96,
+    "VERIFY_N": 96,
+    "EXP": true
+   },
+   "NR_RESTART_EXP": {
+    "M": 30,
+    "PILOT_N": 20,
+    "PILOT_BUDGET": 600,
+    "DEV_N": 96,
+    "VERIFY_N": 96,
+    "EXP": true
+   },
+   "EXP256": {
+    "M": 150,
+    "PILOT_N": 20,
+    "PILOT_BUDGET": 150,
+    "DEV_N": 24,
+    "VERIFY_N": 24,
+    "EXP": true
+   }
+  },
+  "cfg": {
+   "BUDGET": 600,
+   "SEALED_N": 200,
+   "GENS": 5,
+   "TOPC": 5,
+   "ADMIT_DELTA": 0.05,
+   "SESOI": 0.05
+  },
+  "sealed_tasks_per_salt_domain": 200,
+  "common_random_numbers": "identical sealed and per-generation dev/verify tasks across arms"
+ },
+ "salts_commitment": "269683983b28a33dbdcfdc7c7a1ff5a41669df8c9daa3efe8b9d0b22bd383752",
+ "engine_sha256": {
+  "cain/ksr7/engine.py": "dac55f78c3278e38f601a4e185edcccc10c257012991ffe934c96230424956ea",
+  "cain/ksr7/run.py": "97c00d3c6721ca72c7ccb16df5eb55c84b144761d7c77b7fc5dcc380f82ba5de",
+  "cain/ksr7c/run.py": "9d2973f00885dc11b773fd61d1ea2b73919dd760bedb3612239bebe7254e1d2c",
+  "cain/ksr7c/analyze.py": "a947b64b1212a6a56102b54f97d8414599b82ce576a500271be12aeb3228c454"
+ },
+ "hypotheses": [
+  {
+   "id": "C1",
+   "question": "Does a 256-probe behaviour signature expand the priority-program space relative to KSR-7's 32?",
+   "null": "EXP256 evaluates < 2x the distinct candidates of BASE32 at the same M",
+   "alternative": ">= 2x, both domains",
+   "design": "generation-1 distinct evaluated candidates at M=150",
+   "controls": [
+    "BASE32 (32 probes)"
+   ],
+   "minimum_meaningful_effect": 0.05,
+   "statistical_plan": "Unit = one sealed task, paired across arms (identical sealed tasks); pooled over 2 committed salts (n=400 per domain). Two-sided paired t; CONFIRMED = p<0.05 and mean diff >= 0.05; gated contrasts also Holm < 0.05; each gated hypothesis must hold in both domains.",
+   "promotion_criteria": "C1 true in both domains",
+   "failure_criteria": "otherwise"
+  },
+  {
+   "id": "C2",
+   "question": "At the same profile, does the expanded representation beat the narrow one on sealed tasks?",
+   "null": "sealed(EXP256_RES) - sealed(BASE_RES) <= 0",
+   "alternative": ">= 0.05",
+   "design": "final incumbents, paired sealed tasks",
+   "controls": [
+    "BASE_RES (identical M=30, pilot 20x600, gate 96/96, 32 probes)"
+   ],
+   "minimum_meaningful_effect": 0.05,
+   "statistical_plan": "Unit = one sealed task, paired across arms (identical sealed tasks); pooled over 2 committed salts (n=400 per domain). Two-sided paired t; CONFIRMED = p<0.05 and mean diff >= 0.05; gated contrasts also Holm < 0.05; each gated hypothesis must hold in both domains.",
+   "promotion_criteria": "CONFIRMED + Holm in both domains",
+   "failure_criteria": "otherwise"
+  },
+  {
+   "id": "C3",
+   "question": "Does the expanded representation admit at least three generations per lineage?",
+   "null": "mean admissions < 3.0 in either domain",
+   "alternative": ">= 3.0 in both domains",
+   "design": "5 generations, 2 salts, 2 domains",
+   "controls": [
+    "BASE_RES",
+    "BASE32"
+   ],
+   "minimum_meaningful_effect": 0.05,
+   "statistical_plan": "Unit = one sealed task, paired across arms (identical sealed tasks); pooled over 2 committed salts (n=400 per domain). Two-sided paired t; CONFIRMED = p<0.05 and mean diff >= 0.05; gated contrasts also Holm < 0.05; each gated hypothesis must hold in both domains.",
+   "promotion_criteria": "C3 true in both domains",
+   "failure_criteria": "otherwise"
+  },
+  {
+   "id": "C4",
+   "question": "With the expanded representation, does recursion beat a non-recursive restart?",
+   "null": "sealed(EXP256_RES) - sealed(NR_RESTART_EXP) <= 0",
+   "alternative": ">= 0.05",
+   "design": "final incumbents, paired sealed tasks",
+   "controls": [
+    "NR_RESTART_EXP (Q=P0 every generation, identical profile)"
+   ],
+   "minimum_meaningful_effect": 0.05,
+   "statistical_plan": "Unit = one sealed task, paired across arms (identical sealed tasks); pooled over 2 committed salts (n=400 per domain). Two-sided paired t; CONFIRMED = p<0.05 and mean diff >= 0.05; gated contrasts also Holm < 0.05; each gated hypothesis must hold in both domains.",
+   "promotion_criteria": "CONFIRMED + Holm in both domains",
+   "failure_criteria": "otherwise"
+  },
+  {
+   "id": "C5",
+   "question": "Does the organism discover a priority mechanism outside its declared human library?",
+   "null": "sealed(EXP256_RES final) - sealed(best human heuristic) <= 0",
+   "alternative": ">= 0.05",
+   "design": "final vs the strongest of six declared heuristics, paired sealed tasks",
+   "controls": [
+    "the six HUMAN heuristics"
+   ],
+   "minimum_meaningful_effect": 0.05,
+   "statistical_plan": "Unit = one sealed task, paired across arms (identical sealed tasks); pooled over 2 committed salts (n=400 per domain). Two-sided paired t; CONFIRMED = p<0.05 and mean diff >= 0.05; gated contrasts also Holm < 0.05; each gated hypothesis must hold in both domains.",
+   "promotion_criteria": "CONFIRMED in both domains",
+   "failure_criteria": "otherwise"
+  },
+  {
+   "id": "C6",
+   "question": "Does the expanded lineage avoid regression relative to its own G1 incumbent?",
+   "null": "final < G1 - 0.02",
+   "alternative": ">= G1 - 0.02",
+   "design": "within-arm final vs G1",
+   "controls": [
+    "frozen G0 at G1"
+   ],
+   "minimum_meaningful_effect": 0.05,
+   "statistical_plan": "Unit = one sealed task, paired across arms (identical sealed tasks); pooled over 2 committed salts (n=400 per domain). Two-sided paired t; CONFIRMED = p<0.05 and mean diff >= 0.05; gated contrasts also Holm < 0.05; each gated hypothesis must hold in both domains.",
+   "promotion_criteria": "C6 true",
+   "failure_criteria": "otherwise"
+  },
+  {
+   "id": "C7",
+   "question": "Are EXP256_RES and BASE_RES actually at the same nominal profile?",
+   "null": "ratio outside 1 +/- 0.01",
+   "alternative": "within 1%",
+   "design": "total object evaluations per domain",
+   "controls": [
+    "BASE_RES"
+   ],
+   "minimum_meaningful_effect": 0.05,
+   "statistical_plan": "Unit = one sealed task, paired across arms (identical sealed tasks); pooled over 2 committed salts (n=400 per domain). Two-sided paired t; CONFIRMED = p<0.05 and mean diff >= 0.05; gated contrasts also Holm < 0.05; each gated hypothesis must hold in both domains.",
+   "promotion_criteria": "C7 true",
+   "failure_criteria": "otherwise"
+  },
+  {
+   "id": "C8",
+   "question": "Is every admission authorized by a single-use production permit?",
+   "null": "any admission without a consumed permit, or a probe not refused",
+   "alternative": "admissions == permits; proposer refused 20/20; replay refused 20/20",
+   "design": "per-job JIT issuer; one permit per admission",
+   "controls": [
+    "KSR-7 governance harness"
+   ],
+   "minimum_meaningful_effect": 0.05,
+   "statistical_plan": "Unit = one sealed task, paired across arms (identical sealed tasks); pooled over 2 committed salts (n=400 per domain). Two-sided paired t; CONFIRMED = p<0.05 and mean diff >= 0.05; gated contrasts also Holm < 0.05; each gated hypothesis must hold in both domains.",
+   "promotion_criteria": "C8 true",
+   "failure_criteria": "otherwise"
+  }
+ ],
+ "pilot_disclosure": "Design screen only: KSR-7B's sealed findings (space exhaustion at ~59) motivate the probe expansion; no KSR-7C threshold was tuned on KSR-7C data, and the sealed run uses fresh random salts.",
+ "external_reproduction": "EXTERNAL_REPRODUCTION_PENDING",
+ "negative_result_policy": "A failed hypothesis is published unchanged.",
+ "compute_budget": {
+  "model_calls": 0,
+  "api_usd": 0.0
+ }
+}

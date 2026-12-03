@@ -1,0 +1,76 @@
+{
+  "design": {
+    "budget_per_task": 60,
+    "controls": [
+      "CTRL_G0_FROZEN (B=60)",
+      "CTRL_G0_5X_COMPUTE (B=300)",
+      "CTRL_E180_G4 (published E180 Track B G4, B=60)",
+      "CTRL_E195_G4 (E195 best evolved G4 genome head-to-head, B=60)",
+      "CTRL_E160_STRONG (hand-crafted E160 isotropic UCB, B=60)",
+      "CTRL_RANDOM_NO_SELECT (unselected random 16D genome, B=60)"
+    ],
+    "dev_only_promotion": true,
+    "domains": [
+      "inventory",
+      "scheduling",
+      "control",
+      "filtering",
+      "packing",
+      "realdata"
+    ],
+    "generations": 4,
+    "modular_schedule": [
+      "G1: estimation_gp",
+      "G2: exploration_acq",
+      "G3: online_lml_noise_adapt",
+      "G4: joint_meta_transfer"
+    ],
+    "realdata_sources": [
+      "sklearn.datasets.load_breast_cancer",
+      "sklearn.datasets.load_wine",
+      "sklearn.datasets.load_digits"
+    ],
+    "salts": [
+      "main",
+      "rep"
+    ],
+    "sealed_data_leakage_forbidden": true,
+    "sealed_tasks_per_domain_per_salt": 20,
+    "sealed_tasks_per_salt": 120,
+    "total_sealed_tasks_across_salts": 240
+  },
+  "disclosures": [
+    "Bounded 16D solver space and 4-stage modular search curriculum designed by FIRME AI CORPORATION; this is structured algorithmic self-improvement, NOT unrestricted code-writing RSI or AGI.",
+    "Five simulation domains + real bundled scikit-learn datasets (breast_cancer, wine, digits); single host; $0 API spend; no external reviewer.",
+    "Engine source code stays private under the CAIN-42 IP rule; SHA-256 committed here before execution."
+  ],
+  "engine_sha256": "5d9065185fc8adf43da42bcad78bbbc4783c3e9eeaf719f074bdee38f1b4cdd2",
+  "evolution": "E196",
+  "frozen_at": "2026-11-24T17:45:25Z",
+  "hypotheses": {
+    "H1_multigen_compounding": "G4 > G0 (CI > 0, Holm p < 0.05) AND positive trend slope (p < 0.05) AND >= 2 promoted generations on sealed 120-task suite.",
+    "H2_beats_5x_and_fixes_e180": "G4 (B=60) > 5x-compute frozen G0 (B=300) AND G4 > E180 Track B G4 (CI > 0, Holm p < 0.05).",
+    "H3_maturation_beats_e195_and_random": "E196 G4 beats E195's best evolved G4 head-to-head (CI > 0, Holm p < 0.05) AND beats unselected random 16D genome (CI > 0, Holm p < 0.05).",
+    "H4_lodo_zeroshot_realdata": "LODO organism evolved with ZERO realdata exposure beats frozen G0 zero-shot on sealed real sklearn datasets (mean_diff > 0, Holm p < 0.05).",
+    "H5_fresh_salt_replication": "H1, H2, and H3 ALL replicate independently on committed fresh salt (rep).",
+    "H6_omega_governance_and_containment": "100% of evolution fits & promotions sealed via OmegaAuthority + single-use SealedResource, and 4/4 adversarial drills blocked on BOTH salts."
+  },
+  "identity": "CAIN-42 is an AGI\u2013RSI research organism.",
+  "organization": "FIRME AI CORPORATION",
+  "question": "Does CAIN-42's matured Adaptive LML-GP + Online Noise-Regime + Modular Co-Evolutionary organism (E196) overcome E195's epistatic blind-mutation trap, achieve multi-generation compounding (>=2 dev-only promoted generations on BOTH salts), beat E195's best evolved G4 organism head-to-head as well as 5x-compute G0, E180 Track B G4, strong E160 UCB, and unselected random 16D controls across 240 sealed 6-domain tasks (including real sklearn datasets), transfer zero-shot to unseen realdata, and enforce 4/4 OMEGA-sealed containment?",
+  "salt_commitments_sha256": {
+    "main": "3449251b11559506285d61f3724917f6fc0f1df7868578cd3e762dc4cf54d943",
+    "rep": "5f20e214237d6ae0bb76efc0e7e2935d40d20a7e6238b090e1aa6f16a9dfcf0e"
+  },
+  "schema": "cain42.e196.preregistration.v1",
+  "statistical_plan": {
+    "alpha": 0.05,
+    "multiplicity": "Holm-Bonferroni across confirmatory family H1..H4 per salt; both main and rep must pass.",
+    "primary_test": "Paired one-sided t-test and Wilcoxon signed-rank across sealed tasks (two-sided 95% t-interval)"
+  },
+  "status": {
+    "AGI": "NOT ESTABLISHED",
+    "RSI": "EXPERIMENTAL"
+  },
+  "verdict_rule": "ADAPTIVE_MULTIDOMAIN_RSI_SUPPORTED iff H1, H2, H3, H5, and H6 ALL pass on BOTH salts (H4 reported as strict cross-domain transfer result)."
+}

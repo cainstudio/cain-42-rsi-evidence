@@ -1,0 +1,168 @@
+{
+ "design": "Identical to MOD-1b except that the model is told the shape of the unseen family (a depth-3 structure combining two conjunction terms over pairwise relationships) without being shown any task. Same arms, same budget, same number of admitted primitives.",
+ "generated_at": "2026-11-29T23:58:50Z",
+ "holdout_family": "TREE2",
+ "hypotheses": {
+  "H1_transfer_beats_random": {
+   "pass": false,
+   "per_salt": {
+    "u1": -0.00558,
+    "u2": -0.029576,
+    "u3": -0.012277
+   }
+  },
+  "H2_transfer_beats_declared": {
+   "pass": false,
+   "per_salt": {
+    "u1": 0.013393,
+    "u2": 0.002232,
+    "u3": 0.0
+   }
+  },
+  "H3_retention_non_inferior": {
+   "pass": true,
+   "per_salt": {
+    "u1": 0.015885,
+    "u2": 0.03125,
+    "u3": 0.00651
+   }
+  }
+ },
+ "limits": [
+  "Constructed boolean family; one held-out family.",
+  "The model was not told the held-out family exists, so this tests transfer without any hint.",
+  "Three salts on one host; no external reviewer.",
+  "A negative transfer result does not show the method cannot generalise with a better prompt or a larger palette."
+ ],
+ "model": "claude-sonnet-5-5",
+ "model_primitives": {
+  "u1": [
+   {
+    "expr": "(b(0)^b(1))&(b(2)^b(3))",
+    "intent": "AND of two XOR relations over adjacent bit pairs, a basic depth-3 conjunction term."
+   },
+   {
+    "expr": "(b(4)^b(5))&(b(6)^b(7))",
+    "intent": "The same XOR-AND term on the upper bit pairs."
+   },
+   {
+    "expr": "((b(0)^b(1))&(b(2)^b(3)))|((b(4)^b(5))&(b(6)^b(7)))",
+    "intent": "OR of two XOR-AND conjunction terms, matching a two-term DNF over pairwise relations."
+   },
+   {
+    "expr": "not_(b(0)^b(1))&not_(b(2)^b(3))",
+    "intent": "AND of two equality (XNOR) relations over adjacent bit pairs."
+   },
+   {
+    "expr": "(b(0)&b(1))|(b(2)&b(3))|(b(4)&b(5))|(b(6)&b(7))",
+    "intent": "Wide DNF over adjacent pair ANDs, reusable as a building block for DNF2 style functions."
+   },
+   {
+    "expr": "b(0)^b(1)^b(2)^b(3)^b(4)^b(5)^b(6)^b(7)",
+    "intent": "Full 8-bit parity, to be combined with AND, OR or MAJ in the parity families."
+   }
+  ],
+  "u2": [
+   {
+    "expr": "(b(0)^b(1))&(b(2)^b(3))",
+    "intent": "AND of two XOR relations over adjacent bit pairs, a basic depth-3 conjunction term."
+   },
+   {
+    "expr": "(b(4)^b(5))&(b(6)^b(7))",
+    "intent": "The same XOR-AND term on the upper bit pairs."
+   },
+   {
+    "expr": "((b(0)^b(1))&(b(2)^b(3)))|((b(4)^b(5))&(b(6)^b(7)))",
+    "intent": "OR of two XOR-AND conjunction terms, matching a two-term DNF over pairwise relations."
+   },
+   {
+    "expr": "not_(b(0)^b(1))&not_(b(2)^b(3))",
+    "intent": "AND of two equality (XNOR) relations over adjacent bit pairs."
+   },
+   {
+    "expr": "(b(0)&b(1))|(b(2)&b(3))|(b(4)&b(5))|(b(6)&b(7))",
+    "intent": "Wide DNF over adjacent pair ANDs, reusable as a building block for DNF2 style functions."
+   },
+   {
+    "expr": "b(0)^b(1)^b(2)^b(3)^b(4)^b(5)^b(6)^b(7)",
+    "intent": "Full 8-bit parity, to be combined with AND, OR or MAJ in the parity families."
+   }
+  ],
+  "u3": [
+   {
+    "expr": "(b(0)^b(1))&(b(2)^b(3))",
+    "intent": "AND of two XOR relations over adjacent bit pairs, a basic depth-3 conjunction term."
+   },
+   {
+    "expr": "(b(4)^b(5))&(b(6)^b(7))",
+    "intent": "The same XOR-AND term on the upper bit pairs."
+   },
+   {
+    "expr": "((b(0)^b(1))&(b(2)^b(3)))|((b(4)^b(5))&(b(6)^b(7)))",
+    "intent": "OR of two XOR-AND conjunction terms, matching a two-term DNF over pairwise relations."
+   },
+   {
+    "expr": "not_(b(0)^b(1))&not_(b(2)^b(3))",
+    "intent": "AND of two equality (XNOR) relations over adjacent bit pairs."
+   },
+   {
+    "expr": "(b(0)&b(1))|(b(2)&b(3))|(b(4)&b(5))|(b(6)&b(7))",
+    "intent": "Wide DNF over adjacent pair ANDs, reusable as a building block for DNF2 style functions."
+   },
+   {
+    "expr": "b(0)^b(1)^b(2)^b(3)^b(4)^b(5)^b(6)^b(7)",
+    "intent": "Full 8-bit parity, to be combined with AND, OR or MAJ in the parity families."
+   }
+  ]
+ },
+ "salts": {
+  "u1": {
+   "holdout": {
+    "DECLARED": 0.691964,
+    "MODEL_PLUS": 0.705357,
+    "RANDOM_PLUS": 0.710938
+   },
+   "seen": {
+    "DECLARED": 0.747917,
+    "MODEL_PLUS": 0.763802,
+    "RANDOM_PLUS": 0.78099
+   }
+  },
+  "u2": {
+   "holdout": {
+    "DECLARED": 0.700893,
+    "MODEL_PLUS": 0.703125,
+    "RANDOM_PLUS": 0.732701
+   },
+   "seen": {
+    "DECLARED": 0.75625,
+    "MODEL_PLUS": 0.7875,
+    "RANDOM_PLUS": 0.81875
+   }
+  },
+  "u3": {
+   "holdout": {
+    "DECLARED": 0.705357,
+    "MODEL_PLUS": 0.705357,
+    "RANDOM_PLUS": 0.717634
+   },
+   "seen": {
+    "DECLARED": 0.758333,
+    "MODEL_PLUS": 0.764844,
+    "RANDOM_PLUS": 0.796354
+   }
+  }
+ },
+ "schema": "cain42.mod1c.final.v1",
+ "seen_families": [
+  "PARITY3",
+  "PARITY_AND",
+  "PARITY_OR",
+  "DNF2",
+  "PARITY_MAJ"
+ ],
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "MOD-1c",
+ "title": "Does a structural hint make the primitive transfer to a family it never saw?",
+ "verdict": "TRANSFER_NOT_SUPPORTED"
+}

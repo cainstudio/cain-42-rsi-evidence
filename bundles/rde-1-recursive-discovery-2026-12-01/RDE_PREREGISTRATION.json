@@ -1,0 +1,72 @@
+{
+ "schema": "cain42.rde.preregistration.v1",
+ "study": "RDE-1",
+ "title": "Recursive discovery engine: mechanism invention, a lifted meta-search, and second-order mechanisms under matched compute",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "question": "At an identical 256-campaign discovery budget, does an organism that can synthesise research systems outside its declared 64-system library discover a system with higher sealed yield than the original architecture; and does a second generation (an elimination mechanism lifted to the meta-search) improve the discovery process further, beyond a random draw from the same space?",
+ "mission": "Owner directive 2026-12-01: improve the process that discovers how intelligence improves, not recursion depth.",
+ "independent_unit": "one meta-campaign (a dev pool used to choose a research system, and a disjoint sealed pool to score it)",
+ "arms": {
+  "G0_DECLARED": "two-stage search over the 64 declared LEV-E9 systems",
+  "G1_SYNTH": "two-stage search over the 64 declared + 8 synthesised UCB systems",
+  "G2_META": "meta-halving (the object-level elimination mechanism lifted to the meta level) over the 72-system G1 space",
+  "G3_SECOND": "two-stage search over the 78-system G2 space (G1 + six second-order systems)",
+  "ABLATION": "two-stage search over the 64 declared + 8 uniform-allocation systems with the same confirmation firewall",
+  "RANDOM": "16 systems sampled uniformly from the G2 space, 16 dev families each, best picked",
+  "FROZEN": "the declared LEV-E9 baseline system",
+  "ORACLE": "best system in the G2 space on the sealed pool (upper bound, not a policy)"
+ },
+ "primary_hypotheses": {
+  "H1_G1_gt_G0": "G1 > G0 by at least SESOI 0.10 (paired, Holm)",
+  "H2_G2_gt_G1": "G2 (lifted elimination) > G1 by at least SESOI 0.10 (paired, Holm)",
+  "H3_G2_gt_RANDOM": "G2 > a random draw from the same G2 space by at least SESOI 0.10 (paired, Holm)"
+ },
+ "secondary_hypotheses": {
+  "H4_G1_gt_ABLATION": "the UCB allocation, not the confirmation firewall alone, causes the G1 gain",
+  "H5_G3_gt_G1": "second-order synthesised systems add at least SESOI",
+  "H6_G2_gt_G0": "the lifted process beats the original architecture in total",
+  "H8_G1_gt_FROZEN": "the synthesised mechanism beats the frozen baseline",
+  "H7_no_negative_transfer": "G2 loses no more than 0.05 versus G0 on a shifted family (6 true, effects 0.18..0.08)"
+ },
+ "verdict_rule": {
+  "SUPPORTED": "H1 and H2 and H3 and H4 supported after Holm, with every audit passing",
+  "PARTIAL": "H1 supported (the mechanism invention escapes the declared library) but H2/H3 do not (the discovery process itself does not improve)",
+  "NOT_SUPPORTED": "H1 not supported"
+ },
+ "statistics": {
+  "sesoi": 0.1,
+  "alpha_one_sided": 0.05,
+  "power": 0.8,
+  "paired_unit": "world (common salts and sealed families across arms)",
+  "pairs_total": 160,
+  "worlds_per_salt": 80,
+  "multiplicity": "Holm across the six p-valued hypotheses",
+  "decision_classes": [
+   "CONFIRMED",
+   "INFORMATIVE_NULL",
+   "UNDERPOWERED",
+   "NEGATIVE"
+  ]
+ },
+ "compute_matching": {
+  "meta_budget_per_arm": 256,
+  "campaign_budget": 480,
+  "objects_per_campaign": 40,
+  "note": "every arm spends exactly 256 development campaign evaluations; the sealed pool is never used in selection"
+ },
+ "stopping": "fixed two salts, fixed 80 worlds per salt, no early stopping, no post-hoc threshold changes",
+ "failure_conditions": [
+  "dev/sealed leakage",
+  "budget violation",
+  "non-reproducible rows",
+  "sealed data used in selection",
+  "post-hoc threshold change"
+ ],
+ "pilot_disclosure": "Pilot salts rde-pilot-alpha/beta (20 worlds per salt) were used to estimate the SD and check the machinery. The pilot showed that the mechanism space, not the two-stage search, carried the gain, and that a random draw from the extended space matched the search. Before this freeze the Level-E arm was therefore restructured as G2_META (elimination lifted to the meta-search) and the RANDOM control was added. The sealed run uses two fresh random salts and the frozen engine. No sealed salt existed at freeze time.",
+ "historical_note": "Level E-9 (PARTIAL, seal recorded) found no compute-matched gain and no compounding. RDE-1 does not rewrite it; it tests a different escape (mechanism synthesis) and a different second step (lifting elimination to the meta level).",
+ "engine_sha256": {
+  "cain/rde/domain.py": "12e6dae6c23b24aba78bff402b409e9704dd2bc31cc0c0e0f3c61f718bd5f179",
+  "cain/rde/mechanisms.py": "690b234fb8a7537d5c360acd853ac02027fb9e15692a4bb097662a7e8d41f438",
+  "cain/rde/run.py": "1b179cc88b906195850bebf6c946fd6421d3127baeb2d769450016649caaa65e"
+ }
+}

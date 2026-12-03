@@ -1,0 +1,112 @@
+{
+ "schema": "cain42.e236.prereg_part.v1",
+ "owner_session": "c8",
+ "track": "D/E (recursive improvement: archive parent selection vs greedy; multi-generation saturation)",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "engine": "cain/cain2027/e236/lineage.py (run_family); depends on e201/e203 engines",
+ "design": {
+  "families": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "salts": "3 fresh salts (D_1..3), 32 random bytes each, private 0600 until reveal; 6 families x 3 salts = 18 family-salts x 48 sealed program-disjoint tasks = 864 sealed tasks per arm",
+  "dev": "the fixed 16 E201/E203 dev tasks per family (identical to E201-E205; disclosed); sealed tasks fresh per salt and filtered against dev programs and dev behaviours",
+  "generations": 8,
+  "greedy": "E202 rule: child = parent + macros from all parent dev solutions; accept iff dev rate rises and G0 dev solutions retained",
+  "archive": "DGM-style: every child kept; parent sampled with weight (dev_rate+0.05)/(1+children), seeded from salt; child = parent + macros from a seeded random half of parent dev solutions; final = highest dev rate (ties earliest)",
+  "selection": "dev data only; sealed evaluated after selection",
+  "endpoint": "strict sealed solve at equal search (max_len 4, 24,000 candidates per task)",
+  "controls": [
+   "depth-4 primitives (same 24,000 budget)",
+   "random library of archive-final size"
+  ],
+  "test": "exact one-sided McNemar on pooled per-task solved sets (864 tasks); Holm over H-D1,H-D2,H-E1,H-E2 at alpha 0.05",
+  "budget": "8 dev evaluations per arm per family-salt; 0 model calls, $0"
+ },
+ "hypotheses": [
+  {
+   "id": "H-D1",
+   "track": "D",
+   "statement": "archive parent selection's final library solves more sealed tasks than greedy's",
+   "arms": [
+    "archive_final",
+    "greedy_final"
+   ],
+   "endpoint": "pooled sealed solved, 864",
+   "test": "exact McNemar one-sided, Holm",
+   "success_rule": "Holm p < 0.05",
+   "prediction_recorded": "null expected: smoke on a throwaway salt showed identical finals (32/48 each); dev saturates at 16 tasks"
+  },
+  {
+   "id": "H-D2",
+   "track": "D",
+   "statement": "archive final beats the depth-4 primitive search at equal candidates",
+   "arms": [
+    "archive_final",
+    "depth4_primitives"
+   ],
+   "endpoint": "pooled, 864",
+   "test": "exact McNemar one-sided, Holm",
+   "success_rule": "Holm p < 0.05"
+  },
+  {
+   "id": "H-E1",
+   "track": "E",
+   "statement": "greedy improvement continues past generation 4: greedy G8 > greedy G4",
+   "arms": [
+    "greedy_g8",
+    "greedy_g4"
+   ],
+   "endpoint": "pooled, 864",
+   "test": "exact McNemar one-sided, Holm",
+   "success_rule": "Holm p < 0.05",
+   "prediction_recorded": "saturation expected; a null is reported as a ceiling with its cause (dev saturation), not hidden"
+  },
+  {
+   "id": "H-E2",
+   "track": "E",
+   "statement": "archive improvement continues past generation 4: archive best@8 > best@4",
+   "arms": [
+    "archive_g8",
+    "archive_g4"
+   ],
+   "endpoint": "pooled, 864",
+   "test": "exact McNemar one-sided, Holm",
+   "success_rule": "Holm p < 0.05"
+  },
+  {
+   "id": "H-D3",
+   "track": "D",
+   "statement": "greedy final beats a random library (secondary)",
+   "arms": [
+    "greedy_final",
+    "random_library"
+   ],
+   "endpoint": "pooled, 864",
+   "test": "exact McNemar one-sided",
+   "success_rule": "p < 0.05 (secondary)"
+  }
+ ],
+ "verdict_rule": "ARCHIVE_BEATS_GREEDY iff H-D1; IMPROVEMENT_CONTINUES iff H-E1 or H-E2; a saturation ceiling is reported with its cause; no RSI claim beyond a fixed, human-designed macro-library mechanism",
+ "salt_commitments_sha256": {
+  "D_1": "dc807670eba265892c2da9656d27e81acfea7bf7d126e2df2224e58ad116c6b5",
+  "D_2": "c5a3a77ca2e8e303d3c804e12934f9b62f616869d399ee38a699c9a65c42571d",
+  "D_3": "d2d872037f865889737f812086741fee637e5344a05b31e9d646220529bbb0ab"
+ },
+ "smoke_disclosure": "lineage smoke-tested on family A with throwaway salt b'SMOKE-ONLY-lineage' before freeze (greedy 32/48, archive 32/48, depth-4 16/48, random 11/48); never used for sealed evaluation",
+ "limits": [
+  "finite human-designed patch/macro mechanism: never a general RSI claim",
+  "dev set shared with E201-E205",
+  "same team, no external reviewer",
+  "engine source withheld at publication"
+ ],
+ "engine_sha256": {
+  "cain/cain2027/e236/lineage.py": "ba2aa50ee29a7dd8f07efff12c629022215d77645fd6960f86a4a1e2d6a4999c",
+  "cain/cain2027/e201/engine.py": "0b670bb11e732dcaab56f90b258b4b0392fbceae43448e17d9bfc2543222e18f",
+  "cain/cain2027/e203/engine.py": "84a2df13413088533e8cc75b710e765533af6ac8348a2067b3ff8f4cdfda6793"
+ }
+}

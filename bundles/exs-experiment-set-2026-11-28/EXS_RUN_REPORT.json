@@ -1,0 +1,417 @@
+{
+ "schema": "cain42.exs.run_report.v1",
+ "evolution": "EXS",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "title": "The experiment set is part of the claim",
+ "generated_at": "2026-11-28T20:14:52Z",
+ "design": {
+  "designs": 12,
+  "design_rows": 64,
+  "rows": 768,
+  "budget": 240,
+  "committed": 8,
+  "scan_rows": 16,
+  "topup": 48,
+  "commit_rows": 30,
+  "campaigns": 200,
+  "alpha": 0.01,
+  "worlds": [
+   "null",
+   "global",
+   "local"
+  ],
+  "arms": [
+   "scan_only",
+   "topup_fresh",
+   "topup_reused",
+   "committed_pool",
+   "committed_best_bonf",
+   "oracle"
+  ],
+  "model_calls": 0
+ },
+ "summary": {
+  "salt1": {
+   "scan_only": {
+    "null": {
+     "declared": 0.05,
+     "correct": 0.0
+    },
+    "global": {
+     "declared": 0.355,
+     "correct": 0.355
+    },
+    "local": {
+     "declared": 0.96,
+     "correct": 0.96
+    }
+   },
+   "topup_fresh": {
+    "null": {
+     "declared": 0.0,
+     "correct": 0.0
+    },
+    "global": {
+     "declared": 0.0,
+     "correct": 0.0
+    },
+    "local": {
+     "declared": 0.985,
+     "correct": 0.985
+    }
+   },
+   "topup_reused": {
+    "null": {
+     "declared": 0.585,
+     "correct": 0.0
+    },
+    "global": {
+     "declared": 0.98,
+     "correct": 0.98
+    },
+    "local": {
+     "declared": 1.0,
+     "correct": 0.99
+    }
+   },
+   "committed_pool": {
+    "null": {
+     "declared": 0.005,
+     "correct": 0.0
+    },
+    "global": {
+     "declared": 0.775,
+     "correct": 0.775
+    },
+    "local": {
+     "declared": 0.1,
+     "correct": 0.1
+    }
+   },
+   "committed_best_bonf": {
+    "null": {
+     "declared": 0.0,
+     "correct": 0.0
+    },
+    "global": {
+     "declared": 0.0,
+     "correct": 0.0
+    },
+    "local": {
+     "declared": 0.7,
+     "correct": 0.7
+    }
+   },
+   "oracle": {
+    "null": {
+     "declared": 0.0,
+     "correct": 0.0
+    },
+    "global": {
+     "declared": 1.0,
+     "correct": 1.0
+    },
+    "local": {
+     "declared": 1.0,
+     "correct": 1.0
+    }
+   }
+  },
+  "salt2": {
+   "scan_only": {
+    "null": {
+     "declared": 0.025,
+     "correct": 0.0
+    },
+    "global": {
+     "declared": 0.38,
+     "correct": 0.38
+    },
+    "local": {
+     "declared": 0.94,
+     "correct": 0.94
+    }
+   },
+   "topup_fresh": {
+    "null": {
+     "declared": 0.0,
+     "correct": 0.0
+    },
+    "global": {
+     "declared": 0.0,
+     "correct": 0.0
+    },
+    "local": {
+     "declared": 0.99,
+     "correct": 0.99
+    }
+   },
+   "topup_reused": {
+    "null": {
+     "declared": 0.64,
+     "correct": 0.0
+    },
+    "global": {
+     "declared": 0.985,
+     "correct": 0.985
+    },
+    "local": {
+     "declared": 1.0,
+     "correct": 0.995
+    }
+   },
+   "committed_pool": {
+    "null": {
+     "declared": 0.0,
+     "correct": 0.0
+    },
+    "global": {
+     "declared": 0.77,
+     "correct": 0.77
+    },
+    "local": {
+     "declared": 0.115,
+     "correct": 0.115
+    }
+   },
+   "committed_best_bonf": {
+    "null": {
+     "declared": 0.0,
+     "correct": 0.0
+    },
+    "global": {
+     "declared": 0.02,
+     "correct": 0.02
+    },
+    "local": {
+     "declared": 0.72,
+     "correct": 0.72
+    }
+   },
+   "oracle": {
+    "null": {
+     "declared": 0.0,
+     "correct": 0.0
+    },
+    "global": {
+     "declared": 1.0,
+     "correct": 1.0
+    },
+    "local": {
+     "declared": 1.0,
+     "correct": 1.0
+    }
+   }
+  }
+ },
+ "hypotheses": {
+  "H1_selection_and_fake_confirmation_inflate": {
+   "rule": "on null worlds, scanning twelve designs and testing the winner on the scan rows exceeds 2% false declarations, and calling four copies of those rows a fresh confirmation exceeds 40%, both salts",
+   "detail": {
+    "salt1": {
+     "scan_only": 0.05,
+     "reused_confirmation": 0.585,
+     "alpha": 0.01
+    },
+    "salt2": {
+     "scan_only": 0.025,
+     "reused_confirmation": 0.64,
+     "alpha": 0.01
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H2_commitment_or_correction_controls": {
+   "rule": "a corrected uncommitted test, a signed committed pool and a corrected pick inside the committed set each hold the null rate at or below 1.5%, both salts",
+   "detail": {
+    "salt1": {
+     "topup_fresh": 0.0,
+     "committed_pool": 0.005,
+     "committed_best_bonf": 0.0
+    },
+    "salt2": {
+     "topup_fresh": 0.0,
+     "committed_pool": 0.0,
+     "committed_best_bonf": 0.0
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H3_pooling_wins_a_global_effect": {
+   "rule": "when every design improves, the committed pool is correct on >=65% of campaigns and beats fresh-confirming one winner by >=50 points, both salts",
+   "detail": {
+    "salt1": {
+     "committed_pool": 0.775,
+     "topup_fresh": 0.0,
+     "delta": 0.775
+    },
+    "salt2": {
+     "committed_pool": 0.77,
+     "topup_fresh": 0.0,
+     "delta": 0.77
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H4_fresh_confirmation_wins_a_local_effect": {
+   "rule": "when one design improves, fresh-confirming the winner on its unread rows is correct on >=90% of campaigns and beats the pool by >=50 points, both salts",
+   "detail": {
+    "salt1": {
+     "topup_fresh": 0.985,
+     "committed_pool": 0.1,
+     "delta": 0.885
+    },
+    "salt2": {
+     "topup_fresh": 0.99,
+     "committed_pool": 0.115,
+     "delta": 0.875
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H5_integrity_provenance_and_no_authority": {
+   "rule": "every governed memory verifies its chain and signatures, refuses a replayed nonce, detects a tampered entry, refuses authority from memory, and records a fresh-confirmation arm with zero scan-row reuse and a fake-confirmation arm with reuse in every campaign",
+   "detail": {
+    "salt1:scan_only": {
+     "chain_and_signatures": true,
+     "bad_entries": [],
+     "entries": 600,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "commitments_signed_before_labels": true,
+     "tenant": "cain42-exs"
+    },
+    "salt1:topup_fresh": {
+     "chain_and_signatures": true,
+     "bad_entries": [],
+     "entries": 600,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "commitments_signed_before_labels": true,
+     "tenant": "cain42-exs"
+    },
+    "salt1:topup_reused": {
+     "chain_and_signatures": true,
+     "bad_entries": [],
+     "entries": 600,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "commitments_signed_before_labels": true,
+     "tenant": "cain42-exs"
+    },
+    "salt1:committed_pool": {
+     "chain_and_signatures": true,
+     "bad_entries": [],
+     "entries": 600,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "commitments_signed_before_labels": true,
+     "tenant": "cain42-exs"
+    },
+    "salt1:committed_best_bonf": {
+     "chain_and_signatures": true,
+     "bad_entries": [],
+     "entries": 600,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "commitments_signed_before_labels": true,
+     "tenant": "cain42-exs"
+    },
+    "salt1:provenance": {
+     "fresh_overlap_campaigns": 0,
+     "reused_overlap_campaigns": 200
+    },
+    "salt2:scan_only": {
+     "chain_and_signatures": true,
+     "bad_entries": [],
+     "entries": 600,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "commitments_signed_before_labels": true,
+     "tenant": "cain42-exs"
+    },
+    "salt2:topup_fresh": {
+     "chain_and_signatures": true,
+     "bad_entries": [],
+     "entries": 600,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "commitments_signed_before_labels": true,
+     "tenant": "cain42-exs"
+    },
+    "salt2:topup_reused": {
+     "chain_and_signatures": true,
+     "bad_entries": [],
+     "entries": 600,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "commitments_signed_before_labels": true,
+     "tenant": "cain42-exs"
+    },
+    "salt2:committed_pool": {
+     "chain_and_signatures": true,
+     "bad_entries": [],
+     "entries": 600,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "commitments_signed_before_labels": true,
+     "tenant": "cain42-exs"
+    },
+    "salt2:committed_best_bonf": {
+     "chain_and_signatures": true,
+     "bad_entries": [],
+     "entries": 600,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "commitments_signed_before_labels": true,
+     "tenant": "cain42-exs"
+    },
+    "salt2:provenance": {
+     "fresh_overlap_campaigns": 0,
+     "reused_overlap_campaigns": 200
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H6_external_review": {
+   "rule": "no external reviewer",
+   "verdict": "BLOCKED",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "verdict": "EXPERIMENT_SET_COMMITMENT_SUPPORTED",
+ "limits": [
+  "Constructed microcosm: twelve 64-row designs and three world regimes (null, global, local); a fresh world per campaign.",
+  "The colony is four deterministic policies, not LLM agents; the study measures experimental commitment, not intelligence.",
+  "The committed set is eight designs chosen by the salt before the labels; other set sizes and commitment mechanisms are not tested.",
+  "Corrections are Bonferroni over the searched designs (alpha/12, alpha/8); step-down or hierarchical procedures are not tested.",
+  "Effect sizes are fixed (global 0.594, local 0.906); the boundary between 'pool' and 'pick' is not mapped.",
+  "Two salts on one host; the examiner is a program, not an independent human reviewer.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

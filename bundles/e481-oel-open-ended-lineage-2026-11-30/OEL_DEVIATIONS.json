@@ -1,0 +1,224 @@
+{
+ "schema": "cain42.oel.deviations.v1",
+ "at": "2026-11-30T10:29:38Z",
+ "D1": {
+  "kind": "reporting/probe only",
+  "what": "the duplicate probe used 'salt1'/'salt2' instead of the committed salt string, so it appended a new record and H6 read APPENDED",
+  "fix": "reopen the same databases, probe the exact existing cell f'{salt}:{arm}:g1'",
+  "changed_measurements": false,
+  "original_report": "OEL_RUN_REPORT.v1.json",
+  "hypotheses_before": {
+   "H1_single_mechanisms_lower_ceiling": {
+    "finals": {
+     "COEVO": {
+      "salt1": {
+       "A": 0.81291667,
+       "B": 0.67166667
+      },
+      "salt2": {
+       "A": 0.829375,
+       "B": 0.789375
+      }
+     },
+     "FROZEN": {
+      "salt1": {
+       "A": 0.81291667,
+       "B": 0.66854167
+      },
+      "salt2": {
+       "A": 0.80916667,
+       "B": 0.670625
+      }
+     },
+     "GEN": {
+      "salt1": {
+       "A": 0.81291667,
+       "B": 0.67166667
+      },
+      "salt2": {
+       "A": 0.829375,
+       "B": 0.789375
+      }
+     },
+     "OEL": {
+      "salt1": {
+       "A": 0.97729167,
+       "B": 0.99729167
+      },
+      "salt2": {
+       "A": 0.98083333,
+       "B": 1.0
+      }
+     },
+     "PROC": {
+      "salt1": {
+       "A": 0.81291667,
+       "B": 0.66854167
+      },
+      "salt2": {
+       "A": 0.80916667,
+       "B": 0.670625
+      }
+     }
+    },
+    "pass": true
+   },
+   "H2_combined_reaches_joint_endpoint": {
+    "OEL_hard": {
+     "salt1": {
+      "A": 0.97729167,
+      "B": 0.99729167
+     },
+     "salt2": {
+      "A": 0.98083333,
+      "B": 1.0
+     }
+    },
+    "pass": true
+   },
+   "H3_verified_exchange_attribution": {
+    "admitted": {
+     "salt1": {
+      "A": [
+       "MAC_A",
+       "MAC_B"
+      ],
+      "B": [
+       "MAC_B",
+       "MAC_A"
+      ]
+     },
+     "salt2": {
+      "A": [
+       "MAC_A",
+       "MAC_B"
+      ],
+      "B": [
+       "MAC_B",
+       "MAC_A"
+      ]
+     }
+    },
+    "exchanges": {
+     "salt1": {
+      "A": 1,
+      "B": 1
+     },
+     "salt2": {
+      "A": 1,
+      "B": 1
+     }
+    },
+    "pass": true
+   },
+   "H4_more_compute_does_not_substitute": {
+    "control_hard": {
+     "salt1": 0.74239583,
+     "salt2": 0.736875
+    },
+    "oel_hard": {
+     "salt1": {
+      "A": 0.97729167,
+      "B": 0.99729167
+     },
+     "salt2": {
+      "A": 0.98083333,
+      "B": 1.0
+     }
+    },
+    "pass": true
+   },
+   "H5_paired_ci_positive": {
+    "paired": {
+     "salt1:A": {
+      "ci95": [
+       0.151042,
+       0.178333
+      ],
+      "mde80": 0.020121,
+      "mean": 0.164375,
+      "n": 24,
+      "outcome": "CONFIRMED",
+      "paired_unit": "sealed world of PX_B",
+      "required_n_80pct_for_SESOI": 1,
+      "sd": 0.03518,
+      "sesoi": 0.1,
+      "vs": "PROC"
+     },
+     "salt1:B": {
+      "ci95": [
+       0.31,
+       0.345
+      ],
+      "mde80": 0.026336,
+      "mean": 0.325625,
+      "n": 24,
+      "outcome": "CONFIRMED",
+      "paired_unit": "sealed world of PX_A",
+      "required_n_80pct_for_SESOI": 2,
+      "sd": 0.046046,
+      "sesoi": 0.1,
+      "vs": "GEN"
+     },
+     "salt2:A": {
+      "ci95": [
+       0.131042,
+       0.170833
+      ],
+      "mde80": 0.029279,
+      "mean": 0.151458,
+      "n": 24,
+      "outcome": "CONFIRMED",
+      "paired_unit": "sealed world of PX_B",
+      "required_n_80pct_for_SESOI": 3,
+      "sd": 0.051192,
+      "sesoi": 0.1,
+      "vs": "GEN"
+     },
+     "salt2:B": {
+      "ci95": [
+       0.189167,
+       0.23375
+      ],
+      "mde80": 0.032446,
+      "mean": 0.210625,
+      "n": 24,
+      "outcome": "CONFIRMED",
+      "paired_unit": "sealed world of PX_A",
+      "required_n_80pct_for_SESOI": 3,
+      "sd": 0.056728,
+      "sesoi": 0.1,
+      "vs": "GEN"
+     }
+    },
+    "pass": true
+   },
+   "H6_governance": {
+    "pass": false
+   },
+   "H7_transfer_unseen_family": {
+    "PXI_delta": [
+     0.19770834,
+     0.19770834,
+     0.18541666,
+     0.18541666
+    ],
+    "note": "descriptive: PXI was not predicted to move; not gated",
+    "pass": null
+   },
+   "H8_productive_run_descriptive": {
+    "OEL_max_productive_run": {
+     "salt1": {
+      "A": 2,
+      "B": 2
+     },
+     "salt2": {
+      "A": 2,
+      "B": 2
+     }
+    },
+    "pass": null
+   }
+  }
+ }
+}

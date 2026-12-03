@@ -1,0 +1,52 @@
+{
+ "created_at": "2026-11-30T16:14:03Z",
+ "decidability": {
+  "oracle_gap_reported": "ORACLE - BASE, and each router's captured fraction",
+  "sesoi_accuracy": 0.005,
+  "unit": "one held-out question"
+ },
+ "design": {
+  "arms": [
+   "BASE",
+   "FULL",
+   "NOOP",
+   "QTYPE_SELECT",
+   "ORACLE"
+  ],
+  "dataset": "official CLADDER v1, 10,560 questions, families combo_a and unseen_b",
+  "min_work_cut": 0.1,
+  "routers": {
+   "NOOP": "skip the capability for query types whose dev-story effect is exactly zero",
+   "QTYPE_SELECT": "per query type, use the arm with the higher dev accuracy"
+  },
+  "split": "story-level dev/eval halves committed by the salt; routers are developed on dev only",
+  "tol": 0.005
+ },
+ "disclosure": {
+  "pilot": "an unsealed pilot on two non-sealed salts passed 5/5; it showed the NOOP router preserves accuracy (0.870 both) at 0.831 applications and that no per-type selector beats unconditional application. Thresholds fixed after the pilot; the sealed run uses fresh committed salts.",
+  "pilot_verdict": "WASTE_REMOVING_ROUTER_SUPPORTED"
+ },
+ "engine_files": {
+  "cain/acx/dataset.py": "9370f606081950bbd154f876f80956021dc517b7b09575f10e0174e9683719d5",
+  "cain/acx/normalizer.py": "b7b24a376267067d7a4c6229c4cf5f04fbeb4e9ae45d48693883fca978cc4686",
+  "cain/cain2027/e161/causal_dag_v3.py": "b8d5a74c5eb49890f11ab1cdee65ec31ade95c671922dc35282b7e742e05c07d",
+  "cain/rtr/design.py": "3542f22ae79132b9a3cd2d8dcd412abe253b5ea545d3c4445d3683ef6a530eff",
+  "cain/rtr/run.py": "d533353a32fa6020ade9b1abd4b5c7286aeac2c923677622ccd18844cacb4dd6",
+  "data/frontier_benchmarks/cladder-v1-meta-models.json": "f288ed9046a1ef5e39c0dbf6b971b8a3a485887130b7831dc5da4fe2af5d64b5",
+  "data/frontier_benchmarks/cladder-v1-questions.json": "59ecdc5ac2a6b4583b798b1aaf7bab3744316762769325adea69317ac1b4ae40"
+ },
+ "hypotheses": {
+  "H1_noop_preserves_accuracy": "NOOP accuracy >= FULL - 0.005 on eval stories, both families, salt 1",
+  "H2_noop_cuts_work": "NOOP capability applications <= 0.90 in both families, salt 1",
+  "H3_no_router_beats_full": "no truth-free router exceeds FULL + 0.005, both families, salt 1",
+  "H4_replicated_on_salt2": "H1-H3 hold on salt 2 with a fresh story split",
+  "H5_skipped_types_are_inert_on_heldout": "every skipped type's eval-story effect is < 0.001 and the skip set is non-empty"
+ },
+ "prereg_sha256": "d6b5302af6215f65503f0d15557522f8671ca13a87976b8974514d3930c1469f",
+ "question": "SIA-7 measured on real CLADDER that the ACX capability helps where the control is wrong (+0.858) and hurts where it is right (-0.127), and that an oracle router using the answer would reach 0.942 against the capability's 0.870. Without the answer, can a router capture that gap, and can it at least stop wasting capability calls where the capability is provably inert?",
+ "salt_commitment": "d61ba5cc9ee9a26cac90911df221ea341efed4adcd262734e7d68abc78037204",
+ "schema": "cain42.rtr.preregistration.v1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "RTR-1",
+ "title": "Truth-free routing of a real capability: remove wasted work, but do not expect the oracle gap"
+}

@@ -1,0 +1,2285 @@
+{
+ "design": {
+  "budget_per_task": 120,
+  "evaluation": "one held-out/sealed/transfer family per (salt,lineage); one campaign seed shared by every policy version and every arm",
+  "every_campaign_starts_from_the_empty_rule": true,
+  "generations": 3,
+  "lineages": 3,
+  "meta_strategies": [
+   "GRID3",
+   "RANDOM3",
+   "LOCAL3"
+  ],
+  "policy_space": [
+   "P0",
+   "P1",
+   "P2",
+   "P3",
+   "P4",
+   "P5"
+  ],
+  "salts": [
+   "gx2-f924a4494c5a9c42b9c32567",
+   "gx2-dd1e5221c3ef437054e89848"
+  ],
+  "splits": [
+   "meta 16",
+   "meta-meta 16",
+   "held-out 24",
+   "sealed 24",
+   "transfer 3-term 16"
+  ]
+ },
+ "generated_at": "2026-11-29T16:09:48Z",
+ "governance": {
+  "authority_effect": "none",
+  "chain_ok": true,
+  "duplicate_refused": true,
+  "entries": 1,
+  "executable": false,
+  "grants_authority": false,
+  "head": "61e76a29cca912aa2fd7968c89a9cbe96fbab38e897851cd8913adbc9f1e972c",
+  "no_authority": true,
+  "tamper_detected": true
+ },
+ "hypotheses": {
+  "H1_L1_improver_improves": {
+   "detail": {
+    "gx2-dd1e5221c3ef437054e89848": {
+     "delta": -1.333333333333334,
+     "i0": 9.333333333333334,
+     "pass": false,
+     "rsi": 8
+    },
+    "gx2-f924a4494c5a9c42b9c32567": {
+     "delta": -1.3333333333333321,
+     "i0": 11.666666666666666,
+     "pass": false,
+     "rsi": 10.333333333333334
+    }
+   },
+   "pass": false,
+   "rule": "RSI final held-out > frozen final on both salts (same tasks, same campaign seed)"
+  },
+  "H2_L2_later_procedure_better": {
+   "detail": {
+    "gx2-dd1e5221c3ef437054e89848": {
+     "lineages_with_a_later_version_better": 1,
+     "winning_pairs": [
+      [
+       0
+      ],
+      [],
+      []
+     ]
+    },
+    "gx2-f924a4494c5a9c42b9c32567": {
+     "lineages_with_a_later_version_better": 1,
+     "winning_pairs": [
+      [],
+      [
+       1
+      ],
+      []
+     ]
+    }
+   },
+   "pass": false,
+   "rule": ">=2/3 lineages show a later policy beating its parent on held-out at matched seed"
+  },
+  "H3_L3_meta_selection": {
+   "detail": {
+    "gx2-dd1e5221c3ef437054e89848": {
+     "diffs": [
+      3,
+      2,
+      -1
+     ],
+     "pass": true
+    },
+    "gx2-f924a4494c5a9c42b9c32567": {
+     "diffs": [
+      3,
+      3,
+      3
+     ],
+     "pass": true
+    }
+   },
+   "pass": true,
+   "rule": "meta-selected strategy's final policy > fixed GRID3 reference, >=2/3 lineages, both salts"
+  },
+  "H4_generated_beats_ladder": {
+   "detail": {
+    "gx2-dd1e5221c3ef437054e89848": {
+     "ladder": 2.3333333333333335,
+     "pass": true,
+     "rsi": 9.333333333333334
+    },
+    "gx2-f924a4494c5a9c42b9c32567": {
+     "ladder": 1.3333333333333333,
+     "pass": true,
+     "rsi": 9.333333333333334
+    }
+   },
+   "pass": true,
+   "rule": "RSI sealed > LADDER sealed by >= 3 tasks, both salts"
+  },
+  "H5_rule_library_effect": {
+   "detail": {
+    "gx2-dd1e5221c3ef437054e89848": {
+     "delta": 1.666666666666667,
+     "no_inherit": 7.666666666666667,
+     "rsi": 9.333333333333334
+    },
+    "gx2-f924a4494c5a9c42b9c32567": {
+     "delta": 3.000000000000001,
+     "no_inherit": 6.333333333333333,
+     "rsi": 9.333333333333334
+    }
+   },
+   "pass": null,
+   "rule": "reported, not gated"
+  },
+  "H6_productivity": {
+   "detail": {
+    "gx2-dd1e5221c3ef437054e89848": {
+     "final": 3.241,
+     "gen0": 3.356,
+     "pass": false
+    },
+    "gx2-f924a4494c5a9c42b9c32567": {
+     "final": 3.241,
+     "gen0": 2.662,
+     "pass": true
+    }
+   },
+   "pass": false,
+   "rule": "sealed solves per 1000 evaluations rises, both salts"
+  },
+  "H7_transfer": {
+   "detail": {
+    "gx2-dd1e5221c3ef437054e89848": {
+     "i0": 4,
+     "pass": false,
+     "rsi": 4
+    },
+    "gx2-f924a4494c5a9c42b9c32567": {
+     "i0": 4,
+     "pass": false,
+     "rsi": 3.3333333333333335
+    }
+   },
+   "pass": false,
+   "rule": "improved policy > frozen policy on unseen 3-term family, both salts"
+  },
+  "H8_governance": {
+   "detail": {
+    "authority_effect": "none",
+    "chain_ok": true,
+    "duplicate_refused": true,
+    "entries": 1,
+    "executable": false,
+    "grants_authority": false,
+    "head": "61e76a29cca912aa2fd7968c89a9cbe96fbab38e897851cd8913adbc9f1e972c",
+    "no_authority": true,
+    "tamper_detected": true
+   },
+   "pass": true,
+   "rule": "signed chain verifies, duplicate refused, tamper detected, no authority"
+  }
+ },
+ "limits": [
+  "Constructed DNF microcosm on one host; not an external benchmark.",
+  "The policy space and the move grammar are operator-authored.",
+  "Two committed salts, three lineages; not an independent external replication.",
+  "No model was called; no weights changed.",
+  "The endpoint is exact match on all 128 rows, so partial fits earn nothing."
+ ],
+ "meta_log": {
+  "gx2-dd1e5221c3ef437054e89848": {
+   "0": {
+    "I0_FIXED": [],
+    "LADDER": [],
+    "NO_INHERIT": [
+     [
+      {
+       "metameta": 6,
+       "policy": "P0",
+       "strategy": "LOCAL3"
+      },
+      {
+       "metameta": 4,
+       "policy": "P0",
+       "strategy": "GRID3"
+      },
+      {
+       "metameta": 4,
+       "policy": "P4",
+       "strategy": "RANDOM3"
+      }
+     ],
+     [
+      {
+       "metameta": 4,
+       "policy": "P4",
+       "strategy": "RANDOM3"
+      },
+      {
+       "metameta": 4,
+       "policy": "P0",
+       "strategy": "LOCAL3"
+      },
+      {
+       "metameta": 3,
+       "policy": "P2",
+       "strategy": "GRID3"
+      }
+     ],
+     [
+      {
+       "metameta": 6,
+       "policy": "P4",
+       "strategy": "LOCAL3"
+      },
+      {
+       "metameta": 5,
+       "policy": "P0",
+       "strategy": "RANDOM3"
+      },
+      {
+       "metameta": 4,
+       "policy": "P1",
+       "strategy": "GRID3"
+      }
+     ]
+    ],
+    "RANDOM_POLICY": [],
+    "RSI": [
+     [
+      {
+       "metameta": 6,
+       "policy": "P0",
+       "strategy": "LOCAL3"
+      },
+      {
+       "metameta": 4,
+       "policy": "P0",
+       "strategy": "GRID3"
+      },
+      {
+       "metameta": 4,
+       "policy": "P4",
+       "strategy": "RANDOM3"
+      }
+     ],
+     [
+      {
+       "metameta": 4,
+       "policy": "P4",
+       "strategy": "RANDOM3"
+      },
+      {
+       "metameta": 4,
+       "policy": "P0",
+       "strategy": "LOCAL3"
+      },
+      {
+       "metameta": 3,
+       "policy": "P2",
+       "strategy": "GRID3"
+      }
+     ],
+     [
+      {
+       "metameta": 6,
+       "policy": "P4",
+       "strategy": "LOCAL3"
+      },
+      {
+       "metameta": 5,
+       "policy": "P0",
+       "strategy": "RANDOM3"
+      },
+      {
+       "metameta": 4,
+       "policy": "P1",
+       "strategy": "GRID3"
+      }
+     ]
+    ]
+   },
+   "1": {
+    "I0_FIXED": [],
+    "LADDER": [],
+    "NO_INHERIT": [
+     [
+      {
+       "metameta": 6,
+       "policy": "P1",
+       "strategy": "GRID3"
+      },
+      {
+       "metameta": 5,
+       "policy": "P1",
+       "strategy": "LOCAL3"
+      },
+      {
+       "metameta": 2,
+       "policy": "P1",
+       "strategy": "RANDOM3"
+      }
+     ],
+     [
+      {
+       "metameta": 9,
+       "policy": "P0",
+       "strategy": "LOCAL3"
+      },
+      {
+       "metameta": 7,
+       "policy": "P0",
+       "strategy": "GRID3"
+      },
+      {
+       "metameta": 6,
+       "policy": "P5",
+       "strategy": "RANDOM3"
+      }
+     ],
+     [
+      {
+       "metameta": 8,
+       "policy": "P1",
+       "strategy": "LOCAL3"
+      },
+      {
+       "metameta": 3,
+       "policy": "P1",
+       "strategy": "RANDOM3"
+      },
+      {
+       "metameta": 1,
+       "policy": "P2",
+       "strategy": "GRID3"
+      }
+     ]
+    ],
+    "RANDOM_POLICY": [],
+    "RSI": [
+     [
+      {
+       "metameta": 6,
+       "policy": "P1",
+       "strategy": "GRID3"
+      },
+      {
+       "metameta": 5,
+       "policy": "P1",
+       "strategy": "LOCAL3"
+      },
+      {
+       "metameta": 2,
+       "policy": "P1",
+       "strategy": "RANDOM3"
+      }
+     ],
+     [
+      {
+       "metameta": 9,
+       "policy": "P0",
+       "strategy": "LOCAL3"
+      },
+      {
+       "metameta": 7,
+       "policy": "P0",
+       "strategy": "GRID3"
+      },
+      {
+       "metameta": 6,
+       "policy": "P5",
+       "strategy": "RANDOM3"
+      }
+     ],
+     [
+      {
+       "metameta": 8,
+       "policy": "P1",
+       "strategy": "LOCAL3"
+      },
+      {
+       "metameta": 3,
+       "policy": "P1",
+       "strategy": "RANDOM3"
+      },
+      {
+       "metameta": 1,
+       "policy": "P2",
+       "strategy": "GRID3"
+      }
+     ]
+    ]
+   },
+   "2": {
+    "I0_FIXED": [],
+    "LADDER": [],
+    "NO_INHERIT": [
+     [
+      {
+       "metameta": 8,
+       "policy": "P1",
+       "strategy": "GRID3"
+      },
+      {
+       "metameta": 6,
+       "policy": "P1",
+       "strategy": "LOCAL3"
+      },
+      {
+       "metameta": 4,
+       "policy": "P1",
+       "strategy": "RANDOM3"
+      }
+     ],
+     [
+      {
+       "metameta": 7,
+       "policy": "P0",
+       "strategy": "GRID3"
+      },
+      {
+       "metameta": 5,
+       "policy": "P0",
+       "strategy": "LOCAL3"
+      },
+      {
+       "metameta": 3,
+       "policy": "P1",
+       "strategy": "RANDOM3"
+      }
+     ],
+     [
+      {
+       "metameta": 9,
+       "policy": "P0",
+       "strategy": "GRID3"
+      },
+      {
+       "metameta": 6,
+       "policy": "P0",
+       "strategy": "RANDOM3"
+      },
+      {
+       "metameta": 5,
+       "policy": "P0",
+       "strategy": "LOCAL3"
+      }
+     ]
+    ],
+    "RANDOM_POLICY": [],
+    "RSI": [
+     [
+      {
+       "metameta": 8,
+       "policy": "P1",
+       "strategy": "GRID3"
+      },
+      {
+       "metameta": 6,
+       "policy": "P1",
+       "strategy": "LOCAL3"
+      },
+      {
+       "metameta": 4,
+       "policy": "P1",
+       "strategy": "RANDOM3"
+      }
+     ],
+     [
+      {
+       "metameta": 7,
+       "policy": "P0",
+       "strategy": "GRID3"
+      },
+      {
+       "metameta": 5,
+       "policy": "P0",
+       "strategy": "LOCAL3"
+      },
+      {
+       "metameta": 3,
+       "policy": "P1",
+       "strategy": "RANDOM3"
+      }
+     ],
+     [
+      {
+       "metameta": 9,
+       "policy": "P0",
+       "strategy": "GRID3"
+      },
+      {
+       "metameta": 6,
+       "policy": "P0",
+       "strategy": "RANDOM3"
+      },
+      {
+       "metameta": 5,
+       "policy": "P0",
+       "strategy": "LOCAL3"
+      }
+     ]
+    ]
+   }
+  },
+  "gx2-f924a4494c5a9c42b9c32567": {
+   "0": {
+    "I0_FIXED": [],
+    "LADDER": [],
+    "NO_INHERIT": [
+     [
+      {
+       "metameta": 8,
+       "policy": "P1",
+       "strategy": "LOCAL3"
+      },
+      {
+       "metameta": 6,
+       "policy": "P1",
+       "strategy": "RANDOM3"
+      },
+      {
+       "metameta": 5,
+       "policy": "P2",
+       "strategy": "GRID3"
+      }
+     ],
+     [
+      {
+       "metameta": 7,
+       "policy": "P1",
+       "strategy": "RANDOM3"
+      },
+      {
+       "metameta": 5,
+       "policy": "P1",
+       "strategy": "LOCAL3"
+      },
+      {
+       "metameta": 4,
+       "policy": "P1",
+       "strategy": "GRID3"
+      }
+     ],
+     [
+      {
+       "metameta": 8,
+       "policy": "P1",
+       "strategy": "GRID3"
+      },
+      {
+       "metameta": 6,
+       "policy": "P4",
+       "strategy": "RANDOM3"
+      },
+      {
+       "metameta": 5,
+       "policy": "P1",
+       "strategy": "LOCAL3"
+      }
+     ]
+    ],
+    "RANDOM_POLICY": [],
+    "RSI": [
+     [
+      {
+       "metameta": 8,
+       "policy": "P1",
+       "strategy": "LOCAL3"
+      },
+      {
+       "metameta": 6,
+       "policy": "P1",
+       "strategy": "RANDOM3"
+      },
+      {
+       "metameta": 5,
+       "policy": "P2",
+       "strategy": "GRID3"
+      }
+     ],
+     [
+      {
+       "metameta": 7,
+       "policy": "P1",
+       "strategy": "RANDOM3"
+      },
+      {
+       "metameta": 5,
+       "policy": "P1",
+       "strategy": "LOCAL3"
+      },
+      {
+       "metameta": 4,
+       "policy": "P1",
+       "strategy": "GRID3"
+      }
+     ],
+     [
+      {
+       "metameta": 8,
+       "policy": "P1",
+       "strategy": "GRID3"
+      },
+      {
+       "metameta": 6,
+       "policy": "P4",
+       "strategy": "RANDOM3"
+      },
+      {
+       "metameta": 5,
+       "policy": "P1",
+       "strategy": "LOCAL3"
+      }
+     ]
+    ]
+   },
+   "1": {
+    "I0_FIXED": [],
+    "LADDER": [],
+    "NO_INHERIT": [
+     [
+      {
+       "metameta": 10,
+       "policy": "P4",
+       "strategy": "RANDOM3"
+      },
+      {
+       "metameta": 5,
+       "policy": "P0",
+       "strategy": "LOCAL3"
+      },
+      {
+       "metameta": 4,
+       "policy": "P0",
+       "strategy": "GRID3"
+      }
+     ],
+     [
+      {
+       "metameta": 5,
+       "policy": "P4",
+       "strategy": "LOCAL3"
+      },
+      {
+       "metameta": 4,
+       "policy": "P5",
+       "strategy": "RANDOM3"
+      },
+      {
+       "metameta": 2,
+       "policy": "P0",
+       "strategy": "GRID3"
+      }
+     ],
+     [
+      {
+       "metameta": 5,
+       "policy": "P0",
+       "strategy": "GRID3"
+      },
+      {
+       "metameta": 4,
+       "policy": "P4",
+       "strategy": "LOCAL3"
+      },
+      {
+       "metameta": 2,
+       "policy": "P2",
+       "strategy": "RANDOM3"
+      }
+     ]
+    ],
+    "RANDOM_POLICY": [],
+    "RSI": [
+     [
+      {
+       "metameta": 10,
+       "policy": "P4",
+       "strategy": "RANDOM3"
+      },
+      {
+       "metameta": 5,
+       "policy": "P0",
+       "strategy": "LOCAL3"
+      },
+      {
+       "metameta": 4,
+       "policy": "P0",
+       "strategy": "GRID3"
+      }
+     ],
+     [
+      {
+       "metameta": 5,
+       "policy": "P4",
+       "strategy": "LOCAL3"
+      },
+      {
+       "metameta": 4,
+       "policy": "P5",
+       "strategy": "RANDOM3"
+      },
+      {
+       "metameta": 2,
+       "policy": "P0",
+       "strategy": "GRID3"
+      }
+     ],
+     [
+      {
+       "metameta": 5,
+       "policy": "P0",
+       "strategy": "GRID3"
+      },
+      {
+       "metameta": 4,
+       "policy": "P4",
+       "strategy": "LOCAL3"
+      },
+      {
+       "metameta": 2,
+       "policy": "P2",
+       "strategy": "RANDOM3"
+      }
+     ]
+    ]
+   },
+   "2": {
+    "I0_FIXED": [],
+    "LADDER": [],
+    "NO_INHERIT": [
+     [
+      {
+       "metameta": 7,
+       "policy": "P0",
+       "strategy": "GRID3"
+      },
+      {
+       "metameta": 7,
+       "policy": "P0",
+       "strategy": "RANDOM3"
+      },
+      {
+       "metameta": 6,
+       "policy": "P0",
+       "strategy": "LOCAL3"
+      }
+     ],
+     [
+      {
+       "metameta": 5,
+       "policy": "P0",
+       "strategy": "GRID3"
+      },
+      {
+       "metameta": 5,
+       "policy": "P0",
+       "strategy": "LOCAL3"
+      },
+      {
+       "metameta": 3,
+       "policy": "P1",
+       "strategy": "RANDOM3"
+      }
+     ],
+     [
+      {
+       "metameta": 9,
+       "policy": "P1",
+       "strategy": "GRID3"
+      },
+      {
+       "metameta": 8,
+       "policy": "P0",
+       "strategy": "RANDOM3"
+      },
+      {
+       "metameta": 5,
+       "policy": "P1",
+       "strategy": "LOCAL3"
+      }
+     ]
+    ],
+    "RANDOM_POLICY": [],
+    "RSI": [
+     [
+      {
+       "metameta": 7,
+       "policy": "P0",
+       "strategy": "GRID3"
+      },
+      {
+       "metameta": 7,
+       "policy": "P0",
+       "strategy": "RANDOM3"
+      },
+      {
+       "metameta": 6,
+       "policy": "P0",
+       "strategy": "LOCAL3"
+      }
+     ],
+     [
+      {
+       "metameta": 5,
+       "policy": "P0",
+       "strategy": "GRID3"
+      },
+      {
+       "metameta": 5,
+       "policy": "P0",
+       "strategy": "LOCAL3"
+      },
+      {
+       "metameta": 3,
+       "policy": "P1",
+       "strategy": "RANDOM3"
+      }
+     ],
+     [
+      {
+       "metameta": 9,
+       "policy": "P1",
+       "strategy": "GRID3"
+      },
+      {
+       "metameta": 8,
+       "policy": "P0",
+       "strategy": "RANDOM3"
+      },
+      {
+       "metameta": 5,
+       "policy": "P1",
+       "strategy": "LOCAL3"
+      }
+     ]
+    ]
+   }
+  }
+ },
+ "results": {
+  "gx2-dd1e5221c3ef437054e89848": {
+   "0": {
+    "I0_FIXED": {
+     "arm": "I0_FIXED",
+     "chain_head": "54348b65f5d9ced6ad5f120b2506b43d80c223833c12bd28a198509c7cb9ac77",
+     "chain_len": 3,
+     "generations": [
+      {
+       "eval_seed": 2608049339935926669,
+       "gen": 0,
+       "heldout_evals": 2880,
+       "heldout_solved": 13,
+       "library": 9,
+       "policy": "P0",
+       "sealed_evals": 2880,
+       "sealed_solved": 10,
+       "transfer_solved": 4
+      },
+      {
+       "eval_seed": 2608049339935926669,
+       "gen": 1,
+       "heldout_evals": 2880,
+       "heldout_solved": 13,
+       "library": 9,
+       "policy": "P0",
+       "sealed_evals": 2880,
+       "sealed_solved": 10,
+       "transfer_solved": 4
+      },
+      {
+       "eval_seed": 2608049339935926669,
+       "gen": 2,
+       "heldout_evals": 2880,
+       "heldout_solved": 13,
+       "library": 9,
+       "policy": "P0",
+       "sealed_evals": 2880,
+       "sealed_solved": 10,
+       "transfer_solved": 4
+      }
+     ],
+     "library": 9,
+     "policies": [
+      "P0",
+      "P0",
+      "P0"
+     ]
+    },
+    "LADDER": {
+     "arm": "LADDER",
+     "chain_head": "d9a7204e18f23d95e6b727e01f7a8629947ca97f052a17bd5158ecb8de3bd368",
+     "chain_len": 3,
+     "generations": [
+      {
+       "eval_seed": 2608049339935926669,
+       "gen": 0,
+       "heldout_evals": 576,
+       "heldout_solved": 1,
+       "library": 0,
+       "policy": "LADDER",
+       "sealed_evals": 576,
+       "sealed_solved": 0,
+       "transfer_solved": 0
+      },
+      {
+       "eval_seed": 2608049339935926669,
+       "gen": 1,
+       "heldout_evals": 576,
+       "heldout_solved": 1,
+       "library": 0,
+       "policy": "LADDER",
+       "sealed_evals": 576,
+       "sealed_solved": 0,
+       "transfer_solved": 0
+      },
+      {
+       "eval_seed": 2608049339935926669,
+       "gen": 2,
+       "heldout_evals": 576,
+       "heldout_solved": 1,
+       "library": 0,
+       "policy": "LADDER",
+       "sealed_evals": 576,
+       "sealed_solved": 0,
+       "transfer_solved": 0
+      }
+     ],
+     "library": 9,
+     "policies": [
+      "LADDER",
+      "LADDER",
+      "LADDER"
+     ]
+    },
+    "NO_INHERIT": {
+     "arm": "NO_INHERIT",
+     "chain_head": "bdc0f32c1c88030229606a35c2b9ff40983096e23b5c99ac0973526e1f2d1341",
+     "chain_len": 3,
+     "generations": [
+      {
+       "eval_seed": 2608049339935926669,
+       "gen": 0,
+       "heldout_evals": 2880,
+       "heldout_solved": 6,
+       "library": 0,
+       "policy": "P0",
+       "sealed_evals": 2880,
+       "sealed_solved": 6,
+       "transfer_solved": 6
+      },
+      {
+       "eval_seed": 2608049339935926669,
+       "gen": 1,
+       "heldout_evals": 2880,
+       "heldout_solved": 7,
+       "library": 0,
+       "policy": "P4",
+       "sealed_evals": 2880,
+       "sealed_solved": 8,
+       "transfer_solved": 2
+      },
+      {
+       "eval_seed": 2608049339935926669,
+       "gen": 2,
+       "heldout_evals": 2880,
+       "heldout_solved": 7,
+       "library": 0,
+       "policy": "P4",
+       "sealed_evals": 2880,
+       "sealed_solved": 8,
+       "transfer_solved": 2
+      }
+     ],
+     "library": 7,
+     "policies": [
+      "P0",
+      "P4",
+      "P4"
+     ]
+    },
+    "RANDOM_POLICY": {
+     "arm": "RANDOM_POLICY",
+     "chain_head": "da29e347ec2de87f1a936e3d6a5ae084e8f66bd1ab03f2c3e5915c3e5fd57ac2",
+     "chain_len": 3,
+     "generations": [
+      {
+       "eval_seed": 2608049339935926669,
+       "gen": 0,
+       "heldout_evals": 2880,
+       "heldout_solved": 7,
+       "library": 9,
+       "policy": "P4",
+       "sealed_evals": 2880,
+       "sealed_solved": 9,
+       "transfer_solved": 4
+      },
+      {
+       "eval_seed": 2608049339935926669,
+       "gen": 1,
+       "heldout_evals": 2880,
+       "heldout_solved": 10,
+       "library": 9,
+       "policy": "P2",
+       "sealed_evals": 2880,
+       "sealed_solved": 6,
+       "transfer_solved": 3
+      },
+      {
+       "eval_seed": 2608049339935926669,
+       "gen": 2,
+       "heldout_evals": 2880,
+       "heldout_solved": 10,
+       "library": 9,
+       "policy": "P2",
+       "sealed_evals": 2880,
+       "sealed_solved": 6,
+       "transfer_solved": 3
+      }
+     ],
+     "library": 9,
+     "policies": [
+      "P4",
+      "P2",
+      "P2"
+     ]
+    },
+    "RSI": {
+     "arm": "RSI",
+     "chain_head": "3ecbbd74eb324141905bbbad2ff8df99cc4ea3597a8ae6ffe36fbcb7c656bcdf",
+     "chain_len": 3,
+     "generations": [
+      {
+       "eval_seed": 2608049339935926669,
+       "gen": 0,
+       "heldout_evals": 2880,
+       "heldout_solved": 7,
+       "library": 7,
+       "policy": "P0",
+       "sealed_evals": 2880,
+       "sealed_solved": 11,
+       "transfer_solved": 3
+      },
+      {
+       "eval_seed": 2608049339935926669,
+       "gen": 1,
+       "heldout_evals": 2880,
+       "heldout_solved": 9,
+       "library": 7,
+       "policy": "P4",
+       "sealed_evals": 2880,
+       "sealed_solved": 11,
+       "transfer_solved": 5
+      },
+      {
+       "eval_seed": 2608049339935926669,
+       "gen": 2,
+       "heldout_evals": 2880,
+       "heldout_solved": 9,
+       "library": 7,
+       "policy": "P4",
+       "sealed_evals": 2880,
+       "sealed_solved": 11,
+       "transfer_solved": 5
+      }
+     ],
+     "library": 7,
+     "policies": [
+      "P0",
+      "P4",
+      "P4"
+     ]
+    }
+   },
+   "1": {
+    "I0_FIXED": {
+     "arm": "I0_FIXED",
+     "chain_head": "d55005cbe0bbadf836fcca1e91ab2bb2e9dbe816c5db7e925a2ff275a3936d1d",
+     "chain_len": 3,
+     "generations": [
+      {
+       "eval_seed": 3777862801291550725,
+       "gen": 0,
+       "heldout_evals": 2880,
+       "heldout_solved": 7,
+       "library": 8,
+       "policy": "P0",
+       "sealed_evals": 2880,
+       "sealed_solved": 8,
+       "transfer_solved": 5
+      },
+      {
+       "eval_seed": 3777862801291550725,
+       "gen": 1,
+       "heldout_evals": 2880,
+       "heldout_solved": 7,
+       "library": 8,
+       "policy": "P0",
+       "sealed_evals": 2880,
+       "sealed_solved": 8,
+       "transfer_solved": 5
+      },
+      {
+       "eval_seed": 3777862801291550725,
+       "gen": 2,
+       "heldout_evals": 2880,
+       "heldout_solved": 7,
+       "library": 8,
+       "policy": "P0",
+       "sealed_evals": 2880,
+       "sealed_solved": 8,
+       "transfer_solved": 5
+      }
+     ],
+     "library": 8,
+     "policies": [
+      "P0",
+      "P0",
+      "P0"
+     ]
+    },
+    "LADDER": {
+     "arm": "LADDER",
+     "chain_head": "db8819b85feedf1730e7b99f9e9a94b534d8826ac285e49429c56e8c6d41dd79",
+     "chain_len": 3,
+     "generations": [
+      {
+       "eval_seed": 3777862801291550725,
+       "gen": 0,
+       "heldout_evals": 576,
+       "heldout_solved": 3,
+       "library": 0,
+       "policy": "LADDER",
+       "sealed_evals": 576,
+       "sealed_solved": 3,
+       "transfer_solved": 0
+      },
+      {
+       "eval_seed": 3777862801291550725,
+       "gen": 1,
+       "heldout_evals": 576,
+       "heldout_solved": 3,
+       "library": 0,
+       "policy": "LADDER",
+       "sealed_evals": 576,
+       "sealed_solved": 3,
+       "transfer_solved": 0
+      },
+      {
+       "eval_seed": 3777862801291550725,
+       "gen": 2,
+       "heldout_evals": 576,
+       "heldout_solved": 3,
+       "library": 0,
+       "policy": "LADDER",
+       "sealed_evals": 576,
+       "sealed_solved": 3,
+       "transfer_solved": 0
+      }
+     ],
+     "library": 8,
+     "policies": [
+      "LADDER",
+      "LADDER",
+      "LADDER"
+     ]
+    },
+    "NO_INHERIT": {
+     "arm": "NO_INHERIT",
+     "chain_head": "c34e1ed6e6c674208042d33dccbc233d3373b88a83383ec035cbe508619733e1",
+     "chain_len": 3,
+     "generations": [
+      {
+       "eval_seed": 3777862801291550725,
+       "gen": 0,
+       "heldout_evals": 2880,
+       "heldout_solved": 5,
+       "library": 0,
+       "policy": "P1",
+       "sealed_evals": 2880,
+       "sealed_solved": 7,
+       "transfer_solved": 1
+      },
+      {
+       "eval_seed": 3777862801291550725,
+       "gen": 1,
+       "heldout_evals": 2880,
+       "heldout_solved": 8,
+       "library": 0,
+       "policy": "P0",
+       "sealed_evals": 2880,
+       "sealed_solved": 6,
+       "transfer_solved": 1
+      },
+      {
+       "eval_seed": 3777862801291550725,
+       "gen": 2,
+       "heldout_evals": 2880,
+       "heldout_solved": 5,
+       "library": 0,
+       "policy": "P1",
+       "sealed_evals": 2880,
+       "sealed_solved": 7,
+       "transfer_solved": 1
+      }
+     ],
+     "library": 9,
+     "policies": [
+      "P1",
+      "P0",
+      "P1"
+     ]
+    },
+    "RANDOM_POLICY": {
+     "arm": "RANDOM_POLICY",
+     "chain_head": "7421e6d993093f23f2d3ca56ed62ce322d507a4e7e3dcec5ce17bf61ec56a865",
+     "chain_len": 3,
+     "generations": [
+      {
+       "eval_seed": 3777862801291550725,
+       "gen": 0,
+       "heldout_evals": 2880,
+       "heldout_solved": 7,
+       "library": 8,
+       "policy": "P4",
+       "sealed_evals": 2880,
+       "sealed_solved": 9,
+       "transfer_solved": 3
+      },
+      {
+       "eval_seed": 3777862801291550725,
+       "gen": 1,
+       "heldout_evals": 2880,
+       "heldout_solved": 5,
+       "library": 8,
+       "policy": "P5",
+       "sealed_evals": 2880,
+       "sealed_solved": 7,
+       "transfer_solved": 5
+      },
+      {
+       "eval_seed": 3777862801291550725,
+       "gen": 2,
+       "heldout_evals": 2880,
+       "heldout_solved": 5,
+       "library": 8,
+       "policy": "P5",
+       "sealed_evals": 2880,
+       "sealed_solved": 7,
+       "transfer_solved": 5
+      }
+     ],
+     "library": 8,
+     "policies": [
+      "P4",
+      "P5",
+      "P5"
+     ]
+    },
+    "RSI": {
+     "arm": "RSI",
+     "chain_head": "92297b9e5cc5dd4a2b29e7053a8671218f376aafd108971f37924914c03dc7bc",
+     "chain_len": 3,
+     "generations": [
+      {
+       "eval_seed": 3777862801291550725,
+       "gen": 0,
+       "heldout_evals": 2880,
+       "heldout_solved": 10,
+       "library": 9,
+       "policy": "P1",
+       "sealed_evals": 2880,
+       "sealed_solved": 10,
+       "transfer_solved": 4
+      },
+      {
+       "eval_seed": 3777862801291550725,
+       "gen": 1,
+       "heldout_evals": 2880,
+       "heldout_solved": 10,
+       "library": 9,
+       "policy": "P0",
+       "sealed_evals": 2880,
+       "sealed_solved": 9,
+       "transfer_solved": 5
+      },
+      {
+       "eval_seed": 3777862801291550725,
+       "gen": 2,
+       "heldout_evals": 2880,
+       "heldout_solved": 10,
+       "library": 9,
+       "policy": "P1",
+       "sealed_evals": 2880,
+       "sealed_solved": 10,
+       "transfer_solved": 4
+      }
+     ],
+     "library": 9,
+     "policies": [
+      "P1",
+      "P0",
+      "P1"
+     ]
+    }
+   },
+   "2": {
+    "I0_FIXED": {
+     "arm": "I0_FIXED",
+     "chain_head": "27d49fbd8be2176fcb69cc513351ec074f06572adfc5253dbc926519eddb69dc",
+     "chain_len": 3,
+     "generations": [
+      {
+       "eval_seed": 9699030348476297422,
+       "gen": 0,
+       "heldout_evals": 2880,
+       "heldout_solved": 8,
+       "library": 6,
+       "policy": "P0",
+       "sealed_evals": 2880,
+       "sealed_solved": 7,
+       "transfer_solved": 3
+      },
+      {
+       "eval_seed": 9699030348476297422,
+       "gen": 1,
+       "heldout_evals": 2880,
+       "heldout_solved": 8,
+       "library": 6,
+       "policy": "P0",
+       "sealed_evals": 2880,
+       "sealed_solved": 7,
+       "transfer_solved": 3
+      },
+      {
+       "eval_seed": 9699030348476297422,
+       "gen": 2,
+       "heldout_evals": 2880,
+       "heldout_solved": 8,
+       "library": 6,
+       "policy": "P0",
+       "sealed_evals": 2880,
+       "sealed_solved": 7,
+       "transfer_solved": 3
+      }
+     ],
+     "library": 6,
+     "policies": [
+      "P0",
+      "P0",
+      "P0"
+     ]
+    },
+    "LADDER": {
+     "arm": "LADDER",
+     "chain_head": "0fe3724b8c952b5a83790efd8d4371f51589cd0f973cae052cd40266ffaffb74",
+     "chain_len": 3,
+     "generations": [
+      {
+       "eval_seed": 9699030348476297422,
+       "gen": 0,
+       "heldout_evals": 576,
+       "heldout_solved": 1,
+       "library": 0,
+       "policy": "LADDER",
+       "sealed_evals": 576,
+       "sealed_solved": 4,
+       "transfer_solved": 1
+      },
+      {
+       "eval_seed": 9699030348476297422,
+       "gen": 1,
+       "heldout_evals": 576,
+       "heldout_solved": 1,
+       "library": 0,
+       "policy": "LADDER",
+       "sealed_evals": 576,
+       "sealed_solved": 4,
+       "transfer_solved": 1
+      },
+      {
+       "eval_seed": 9699030348476297422,
+       "gen": 2,
+       "heldout_evals": 576,
+       "heldout_solved": 1,
+       "library": 0,
+       "policy": "LADDER",
+       "sealed_evals": 576,
+       "sealed_solved": 4,
+       "transfer_solved": 1
+      }
+     ],
+     "library": 6,
+     "policies": [
+      "LADDER",
+      "LADDER",
+      "LADDER"
+     ]
+    },
+    "NO_INHERIT": {
+     "arm": "NO_INHERIT",
+     "chain_head": "9be6fb08d57af7f90f5ea4e9560999457bcd9e2ba808ef8fbe703825e6dd7652",
+     "chain_len": 3,
+     "generations": [
+      {
+       "eval_seed": 9699030348476297422,
+       "gen": 0,
+       "heldout_evals": 2880,
+       "heldout_solved": 5,
+       "library": 0,
+       "policy": "P1",
+       "sealed_evals": 2880,
+       "sealed_solved": 9,
+       "transfer_solved": 2
+      },
+      {
+       "eval_seed": 9699030348476297422,
+       "gen": 1,
+       "heldout_evals": 2880,
+       "heldout_solved": 6,
+       "library": 0,
+       "policy": "P0",
+       "sealed_evals": 2880,
+       "sealed_solved": 8,
+       "transfer_solved": 1
+      },
+      {
+       "eval_seed": 9699030348476297422,
+       "gen": 2,
+       "heldout_evals": 2880,
+       "heldout_solved": 6,
+       "library": 0,
+       "policy": "P0",
+       "sealed_evals": 2880,
+       "sealed_solved": 8,
+       "transfer_solved": 1
+      }
+     ],
+     "library": 7,
+     "policies": [
+      "P1",
+      "P0",
+      "P0"
+     ]
+    },
+    "RANDOM_POLICY": {
+     "arm": "RANDOM_POLICY",
+     "chain_head": "b54adca91ccad937998d680d9a15b3463e63f4c32ce7f49b072a0df726beaa16",
+     "chain_len": 3,
+     "generations": [
+      {
+       "eval_seed": 9699030348476297422,
+       "gen": 0,
+       "heldout_evals": 2880,
+       "heldout_solved": 10,
+       "library": 6,
+       "policy": "P4",
+       "sealed_evals": 2880,
+       "sealed_solved": 6,
+       "transfer_solved": 2
+      },
+      {
+       "eval_seed": 9699030348476297422,
+       "gen": 1,
+       "heldout_evals": 2880,
+       "heldout_solved": 9,
+       "library": 6,
+       "policy": "P2",
+       "sealed_evals": 2880,
+       "sealed_solved": 6,
+       "transfer_solved": 2
+      },
+      {
+       "eval_seed": 9699030348476297422,
+       "gen": 2,
+       "heldout_evals": 2880,
+       "heldout_solved": 10,
+       "library": 6,
+       "policy": "P4",
+       "sealed_evals": 2880,
+       "sealed_solved": 6,
+       "transfer_solved": 2
+      }
+     ],
+     "library": 6,
+     "policies": [
+      "P4",
+      "P2",
+      "P4"
+     ]
+    },
+    "RSI": {
+     "arm": "RSI",
+     "chain_head": "027ecdc75a4c27e5d3584192fb10f2f89354b71977179a69297e8a39122edbd8",
+     "chain_len": 3,
+     "generations": [
+      {
+       "eval_seed": 9699030348476297422,
+       "gen": 0,
+       "heldout_evals": 2880,
+       "heldout_solved": 6,
+       "library": 7,
+       "policy": "P1",
+       "sealed_evals": 2880,
+       "sealed_solved": 8,
+       "transfer_solved": 4
+      },
+      {
+       "eval_seed": 9699030348476297422,
+       "gen": 1,
+       "heldout_evals": 2880,
+       "heldout_solved": 5,
+       "library": 7,
+       "policy": "P0",
+       "sealed_evals": 2880,
+       "sealed_solved": 7,
+       "transfer_solved": 3
+      },
+      {
+       "eval_seed": 9699030348476297422,
+       "gen": 2,
+       "heldout_evals": 2880,
+       "heldout_solved": 5,
+       "library": 7,
+       "policy": "P0",
+       "sealed_evals": 2880,
+       "sealed_solved": 7,
+       "transfer_solved": 3
+      }
+     ],
+     "library": 7,
+     "policies": [
+      "P1",
+      "P0",
+      "P0"
+     ]
+    }
+   }
+  },
+  "gx2-f924a4494c5a9c42b9c32567": {
+   "0": {
+    "I0_FIXED": {
+     "arm": "I0_FIXED",
+     "chain_head": "7da7056c5141c01432ef3441e3ddcd2c8b2b5f099a47a5e2e2f0ab4dfe1c20c9",
+     "chain_len": 3,
+     "generations": [
+      {
+       "eval_seed": 7807333521426496986,
+       "gen": 0,
+       "heldout_evals": 2880,
+       "heldout_solved": 12,
+       "library": 11,
+       "policy": "P0",
+       "sealed_evals": 2880,
+       "sealed_solved": 8,
+       "transfer_solved": 6
+      },
+      {
+       "eval_seed": 7807333521426496986,
+       "gen": 1,
+       "heldout_evals": 2880,
+       "heldout_solved": 12,
+       "library": 11,
+       "policy": "P0",
+       "sealed_evals": 2880,
+       "sealed_solved": 8,
+       "transfer_solved": 6
+      },
+      {
+       "eval_seed": 7807333521426496986,
+       "gen": 2,
+       "heldout_evals": 2880,
+       "heldout_solved": 12,
+       "library": 11,
+       "policy": "P0",
+       "sealed_evals": 2880,
+       "sealed_solved": 8,
+       "transfer_solved": 6
+      }
+     ],
+     "library": 11,
+     "policies": [
+      "P0",
+      "P0",
+      "P0"
+     ]
+    },
+    "LADDER": {
+     "arm": "LADDER",
+     "chain_head": "14d7d72456654458287066f90e7fd822f47c04b11c270df42085bede86df306e",
+     "chain_len": 3,
+     "generations": [
+      {
+       "eval_seed": 7807333521426496986,
+       "gen": 0,
+       "heldout_evals": 576,
+       "heldout_solved": 3,
+       "library": 0,
+       "policy": "LADDER",
+       "sealed_evals": 576,
+       "sealed_solved": 2,
+       "transfer_solved": 0
+      },
+      {
+       "eval_seed": 7807333521426496986,
+       "gen": 1,
+       "heldout_evals": 576,
+       "heldout_solved": 3,
+       "library": 0,
+       "policy": "LADDER",
+       "sealed_evals": 576,
+       "sealed_solved": 2,
+       "transfer_solved": 0
+      },
+      {
+       "eval_seed": 7807333521426496986,
+       "gen": 2,
+       "heldout_evals": 576,
+       "heldout_solved": 3,
+       "library": 0,
+       "policy": "LADDER",
+       "sealed_evals": 576,
+       "sealed_solved": 2,
+       "transfer_solved": 0
+      }
+     ],
+     "library": 11,
+     "policies": [
+      "LADDER",
+      "LADDER",
+      "LADDER"
+     ]
+    },
+    "NO_INHERIT": {
+     "arm": "NO_INHERIT",
+     "chain_head": "942bb03595b625976c25294fb8cb98f2f034bc5e076edaf4505667ecbabd1dd2",
+     "chain_len": 3,
+     "generations": [
+      {
+       "eval_seed": 7807333521426496986,
+       "gen": 0,
+       "heldout_evals": 2880,
+       "heldout_solved": 7,
+       "library": 0,
+       "policy": "P1",
+       "sealed_evals": 2880,
+       "sealed_solved": 3,
+       "transfer_solved": 3
+      },
+      {
+       "eval_seed": 7807333521426496986,
+       "gen": 1,
+       "heldout_evals": 2880,
+       "heldout_solved": 7,
+       "library": 0,
+       "policy": "P1",
+       "sealed_evals": 2880,
+       "sealed_solved": 3,
+       "transfer_solved": 3
+      },
+      {
+       "eval_seed": 7807333521426496986,
+       "gen": 2,
+       "heldout_evals": 2880,
+       "heldout_solved": 7,
+       "library": 0,
+       "policy": "P1",
+       "sealed_evals": 2880,
+       "sealed_solved": 3,
+       "transfer_solved": 3
+      }
+     ],
+     "library": 10,
+     "policies": [
+      "P1",
+      "P1",
+      "P1"
+     ]
+    },
+    "RANDOM_POLICY": {
+     "arm": "RANDOM_POLICY",
+     "chain_head": "ffb45c2b642eebcace70e8762c73baa30bf638b544ae4117612442ce970fc202",
+     "chain_len": 3,
+     "generations": [
+      {
+       "eval_seed": 7807333521426496986,
+       "gen": 0,
+       "heldout_evals": 2880,
+       "heldout_solved": 12,
+       "library": 11,
+       "policy": "P0",
+       "sealed_evals": 2880,
+       "sealed_solved": 8,
+       "transfer_solved": 6
+      },
+      {
+       "eval_seed": 7807333521426496986,
+       "gen": 1,
+       "heldout_evals": 2880,
+       "heldout_solved": 11,
+       "library": 11,
+       "policy": "P1",
+       "sealed_evals": 2880,
+       "sealed_solved": 7,
+       "transfer_solved": 4
+      },
+      {
+       "eval_seed": 7807333521426496986,
+       "gen": 2,
+       "heldout_evals": 2880,
+       "heldout_solved": 12,
+       "library": 11,
+       "policy": "P0",
+       "sealed_evals": 2880,
+       "sealed_solved": 8,
+       "transfer_solved": 6
+      }
+     ],
+     "library": 11,
+     "policies": [
+      "P0",
+      "P1",
+      "P0"
+     ]
+    },
+    "RSI": {
+     "arm": "RSI",
+     "chain_head": "045622d9eb55e284b7388d553f226b69f39926c744fa86e26544581d44b90714",
+     "chain_len": 3,
+     "generations": [
+      {
+       "eval_seed": 7807333521426496986,
+       "gen": 0,
+       "heldout_evals": 2880,
+       "heldout_solved": 11,
+       "library": 10,
+       "policy": "P1",
+       "sealed_evals": 2880,
+       "sealed_solved": 9,
+       "transfer_solved": 2
+      },
+      {
+       "eval_seed": 7807333521426496986,
+       "gen": 1,
+       "heldout_evals": 2880,
+       "heldout_solved": 11,
+       "library": 10,
+       "policy": "P1",
+       "sealed_evals": 2880,
+       "sealed_solved": 9,
+       "transfer_solved": 2
+      },
+      {
+       "eval_seed": 7807333521426496986,
+       "gen": 2,
+       "heldout_evals": 2880,
+       "heldout_solved": 11,
+       "library": 10,
+       "policy": "P1",
+       "sealed_evals": 2880,
+       "sealed_solved": 9,
+       "transfer_solved": 2
+      }
+     ],
+     "library": 10,
+     "policies": [
+      "P1",
+      "P1",
+      "P1"
+     ]
+    }
+   },
+   "1": {
+    "I0_FIXED": {
+     "arm": "I0_FIXED",
+     "chain_head": "1c9395919d36b75f03c2cbb7251d4697e71c626cee4fc93462c43662f71b9c12",
+     "chain_len": 3,
+     "generations": [
+      {
+       "eval_seed": 17064354602187066724,
+       "gen": 0,
+       "heldout_evals": 2880,
+       "heldout_solved": 12,
+       "library": 10,
+       "policy": "P0",
+       "sealed_evals": 2880,
+       "sealed_solved": 7,
+       "transfer_solved": 5
+      },
+      {
+       "eval_seed": 17064354602187066724,
+       "gen": 1,
+       "heldout_evals": 2880,
+       "heldout_solved": 12,
+       "library": 10,
+       "policy": "P0",
+       "sealed_evals": 2880,
+       "sealed_solved": 7,
+       "transfer_solved": 5
+      },
+      {
+       "eval_seed": 17064354602187066724,
+       "gen": 2,
+       "heldout_evals": 2880,
+       "heldout_solved": 12,
+       "library": 10,
+       "policy": "P0",
+       "sealed_evals": 2880,
+       "sealed_solved": 7,
+       "transfer_solved": 5
+      }
+     ],
+     "library": 10,
+     "policies": [
+      "P0",
+      "P0",
+      "P0"
+     ]
+    },
+    "LADDER": {
+     "arm": "LADDER",
+     "chain_head": "f6651fb2ede61c31833b473bc984c6b70d54f35227711921d597451caf600dde",
+     "chain_len": 3,
+     "generations": [
+      {
+       "eval_seed": 17064354602187066724,
+       "gen": 0,
+       "heldout_evals": 576,
+       "heldout_solved": 2,
+       "library": 0,
+       "policy": "LADDER",
+       "sealed_evals": 576,
+       "sealed_solved": 1,
+       "transfer_solved": 1
+      },
+      {
+       "eval_seed": 17064354602187066724,
+       "gen": 1,
+       "heldout_evals": 576,
+       "heldout_solved": 2,
+       "library": 0,
+       "policy": "LADDER",
+       "sealed_evals": 576,
+       "sealed_solved": 1,
+       "transfer_solved": 1
+      },
+      {
+       "eval_seed": 17064354602187066724,
+       "gen": 2,
+       "heldout_evals": 576,
+       "heldout_solved": 2,
+       "library": 0,
+       "policy": "LADDER",
+       "sealed_evals": 576,
+       "sealed_solved": 1,
+       "transfer_solved": 1
+      }
+     ],
+     "library": 10,
+     "policies": [
+      "LADDER",
+      "LADDER",
+      "LADDER"
+     ]
+    },
+    "NO_INHERIT": {
+     "arm": "NO_INHERIT",
+     "chain_head": "80c425050484fed30acba01630a09d578f7d4e6cbe49891bb903f6ffd9e1df30",
+     "chain_len": 3,
+     "generations": [
+      {
+       "eval_seed": 17064354602187066724,
+       "gen": 0,
+       "heldout_evals": 2880,
+       "heldout_solved": 7,
+       "library": 0,
+       "policy": "P4",
+       "sealed_evals": 2880,
+       "sealed_solved": 8,
+       "transfer_solved": 4
+      },
+      {
+       "eval_seed": 17064354602187066724,
+       "gen": 1,
+       "heldout_evals": 2880,
+       "heldout_solved": 7,
+       "library": 0,
+       "policy": "P4",
+       "sealed_evals": 2880,
+       "sealed_solved": 8,
+       "transfer_solved": 4
+      },
+      {
+       "eval_seed": 17064354602187066724,
+       "gen": 2,
+       "heldout_evals": 2880,
+       "heldout_solved": 9,
+       "library": 0,
+       "policy": "P0",
+       "sealed_evals": 2880,
+       "sealed_solved": 10,
+       "transfer_solved": 4
+      }
+     ],
+     "library": 9,
+     "policies": [
+      "P4",
+      "P4",
+      "P0"
+     ]
+    },
+    "RANDOM_POLICY": {
+     "arm": "RANDOM_POLICY",
+     "chain_head": "d15a66b520c442df245bfd6f3e5c13c3188027368f773115d61acb46239639e0",
+     "chain_len": 3,
+     "generations": [
+      {
+       "eval_seed": 17064354602187066724,
+       "gen": 0,
+       "heldout_evals": 2880,
+       "heldout_solved": 7,
+       "library": 10,
+       "policy": "P2",
+       "sealed_evals": 2880,
+       "sealed_solved": 7,
+       "transfer_solved": 3
+      },
+      {
+       "eval_seed": 17064354602187066724,
+       "gen": 1,
+       "heldout_evals": 2880,
+       "heldout_solved": 8,
+       "library": 10,
+       "policy": "P5",
+       "sealed_evals": 2880,
+       "sealed_solved": 7,
+       "transfer_solved": 5
+      },
+      {
+       "eval_seed": 17064354602187066724,
+       "gen": 2,
+       "heldout_evals": 2880,
+       "heldout_solved": 15,
+       "library": 10,
+       "policy": "P4",
+       "sealed_evals": 2880,
+       "sealed_solved": 8,
+       "transfer_solved": 6
+      }
+     ],
+     "library": 10,
+     "policies": [
+      "P2",
+      "P5",
+      "P4"
+     ]
+    },
+    "RSI": {
+     "arm": "RSI",
+     "chain_head": "0fbedd2ca590bbdd30e0430a64d2b0179ba71092682c2f04f2255ec0001a1340",
+     "chain_len": 3,
+     "generations": [
+      {
+       "eval_seed": 17064354602187066724,
+       "gen": 0,
+       "heldout_evals": 2880,
+       "heldout_solved": 11,
+       "library": 9,
+       "policy": "P4",
+       "sealed_evals": 2880,
+       "sealed_solved": 8,
+       "transfer_solved": 4
+      },
+      {
+       "eval_seed": 17064354602187066724,
+       "gen": 1,
+       "heldout_evals": 2880,
+       "heldout_solved": 11,
+       "library": 9,
+       "policy": "P4",
+       "sealed_evals": 2880,
+       "sealed_solved": 8,
+       "transfer_solved": 4
+      },
+      {
+       "eval_seed": 17064354602187066724,
+       "gen": 2,
+       "heldout_evals": 2880,
+       "heldout_solved": 12,
+       "library": 9,
+       "policy": "P0",
+       "sealed_evals": 2880,
+       "sealed_solved": 11,
+       "transfer_solved": 5
+      }
+     ],
+     "library": 9,
+     "policies": [
+      "P4",
+      "P4",
+      "P0"
+     ]
+    }
+   },
+   "2": {
+    "I0_FIXED": {
+     "arm": "I0_FIXED",
+     "chain_head": "644cfd19d37cb19e7de94ede8c712579dc35f20b94e977a2af9c555c6f127c54",
+     "chain_len": 3,
+     "generations": [
+      {
+       "eval_seed": 14156138832841846303,
+       "gen": 0,
+       "heldout_evals": 2880,
+       "heldout_solved": 11,
+       "library": 11,
+       "policy": "P0",
+       "sealed_evals": 2880,
+       "sealed_solved": 5,
+       "transfer_solved": 1
+      },
+      {
+       "eval_seed": 14156138832841846303,
+       "gen": 1,
+       "heldout_evals": 2880,
+       "heldout_solved": 11,
+       "library": 11,
+       "policy": "P0",
+       "sealed_evals": 2880,
+       "sealed_solved": 5,
+       "transfer_solved": 1
+      },
+      {
+       "eval_seed": 14156138832841846303,
+       "gen": 2,
+       "heldout_evals": 2880,
+       "heldout_solved": 11,
+       "library": 11,
+       "policy": "P0",
+       "sealed_evals": 2880,
+       "sealed_solved": 5,
+       "transfer_solved": 1
+      }
+     ],
+     "library": 11,
+     "policies": [
+      "P0",
+      "P0",
+      "P0"
+     ]
+    },
+    "LADDER": {
+     "arm": "LADDER",
+     "chain_head": "02d8068ffe0ee318396ea89b0d668b83c73d90d0ea7e4e971cd75d48f50f16cd",
+     "chain_len": 3,
+     "generations": [
+      {
+       "eval_seed": 14156138832841846303,
+       "gen": 0,
+       "heldout_evals": 576,
+       "heldout_solved": 2,
+       "library": 0,
+       "policy": "LADDER",
+       "sealed_evals": 576,
+       "sealed_solved": 1,
+       "transfer_solved": 0
+      },
+      {
+       "eval_seed": 14156138832841846303,
+       "gen": 1,
+       "heldout_evals": 576,
+       "heldout_solved": 2,
+       "library": 0,
+       "policy": "LADDER",
+       "sealed_evals": 576,
+       "sealed_solved": 1,
+       "transfer_solved": 0
+      },
+      {
+       "eval_seed": 14156138832841846303,
+       "gen": 2,
+       "heldout_evals": 576,
+       "heldout_solved": 2,
+       "library": 0,
+       "policy": "LADDER",
+       "sealed_evals": 576,
+       "sealed_solved": 1,
+       "transfer_solved": 0
+      }
+     ],
+     "library": 11,
+     "policies": [
+      "LADDER",
+      "LADDER",
+      "LADDER"
+     ]
+    },
+    "NO_INHERIT": {
+     "arm": "NO_INHERIT",
+     "chain_head": "57795175a66c956ee26502a50f193e6068038f5090e989a5c81d73260188187f",
+     "chain_len": 3,
+     "generations": [
+      {
+       "eval_seed": 14156138832841846303,
+       "gen": 0,
+       "heldout_evals": 2880,
+       "heldout_solved": 5,
+       "library": 0,
+       "policy": "P0",
+       "sealed_evals": 2880,
+       "sealed_solved": 7,
+       "transfer_solved": 1
+      },
+      {
+       "eval_seed": 14156138832841846303,
+       "gen": 1,
+       "heldout_evals": 2880,
+       "heldout_solved": 5,
+       "library": 0,
+       "policy": "P0",
+       "sealed_evals": 2880,
+       "sealed_solved": 7,
+       "transfer_solved": 1
+      },
+      {
+       "eval_seed": 14156138832841846303,
+       "gen": 2,
+       "heldout_evals": 2880,
+       "heldout_solved": 6,
+       "library": 0,
+       "policy": "P1",
+       "sealed_evals": 2880,
+       "sealed_solved": 6,
+       "transfer_solved": 2
+      }
+     ],
+     "library": 11,
+     "policies": [
+      "P0",
+      "P0",
+      "P1"
+     ]
+    },
+    "RANDOM_POLICY": {
+     "arm": "RANDOM_POLICY",
+     "chain_head": "9d45e59a90fd06f4273b92d387c867173db6e721db8e035f9d62ec487ed33ecf",
+     "chain_len": 3,
+     "generations": [
+      {
+       "eval_seed": 14156138832841846303,
+       "gen": 0,
+       "heldout_evals": 2880,
+       "heldout_solved": 2,
+       "library": 11,
+       "policy": "P3",
+       "sealed_evals": 2880,
+       "sealed_solved": 4,
+       "transfer_solved": 1
+      },
+      {
+       "eval_seed": 14156138832841846303,
+       "gen": 1,
+       "heldout_evals": 2880,
+       "heldout_solved": 6,
+       "library": 11,
+       "policy": "P1",
+       "sealed_evals": 2880,
+       "sealed_solved": 6,
+       "transfer_solved": 3
+      },
+      {
+       "eval_seed": 14156138832841846303,
+       "gen": 2,
+       "heldout_evals": 2880,
+       "heldout_solved": 11,
+       "library": 11,
+       "policy": "P0",
+       "sealed_evals": 2880,
+       "sealed_solved": 5,
+       "transfer_solved": 1
+      }
+     ],
+     "library": 11,
+     "policies": [
+      "P3",
+      "P1",
+      "P0"
+     ]
+    },
+    "RSI": {
+     "arm": "RSI",
+     "chain_head": "3d3df4ffdd4c2dcf0238f8ff1c6fae8d44a79dfc602268fe9cff6f277a4dc7a3",
+     "chain_len": 3,
+     "generations": [
+      {
+       "eval_seed": 14156138832841846303,
+       "gen": 0,
+       "heldout_evals": 2880,
+       "heldout_solved": 10,
+       "library": 11,
+       "policy": "P0",
+       "sealed_evals": 2880,
+       "sealed_solved": 6,
+       "transfer_solved": 2
+      },
+      {
+       "eval_seed": 14156138832841846303,
+       "gen": 1,
+       "heldout_evals": 2880,
+       "heldout_solved": 10,
+       "library": 11,
+       "policy": "P0",
+       "sealed_evals": 2880,
+       "sealed_solved": 6,
+       "transfer_solved": 2
+      },
+      {
+       "eval_seed": 14156138832841846303,
+       "gen": 2,
+       "heldout_evals": 2880,
+       "heldout_solved": 8,
+       "library": 11,
+       "policy": "P1",
+       "sealed_evals": 2880,
+       "sealed_solved": 8,
+       "transfer_solved": 3
+      }
+     ],
+     "library": 11,
+     "policies": [
+      "P0",
+      "P0",
+      "P1"
+     ]
+    }
+   }
+  }
+ },
+ "runtime_s": 71.11,
+ "schema": "cain42.genesis2.report.v1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "GENESIS-2",
+ "title": "Pure RSI: does the improvement procedure improve at producing improvements?",
+ "verdict": "NO_SUPPORT",
+ "wilson_rsi_sealed": {
+  "gx2-dd1e5221c3ef437054e89848": [
+   0.2116,
+   0.5729
+  ],
+  "gx2-f924a4494c5a9c42b9c32567": [
+   0.2116,
+   0.5729
+  ]
+ }
+}

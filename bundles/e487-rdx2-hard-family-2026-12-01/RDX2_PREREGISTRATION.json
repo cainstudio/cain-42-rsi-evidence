@@ -1,0 +1,65 @@
+{
+ "design": {
+  "arms": {
+   "ACTIVE": "ambiguity-directed meta worlds",
+   "CHAIN0..6": "six generations, 8 neighbours, 6-world verify split",
+   "FLAT": "best of 12 on 75 meta worlds",
+   "FROZEN": "(32,32,96)",
+   "HUMAN": "(48,32,128)",
+   "RANDOM": "uniform random"
+  },
+  "compute": "FLAT, ACTIVE and CHAIN each 900 meta world-evaluations",
+  "families_far": [
+   "H5",
+   "H6"
+  ],
+  "families_seen": [
+   "H1",
+   "H2",
+   "H3",
+   "H4"
+  ],
+  "generations": 6,
+  "meta_budget": 900,
+  "model_calls": 0,
+  "primary_family": "H3",
+  "procedures": "12 (n0, step, cap)",
+  "target_worlds_per_family_per_pair": 24
+ },
+ "engine_sha256": {
+  "cain/rdx/run.py": "14af092447cc0e443fb6e10125ba38ae25f083fa2ce56bffbba0045312fd0c16"
+ },
+ "falsifier": "if CHAIN6 does not beat FLAT on H3, improving the selection procedure did not produce a better procedure; Level E remains unproven",
+ "frozen_at": "2026-12-01T02:47:48Z",
+ "hypotheses": {
+  "H1_meta_selection_works": "FLAT - FROZEN >= +0.10 on H3 (pooled, 95% CI lower > 0)",
+  "H2_director": "ACTIVE - FLAT >= +0.05 on H3",
+  "H3_level_e": "CHAIN6 - FLAT >= +0.05 on H3 at equal 900 meta evals",
+  "H4_compounding": "CHAIN6 - CHAIN0 >= +0.05 on H3",
+  "H5_far_transfer": "FAR: FLAT - FROZEN >= +0.05 and CHAIN6 >= FLAT - 0.05",
+  "H6_equal_meta_compute": "FLAT, ACTIVE and CHAIN each use exactly 900 meta world-evaluations",
+  "H7_both_salts": "H1 holds on each salt",
+  "H8_restart": "the final procedure reproduces its H3 rows exactly on a fresh replay"
+ },
+ "limits": [
+  "constructed pair-XOR microcosm; H3 is a 4-literal family inside the declared class",
+  "candidate procedures are a declared 12-point grid plus \u00b1neighbour moves",
+  "the six generations are a procedure chain, not six independent meta-levels",
+  "H3 is in the seen set; this is not open-world transfer",
+  "one host; two fresh salt pairs; no external reviewer; no third-party audit"
+ ],
+ "pilot_disclosure": "An unsealed pilot (artifacts/rdx/pilot) used four easy families and was at ceiling on the pooled endpoint (every arm 1.000). A second unsealed run showed a hard-family stratum: FROZEN 0.750 vs FLAT/ACTIVE/CHAIN 0.875 on H3, while the pooled endpoint stayed at 0.771. This study preregisters H3 (the 4-literal family) as the primary endpoint and uses fresh salts. The pilot is not evidence and is not sealed.",
+ "prereg_sha256": "63cfbdac25ed0348ad53a2d739a6dbe3bdf47f5fc1f939bbe28ad5dc66481cb3",
+ "question": "On a hard, in-class primitive-identification family, does meta-selection over 12 procedures, a research director that allocates meta-dev to the most ambiguous family, or a six-generation procedure chain produce a better held-out procedure than a frozen baseline at an equal 900-evaluation budget?",
+ "salt_commitment": "2b8f6c6d048e5a1767b25c70c98d7926cc166b069ab73f147132ff71aea80f73",
+ "schema": "cain42.rdx2.prereg.v1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "RDX-2",
+ "title": "The research director on a hard family: a confirmatory Level-E test",
+ "verdict_rule": {
+  "DIRECTOR_SELECTION_SUPPORTED": "H1 and H7 supported, H3 not",
+  "LEVEL_E_SUPPORTED": "H1, H3, H4 and H7 supported",
+  "NOT_SUPPORTED": "otherwise",
+  "PARTIAL": "H1 or H2 supported"
+ }
+}

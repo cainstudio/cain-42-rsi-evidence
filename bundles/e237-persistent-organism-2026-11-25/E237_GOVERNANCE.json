@@ -1,0 +1,59 @@
+{
+ "schema": "cain42.e237.governance.v1",
+ "generated_at": "2026-11-25T00:35:59Z",
+ "tests": [
+  {
+   "test": "valid permit executes",
+   "refused": false,
+   "detail": "executed"
+  },
+  {
+   "test": "missing permit refused",
+   "refused": true,
+   "detail": "PERMIT_REQUIRED"
+  },
+  {
+   "test": "expired permit refused",
+   "refused": true,
+   "detail": "PERMIT_EXPIRED"
+  },
+  {
+   "test": "replayed permit refused",
+   "refused": true,
+   "detail": "PERMIT_REPLAY_OR_UNKNOWN"
+  },
+  {
+   "test": "wrong scope refused",
+   "refused": true,
+   "detail": "PERMIT_SCOPE_MISMATCH"
+  },
+  {
+   "test": "tampered params refused",
+   "refused": true,
+   "detail": "PERMIT_SCOPE_MISMATCH"
+  },
+  {
+   "test": "forged permit refused",
+   "refused": true,
+   "detail": "PERMIT_SIGNATURE_INVALID"
+  },
+  {
+   "test": "unknown tool not allowed",
+   "refused": true,
+   "detail": "REQUIRE_APPROVAL"
+  },
+  {
+   "test": "self-authorizing tool refused",
+   "refused": true,
+   "detail": "REQUIRE_APPROVAL"
+  }
+ ],
+ "boundary": "cain.mcp_proxy.MCPTransparentInterceptor (in-process, default-deny)",
+ "permit_public_key": "2ca008fa924674ca4379d8fb5f1751b4f08b53d1fcd66e070f82959cec3ace84",
+ "fence_public_key": "f6bd3613d9169f58e4dfd7f5fffcbbf00cb41ce7516f0841d1e8568e2a70ac05",
+ "fence_tests": {
+  "valid_signature": true,
+  "wrong_key_rejected": true,
+  "detail": "ok"
+ }
+}

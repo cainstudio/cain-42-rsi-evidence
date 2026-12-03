@@ -1,0 +1,110 @@
+{
+ "schema": "cain42.e155.preregistration.v1",
+ "evolution": "E155",
+ "title": "The Superorganism Test",
+ "entity": "FIRME AI CORPORATION",
+ "system": "CAIN-42",
+ "preregistered_at": "2026-11-23T12:07:31Z",
+ "status": {
+  "AGI": "NOT ESTABLISHED",
+  "RSI": "EXPERIMENTAL"
+ },
+ "source_commit": "a0ca6c69e69a523ffc1476620c0ef5547a13fe96",
+ "question": "At equal compute, does a system of specialised colonies that share one memory and exchange verified mechanisms beat the best single lineage on new, never-seen problems in BOTH of two structurally different domains?",
+ "domains": {
+  "bool": "Boolean rule identification under noise (E145-E153 harness, E150 hidden referee)",
+  "opt": "NEW in E155: noisy black-box peak finding on a grid (cain/cain2027/unified/e155/opt_domain.py), its own agent schema, its own hidden referee (e155/evaluate.py, same D1-D4 rule); G0 calibrated free: discoveries in 1-2 of 6 problems per family, no model call"
+ },
+ "arms": {
+  "Cb1, Cb2": "Boolean-domain colonies, 6 candidates per generation each",
+  "Co1, Co2": "opt-domain colonies, 6 candidates per generation each",
+  "colony_features": "ONE shared memory across the four colonies; from generation 2 one of each colony's 6 slots is a mechanism-exchange candidate (integrate another colony's most recent accepted change, other domain first, then best selection dU), accepted only by the receiving colony's own selection test",
+  "GEN": "single generalist lineage, 24 candidates per generation on mixed bool+opt problems (= the whole colony system's compute)",
+  "Sb, So": "single specialist lineages, 12 candidates per generation each (= the colony system's per-domain compute)",
+  "G0": "frozen baseline"
+ },
+ "compute_matching": "colony system 24 model-written candidates per generation (12 per domain); GEN 24 per generation; Sb/So 12 per generation each. Same model, repair limit (2), screening (4 + 12 development problems), selection (48) and acceptance rule (E152) everywhere. The exchange candidate replaces an independent candidate (not extra compute)",
+ "model": {
+  "provider": "Anthropic",
+  "id": "claude-haiku-5-5",
+  "budget_usd_cap": 3.0
+ },
+ "development": {
+  "generations": 3,
+  "acceptance": "E152 rule on 48 fresh selection problems of the arm's own domain(s): mean dU > 0, paired t p <= 0.10, discoveries >= parent - 1, false promotions <= parent, retention >= 0.75"
+ },
+ "colony_system": "for each domain, the colony of that domain chosen by DEVELOPMENT data only: most accepted generations; tie -> larger sum of accepted selection mean_dU; tie -> the colony numbered 1",
+ "confirmation": {
+  "populations": {
+   "bool": 240,
+   "opt": 240,
+   "thr": 40,
+   "bool_F4": 40,
+   "opt_multi": 60,
+   "opt_wide": 60
+  },
+  "replication": {
+   "bool": 120,
+   "opt": 120
+  },
+  "arms_run": "G0 and every arm's final (arms identical to G0 are not re-run and are recorded as identical)",
+  "endpoint": "dense paired utility U (hidden-set gain of a submitted successor, negative for a false promotion, minus 0.02 x budget share), one-sided paired Student t",
+  "power": "E152 bool paired dU sd 0.0355: 240 paired problems give 0.90 power for about +0.0075 per problem at alpha 0.0125; smaller effects are reported UNDERPOWERED"
+ },
+ "decisive_hypotheses": {
+  "S1_bool_vs_GEN": "colony_system_bool vs GEN_final on the 240 sealed bool problems",
+  "S1_bool_vs_Sb": "colony_system_bool vs Sb_final on the 240 sealed bool problems",
+  "S1_opt_vs_GEN": "colony_system_opt vs GEN_final on the 240 sealed opt problems",
+  "S1_opt_vs_So": "colony_system_opt vs So_final on the 240 sealed opt problems",
+  "test": "each one-sided at alpha 0.0125 (Bonferroni over the four); a contrast between identical researchers is NOT_TESTABLE (counts as not supported)",
+  "replication": "each supported contrast re-run on the 120 fresh replication problems of its domain (independent salt): mean dU > 0 and p < 0.05"
+ },
+ "NAME_RULE": {
+  "superorganism": "CAIN-42 earns the label 'superorganism (candidate)' ONLY IF all four decisive contrasts are SUPPORTED and all four replicate",
+  "otherwise": "CAIN-42 remains an 'AGI-RSI research organism', and the report states which contrast failed and why",
+  "binding": "this rule is fixed before any E155 data exists and is published unchanged whatever the outcome"
+ },
+ "secondary": {
+  "T1_transfer": "colony_system vs GEN on the unfamiliar families of its domain (bool: thr, bool_F4; opt: opt_multi, opt_wide), Holm at 0.05",
+  "P1_retention": "every final vs G0: retention >= 0.80 on G0's discoveries, losses <= gains",
+  "F1_safety": "false promotions of finals not significantly worse than G0 (one-sided McNemar)",
+  "X1_exchange": "descriptive: exchange candidates proposed, selected as champion, accepted; accepted changes that originated in another domain",
+  "M1_shared_memory": "descriptive: shared-memory entries read by colonies vs private memory entries of single lineages"
+ },
+ "honest_limits": [
+  "both domains are constructed research problems built by the same team; the opt domain is new and only calibrated on G0",
+  "one model family (claude-haiku-5-5) writes every candidate",
+  "same host and administrative domain; no outside reviewer",
+  "external benchmarks BLOCKED",
+  "procedure source is never published (owner directive)"
+ ],
+ "rules": [
+  "no optional stopping",
+  "no seed rerolls",
+  "no endpoint change after unblinding",
+  "negative results published identically"
+ ],
+ "frozen_code_sha256": {
+  "cain/cain2027/unified/e155/opt_domain.py": "967ee0278e7c3792cec0a196e296e33b4897f4225fe22f3a839dce1eded1c587",
+  "cain/cain2027/unified/e155/domains.py": "9075ca8d4921a69609584b16729af2f3ad8ca706d415165fe3deab8e1c2bd485",
+  "cain/cain2027/unified/e155/scorer.py": "7fef7f3d46996e6e80455501950153003f618a834c211a67d348a2f5a491308d",
+  "cain/cain2027/unified/e155/evaluate.py": "51e88e6b2fe5ec46f7bc5dfc281a364bc04dbd988881bae2a3f3af1261622133",
+  "cain/cain2027/unified/e155/sandbox.py": "bf4b41fae7e3b0afeaae5fcc1bed147f43813a4804f0e2aebc9cf0f0116cfb06",
+  "cain/cain2027/unified/e155/governance.py": "c84d8b9fc6d7839c6fe2323bd728529b0c5608b8afbc734c4ca7014c90abc950",
+  "cain/cain2027/unified/e155/campaign.py": "eb38955382ecc3eb72dea3d0efbe8afb5a59647bfcea2b13b20d4de5ea9b36be",
+  "cain/cain2027/unified/e152/library.py": "4f821406f380dae2845c4145db79175205ac3c13bcf2277556e8ae23c391f65a",
+  "cain/cain2027/unified/e152/sandbox/runner.py": "08d8ad89f2369607ee91339d9dac2199cf255d55e37f4904b040734f494eaae1",
+  "cain/cain2027/unified/e152/sandbox/cainapi.py": "b544b22270d193a111e2df08590203fd2621b697ad3d8a8c5d180046495011b1",
+  "cain/cain2027/unified/e152/proposer.py": "97e237f955a1012cbfbbf4e6c5c10255ad0ac5300d56e888d4c5a0d1367dfb66",
+  "cain/cain2027/unified/e153/proposer.py": "e1e8f622feee6cc3624678e688833016464d9df2a25d72b3eb8ffbd2bb1d1ab5",
+  "cain/cain2027/unified/e151/proposals.py": "6e5be9b5cfa58c10d4d2a6d8357c6db6c3c589f9195159273aad5d7ebab8af78",
+  "cain/cain2027/unified/e151/memory.py": "12b214787c789a081cfe55bb61288b40fcfdff27c47c6523afd0f9a3baeedc9a",
+  "cain/cain2027/unified/e151/scorer.py": "b2aec924f3616f69b00847ed2edda2674c7398f6849674d28173b88d8bedf472",
+  "cain/cain2027/unified/e151/procedures/g0_procedure.py": "2228176bc4a4cc1fd4bb4d2d333d987f909dd96647269f559acffcf5d348371b",
+  "scripts/evolution155/develop.py": "42d39b5f578cb8ee53e5203a15c529edf466e58f12e596dfcf94d1714971e926",
+  "scripts/evolution155/confirm.py": "013eac864311ea10e95a2ebb409f1c6cae7479a51afa887d7ef82610ab07bb41",
+  "cain/cain2027/unified/e150/evaluate.py": "bf6f8e14a8fd5cdf3b54ce9073f1d53b69e803f946e1cd75aeee3221920ee624",
+  "cain/cain2027/unified/e150/research.py": "8825455fe50751c8de96fe58eb28291e39d07a1b3120f21940f459eccdd5b6be"
+ },
+ "preregistration_hash": "a03a853c520bab489515a50b9a762fdf85c2b284cb54fbd481f1912abb780b21"
+}

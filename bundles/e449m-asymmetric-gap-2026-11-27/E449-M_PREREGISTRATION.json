@@ -1,0 +1,60 @@
+{
+ "schema": "cain42.e449m.preregistration.v1",
+ "evolution": "E449-M",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T21:41:53Z",
+ "title": "Asymmetric liar rates: does the substrate create a leader?",
+ "question": "E447-M found the five E424-M members tied. Does an asymmetric substrate (A 5%, B 20%, C 5%) create a leader that the symmetric six-regime task did not: a best-vs-second gap >= 0.10 with a paired McNemar p < 0.05?",
+ "design": {
+  "arms": [
+   "majority",
+   "agree2",
+   "single_a",
+   "single_b",
+   "single_c",
+   "pair_ac",
+   "pair_bc"
+  ],
+  "procedure": {
+   "policy": "active",
+   "seed": 16,
+   "audit": 40
+  },
+  "worlds_per_salt": 96,
+  "regimes": [
+   "one_a",
+   "one_b",
+   "one_c",
+   "col_ab",
+   "col_ac",
+   "col_bc"
+  ],
+  "test": "exact two-sided McNemar on the same 96 worlds",
+  "coverage": "any arm correct per world",
+  "thresholds": {
+   "H1": "gap >= 0.10 and McNemar < 0.05",
+   "H2": "same best arm on both salts",
+   "H3": "coverage >= best + 0.10",
+   "H4": "best - majority >= 0.05 and McNemar < 0.05"
+  },
+  "verdict_rule": "PROCEDURE_GAP_SUPPORTED iff H1,H3,H4,H5; PARTIAL iff >=2; else NOT_SUPPORTED"
+ },
+ "hypotheses": {
+  "H1": "a best-vs-second gap exists",
+  "H2": "the best arm is stable across salts",
+  "H3": "the portfolio still adds over the best",
+  "H4": "the best beats majority",
+  "H5": "H1,H3,H4 repeat",
+  "H6": "external review BLOCKED"
+ },
+ "salt_commitment_sha256": {
+  "primary": "d2706b96959fae7a5bd557e41eceb4172311102272cdfc5be63787cc43eb050e",
+  "replication": "ec631ff3ced6e47dfe631c0b14abd2836c0cddf5c5ee0e97fc15b4f2e04d7faa"
+ },
+ "limits": [
+  "Constructed six-regime DNF worlds; eight frozen arms at one parameter point; 96 fresh worlds per salt.",
+  "The procedures are not trained; this is an evaluation of a richer arm set.",
+  "McNemar tests the paired difference; Wilson intervals are descriptive.",
+  "One host; 0 model calls; no external reviewer; no AGI or general-RSI claim."
+ ]
+}

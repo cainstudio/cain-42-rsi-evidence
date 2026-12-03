@@ -1,0 +1,87 @@
+{
+ "schema": "cain42.e239.acceptance_registry.v1",
+ "evolution": "E239",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-25T01:13:01Z",
+ "verdict": "NOT_SUPPORTED",
+ "counts": {
+  "PASS": 8,
+  "FAIL": 1,
+  "BLOCKED": 0,
+  "PARTIAL": 0
+ },
+ "gates": [
+  {
+   "id": "G01",
+   "item": "Preregistration frozen before model calls and sealed tasks",
+   "status": "PASS",
+   "evidence": "E239_PREREGISTRATION_FREEZE.json"
+  },
+  {
+   "id": "G02",
+   "item": "Model outputs committed before the first sealed task",
+   "status": "PASS",
+   "evidence": "E239_MODEL_OUTPUTS_COMMITMENT.json"
+  },
+  {
+   "id": "G03",
+   "item": "Budget cap enforced and every call ledgered",
+   "status": "PASS",
+   "evidence": "$0.008071 of $5.60; 47 settled calls"
+  },
+  {
+   "id": "G04",
+   "item": "64 model / 64 random / 64 grid policies screened on development only",
+   "status": "PASS",
+   "evidence": "192 rows"
+  },
+  {
+   "id": "G05",
+   "item": "9 finalists evaluated on 144 sealed tasks with fresh salts",
+   "status": "PASS",
+   "evidence": "A/B/C, 48 each"
+  },
+  {
+   "id": "G06",
+   "item": "H1-H3 model policy vs random/fixed/compute-max",
+   "status": "FAIL",
+   "evidence": "ties at the ceiling"
+  },
+  {
+   "id": "G07",
+   "item": "H4 forecast calibration",
+   "status": "SUPPORTED",
+   "evidence": "Brier 0.1836666666666667"
+  },
+  {
+   "id": "G08",
+   "item": "H5 policy validity",
+   "status": "SUPPORTED",
+   "evidence": "64/64"
+  },
+  {
+   "id": "G09",
+   "item": "H6 critic ranking (secondary)",
+   "status": "SUPPORTED",
+   "evidence": "rho 0.639"
+  },
+  {
+   "id": "G10",
+   "item": "Standalone verifier re-applies every witness and recomputes every contrast",
+   "status": "PASS",
+   "evidence": "verify_e239_offline.py"
+  },
+  {
+   "id": "G11",
+   "item": "Evidence bundle signed and sealed",
+   "status": "PASS",
+   "evidence": "E239_MANIFEST.json + OMEGA"
+  },
+  {
+   "id": "G12",
+   "item": "Public claim states the negative result and the limits",
+   "status": "PASS",
+   "evidence": "E239_PUBLIC_SUMMARY.md"
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "schema": "cain42.aln.preregistration.v1",
+ "evolution": "ALN",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T13:57:08Z",
+ "head_at_freeze": "d96c0f3079f892a6c4d645eb6782721a42b8cd10",
+ "title": "Two-sided alignment under an adaptive probe",
+ "question": "When the world relabels both the agents and the meaning of the task families, can a colony recover the composed alignment from a short adaptive probe and reuse its role-level abstraction better than a cold start, and better than a probe that assumes the family meanings did not move?",
+ "design": {
+  "phase1": "3 missions x 192 attempts of exact-DNF targets; roles and family meanings identity",
+  "phase2": "3 missions x 176 attempts of symbol-sequence targets; pi relabels roles across agents and sigma relabels family meanings",
+  "agents": 6,
+  "roles": 6,
+  "families": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "tasks_per_family_phase2": 48,
+  "probe": "one attempt per (specialist, displayed family) per round, up to 3 rounds; stop when the best composed alignment beats the runner-up by 1.2 log-likelihood",
+  "arms": [
+   "ORACLE",
+   "COLD",
+   "IDENTITY",
+   "FIXED_AGENT",
+   "ADAPT"
+  ],
+  "memory": "one append-only SQLite WAL per arm and salt; every record Ed25519-signed and SHA-256 hash-chained; grants_authority=false; executable=false",
+  "salts": 2,
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_adaptive_beats_cold": "ADAPT solves more than COLD on both salts",
+  "H2_two_sided_beats_agent_only": "ADAPT (recovers pi and sigma) solves more than FIXED_AGENT (recovers pi only) on both salts",
+  "H3_identity_transfer_hurts": "IDENTITY (Phase-1 map, no probe) solves fewer than COLD on both salts",
+  "H4_alignment_recovery": "ADAPT recovers the exact composed alignment in >=2 of 3 missions on both salts",
+  "H5_near_oracle": "REPORTED ONLY: ADAPT's fraction of ORACLE's total",
+  "H6_integrity_and_no_authority": "every governed memory verifies its chain and signatures, refuses a replayed nonce, detects a tampered entry, and refuses authority from memory",
+  "H7_external_review": "no external reviewer (BLOCKED)"
+ },
+ "thresholds": {
+  "probe_margin": 1.2,
+  "probe_rounds_max": 3,
+  "seed_n": 12.0,
+  "alignment_exact_min": 2,
+  "oracle_fraction_reported": 0.9
+ },
+ "verdict_rule": "ALIGNMENT_TRANSFER_SUPPORTED iff H1-H4 and H6 are SUPPORTED; H5 is reported only",
+ "salts_commitment": {
+  "salt1": "405e7c6a4ba1ff8957c237b65e31842c10785371a754394304d6d5bd49c96db1",
+  "salt2": "e28c55561aabb490539ed737bf76355a7289a9258f26e256c55c317fa3687036"
+ },
+ "engine_sha256": {
+  "cain/scheduler_alignment/domain.py": "7e918f0045187716b6369efbad0d46da64a8994a9c3958c3bc47ef89923dcfed",
+  "cain/scheduler_alignment/memory.py": "dc56c738fc6ab9c4ba63286b60608969f167acfcb42a02521235e6b9c8a6ece9",
+  "cain/scheduler_alignment/campaign.py": "bf766ef8a34cc7273576ebeddbd89f00e2f15bfde3c4753072b6c31a5242ecec",
+  "cain/scheduler_alignment/run.py": "42fc3e9c23ffee88ae91185a93f1f8f3c82b3f1b37a9a04c3c768f872ca89668",
+  "cain/scheduler_alignment/verify_aln_offline.py": "28ba6897f5512d54dd186ebb7faf8a49b0a369ccf0901a66f1501b1cd8f1e072"
+ },
+ "pilot_disclosure": "Probe margin (1.2), the 3-round cap, the seed strength (12) and the 2-of-3 alignment bar were selected on a pilot with two non-sealed salts, archived at artifacts/aln/pilot/ and published as ALN_PILOT.json. The sealed run uses two fresh committed salts and the frozen engine.",
+ "limits": [
+  "Constructed microcosm: Phase 1 is an exact-DNF target; Phase 2 is a symbol-sequence target of the same length band.",
+  "The competence structure is identical by design; only the representation, the agent-to-role map and the family-slot meaning change.",
+  "Deterministic agents with a designed competence matrix; not LLM agents.",
+  "The probe is one attempt per cell per round with a fixed log-likelihood margin and a 3-round cap; other margins and caps are not tested.",
+  "Two salts on one host; the examiner is a program, not an independent human reviewer.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

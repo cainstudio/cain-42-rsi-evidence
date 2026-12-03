@@ -1,0 +1,72 @@
+{
+ "schema": "cain42.clt.prereg.v1",
+ "study": "CLT-1",
+ "title": "Cross-lineage discovery transfer: A discovers, a verifier admits, B reproduces and extends",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "created_at": "2026-12-01T01:10:06Z",
+ "question": "Can a discovery made by one research lineage, verified independently and carried in a signed shared memory, be reproduced by a second lineage and used there to build a capability that neither lineage could express alone?",
+ "design": {
+  "lineage_A": {
+   "alphabet": [
+    "XOR",
+    "AND"
+   ],
+   "target": "parity3(x0,x1,x2)",
+   "search_depth": 2,
+   "self_verify": "must be exact on a clean 24-row split before publishing"
+  },
+  "lineage_B": {
+   "alphabet": [
+    "AND",
+    "OR",
+    "maj3 over any triple of the base atoms"
+   ],
+   "search_depth": 2,
+   "note": "monotone: parity is not expressible at any depth"
+  },
+  "target_F": "maj3(parity3(x0,x1,x2), x3, x4)",
+  "worlds_per_salt": 48,
+  "salts": [
+   "primary",
+   "replication"
+  ],
+  "dev_rows": 24,
+  "label_noise": 0.1,
+  "verify_rows": 24,
+  "sealed_rows": 32,
+  "arms": [
+   "b_alone",
+   "b_verified",
+   "b_trust",
+   "a_solo",
+   "oracle"
+  ],
+  "verifier": "separate OS process, immutable canonical spec for P3, 24 fresh rows, exact mask equality",
+  "discovery_memory": "Ed25519-signed, SHA-256 hash-chained JSONL; grants_authority=false"
+ },
+ "hypotheses": {
+  "H1_verified_beats_alone": "b_verified - b_alone >= 0.10 on both salts",
+  "H2_separation": "b_verified >= 0.95 and b_alone <= 0.85 on both salts",
+  "H3_poison_no_gain": "b_trust <= b_alone + 0.02 (an unverified false macro buys nothing) on both salts",
+  "H4_verifier_discriminates": "100% of honest published claims admitted and 0% of poison claims admitted",
+  "H5_persistence": "a fresh process replays B's winning recipe and reproduces its mask in 100% of worlds",
+  "H6_a_retains_own": "A still computes its own macro exactly (sealed accuracy 1.0) in every world",
+  "H7_verification_cost": "verification rows <= 10% of B's search cost"
+ },
+ "sesoi": 0.1,
+ "decidability": {
+  "paired_unit": "one world",
+  "n_per_salt": 48,
+  "rule": "CONFIRMED / INFORMATIVE_NULL / UNDERPOWERED / NEGATIVE"
+ },
+ "pilot_disclosure": "One pilot on two non-sealed salts (`cltalpha`/`cltbeta0`) ran the frozen design end to end: b_alone 0.736/0.744, b_verified 0.965/0.926, b_trust 0.740/0.737, a_solo 0.711/0.740, poison admitted 0.00, A published in every world. No gate was changed after the pilot: H2's 0.95 bar is the pre-pilot value, and the pilot already shows it can miss on one salt, which is reported rather than tuned away. The only change after the pilot was performance: the verifier subprocess now loads its module by file path instead of importing the large `cain` package (the arithmetic is identical).",
+ "limits": [
+  "constructed 5-bit boolean functions; one target family; one delta (the structural gap between alphabets)",
+  "A's discovery is a 2-step XOR/AND circuit for parity: bounded enumerative search, not invention of a new primitive",
+  "B's alphabet is monotone by construction, so the separation is structural (parity is not monotone), not a statistical effect",
+  "the verifier is a separate OS process on the same host, not a separate organisation",
+  "the memory is a signed hash-chained JSONL file, not a distributed store",
+  "one host; two salts; no external reviewer; 0 model calls"
+ ],
+ "salt_commitment": "76d76c1ac949da5fb175c12a9f53a19f5745b3f123fb92bf763725767a4cf37d"
+}

@@ -1,0 +1,62 @@
+{
+ "schema": "cain42.e272.preregistration.v1",
+ "evolution": "E272",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T13:33:51Z",
+ "head_at_freeze": "52eb851b0ebe3ffc0acf15c781d669c7a6831ee2",
+ "title": "Active structure identification II: separating policy completeness from identification validity",
+ "question": "Does the active identification advantage of E271 replicate on fresh salts when exactness is defined at the identification step rather than as zero cap hits at every intermediate step?",
+ "motivation": "E265-X recovered exact DNF structure from passive samples but left the mechanism open (H5 failed). E272 changes the interface: instead of more passive data, the learner chooses which row to label, using disagreement among the minimal covers still consistent with the labels it has.",
+ "design": {
+  "env": "noise-free DNF; 8 features; exact-length 3-literal terms; 3 terms; one negated literal",
+  "seed_labels": 16,
+  "budget": 80,
+  "arms": [
+   "active",
+   "random"
+  ],
+  "active_policy": "maintain every minimal <=3-term cover consistent with observed labels; ask the unlabelled row (from the next 96 in a fixed shuffle) with the highest min(positives, negatives) disagreement among surviving covers",
+  "random_policy": "uniformly random unlabelled row from the same fixed shuffle",
+  "identification": "the learner stops only when all surviving covers are semantically identical to the true rule and the enumeration cap was not hit at that step; intermediate cap steps are recorded descriptively and do not invalidate an identification",
+  "cap": 800,
+  "sealed_worlds": {
+   "primary": 48,
+   "replication": 48
+  },
+  "seed_rule": "seed = int.from_bytes(sha256('e272' + salt + index)[:8], 'big')",
+  "checkpoint": "448-term candidate hash + single-term validation scores + hash chain; resume recompute",
+  "external": "NOT_OBTAINED",
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_active_identifies": "active identifies >= 44/48 primary worlds exactly within 80 labels",
+  "H2_fewer_labels": "active mean labels-to-identification is at least 20% lower than random AND the paired one-sided sign test (active < random, ties excluded) has p < 0.01",
+  "H3_replication": "the replication salt repeats H1 (>=44/48) and H2 (>=20% reduction, p < 0.01)",
+  "H4_exactness": "every identified world ends with one distinct cover equal to the true rule and no cap hit at the identification step; intermediate cap steps are reported separately",
+  "H5_budget_48": "at a 48-label budget active identifies more worlds than random (exact McNemar one-sided p < 0.05)",
+  "H6_checkpoint_resume": "checkpoint chain and resume recompute verify"
+ },
+ "verdict_rule": "ACTIVE_STRUCTURE_IDENTIFICATION_SUPPORTED iff H1-H6 are all SUPPORTED; H7 external review is BLOCKED and is not required to run",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "hypothesis": "H7_external_review"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e272/world.py": "df453a2f2329bf5869b2dc453f01d6587e709e0445a9c470a1a210a3700e796a",
+  "cain/cain2027/e272/active.py": "f30dd83adfd5b906326b3a6315293f86ff87955d24db56962157009ece969bcb",
+  "cain/cain2027/e272/run.py": "cb650acd2a0c3458938be8a3396f09f9965308732dc81d29499ef8a50f99b8fa",
+  "cain/cain2027/e272/prereg.py": "78d440c61d4644ec316ac9165fc989988da9dc81db816d4b8e269a252b94248f"
+ },
+ "salt_commitment_sha256": {
+  "primary": "74100eff36559f204c27d30cc58b48583a23453f8a384aae5f72d27f32a77068",
+  "replication": "d1f04f9646439c77add5763af913b029211cf38cef0f78f6b5eea9d47d4617d6"
+ },
+ "limits": [
+  "constructed noise-free DNF; 8 features, 3 terms of 3 literals, one negation",
+  "the active policy is a disagreement heuristic over enumerated covers, not a learned policy",
+  "48 sealed worlds per salt; 96 sealed worlds total; 80-label budget",
+  "external reviewer NOT OBTAINED; same team wrote worlds, policy and verifier",
+  "no third-party audit; no model call; no API spend; not general intelligence",
+  "E272 follows E271: the criterion change is declared here before any sealed world"
+ ]
+}

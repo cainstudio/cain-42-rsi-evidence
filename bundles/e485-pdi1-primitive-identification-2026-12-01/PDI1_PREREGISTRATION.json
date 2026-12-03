@@ -1,0 +1,63 @@
+{
+ "design": {
+  "disamb_rule": "start at 32 rows; while the exactly-consistent primitive set has >1 member and rows < 96, add 32 fresh rows and filter; choose the unique survivor, else the first",
+  "endpoint": "exact equality on all 256 rows",
+  "families": {
+   "F1": "XOR(a,b) OR x_c OR x_d",
+   "F2": "XOR(a,b)",
+   "F3": "XOR(a,b) OR x_c OR x_d OR x_e"
+  },
+  "grammar": "16 literals (feature=0 or 1) plus one pair-XOR; 28 candidate pairs",
+  "max_rows": 96,
+  "methods": [
+   "agreement32",
+   "joint32",
+   "joint64",
+   "joint96",
+   "disamb96",
+   "random32",
+   "oracle"
+  ],
+  "model_calls": 0,
+  "paired_unit": "world",
+  "salts": 2,
+  "sesoi": 0.1,
+  "step_rows": 32,
+  "test": "paired one-sided sign test and paired t interval over worlds; McNemar reported",
+  "worlds_per_salt_per_family": 96
+ },
+ "engine_sha256": {
+  "cain/pdi/run.py": "a6aa6dc9155ab38cc6d24e4be3560cc5a7ce2bc157d9860f694a6a3017bb0883"
+ },
+ "falsifier": "if disamb96 does not beat joint32 on F1 (or the consistent set is already a singleton at 32 rows), the ambiguity explanation is wrong and is published as such",
+ "frozen_at": "2026-12-01T02:02:10Z",
+ "hypotheses": {
+  "H1_repair_reaches_ceiling": "F1 disamb96 solves >= 0.98",
+  "H2_repair_beats_32row_guess": "F1 disamb96 - joint32 >= +0.15 (pooled, 95% CI lower > 0)",
+  "H3_ambiguity_is_the_mechanism": "F1 mean consistent primitives >= 2 at 32 rows, == 1 at 96 rows, and the true primitive is consistent at every size",
+  "H4_identification": "F1 identification disamb96 >= 0.98 and joint32 <= 0.85",
+  "H5_bounded_cost": "F1 disamb96 mean rows <= 80 and disamb96 >= joint96 - 0.02",
+  "H6_heldout_families": "F3 disamb96 >= 0.90 and - joint32 >= +0.10; F2 disamb96 >= 0.98",
+  "H7_both_salts": "disamb96 > joint32 on F1 on each salt"
+ },
+ "limits": [
+  "constructed Boolean microcosm (8 features, 256 rows, one pair-XOR primitive)",
+  "the candidate alphabet is operator-declared; no other atom is searched",
+  "the exactly-consistent test is exact for this disjunctive class, not for arbitrary code",
+  "row reads are the stated budget; wall-clock, energy and money are not priced",
+  "one host; two cold salts; no external reviewer; no third-party audit"
+ ],
+ "motivation": "The powered RL-2D replication (OMEGA-000001483) confirmed joint-fit scoring over agreement on fresh salts and held-out families, but its original family solved and identified the primitive in only 0.7917 of worlds. Re-analysis shows the cause is not the score: with a 32-row diagnosis several primitives are exactly consistent with the labels, and the first-index tie-break guesses among them.",
+ "prereg_sha256": "9431d19a9575b00a74c24afd7504f96ec03fa4d271fdcf5589c4e39cc5353b70",
+ "question": "At a bounded row budget (<=96), does buying fresh rows until exactly one primitive is consistent identify the load-bearing primitive exactly, and does it beat the 32-row first-index guess at matched cost?",
+ "salt_commitment": "2fdc430b20602a65dd84aa127dad26887fd13812941aaaeb27d30df2e3ccd54b",
+ "schema": "cain42.pdi1.prereg.v1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "PDI-1",
+ "title": "Ambiguity-aware primitive identification under a load-bearing missing atom",
+ "verdict_rule": {
+  "NOT_SUPPORTED": "otherwise",
+  "PARTIAL": "H2 and H4 supported but at least one other gate missed",
+  "PRIMITIVE_DISAMBIGUATION_SUPPORTED": "H1-H7 all supported"
+ }
+}

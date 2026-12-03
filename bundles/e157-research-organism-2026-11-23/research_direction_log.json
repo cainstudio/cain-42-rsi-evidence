@@ -1,0 +1,217 @@
+{
+ "causal_history": "objective (human) -> bottleneck memo (model) -> D3 implementation (human) -> preregistration (frozen) -> confirm (fresh salt) -> acceptance recomputed from hidden outcomes -> lineage decision.",
+ "directions": [
+  {
+   "id": "D1",
+   "name": "graded screening",
+   "reason": "E157 uses a dense paired utility and reports effect sizes/CIs; a binary accept/reject gate is retained for the submission decision, with the graded utility reported alongside.",
+   "status": "NOT_IMPLEMENTED_AS_A_SEPARATE_ARM"
+  },
+  {
+   "id": "D2",
+   "name": "proposal validity precheck",
+   "reason": "the operator library yields typed, valid configs; duplicates are cached rather than re-evaluated; the invalid-proposal failure mode of E151 is structurally absent here.",
+   "status": "PARTIAL"
+  },
+  {
+   "id": "D3",
+   "name": "evidence-guided operator selection",
+   "result": {
+    "a_mean": 0.200836,
+    "a_only": 12,
+    "a_valid_rate": 1.0,
+    "b_mean": 0.15314,
+    "b_only": 0,
+    "b_valid_rate": 0.92,
+    "fits_a": 3600,
+    "fits_b": 4296,
+    "mean_diff": 0.047696,
+    "n": 150,
+    "p_mcnemar": 0.000244140625,
+    "p_one_sided": 7.24562328459456e-10,
+    "sd_diff": 0.090522,
+    "t": 6.4531
+   },
+   "status": "TESTED"
+  }
+ ],
+ "director_allocation_experiment": {
+  "strategies": {
+   "contextual": {
+    "coverage": 6,
+    "family_counts": {
+     "conj3": 10,
+     "dnf2": 10,
+     "interval": 10,
+     "parity3": 10,
+     "thr": 10,
+     "tree3": 10
+    },
+    "mean_gain": 0.19947,
+    "total_gain": 11.968227,
+    "valid": 60
+   },
+   "greedy": {
+    "coverage": 1,
+    "family_counts": {
+     "conj3": 60,
+     "dnf2": 0,
+     "interval": 0,
+     "parity3": 0,
+     "thr": 0,
+     "tree3": 0
+    },
+    "mean_gain": 0.193948,
+    "total_gain": 11.636907,
+    "valid": 60
+   },
+   "hybrid": {
+    "coverage": 6,
+    "family_counts": {
+     "conj3": 7,
+     "dnf2": 6,
+     "interval": 7,
+     "parity3": 28,
+     "thr": 5,
+     "tree3": 7
+    },
+    "mean_gain": 0.242119,
+    "total_gain": 14.527169,
+    "valid": 60
+   },
+   "info": {
+    "coverage": 6,
+    "family_counts": {
+     "conj3": 10,
+     "dnf2": 10,
+     "interval": 10,
+     "parity3": 10,
+     "thr": 10,
+     "tree3": 10
+    },
+    "mean_gain": 0.204541,
+    "total_gain": 12.272476,
+    "valid": 60
+   },
+   "memory": {
+    "coverage": 3,
+    "family_counts": {
+     "conj3": 1,
+     "dnf2": 0,
+     "interval": 0,
+     "parity3": 58,
+     "thr": 1,
+     "tree3": 0
+    },
+    "mean_gain": 0.307258,
+    "total_gain": 18.435503,
+    "valid": 60
+   },
+   "random": {
+    "coverage": 6,
+    "family_counts": {
+     "conj3": 9,
+     "dnf2": 11,
+     "interval": 12,
+     "parity3": 8,
+     "thr": 12,
+     "tree3": 8
+    },
+    "mean_gain": 0.190767,
+    "total_gain": 11.445994,
+    "valid": 60
+   },
+   "ucb": {
+    "coverage": 6,
+    "family_counts": {
+     "conj3": 8,
+     "dnf2": 6,
+     "interval": 8,
+     "parity3": 25,
+     "thr": 5,
+     "tree3": 8
+    },
+    "mean_gain": 0.235219,
+    "total_gain": 14.113142,
+    "valid": 60
+   },
+   "uniform": {
+    "coverage": 6,
+    "family_counts": {
+     "conj3": 10,
+     "dnf2": 10,
+     "interval": 10,
+     "parity3": 10,
+     "thr": 10,
+     "tree3": 10
+    },
+    "mean_gain": 0.198702,
+    "total_gain": 11.922128,
+    "valid": 60
+   }
+  }
+ },
+ "generated_at": "2026-11-23T15:24:21Z",
+ "human_defined_objective": "Improve the research procedure that produces improvements, and test it on fresh-salt hidden tasks.",
+ "model_generated_hypotheses": {
+  "model": "claude-haiku-5-5",
+  "request_id": "msg_011ChKweLHoopCKksGomeouB",
+  "status": "OK",
+  "text": "```json\n{\n  \"status\": {\n    \"AGI\": \"not established\",\n    \"RSI\": \"experimental\"\n  },\n  \"evidence_summary\": {\n    \"E150_quality_chain_accepted\": \"0/3\",\n    \"E150_D3_discoveries\": {\"variant_a\": 14, \"variant_b\": 19},\n    \"E151_generations_accepted\": \"0/8\",\n    \"E152\": \"LF1 precision gain only; discoveries equal\",\n    \"E154_findings\": [\n      \"no accepted quality/capability gain promoted\",\n      \"self-modification proposals rarely valid\",\n      \"binary screening underpowered\"\n    ],\n    \"E157_design_budget\": \"8 candidate evaluations\"\n  },\n  \"primary_bottleneck\": {\n    \"name\": \"Underpowered binary acceptance screening\",\n    \"statement\": \"The promotion gate cannot separate real capability gains from noise. Across E150 (0/3) and E151 (0/8), no candidate was accepted, and E152 showed a precision-only change with equal discoveries. Because the gate is binary and low-powered, it fails to confirm even valid improvements, and it provides no graded signal to guide the next proposal. Proposal invalidity compounds this, but the gate is the constraint that converts any gain into a verified result.\",\n    \"why_not_proposal_validity_alone\": \"Proposal invalidity is upstream and real, but even valid proposals cannot be verified through the current gate, so fixing validity alone would not produce a promoted gain.\"\n  },\n  \"competing_directions_for_E157\": [\n    {\n      \"id\": \"D1_graded_screening\",\n      \"hypothesis\": \"Replacing the binary accept/reject gate with a graded effect-size estimate on hidden held-out tasks increases the number of verified gains under the same 8-evaluation budget.\",\n      \"test\": \"Compare binary gate vs graded gate on identical proposal sets.\",\n      \"falsified_if\": \"Verified-gain count and held-out effect size do not differ between the binary and graded gates.\"\n    },\n    {\n      \"id\": \"D2_proposal_validity_precheck\",\n      \"hypothesis\": \"An offline verifier that rejects invalid edit operators before evaluation raises the fraction of evaluated proposals that are valid, freeing budget for real candidates.\",\n      \"test\": \"Run with and without the precheck; measure valid-proposal rate and evaluations spent on invalid proposals.\",\n      \"falsified_if\": \"The valid-proposal rate does not rise above the no-precheck baseline.\"\n    },\n    {\n      \"id\": \"D3_evidence_guided_operator_selection\",\n      \"hypothesis\": \"Evidence-guided selection of edit operators outperforms random selection (G0) on hidden held-out tasks at a fixed budget of 8 evaluations.\",\n      \"test\": \"G0 random vs evidence-guided sweep, scored on fresh-salt held-out tasks with an independent evaluator.\",\n      \"falsified_if\": \"Guided selection does not outperform G0 random on held-out tasks.\"\n    }\n  ],\n  \"controls\": [\n    \"Independent evaluator\",\n    \"Fresh salt per run\",\n    \"Offline verifier\",\n    \"Hidden held-out tasks\"\n  ],\n  \"claims_not_made\": [\n    \"No capability gain is established.\",\n    \"No RSI claim is supported by current evidence.\",\n    \"E156 Atlas replication remains preregistered and untested.\"\n  ]\n}\n```",
+  "usage": {
+   "cache_read": 0,
+   "cache_write": 0,
+   "input": 380,
+   "output": 1754,
+   "web_search_requests": 0
+  },
+  "usd": 0.000915
+ },
+ "model_operator_prior": {
+  "mapping": {
+   "conj": [
+    "conj_3",
+    "conj_4",
+    "conj3_feat4",
+    "tree_d3",
+    "tree_d5",
+    "tree_d2",
+    "feat4"
+   ],
+   "linear": [
+    "thr_c1",
+    "thr_c10",
+    "thr1_feat4",
+    "thr_c0.1",
+    "nb",
+    "ens",
+    "tree_d2"
+   ],
+   "other": [
+    "ens",
+    "ens_bal",
+    "tree_d3",
+    "knn_5",
+    "knn_9",
+    "tree3_bal",
+    "balance",
+    "knn5_feat4",
+    "nb"
+   ],
+   "xor": [
+    "par_2",
+    "par_3",
+    "par_4",
+    "par3_feat4",
+    "par4_feat4",
+    "tree_d5",
+    "knn_1",
+    "ens"
+   ]
+  },
+  "reasoning": "Prior ranking by expected usefulness per observable bucket, without evaluating any results. xor: parity hypotheses matched to parity width first (par_2, par_3, par_4), then feature-restricted variants when the signal is concentrated, with deep trees and low-bias neighbours as generic fallbacks for interaction structure. conj: conjunction searches at matching literal depth lead, with a feature-restricted conjunction and a depth-matched tree as backups; shallow trees and the four-feature restriction are weaker fallbacks. linear: a unit-regularised boundary leads, followed by the weakly regularised boundary, the feature-restricted linear boundary, and naive Bayes as an independent-evidence alternative; the strongly regularised boundary is kept lower since it can underfit a clean linear signal. other: no decisive signal favours smoothing and ensembles, with class-prior balancing applied where class imbalance is the likely reason for no signal; the heavily smoothed neighbour and balanced tree variants rank as plausible hedges. Operators may appear in more than one bucket where their usefulness is plausibly shared; this is a prior, not a decision rule, and it is frozen before confirmatory runs."
+ },
+ "model_prior_role": "frozen research-direction prior; never an acceptance authority; generated before the confirmatory salt was opened",
+ "model_selected_direction": "D3 evidence-guided operator selection (from the Research Director memo); implemented as the sweep policy and tested against random.",
+ "schema": "cain42.e157.research_direction_log.v1"
+}

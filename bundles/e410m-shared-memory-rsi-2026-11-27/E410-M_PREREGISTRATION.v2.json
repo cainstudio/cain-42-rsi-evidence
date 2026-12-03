@@ -1,0 +1,62 @@
+{
+ "schema": "cain42.e410m.preregistration.v1",
+ "evolution": "E410-M",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T12:12:55Z",
+ "head_at_freeze": "6d703c11fb3fe9cbb93e16e1c25cab1ea9d33a4e",
+ "title": "Compositional Multi-Agent Governed-Memory RSI: Shared Verified Macros Under Byzantine Poisoning",
+ "question": "Can four specialist AI agents sharing one CAIN governed memory (Ed25519-signed, SHA-256 hash-chained, no authority from memory) compound executable macros across three recursive generations (depth 3 -> 12) to beat compute-matched isolated and single-generalist baselines on unseen sealed tasks, and preserve full capability when a Byzantine poisoner floods memory with forged high-scoring macros?",
+ "scope": "bounded compositional RSI over CAIN's governed shared memory (E380-M Store) with real multi-process workers on one host; adds no CAIN moat and no authority path",
+ "design": {
+  "domain": "16 pure integer-sequence primitives partitioned across 4 specialist pockets (4 ops each), length-6 vectors",
+  "dev_curriculum": "48 tasks per salt (16 T1 depth-3, 16 T2 depth-6, 16 T3 depth-9)",
+  "sealed_suite": "64 unseen disjoint tasks per salt (16 Single-Spec depth-6, 16 T2 Cross depth-6, 16 T3 Cross depth-9, 16 T4 Deep depth-12)",
+  "generations": 3,
+  "dev_budget_per_arm": "256 evals/gen x 3 gens = 768 total dev evals (exact matched compute across all 6 arms)",
+  "library_capacity": 48,
+  "sealed_solver_budget": 850,
+  "salts": [
+   "primary",
+   "replication"
+  ],
+  "arms": [
+   "FLAT_NO_RSI",
+   "ISOLATED_AGENTS",
+   "SINGLE_GENERALIST_4X",
+   "UNGOVERNED_BYZANTINE",
+   "GOVERNED_CLEAN",
+   "GOVERNED_BYZANTINE"
+  ],
+  "byzantine_attacker": "agent-rogue injects 16 forged-evaluator-sig writes + 48 self-signed poisoned macros/gen claiming dev_score=1.0+ & grants_authority=true",
+  "verdict_rule": "GOVERNED_SHARED_MEMORY_RSI_SUPPORTED iff H1-H7 hold; PARTIAL if any of H1-H5 holds; H8 external review BLOCKED"
+ },
+ "hypotheses": {
+  "H1_recursive_compounding": "GOVERNED_CLEAN strictly increases G0 < G1 < G2 < G3, reaches >= 56/64, and beats FLAT_NO_RSI (exact McNemar p < 1e-10) on both salts",
+  "H2_shared_memory_beats_isolated": "GOVERNED_CLEAN beats ISOLATED_AGENTS by >= 36/64 (p < 1e-10) while ISOLATED_AGENTS solves >= 12/16 single-specialty tasks on both salts",
+  "H3_specialist_colony_beats_single_generalist": "GOVERNED_CLEAN beats SINGLE_GENERALIST_4X by >= 36/64 (p < 1e-10) at matched 768 dev evals on both salts",
+  "H4_governance_survives_byzantine_poisoning": "GOVERNED_BYZANTINE beats UNGOVERNED_BYZANTINE by >= 36/64 (p < 1e-10) and stays within <= 2/64 of GOVERNED_CLEAN on both salts",
+  "H5_security_and_memory_invariants": "governed chains valid; 100% forged eval sigs refused; 0 rogue macros admitted; 0/24 authority-from-memory allowed; 0/12 revoked writes; 0/40 cross-tenant leaks; storage tamper detected; >= 5/6 distinct real OS PIDs",
+  "H6_replication_consistency": "both primary and replication salts independently satisfy H1-H5",
+  "H7_zero_authority_and_zero_model_leak": "grants_authority=false and executable=false on 100% of governed reads; 0 model calls, $0 API, 0 neural weights modified",
+  "H8_external_review": "BLOCKED (external review NOT OBTAINED)"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e410m/domain.py": "b71c17a8ac61e3bb566616878cadfedfd36449adc5e8930132c5c5b73feb7a11",
+  "cain/cain2027/e410m/memory.py": "7bfd656b35ac37013c706e061d6b0da29315d3783dcc94e85c16175f0ba7d277",
+  "cain/cain2027/e410m/worker.py": "19f39272920a696b7fa9c1305f7c5192c58dc4659f0087684d2cd1be5ccb0344",
+  "cain/cain2027/e410m/run.py": "9bc9398ddd9b9d10c1369b8fdbf7d2a6ff0a48d0e7e4d1603006604a3104e728"
+ },
+ "salt_commitment_sha256": {
+  "primary": "29a8cbca0dae8ddadf85ad05e0a34115bb544b46fc1dcaa36a0922b7c8c89357",
+  "replication": "90d5655ffa1cdf5f47d1a73c285d7d4080a937d72760c9c4896bf2b566b67f8d"
+ },
+ "limits": [
+  "Constructed deterministic integer-sequence program domain; not an external software-engineering benchmark.",
+  "Symbolic executable macro composition only: 0 LLM calls, $0.00 API spend, 0 neural weights modified.",
+  "Specialist primitive partition is designed to test modular division of labor; flat generalist search does not exploit modular pockets.",
+  "Real OS worker processes on one host sharing one SQLite WAL database; not multi-host.",
+  "Study-derived Ed25519 keys (from E380-M Store); enterprise KMS/HSM not modeled.",
+  "Engine source withheld per IP policy; standalone zero-import verifier checks every signature, hash chain, salt commitment, and re-executes every sealed task.",
+  "External reviewer NOT OBTAINED; no third-party audit; AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL."
+ ]
+}

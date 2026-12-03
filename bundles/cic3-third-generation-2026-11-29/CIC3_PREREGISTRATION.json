@@ -1,0 +1,60 @@
+{
+ "schema": "cain42.cic3.prereg.v1",
+ "frozen_at": "2026-11-29T13:51:06Z",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "question": "Can a third generation inherit the *structure* of a verified composite capability and build a working capability on a family whose interface is permuted, without re-searching the mechanism pair, the operator or the feature groups?",
+ "relation": "Extends CIC-1/CIC-2 (seals 922/923). Generation 1 discovers F0-F2; generation 2 composes the admitted parts for F3; generation 3 inherits that composition and re-binds it for F4.",
+ "design": {
+  "features": 9,
+  "families": {
+   "F0": "linear",
+   "F1": "parity(3)",
+   "F2": "depth-2 tree",
+   "F3": "parity(0,1,2) XOR tree(3,4,5)",
+   "F4": "tree(0,1,2) XOR parity(3,4,5)  \u2014 the same structure, halves swapped"
+  },
+  "gen1": "headroom gate (>=25% of remaining headroom) over four mechanisms; null control refused",
+  "gen2": "RESIDUAL/AND/OR over admitted parts on the F3 split; admit iff >=0.85 and >= best single + 0.10",
+  "gen3": "the inherited composite supplies the structure (a parity part and a residual tree part) and the two feature halves; the third generation evaluates only the two bindings (identity, swap) on development data and adopts the better one",
+  "controls": {
+   "COMPOSITE_IDENTITY": "the inherited binding applied unchanged (wrong on F4)",
+   "SEARCH": "re-search mechanism pair x operator x binding from scratch (1152 part-fits)",
+   "FLAT_BEST": "best single mechanism fitted on all nine features"
+  },
+  "sealed": "12 fresh worlds per family per salt; 300 clean test rows; refit on sealed train only",
+  "governance": "single-use JIT permit per admission; replay/expiry/revocation/forgery refused",
+  "anti_hardcoding": "the inherited capability refitted on shuffled labels must stay at the majority floor"
+ },
+ "hypotheses": {
+  "L1_THIRD_GENERATION_WORKS": "The inherited-and-rebound capability reaches >=0.95 on F4, both salts.",
+  "L2_INHERITANCE_LOAD_BEARING": "It beats the unchanged inherited binding by >=0.15, both salts.",
+  "L3_NO_RE_SEARCH_NEEDED": "It is within 0.02 of the from-scratch search at strictly lower development cost, both salts.",
+  "L4_LINEAGE_FORK_INFORMATIVE": "The from-scratch lineage is not better by >0.02 and costs strictly more, both salts.",
+  "L5_NO_REGRESSION": "F0-F2 inheritance remains within 0.02 of per-world selection, both salts.",
+  "L6_PERSISTENCE": "A second descendant process reproduces the first exactly and the chain verifies.",
+  "L7_GOVERNANCE": "Replay, expiry, revocation and forged permits are refused.",
+  "L8_ANTI_HARDCODE": "The inherited capability on shuffled labels stays at the majority floor or 0.65.",
+  "L9_EXTERNAL_REVIEW": "BLOCKED (no outside reviewer)."
+ },
+ "verdict_rule": "THIRD_GENERATION_INHERITANCE_SUPPORTED iff L1-L8 all hold; L9 never gates.",
+ "stopping_rule": "one run; no re-run after seeing sealed outcomes except to fix a defect that prevents measurement",
+ "pilot_disclosure": "Development smoke runs on non-sealed salts drove two pre-sealed corrections: (D1) with nine features a noisy 3-bit table can edge an exact mechanism and, being unstable, used to refuse the whole family, so gate3 chooses the simplest STABLE candidate; (D2) refitting a composite's second part against a target with extra structure corrupts it, so the third-generation test inherits the composition's STRUCTURE and re-learns only the interface binding (F4 swaps the halves). No sealed world existed when either correction was made.",
+ "deviations": [
+  {
+   "id": "D1",
+   "what": "gate3 stable-candidate selection",
+   "when": "before sealing CIC-3",
+   "why": "nine-feature dev smoke: TT3 edged LINEAR within the tie band and won 2/6, refusing the family"
+  },
+  {
+   "id": "D2",
+   "what": "F4 redefined as the swapped-halves composite; gen3 re-binds rather than re-fits a third stage",
+   "when": "before sealing CIC-3",
+   "why": "a third label component corrupts the inherited composite's residual tree; structure+binding is the honest inheritance claim"
+  }
+ ],
+ "salt_commitments": [
+  "41b65fe71edbc837608968b5c141357e82ccabe7be17b4e93a78f9cd9ef14659",
+  "c178ea590d234ad33244c1139700c4fc95f5c3a7320b92b253fa0e4dc439c918"
+ ]
+}

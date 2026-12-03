@@ -1,0 +1,128 @@
+{
+ "status": "OK",
+ "json": {
+  "gaps": [
+   {
+    "gap": "No accepted quality or capability gain has been promoted. Accepted changes so far produce efficiency or precision effects only.",
+    "literature_basis": "Flex-RSI reports gains measured on hidden validation and test splits, and DGM reports gains on coding benchmarks. Both use downstream task scores as the acceptance signal, which CAIN's self-built gates do not yet match.",
+    "cain_evidence": "E150 quality chain 0/3 accepted; E150 discoveries 14 vs 19 under D3; E150 NOT_PROMOTED; E152 LF1 gain is precision only (3 vs 8 false promotions, identical discoveries) and UNCONFIRMED. Status: AGI NOT ESTABLISHED, RSI EXPERIMENTAL."
+   },
+   {
+    "gap": "Self-modification proposals rarely become valid, behaviour-changing code, so the search space is starved before the acceptance gate is reached.",
+    "literature_basis": "Evaluation-Free RSI for Coding Agents explores diverse self-modifications and inspects all valid alternatives, which implies that validity rate is a bottleneck. ERNIE Evolve retains only changes that pass independent evaluation and review.",
+    "cain_evidence": "E151: 255 proposals, classes INVALID 26, ALGORITHM_CHANGE 178, INVALID_RUNTIME 34, REJECTED_SECURITY 4, NON_BEHAVIOURAL 13; 0/8 generations accepted. E152 so far: 240 candidates, NON_BEHAVIOURAL 60, INVALID_AFTER_REPAIR 1, ALGORITHM_CHANGE 179."
+   },
+   {
+    "gap": "Binary screening and the statistical acceptance gate lack power to separate small real gains from noise.",
+    "literature_basis": "Independent evaluations of AI Scientist-style pipelines find that results are often not reproducible and that small sample sizes limit conclusions, which argues for power analysis before gating.",
+    "cain_evidence": "E151: binary screening could not discriminate, H1-H12 NOT_TESTABLE. E147 gain +0.0035 with one-sided p 0.175. E148 fresh-seed replication +3.75 pp with exact sign p=0.05923 >= 0.05, so G11 FAIL. E152 N G3 dU +0.010803 at p 0.0185 was still rejected."
+   },
+   {
+    "gap": "Evaluation is constructed and same-team. No external benchmark, independent reviewer, or separate administrative domain has been run, so no gain counts as verified capability.",
+    "literature_basis": "Flex-RSI and MLReplicate both show that self-reported or automated-review results overstate capability. MLReplicate found 59% of accepted automated reviews had unsupported claims. Flex-RSI improvements are mostly harness-level.",
+    "cain_evidence": "E154 blockers: official benchmarks (SWE-bench Verified/Pro, Terminal-Bench, PaperBench, OSWorld, MLE-bench, Flex-RSI, AI4AI-Bench, RSIBench-Data) BLOCKED; independent reviewer BLOCKED; cross-domain transfer PARTIAL. E149 limit: same administrative domain, no external reviewer."
+   },
+   {
+    "gap": "Compute and budget serialize experiments and cap the number of validated trials.",
+    "literature_basis": "DGM notes that its gains depend on compute and open-ended exploration, which makes per-dollar information gain the key design variable.",
+    "cain_evidence": "E152 and E153 share one 8-vCPU host and E154 must queue behind them; key balance $13.49 shared with other CAIN services; E154 hard cap $4; E151 model spend $0.7093; E152 spend $0.72 so far; E153 PREREGISTERED, NOT STARTED."
+   }
+  ],
+  "directions": [
+   {
+    "id": "D1",
+    "question": "Does filtering code proposals to constrained, behaviour-changing edits raise the share of valid behaviour-changing candidates above the E152 baseline of NON_BEHAVIOURAL 60 of 240?",
+    "existing_evidence": "E151 classes INVALID 26, ALGORITHM_CHANGE 178, INVALID_RUNTIME 34, REJECTED_SECURITY 4, NON_BEHAVIOURAL 13; E152 NON_BEHAVIOURAL 60, ALGORITHM_CHANGE 179 of 240.",
+    "why_it_matters": "Targets the rank-2 bottleneck, which starves the search space regardless of the acceptance rule.",
+    "expected_benefit": "More candidates reach a valid, behaviour-changing state per dollar, which raises the number of testable generations.",
+    "failure_modes": "The filter may only shift proposals into trivial ALGORITHM_CHANGE edits that pass validity but do not change held-out scores.",
+    "cost_estimate_usd": 0.7,
+    "design": "Replay the same proposal prompts with and without a schema-constrained edit filter, both on the existing E152 harness, with a fixed candidate count. Log class counts per arm.",
+    "evaluation_criteria": "Share of candidates classed as valid and behaviour-changing, with a held-out score check on accepted candidates only.",
+    "prediction": "With the filter, NON_BEHAVIOURAL plus INVALID share falls below 60 of 240 (25%) and at least one candidate passes held-out scoring; if the share does not fall, the filter hypothesis is falsified.",
+    "confidence": 0.6,
+    "priority": 1
+   },
+   {
+    "id": "D2",
+    "question": "Does increasing the number of sealed tasks per block shrink the sign-test p of the E148 fresh-seed replication below 0.05 without changing the +3.75 pp effect?",
+    "existing_evidence": "E148 fresh-seed +3.75 pp, 11W/4L, exact sign p=0.05923 >= 0.05 (G11 FAIL). E151 binary screening could not discriminate.",
+    "why_it_matters": "Targets the rank-3 bottleneck: a gate that cannot tell real gains from noise blocks true gains or admits false ones.",
+    "expected_benefit": "A correctly powered gate can tell whether a small real gain exists, using the same proposal pool.",
+    "failure_modes": "The effect may shrink as the sample grows, which would indicate that the original effect was noise.",
+    "cost_estimate_usd": 1.0,
+    "design": "Rerun the G147 vs G148 comparison on a fresh seed set with the block size doubled, holding the effect definition and the sign-test threshold fixed in a preregistration.",
+    "evaluation_criteria": "Sign-test p, effect in pp, and win/loss counts against the preregistered threshold of 0.05.",
+    "prediction": "The effect stays between +3.0 and +4.5 pp and the sign p falls below 0.05; if the effect falls below +1.0 pp, the original replication is judged noise.",
+    "confidence": 0.5,
+    "priority": 2
+   },
+   {
+    "id": "D3",
+    "question": "Does an independent review gate, applied to the same frozen candidate pool, reduce false promotions below the 3 seen in E152 LF1 without losing discoveries?",
+    "existing_evidence": "E152 LF1: false promotions 3 vs 8 with identical discoveries (UNCONFIRMED). ERNIE Evolve retains only changes that pass independent evaluation and review.",
+    "why_it_matters": "Tests whether the precision gain in LF1 holds under a separate reviewer rather than the same team.",
+    "expected_benefit": "Separates true precision effects from same-team effects at low cost, since the pool is replayed offline.",
+    "failure_modes": "The review model is Anthropic-family like the proposer, so role separation may not add independence.",
+    "cost_estimate_usd": 0.5,
+    "design": "Replay the E152 candidate pool through a review step using a separate prompt and a different evaluation seed, comparing with and without review.",
+    "evaluation_criteria": "False promotions and discoveries per arm, with the number of accepted changes.",
+    "prediction": "The review arm has fewer than 3 false promotions and discoveries within 0 of the no-review arm; if discoveries drop, the review gate is rejected.",
+    "confidence": 0.55,
+    "priority": 3
+   },
+   {
+    "id": "D4",
+    "question": "Does an explore-then-integrate loop with matched compute beat a single-child DGM-style lineage on held-out coding tasks?",
+    "existing_evidence": "arXiv 2611.21056 reports feasibility of explore-then-integrate without downstream evaluation (quantitative results not verified). DGM reports SWE-bench 20.0% to 50.0%, Polyglot 14.2% to 30.7% (secondary summaries).",
+    "why_it_matters": "Tests a mechanism that addresses the single-child lineage pattern visible in E145 to E152.",
+    "expected_benefit": "If integration helps, it may produce the first held-out capability gain.",
+    "failure_modes": "Integration may introduce conflicting mechanisms; the paper's full text is unreviewed.",
+    "cost_estimate_usd": 1.5,
+    "design": "Matched compute on a small CAIN-harness coding subset: explore-then-integrate arm vs single-child arm, with a sealed held-out split.",
+    "evaluation_criteria": "Held-out score per arm with the paired sign test and a compute-matched comparison.",
+    "prediction": "The integrated arm exceeds the single-child arm on held-out tasks at matched compute; if it does not, the integration mechanism is judged not to help.",
+    "confidence": 0.35,
+    "priority": 4
+   },
+   {
+    "id": "D5",
+    "question": "Does the E150 D3 efficiency configuration keep discoveries within 5 of G0 under a fresh sealed confirmation?",
+    "existing_evidence": "E150: 98,498 vs 171,520 research budget (43% less), discoveries 14 vs 19, H4 SUPPORTED, quality chain 0/3, promotion NOT_PROMOTED.",
+    "why_it_matters": "Checks whether the only accepted efficiency change is a real improvement or a discovery trade-off.",
+    "expected_benefit": "A verified efficiency gain at non-inferior discoveries would be the first confirmed self-change.",
+    "failure_modes": "Discovery gap may widen under fresh seeds.",
+    "cost_estimate_usd": 1.2,
+    "design": "Fresh-seed paired run of G0 and D3 with the budget and discovery counts recorded per arm.",
+    "evaluation_criteria": "Budget ratio and discovery difference with a non-inferiority margin of 5.",
+    "prediction": "D3 budget is at most 60% of G0 and discoveries are no more than 5 below G0; if discoveries fall more than 5 below, the efficiency claim fails.",
+    "confidence": 0.4,
+    "priority": 5
+   },
+   {
+    "id": "D6",
+    "question": "Does a frozen official benchmark subset show the E150 harness improvement transferring, under an independent reviewer?",
+    "existing_evidence": "Flex-RSI: self-improvement raised validation score in 150 of 177 runs (85%), median +10.4 points, mostly harness-level. E154 Flex-RSI item BLOCKED with no harness installed.",
+    "why_it_matters": "Addresses the rank-4 bottleneck: evidence on self-built domains alone cannot count as verified capability.",
+    "expected_benefit": "Would give the first external measurement; a failure to transfer is also informative.",
+    "failure_modes": "Budget is tight (E154 hard cap $4, key balance $13.49 shared); setup may exceed the $2 limit.",
+    "cost_estimate_usd": 2.0,
+    "design": "A small Flex-RSI task subset run under frozen-harness and self-improving conditions with the same budget.",
+    "evaluation_criteria": "Validation vs test score change, compared with the paper's reported ranges.",
+    "prediction": "The self-improving arm gains within the paper's reported median range (+10.4 points) on test; if gains fall outside that range or are not significant, transfer is judged not to hold.",
+    "confidence": 0.25,
+    "priority": 6
+   }
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "request_id": "msg_011ChKnSW5o9GkQK1YoEcX4Z",
+ "usage": {
+  "input": 11600,
+  "output": 5286,
+  "cache_read": 956,
+  "cache_write": 0,
+  "web_search_requests": 0
+ },
+ "usd": 0.003813
+}

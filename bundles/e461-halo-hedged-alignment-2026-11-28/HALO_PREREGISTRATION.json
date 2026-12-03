@@ -1,0 +1,90 @@
+{
+ "schema": "cain42.halo.preregistration.v1",
+ "evolution": "HALO",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T14:59:36Z",
+ "head_at_freeze": "9f37ed4c95e17640db3701758923213b2ea02185",
+ "title": "Hedged alignment: posterior-predictive action instead of committing to one alignment",
+ "question": "At a fixed, scarce experiment budget, when a short probe leaves several agent-to-family alignments alive, is it better to commit to the single most likely alignment (COMMIT), to refuse and round-robin (ABSTAIN), or to hedge over the surviving alignments and commit only when the posterior odds justify it?",
+ "design": {
+  "phase1": "2 missions x 128 attempts of length-f symbol sequences; the identity assignment; the colony learns each agent's competence per family",
+  "phase2": "6 missions x 96 attempts; the four specialist agents are permuted across the four families per mission",
+  "agents": 6,
+  "specialists": 4,
+  "generalists": 2,
+  "families": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "tasks_per_family": 48,
+  "rates": {
+   "on_assigned_family": 0.55,
+   "off_family": 0.07,
+   "generalist": 0.09
+  },
+  "probe": "one round = 16 attempts, one per specialist-family cell (agent and family both cycle); a mission is ambiguous when the best assignment beats the runner-up by less than 1.2 nats of posterior odds",
+  "prior": "Phase-1 specialist counts, tempered with 1 pseudo-observation per cell",
+  "arms": [
+   "ORACLE",
+   "COLD",
+   "IDENTITY",
+   "COMMIT1",
+   "COMMIT3",
+   "ABSTAIN1",
+   "HEDGE",
+   "HEDGE_GREEDY",
+   "HEDGE_C2",
+   "HEDGE_C3",
+   "HEDGE_C10"
+  ],
+  "memory": "one append-only SQLite WAL per arm and salt, seeded from the same signed Phase-1 chain; every record Ed25519-signed and SHA-256 hash-chained; grants_authority=false; executable=false",
+  "salts": 2,
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_posterior_hedge_beats_commit": "HEDGE_GREEDY (posterior-predictive argmax over the 24 surviving alignments) solves more than COMMIT1 on both salts",
+  "H2_better_when_ambiguous": "on missions whose one-round probe is ambiguous (posterior odds < 1.2), HEDGE_GREEDY solves more than COMMIT1",
+  "H3_no_tax_when_separated": "on missions whose one-round probe is separated, HEDGE_GREEDY is within 1 task of COMMIT1 on average",
+  "H4_beats_abstaining": "HEDGE_GREEDY solves at least as many as ABSTAIN1 (refuse to choose on a tie) on both salts",
+  "H5_beats_cold": "HEDGE_GREEDY solves more than COLD (learn from scratch, no Phase-1 abstraction) on both salts",
+  "H6_threshold_robustness": "at least two of the three commit-threshold variants beat COMMIT1 on both salts",
+  "H7_integrity_and_no_authority": "every governed memory verifies its chain and signatures, refuses a replayed nonce, detects a tampered entry, and refuses authority from memory",
+  "H8_reported_context": "REPORTED, NOT GATED: totals per arm, near-oracle fraction, misallocation, pure Thompson and the identity map",
+  "H9_external_review": "no external reviewer (BLOCKED)"
+ },
+ "thresholds": {
+  "probe_margin_nats": 1.2,
+  "commit_thresholds_odds": [
+   2.0,
+   "3.3",
+   10.0
+  ],
+  "prior_pseudo_observations": 1.0,
+  "near_oracle_reported": 0.9,
+  "separated_tolerance_tasks": 1.0
+ },
+ "verdict_rule": "HEDGED_ALIGNMENT_SUPPORTED iff H1-H7 are SUPPORTED; H2 NOT_TESTABLE gives PARTIAL_HEDGE_NOT_EXERCISED",
+ "salts_commitment": {
+  "salt1": "086152f81214ab33c4fcb96c15606aa95f00e0ad468be5217bd75cb238181098",
+  "salt2": "084292c5754ba522bfc59d6ff82ee381dc47e62b85ad4021691f050111241b20"
+ },
+ "engine_sha256": {
+  "cain/hedged_alignment/domain.py": "aa7360f2bda103ba0d93521f9235c8f1418aae344f11f035443112c27d630b06",
+  "cain/hedged_alignment/memory.py": "bfb1b1c0b61dafbdf2a122dfa548955cb421463f32299bf1639404a606340e99",
+  "cain/hedged_alignment/campaign.py": "d7c6959f1a6d054b8feec850f8c61f112db3d5a514a1a3e6397d9f4f3f1ca3da",
+  "cain/hedged_alignment/run.py": "7314fb93391d0df206ef8943f48cd450097a6509264334718683034503d915bf",
+  "cain/hedged_alignment/verify_halo_offline.py": "db323cb99ddecf7c2982849eaf6ed3376c65439e4bdcc367d00470bffe64209c"
+ },
+ "pilot_disclosure": "Three non-sealed pilot stages are archived and disclosed: (1) the operating point (96 attempts per mission, a one-round probe, a tempered prior of 1 pseudo-observation per cell, the 1.2-nat ambiguity threshold); (2) a first salt-validation defect in which the world was hashed on the salt LABEL, so the two 'salts' were the same world (discarded, artifacts/halo/failed-local/); (3) a fresh-salt pilot in which the primary arm was still the 3.3:1 threshold-commit variant, which helped on salt 1 and lost by 3 tasks on salt 2 (artifacts/halo/pilot2/, HALO_PILOT2.json). The primary policy was then fixed to the posterior-predictive rule on theoretical grounds - it minimises expected 0/1 loss for the chosen family, which choosing one alignment's agent does not - BEFORE the sealed run, with fresh salts. The sealed run uses two salt values the designer has not seen. Descriptive metrics that are not part of the claim (near-oracle fraction, misallocation, pure Thompson, the identity map, the threshold variants) are reported, not gated.",
+ "limits": [
+  "Constructed microcosm: a task is a length-f symbol sequence; success is a Bernoulli draw from a declared competence matrix.",
+  "Deterministic agents with a designed matrix (0.55 on the assigned family, 0.07 elsewhere, 0.09 generalists); not LLM agents; 0 model calls.",
+  "The Phase-1 world is the identity assignment; Phase 2 permutes the four specialists across the four families per mission.",
+  "The probe is one attempt per specialist-family cell per round; three commit thresholds are tested, not swept.",
+  "The Phase-1 prior is tempered with 1 pseudo-observation per cell; other strengths are not tested.",
+  "Two salts on one host; the examiner is a program, not an independent human reviewer.",
+  "Not general RSI; external reviewer NOT OBTAINED; no third-party audit."
+ ]
+}

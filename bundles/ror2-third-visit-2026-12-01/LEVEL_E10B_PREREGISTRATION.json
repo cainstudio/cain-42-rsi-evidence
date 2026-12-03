@@ -1,0 +1,64 @@
+{
+ "schema": "cain42.level_e10b.preregistration.v1",
+ "study": "LEVEL-E-10B",
+ "codename": "ROR-2",
+ "title": "Does the revisit gain compound on a THIRD visit, or plateau?",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "created_at": "2026-12-01T15:15:18Z",
+ "question": "ROR-1 measured a second-visit gain. Does a third visit to the same regime (generations 6-8) add more capability, replicate the second-visit gain on fresh salts, or plateau?",
+ "design": {
+  "generations": 9,
+  "regime_cycle": [
+   "A",
+   "B",
+   "C",
+   "A",
+   "B",
+   "C",
+   "A",
+   "B",
+   "C"
+  ],
+  "arms": [
+   "FROZEN",
+   "RANDOM",
+   "MATCHED",
+   "LEARNED",
+   "RECURSIVE",
+   "ABLATION",
+   "ADVERSARIAL"
+  ],
+  "dev_campaigns_per_generation": 12,
+  "configs_per_generation": 4,
+  "dev_families_per_config": 3,
+  "dev_protocol": "common random numbers: every procedure is judged on the SAME 3 dev families",
+  "meta_class": "prior-conditioned procedures only (the learned prior is the organism's research knowledge; the meta-level chooses mixture and prior mode)",
+  "sealed_families_per_generation_per_salt": 64,
+  "salts": 2,
+  "held_out": "fresh sealed families each generation; dev/sealed disjoint; held-out regime D never used for selection"
+ },
+ "primary_hypotheses": {
+  "H1_gen8_gt_gen5_third_visit": "third visit (gen 8) > second visit (gen 5) on the same final sealed families by >= SESOI",
+  "H2_gen5_gt_gen2_second_visit": "second visit (gen 5) > first visit (gen 2), a fresh-salt replication of ROR-1's compounding",
+  "H3_gen8_gt_MATCHED": "RECURSIVE gen 8 > MATCHED gen 8 (compute-matched, no memory)",
+  "H8_heldout_regime_D": "RECURSIVE > MATCHED on the unseen regime D"
+ },
+ "secondary_hypotheses": {
+  "H4_gen8_gt_FROZEN": "RECURSIVE > FROZEN",
+  "H5_gen8_gt_ABLATION": "RECURSIVE > ABLATION (no regime key)",
+  "H6_gen8_gt_RANDOM": "RECURSIVE > RANDOM",
+  "H7_gen8_gt_ADVERSARIAL": "RECURSIVE > ADVERSARIAL"
+ },
+ "sesoi": 0.05,
+ "paired_unit": "sealed family",
+ "support_rule": "mean >= SESOI and one-sided p < 0.05 and wins > losses; primary also Holm < 0.05",
+ "verdict_rule": {
+  "COMPOUNDING_CONTINUES": "H1 and H3 and H8 supported after Holm",
+  "PLATEAU_AFTER_SECOND_VISIT": "H2 and H3 supported after Holm but H1 not",
+  "NOT_SUPPORTED": "neither"
+ },
+ "falsifier": "H1 not supported, or H3 not supported",
+ "deviations_policy": "recorded and checked by the verifier",
+ "model_calls": 0,
+ "api_usd": 0.0
+}

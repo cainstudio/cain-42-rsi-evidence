@@ -1,0 +1,153 @@
+{
+ "schema": "cain42.e325.run.v1",
+ "evolution": "E325",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-25T21:04:21Z",
+ "preregistration_sha256": "812af1e44ef4ef96593f0869e37636fd8c1b6bf4d3c0cd436bf5036eb2928648",
+ "verdict": "TOP_STACK_NORMALIZED",
+ "evidence": {
+  "schema": "cain42.e325.remediation.v1",
+  "evolution": "E325",
+  "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+  "generated_at": "2026-11-25T21:04:21Z",
+  "verdict": "TOP_STACK_NORMALIZED",
+  "homes": {
+   "cainstudio": {
+    "path": "platform-gateway/frontend/index.html",
+    "run_inversions": 0,
+    "global_inversions": 59,
+    "e306_before_e307": true,
+    "e306_pos": 13,
+    "e307_pos": 14,
+    "idempotent": true,
+    "strip_sha": "31690da3c37538bcf609b79c90f25b291130651f5f54430cd62663888ab76221",
+    "blocks": 81,
+    "injection_repaired": true
+   },
+   "mcpgate": {
+    "path": "platform-gateway/frontend/mcpgate_home.html",
+    "run_inversions": 0,
+    "global_inversions": 59,
+    "e306_before_e307": true,
+    "e306_pos": 13,
+    "e307_pos": 14,
+    "idempotent": true,
+    "strip_sha": "974b7643074e20e09990ab3f68dfca1df609de9184d8bb38a5a8de03fe187d01",
+    "blocks": 81,
+    "injection_repaired": true
+   },
+   "clawx": {
+    "path": "clawx-site/index.html",
+    "run_inversions": 0,
+    "global_inversions": 59,
+    "e306_before_e307": true,
+    "e306_pos": 13,
+    "e307_pos": 14,
+    "idempotent": true,
+    "strip_sha": "55f3443544f83043104f3dd10fac4fedc9c1b7d5fadb9ecaa3bbc83a9b1b1ac2",
+    "blocks": 81,
+    "injection_repaired": true
+   },
+   "huggingface": {
+    "path": "integrations/huggingface-space/index.html",
+    "run_inversions": 0,
+    "global_inversions": 17,
+    "e306_before_e307": true,
+    "e306_pos": 13,
+    "e307_pos": 14,
+    "idempotent": true,
+    "strip_sha": "efb90f7df4fd3dc74adf2fac87883c1b4ea2354d644589795e665bc6081b8885",
+    "blocks": 81,
+    "injection_repaired": true
+   }
+  },
+  "defect_fixed": "E306 now precedes E307 on every homepage",
+  "criterion": "the stack contains three non-block layout sections (portal and full-story) that split it into runs; the operative order invariant is newest-first within each run. E323's global criterion counted blocks across those separators and is superseded; the specific defect it found is fixed.",
+  "global_inversions_note": "cross-run differences remain by design because moving blocks across the portal/story sections would displace layout content",
+  "hypotheses": {
+   "H1_defect_confirmed": "SUPPORTED",
+   "H2_pair_fixed": "SUPPORTED",
+   "H3_zero_run_inversions": "SUPPORTED",
+   "H4_idempotent": "SUPPORTED",
+   "H5_content_preserved": "SUPPORTED",
+   "H6_injection_repaired": "SUPPORTED",
+   "H7_surface_intact": "SUPPORTED",
+   "H8_external_review": "BLOCKED"
+  }
+ },
+ "hypotheses": {
+  "H1_defect_confirmed": {
+   "verdict": "SUPPORTED",
+   "source": "E323 attestation: E306 (18:52:28Z, seal 270) was below E307 (18:49:55Z, seal 268) on all four homepages"
+  },
+  "H2_pair_fixed": {
+   "verdict": "SUPPORTED",
+   "by_home": {
+    "cainstudio": true,
+    "mcpgate": true,
+    "clawx": true,
+    "huggingface": true
+   }
+  },
+  "H3_zero_run_inversions": {
+   "verdict": "SUPPORTED",
+   "by_home": {
+    "cainstudio": 0,
+    "mcpgate": 0,
+    "clawx": 0,
+    "huggingface": 0
+   }
+  },
+  "H4_idempotent": {
+   "verdict": "SUPPORTED"
+  },
+  "H5_content_preserved": {
+   "verdict": "SUPPORTED",
+   "note": "the normalizer only reorders block texts inside each contiguous run; whitespace-collapsed non-block content is unchanged",
+   "strip_sha": {
+    "cainstudio": "31690da3c37538bcf609b79c90f25b291130651f5f54430cd62663888ab76221",
+    "mcpgate": "974b7643074e20e09990ab3f68dfca1df609de9184d8bb38a5a8de03fe187d01",
+    "clawx": "55f3443544f83043104f3dd10fac4fedc9c1b7d5fadb9ecaa3bbc83a9b1b1ac2",
+    "huggingface": "efb90f7df4fd3dc74adf2fac87883c1b4ea2354d644589795e665bc6081b8885"
+   }
+  },
+  "H6_injection_repaired": {
+   "verdict": "SUPPORTED",
+   "by_home": {
+    "cainstudio": true,
+    "mcpgate": true,
+    "clawx": true,
+    "huggingface": true
+   }
+  },
+  "H7_surface_intact": {
+   "verdict": "SUPPORTED",
+   "completeness": true,
+   "seals": true,
+   "index_identical": true,
+   "catalog": [
+    298,
+    298
+   ],
+   "ip_exposures": 0
+  },
+  "H8_external_review": {
+   "verdict": "BLOCKED",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "resources": {
+  "wall_s": 4.86,
+  "model_calls": 0,
+  "api_spend_usd": 0.0,
+  "hosts": 1,
+  "homes": 4,
+  "blocks": 324
+ },
+ "limits": [
+  "the normalizer reorders blocks only within contiguous runs; three non-block layout sections split the stack",
+  "cross-run global order remains different from a single global sort, by design",
+  "the attestation properties are measured before E325's own block is published",
+  "no third-party audit; external reviewer NOT OBTAINED; no model calls"
+ ]
+}

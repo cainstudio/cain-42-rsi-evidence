@@ -1,0 +1,170 @@
+{
+ "schema": "cain42.ret.run.v1",
+ "evolution": "E431-T",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-27T18:07:53Z",
+ "model_calls": 0,
+ "design": {
+  "tasks": 24,
+  "salts": 2,
+  "arms": [
+   "KEEP",
+   "DEV_UNUSED",
+   "SUPERSEDE",
+   "FORGET_FIELD",
+   "BLIND_HALF"
+  ]
+ },
+ "verdict": "RETENTION_BOUNDARY_SUPPORTED",
+ "hypotheses": {
+  "H1_keep": {
+   "verdict": "SUPPORTED",
+   "solved": [
+    24,
+    24
+   ]
+  },
+  "H2_dev_unused_unsafe": {
+   "verdict": "SUPPORTED",
+   "solved": [
+    13,
+    14
+   ],
+   "gap": [
+    11,
+    10
+   ]
+  },
+  "H3_supersede_safe": {
+   "verdict": "SUPPORTED",
+   "solved": [
+    24,
+    24
+   ]
+  },
+  "H4_blind_forget_cost": {
+   "verdict": "SUPPORTED",
+   "forget_field": [
+    16,
+    14
+   ],
+   "blind_half": [
+    8,
+    9
+   ]
+  },
+  "H5_governance": {
+   "verdict": "SUPPORTED",
+   "chain_valid": true,
+   "live_macros_16": true,
+   "cross_tenant_read_refused": true,
+   "cross_tenant_write_refused": true,
+   "replay_refused": true,
+   "memory_has_no_authority": true,
+   "tamper_detected": true
+  },
+  "H6_external_review": {
+   "verdict": "BLOCKED",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "measurements": {
+  "salt1": {
+   "arms": {
+    "KEEP": {
+     "solved": 24,
+     "expanded": 12768,
+     "library": 16
+    },
+    "DEV_UNUSED": {
+     "solved": 13,
+     "expanded": 9120,
+     "library": 12
+    },
+    "SUPERSEDE": {
+     "solved": 24,
+     "expanded": 12768,
+     "library": 16
+    },
+    "FORGET_FIELD": {
+     "solved": 16,
+     "expanded": 8720,
+     "library": 12
+    },
+    "BLIND_HALF": {
+     "solved": 8,
+     "expanded": 6528,
+     "library": 8
+    }
+   },
+   "probes": {
+    "chain_valid": true,
+    "live_macros_16": true,
+    "cross_tenant_read_refused": true,
+    "cross_tenant_write_refused": true,
+    "replay_refused": true,
+    "memory_has_no_authority": true,
+    "tamper_detected": true
+   },
+   "dev_fields": [
+    0,
+    1,
+    2
+   ]
+  },
+  "salt2": {
+   "arms": {
+    "KEEP": {
+     "solved": 24,
+     "expanded": 11160,
+     "library": 16
+    },
+    "DEV_UNUSED": {
+     "solved": 14,
+     "expanded": 7900,
+     "library": 12
+    },
+    "SUPERSEDE": {
+     "solved": 24,
+     "expanded": 11160,
+     "library": 16
+    },
+    "FORGET_FIELD": {
+     "solved": 14,
+     "expanded": 8220,
+     "library": 12
+    },
+    "BLIND_HALF": {
+     "solved": 9,
+     "expanded": 5680,
+     "library": 8
+    }
+   },
+   "probes": {
+    "chain_valid": true,
+    "live_macros_16": true,
+    "cross_tenant_read_refused": true,
+    "cross_tenant_write_refused": true,
+    "replay_refused": true,
+    "memory_has_no_authority": true,
+    "tamper_detected": true
+   },
+   "dev_fields": [
+    0,
+    1,
+    2
+   ]
+  }
+ },
+ "salts_commitment": {
+  "salt1": "1bfa0e68fa44e5fe370f0f26476d644b583c0b16149472f107e30fcb5fc26701",
+  "salt2": "ee3667b3f8dd6ec35defffbe88d8a7686b4c85c293e3d4269131aa8c222a7f6b"
+ },
+ "doctrine": "Forget what is superseded, not what development happened not to use. A retention policy learned from the development sample removed a field the sealed set needed; supersession kept the live version and cost nothing. The memory may forget only when non-use is proven over the declared task class.",
+ "limits": [
+  "Constructed value-algebra microcosm; deterministic arithmetic, not LLM agents; 0 model calls.",
+  "The development set deliberately omits field 3; the sealed set uses all four.",
+  "Supersession is modelled by a versioned record plus a tombstone.",
+  "One host; two salts; external reviewer NOT OBTAINED; not general RSI."
+ ]
+}

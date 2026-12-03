@@ -1,0 +1,62 @@
+{
+ "schema": "cain42.lev2.prereg.v1",
+ "frozen_at": "2026-11-30T03:07:56.612114+00:00",
+ "question": "Does a Claude proposer beat local search at equal meta-evaluation budget, and does Claude rewriting its own proposer instruction from its measured record (P0->P1->P2) produce a better improver?",
+ "design": {
+  "lineages": 24,
+  "seeds_commitment": "9a8f39edbceef807210e9d8ef74390a92936b26d9d1fe414d5d46f9b635458f4",
+  "model": "claude-opus-5-5 (effort medium)",
+  "space": "5,400 process configs (cain/level_e2/engine2.py SPACE)",
+  "meta_budget": "every proposer: 6 candidate configs, each scored on the meta world (4 gens, 32 probe tasks); best is chosen",
+  "eval": "chosen config run 6 gens on an unseen eval world, 64 sealed tasks; AUC = mean solve rate gens 1..6",
+  "arms": {
+   "R0": "baseline config",
+   "LS": "R0 + 5 single-parameter mutations",
+   "RS": "6 uniform random configs",
+   "CL_P0": "Claude with P0",
+   "CL_P1": "Claude with P1 (written by Claude from its P0 dev record)",
+   "CL_P2": "Claude with P2 (written by Claude from its P1 dev record)"
+  },
+  "prompts_sha256": {
+   "P0": "396b49ab50f007a7f16ba5e83cf495be00358bf55b3f972301f6fca29c99cf7d",
+   "P1": "efdcff77ad8a0f16b6c56d8b36a451227892ea98aeb9ba2695c10f3f71abf6b4",
+   "P2": "17b52b888ffcd289bab5a2c06feb248117db47c33164c58b3d156f0ecad23d8a"
+  },
+  "dev_phase": "P1/P2 written on 8 dev worlds disjoint from the sealed seeds before this freeze; $0.17 spent"
+ },
+ "hypotheses": {
+  "H1": "CL_P0 AUC > LS AUC",
+  "H2": "CL_P1 AUC > CL_P0 AUC (improver improved: product)",
+  "H2c": "CL_P1 mean proposal meta-yield > CL_P0 (improver improved: capacity, measured on the sealed seeds' fresh meta worlds)",
+  "H3": "CL_P2 AUC > CL_P1 AUC (third order: product)",
+  "H3c": "CL_P2 mean proposal meta-yield > CL_P1 (third order: capacity)",
+  "H4": "CL_P1 AUC > RS AUC",
+  "H5": "CL_P0 AUC > R0 AUC (first order)"
+ },
+ "test": "paired one-sided sign test over 24 lineages, ties dropped, mean diff > 0; Holm over all 7 at family alpha 0.05; 95% bootstrap CI reported",
+ "verdicts": {
+  "IMPROVER_IMPROVED": "H2 and H2c pass",
+  "THIRD_ORDER": "H3 and H3c also pass",
+  "else": "report each as is"
+ },
+ "budget": {
+  "hard_cap_usd": 10,
+  "working_usd": 8,
+  "reserve_usd": 2,
+  "ledger": "artifacts/lev2/API_LEDGER.jsonl"
+ },
+ "limits": [
+  "constructed permutation world with a planted motif hierarchy",
+  "process space is declared (5,400 configs), not open code",
+  "Claude proposes configurations from a numeric record; it never sees the eval world or sealed tasks",
+  "one model family; outputs cached so a re-run does not re-sample",
+  "same team wrote world, engine and analysis; no external reviewer"
+ ],
+ "engine_sha256": {
+  "engine2.py": "bf6ae75b39c70d2f7fa2d4308fdba12c3238e58a4a5cdefdc7c02dace29fe803",
+  "run2.py": "c6c6fb2be8cc8cf56b451034a83a3ae0b0e71975c21d09062a0b86c38484dab6",
+  "llm.py": "b75b056437c13b96dcd99fe63f72dee547a5adec5b9f72106f81c9d6157ba72b",
+  "../level_e/engine.py": "cb48e4f4dd7eeb18d158dce7e31cf206625ca18641d5ca5711d3044bd017a465"
+ },
+ "commit": "e04cb90736998539d5579d08794419017a71a8b9"
+}

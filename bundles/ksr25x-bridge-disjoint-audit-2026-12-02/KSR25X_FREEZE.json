@@ -1,0 +1,98 @@
+{
+ "schema": "cain42.ksr25x.freeze.v1",
+ "study": "KSR-25X-BRIDGE-DISJOINT-AUDIT",
+ "frozen_at": "2026-12-02T21:45:30Z",
+ "salt_commitments": [
+  "4be28bac5df5e0111c87aa1f5a0c1b73bd6b7f564f59751c394ab1eaece91c63",
+  "dd009a05e8fea6a35d33c2aafbfbc05786927186de14db2e71e965718875a90a"
+ ],
+ "worlds_per_salt": 64,
+ "arms": [
+  "FROZEN",
+  "FROZEN_2X",
+  "SG",
+  "SG_RANDOM"
+ ],
+ "disjoint_pairs": [
+  [
+   0,
+   2
+  ],
+  [
+   1,
+   3
+  ],
+  [
+   2,
+   4
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   4,
+   6
+  ],
+  [
+   5,
+   7
+  ],
+  [
+   6,
+   8
+  ],
+  [
+   7,
+   9
+  ]
+ ],
+ "hypotheses": [
+  {
+   "id": "X1",
+   "name": "REPLICATE_SHARED_GAIN",
+   "endpoint": "d3_shared",
+   "contrast": "SG - FROZEN",
+   "sesoi": 0.05
+  },
+  {
+   "id": "X2",
+   "name": "GAIN_TRANSFERS_TO_DISJOINT_BRIDGES",
+   "endpoint": "d3_disjoint",
+   "contrast": "SG - FROZEN",
+   "sesoi": 0.05
+  },
+  {
+   "id": "X3",
+   "name": "DISJOINT_GAIN_BEATS_2X",
+   "endpoint": "d3_disjoint",
+   "contrast": "SG - FROZEN_2X",
+   "sesoi": 0.05
+  },
+  {
+   "id": "X4",
+   "name": "DISJOINT_MINED_BEATS_RANDOM",
+   "endpoint": "d3_disjoint",
+   "contrast": "SG - SG_RANDOM",
+   "sesoi": 0.05
+  }
+ ],
+ "decision_rule": "RSD-1 four outcomes (paired t over worlds, MDE80, Holm across X1-X4)",
+ "verdict_rule": {
+  "KSR25_GAIN_IS_BRIDGE_REUSE": "X1 CONFIRMED and X2 not CONFIRMED",
+  "KSR25_GAIN_TRANSFERS_TO_DISJOINT_BRIDGES": "X1 and X2 CONFIRMED",
+  "KSR25_SHARED_GAIN_NOT_REPLICATED": "otherwise"
+ },
+ "prediction": "X1 confirmed; X2-X4 not confirmed (the KSR-25 gain is reuse of the 8 shared bridges)",
+ "pilot_disclosure": "An 8-world dev smoke on non-sealed salts ksr25x-dev-0/1 ran before this freeze (SG-FROZEN shared +0.227, disjoint +0.016). Hypotheses, SESOI and arms were written in the engine before the smoke and are unchanged.",
+ "engine_sha256": {
+  "cain/ksr25x/run.py": "87afbf74279d3147e5dab280a0c6a4e42919433a523f5fc32c2e0b9f5031b588",
+  "cain/ksr25x/__init__.py": "13c12186d9b87e0c9767886f43faf695c50d1d3b785f5a0b28aceb3e601666ee",
+  "cain/ksr25/campaign.py": "7cc62cfa7aeafea549af76d11adae504674aa0a7acd332e2f26f6ec28a4a41bf",
+  "cain/ksr25/subgoal.py": "5e6aa0c12d224a181c687e97b5fa058f887e6007932a78d78a575b6fd3d90027",
+  "cain/ksr25/run.py": "95c36b7003a63a2fde6f36935791b1e5110ceed654858608049022c821c7e315",
+  "cain/ksr24/substrate.py": "6f2c1c45d1cff1039ec5c4dc08df87ee26c8955a440dbccea5c8964988ee4a5f"
+ },
+ "model_calls": 0,
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED"
+}

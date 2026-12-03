@@ -1,0 +1,55 @@
+{
+ "schema": "cain42.e325.preregistration.v1",
+ "evolution": "E325",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T21:04:13Z",
+ "head_at_freeze": "310d23b44b4a1bfda1d5c707993a7b6d52a13851",
+ "title": "Top-stack normalization and re-attestation: fixing E323's ordering defect",
+ "question": "Can a deterministic normalizer fix the one ordering defect E323 found (E306 below E307) on all four homepages without changing any non-block content, and can the surface then be re-attested?",
+ "design": {
+  "homes": [
+   "cainstudio",
+   "mcpgate",
+   "clawx",
+   "huggingface"
+  ],
+  "rule": "newest-first by snapshot generated_at within each contiguous evidence run; ties by seal number then evolution id; blocks without a snapshot stay after the dated set",
+  "checks": [
+   "defect confirmed",
+   "pair fixed",
+   "zero run inversions",
+   "idempotent",
+   "non-block content preserved",
+   "injection repaired",
+   "surface intact"
+  ],
+  "model_calls": 0,
+  "api_spend_usd": 0.0
+ },
+ "hypotheses": {
+  "H1_defect_confirmed": "E323's attestation recorded E306 below E307 on all four homepages",
+  "H2_pair_fixed": "after normalization E306 precedes E307 on every homepage",
+  "H3_zero_run_inversions": "every contiguous evidence run is newest-first",
+  "H4_idempotent": "a second normalization changes no bytes",
+  "H5_content_preserved": "non-block content is unchanged (whitespace-collapsed comparison)",
+  "H6_injection_repaired": "an artificial re-inversion of E306/E307 is normalized back to zero inversions",
+  "H7_surface_intact": "completeness, seal parity, signed index, catalog and IP guard still pass"
+ },
+ "verdict_rule": "TOP_STACK_NORMALIZED iff H1-H7; H8 external review is BLOCKED.",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "hypothesis": "H8_external_review"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e325/normalize.py": "93fca8af4b1b8f0932622dbb3dd89a6a60fb8daaa8996b1d3816f863ed98512a",
+  "cain/cain2027/e325/run.py": "ea7d3559563fbae33655c2ae311aeb1ef547924da5bd01c6294d3fa2008cf2d4",
+  "cain/cain2027/e325/prereg.py": "fc5988525aa9b75dcb0fa735cabd8eec18246804e7f498204f02c2b51514ad46",
+  "cain/cain2027/e323/attest.py": "8c58e3cf837710a02bfac3371424b30e315a463f53bc436e7e00510b189acf3c"
+ },
+ "limits": [
+  "the normalizer reorders blocks only within contiguous runs; three non-block layout sections split the stack",
+  "cross-run global order remains different from a single global sort, by design",
+  "attestation properties are measured before E325's own block is published",
+  "no third-party audit; external reviewer NOT OBTAINED; no model calls"
+ ]
+}

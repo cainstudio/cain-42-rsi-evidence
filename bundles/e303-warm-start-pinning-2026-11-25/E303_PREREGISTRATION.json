@@ -1,0 +1,86 @@
+{
+ "schema": "cain42.e303.preregistration.v1",
+ "evolution": "E303",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T18:06:54Z",
+ "head_at_freeze": "a466f09b0728dd8266f04fd9f00ccb3717d02c1b",
+ "title": "Warm-start exact pinning: recovering the cold-start enumeration cap under an adaptive decoy panel",
+ "question": "Does a bounded minimal-cover warm start remove E301's cold-start enumeration cap and restore exact pinning under a four-oracle panel with a tie-only anchor, without changing the trust result?",
+ "motivation": "E301 found that sound enumeration from 20 seed labels exceeds the 300,000-rule cap at 9 features / 4 terms before the pinning loop can ask a splitting row; 88 of 96 grammar-B PIN4A claims failed closed, and every arm including honest was affected. E303 keeps the E301 panel and adversary fixed and adds a bounded minimal-cover phase (cap 800) before exact enumeration, exactly the warm start E301's next plan named. WARM3 is a mechanism control: a warm start should fix the cap, not captured labels.",
+ "design": {
+  "grammars": {
+   "A": {
+    "features": 8,
+    "terms": 3,
+    "literals": 3
+   },
+   "B": {
+    "features": 9,
+    "terms": 4,
+    "literals": 3
+   }
+  },
+  "panels": [
+   "honest4",
+   "one_decoy4",
+   "two_decoy4",
+   "two_disjoint4"
+  ],
+  "arms": [
+   "COLD",
+   "WARM",
+   "WARM3"
+  ],
+  "adversary": "decoy-preserving: a liar answers the decoy rule's label on every row where the decoy differs from the truth, and the truth otherwise; the decoy differs from the truth by one literal",
+  "warm_start": "up to 60 labels of minimal-cover active queries (cover cap 800) before sound enumeration",
+  "worlds": {
+   "per_grammar_per_salt": 8,
+   "salts": 2,
+   "total": 128
+  },
+  "claims": 384,
+  "seed_labels": 20,
+  "pin_budget": 100,
+  "enum_cap": 300000,
+  "enum_max_nodes": 3000000,
+  "seed_rule": "seed = int.from_bytes(sha256('e303|<salt>|<grammar>|<index>')[:8], 'big')",
+  "checkpoint": "SHA-256 hash chain over every claim row; mid-chain and head recomputed",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_warm_no_false": "WARM accepts 0 wrong rules across all 384 claims",
+  "H2_warm_liveness": "WARM accepted-correct >= 95% of its 384 claims",
+  "H3_warm_cap_free_b": "WARM has 0 fail-closed stops at grammar B (both salts)",
+  "H4_warm_recovers_cold_losses": "on each salt WARM accepted-correct >= COLD + 10 and WARM fail-closed runs < COLD fail-closed runs",
+  "H5_warm3_captured": "WARM3 (3-oracle strict majority, warm start) still accepts >= 1 wrong rule under the two decoy panels on primary (a warm start does not fix captured labels)",
+  "H6_warm_label_cost": "WARM mean labels <= 70",
+  "H7_replication": "the replication salt meets H1, H2 and H3"
+ },
+ "verdict_rule": "WARM_START_PINNING_SUPPORTED iff H1-H7; H8 external review is BLOCKED. Fail-closed stops are reported and never counted as accepts.",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "hypothesis": "H8_external_review"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e303/world.py": "6d5fef00e77770ffbd329e98832cfbf32a27268c58971ae1e019aa650b32687b",
+  "cain/cain2027/e303/oracles.py": "b83bf4ac02e14794a15a6cc4ed3f24984a4669a9e3453f18a2a4c6666a63d0f6",
+  "cain/cain2027/e303/enumerate.py": "5dda7085327dc5ad2f83c6d7e70d490e4e9fd43390b966f82f05a0225aebaf60",
+  "cain/cain2027/e303/covers.py": "7bc35e90e2ad0f3a662c482da4c63c775809217bfb6bd38b75154123d2ff4909",
+  "cain/cain2027/e303/identify.py": "78e2128c95970f70fec183a6ded8a34e5fb4e2c9e7402c3b5fe20d8e3af68a34",
+  "cain/cain2027/e303/run.py": "55289ced6f4e4fbc36286709629ed5be4855494476758edcb98c34768d272317"
+ },
+ "salt_commitment_sha256": {
+  "primary": "903f56a1a74ab71ea10625d59a71f1343b365304ae4abe75d28b33c524ae0591",
+  "replication": "d020295a0bfad04107dd605f2b85f2482efa0da58e0d5327da2d5e6119dc7d18"
+ },
+ "limits": [
+  "constructed exact-length DNF worlds; two grammars; one decoy mutation per world",
+  "the decoy-preserving liar is a designed adversary, not an optimal one",
+  "the warm start uses a bounded minimal-cover heuristic (cap 800); it is not a proof",
+  "8 worlds per grammar per panel per salt; 128 world-panel units; 384 claims",
+  "sound enumeration can still cap; every cap or budget stop fails closed",
+  "truth is used only for scoring and the reported truth-in-surviving-set check",
+  "external reviewer NOT OBTAINED; same team wrote worlds, adversary, learner and verifier",
+  "no third-party audit; no model call; no API spend; not general intelligence"
+ ]
+}

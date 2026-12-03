@@ -1,0 +1,69 @@
+{
+ "schema": "cain42.curriculum.preregistration.v1",
+ "evolution": "CGO",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T14:58:34Z",
+ "head_at_freeze": "9f37ed4c95e17640db3701758923213b2ea02185",
+ "title": "The curriculum organism: many partial agents, one governed memory, a learned experiment policy",
+ "question": "When four agents each own only part of the curriculum and can attempt only their own shard, can one governed memory plus a reachability-aware experiment policy reach sealed cross-shard tasks that no single agent can reach, and does a verified admission keep a signed false solve from consuming the library?",
+ "design": {
+  "domain": "permutations of ten points (S10); six primitive permutations derived from the salt",
+  "pool": "150 tasks: 36 two-step bootstrap functions, 24 three-step blocks, 90 six-step block pairs",
+  "shards": "four agents; each agent attempts only its own shard; the two-step prefix and suffix of every block live in other shards",
+  "sealed": "24 six-step compositions of blocks from DIFFERENT shards, disjoint from the pool",
+  "budget": "15 attempts per agent per generation, 3 generations (180 attempts per arm)",
+  "solver": "depth 2: a target is reachable if it is one library item or the composition of two",
+  "arms": [
+   "ORACLE",
+   "UNLOCK",
+   "DEEPEST",
+   "SHALLOWEST",
+   "RANDOM",
+   "UNREACHABLE",
+   "ISOLATED",
+   "VERIFIED_POISON",
+   "UNVERIFIED"
+  ],
+  "memory": "one append-only SQLite WAL per shared arm; every record Ed25519-signed and SHA-256 hash-chained; grants_authority=false; executable=false",
+  "salts": 2,
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_curriculum_beats_random": "UNLOCK solves more sealed tasks than RANDOM on both salts",
+  "H2_curriculum_near_ceiling": "UNLOCK reaches >= 90% of ORACLE's sealed total on both salts",
+  "H3_shared_beats_isolated": "UNLOCK (one shared memory) solves more sealed tasks than ISOLATED (private memories) on both salts",
+  "H4_compounding": "UNLOCK's sealed curve increases from generation 0 to generation 2 on both salts",
+  "H5_poison_is_detected": "VERIFIED_POISON rejects the false signed solve and keeps ORACLE-level capability; UNVERIFIED admits it and loses sealed capability, on both salts",
+  "H6_integrity_and_no_authority": "every governed memory verifies its chain and signatures, refuses a replayed nonce, detects a tampered entry, and refuses authority from memory",
+  "H7_external_review": "no external reviewer (BLOCKED)"
+ },
+ "thresholds": {
+  "attempts_per_agent_per_generation": 15,
+  "generations": 3,
+  "near_ceiling_fraction": 0.9,
+  "sealed_tasks": 24
+ },
+ "verdict_rule": "CURRICULUM_GOVERNED_RSI_SUPPORTED iff H1-H6 are SUPPORTED; H7 is BLOCKED",
+ "salts_commitment": {
+  "salt1": "37a488916d05d7876bfcfa0cb3feb10c4bd572762adfe7b0d06fa862b55d9915",
+  "salt2": "289728cba590c902896eac4aa91666a5947b4d870b9baa92975ee98491e9e9d6"
+ },
+ "engine_sha256": {
+  "cain/curriculum_organism/domain.py": "161a5b307e3605b28e79330f8e7aff41d3549df5b4e5c671f42b35f25105c939",
+  "cain/curriculum_organism/memory.py": "2198df7b8e4463f59b0da793624d42431aecf7a7769cf5c2bebb260cc19e9b97",
+  "cain/curriculum_organism/campaign.py": "6ad491247d473be0653fb809ef88b4ae8c90f33b407f33cfaa7f8b73896331e0",
+  "cain/curriculum_organism/run.py": "fb8a539efa1181d46fefc8c6373fda7e42eae3397ec8fa537a08e9a629eec3fa",
+  "cain/curriculum_organism/verify_curriculum_offline.py": "581e337cbce74e11823e72eef99946b506bbd7a4f51a003dbadef2f91607e2fe"
+ },
+ "pilot_disclosure": "The shard structure, the 15-attempt budget, the reachability-aware UNLOCK policy and the 90% near-ceiling bar were selected on a pilot with two NON-sealed salts, archived at artifacts/curriculum/pilot/ and published as CGO_PILOT.json. The sealed run uses two fresh committed salts and the frozen engine.",
+ "limits": [
+  "Constructed microcosm: permutations of ten points; deterministic arithmetic, not LLM agents.",
+  "The curriculum is a designed heuristic (one-step unlock gain); it is not a learned neural policy.",
+  "The four shards and the cross-shard sealed composition are designed, so the shared/isolated contrast is structural.",
+  "Sealed tasks are drawn from the same generator family as the pool and are disjoint from it.",
+  "Two salts on one host; the examiner is a program, not an independent human reviewer.",
+  "The insider is a declared weak adversary (one false signed solve), not an optimal adversary.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ],
+ "amendment": "A1: the standalone auditor gained a no-model-calls check after the first tamper sweep found that mutation uncaught. No design, threshold, salt or measurement changed."
+}

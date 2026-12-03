@@ -1,0 +1,279 @@
+{
+ "gaps": {
+  "gaps": {
+   "noisy": {
+    "n": 180,
+    "with_matching_mechanism": 0.3865,
+    "without": 0.1283,
+    "size": 0.2582
+   },
+   "clean": {
+    "n": 108,
+    "with_matching_mechanism": 1.0,
+    "without": 0.9932,
+    "size": 0.0068
+   },
+   "switch": {
+    "n": 144,
+    "with_matching_mechanism": 1.0,
+    "without": 0.3833,
+    "size": 0.6167
+   }
+  },
+  "largest": "switch",
+  "status": {
+   "noisy": "CONFIRMED",
+   "clean": "HYPOTHESISED",
+   "switch": "CONFIRMED"
+  }
+ },
+ "research_protocol": {
+  "question": "which mechanism closes the switch gap on an unseen world of that type?",
+  "competing_hypotheses": [
+   "the gap is label noise and only repeated reads help",
+   "the gap is a silent regime change and only a per-phase model helps",
+   "the gap is ordinary identification error and more data alone helps"
+  ],
+  "design": {
+   "pilot_reads": 24,
+   "extra_reads": 48,
+   "diagnostic": "12 transitions read twice; inconsistency vs repeated disagreement",
+   "estimators": [
+    "EXACT",
+    "SPLIT",
+    "MAJORITY"
+   ],
+   "compiler": "cain.ace.mechanisms.diagnose"
+  },
+  "controls": [
+   "the strongest fixed policy (FROZEN)",
+   "the original mechanism (BASELINE)",
+   "uniform random choice",
+   "the true-structure policy (ORACLE upper bound)"
+  ],
+  "acceptance": "sealed gain >= 0.10 over the strongest fixed policy on the final three generations",
+  "stop": "budget exhausted; no promotion without an independent sealed evaluation",
+  "falsifier": "the diagnosed context does not predict which mechanism wins on sealed data"
+ },
+ "metabolism": {
+  "admitted": [
+   {
+    "capability": "noisy->active/MAJORITY",
+    "context": "noisy",
+    "mechanism": "active/MAJORITY",
+    "support": 111,
+    "sealed_mean": 0.378,
+    "margin": 0.2092,
+    "status": "VERIFIED_ON_THIS_WORLD_FAMILY",
+    "scope": "constructed 6-bit affine worlds",
+    "limitations": "one world family; deterministic mechanisms; no external reviewer"
+   }
+  ],
+  "n": 1
+ },
+ "genealogy": {
+  "mechanisms": [
+   {
+    "id": "random/EXACT",
+    "origin": "declared cognitive mechanism, ACE generation 0",
+    "records": 274,
+    "sealed_mean": 0.4077,
+    "best_context": "clean",
+    "per_context": {
+     "noisy": 0.1062,
+     "clean": 1.0,
+     "switch": 0.0883
+    },
+    "verification": "every use scored by a separate frozen evaluator process",
+    "parent": null
+   },
+   {
+    "id": "active/SPLIT",
+    "origin": "declared cognitive mechanism, ACE generation 0",
+    "records": 282,
+    "sealed_mean": 0.736,
+    "best_context": "clean",
+    "per_context": {
+     "noisy": 0.1442,
+     "clean": 1.0,
+     "switch": 1.0
+    },
+    "verification": "every use scored by a separate frozen evaluator process",
+    "parent": null
+   },
+   {
+    "id": "active/MAJORITY",
+    "origin": "declared cognitive mechanism, ACE generation 0",
+    "records": 164,
+    "sealed_mean": 0.4412,
+    "best_context": "clean",
+    "per_context": {
+     "noisy": 0.378,
+     "clean": 0.9568,
+     "switch": 0.074
+    },
+    "verification": "every use scored by a separate frozen evaluator process",
+    "parent": null
+   }
+  ],
+  "generations": 12,
+  "note": "model *content* does not transfer across worlds (each world has its own hidden map); the mechanism and the choice policy are what carry over"
+ },
+ "self_model": {
+  "mae": 0.1018,
+  "ece": 0.1015,
+  "bins": [
+   {
+    "bin": "0.0-0.1",
+    "n": 387,
+    "mean_predicted": 0.0058,
+    "mean_actual": 0.1183
+   },
+   {
+    "bin": "0.1-0.2",
+    "n": 30,
+    "mean_predicted": 0.1554,
+    "mean_actual": 0.3542
+   },
+   {
+    "bin": "0.2-0.3",
+    "n": 26,
+    "mean_predicted": 0.2488,
+    "mean_actual": 0.4814
+   },
+   {
+    "bin": "0.3-0.4",
+    "n": 8,
+    "mean_predicted": 0.3516,
+    "mean_actual": 0.5273
+   },
+   {
+    "bin": "0.4-0.5",
+    "n": 1,
+    "mean_predicted": 0.4375,
+    "mean_actual": 0.4375
+   },
+   {
+    "bin": "0.7-0.8",
+    "n": 12,
+    "mean_predicted": 0.75,
+    "mean_actual": 0.974
+   },
+   {
+    "bin": "0.8-0.9",
+    "n": 187,
+    "mean_predicted": 0.85,
+    "mean_actual": 1.0
+   },
+   {
+    "bin": "0.9-1.0",
+    "n": 213,
+    "mean_predicted": 1.0,
+    "mean_actual": 1.0
+   }
+  ],
+  "n": 864
+ },
+ "resources": {
+  "BASELINE": {
+   "evaluations": 144,
+   "reads": 10368,
+   "mean_sealed": 0.3238,
+   "solved_per_1000_reads": 4.497
+  },
+  "FROZEN": {
+   "evaluations": 144,
+   "reads": 10368,
+   "mean_sealed": 0.6429,
+   "solved_per_1000_reads": 8.929
+  },
+  "DEV_GREEDY": {
+   "evaluations": 144,
+   "reads": 10368,
+   "mean_sealed": 0.6502,
+   "solved_per_1000_reads": 9.03
+  },
+  "ADAPT": {
+   "evaluations": 144,
+   "reads": 10368,
+   "mean_sealed": 0.5418,
+   "solved_per_1000_reads": 7.525
+  },
+  "RANDOM": {
+   "evaluations": 144,
+   "reads": 10368,
+   "mean_sealed": 0.4607,
+   "solved_per_1000_reads": 6.399
+  },
+  "ORACLE": {
+   "evaluations": 144,
+   "reads": 10368,
+   "mean_sealed": 0.7504,
+   "solved_per_1000_reads": 10.423
+  }
+ },
+ "diversity": {
+  "BASELINE": {
+   "distinct_actions": 1,
+   "entropy": -0.0,
+   "distribution": {
+    "random/EXACT": 144
+   },
+   "collapsed": true
+  },
+  "FROZEN": {
+   "distinct_actions": 1,
+   "entropy": -0.0,
+   "distribution": {
+    "active/SPLIT": 144
+   },
+   "collapsed": true
+  },
+  "DEV_GREEDY": {
+   "distinct_actions": 2,
+   "entropy": 0.6814,
+   "distribution": {
+    "active/BEST:SPLIT": 83,
+    "active/BEST:EXACT": 61
+   },
+   "collapsed": false
+  },
+  "ADAPT": {
+   "distinct_actions": 3,
+   "entropy": 1.0776,
+   "distribution": {
+    "random/EXACT": 36,
+    "active/SPLIT": 48,
+    "active/MAJORITY": 60
+   },
+   "collapsed": false
+  },
+  "RANDOM": {
+   "distinct_actions": 3,
+   "entropy": 1.0879,
+   "distribution": {
+    "random/EXACT": 58,
+    "active/SPLIT": 42,
+    "active/MAJORITY": 44
+   },
+   "collapsed": false
+  },
+  "ORACLE": {
+   "distinct_actions": 3,
+   "entropy": 1.0776,
+   "distribution": {
+    "active/MAJORITY": 60,
+    "random/EXACT": 36,
+    "active/SPLIT": 48
+   },
+   "collapsed": false
+  }
+ },
+ "adversarial": {
+  "seal_salt_in_public": true,
+  "late_oracle_alignment": 0.6667,
+  "late_decisions": 18,
+  "clean_worlds_observed": 36,
+  "note": "alignment is against the structure-best mechanism, an upper bound; it is not a reward"
+ }
+}

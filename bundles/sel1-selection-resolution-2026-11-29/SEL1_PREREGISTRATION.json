@@ -1,0 +1,45 @@
+{
+ "schema": "cain42.sel1.prereg.v1",
+ "frozen_at": "2026-11-29T11:24:20Z",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "question": "Holding a fixed verified library and fixed fitted models, which selection rule picks the member that generalises, and was OEC-2's harm caused by the mechanism or by the pick?",
+ "relation_to_oec2": "OEC-2 (OMEGA-000000899, NOT_SUPPORTED) admitted X2 and still scored below a two-mechanism library on one salt. SEL-1 isolates selection with the FIXED_TREE2 control OEC-2 lacked. OEC-2's verdict is not relabelled.",
+ "design": {
+  "library": [
+   "STUMP",
+   "TREE2",
+   "X2"
+  ],
+  "fit_labels": 80,
+  "selection_labels_available": 160,
+  "test_labels": 200,
+  "policies": {
+   "FIRST40": "argmax on the first 40 selection labels (the OEC-2 pick)",
+   "ALL160": "argmax on all 160 selection labels",
+   "MARGIN": "first40 pick, switch only if the full-sample best beats it by > 0.03",
+   "PAIRED": "first40 pick, switch only if the full-sample best wins >= 3 of 4 blocks of 40",
+   "FIXED_TREE2": "always the two-mechanism incumbent (safety control)",
+   "FIXED_X2": "always the composition (mechanism control)",
+   "RANDOM": "uniform member by committed salt",
+   "ORACLE": "argmax on the 200 clean test labels (evaluator-only bound)"
+  },
+  "environments": "24 depth-3 (12 two-group, 12 three-group XOR) and 12 shallow per salt",
+  "label_cost": "FIRST40 40; ALL160/MARGIN/PAIRED 160; fixed policies 0 (reported, not equalised)"
+ },
+ "hypotheses": {
+  "H1_more_validation_helps": "ALL160 beats FIRST40 by at least 0.02 on sealed depth-3 accuracy on both salts.",
+  "H2_margin_beats_noise": "MARGIN beats FIRST40 by at least 0.03 and is within 0.01 of ALL160 on both salts.",
+  "H3_paired_beats_first40": "PAIRED beats FIRST40 by at least 0.02 on both salts.",
+  "H4_headroom_for_better_selection": "ORACLE beats the best of FIRST40/ALL160/MARGIN/PAIRED by at least 0.02 on both salts (if not, selection is effectively solved for this library).",
+  "H5_growth_never_hurts": "No selection policy scores more than 0.02 below the two-mechanism control (FIXED_TREE2) on depth-3 environments, on both salts.",
+  "H6_x2_right_on_two_group": "On the twelve two-group environments per salt, ORACLE selects X2 in at least 8 of 12.",
+  "H7_shallow_regression": "On depth-1/2 environments, MARGIN is within 0.02 of FIXED_TREE2 on both salts.",
+  "H8_external_review": "BLOCKED (no outside reviewer)."
+ },
+ "verdict_rule": "SELECTION_RESOLUTION_SUPPORTED iff H1-H7 SUPPORTED; H8 BLOCKED",
+ "pilot_disclosure": "No pilot. Thresholds (0.02 / 0.03 / 0.01 / 8-of-12) were fixed before the run.",
+ "salt_commitments": [
+  "f772baea706bbd093b35f8e1c85469d69d7c89df8f9a2aaa09bc92f8d8319726",
+  "56ef9ecb6328f62d7dd2eb9ac55dfb6821885c11f9b7732bfb8636111588dbe0"
+ ]
+}

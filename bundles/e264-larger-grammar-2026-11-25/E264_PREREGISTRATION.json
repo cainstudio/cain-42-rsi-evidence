@@ -1,0 +1,44 @@
+{
+ "schema": "cain42.e264.preregistration.v1",
+ "evolution": "E264",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T12:47:00Z",
+ "head_at_freeze": "6efb6842df5048714a8286aa0da800398679ce8d",
+ "question": "Does a full greedy DNF grammar generalise to sealed 3-literal-term, 3-term rules when development exposes only 2-literal, 2-term rules, while a restricted grammar cannot?",
+ "design": {
+  "env": "DNF, 6 binary features, 240 train/120 test",
+  "dev": 16,
+  "sealed": 24,
+  "dev_rules": "2 terms x 2 literals, positive",
+  "sealed_rules": "3 terms x 3 literals, one negated literal",
+  "full": "286 terms (2- and 3-literal), greedy up to 3 terms",
+  "restricted": "66 2-literal terms, greedy up to 2 terms",
+  "selection": "fit/val split; val chooses greedily",
+  "arms": "full, restricted, G0 table, random",
+  "checkpoint": "full term val table + chain; resume recompute",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_full_gt_restricted": "full beats restricted on sealed",
+  "H2_full_gt_table": "full beats G0 table",
+  "H3_exact": "full solves 24/24 sealed exactly",
+  "H4_checkpoint_resume": "checkpoint/resume verifies"
+ },
+ "verdict_rule": "LARGER_GRAMMAR_SUPPORTED iff H1-H4",
+ "external_review": {
+  "status": "NOT_OBTAINED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e264/world.py": "8b0d23725c42c9712424658ba2a247a4facd1da0c199e079ccce9b226720db06",
+  "cain/cain2027/e264/rules.py": "747eb05e81ed0faea4d512fa409a18abdbfc29e9e109b0171e5d4c083023216a",
+  "cain/cain2027/e264/run.py": "f0024817946a0a82d4856c9ff5ce2bcf7c60bb6bac3f9f3b05d01031336a3d6b",
+  "cain/cain2027/e264/prereg.py": "13b3b01913ed693b34463093f4ce8c3da1c951d2717dc830124e90f71518c45a"
+ },
+ "salt_commitment_sha256": "c9c81b220491e5f991eb976ab0c3a1b71637830ab0fdba6610e85de0d1cae400",
+ "limits": [
+  "constructed DNF; 16 dev + 24 sealed",
+  "held-out structure is inside the full grammar",
+  "external reviewer NOT OBTAINED",
+  "same team; no third-party audit"
+ ]
+}

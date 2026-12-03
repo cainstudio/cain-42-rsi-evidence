@@ -1,0 +1,13 @@
+{
+ "schema": "cain42.meta.deviations.v1",
+ "study": "META-1",
+ "deviations": [
+  {"id": "D0", "when": "design pass, before the sealed run and before the preregistration was written",
+   "what": "The first design branched the conditional generation on the Walsh sparsity flag. A development pass on throw-away salts showed the flag is FALSE on the parity-XOR-AND/OR families (the parity coefficient is ~0.5 there), so the conditional sent exactly the families that need composition to the atomic branch and lost 0.13 sealed accuracy. The conditional was replaced by an error-driven fallback (run the measured best single mechanism; if it does not clear the bar, compose and keep the higher dev). The NMAJ family was added so that the correct stage-2 mechanism differs from the hand-written constant; a per-lineage fixed-pipeline control was added; the random control was restricted to the atomic space.",
+   "effect_on_results": "none: no result from the discarded design is reported, and the sealed run uses fresh lineage salts generated after this change"},
+  {"id": "D1", "when": "before the sealed run, after the preregistration was fixed",
+   "what": "The verdict aggregator was extended so that H3 can be PARTIAL (2 of 3 lineages) instead of collapsing to NOT_SUPPORTED, and H12 was added for the final policy of the process-transfer arm while H11 (its step-2 gate) was kept unchanged and still reported.",
+   "effect_on_results": "no measurement changed; the aggregation is declared here and the per-lineage detail is published for both H3 and H11"}
+ ],
+ "note": "No hypothesis threshold was relaxed after the sealed run. The sealed run is the only run whose numbers are published."
+}

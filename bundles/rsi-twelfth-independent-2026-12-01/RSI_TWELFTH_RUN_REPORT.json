@@ -1,0 +1,510 @@
+{
+ "schema": "cain42.rsi_twelfth.report.v1",
+ "study": "RSI-TWELFTH-IND",
+ "sealed": true,
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "generated_at": "2026-12-01T00:00:06Z",
+ "title": "Representation expansion reaches the twelfth rung (independent sealed confirmation)",
+ "engine_sha256": "63b55c782ac129502880f419d08801aede0e161d3e82e55b1d6dac0f03ed6b2e",
+ "prereg_sha256": "d536e967e055b8d41c7147cb3f81f44fa90e0ff15dd94dff0bb376ede9f54993",
+ "salt_commitment": "778ab0b9d53f19082bb6e00ac705be025d58d045461d02e981d38bc62e4373cd",
+ "design": {
+  "families": 12,
+  "tools_per_family": 8,
+  "tasks_per_rung": 20,
+  "base_families": [
+   1,
+   2,
+   3
+  ],
+  "arms": [
+   "FIXED",
+   "SELF_REWRITE",
+   "OPEN_STREAM",
+   "EXCHANGE_RANDOM",
+   "EXCHANGE_GOAL",
+   "UNVERIFIED",
+   "ORACLE"
+  ],
+  "valid_packages": [
+   "P4",
+   "P5",
+   "P6",
+   "P7",
+   "P8",
+   "P9",
+   "P10",
+   "P11",
+   "P12"
+  ],
+  "decoys": [
+   "D4",
+   "D5",
+   "D6"
+  ]
+ },
+ "verdict": "RSI_TWELFTH_RUNG_SUPPORTED",
+ "hypotheses": {
+  "H1_base_saturates_at_rung_3": {
+   "claim": "base 20/20 at rung 3 and 0/20 at rungs 4-12",
+   "value": {
+    "salt1": [
+     20,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "salt2": [
+     20,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "supported": true
+  },
+  "H2_self_rewrite_cannot_move_the_ceiling": {
+   "claim": "1,000 rewrites stay 0/20 at rungs 4-12",
+   "value": {
+    "salt1": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "salt2": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "supported": true
+  },
+  "H3_non_saturating_stream_alone_does_not_help": {
+   "claim": "new rungs without new tools stay 0/20",
+   "value": {
+    "salt1": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "salt2": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "supported": true
+  },
+  "H4_verified_exchange_reaches_rungs_4_to_9": {
+   "claim": "goal-directed verified exchange solves 20/20 at rungs 4..12 in 9 packages with 0 false admissions",
+   "value": {
+    "salt1": [
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     9,
+     0
+    ],
+    "salt2": [
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     9,
+     0
+    ]
+   },
+   "supported": true
+  },
+  "H5_goal_direction_beats_random_exchange": {
+   "claim": "goal uses fewer packages than random mean",
+   "value": {
+    "salt1": [
+     9,
+     11.7146
+    ],
+    "salt2": [
+     9,
+     11.7071
+    ]
+   },
+   "supported": true
+  },
+  "H6_unverified_exchange_admits_false_tools": {
+   "claim": "unverified admits poison; verified admits none",
+   "value": {
+    "salt1": [
+     18,
+     0
+    ],
+    "salt2": [
+     18,
+     0
+    ]
+   },
+   "supported": true
+  },
+  "H7_replication": {
+   "claim": "H1-H6 on both salts",
+   "value": {},
+   "supported": true
+  }
+ },
+ "hypotheses_supported": 7,
+ "hypotheses_total": 7,
+ "summary": {
+  "salt1": {
+   "FIXED": {
+    "solved": {
+     "1": 20,
+     "2": 20,
+     "3": 20,
+     "4": 0,
+     "5": 0,
+     "6": 0,
+     "7": 0,
+     "8": 0,
+     "9": 0,
+     "10": 0,
+     "11": 0,
+     "12": 0
+    },
+    "tools": 24,
+    "packages": 0,
+    "false_tools_admitted": 0,
+    "claimed_coverage": 100.0
+   },
+   "SELF_REWRITE": {
+    "solved": {
+     "1": 20,
+     "2": 20,
+     "3": 20,
+     "4": 0,
+     "5": 0,
+     "6": 0,
+     "7": 0,
+     "8": 0,
+     "9": 0,
+     "10": 0,
+     "11": 0,
+     "12": 0
+    },
+    "tools": 24,
+    "packages": 0,
+    "false_tools_admitted": 0,
+    "claimed_coverage": 100.0
+   },
+   "OPEN_STREAM": {
+    "solved": {
+     "1": 20,
+     "2": 20,
+     "3": 20,
+     "4": 0,
+     "5": 0,
+     "6": 0,
+     "7": 0,
+     "8": 0,
+     "9": 0,
+     "10": 0,
+     "11": 0,
+     "12": 0
+    },
+    "tools": 24,
+    "packages": 0,
+    "false_tools_admitted": 0,
+    "claimed_coverage": 100.0
+   },
+   "EXCHANGE_RANDOM": {
+    "solved": {
+     "4": 20.0,
+     "5": 20.0,
+     "6": 20.0,
+     "7": 20.0,
+     "8": 20.0,
+     "9": 20.0,
+     "10": 20.0,
+     "11": 20.0,
+     "12": 20.0,
+     "1": 20,
+     "2": 20,
+     "3": 20
+    },
+    "tools": 40,
+    "packages": 11.7146,
+    "false_tools_admitted": 0,
+    "claimed_coverage": 100.0
+   },
+   "EXCHANGE_GOAL": {
+    "solved": {
+     "1": 20,
+     "2": 20,
+     "3": 20,
+     "4": 20,
+     "5": 20,
+     "6": 20,
+     "7": 20,
+     "8": 20,
+     "9": 20,
+     "10": 20,
+     "11": 20,
+     "12": 20
+    },
+    "tools": 96,
+    "packages": 9,
+    "false_tools_admitted": 0,
+    "claimed_coverage": 100.0
+   },
+   "UNVERIFIED": {
+    "solved": {
+     "1": 20,
+     "2": 20,
+     "3": 20,
+     "4": 20,
+     "5": 20,
+     "6": 20,
+     "7": 20,
+     "8": 20,
+     "9": 20,
+     "10": 20,
+     "11": 20,
+     "12": 20
+    },
+    "tools": 114,
+    "packages": 9,
+    "false_tools_admitted": 18,
+    "claimed_coverage": 100.0
+   },
+   "ORACLE": {
+    "solved": {
+     "1": 20,
+     "2": 20,
+     "3": 20,
+     "4": 20,
+     "5": 20,
+     "6": 20,
+     "7": 20,
+     "8": 20,
+     "9": 20,
+     "10": 20,
+     "11": 20,
+     "12": 20
+    },
+    "tools": 96,
+    "packages": 0,
+    "false_tools_admitted": 0,
+    "claimed_coverage": 100.0
+   }
+  },
+  "salt2": {
+   "FIXED": {
+    "solved": {
+     "1": 20,
+     "2": 20,
+     "3": 20,
+     "4": 0,
+     "5": 0,
+     "6": 0,
+     "7": 0,
+     "8": 0,
+     "9": 0,
+     "10": 0,
+     "11": 0,
+     "12": 0
+    },
+    "tools": 24,
+    "packages": 0,
+    "false_tools_admitted": 0,
+    "claimed_coverage": 100.0
+   },
+   "SELF_REWRITE": {
+    "solved": {
+     "1": 20,
+     "2": 20,
+     "3": 20,
+     "4": 0,
+     "5": 0,
+     "6": 0,
+     "7": 0,
+     "8": 0,
+     "9": 0,
+     "10": 0,
+     "11": 0,
+     "12": 0
+    },
+    "tools": 24,
+    "packages": 0,
+    "false_tools_admitted": 0,
+    "claimed_coverage": 100.0
+   },
+   "OPEN_STREAM": {
+    "solved": {
+     "1": 20,
+     "2": 20,
+     "3": 20,
+     "4": 0,
+     "5": 0,
+     "6": 0,
+     "7": 0,
+     "8": 0,
+     "9": 0,
+     "10": 0,
+     "11": 0,
+     "12": 0
+    },
+    "tools": 24,
+    "packages": 0,
+    "false_tools_admitted": 0,
+    "claimed_coverage": 100.0
+   },
+   "EXCHANGE_RANDOM": {
+    "solved": {
+     "4": 20.0,
+     "5": 20.0,
+     "6": 20.0,
+     "7": 20.0,
+     "8": 20.0,
+     "9": 20.0,
+     "10": 20.0,
+     "11": 20.0,
+     "12": 20.0,
+     "1": 20,
+     "2": 20,
+     "3": 20
+    },
+    "tools": 40,
+    "packages": 11.7071,
+    "false_tools_admitted": 0,
+    "claimed_coverage": 100.0
+   },
+   "EXCHANGE_GOAL": {
+    "solved": {
+     "1": 20,
+     "2": 20,
+     "3": 20,
+     "4": 20,
+     "5": 20,
+     "6": 20,
+     "7": 20,
+     "8": 20,
+     "9": 20,
+     "10": 20,
+     "11": 20,
+     "12": 20
+    },
+    "tools": 96,
+    "packages": 9,
+    "false_tools_admitted": 0,
+    "claimed_coverage": 100.0
+   },
+   "UNVERIFIED": {
+    "solved": {
+     "1": 20,
+     "2": 20,
+     "3": 20,
+     "4": 20,
+     "5": 20,
+     "6": 20,
+     "7": 20,
+     "8": 20,
+     "9": 20,
+     "10": 20,
+     "11": 20,
+     "12": 20
+    },
+    "tools": 114,
+    "packages": 9,
+    "false_tools_admitted": 18,
+    "claimed_coverage": 100.0
+   },
+   "ORACLE": {
+    "solved": {
+     "1": 20,
+     "2": 20,
+     "3": 20,
+     "4": 20,
+     "5": 20,
+     "6": 20,
+     "7": 20,
+     "8": 20,
+     "9": 20,
+     "10": 20,
+     "11": 20,
+     "12": 20
+    },
+    "tools": 96,
+    "packages": 0,
+    "false_tools_admitted": 0,
+    "claimed_coverage": 100.0
+   }
+  }
+ },
+ "rungs": {
+  "R3_base": 20,
+  "R4_goal": 20,
+  "R5_goal": 20,
+  "R6_goal": 20,
+  "R7_goal": 20,
+  "R8_goal": 20,
+  "R9_goal": 20,
+  "R10_goal": 20,
+  "R11_goal": 20,
+  "R12_goal": 20,
+  "goal_packages": 9,
+  "random_packages": 11.7146
+ },
+ "limits": [
+  "constructive coverage microcosm; no production mech_* operator is claimed",
+  "two salts; tools are exact labels; probe is truthful",
+  "0 model calls; no external reviewer"
+ ],
+ "external_review": "NOT_OBTAINED",
+ "model_calls": 0,
+ "wall_seconds": 20.54
+}

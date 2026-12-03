@@ -1,0 +1,133 @@
+{
+ "analysis": "exact counts; no model calls; paired by salt and generation; AUC is the primary compounding statistic; the sealed set is evaluated once per arm/agent after the run",
+ "at": "2026-11-27T12:34:02Z",
+ "design": {
+  "agent_starts": [
+   {
+    "arm": "single",
+    "audit_rows": 20,
+    "budget": 60,
+    "policy": "random",
+    "seed_n": 12
+   },
+   {
+    "arm": "majority",
+    "audit_rows": 20,
+    "budget": 100,
+    "policy": "random",
+    "seed_n": 20
+   },
+   {
+    "arm": "agree2",
+    "audit_rows": 40,
+    "budget": 60,
+    "policy": "active",
+    "seed_n": 28
+   },
+   {
+    "arm": "majority",
+    "audit_rows": 40,
+    "budget": 100,
+    "policy": "active",
+    "seed_n": 28
+   }
+  ],
+  "agents": 4,
+  "arms": [
+   "shared",
+   "isolated",
+   "partitioned"
+  ],
+  "compute_rule": "exactly 2 development evaluations per agent per generation in shared and isolated",
+  "dev_worlds": [
+   "one_random",
+   "one_targeted",
+   "two_colluding",
+   "honest",
+   "one_random"
+  ],
+  "evals_per_agent_per_gen": 2,
+  "generations": 6,
+  "memory": "tenant-scoped, Ed25519-signed, hash-chained SQLite; BEGIN IMMEDIATE append",
+  "partition_generation": 3,
+  "partition_rule": "in the partitioned arm the store is unavailable for generation 3 (reads and writes refused), then available again; the agent keeps its own in-process best",
+  "promotion_rule": "an agent must re-run a strategy on development worlds; a memory row is never a result",
+  "salts": [
+   "primary",
+   "replication"
+  ],
+  "sealed_rule": "sealed worlds are never given to the agents; only final best strategies are evaluated",
+  "sealed_worlds": [
+   "one_random",
+   "one_random",
+   "one_random",
+   "one_random",
+   "one_random",
+   "one_random",
+   "honest",
+   "honest"
+  ],
+  "strategy_space": {
+   "arm": [
+    "single",
+    "majority",
+    "agree2"
+   ],
+   "audit_rows": [
+    20,
+    40
+   ],
+   "budget": [
+    60,
+    100
+   ],
+   "policy": [
+    "active",
+    "random"
+   ],
+   "seed_n": [
+    12,
+    20,
+    28
+   ]
+  }
+ },
+ "engine_sha256": {
+  "cain/cain2027/e281/covers.py": "d1806b16b7a3227fde9c45d84e848a695d875e15469499c3b94adf28d35e6820",
+  "cain/cain2027/e281/learner.py": "a881e8e845fc752f4f0229bfdaad5bcee43fc24d40eed013764213cf347ba772",
+  "cain/cain2027/e281/oracles.py": "7530f30c311ef70b1d1d1f75ee9fa3e842667b862e73d568d3616bd08b3ec1fb",
+  "cain/cain2027/e281/world.py": "028247f4df19a05e5e54feb6ebe99e27f8955a0180e6203c9704a0f14aa2b706",
+  "cain/shared_memory_rsi/agent.py": "e2333b3e327e594638bfccd623a8fd60391fe45444b829098e253f229f6a8381",
+  "cain/shared_memory_rsi/analysis.py": "c092b984a94625798f80c20821d6761a7c9a96c3fa21a27a34a1df8f86519d84",
+  "cain/shared_memory_rsi/memory.py": "253a516b9eff0bf4d300a51cb74e0e535ea95c041612faca09975718efc992cc",
+  "cain/shared_memory_rsi/run.py": "7f237fd4728b3dcffd961fd8c84e8e9988c13570f90638f3e9564a205be443af",
+  "cain/shared_memory_rsi/strategies.py": "544ac0d341c8a15fcf89235fee6153a7b278e14a85cbfb9781f911836cfb286e"
+ },
+ "hypotheses": {
+  "H1": "shared development AUC (sum of best-after-generation) exceeds isolated on both salts",
+  "H2": "shared sealed mean accepted is non-inferior to isolated on both salts with zero false accepts",
+  "H3": "shared reaches its final development best no later than isolated at equal compute on both salts",
+  "H4": "the partitioned arm ends at the uninterrupted shared development best and within 1 sealed world, with an intact chain and exactly its 40 written rows",
+  "H5": "memory integrity, isolation, forgery/replay/tamper refusal and no-authority hold; a signed false claim is promoted by a trusting control but refuted by the governed re-run",
+  "H6": "H1-H5 all hold on the replication salt",
+  "H7": "external review (not obtained)"
+ },
+ "limits": [
+  "Constructed exact-DNF worlds; four deterministic agents; a small designed 72-configuration space.",
+  "Agents are real OS processes but not language models; no model was called and no weights changed.",
+  "Compute is matched in evaluations, not wall-clock: shared reads a SQLite file, isolated reads local files.",
+  "Shared memory is one SQLite database on one host; tenant isolation is a query boundary.",
+  "Signatures establish authorship, not truth; the memory cannot detect a coherent false claim.",
+  "The partition is simulated by refusing reads and writes for one generation, not by a network fault.",
+  "No external reviewer, no third-party audit, no AGI or general-RSI claim."
+ ],
+ "question": "Does one governed shared memory make bounded research compound faster than isolation at equal compute, without losing sealed correctness, and does the gain survive a mid-run partition?",
+ "salt_commitments_sha256": {
+  "primary": "b0702b80219ae4565c35f875a4159628dccbbd054809f5583910a689b63855ee",
+  "replication": "b4033982308c31c1ccd1fb2793b1c591b945cf401138b6b2e1ac53d8114c6cd1"
+ },
+ "schema": "cain42.smr.preregistration.v1",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "study": "Shared Memory RSI",
+ "title": "One governed shared memory for compounding bounded RSI-style research, and its partition recovery"
+}

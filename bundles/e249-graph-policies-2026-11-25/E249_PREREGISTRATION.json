@@ -1,0 +1,50 @@
+{
+ "schema": "cain42.e249.preregistration.v1",
+ "evolution": "E249",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T04:13:21Z",
+ "head_at_freeze": "bd9452c3137e9ee217d4feda4124a06021c81697",
+ "question": "Can sonnet-written code policies improve across five generations against the best of all prior candidates on a third action grammar (graph edge queries), with compute-matched controls and sealed worlds?",
+ "design": {
+  "env": "5-node graph, 10 undirected edges; choose 3 edges; decision table predicts a hidden property (triangle/connected/isolated); score accuracy",
+  "lineages": 2,
+  "generations": 5,
+  "candidates_per_generation": 48,
+  "model_policies": 32,
+  "variants": 16,
+  "dev_worlds": 9,
+  "sealed_worlds_per_lineage": 16,
+  "sealed_total": 96,
+  "successor_rule": "promote only if generation best beats the best of ALL prior candidates on dev at equal 48-candidate compute",
+  "controls": "G0 max-score, compute-matched best of 48 variants, random",
+  "model": "claude-sonnet-5-5",
+  "hard_budget_usd": 5.79
+ },
+ "hypotheses": {
+  "H1_gt_best_prior": "final beats G0 on sealed",
+  "H2_gt_compute_matched": "final beats compute-matched 48",
+  "H3_gt_random": "final beats random",
+  "H4_code_validity": "at least 90% of model policies valid",
+  "H5_promotion_rule": "every promotion beat the best prior"
+ },
+ "verdict_rule": "GRAPH_RSI_SUPPORTED iff H1-H4 supported",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "reason": "no external reviewer engaged"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e249/genv.py": "ecdb9328afda0b5069479d0ac4ea9d9fa66b59ac3c4a8f5db38ae1ce4b0fcc49",
+  "cain/cain2027/e249/policies.py": "b371053ca8d3d8ae12d910e1c086d4f2418b780d68b6bc033c425fc72d2c6f3d",
+  "cain/cain2027/e249/model.py": "9c42c53b97b70b7ac2cdf83bd2e9e4ee9c2aaf2dd0521c32db646b8c68e68166",
+  "cain/cain2027/e249/run.py": "0b3994602ac73e3cb5887d0fa829dec591ea53c10c13d46a226a6e592f812313",
+  "cain/cain2027/e249/prereg.py": "4fe5b5565defee421090130c28d7eefe264c88e055c5fc6aaf5b216f0f97131a"
+ },
+ "salt_commitment_sha256": "17d288f1405d530375cde5f803a1b9a7dc247531aa99d2de0a6a09d7389581b2",
+ "limits": [
+  "constructed graph property task; 9 dev + 16 sealed worlds per lineage",
+  "one model, six lineages, 240 model calls if completed",
+  "code withheld; SHA-256 and per-world results published",
+  "external reviewer NOT OBTAINED",
+  "same team; no third-party audit"
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "schema": "cain42.e436n.preregistration.v1",
+ "evolution": "E436-N",
+ "title": "RSI under a Byzantine memory: does the improvement survive the carrier?",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_at": "2026-11-27T18:43:37Z",
+ "design": {
+  "generations": 4,
+  "classes": 24,
+  "entries_per_generation": 6,
+  "tasks_per_class": 3,
+  "salts": 2,
+  "arms": [
+   "honest",
+   "byz_trust",
+   "byz_union_hash",
+   "byz_worst",
+   "no_memory"
+  ],
+  "episodes": 2880,
+  "carrier": "one governed memory; 3 index replicas + 3 signed store replicas",
+  "attack": "a liar omits the entries of even classes (index) and forges their payloads (store)",
+  "capability": "fraction of 24 classes whose entry can be retrieved and verified at each generation"
+ },
+ "hypotheses": {
+  "H1_honest_compounds": {
+   "claim": "honest G3-G0 >= 0.50"
+  },
+  "H2_trust_loses": {
+   "claim": "byz_trust G3 at least 0.30 below honest G3"
+  },
+  "H3_union_hash_preserves": {
+   "claim": "byz_union_hash G3 within 0.05 of honest"
+  },
+  "H4_worst_preserves": {
+   "claim": "byz_worst (two liars per axis) G3 within 0.10 of honest"
+  },
+  "H5_no_memory": {
+   "claim": "no_memory G3 <= 0.05"
+  },
+  "H6_replication": {
+   "claim": "H1-H5 hold on the replication salt"
+  },
+  "H7_external_review": {
+   "claim": "independent review",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "salt_commitment_sha256": "df2e830c412aaceadd36f773cd31597f5eacd51e8ccdbb4052feb1b8db836e8d",
+ "notes": [
+  "0 model calls",
+  "deterministic retrieval microcosm",
+  "no new CAIN moat",
+  "engine source withheld"
+ ]
+}

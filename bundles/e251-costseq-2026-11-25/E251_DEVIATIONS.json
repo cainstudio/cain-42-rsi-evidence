@@ -1,0 +1,19 @@
+{
+ "schema": "cain42.e251.deviations.v1",
+ "deviations": [
+  {
+   "id": "D1",
+   "what": "checkpoint/resume test failed on the first run",
+   "why": "the random DSL policy seeded from Python hash(), which is process-randomized; a resumed process could not reconstruct the same candidates",
+   "fix": "seed from zlib.crc32 of the step/chosen tuple; re-frozen as v2 with the same salt and hypotheses",
+   "effect": "the first run is preserved as negative evidence; the fixed run is the published result"
+  },
+  {
+   "id": "D2",
+   "what": "second checkpoint/resume failure after the D1 fix",
+   "why": "checkpoint stored candidates in unsorted order while scores were sorted, so resume aligned the wrong program to a score",
+   "fix": "store candidates in the same sorted order as scores; re-frozen v3",
+   "effect": "first two runs preserved; published run is v3"
+  }
+ ]
+}

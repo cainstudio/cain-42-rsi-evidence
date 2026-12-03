@@ -1,0 +1,97 @@
+{
+ "schema": "cain42.e268.preregistration.v1",
+ "evolution": "E268",
+ "written_at": "2026-11-25T13:28:12Z",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "identity": "CAIN-42 is an AGI–RSI research organism.",
+ "head_at_freeze": "a7fdca11affa23df6761f85047099db403f09be9",
+ "title": "Complete SAT/ILP exact cover versus the consistency-first heuristic on a fixed DNF generator",
+ "question": "E265-X recovered the exact 3/4-literal DNF rule in 47/48 and 48/48 worlds on one salt and 47/48 and 42/48 on a second. Is the residual failure caused by incomplete heuristic search, or is it intrinsic to the identification target (a true term covers no positive, or no consistent 4-term cover exists)? Replace only the search with a complete Z3 solver.",
+ "salt_commitment_sha256": {
+  "primary": "6f7f5cea45624fe482416740008531f751988d4f9119020ec215717f8e6b4ff9",
+  "replication": "a537430a3ab6c24ce66fef924978a48932e17205f0cee00023f8e3070abb9f23"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e268/solver.py": "06dd34f32f4010ca1dff51777af417c2ee3c95f274c27ec7ae566ac2776405db",
+  "cain/cain2027/e268/run.py": "0e331f29a13284a6088cc12f64cbaa3a96a1b60bf9a32addcface756da810d7e",
+  "cain/cain2027/e268/prereg.py": "ac98fc77af1a9d7a9100bf4ffd78e5cea90d5a005ee4fb35498a43b80188081e",
+  "cain/cain2027/e265x/world.py": "80b89e6347debc85d3a536a892840e297b061d9518f52c1855e585da5b0cee2b",
+  "cain/cain2027/e265x/rules.py": "1fbab1a9ea60226bdd206c71fe03d82342b87db48f10f3b34f43e48fd5930cd6",
+  "cain/cain2027/e265x/run.py": "e6c349818a89dd960da4abe51c8add5009e9b87ca8b4b049c8d239b944d3693f"
+ },
+ "design": {
+  "generator": "cain/cain2027/e265x/world.py (fixed exact-length generator; imported read-only)",
+  "dev": {
+   "worlds": 8,
+   "features": 8,
+   "terms": 2,
+   "term_len": 2,
+   "train": 80,
+   "test": 120,
+   "negate": false
+  },
+  "sealed_primary": {
+   "worlds": 48,
+   "features": 12,
+   "terms": 4,
+   "term_len": 3,
+   "train": 160,
+   "test": 200,
+   "negate": true
+  },
+  "sealed_secondary": {
+   "worlds": 48,
+   "features": 12,
+   "terms": 4,
+   "term_len": 4,
+   "train": 160,
+   "test": 200,
+   "negate": true
+  },
+  "replication_primary": {
+   "worlds": 24,
+   "features": 12,
+   "terms": 4,
+   "term_len": 3,
+   "train": 160,
+   "test": 200,
+   "negate": true
+  }
+ },
+ "arms": [
+  "z3_exact",
+  "exact_cover",
+  "consistent_greedy",
+  "accuracy_greedy",
+  "table",
+  "random"
+ ],
+ "hypotheses": {
+  "H1_primary_exact": "Z3 exact-rule recovery >= 44/48 primary.",
+  "H2_beats_accuracy_greedy": "Z3 exact > accuracy_greedy exact (one-sided McNemar p<0.05; mean accuracy difference CI95 low>0).",
+  "H3_secondary_exact": "Z3 exact-rule recovery >= 40/48 secondary (4-literal terms).",
+  "H4_replication": "Z3 exact-rule recovery >= 22/24 on the fresh-salt primary replication.",
+  "H5_search_bottleneck": "Z3 closes the gap over E265-X exact_cover: >=3 more exact worlds and one-sided McNemar p<0.05; otherwise the residual is identification-limited.",
+  "H6_checkpoint_resume": "Checkpoint chain verifies and resume reproduces the completed rows.",
+  "H7_external_review": "External reviewer obtained and accepted."
+ },
+ "decision_rule": {
+  "COMPLETE_SOLVER_CLOSES_GAP": "H1 and H3 and H4 and H5 all SUPPORTED.",
+  "SEARCH_IS_NOT_THE_BOTTLENECK": "H1 and H3 and H4 SUPPORTED and H5 NOT_SUPPORTED (Z3 does not beat the heuristic).",
+  "NOT_SUPPORTED": "Any of H1/H3/H4 fails."
+ },
+ "controls": [
+  "same fixed generator",
+  "same consistency filter",
+  "same rank split",
+  "same 160 train / 200 test",
+  "table and random controls"
+ ],
+ "limits": [
+  "constructed noise-free DNF; hidden rule is inside the candidate grammar",
+  "same team wrote generator, arms and verifier",
+  "no external reviewer; self-generated evidence key",
+  "E265-X is another session's sealed result; imported read-only and pinned by SHA-256",
+  "a complete solver can only recover a cover that exists in the consistency-filtered grammar"
+ ]
+}

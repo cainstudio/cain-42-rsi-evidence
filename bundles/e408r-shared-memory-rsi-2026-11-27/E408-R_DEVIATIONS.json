@@ -1,0 +1,12 @@
+{
+ "schema": "cain42.e408r.deviations.v1",
+ "evolution": "E408-R",
+ "deviations": [
+  {
+   "id": "D1",
+   "when": "post-v1-harness-fix",
+   "text": "In v1, multiprocessing.Pool(4).map() scheduled two specialist tasks sequentially on the same OS pool worker in 1 of 24 primary worlds (min_distinct_pids_per_world=3), failing H5's >=4 distinct OS PIDs/world check even though all 16/16 crypto/firewall probes and H1-H4 passed. Fixed in v2 by assigning each of the 5 agents (alpha, beta, gamma, delta, mallory) its own dedicated persistent OS process (_AgentFleet). Zero changes to domain, memory, worker search, hypotheses, thresholds, or blind salts. v1 run report and preregistration freeze are preserved verbatim in the signed bundle."
+  }
+ ],
+ "note": "D1 is a process-scheduling harness fix; v1 report and freeze preserved; no design or threshold change"
+}

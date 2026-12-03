@@ -1,0 +1,39 @@
+{
+  "schema": "cain42.mfo.rsi_preregistration.v1",
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+  "frozen_parent_theta": {
+    "scaler": "none",
+    "feature_mode": "all",
+    "model_family": "logreg",
+    "reg_level": 1.0,
+    "class_weight": "none",
+    "complexity_cap": 1
+  },
+  "frozen_parent_hash": "adb38d655bc3c2f1",
+  "budget_per_arm_evals": 16,
+  "control_2x_budget_evals": 32,
+  "arms": [
+    "FROZEN_PREDECESSOR",
+    "PREDECESSOR_2X_COMPUTE",
+    "RANDOM_SEARCH",
+    "EVALUATE_AND_SELECT",
+    "CAUSAL_DIAGNOSIS",
+    "QD_EVOLUTIONARY",
+    "EXPLORE_THEN_INTEGRATE",
+    "MEMORY_ENHANCED",
+    "SPECIALIST_COLLECTIVE",
+    "INTEGRATED_ORGANISM"
+  ],
+  "hypotheses": {
+    "H_L1_first_order": "INTEGRATED_ORGANISM improves held-out score over FROZEN_PREDECESSOR by >= +0.04 on both primary and replication salts.",
+    "H_L2_procedure": "INTEGRATED_ORGANISM outperforms RANDOM_SEARCH and EVALUATE_AND_SELECT at equal budget (16 evals) on both salts.",
+    "H_L3_second_order": "Meta-optimized procedure phi* outperforms initial meta-procedure phi0 AND matches/exceeds PREDECESSOR_2X_COMPUTE under equal total meta-budget on fresh held-out campaigns.",
+    "H_L4_multi_gen_transfer": "Multi-generation evolution (G0->G3) retains gains without unrecovered regression, transfers positively to unseen domains (Digits 5-9 & Traefik HTTP), and replicates on fresh salt."
+  },
+  "salt_commitments": {
+    "primary": "d4270e6e90e020b20435a455d1166b0cee8866a030bb963e0162b437978bbcca",
+    "replication": "48d1fca6c83fb8f4324b3f2720d6af53b757cbef0b5322c7682efca4888cf1a5"
+  },
+  "stopping_and_rollback_rule": "Roll back any generation whose dev gain <= +0.002 or whose held-out score regresses below frozen parent; report plateau honestly.",
+  "preregistration_hash": "aef1282398e2ac505f3f2f9260e345e53e1284061281415cfb07af567f6b48e1"
+}

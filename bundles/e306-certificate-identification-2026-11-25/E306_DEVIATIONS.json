@@ -1,0 +1,34 @@
+{
+ "schema": "cain42.e306.deviations.v1",
+ "evolution": "E306",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "deviations": [
+  {
+   "id": "D0",
+   "when": "2026-11-25",
+   "stage": "namespace",
+   "what": "The E306 identifier was briefly claimed by a concurrent verification-budgeted anchoring study (commit a1305cb25, frozen 18:27:07Z). That session moved its study to E307 at 18:30:38Z and recorded that the E306 identifier belongs to this certificate-carrying identification study.",
+   "effect": "This study froze E306 at 18:42:50Z, after the handoff. The pre-rename files covers.py, enumerate.py and identify.py left in cain/cain2027/e306 belonged to the E307 study and were removed from this namespace; this study imports none of them. No sealed run, salt, hypothesis or result was affected.",
+   "design_unchanged": true,
+   "salt_commitments_unchanged": true,
+   "results_retained_from_the_crashed_launch": false
+  },
+  {
+   "id": "D1",
+   "when": "2026-11-25",
+   "stage": "first sealed launch",
+   "what": "The run crashed in the summary step with KeyError: false_accept after generating and evaluating the primary set. No run report was written and no hypothesis or verdict was computed.",
+   "cause": "the per-run record carried false_accept only inside each arm sub-record, while summarise() reads it at the top level",
+   "fix": "added the already-computed boolean r['false_accept'] to the per-run record; no calculation, threshold, adversary, grammar, panel, world count or salt changed",
+   "prior_engine_sha256": {
+    "cain/cain2027/e306/run.py": "fc07632347f223855e358f521cc40666e6454d5a564403dee8f1395249cc41fb"
+   },
+   "post_engine_sha256": {
+    "cain/cain2027/e306/run.py": "768c71561f4276517f58e4eb2c27f3ed463207c587918ec10896b0c87e573929"
+   },
+   "design_unchanged": true,
+   "salt_commitments_unchanged": true,
+   "results_retained_from_the_crashed_launch": false
+  }
+ ]
+}

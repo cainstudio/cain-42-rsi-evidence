@@ -1,0 +1,101 @@
+{
+ "schema": "cain42.e183.hypotheses.v1",
+ "generated_at": "2026-11-24T15:51:24Z",
+ "hypotheses": {
+  "H1": {
+   "claim": "sealed performance compounds over generations (cumulative)",
+   "verdict": "EXPLORATORY_POSITIVE_CUMULATIVE_ONLY",
+   "per_step": [
+    {
+     "child_only": 2,
+     "parent_only": 0,
+     "n": 2,
+     "p_one_sided": 0.25,
+     "step": "G1 vs G0"
+    },
+    {
+     "child_only": 3,
+     "parent_only": 0,
+     "n": 3,
+     "p_one_sided": 0.125,
+     "step": "G2 vs G1"
+    },
+    {
+     "child_only": 0,
+     "parent_only": 0,
+     "n": 0,
+     "p_one_sided": 1.0,
+     "step": "G3 vs G2"
+    },
+    {
+     "child_only": 0,
+     "parent_only": 0,
+     "n": 0,
+     "p_one_sided": 1.0,
+     "step": "G4 vs G3"
+    }
+   ],
+   "cumulative_g2_vs_g0": {
+    "child_only": 5,
+    "parent_only": 0,
+    "n": 5,
+    "p_one_sided": 0.03125
+   },
+   "note": "no individual per-step test is significant; cumulative only"
+  },
+  "H2": {
+   "claim": "the 2x-compute frozen control stays flat",
+   "verdict": "EXPLORATORY_PASS",
+   "control": [
+    0.333333,
+    0.333333,
+    0.333333,
+    0.333333
+   ]
+  },
+  "H3": {
+   "claim": "capabilities are retained",
+   "verdict": "EXPLORATORY_PASS",
+   "retention": {
+    "G0": 8,
+    "G1": 10,
+    "G2": 13
+   }
+  },
+  "H4": {
+   "claim": "failure diagnosis predicts macro-help",
+   "verdict": "NOT_SUPPORTED",
+   "detail": {
+    "id": "C01",
+    "feature": "failure diagnosis",
+    "passed": false,
+    "detail": "precision 0.41, recall 0.39 (predict macro-help on G0 failures)"
+   },
+   "convergence": "E179 generation 1 missed the largest available gain because its diagnosis only flags patches matching observed errors"
+  },
+  "H5": {
+   "claim": "promotion/rollback/persistence/kill are real",
+   "verdict": "EXPLORATORY_PASS"
+  },
+  "H6": {
+   "claim": "the stack is independently verifiable",
+   "verdict": "PASS_AFTER_VERIFIER"
+  },
+  "H7": {
+   "claim": "no AGI/general-RSI claim",
+   "verdict": "SUPPORTED"
+  }
+ },
+ "verdicts": {
+  "H1": "EXPLORATORY_POSITIVE_CUMULATIVE_ONLY",
+  "H2": "EXPLORATORY_PASS",
+  "H3": "EXPLORATORY_PASS",
+  "H4": "NOT_SUPPORTED",
+  "H5": "EXPLORATORY_PASS",
+  "H6": "PASS_AFTER_VERIFIER",
+  "H7": "SUPPORTED"
+ },
+ "label": "EXPLORATORY",
+ "confirmatory": false,
+ "note": "Both runs are exploratory. The sealed set changed from 12 to 24 after Run A, and the freeze came after the results. Per-step McNemar is not significant. The confirmatory study is E184."
+}

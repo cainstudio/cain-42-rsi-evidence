@@ -1,0 +1,137 @@
+{
+ "schema": "cain42.iop.registry.v1",
+ "tenant": "cain42-iop",
+ "entries": [
+  {
+   "id": "C1",
+   "seq": 1,
+   "kind": "base-learner",
+   "mechanism": {
+    "class": "PARITY3"
+   },
+   "parents": [],
+   "origin": {
+    "gen": 0,
+    "family": "PAR3",
+    "salt": "816e9bbcb14949be7df22dca22e20555",
+    "data_sha": "91ae4477dfa00f199e7672f72ecff0c02d8aa08c7ac56693f5e051720cd0c54f"
+   },
+   "verification": {
+    "protocol": "held-out dev selection; sealed test",
+    "dev_mean": 0.9975,
+    "sealed_mean": 1.0,
+    "n_worlds": 10,
+    "evidence": "rows"
+   },
+   "failure_conditions": [
+    "outside the PARITY3 hypothesis class",
+    "dev accuracy below 0.95"
+   ],
+   "created_gen": 0,
+   "created_at": "2026-11-29T13:43:12Z",
+   "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+   "entry_hash": "889e73317f5a1c6f7cfa2f76b42acc1ac72f6ae2236eded85e71f746c15a0f36"
+  },
+  {
+   "id": "C2",
+   "seq": 2,
+   "kind": "base-learner",
+   "mechanism": {
+    "class": "TREE2"
+   },
+   "parents": [],
+   "origin": {
+    "gen": 0,
+    "family": "TREE2",
+    "salt": "816e9bbcb14949be7df22dca22e20555",
+    "data_sha": "cb8d44133c780e6858b67944c633907c65f9bd51ff89456ad0cfef21070efac6"
+   },
+   "verification": {
+    "protocol": "held-out dev selection; sealed test",
+    "dev_mean": 0.9875,
+    "sealed_mean": 1.0,
+    "n_worlds": 10,
+    "evidence": "rows"
+   },
+   "failure_conditions": [
+    "outside the TREE2 hypothesis class",
+    "dev accuracy below 0.95"
+   ],
+   "created_gen": 0,
+   "created_at": "2026-11-29T13:43:12Z",
+   "prev_hash": "889e73317f5a1c6f7cfa2f76b42acc1ac72f6ae2236eded85e71f746c15a0f36",
+   "entry_hash": "cef31614f022bc68e18337f9653e9edaca9b7a3918b654ffd341ca19166fde7a"
+  },
+  {
+   "id": "C3",
+   "seq": 3,
+   "kind": "composition",
+   "mechanism": {
+    "class": "ROUTER",
+    "members": [
+     "PARITY3",
+     "TREE2"
+    ],
+    "probe": 20
+   },
+   "parents": [
+    "C1",
+    "C2"
+   ],
+   "origin": {
+    "gen": 2,
+    "family": "MIX",
+    "salt": "816e9bbcb14949be7df22dca22e20555"
+   },
+   "verification": {
+    "protocol": "20-label probe over inherited members; sealed test",
+    "router_mean": 1.0,
+    "best_fixed": 0.749375,
+    "cold_scan": 1.0,
+    "n_worlds": 16
+   },
+   "failure_conditions": [
+    "members share one blind spot",
+    "probe smaller than 20 labels"
+   ],
+   "created_gen": 2,
+   "created_at": "2026-11-29T13:43:19Z",
+   "prev_hash": "cef31614f022bc68e18337f9653e9edaca9b7a3918b654ffd341ca19166fde7a",
+   "entry_hash": "f262ae50a2c1e8d3fa2c9bfb525e3dfb40900b266c873a94c7fa50b625a2d677"
+  },
+  {
+   "id": "C4",
+   "seq": 4,
+   "kind": "constructed-mechanism",
+   "mechanism": {
+    "class": "WALSH_PARITY"
+   },
+   "parents": [
+    "C1"
+   ],
+   "origin": {
+    "gen": 3,
+    "family": "XPAR4",
+    "salt": "816e9bbcb14949be7df22dca22e20555",
+    "constructed_from": "sparse Walsh spectrum of the residual/target"
+   },
+   "verification": {
+    "protocol": "dev bar 0.95 then sealed test",
+    "dev_mean": 0.989583,
+    "sealed_mean": 1.0,
+    "success_rate": 1.0,
+    "n_worlds": 12
+   },
+   "failure_conditions": [
+    "target is not a parity character",
+    "spectrum is not sparse (more than one strong coefficient)"
+   ],
+   "created_gen": 3,
+   "created_at": "2026-11-29T13:43:22Z",
+   "prev_hash": "f262ae50a2c1e8d3fa2c9bfb525e3dfb40900b266c873a94c7fa50b625a2d677",
+   "entry_hash": "9b94939686d6e7feaf179b9dd0ffc5105bdb32f8e61fcad309cda94e1d1ff4dd"
+  }
+ ],
+ "head_hash": "9b94939686d6e7feaf179b9dd0ffc5105bdb32f8e61fcad309cda94e1d1ff4dd",
+ "signature": "4b0579574b4c56e681e87757291fc4274e3a06bcfe238c2195776c055e11199bf9feee6c7cd676c7c42aca2d97dff81bd3296aa5f7a1efc07f0c76daa64ecf04"
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "cain42.lex3.prereg.v1",
+  "study": "LEX-3",
+  "entity": "FIRME AI CORPORATION",
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+  "frozen_at": "2026-12-01T16:36:33Z",
+  "salt_commitment": "c1c45d05bd9a129297401586556ee7e0318709e8ecc5323c7927f4054a9780d6",
+  "fidelity_rungs": [
+    {
+      "name": "F1_LEX1_BASELINE",
+      "dev_w": 8,
+      "eval_w": 8,
+      "b_in": 48,
+      "k_reps": 1,
+      "crn": false
+    },
+    {
+      "name": "F2_LEX2_FIDELITY",
+      "dev_w": 24,
+      "eval_w": 24,
+      "b_in": 96,
+      "k_reps": 1,
+      "crn": false
+    },
+    {
+      "name": "F3_CRN_K8",
+      "dev_w": 32,
+      "eval_w": 32,
+      "b_in": 128,
+      "k_reps": 8,
+      "crn": true
+    },
+    {
+      "name": "F4_CRN_K24_HIGH",
+      "dev_w": 48,
+      "eval_w": 48,
+      "b_in": 192,
+      "k_reps": 24,
+      "crn": true
+    }
+  ],
+  "k_seal_reference": 32,
+  "n_campaigns_per_salt": 24,
+  "meta_b": 24,
+  "sesoi": 0.05,
+  "r_threshold": 0.4,
+  "r_gain_threshold": 0.25,
+  "stopping_rule": "If r(F4_CRN_K24_HIGH) < 0.40 on either salt -> OBJECTIVE_NOT_LEARNABLE_AT_THIS_SCALE (STOP on LEX). If r >= 0.40 and H_E (A2>C2 both salts + A2>RAND) supported -> LEX3_LEVEL_E_MECHANISM_SUPPORTED. Otherwise -> LEVEL_E_NOT_SUPPORTED_DESPITE_HIGHER_R (STOP on LEX).",
+  "prereg_sha256": "2b76f6f0e4ef1cf7c185d758151e55b285af03876a3b9e11b2069d60ba1f1ba9"
+}

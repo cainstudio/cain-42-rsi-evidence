@@ -1,0 +1,14 @@
+{
+ "study": "KSR-7B",
+ "deviations": [
+  {
+   "id": "D1",
+   "when": "pre-result",
+   "what": "The first sealed launch crashed before writing any row: the proxy-validation export stored the display string (e.g. \"f1\") instead of the program, so score() raised KeyError 'f'.",
+   "fix": "The pool export stores the serialized program (ser) beside its display string; the proxy loop scores the program.",
+   "result_existed": false,
+   "design_thresholds_salts_changed": false,
+   "note": "Salts were already committed; the freeze was amended on the same salts and the engine hashes re-recorded."
+  }
+ ]
+}

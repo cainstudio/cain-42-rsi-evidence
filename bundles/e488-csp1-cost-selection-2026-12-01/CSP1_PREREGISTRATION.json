@@ -1,0 +1,62 @@
+{
+ "design": {
+  "arms": [
+   "FROZEN",
+   "RANDOM",
+   "HUMAN",
+   "FLAT",
+   "COST"
+  ],
+  "budget": 4600,
+  "budget_rule": "attempt a world only while spent+16<=budget; deduct actual rows; unattempted worlds are unsolved",
+  "cost_rule": "best solves under the same 4,600-row budget on the meta worlds",
+  "families": {
+   "far": "H5",
+   "primary": "H3",
+   "seen": [
+    "H1",
+    "H2",
+    "H3",
+    "H4"
+   ]
+  },
+  "far_worlds": 24,
+  "flat_rule": "best mean solve rate on 75 meta worlds",
+  "meta_worlds": 75,
+  "model_calls": 0,
+  "procedures": "12 (n0, step, cap)",
+  "target_worlds": 48
+ },
+ "engine_sha256": {
+  "cain/csp1/run.py": "d2d524bc66d5f8c84ed77af7dc7a1e3744d0381e03e5139a2962760d1f572453"
+ },
+ "falsifier": "if COST does not beat RANDOM, cost-aware selection adds nothing and is published as such",
+ "frozen_at": "2026-12-01T03:31:55Z",
+ "hypotheses": {
+  "H1_cost_beats_random": "COST - RANDOM >= +4 solved worlds (pooled, 95% CI lower > 0)",
+  "H2_cost_beats_flat": "COST - FLAT >= +2 solved worlds",
+  "H3_cost_beats_frozen": "COST - FROZEN >= +2 solved worlds",
+  "H4_both_salts": "COST beats RANDOM on each salt",
+  "H5_equal_budget": "every arm spends <= 4,600 rows and the budget is identical",
+  "H6_far_no_harm": "on H5, COST >= FROZEN - 2"
+ },
+ "limits": [
+  "constructed pair-XOR microcosm; H3 in the seen set",
+  "12-point procedure grid plus random control",
+  "budget 4,600 rows; other budgets untested",
+  "one host; two fresh salt pairs; no external reviewer"
+ ],
+ "pilot_disclosure": "An unsealed 24-world probe showed a cost/accuracy trade-off: cap 128 solves 0.917 at 93-112 rows; cap 96 solves 0.708 at 82-84; cap 64 solves 0.500 at 59. The sealed run uses fresh salts and a preregistered budget.",
+ "prereg_sha256": "6f2696422d9c500ef13466f25d4e05cf6c5fc02c00dc7dec5e344a9f49033b1e",
+ "question": "At a fixed 4,600-row budget per salt pair, does a selection rule that maximizes solves per row beat a random procedure and the RDX-2 solve-rate rule on held-out worlds?",
+ "salt_commitment": "70b6b93282f9aad9fa68d8735c66c714a0de39e0c57e0e4c52de642ea69cd226",
+ "schema": "cain42.csp1.prereg.v1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "CSP-1",
+ "title": "Cost-sensitive primitive selection at a fixed row budget",
+ "verdict_rule": {
+  "COST_AWARE_SELECTION_SUPPORTED": "H1-H5 all supported",
+  "NOT_SUPPORTED": "otherwise",
+  "PARTIAL": "H1 and H4 supported"
+ }
+}

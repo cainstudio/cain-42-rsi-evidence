@@ -1,0 +1,39 @@
+{
+ "schema": "cain42.crown1.prereg.v1",
+ "study": "CROWN-1",
+ "question": "At a matched dev-evaluation budget, does selecting improvers by clade metaproductivity (HGM-style) make an improver lineage compound better than selecting by own score?",
+ "design": {
+  "domain": "concatenated deceptive traps k=5, tight linkage, m=4+2g traps, 3000 evals per run; improver = GA genome (7 genes)",
+  "generations": 6,
+  "lineages_per_salt": 6,
+  "dev_tasks": 6,
+  "sealed_tasks": 12,
+  "arms": {
+   "A": "own-score: 12 children x 6 dev",
+   "B": "clade: 4 children x 6 dev + 2 grandchildren each x 6 dev, rank by clade mean",
+   "C": "random child",
+   "D": "frozen base genome"
+  },
+  "matched_budget": "A and B each 72 dev runs per generation; C and D 0"
+ },
+ "hypotheses": {
+  "H1_primary": "mean over gens 3-6 of sealed(B)-sealed(A), paired over 12 lineages, 95% CI lower bound > 0, and positive on each salt",
+  "H2_compounding": "OLS slope over gens 1-6 of (B-D) minus slope of (A-D), paired, CI lower > 0",
+  "H3": "mean gens 3-6 sealed(B)-sealed(C) CI lower > 0",
+  "H4_first_order": "mean gens 3-6 sealed(A)-sealed(D) CI lower > 0",
+  "H5_retention": "gen-6 genome of B on gen-1 sealed tasks >= D - 0.02 (mean)",
+  "kill": "if H3 fails, report 'clade selection adds nothing over random'",
+  "statistics": "t-interval on paired lineage means (df=11); no multiplicity correction beyond reporting all five"
+ },
+ "pilot_disclosure": "two pilots on non-sealed salts pilot-alpha (shuffled linkage: no object-level headroom -> domain changed to tight linkage, D0) and pilot-beta (tight linkage: A>B>D, no compounding). Hypotheses were written before the pilots and NOT changed after them.",
+ "salt_commitments": [
+  "89523f5b231d6267fcbfe2c58b5f01dabbb07390391fe19f2f6c01ab17aeee86",
+  "3465abf5ec7081ae1974b6e94da65162494333748c361c99e5a59a4afd1335a3"
+ ],
+ "code_sha256": {
+  "cain/crown_lab/domain.py": "ee987449ca579b37813a12e64364f0f3f4c8565266f4e284e0f6b2b4b668b61b",
+  "cain/crown_lab/lab.py": "92dcadf7930ad6553d630e37eda6ab22a391b7bb99276e5b5c031c4a4b9fa075"
+ },
+ "governance": "local compute only; no external effects, no model calls; no MCPGate path exercised (disclosed)",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL"
+}

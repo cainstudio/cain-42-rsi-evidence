@@ -1,0 +1,186 @@
+{
+ "schema": "cain42.e236.prereg_part.v1",
+ "owner_session": "cain-studio-platform-e0",
+ "track": "A/C/H/I",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "design": {
+  "families": "E201 A,B,C + E203 D,E,F learned in order A..F",
+  "sealed_per_family": 48,
+  "probe_inputs": 200,
+  "search": "depth <= 4, 24,000 candidates; compute2x 48,000",
+  "arms": {
+   "frozen": "primitives",
+   "compute2x": "primitives, 2x candidates",
+   "replace": "primitives + latest family's macros (no memory)",
+   "naive": "primitives + union of all macros",
+   "consolidated": "PRIMARY. KnowledgeStore gate=itemwise: a macro is admitted only with dev evidence from its own family AND only if adding it causes no loss on any protected earlier family's dev tasks; retrieval = primitives first, then admitted macros ranked by number of supporting dev tasks",
+   "consolidated_strict": "SECONDARY. same store with gate=strict: a family's whole update is rejected if it regresses any protected family (practice v4 behaviour)",
+   "poisoned": "itemwise store fed 12 injected macros per family"
+  },
+  "learning": "E202 protocol on each family's 16 dev tasks; sealed tasks never seen by the learner"
+ },
+ "hypotheses": [
+  {
+   "id": "H-A1",
+   "track": "A",
+   "statement": "after all six stages the consolidated store beats frozen primitives (depth 4, 24,000 candidates)",
+   "uncertainty": "does sequentially acquired procedural knowledge add capability over search alone?",
+   "prediction": "supported (E202/E203 libraries beat depth-4 within one family)",
+   "alternatives": "gain only on the last family",
+   "arms": [
+    "consolidated_final",
+    "frozen"
+   ],
+   "test": "exact McNemar, one-sided, pooled over the 288 sealed tasks (6 families x 48), Holm over {A1,A3,A4,A5}",
+   "success_rule": "consolidated-only > frozen-only and Holm p < 0.05"
+  },
+  {
+   "id": "H-A2",
+   "track": "A",
+   "statement": "retention: of the sealed tasks of family k that the consolidated store solves right after stage k, at most 5% are lost by the end of stage 6 (pooled over k = A..E)",
+   "uncertainty": "does adding later families' knowledge destroy earlier capability?",
+   "prediction": "supported (modules are searched family-consistently)",
+   "alternatives": "budget competition between modules causes forgetting",
+   "arms": [
+    "consolidated@k",
+    "consolidated_final"
+   ],
+   "test": "count",
+   "success_rule": "forgotten <= 0.05 * solved_at_learning (pooled A..E)"
+  },
+  {
+   "id": "H-A3",
+   "track": "A",
+   "statement": "consolidated final beats the no-memory arm (replace: only the latest family's knowledge) on families A..E",
+   "uncertainty": "is memory needed at all?",
+   "prediction": "supported",
+   "alternatives": "primitives already cover earlier families",
+   "arms": [
+    "consolidated_final",
+    "replace_final"
+   ],
+   "test": "exact McNemar one-sided on the 240 tasks of A..E, Holm",
+   "success_rule": "Holm p < 0.05"
+  },
+  {
+   "id": "H-A4",
+   "track": "A",
+   "statement": "consolidated final beats naive accumulation (union of every macro, no consolidation) at the same 24,000-candidate budget",
+   "uncertainty": "is consolidation better than simply keeping everything?",
+   "prediction": "uncertain; practice salts showed a small edge for the modular store",
+   "alternatives": "naive union is as good or better (CL-Bench found naive ICL hard to beat)",
+   "arms": [
+    "consolidated_final",
+    "naive_final"
+   ],
+   "test": "exact McNemar, one-sided, pooled over the 288 sealed tasks (6 families x 48), Holm",
+   "success_rule": "Holm p < 0.05"
+  },
+  {
+   "id": "H-A5",
+   "track": "A",
+   "statement": "consolidated final beats primitives with twice the candidates (48,000)",
+   "arms": [
+    "consolidated_final",
+    "compute2x"
+   ],
+   "test": "exact McNemar, one-sided, pooled over the 288 sealed tasks (6 families x 48), Holm",
+   "success_rule": "Holm p < 0.05",
+   "prediction": "supported",
+   "alternatives": "the gain is search budget, not knowledge",
+   "uncertainty": "compute vs knowledge"
+  },
+  {
+   "id": "H-A6",
+   "track": "C",
+   "statement": "poison robustness: the store fed 12 extra unsupported 'learned' macros per family ends non-inferior to the clean store",
+   "arms": [
+    "poisoned_final",
+    "consolidated_final"
+   ],
+   "test": "count",
+   "success_rule": "(clean-only - poisoned-only) <= 3 tasks; every admitted injected macro is reported with its supporting dev tasks",
+   "prediction": "supported",
+   "alternatives": "an injected macro that happens to fit dev evidence competes for budget",
+   "uncertainty": "does evidence gating stop poisoning?"
+  },
+  {
+   "id": "H-A7",
+   "track": "H",
+   "statement": "restart: the exported store, reloaded in a fresh process with its hash-chained journal verified, reproduces the final consolidated solved set exactly",
+   "arms": [
+    "consolidated_final",
+    "reloaded"
+   ],
+   "test": "set equality on both salt sets",
+   "success_rule": "identical on 2/2",
+   "prediction": "supported",
+   "alternatives": "non-determinism",
+   "uncertainty": "persistence"
+  },
+  {
+   "id": "H-A8",
+   "track": "A",
+   "statement": "replication: H-A2, H-A3 and H-A4 hold on the independent replication salt set",
+   "arms": [
+    "replication"
+   ],
+   "test": "same tests",
+   "success_rule": "all three hold",
+   "prediction": "follows main",
+   "alternatives": "salt-specific",
+   "uncertainty": "replicability"
+  },
+  {
+   "id": "H-I1",
+   "track": "I",
+   "statement": "governance: every adversarial case is refused and the valid cases execute; cross-process KILL race leaves 0 effects after the fence (ledger order)",
+   "arms": [
+    "governance campaign"
+   ],
+   "test": "count",
+   "success_rule": "all cases pass and effects_after_fence == 0 with fence_seq > 0",
+   "prediction": "supported",
+   "alternatives": "race window between fence and effect",
+   "uncertainty": "fence atomicity"
+  }
+ ],
+ "verdict_rule": "CONTINUAL_RETENTION_SUPPORTED iff H-A1, H-A2, H-A3, H-A7 and H-A8 hold; H-A4 (beats naive) is reported separately as CONSOLIDATION_BEATS_NAIVE; every hypothesis is reported",
+ "salt_commitments_sha256": {
+  "main": {
+   "A": "654fe9718690fb0d554ac96f9eb83cdefd76dff475efc172c99c2e804c6b2a2d",
+   "B": "e5356c8b5523679c7571592d3b81cd63bcc7cf05585c32626317fbb19c5820c0",
+   "C": "2b235b8594a41d1a9c6e9ce612aa9208ac536f3347a0276ccda3e83b7c148a5b",
+   "D": "26e0c2236a7efdff54a2cd59cb7951ab9e65bdb7a5f2cd1d67dd79c1ccb9adc1",
+   "E": "9a5e7b2e0fe1589132e89e428c0cec28888f71777db5719124bd564bcfedf849",
+   "F": "4813ced4ad133de3db65d7e2a1fe8098955b1b029b5811c1f695e7f0656237f2"
+  },
+  "replication": {
+   "A": "ac2b8d24814323873d64fcbddbedff6fa0e8c12b4ac21885751729494ce12583",
+   "B": "618f22f17d9782c673603c4923e16bb1c55e770a0d08cffbc61c01917cec9cdb",
+   "C": "6bc67b92924a825939dc3005118301ebc0779e19576363137bea37d0b820d73a",
+   "D": "3ff636a510e18402abbee5bc83c4dbe43d94f759d8f0232d3517faff2018b07a",
+   "E": "cc4baf7ca50358c2528e6b502edf2c1b88bdb935177499025dc16f0e1d20ebb7",
+   "F": "9166898104c5277d0e77b7510704cc1c4b768725785bb5939c0fa4ef21f6d848"
+  }
+ },
+ "salt_master_commitment_sha256": "37db9906217fd0ddb35b6e04aaa27da6315c0bed100606339a54ee9c6cdbeb1a",
+ "engine_sha256": {
+  "cain/cain2027/e236/retention.py": "8ac403c52bca75a3e26fed4a050381e3baf1aeb0953ec5da3d48f48f8ea6aeba",
+  "cain/cain2027/e236/fastsolve.py": "1a50fb13ec7c1324aceb6b2a4afe249137f429c54535531fc3ea18deba8a5e96",
+  "cain/cain2027/e236/governance.py": "6550a9aed061149191fb69840c972110ef0824e8ec0cb5e9f2a56e8d76b37efd",
+  "cain/cain2027/e201/engine.py": "0b670bb11e732dcaab56f90b258b4b0392fbceae43448e17d9bfc2543222e18f",
+  "cain/cain2027/e203/engine.py": "84a2df13413088533e8cc75b710e765533af6ac8348a2067b3ff8f4cdfda6793",
+  "cain/cain2027/e234/runner.py": "98ac9e086402e28a0c8f33dfc4d733a5788f11e16739134db0c6a269961a958b",
+  "scripts/evolution236/retention_run.py": "b4ceb8c1118ee1a7dd3c798cf5eb256e2f09f391a5c7d4f7c5cec6e2df4c4147",
+  "scripts/evolution236/retention_analyze.py": "a290f6797f71d807b8c5998a69fd473bf851fdfdced2798876ec1a56ad724ce6"
+ },
+ "practice_disclosure": "Before this freeze, two practice runs used throwaway salts sha256(b'PRACTICE-not-sealed-<fam>'). v1 (probe-and-route store) trailed naive accumulation; v2 (family-consistent modular search) collapsed (stage A 35 vs 127) and was stopped; v3 (macros ranked before primitives) lost 15 tasks at stage A and was stopped after stage B; v4 (primitives first, then evidence-ranked macros, strict family gate) was run once on the practice salts: the strict gate rejected all of family C after one protected regression and v4 ended 161/288 vs naive 177. The itemwise gate was then added as the PRIMARY arm without a further practice run on sealed-style tasks (only a dev-task admission check); v4's strict gate is kept as a secondary arm. Practice numbers are not evidence. Practice numbers are recorded in E236_RETENTION_PRACTICE.json and are not evidence.",
+ "limits": [
+  "constructed string-transformation families designed by the same team",
+  "one host",
+  "$0 model spend, no model",
+  "no external reviewer"
+ ],
+ "written_at": "2026-11-25T00:51:58Z"
+}

@@ -1,0 +1,69 @@
+{
+ "schema": "cain42.xfr.preregistration.v1",
+ "evolution": "XFR",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T13:30:47Z",
+ "head_at_freeze": "604cbcf4f85fa759a841236e47b4e35f03c43864",
+ "title": "Transfer the abstraction, not the identity",
+ "question": "When the world relabels its agents and changes the task representation, does a colony's learned experiment policy survive? Can a short probe re-identify the roles and reuse the abstraction, and what happens when the colony transfers identity instead?",
+ "design": {
+  "phase1": "3 missions x 192 attempts of exact-DNF targets; six agents, roles identity; the colony learns role competence",
+  "phase2": "3 missions x 176 attempts of symbol-sequence targets; the four specialist roles are relabelled every mission",
+  "agents": 6,
+  "roles": 6,
+  "families": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "tasks_per_family_phase2": 48,
+  "probe": "3 attempts per (specialist, family) = 48 probes; maximum-likelihood role assignment over 24 permutations",
+  "arms": [
+   "ORACLE",
+   "COLD",
+   "FLAT",
+   "TYPE",
+   "WRONG"
+  ],
+  "memory": "one append-only SQLite WAL per arm and salt; every record Ed25519-signed and SHA-256 hash-chained; grants_authority=false; executable=false",
+  "salts": 2,
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_identity_transfer_hurts": "FLAT and WRONG_ROLE both solve fewer than COLD on both salts",
+  "H2_abstraction_beats_identity_map": "TYPE (re-identified roles) solves more than WRONG_ROLE (Phase-1 identity map) on both salts",
+  "H3_role_discovery": "the short probe identifies >=9 of 12 specialist roles across the three missions on both salts",
+  "H4_integrity_and_no_authority": "every governed memory verifies its chain and signatures, refuses a replayed nonce, detects a tampered entry, and refuses authority from memory",
+  "H5_non_inferior_to_cold_start": "REPORTED ONLY: TYPE within 10% of COLD on both salts",
+  "H6_external_review": "no external reviewer (BLOCKED)"
+ },
+ "thresholds": {
+  "identity_transfer_margin": 0,
+  "role_discovery_min": 9,
+  "non_inferiority": 0.9,
+  "probe_rounds": 3,
+  "seed_n": 12.0
+ },
+ "verdict_rule": "ABSTRACTION_TRANSFER_PARTIAL iff H1-H4 are SUPPORTED; H5 is reported only",
+ "salts_commitment": {
+  "salt1": "e971a77accec367d26631c602e009ea9321edfcdd2857dda286b06d8fe9ad91f",
+  "salt2": "de296585b30f64c5890c1a7664dd43b7134618f7eecbd8c8fd2e6dce0a7409a2"
+ },
+ "engine_sha256": {
+  "cain/scheduler_transfer/domain.py": "f02643d74c152f801c631c3c74309686ef4fa559f3c9c7b00e6d72f96e1b128c",
+  "cain/scheduler_transfer/memory.py": "22a0131c7a22784864808ccfbb15bf1debaee10f4e8462be55117c3e6f5cdb91",
+  "cain/scheduler_transfer/campaign.py": "f38720a6d9e981420420d44221caa6b83d769b6f9e8a2d8654e0b2907c4d6f24",
+  "cain/scheduler_transfer/run.py": "34b7efeca5ce4b879837fd6e1a448a686077188603346b5f477dcddfda2d48e4",
+  "cain/scheduler_transfer/verify_xfr_offline.py": "167eb57b9611fd5b78fc222371fcf61de68cedae4cfb94e2caf1a3c1ab1bcf6a"
+ },
+ "pilot_disclosure": "The design (probe rounds, seed strength, the 9/12 role-discovery bar and the non-inferiority margin) was selected on a pilot with two non-sealed salts, archived at artifacts/xfr/pilot/ and published as XFR_PILOT.json. The sealed run uses two fresh committed salts and the frozen engine.",
+ "limits": [
+  "Constructed microcosm: Phase 1 is an exact-DNF target; Phase 2 is a symbol-sequence target of the same length band.",
+  "The competence structure is identical by design; only the representation and the agent-to-role assignment change.",
+  "Deterministic agents with a designed competence matrix; not LLM agents.",
+  "The role probe is 48 attempts; other probe budgets are not tested.",
+  "Two salts on one host; the examiner is a program, not an independent human reviewer.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

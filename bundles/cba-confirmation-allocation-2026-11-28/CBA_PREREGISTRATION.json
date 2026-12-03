@@ -1,0 +1,59 @@
+{
+ "schema": "cain42.cba.preregistration.v1",
+ "evolution": "CBA",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T20:24:45Z",
+ "head_at_freeze": "bd2e05edcb55b9901c7e5eee8dfa1232d2d2d917",
+ "title": "Confirmation budget allocation: concentrate the rows, or spread the claim",
+ "question": "A fixed confirmation pool of 96 rows is split across the top k candidates. Does spreading it over more candidates improve the rule the colony promotes, or only inflate the score it claims?",
+ "design": {
+  "domain": "eight boolean features, 256 rows, 3-term DNF truth drawn from the committed salt",
+  "candidates": "40 rules, each built around its own two-feature support subcube: 2-10% flips inside, 22-44% outside",
+  "worlds": "2 salts x 12 independent worlds",
+  "selection": "the same 12-row public exam for all arms; candidates ranked by its score",
+  "confirmation": "96 committed escrow rows, split evenly across the top k candidates",
+  "arms": {
+   "TOP1": "k=1, 96 rows",
+   "TOP2": "k=2, 48 rows each",
+   "TOP3": "k=3, 32 each",
+   "TOP4": "k=4, 24 each",
+   "TOP6": "k=6, 16 each",
+   "TOP8": "k=8, 12 each",
+   "ORACLE": "best exact"
+  },
+  "budget": "40x12 selection + 96 confirmation = 576 row-evaluations per arm per world",
+  "endpoint": "exact accuracy of the promoted rule on all 256 rows",
+  "memory": "one append-only SQLite WAL per salt and arm; four agent selection claims and one verifier promotion per world; Ed25519-signed and SHA-256 hash-chained; grants_authority=false; executable=false",
+  "salts": 2,
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_spreading_inflates_the_claim": "TOP8 overclaims by at least 0.08 more than TOP2, both salts",
+  "H2_concentration_is_honest": "TOP1 overclaims by <=0.03 and TOP2 by <=0.04, both salts",
+  "H3_spreading_buys_no_capability": "the best of TOP6/TOP8 is not more than 0.005 above the best of TOP2/TOP3, both salts",
+  "H4_two_or_three_beats_one": "the better of TOP2/TOP3 is at least as accurate as TOP1, both salts",
+  "H5_integrity_and_no_authority": "every governed memory verifies its chain and signatures, refuses a replayed nonce, detects a tampered entry and refuses authority from memory",
+  "H6_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "CONFIRMATION_ALLOCATION_SUPPORTED iff H1-H5 are SUPPORTED; H6 is BLOCKED",
+ "salts_commitment": {
+  "salt1": "473c8b91964ab60576446b676fb09c306465807a88648b7272574f30d3c51890",
+  "salt2": "4194ce96edabaa0b766954c50f74a0e672518d489c25f3a3685db6da2a56dcf7"
+ },
+ "engine_sha256": {
+  "cain/confirm_allocation/domain.py": "ff08d471c4e4b936f86e6c214cc802b4cb763c5ceca1209322c956d11c54868e",
+  "cain/confirm_allocation/memory.py": "d535894dd772e75ece6879f5f95b6dd531284267ca4c0e59dd78e4e1d4659a04",
+  "cain/confirm_allocation/campaign.py": "9303c1f272011ababc08efc293da89039132020a07ff4f4a1c4408f44753b338",
+  "cain/confirm_allocation/run.py": "700c4c8a045247827ddbc6fe99278994d23c4fbffb7a64cf02870336f55fc003",
+  "cain/confirm_allocation/verify_cba_offline.py": "0386f955307a35fd28a5d12b6b29cab87f974f8b887ecce936e9fb8004c8125d"
+ },
+ "pilot_disclosure": "Thresholds and the six allocations were calibrated on non-sealed pilot salts, archived at artifacts/cba/pilot/ and published as CBA_PILOT.json. The sealed run uses two fresh committed salts and the frozen engine.",
+ "limits": [
+  "Constructed microcosm: forty 3-term DNF candidates over eight boolean features; endpoint is exact accuracy on all 256 rows.",
+  "Agents only see the rows they query; the study simulates query access.",
+  "The selection exam is fixed at 12 rows and the confirmation pool at 96 rows; other budgets are not tested.",
+  "The six allocations are fixed top-k splits; adaptive allocation is not tested.",
+  "Two salts x 12 worlds on one host; the examiner is a program, not an independent human reviewer.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

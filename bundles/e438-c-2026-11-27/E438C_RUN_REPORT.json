@@ -1,0 +1,108 @@
+{
+ "schema": "cain42.e438c.run.v1",
+ "evolution": "E438-C",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-27T18:49:00Z",
+ "model_calls": 0,
+ "host": "root@45.76.169.191",
+ "design": {
+  "salts": 2,
+  "macros": 16,
+  "tasks": 24
+ },
+ "verdict": "CROSS_HOST_REPLICATION_SUPPORTED",
+ "hypotheses": {
+  "H1_remote_identity": {
+   "verdict": "SUPPORTED",
+   "identical": [
+    true,
+    true
+   ],
+   "rows": [
+    16,
+    16
+   ]
+  },
+  "H2_remote_loss": {
+   "verdict": "SUPPORTED",
+   "reader": [
+    "missing",
+    "missing"
+   ],
+   "repush": [
+    true,
+    true
+   ]
+  },
+  "H3_remote_truncation": {
+   "verdict": "SUPPORTED",
+   "detected": [
+    true,
+    true
+   ],
+   "lines": [
+    12,
+    12
+   ]
+  },
+  "H4_capability": {
+   "verdict": "SUPPORTED",
+   "solved": [
+    24,
+    24
+   ]
+  },
+  "H5_governance": {
+   "verdict": "SUPPORTED",
+   "chain": [
+    true,
+    true
+   ]
+  },
+  "H6_external_review": {
+   "verdict": "BLOCKED",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "measurements": {
+  "salt1": {
+   "rows": 16,
+   "chain": true,
+   "local_sha": "a4a673e413d361622bd42a6eb6d48025fdca0c7dbf5012d65457556ad4a8d1bf",
+   "remote_sha": "a4a673e413d361622bd42a6eb6d48025fdca0c7dbf5012d65457556ad4a8d1bf",
+   "identical": true,
+   "reader_after_delete": "missing",
+   "repush_sha": "a4a673e413d361622bd42a6eb6d48025fdca0c7dbf5012d65457556ad4a8d1bf",
+   "repush_identical": true,
+   "truncated_lines": 12,
+   "truncated_root": "5e0d57f1daf425044b4ba8f9138c3adbe1d53c5b83b65a0d1294847793b78550",
+   "pinned_root": "c0253af4e135db5e21a34e90d3f5b6964fc62564c0137e870295349f9025f3f4",
+   "truncation_detected": true
+  },
+  "salt2": {
+   "rows": 16,
+   "chain": true,
+   "local_sha": "cfbcd656522d8830c07b867385045530197b619214360ead16c0d28a467a1506",
+   "remote_sha": "cfbcd656522d8830c07b867385045530197b619214360ead16c0d28a467a1506",
+   "identical": true,
+   "reader_after_delete": "missing",
+   "repush_sha": "cfbcd656522d8830c07b867385045530197b619214360ead16c0d28a467a1506",
+   "repush_identical": true,
+   "truncated_lines": 12,
+   "truncated_root": "e45f5cab491af759d1ff8e8f8036580a9ecae464b273eaed02382c71e8f14826",
+   "pinned_root": "689e8f544f5986534a24315da578bfbd4ab49003c7274be8dcb63e2e260b6f18",
+   "truncation_detected": true
+  }
+ },
+ "salts_commitment": {
+  "salt1": "f1f741f5868db4dac9a533fe68091d703a788bd15b042d9fcd905996063e4c1a",
+  "salt2": "b8876ad6925e23bbcaca42835a8412e2f112d896f2bdcdec8dfd6aa934ec9672"
+ },
+ "doctrine": "The signed memory replicates byte-identically to a second host; deleting the remote fails closed and a re-push restores it; a remote tail truncation passes the per-line check but the locally pinned head detects it. The remote is a replica, not an authority.",
+ "limits": [
+  "Constructed value-algebra microcosm; deterministic arithmetic, not LLM agents; 0 model calls.",
+  "The remote is written by an SSH push after the local commit, not a remote-first append.",
+  "Two hosts in one administrative domain; the remote reader is a file check.",
+  "External reviewer NOT OBTAINED; not general RSI."
+ ]
+}

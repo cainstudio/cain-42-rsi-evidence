@@ -1,0 +1,96 @@
+{
+ "created_at": "2026-12-01T01:37:01Z",
+ "decidability": {
+  "n_per_salt": 4,
+  "note": "each hypothesis is evaluated per salt; the relay is exact, not sampled",
+  "unit": "one arm on one salt"
+ },
+ "design": {
+  "alphabet_a": 19,
+  "alphabet_b": 13,
+  "arms": [
+   "ISOLATED",
+   "NOINHERIT",
+   "RELAY",
+   "POISON"
+  ],
+  "capabilities": [
+   "alpha",
+   "beta",
+   "gamma"
+  ],
+  "inputs": 256,
+  "note": "alpha = x xor (x>>1) needs A's XOR alphabet; beta = alpha AND 0xAA needs alpha; gamma = beta OR 0x55 needs beta. B's reachable closure at depth 3 is computed and recorded, so isolation is a measured property, not an assumption.",
+  "salts": 2,
+  "search_depth": 3
+ },
+ "engine_files": {
+  "cain/lrl/run.py": "04fa4578c5c68e67d67c449c2ba37ab99674c49bfae08f35d56c2a8b054613ea"
+ },
+ "hypotheses": {
+  "H1": "without the shared record the chain reaches only alpha (1 of 3)",
+  "H2": "beta is outside B's operator closure at depth 3",
+  "H3": "the relay reaches alpha, beta and gamma, all verified (3 of 3)",
+  "H4": "with the record present but not adoptable the chain stalls at 1 of 3",
+  "H5": "a corrupted program in the record is refused against the stored specification",
+  "H6": "no capability is ever verified that does not equal its target"
+ },
+ "pilot": {
+  "hypotheses_supported": "12/12",
+  "note": "two non-sealed pilot salts; the relay is deterministic apart from seeded search order",
+  "summary": {
+   "pilot-lrl-alpha": {
+    "ISOLATED": {
+     "chain": 1,
+     "refusal": null,
+     "verified": 1
+    },
+    "NOINHERIT": {
+     "chain": 1,
+     "refusal": null,
+     "verified": 1
+    },
+    "POISON": {
+     "chain": 1,
+     "refusal": "SPEC_MISMATCH",
+     "verified": 1
+    },
+    "RELAY": {
+     "chain": 3,
+     "refusal": null,
+     "verified": 3
+    }
+   },
+   "pilot-lrl-beta": {
+    "ISOLATED": {
+     "chain": 1,
+     "refusal": null,
+     "verified": 1
+    },
+    "NOINHERIT": {
+     "chain": 1,
+     "refusal": null,
+     "verified": 1
+    },
+    "POISON": {
+     "chain": 1,
+     "refusal": "SPEC_MISMATCH",
+     "verified": 1
+    },
+    "RELAY": {
+     "chain": 3,
+     "refusal": null,
+     "verified": 3
+    }
+   }
+  },
+  "verdict": "CROSS_LINEAGE_RELAY_SUPPORTED"
+ },
+ "prereg_sha256": "d81078bd761e0fa4050f400bfd9f9ee8bdfd276244102e644d72b7b6832f10d0",
+ "question": "Can a capability discovered by one research lineage be carried by a governed record, independently re-executed by a second lineage, and used by that lineage to produce a further capability that neither could reach alone?",
+ "salt_commitment": "349d43ff281dc68ddebe671623ac1a856e0c22fe84b0352215ccd006e953a43e",
+ "schema": "cain42.lrl1.preregistration.v1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "LRL-1",
+ "title": "The lineage relay: A discovers, the memory carries, B reproduces and builds"
+}

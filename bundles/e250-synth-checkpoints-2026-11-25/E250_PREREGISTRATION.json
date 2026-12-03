@@ -1,0 +1,46 @@
+{
+ "schema": "cain42.e250.preregistration.v1",
+ "evolution": "E250",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T10:41:04Z",
+ "head_at_freeze": "a1a8ab91068968a6cadb095ce6f7ee6302607580",
+ "question": "Can a checkpointed non-LLM program-synthesis loop, with execution traces and counterfactuals supplied to the model, beat the strongest predecessor on a third action grammar?",
+ "design": {
+  "env": "graph edge queries: 5 nodes, 10 edges, choose 3, predict triangle/connected/isolated",
+  "dev_worlds": 12,
+  "sealed_worlds": 16,
+  "generations": 3,
+  "candidates": "48 per generation: 40 DSL grid + 8 model trace programs",
+  "dsl": "max, sequential conditional information, hybrid (MI + w*conditional), diverse (MI - w*overlap), min, random",
+  "checkpoint": "after each generation, candidates/scores/best/chain are written and fsynced before the next model call",
+  "successor_rule": "promote only if generation best beats the best of all prior candidates on dev at equal 48-candidate compute",
+  "controls": "G0 max-score, compute-matched best of 48 DSL programs, random",
+  "model": "claude-sonnet-5-5 (traces/counterfactuals, not scalar)",
+  "hard_budget_usd": 5.6
+ },
+ "hypotheses": {
+  "H1_synth_gt_G0": "final program beats G0 on sealed",
+  "H2_gt_compute": "final beats compute-matched 48",
+  "H3_gt_random": "final beats random",
+  "H4_checkpoints": "every generation checkpoint chain verifies and reloads"
+ },
+ "verdict_rule": "SYNTH_RSI_SUPPORTED iff H1-H4 supported",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "reason": "no external reviewer engaged; invitation kit published"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e250/dsl.py": "b6c6ef266628206020058ff249157e0bf6bd4079017b1021113e5d0d5887e5f2",
+  "cain/cain2027/e250/trace.py": "a43236efed0fc4f21e2319fee72807d3007aa0e595d36ec959e3c56d2d35a666",
+  "cain/cain2027/e250/run.py": "820b998b0b17f91fe9b31e4484312d45f630eae58a808c17b747ea24a485babf",
+  "cain/cain2027/e250/prereg.py": "3af5c9977c61cbc855c3197a320af1de0e355e151d650ea9a1f7fc3ea6dcb404"
+ },
+ "salt_commitment_sha256": "a8dc7bf7d1ab2045a2cef30cd8c2218957d1d974ed39d63726d4f487eada791f",
+ "limits": [
+  "constructed graph property task; 12 dev + 16 sealed worlds",
+  "one model; 24 trace calls at most; DSL is human-designed",
+  "external reviewer NOT OBTAINED; gate BLOCKED",
+  "same team; no third-party audit",
+  "negative results preserved"
+ ]
+}

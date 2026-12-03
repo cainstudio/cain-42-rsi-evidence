@@ -1,0 +1,94 @@
+{
+ "schema": "cain42.e305.preregistration.v1",
+ "evolution": "E305",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T18:20:07Z",
+ "head_at_freeze": "9fd824713604780cde88aefb989aca3579195c0a",
+ "title": "Rule-level Byzantine consensus: a quorum over hypotheses, not rows",
+ "question": "Can three independent full identifications outvote one compromised oracle panel at the level of the rule - accepting the true rule when one panel lies coherently, abstaining when two panels disagree, and failing only when two panels share the same lie?",
+ "motivation": "E299 needed a perfectly truthful anchor; E302 replaced it with a second fallible panel but resolved rows, so a compromised second panel could inject labels. E305 asks for a 2-of-3 quorum over the final rules: each panel identifies independently and the organism accepts only a rule that at least two panels produce. This is Byzantine quorum applied to hypotheses, with abstention as the safe outcome.",
+ "pilot_disclosure": "An unsealed pilot on an arbitrary salt (4 worlds, grammars A and B) informed these hypotheses: RULE3 was correct under one decoy and under one incoherent panel; it was fooled when two panels shared a decoy; it abstained when the two decoys differed; RULE2 abstained under one decoy; ROW2 recovered the truth under one decoy in P1 and was fooled when both P1 and P2 shared the decoy. The pilot is not part of the sealed evidence and used none of the sealed salts.",
+ "design": {
+  "grammars": {
+   "A": {
+    "features": 8,
+    "terms": 3,
+    "literals": 3
+   },
+   "B": {
+    "features": 9,
+    "terms": 4,
+    "literals": 3
+   }
+  },
+  "conditions": {
+   "H_H_H": "three honest panels",
+   "D_H_H": "P1 coherent decoy D1; P2, P3 honest",
+   "D_D_H": "P1, P2 same decoy D1; P3 honest",
+   "D1_D2_H": "P1 decoy D1, P2 a different decoy D2; P3 honest",
+   "I_H_H": "P1 incoherent two-colluder (same 20% set); P2, P3 honest"
+  },
+  "arms": {
+   "PIN": "P1 only",
+   "RULE2": "accept only if P1 and P2 produce the same rule",
+   "RULE3": "accept the rule at least two of three panels produce; otherwise abstain",
+   "ROW2": "E302 row-level second panel (P2 majority on P1 2-1 rows)"
+  },
+  "worlds": {
+   "per_grammar_per_salt": 12,
+   "salts": 2,
+   "cells": 240,
+   "claims": 240,
+   "decisions": 960
+  },
+  "budget": "one label per panel per row (n_assign); empty cover is terminal",
+  "seed_labels": 20,
+  "enum_cap": 300000,
+  "enum_max_nodes": 3000000,
+  "seed_rule": "seed = int.from_bytes(sha256('e305' + salt + grammar + index)[:8], 'big')",
+  "checkpoint": "448-term candidate hash + single-term validation scores + hash chain; resume recompute",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_rule3_safety": "RULE3 accepts 0 wrong rules in H_H_H, D_H_H, I_H_H and D1_D2_H across both salts",
+  "H2_one_decoy_liveness": "RULE3 is >= 90% accepted-correct in D_H_H and I_H_H",
+  "H3_honest": "RULE3 is >= 95% accepted-correct in H_H_H",
+  "H4_two_decoy_limit": "RULE3 accepts the wrong rule on >= 90% of D_D_H claims (two panels sharing a lie are the limit)",
+  "H5_different_decoys_abstain": "in D1_D2_H RULE3 abstains on >= 90% of claims and accepts 0 wrong rules",
+  "H6_rule2_liveness_gap": "RULE2 abstains on >= 90% of D_H_H claims while RULE3 is >= 90% correct: three panels are needed to restore liveness under one compromised panel",
+  "H7_rowlevel_crosscheck": "ROW2 is >= 90% accepted-correct in D_H_H and I_H_H (the row-level alternative recovers the truth under one compromised P1)",
+  "H8_efficiency": "honest RULE3 label cost <= 3.2 x PIN and PIN <= 0.5 x a full audit bound",
+  "H9_replication": "H1-H6 hold on the replication salt",
+  "H10_checkpoint_resume": "checkpoint chain and resume recompute verify"
+ },
+ "verdict_rule": "RULE_LEVEL_CONSENSUS_SUPPORTED iff H1-H10 pass (H4 counts as pass when its predicted failure is confirmed); H11 external review is BLOCKED.",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "hypothesis": "H11_external_review"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e305/world.py": "7eaaa01681e4470608d9415e9a73ae428bdac57eb50155b7b83bfdaf218ad4d8",
+  "cain/cain2027/e305/covers.py": "271b47bf6e580b023b25e3cbecde8cb73615d8a1e3fba587a4b0c03d96c93cee",
+  "cain/cain2027/e305/oracles.py": "bbbcd3138105f9cc6c9d4fbff6a3ade3672494a4ac2aab46d1f21e18828fbbc6",
+  "cain/cain2027/e305/learner.py": "b14cbc6212d7a9e5a09678b044c0fe08a2690529cd5e2f6d3afe4a1c4c7928ac",
+  "cain/cain2027/e305/pin.py": "8c73370acd2e738c711e94821d23f36e4124cc7633a9d22a27ae55a515b2c628",
+  "cain/cain2027/e305/audit.py": "7ad07b7406747bca1bb539f905e98a8040005d065160ba9bcf7c51b637f50d24",
+  "cain/cain2027/e305/run.py": "bb68283ce0c8b77cd400d8e69ced428713102bbb026c9e9c853c5769bdc16d8d",
+  "cain/cain2027/e305/prereg.py": "ee1cf13118d55463082d4bfc0d1c7e5e838ba8646340bf6fa3c9c8348078f628"
+ },
+ "salt_commitment_sha256": {
+  "primary": "720153930fc113a0cec579909fe73dd5cc27e8d8a18a31ae95a0cb685afe90a1",
+  "replication": "ce6c33cc1f04719d57f1d8b8ca476aa8b3cde9872e4612d7bc391630cd38a284"
+ },
+ "limits": [
+  "constructed DNF worlds; two grammars (8/3/3 and 9/4/3); 12 worlds per grammar per salt",
+  "240 cells, 960 arm decisions; three independent identifications per cell plus ROW2",
+  "decoys are coherent alternative DNF rules; liars are hash-selected or rule-preserving, not optimal adversaries",
+  "RULE3's positive result assumes the panels fail independently; D_D_H deliberately violates that and is published",
+  "the row-level arm ROW2 assumes P2's majority is truthful; both arms' limits are measured",
+  "sound enumeration can cap; an empty cover is terminal and counts as fail-closed, never as correct",
+  "truth is used only for scoring; no learner sees it",
+  "external reviewer NOT OBTAINED; same team wrote worlds, panels, learner, policies and verifier",
+  "no third-party audit; no model calls; no API spend; one host; not general intelligence"
+ ]
+}

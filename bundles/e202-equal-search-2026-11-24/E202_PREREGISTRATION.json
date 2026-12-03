@@ -1,0 +1,55 @@
+{
+ "schema": "cain42.e202.preregistration.v1",
+ "evolution": "E202",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-24T18:22:19Z",
+ "question": "At equal candidate budget (24,000 per sealed task, up to 4 library entries), does the learned macro library beat the depth-4 primitive search that won E201?",
+ "design": {
+  "families": 3,
+  "dev_tasks_per_family": 16,
+  "sealed_tasks_per_family": 48,
+  "sealed_total": 144,
+  "examples_per_task": 5,
+  "unseen_inputs_per_task": 200,
+  "generations": 4,
+  "promotion": "development only; accept iff dev solve rate improves and G0-solved dev tasks remain",
+  "final_search": "library, max_len=4, 24,000 candidates",
+  "depth4_control": "primitives, max_len=4, 24,000 candidates",
+  "controls": [
+   "frozen primitives 2,000",
+   "random macro 2,000",
+   "2x 4,000",
+   "E201 library 2,000-candidate baseline"
+  ],
+  "source": "E201 families, dev tasks, program-disjoint sealed generation; fresh salts"
+ },
+ "hypotheses": {
+  "H1": "G1 vs G0 on the equal-search library is positive, pooled p<0.05",
+  "H2": "G2 vs G1 is positive, pooled p<0.05; H1/H2 Holm",
+  "H3": "final equal-search library beats the depth-4 search (positive, p<0.05)",
+  "H4": "final beats random macro",
+  "H5": "final beats frozen primitives",
+  "H6": "development-only promotion (structural)",
+  "H7": "E201 2,000-candidate library vs depth-4 (replication of the E201 H3 negative)"
+ },
+ "verdict_rule": "EQUAL_SEARCH_LIBRARY_SUPPORTED iff H1,H2 (Holm) and H3 and H5; PARTIAL_TWO_STEPS if H1&H2; otherwise NOT_SUPPORTED. H4 and H7 reported separately.",
+ "engine_sha256": {
+  "e202/engine.py": "5ae50ecfc55ac4d5c82ab917be85796e6de2bd0561f856664a5acbcde42e0a71",
+  "e201/engine.py": "0b670bb11e732dcaab56f90b258b4b0392fbceae43448e17d9bfc2543222e18f"
+ },
+ "salt_commitments_sha256": {
+  "A": "1b6d274b7c80b255ad1bdd17f718ba206abae57dcfa6cdac4fb17d7fa0110f50",
+  "B": "20d5224d6ca7a84ac3049e60104b718a24050eedbaf15d69f37a2406c32cc680",
+  "C": "902a301e3f2383c63acac3200540d112203ae90fffa23755e99b05c90c680ab4"
+ },
+ "salt_master_commitment_sha256": "5ac89c2380d2a3100c961c8629da86d724e28e51f6619d8a1a35b5d8abe62fc8",
+ "limits": [
+  "constructed string domain",
+  "3 designed families",
+  "same team",
+  "no external reviewer",
+  "no model calls",
+  "one host",
+  "equal candidate budget is not equal wall-clock or energy"
+ ]
+}

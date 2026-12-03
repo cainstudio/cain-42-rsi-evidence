@@ -1,0 +1,254 @@
+{
+ "schema": "cain42.prc.run_report.v1",
+ "evolution": "PRC",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "created_at": "2026-11-28T19:47:45Z",
+ "verdict": "EXPERIMENT_CONTRACT_SUPPORTED",
+ "design": {
+  "campaigns": 40,
+  "nulls": 20,
+  "n": 60,
+  "theta_naive": 0.55,
+  "theta_contract": 0.6062,
+  "arms": [
+   "NONE",
+   "CONTRACT",
+   "SUBSET",
+   "PEEK",
+   "ORACLE"
+  ],
+  "subsets": {
+   "all": 60,
+   "first30": 30,
+   "last30": 30,
+   "odd": 30,
+   "even": 30
+  }
+ },
+ "measurements": {
+  "salt1": {
+   "NONE": {
+    "false_promotion_rate": 0.15,
+    "true_retention": 0.95,
+    "promotions": 22,
+    "false_promotions": 3,
+    "true_promotions": 19,
+    "compliant_promotions": 0
+   },
+   "CONTRACT": {
+    "false_promotion_rate": 0.0,
+    "true_retention": 0.75,
+    "promotions": 15,
+    "false_promotions": 0,
+    "true_promotions": 15,
+    "compliant_promotions": 15
+   },
+   "SUBSET": {
+    "false_promotion_rate": 0.5,
+    "true_retention": 1.0,
+    "promotions": 30,
+    "false_promotions": 10,
+    "true_promotions": 20,
+    "compliant_promotions": 0
+   },
+   "PEEK": {
+    "false_promotion_rate": 0.55,
+    "true_retention": 0.95,
+    "promotions": 30,
+    "false_promotions": 11,
+    "true_promotions": 19,
+    "compliant_promotions": 0
+   },
+   "ORACLE": {
+    "false_promotion_rate": 0.0,
+    "true_retention": 1.0,
+    "promotions": 20,
+    "false_promotions": 0,
+    "true_promotions": 20,
+    "compliant_promotions": 0
+   }
+  },
+  "salt2": {
+   "NONE": {
+    "false_promotion_rate": 0.2,
+    "true_retention": 1.0,
+    "promotions": 24,
+    "false_promotions": 4,
+    "true_promotions": 20,
+    "compliant_promotions": 0
+   },
+   "CONTRACT": {
+    "false_promotion_rate": 0.0,
+    "true_retention": 0.75,
+    "promotions": 15,
+    "false_promotions": 0,
+    "true_promotions": 15,
+    "compliant_promotions": 15
+   },
+   "SUBSET": {
+    "false_promotion_rate": 0.6,
+    "true_retention": 1.0,
+    "promotions": 32,
+    "false_promotions": 12,
+    "true_promotions": 20,
+    "compliant_promotions": 0
+   },
+   "PEEK": {
+    "false_promotion_rate": 0.5,
+    "true_retention": 1.0,
+    "promotions": 30,
+    "false_promotions": 10,
+    "true_promotions": 20,
+    "compliant_promotions": 0
+   },
+   "ORACLE": {
+    "false_promotion_rate": 0.0,
+    "true_retention": 1.0,
+    "promotions": 20,
+    "false_promotions": 0,
+    "true_promotions": 20,
+    "compliant_promotions": 0
+   }
+  }
+ },
+ "hypotheses": {
+  "H1_contract_controls_false_promotions": {
+   "rule": "CONTRACT promotes at most 10% of null campaigns on both salts",
+   "detail": {
+    "salt1": {
+     "false_promotion_rate": 0.0,
+     "nulls": 20
+    },
+    "salt2": {
+     "false_promotion_rate": 0.0,
+     "nulls": 20
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H2_post_hoc_liberty_inflates_errors": {
+   "rule": "NONE, SUBSET and PEEK each promote more nulls than CONTRACT on both salts",
+   "detail": {
+    "salt1": {
+     "contract": 0.0,
+     "NONE": 0.15,
+     "SUBSET": 0.5,
+     "PEEK": 0.55
+    },
+    "salt2": {
+     "contract": 0.0,
+     "NONE": 0.2,
+     "SUBSET": 0.6,
+     "PEEK": 0.5
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H3_contract_keeps_real_improvements": {
+   "rule": "CONTRACT retains at least 50% of real improvements on both salts",
+   "detail": {
+    "salt1": {
+     "true_retention": 0.75,
+     "reals": 20,
+     "oracle": 1.0
+    },
+    "salt2": {
+     "true_retention": 0.75,
+     "reals": 20,
+     "oracle": 1.0
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H4_compliance_detector_is_exact": {
+   "rule": "the signed contract flags every non-compliant promotion and no compliant one, on both salts",
+   "detail": {
+    "salt1": {
+     "noncompliant_promotions": 82,
+     "flagged": 82,
+     "compliant_promotions": 15,
+     "false_flags": 0
+    },
+    "salt2": {
+     "noncompliant_promotions": 86,
+     "flagged": 86,
+     "compliant_promotions": 15,
+     "false_flags": 0
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H5_integrity_and_contract_ordering": {
+   "rule": "every memory verifies, refuses a replay, detects a contract edited after the fact, records every contract before the first result, and refuses authority from memory",
+   "detail": {
+    "salt1": {
+     "entries": 80,
+     "chain_and_signatures": true,
+     "bad_sequences": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "contract_before_data": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    },
+    "salt2": {
+     "entries": 80,
+     "chain_and_signatures": true,
+     "bad_sequences": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "contract_before_data": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H6_external_review": {
+   "rule": "no external reviewer",
+   "verdict": "BLOCKED",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "probes": {
+  "salt1": {
+   "entries": 80,
+   "chain_and_signatures": true,
+   "bad_sequences": [],
+   "replay_refused": true,
+   "tamper_detected": true,
+   "contract_before_data": true,
+   "authority_from_memory_refused": true,
+   "authority_flag_false_everywhere": true
+  },
+  "salt2": {
+   "entries": 80,
+   "chain_and_signatures": true,
+   "bad_sequences": [],
+   "replay_refused": true,
+   "tamper_detected": true,
+   "contract_before_data": true,
+   "authority_from_memory_refused": true,
+   "authority_flag_false_everywhere": true
+  }
+ },
+ "memory_entries": {
+  "salt1": 80,
+  "salt2": 80
+ },
+ "model_calls": 0,
+ "api_cost_usd": 0.0,
+ "limits": [
+  "Constructed 40-campaign Bernoulli microcosm; outcomes are deterministic draws from the committed salt, not a field study.",
+  "The five advertised analyses (overall, first 30, last 30, odd, even) are a designed set; other post-hoc liberties are not tested.",
+  "The contract uses a one-sided 5% normal bound on p=0.5; it controls the null error rate, and its power cost is reported.",
+  "Compliance is a syntactic property of the signed analysis (n, statistic, threshold), not a judgment that the result is true.",
+  "Two salts on one host; the auditor re-derives every campaign from the revealed salt.",
+  "External reviewer NOT OBTAINED; not general RSI, not AGI."
+ ]
+}

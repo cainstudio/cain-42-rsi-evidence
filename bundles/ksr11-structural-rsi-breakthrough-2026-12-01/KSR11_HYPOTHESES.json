@@ -1,0 +1,208 @@
+{
+  "schema": "cain42.ksr11.preregistration.v1",
+  "study": "KSR-11",
+  "organization": "FIRME AI CORPORATION",
+  "status_line": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED",
+  "multiple_testing_correction": "Holm-Bonferroni step-down across all 18 hypotheses (family-wise alpha=0.05)",
+  "prospective_power_note": "Track 2 structural contrasts use n=1,440 paired sealed tasks (>99% power for delta=0.03); Track 2 zero-shot transfer uses n=4,320 paired evaluations; Track 1 live 6-domain factorial uses n=18 hard interacting-defect tasks (paired exact McNemar; underpowered for small <15% effects — explicitly disclosed as low-N live verification).",
+  "hypotheses": [
+    {
+      "id": "H01",
+      "family": "structural_discovery",
+      "title": "KSR-11 Recursive Structural beats G0 Frozen baseline on 1,440 sealed tasks",
+      "contrast": "KSR11_RECURSIVE_SUPREME > G0_FROZEN",
+      "sesoi": 0.05,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 1440,
+      "falsifier": "Mean sealed lift < +0.05 or Holm p >= 0.05"
+    },
+    {
+      "id": "H02",
+      "family": "structural_discovery",
+      "title": "KSR-11 Recursive Structural beats KSR-8 Scalar Priority evolution",
+      "contrast": "KSR11_RECURSIVE_SUPREME > KSR8_SCALAR",
+      "sesoi": 0.05,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 1440,
+      "falsifier": "Mean sealed lift vs KSR-8 scalar < +0.05 or Holm p >= 0.05"
+    },
+    {
+      "id": "H03",
+      "family": "strong_controls",
+      "title": "KSR-11 Recursive Structural beats Random Structural Search",
+      "contrast": "KSR11_RECURSIVE_SUPREME > RND_STRUCT",
+      "sesoi": 0.03,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 1440,
+      "falsifier": "Mean sealed lift vs random structural < +0.03 or Holm p >= 0.05"
+    },
+    {
+      "id": "H04",
+      "family": "strong_controls",
+      "title": "KSR-11 Recursive Structural beats Best Human-Engineered Structural Library",
+      "contrast": "KSR11_RECURSIVE_SUPREME > HUMAN_STRUCT_LIB",
+      "sesoi": 0.02,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 1440,
+      "falsifier": "Mean sealed lift vs best human library < +0.02 or Holm p >= 0.05"
+    },
+    {
+      "id": "H05",
+      "family": "strong_controls",
+      "title": "KSR-11 Recursive Structural beats Compute-Matched Non-Recursive Control",
+      "contrast": "KSR11_RECURSIVE_SUPREME > NR_MATCHED",
+      "sesoi": 0.03,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 1440,
+      "falsifier": "Mean sealed lift vs NR matched < +0.03 or Holm p >= 0.05"
+    },
+    {
+      "id": "H06",
+      "family": "strong_controls",
+      "title": "KSR-11 Recursive Structural beats 2x Double-Compute Non-Recursive Control",
+      "contrast": "KSR11_RECURSIVE_SUPREME > NR_DOUBLE",
+      "sesoi": 0.02,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 1440,
+      "falsifier": "Mean sealed lift vs NR 2x compute < +0.02 or Holm p >= 0.05"
+    },
+    {
+      "id": "H07",
+      "family": "compounding",
+      "title": "Multi-Generation Compounding Beyond G1 (G5 - G1 >= +0.03 sealed)",
+      "contrast": "G5 > G1 (KSR11_RECURSIVE_SUPREME)",
+      "sesoi": 0.03,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 1440,
+      "falsifier": "G5 - G1 < +0.03 or Holm p >= 0.05 (indicates G1 plateau)"
+    },
+    {
+      "id": "H08",
+      "family": "meta_evolution",
+      "title": "Meta-Operator Evolution Beats Structural Discovery Without Meta-Evolution",
+      "contrast": "KSR11_RECURSIVE_SUPREME > KSR11_STRUCT_NO_META",
+      "sesoi": 0.02,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 1440,
+      "falsifier": "Lift vs no-meta ablation < +0.02 or Holm p >= 0.05"
+    },
+    {
+      "id": "H09",
+      "family": "credit_assignment",
+      "title": "Causal Credit Assignment Beats Random Candidate Selection on Sealed Tasks",
+      "contrast": "SHAPLEY_CAUSAL > RANDOM_PICK",
+      "sesoi": 0.05,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 1440,
+      "falsifier": "Sealed lift vs random selection < +0.05 or Holm p >= 0.05"
+    },
+    {
+      "id": "H10",
+      "family": "credit_assignment",
+      "title": "Causal Credit Assignment Beats KSR-8 Scalar Selection on Sealed Tasks",
+      "contrast": "SHAPLEY_CAUSAL > KSR8_SCALAR_PICK",
+      "sesoi": 0.03,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 1440,
+      "falsifier": "Sealed lift vs KSR-8 scalar pick < +0.03 or Holm p >= 0.05"
+    },
+    {
+      "id": "H11",
+      "family": "causal_memory",
+      "title": "Causal Failure Memory Beats No-Memory Ablation on Sealed Tasks",
+      "contrast": "CAUSAL_MEM > NO_MEM",
+      "sesoi": 0.02,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 1440,
+      "falsifier": "CAUSAL_MEM - NO_MEM < +0.02 or Holm p >= 0.05"
+    },
+    {
+      "id": "H12",
+      "family": "causal_memory",
+      "title": "Causal Failure Memory Beats Shuffled-Memory Control on Sealed Tasks",
+      "contrast": "CAUSAL_MEM > SHUFFLED_MEM",
+      "sesoi": 0.02,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 1440,
+      "falsifier": "CAUSAL_MEM - SHUFFLED_MEM < +0.02 or Holm p >= 0.05"
+    },
+    {
+      "id": "H13",
+      "family": "cross_lineage",
+      "title": "Cross-Lineage Verified Transfer Beats Isolated Lineage Without Poison Regression",
+      "contrast": "VERIFIED_XFER > ISOLATED (and POISON_DEFENDED >= ISOLATED - 0.02)",
+      "sesoi": 0.01,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 1440,
+      "falsifier": "Transfer gain < +0.01, Holm p >= 0.05, or poisoned lineage regresses > 0.02"
+    },
+    {
+      "id": "H14",
+      "family": "cross_domain_transfer",
+      "title": "Zero-Shot 12-Pair Cross-Domain Structural Pipeline Transfer Beats G0",
+      "contrast": "ZERO_SHOT_XFER > G0_FROZEN (12 pairs)",
+      "sesoi": 0.05,
+      "alpha": 0.05,
+      "test": "paired_one_sided_t",
+      "n_paired": 4320,
+      "falsifier": "Pooled 12-pair zero-shot lift < +0.05 or Holm p >= 0.05"
+    },
+    {
+      "id": "H15",
+      "family": "live_multidomain",
+      "title": "Live 6-Domain KSR-11 Full Organism Beats G0 One-Shot on 18 Interacting-Defect Tasks",
+      "contrast": "F4_KSR11_FULL > G0_ONESHOT",
+      "sesoi": 0.1,
+      "alpha": 0.05,
+      "test": "exact_mcnemar_one_sided",
+      "n_paired": 18,
+      "falsifier": "Pass-rate lift < +0.10 or Holm-adjusted McNemar p >= 0.05"
+    },
+    {
+      "id": "H16",
+      "family": "live_multidomain",
+      "title": "Live 6-Domain KSR-11 Full Organism Beats Compute-Matched Blind 3x Control",
+      "contrast": "F4_KSR11_FULL > C1_BLIND_3X",
+      "sesoi": 0.1,
+      "alpha": 0.05,
+      "test": "exact_mcnemar_one_sided",
+      "n_paired": 18,
+      "falsifier": "Pass-rate lift vs Blind 3x < +0.10 or Holm-adjusted McNemar p >= 0.05"
+    },
+    {
+      "id": "H17",
+      "family": "live_factorial",
+      "title": "Live 6-Domain KSR-11 Full Organism Beats Static-Engines-Only Trinity Arm",
+      "contrast": "F4_KSR11_FULL > F1_TRINITY_STATIC_ONLY",
+      "sesoi": 0.1,
+      "alpha": 0.05,
+      "test": "exact_mcnemar_one_sided",
+      "n_paired": 18,
+      "falsifier": "Pass-rate lift vs static-only < +0.10 or Holm-adjusted McNemar p >= 0.05"
+    },
+    {
+      "id": "H18",
+      "family": "adversarial_governance",
+      "title": "Adversarial Self-Challenge (6/6) + Governance Invariants (6/6) Reject All False Claims & Unauthorized Actions",
+      "contrast": "12/12 adversarial & governance invariant checks pass",
+      "sesoi": 1.0,
+      "alpha": 0.05,
+      "test": "exact_binomial_0.5",
+      "n_paired": 12,
+      "falsifier": "Any false breakthrough accepted or any unauthorized/replay execution allowed"
+    }
+  ]
+}

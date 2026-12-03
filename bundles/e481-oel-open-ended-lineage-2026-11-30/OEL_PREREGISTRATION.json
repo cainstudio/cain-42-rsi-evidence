@@ -1,0 +1,71 @@
+{
+ "schema": "cain42.oel.prereg.v1",
+ "study": "OEL-1",
+ "title": "Open-Ended Lineage: coevolution + generated grammar + verified exchange",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "external_review": "NOT_OBTAINED",
+ "independent_reproduction": 0,
+ "frozen_at": "2026-11-30T09:39:57Z",
+ "salt_commitment": "99373ac2f70d59b91a4139feecec4986e315362147487b2efa14e5bf916505f1",
+ "question": "META-1, IOP-2, ORG-1, COE-1 and GENESIS-2 all plateau after one or two productive meta-steps. XGR-1 showed the alphabet was a limit (+5/+13); LEX-2 showed real diversity pays (+5/+5); COE-1 showed coevolution breaks the plateau once. Join all three: does an open-ended lineage with a generated grammar and verified exchange produce >=3 consecutive productive generations on both salts, where no single mechanism alone does?",
+ "design": {
+  "domain": "META-1/COE boolean families + PXD/PXI, 8 bits, 120/40/200 split, 1% label noise",
+  "lineages": 2,
+  "generations": 5,
+  "arms": [
+   "FROZEN",
+   "PROC",
+   "GEN",
+   "COEVO",
+   "OEL"
+  ],
+  "curriculum": {
+   "A": [
+    "PARITY3",
+    "NPAR",
+    "DNF2"
+   ],
+   "B": [
+    "P5",
+    "PPAR",
+    "NMAJ"
+   ]
+  },
+  "generated_grammar": "3 TT4 (salt quads) + 3 P4 (salt quads) + 3 MAJ3 (salt triples); instances derived from the salt, never hand-listed",
+  "operator": "measure own curriculum on meta-dev; gaps < 0.90; score every move on gap families; apply best if >= 0.05 on meta-dev AND on a separate verify split; at most one move per generation",
+  "endpoint": "sealed mean over 7 families on a fresh eval salt per generation; PXI never enters a decision",
+  "productive_generation": "sealed mean rises >= +0.02 versus the previous generation",
+  "compute_control": "exhaustive pipelines over the BASE atomics (COE-1 control), same language, strictly more fits"
+ },
+ "hypotheses": {
+  "H1": "each single-mechanism arm (PROC, GEN, COEVO) has max productive run <= 2 on both salts and both lineages",
+  "H2": "OEL has max productive run >= 3 on both salts and both lineages",
+  "H3": "OEL final sealed mean beats the best single-mechanism arm by >= 0.10 on both salts and both lineages",
+  "H4": "the verified exchange move is applied on both salts, and every admitted capability is a generated (non-base) capability",
+  "H5": "the exhaustive base-language compute control does not reach OEL final PXD minus 0.05 on either salt",
+  "H6": "the paired per-world OEL - best-single difference has mean > 0 and a 95% bootstrap CI above 0 on both salts and both lineages",
+  "H7": "signed chain verifies, duplicate refused, no read grants authority, nothing executable",
+  "H8": "OEL final PXI beats FROZEN final PXI by >= 0.10 on both salts and both lineages"
+ },
+ "decidability": {
+  "sesoi": 0.1,
+  "paired_unit": "one sealed world of the foreign hard family (the family the lineage cannot invent alone)",
+  "planned_n_per_contrast": 24,
+  "mde_rule": "MDE80 = 2.802 * sd / sqrt(n) on the paired per-world difference; required n = ceil((2.802*sd/SESOI)^2)",
+  "outcomes": "CONFIRMED / INFORMATIVE_NULL / UNDERPOWERED / NEGATIVE",
+  "gate": "no MDE, no seal: the report must carry the MDE and required n for every contrast"
+ },
+ "verdict_rule": {
+  "SUPPORTED": "all gated hypotheses pass",
+  "PARTIAL": "H2 passes but at least one other gate fails",
+  "NOT_SUPPORTED": "H2 fails",
+  "no_redefinition": "thresholds are frozen and must not be weakened after observing results"
+ },
+ "limits": [
+  "constructed boolean families; the generator family is operator-declared (the organism derives instances, it does not invent the family)",
+  "two salts, two lineages, one host; not an independent external replication",
+  "the compute control is a matched-language extra-compute control, not a matched-energy control",
+  "no model is called; no weights change; 0 model calls, $0",
+  "the offline verifier is record-level by default (engine source withheld); a reviewer with the engine can re-execute from the revealed salts"
+ ]
+}

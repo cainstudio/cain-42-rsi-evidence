@@ -1,0 +1,184 @@
+{
+ "schema": "cain42.e245.champion_registry.v1",
+ "evolution": "E245",
+ "entity": "FIRME AI CORPORATION",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-25T02:53:04Z",
+ "selection_rule": "Empirically evaluated under identical calibration task exposure & compute budget; highest calibration score selected as RSI initialization point (never by evolution number).",
+ "selected_strongest_champion": "CHAMPION_E243",
+ "champions": [
+  {
+   "champion_id": "CHAMPION_E240",
+   "source_commit": "21c12307a3085f649557bf2e99a48f843e8d7ef5",
+   "omega_seal": "OMEGA-000000180",
+   "implementation": "cain/cain2027/e245/champions.py::make_e240_champion_ast",
+   "configuration": {
+    "program_id": "CHAMPION_E240",
+    "parent_id": "21c12307a",
+    "mutation_op": "frozen_e240_baseline",
+    "digest": "63c50ad436dcf3dde165888619841a84a6977ea0b798b42ae2c8dbe8361ba51d",
+    "total_nodes": 16,
+    "beam_width": 16,
+    "dedup_states": true,
+    "tier2_enabled": false,
+    "priority_expr": {
+     "op": "Add",
+     "a": {
+      "op": "Mul",
+      "a": {
+       "op": "Const",
+       "val": 0.35
+      },
+      "b": {
+       "op": "Var",
+       "name": "closeness"
+      }
+     },
+     "b": {
+      "op": "Sub",
+      "a": {
+       "op": "Mul",
+       "a": {
+        "op": "Const",
+        "val": 0.25
+       },
+       "b": {
+        "op": "Var",
+        "name": "macro_len"
+       }
+      },
+      "b": {
+       "op": "Mul",
+       "a": {
+        "op": "Const",
+        "val": 0.05
+       },
+       "b": {
+        "op": "Var",
+        "name": "depth_frac"
+       }
+      }
+     }
+    },
+    "macro_gate_expr": {
+     "op": "Sub",
+     "a": {
+      "op": "Var",
+      "name": "freq"
+     },
+     "b": {
+      "op": "Const",
+      "val": 2.5
+     }
+    },
+    "budget_alloc_expr": {
+     "op": "Const",
+     "val": 0.4
+    },
+    "knowledge_policy_expr": {
+     "op": "Const",
+     "val": 1.0
+    }
+   },
+   "knowledge_dependencies": [
+    "tier1_2op_macros"
+   ],
+   "calibration_score": "37/78",
+   "compute_budget_per_task": 500,
+   "known_failure_modes": [
+    "No tier-2 4-op hierarchical compression",
+    "No conditional deep-task AST branching",
+    "No shift-aware POMDP retoggle"
+   ],
+   "reproduction": "python3 -m pytest -q tests/test_e245_recursive.py",
+   "cryptographic_digest": "63c50ad436dcf3dde165888619841a84a6977ea0b798b42ae2c8dbe8361ba51d"
+  },
+  {
+   "champion_id": "CHAMPION_E243",
+   "source_commit": "6c14d2535",
+   "omega_seal": "OMEGA-000000184",
+   "implementation": "cain/cain2027/e245/champions.py::make_e243_champion_ast",
+   "configuration": {
+    "program_id": "CHAMPION_E243",
+    "parent_id": "6c14d2535",
+    "mutation_op": "frozen_e243_baseline",
+    "digest": "2d0da87c796a24bcd10aa466e3442abd351d4b4fcc2f22fbc58b5128584466ac",
+    "total_nodes": 16,
+    "beam_width": 18,
+    "dedup_states": true,
+    "tier2_enabled": false,
+    "priority_expr": {
+     "op": "Add",
+     "a": {
+      "op": "Mul",
+      "a": {
+       "op": "Const",
+       "val": 0.55
+      },
+      "b": {
+       "op": "Var",
+       "name": "closeness"
+      }
+     },
+     "b": {
+      "op": "Sub",
+      "a": {
+       "op": "Mul",
+       "a": {
+        "op": "Const",
+        "val": 0.45
+       },
+       "b": {
+        "op": "Var",
+        "name": "macro_len"
+       }
+      },
+      "b": {
+       "op": "Mul",
+       "a": {
+        "op": "Const",
+        "val": 0.05
+       },
+       "b": {
+        "op": "Var",
+        "name": "depth_frac"
+       }
+      }
+     }
+    },
+    "macro_gate_expr": {
+     "op": "Sub",
+     "a": {
+      "op": "Var",
+      "name": "freq"
+     },
+     "b": {
+      "op": "Const",
+      "val": 1.5
+     }
+    },
+    "budget_alloc_expr": {
+     "op": "Const",
+     "val": 1.1
+    },
+    "knowledge_policy_expr": {
+     "op": "Const",
+     "val": 1.0
+    }
+   },
+   "knowledge_dependencies": [
+    "tier1_2op_macros",
+    "active_pomdp_probe"
+   ],
+   "calibration_score": "47/78",
+   "compute_budget_per_task": 500,
+   "known_failure_modes": [
+    "Linear flat priority expression cannot branch on task depth/shift",
+    "No tier-2 hierarchical macro gate in base AST",
+    "No conditional shift-retoggle branch"
+   ],
+   "reproduction": "python3 -m pytest -q tests/test_e245_recursive.py",
+   "cryptographic_digest": "2d0da87c796a24bcd10aa466e3442abd351d4b4fcc2f22fbc58b5128584466ac"
+  }
+ ]
+}

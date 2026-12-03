@@ -1,0 +1,32 @@
+{
+ "schema": "cain42.iop.deviations.v1",
+ "study": "IOP-1",
+ "deviations": [
+  {
+   "id": "D0",
+   "when": "before any salt existed",
+   "what": "Two development smoke runs (2-3 worlds) exposed and fixed three engineering defects: (a) the spectral fit used the wrong sign convention, predicting the exact complement; (b) the TREE2 family was constructed as a conjunction, which is linearly separable, so LINEAR won it and composition had no headroom; (c) the 'foreign' family was a depth-2 tree, which is inside the TREE2 class. The TREE2 family became XOR-of-two-bits and the foreign family became DNF2 (OR of two conjunctions).",
+   "effect": "Engineering only. No salts were committed, no result was retained or published, and no hypothesis threshold changed."
+  },
+  {
+   "id": "D1",
+   "when": "campaign A (v1)",
+   "what": "Campaign A ran on two committed salts with the absolute sparsity criterion |top| >= 0.6 and |second| <= 0.35. Salt 2 supported all hypotheses; salt 1 missed H4/H5/H7 because one XPAR4 world's second Walsh coefficient reached 0.383, the diagnosis fell back to the blind library, and the guided success rate was 0.917 < 0.95.",
+   "effect": "Campaign A is published as NOT_SUPPORTED and is preserved unchanged in IOP_V1_RESULT.json."
+  },
+  {
+   "id": "D2",
+   "when": "campaign B (v1b)",
+   "what": "The unamended code was run again on two fresh salts (an intermediate launch) and passed both. It is preserved as IOP_V1B_RESULT.json.",
+   "effect": "Evidence that the v1 threshold is brittle rather than wrong. No claim is based on it alone."
+  },
+  {
+   "id": "D3",
+   "when": "amendment A1, before the amended run",
+   "what": "Replaced the absolute second-coefficient cut-off with a relative dominance test (|top| >= 0.75 and |top| >= 2.5*|second|). Written after campaign A was observed, on fresh salts, with every hypothesis threshold unchanged.",
+   "effect": "Campaign C (this record) is the amended result; the amendment hash is committed in the freeze and checked by the verifier."
+  }
+ ],
+ "external_review": "NOT_OBTAINED",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL"
+}

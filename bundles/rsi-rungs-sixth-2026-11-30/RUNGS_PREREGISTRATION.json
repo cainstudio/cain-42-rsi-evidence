@@ -1,0 +1,54 @@
+{
+ "contracts": {
+  "mech_chain3": "three-stage residual composition; deterministic; no I/O; no state",
+  "mech_cond": "conditional program of programs; deterministic; no I/O; no state"
+ },
+ "created_at": "2026-11-30T23:43:55Z",
+ "decidability": {
+  "n_per_salt": 12,
+  "rule": "a family is covered when >=0.90 of held-out worlds reach sealed accuracy 0.90",
+  "solved": 0.9,
+  "unit": "one held-out world"
+ },
+ "design": {
+  "dim": 8,
+  "families": [
+   "F2",
+   "F2B",
+   "F3",
+   "F4"
+  ],
+  "model_calls": 0,
+  "n_dv": 100,
+  "n_te": 400,
+  "n_test": 12,
+  "n_tr": 400,
+  "rungs": {
+   "R3": "own 2-stage macro",
+   "R4": "+ exchanged 2-stage macro",
+   "R5": "+ three-stage macro",
+   "R6": "+ conditional program of programs"
+  },
+  "salts": 2,
+  "solved": 0.9
+ },
+ "engine_files": {
+  "cain/rsi_rungs/run.py": "8e7271865ae1067296f7b9f7bf65b80c8588577125ee424dc31b301a4c48e0de"
+ },
+ "hypotheses": {
+  "H1": "R3 covers F2 (>=0.90) and <=0.10 of F2B/F3/F4 (the third-rung plateau)",
+  "H2": "R4 covers the exchanged family F2B where R3 <=0.10 (fourth rung)",
+  "H3": "R5 covers the 3-stage F3 where R4 <=0.10 (fifth rung)",
+  "H4": "R6 covers the piecewise F4 where R5 <=0.10 (sixth rung)",
+  "H5": "R6 retains F2/F2B/F3 and has 0 false promotions",
+  "H6": "covered families grow monotonically at every rung",
+  "H7": "H1-H6 repeat on both salts"
+ },
+ "prereg_sha256": "611dd1901ef8ba25cb952504c508183bed84f79bbba7ff12323cafad1ac0d187",
+ "question": "The line plateaued at RSI-3. Is the plateau a proposer limitation or a representation boundary? Can each rung be reached by adding one program form or imported primitive, scored on a fresh non-saturating stream with the lower rungs and compute-matched controls?",
+ "salt_commitment": "9cdec85ea3dd0101c05f859d161d546afe07f5dceb59608127505b6f72759c6c",
+ "schema": "cain42.rungs.preregistration.v1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "RSI-RUNGS",
+ "title": "To the sixth rung: representation expansion from 2-stage to a conditional program of programs"
+}

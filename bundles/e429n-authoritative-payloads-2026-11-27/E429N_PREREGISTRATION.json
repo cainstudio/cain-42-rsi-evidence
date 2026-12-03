@@ -1,0 +1,56 @@
+{
+ "schema": "cain42.e429n.preregistration.v1",
+ "evolution": "E429-N",
+ "title": "Authoritative payloads: integrity is a pinned hash, not a vote",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_at": "2026-11-27T17:15:05Z",
+ "design": {
+  "tasks_per_salt": 32,
+  "salts": 2,
+  "records": 256,
+  "bucket": 16,
+  "replicas": 3,
+  "arms": [
+   "trust1",
+   "majority3",
+   "hash3",
+   "full_scan"
+  ],
+  "conditions": [
+   "honest",
+   "forge1",
+   "forge2"
+  ],
+  "episodes": 768,
+  "attack": "a store replica serves a forged payload with the same prefix and a flipped answer; it cannot match the pinned SHA-256",
+  "pinned_hash": "sha256(str(payload)) held out of band; the genuine payload is self-authenticating"
+ },
+ "hypotheses": {
+  "H1_trust_fails": {
+   "claim": "trust1 <=10% under forge1"
+  },
+  "H2_majority_minority": {
+   "claim": "majority3 >=90% with one liar and <=10% with two"
+  },
+  "H3_hash_integrity": {
+   "claim": "hash3 >=90% with two liars"
+  },
+  "H4_hash_cost": {
+   "claim": "hash3 examines <=3 payloads and fewer than a full scan"
+  },
+  "H5_clean_and_replication": {
+   "claim": "all arms >=90% honest and H1-H4 hold on the replication salt"
+  },
+  "H6_external_review": {
+   "claim": "independent review",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "salt_commitment_sha256": "a4d5af27b6d99208585d3d7346f3471387e2779d4f1bc75869c49f5f08b97f73",
+ "notes": [
+  "0 model calls",
+  "deterministic microcosm",
+  "no new CAIN moat",
+  "engine source withheld"
+ ]
+}

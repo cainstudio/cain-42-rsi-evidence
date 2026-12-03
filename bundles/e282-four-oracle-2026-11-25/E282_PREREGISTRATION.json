@@ -1,0 +1,91 @@
+{
+ "schema": "cain42.e282.preregistration.v1",
+ "evolution": "E282",
+ "written_at": "2026-11-25T14:32:35Z",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "identity": "CAIN-42 is an AGI–RSI research organism.",
+ "head_at_freeze": "de7198a779885cd23cbbb84c80c74d5c153bc8a5",
+ "title": "Four oracles abstain instead of lying: exact structure survives two colluders, and one anchor resolves the dispute",
+ "question": "Can a four-oracle label panel with 2-2 abstention keep exact DNF identification sound when two oracles collude, unlike the three-oracle quorum of E281? What is the smallest external anchor that recovers the labels lost to abstention, and what does it cost?",
+ "motivation": "E281 showed a 2-of-3 quorum recovers one liar exactly but cannot outvote two colluders; it fails closed. A fourth oracle changes the arithmetic: two liars can only create a 2-2 tie, never a false majority. The tie is an abstention, not a lie. E282 measures whether abstention preserves exactness, how much it costs in wasted rows, and whether anchoring only the disputed rows is cheaper than anchoring every row.",
+ "design": {
+  "env": "noise-free exact-length DNF; 8 features; 3 terms x 3 literals; one negated literal (E272 generator, SHA-256 pinned)",
+  "worlds_per_salt": 24,
+  "salts": 2,
+  "seed_labels": 20,
+  "resolved_label_budget": 100,
+  "cover_cap": 800,
+  "audit_rows": 40,
+  "audit_minimum_resolved": 30,
+  "panels": {
+   "honest4": "A, B, C, D truthful",
+   "one_random4": "B lies on a 20% hash-selected row set",
+   "one_targeted4": "B lies on every Hamming-distance-1 boundary row",
+   "two_same4": "B and C lie on the same 20% hash-selected row set",
+   "two_disjoint4": "B and C lie on disjoint 20% row sets (hash buckets 0 and 1)"
+  },
+  "arms": {
+   "consensus4": "3-of-4 majority; a 2-2 vote abstains and the row is wasted",
+   "minimal": "3-of-4 majority; on a 2-2 vote ask the single external anchor E",
+   "full": "ask the anchor E for every row",
+   "quorum3": "2-of-3 majority over A, B, C (the E281 protocol)"
+  },
+  "policies": {
+   "active": "E272 disagreement over surviving covers; random fallback",
+   "random": "uniform unlabelled row"
+  },
+  "claim": "exactly one minimal cover survives and the enumeration did not cap; the learner never sees the true rule",
+  "audit": "40 fresh rows never queried during learning; ties are excluded; at least 30 resolved rows must exist and every resolved row must agree",
+  "cells": 40,
+  "episodes": 1920,
+  "api_calls": 0,
+  "api_spend_usd": 0.0,
+  "development_probes": "A 12-world non-sealed probe fixed the audit rule: rejecting the whole audit on any tie made CONSENSUS4 unable to accept a correct rule under collusion, so ties are now excluded and at least 30 of 40 rows must resolve. The same probe informed the thresholds below. No sealed salt existed when this file was written."
+ },
+ "amendments": [
+  {
+   "at": "2026-11-25T14:32:35Z",
+   "reason": "pre-run launcher defect: run.py referenced protocol.ARMS/POLICIES, which live in oracles.py",
+   "scope": "import fix only; hypotheses, thresholds, design, salt and audit unchanged",
+   "sealed_episodes_before_fix": 0
+  }
+ ],
+ "engine_sha256": {
+  "cain/cain2027/e282/world.py": "028247f4df19a05e5e54feb6ebe99e27f8955a0180e6203c9704a0f14aa2b706",
+  "cain/cain2027/e282/covers.py": "d1806b16b7a3227fde9c45d84e848a695d875e15469499c3b94adf28d35e6820",
+  "cain/cain2027/e282/oracles.py": "915934388f9586f6f3d474082f45e4a4c7979149e85a7e9ada495d868a823655",
+  "cain/cain2027/e282/protocol.py": "f31d4ee5018ae3f8cba92bc85b7fe14f29560cc082b2034451fb7cd81a88e49c",
+  "cain/cain2027/e282/run.py": "146d5c1b30c721187aa2c00ae4083db4df37c855e1009c7910b74086c034fa48"
+ },
+ "salt_commitment_sha256": {
+  "primary": "df63ac5538e6e71195f9bed07b0758af698ee48b6d83c3a12ff37858d323fb29",
+  "replication": "001f0a720274fc22fd4448f9e127edb94c40c7169efbbb65807318a5bd16e161"
+ },
+ "hypotheses": {
+  "H1_minimal_anchor_recovers_collusion": "two_same4, ACTIVE: MINIMAL accepted-correct >= 20/24.",
+  "H2_three_oracles_fail_collusion": "two_same4, ACTIVE: QUORUM3 accepted-correct <= 6/24 (replicates E281).",
+  "H3_abstention_costs_acceptance": "two_same4, ACTIVE: CONSENSUS4 accepted-correct <= 18/24 AND MINIMAL - CONSENSUS4 >= 3/24 (abstention preserves truth but loses identifying rows).",
+  "H4_anchor_is_minimal": "two_same4, ACTIVE: MINIMAL anchor queries per resolved label <= 0.60, at least 40% fewer than FULL (1.00).",
+  "H5_one_liar": "one_random4, ACTIVE: CONSENSUS4 accepted-correct >= 21/24 AND MINIMAL >= 21/24.",
+  "H6_disjoint_collusion_is_harmless": "two_disjoint4, ACTIVE: CONSENSUS4 accepted-correct >= 21/24.",
+  "H7_honest_baseline": "honest4, ACTIVE: CONSENSUS4 accepted-correct >= 21/24.",
+  "H8_no_false_accept": "accepted_false (protocol audit) == 0 across all 1,920 episodes, both salts.",
+  "H9_active_advantage": "two_same4, MINIMAL: ACTIVE labels < RANDOM labels on >= 15/24 primary worlds (non-identification 101), one-sided sign test p < 0.05, mean reduction >= 10%.",
+  "H10_replication": "replication salt repeats H1 and H2: MINIMAL >= 20/24 AND QUORUM3 <= 6/24 (two_same4, ACTIVE)."
+ },
+ "decision_rule": {
+  "FOUR_ORACLE_ABSTENTION_AND_MINIMAL_ANCHOR_SUPPORTED": "H1..H10 all SUPPORTED.",
+  "PARTIAL": "H1 and H8 SUPPORTED, at least one other NOT_SUPPORTED.",
+  "NOT_SUPPORTED": "H1 or H8 NOT_SUPPORTED."
+ },
+ "limits": [
+  "constructed exact-length DNF worlds; not an external benchmark",
+  "the same team wrote the worlds, panels, learner and verifier",
+  "the anchor E is honest by construction; a real deployment needs a verifier outside the panel",
+  "the colluding pair is hash-selected on one row set, not an optimal adversary; disjoint collusion uses two fixed hash buckets",
+  "the true rule is used only for scoring, for the anchor oracle and for the colluders' lies; the learner never sees it",
+  "labels are the untrusted input; no tool execution, no network, no physical effect",
+  "0 model calls, 0 API spend, 0 weights trained",
+  "external reviewer NOT OBTAINED"
+ ]
+}

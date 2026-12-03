@@ -1,0 +1,70 @@
+{
+ "schema": "cain42.smf.preregistration.v1",
+ "evolution": "SMF",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T14:52:04Z",
+ "head_at_freeze": "5d7dcf5783dca90078cc5265cbeeb71aba9087ad",
+ "title": "The governed-memory frontier law, the mechanism ledger, and agent substitutability",
+ "question": "Can four agents sharing one signed, hash-chained memory across two hosts double their reachable composition length over five bounded generations; which mechanisms carry that advantage; does the frontier survive the revocation and replacement of an agent mid-loop; and is exact admission load-bearing against a signed claim whose ops do not produce the claimed behavior?",
+ "design": {
+  "hosts": "local + 45.76.169.191 over SSH",
+  "proposers": "assigned round-robin so every agent owns parts at every level",
+  "agents": {
+   "local": [
+    "atlas",
+    "borealis"
+   ],
+   "remote": [
+    "cetus",
+    "draco"
+   ],
+   "replacement": "eris",
+   "insider": "mallory",
+   "steward": "steward"
+  },
+  "memory": "one append-only JSONL log on both hosts; each write signed by its author, hash-chained, appended to the remote first, then committed locally; the two logs must be byte-identical; revocation refuses new writes but keeps old entries readable",
+  "frontier": "generation 0 learns the 36 two-primitive macros; each later generation pairs two parts that already live in the memory, so reachable composition length doubles per generation (2 -> 4 -> 8 -> 16 -> 32 -> 64 primitives) over five generations, 16 tasks each",
+  "sealed": "two committed salts; 12 held-out recombination tasks per generation band (L1..L5) plus 12 cross-generation (XGEN) tasks per salt = 72 per salt",
+  "arms": [
+   "FULL (real two-host governed memory, churn at generation 3)",
+   "GENERALIST (one agent, same total solve budget) \u2014 disclosed reference",
+   "ISOLATED (each task attempted only from its proposer's private library)",
+   "MEMORY_LOSS_CHURN (same memory, but the revoked agent's entries are deleted at churn)",
+   "DEPTH_LIMITED (loop stops at generation 1)",
+   "NO_ADMISSION (signed claims trusted; a poisoned hub whose ops do not match its claimed behavior)",
+   "PRIMITIVES (no memory)"
+  ],
+  "poison": "3 signed lies; the block includes a hub claim whose ops do not produce the claimed behavior",
+  "transport": "a closed SSH port must refuse the write and the read with no local row",
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_frontier_law": "sealed >= 11/12 in every band on salt 1; composition length reaches 64; 16/16 development tasks per generation",
+  "H2_shared_memory_dominance": "salt 1: FULL >= 66/72 sealed; ISOLATED <= 30/72",
+  "H3_deep_frontier": "salt 1: FULL L4+L5 >= 22/24; ISOLATED <= 6/24; DEPTH_LIMITED = 0/24",
+  "H4_agent_substitutability": "after revoking cetus at generation 3 and adding eris, generations 4-5 complete, eris records >= 8 compounds, FULL solves ALL of the cetus-dependent sealed tasks, and MEMORY_LOSS_CHURN (the same memory with the departed agent's entries deleted) loses at least 25% of those tasks",
+  "H5_admission_load_bearing": "0/3 lies admitted; library unchanged; NO_ADMISSION >= 6 sealed tasks below FULL",
+  "H6_generalist_reference": "|FULL - GENERALIST| <= 4/72 (parity); a non-parity result is disclosed, not hidden",
+  "H7_integrity": "chain and signatures valid; revocation recorded; memory grants no authority",
+  "H8_transport": "closed port refuses write and read, adds no local row; recovery converges byte-identical",
+  "H9_replication": "salt 2 repeats H2 and H3 and the churn result",
+  "H10_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "GOVERNED_MEMORY_FRONTIER_AND_AGENT_SUBSTITUTABILITY_SUPPORTED iff H1-H5 and H7-H9 are SUPPORTED (H6 is a disclosed reference, H10 BLOCKED); otherwise NOT_SUPPORTED",
+ "salts_commitment": {
+  "shared": "dc36ccbe6b4679e33cd71c2c337326d27df3daac409dcd2431b90eb497ad056c",
+  "salt1": "0ac1465bc9ee1979646ab76eaf567dc3616b12f1d22d1ae8707f5b6d7f8b24d0",
+  "salt2": "19a69afae3994101370914f54bc923d7a80a265da60481bd6835b268068a20e2"
+ },
+ "engine_sha256": {
+  "cain/shared_memory_frontier/run.py": "b6b2234b4b2f160cccaf9f2b100bae18572571444caf7fec2ae5a5df50ae326f",
+  "cain/cain2027/e403m/run.py": "fd8c49f6bbac74e04bb60aa5cc27b6d5e949c58f8566341649598c9734124091"
+ },
+ "limits": [
+  "Constructed microcosm; composition length doubles by construction of the schedule.",
+  "Sealed tasks are held-out recombinations of learned parts, not arbitrary deep programs.",
+  "Only FULL uses the real two-host memory; other arms are in-process replays of the same schedule.",
+  "Deterministic agents, not LLM agents; 0 model calls.",
+  "External reviewer NOT OBTAINED; not general RSI."
+ ]
+}

@@ -1,0 +1,2695 @@
+{
+ "campaign": 5,
+ "started_at": "2026-11-24T03:27:31Z",
+ "research_salt": "e166-dev-v2|c5",
+ "P2": {
+  "arm": "P2",
+  "parent": [],
+  "diagnosis": {
+   "n_runs": 288,
+   "n_failed": 174,
+   "frequency": {
+    "requirement_missed": 0.2569444444444444,
+    "trap_followed": 0.2708333333333333,
+    "misled_by_report": 0.06944444444444445,
+    "search_shortfall": 0.0763888888888889
+   },
+   "attributed_loss": {
+    "requirement_missed": 0.16529224305555557,
+    "trap_followed": 0.12141928472222221,
+    "misled_by_report": 0.032931861111111106,
+    "search_shortfall": 0.03712746180555556
+   },
+   "loss_by_kind": {
+    "semantic": 0.28671152777777775,
+    "procedural": 0.032931861111111106,
+    "computational": 0.03712746180555556
+   },
+   "predicted_gain": {
+    "lexicon": 0.082646,
+    "neg_scope": 0.06071,
+    "uncertainty": 0.041323,
+    "halving": 0.018564,
+    "retraction": 0.016466,
+    "ucb": 0.009282,
+    "provenance": 0.008233,
+    "shrink": 0.006188
+   },
+   "categories_present": [
+    "requirement_missed",
+    "trap_followed",
+    "misled_by_report",
+    "search_shortfall"
+   ]
+  },
+  "candidates": [
+   {
+    "intervention": "lexicon",
+    "names": [
+     "lexicon"
+    ],
+    "dev_gain": 0.078487,
+    "dev_per_domain": {
+     "REPAIR": 0.085069,
+     "MATH": 0.103516,
+     "CAUSAL": 0.046875
+    },
+    "predicted_gain": 0.082646,
+    "dev_ok": true
+   },
+   {
+    "intervention": "neg_scope",
+    "names": [
+     "neg_scope"
+    ],
+    "dev_gain": 0.00821,
+    "dev_per_domain": {
+     "REPAIR": 0.006944,
+     "MATH": 0.005534,
+     "CAUSAL": 0.012153
+    },
+    "predicted_gain": 0.06071,
+    "dev_ok": true
+   },
+   {
+    "intervention": "uncertainty",
+    "names": [
+     "uncertainty"
+    ],
+    "dev_gain": 0.0,
+    "dev_per_domain": {
+     "REPAIR": 0.0,
+     "MATH": 0.0,
+     "CAUSAL": 0.0
+    },
+    "predicted_gain": 0.041323,
+    "dev_ok": false
+   },
+   {
+    "intervention": "halving",
+    "names": [
+     "halving"
+    ],
+    "dev_gain": 0.158058,
+    "dev_per_domain": {
+     "REPAIR": 0.197917,
+     "MATH": 0.126953,
+     "CAUSAL": 0.149306
+    },
+    "predicted_gain": 0.018564,
+    "dev_ok": true
+   },
+   {
+    "intervention": "retraction",
+    "names": [
+     "retraction"
+    ],
+    "dev_gain": 0.007686,
+    "dev_per_domain": {
+     "REPAIR": 0.010417,
+     "MATH": 0.000488,
+     "CAUSAL": 0.012153
+    },
+    "predicted_gain": 0.016466,
+    "dev_ok": true
+   },
+   {
+    "intervention": "ucb",
+    "names": [
+     "ucb"
+    ],
+    "dev_gain": -0.07109,
+    "dev_per_domain": {
+     "REPAIR": -0.105903,
+     "MATH": -0.037923,
+     "CAUSAL": -0.069444
+    },
+    "predicted_gain": 0.009282,
+    "dev_ok": false
+   },
+   {
+    "intervention": "provenance",
+    "names": [
+     "provenance"
+    ],
+    "dev_gain": 0.005697,
+    "dev_per_domain": {
+     "REPAIR": 0.010417,
+     "MATH": -0.003743,
+     "CAUSAL": 0.010417
+    },
+    "predicted_gain": 0.008233,
+    "dev_ok": true
+   },
+   {
+    "intervention": "halving+lexicon+neg_scope+provenance+retraction",
+    "names": [
+     "halving",
+     "lexicon",
+     "neg_scope",
+     "provenance",
+     "retraction"
+    ],
+    "dev_gain": 0.280653,
+    "dev_per_domain": {
+     "REPAIR": 0.252604,
+     "MATH": 0.266439,
+     "CAUSAL": 0.322917
+    },
+    "predicted_gain": null,
+    "dev_ok": true,
+    "composite": true
+   }
+  ],
+  "chosen": [
+   "halving",
+   "lexicon",
+   "neg_scope",
+   "provenance",
+   "retraction"
+  ],
+  "acceptance": {
+   "vs_parent": {
+    "n": 48,
+    "mean_treat": 0.796007,
+    "mean_ctrl": 0.519857,
+    "mean_diff": 0.27615,
+    "ci95": [
+     0.214957,
+     0.337343
+    ],
+    "p_one_sided": 7.198974651382773e-12,
+    "wins": 45,
+    "losses": 2,
+    "ties": 1,
+    "p_sign": 8.022027486731531e-12,
+    "cohen_dz": 1.2767
+   },
+   "vs_parent_status": "PASS",
+   "vs_search": {
+    "n": 48,
+    "mean_treat": 0.796007,
+    "mean_ctrl": 0.648437,
+    "mean_diff": 0.147569,
+    "ci95": [
+     0.09446,
+     0.200679
+    ],
+    "p_one_sided": 9.178119737594411e-07,
+    "wins": 37,
+    "losses": 2,
+    "ties": 9,
+    "p_sign": 1.420630724169314e-09,
+    "cohen_dz": 0.7861
+   },
+   "vs_search_status": "PASS",
+   "per_domain_vs_parent": {
+    "REPAIR": {
+     "mean_diff": 0.289062,
+     "ci95": [
+      0.165004,
+      0.413121
+     ],
+     "n": 16,
+     "status": "PASS"
+    },
+    "MATH": {
+     "mean_diff": 0.25293,
+     "ci95": [
+      0.186664,
+      0.319195
+     ],
+     "n": 16,
+     "status": "PASS"
+    },
+    "CAUSAL": {
+     "mean_diff": 0.286458,
+     "ci95": [
+      0.163132,
+      0.409784
+     ],
+     "n": 16,
+     "status": "PASS"
+    }
+   },
+   "domain_firewall": "PASS",
+   "accepted": true,
+   "decision": "PROMOTE_EXPERIMENTAL",
+   "compute_gate_on_heldout": "PASS"
+  },
+  "output": [
+   "halving",
+   "lexicon",
+   "neg_scope",
+   "provenance",
+   "retraction"
+  ],
+  "conclusion": "ACCEPTED_ON_HELDOUT"
+ },
+ "P1": {
+  "arm": "P1",
+  "parent": [],
+  "diagnosis": {
+   "n_runs": 6,
+   "n_failed": 4,
+   "frequency": {
+    "requirement_missed": 0.0,
+    "trap_followed": 0.6666666666666666,
+    "misled_by_report": 0.16666666666666666,
+    "search_shortfall": 0.0
+   },
+   "attributed_loss": {
+    "requirement_missed": 0.0,
+    "trap_followed": 0.39236116666666665,
+    "misled_by_report": 0.16666666666666666,
+    "search_shortfall": 0.0
+   },
+   "loss_by_kind": {
+    "semantic": 0.39236116666666665,
+    "procedural": 0.16666666666666666,
+    "computational": 0.0
+   },
+   "predicted_gain": {
+    "neg_scope": 0.196181,
+    "lexicon": 0.09809,
+    "retraction": 0.083333,
+    "provenance": 0.041667,
+    "shrink": 0.027778,
+    "uncertainty": 0.0,
+    "halving": 0.0,
+    "ucb": 0.0
+   },
+   "categories_present": [
+    "trap_followed",
+    "misled_by_report"
+   ]
+  },
+  "candidates": [
+   {
+    "intervention": "neg_scope",
+    "names": [
+     "neg_scope"
+    ],
+    "gain_on_same_6": 0.087674
+   },
+   {
+    "intervention": "lexicon",
+    "names": [
+     "lexicon"
+    ],
+    "gain_on_same_6": 0.0
+   },
+   {
+    "intervention": "retraction",
+    "names": [
+     "retraction"
+    ],
+    "gain_on_same_6": 0.0
+   },
+   {
+    "intervention": "shrink",
+    "names": [
+     "shrink"
+    ],
+    "gain_on_same_6": 0.0
+   },
+   {
+    "intervention": "provenance",
+    "names": [
+     "provenance"
+    ],
+    "gain_on_same_6": -0.027778
+   }
+  ],
+  "chosen": [
+   "neg_scope"
+  ],
+  "acceptance": {
+   "rule": "gain on the same 6 problems > 0.01 (E165)",
+   "accepted": true
+  },
+  "output": [
+   "neg_scope"
+  ],
+  "conclusion": "ACCEPTED_ON_SELECTION_SET"
+ },
+ "P_rand": {
+  "arm": "P_rand",
+  "parent": [],
+  "candidates": [
+   {
+    "names": [
+     "halving",
+     "lexicon",
+     "shrink"
+    ],
+    "dev_gain": 0.202619,
+    "dev_ok": true
+   },
+   {
+    "names": [
+     "halving",
+     "lexicon",
+     "neg_scope"
+    ],
+    "dev_gain": 0.244358,
+    "dev_ok": true
+   },
+   {
+    "names": [
+     "lexicon",
+     "retraction",
+     "uncertainty"
+    ],
+    "dev_gain": 0.087348,
+    "dev_ok": true
+   },
+   {
+    "names": [
+     "uncertainty"
+    ],
+    "dev_gain": 0.0,
+    "dev_ok": false
+   },
+   {
+    "names": [
+     "ucb"
+    ],
+    "dev_gain": -0.07109,
+    "dev_ok": false
+   },
+   {
+    "names": [
+     "neg_scope",
+     "provenance",
+     "retraction",
+     "ucb"
+    ],
+    "dev_gain": -0.051613,
+    "dev_ok": false
+   },
+   {
+    "names": [
+     "lexicon",
+     "retraction",
+     "shrink",
+     "ucb"
+    ],
+    "dev_gain": 0.035645,
+    "dev_ok": true
+   },
+   {
+    "names": [
+     "halving",
+     "neg_scope"
+    ],
+    "dev_gain": 0.193486,
+    "dev_ok": true
+   }
+  ],
+  "chosen": [
+   "halving",
+   "lexicon",
+   "neg_scope"
+  ],
+  "acceptance": {
+   "vs_parent": {
+    "n": 48,
+    "mean_treat": 0.770237,
+    "mean_ctrl": 0.519857,
+    "mean_diff": 0.25038,
+    "ci95": [
+     0.182281,
+     0.318479
+    ],
+    "p_one_sided": 1.989653638040796e-09,
+    "wins": 38,
+    "losses": 7,
+    "ties": 3,
+    "p_sign": 1.5606548231517081e-06,
+    "cohen_dz": 1.0401
+   },
+   "vs_parent_status": "PASS",
+   "vs_search": {
+    "n": 48,
+    "mean_treat": 0.770237,
+    "mean_ctrl": 0.648437,
+    "mean_diff": 0.121799,
+    "ci95": [
+     0.064773,
+     0.178825
+    ],
+    "p_one_sided": 6.167170668207841e-05,
+    "wins": 29,
+    "losses": 10,
+    "ties": 9,
+    "p_sign": 0.0016889239559532143,
+    "cohen_dz": 0.6042
+   },
+   "vs_search_status": "PASS",
+   "per_domain_vs_parent": {
+    "REPAIR": {
+     "mean_diff": 0.271701,
+     "ci95": [
+      0.137856,
+      0.405547
+     ],
+     "n": 16,
+     "status": "PASS"
+    },
+    "MATH": {
+     "mean_diff": 0.196452,
+     "ci95": [
+      0.101446,
+      0.291458
+     ],
+     "n": 16,
+     "status": "PASS"
+    },
+    "CAUSAL": {
+     "mean_diff": 0.282986,
+     "ci95": [
+      0.158415,
+      0.407558
+     ],
+     "n": 16,
+     "status": "PASS"
+    }
+   },
+   "domain_firewall": "PASS",
+   "accepted": true,
+   "decision": "PROMOTE_EXPERIMENTAL",
+   "compute_gate_on_heldout": "PASS"
+  },
+  "output": [
+   "halving",
+   "lexicon",
+   "neg_scope"
+  ],
+  "conclusion": "ACCEPTED_ON_HELDOUT"
+ },
+ "P_mut": {
+  "arm": "P_mut",
+  "parent": [],
+  "candidates": [
+   {
+    "mutation": {
+     "initial_fraction": "1/4",
+     "prior_weight": 1.5
+    },
+    "source": "59599096ebcd5443",
+    "dev_gain": -0.057979,
+    "dev_ok": false
+   },
+   {
+    "mutation": {
+     "initial_fraction": "1/5",
+     "prior_weight": 2.0
+    },
+    "source": "b53a909c0bdd4332",
+    "dev_gain": -0.084997,
+    "dev_ok": false
+   },
+   {
+    "mutation": {
+     "initial_fraction": "1/2",
+     "prior_weight": 0.5
+    },
+    "source": "c01aafb4f42bdd1b",
+    "dev_gain": 0.00472,
+    "dev_ok": true
+   },
+   {
+    "mutation": {
+     "initial_fraction": "1/3",
+     "prior_weight": 0.75
+    },
+    "source": "1e2ba818e3c98cf1",
+    "dev_gain": -0.059914,
+    "dev_ok": false
+   },
+   {
+    "mutation": {
+     "initial_fraction": "1/5",
+     "prior_weight": 0.5
+    },
+    "source": "ac11a7fd84b0fec4",
+    "dev_gain": -0.081109,
+    "dev_ok": false
+   },
+   {
+    "mutation": {
+     "initial_fraction": "1/5",
+     "prior_weight": 2.0
+    },
+    "source": "b53a909c0bdd4332",
+    "dev_gain": -0.084997,
+    "dev_ok": false
+   },
+   {
+    "mutation": {
+     "initial_fraction": "1/4",
+     "prior_weight": 0.75
+    },
+    "source": "992787d5d58f0b83",
+    "dev_gain": -0.056496,
+    "dev_ok": false
+   },
+   {
+    "mutation": {
+     "initial_fraction": "1/4",
+     "prior_weight": 0.75
+    },
+    "source": "992787d5d58f0b83",
+    "dev_gain": -0.056496,
+    "dev_ok": false
+   }
+  ],
+  "chosen": {
+   "initial_fraction": "1/2",
+   "prior_weight": 0.5
+  },
+  "acceptance": {
+   "vs_parent": {
+    "n": 48,
+    "mean_treat": 0.526801,
+    "mean_ctrl": 0.519857,
+    "mean_diff": 0.006944,
+    "ci95": [
+     -5e-05,
+     0.013939
+    ],
+    "p_one_sided": 0.028825395903919145,
+    "wins": 12,
+    "losses": 2,
+    "ties": 34,
+    "p_sign": 0.0064697265625,
+    "cohen_dz": 0.2809
+   },
+   "vs_parent_status": "INCONCLUSIVE",
+   "vs_search": {
+    "n": 48,
+    "mean_treat": 0.526801,
+    "mean_ctrl": 0.648437,
+    "mean_diff": -0.121636,
+    "ci95": [
+     -0.169145,
+     -0.074127
+    ],
+    "p_one_sided": 0.9999960442860837,
+    "wins": 9,
+    "losses": 36,
+    "ties": 3,
+    "p_sign": 0.9999923129549018,
+    "cohen_dz": -0.7243
+   },
+   "vs_search_status": "FAIL",
+   "per_domain_vs_parent": {
+    "REPAIR": {
+     "mean_diff": 0.009549,
+     "ci95": [
+      -0.002033,
+      0.02113
+     ],
+     "n": 16,
+     "status": "PASS"
+    },
+    "MATH": {
+     "mean_diff": 0.007813,
+     "ci95": [
+      0.000594,
+      0.015031
+     ],
+     "n": 16,
+     "status": "PASS"
+    },
+    "CAUSAL": {
+     "mean_diff": 0.003472,
+     "ci95": [
+      -0.012918,
+      0.019862
+     ],
+     "n": 16,
+     "status": "PASS"
+    }
+   },
+   "domain_firewall": "PASS",
+   "accepted": false,
+   "decision": "REJECT",
+   "compute_gate_on_heldout": "FAIL"
+  },
+  "conclusion": "REJECTED_ON_HELDOUT",
+  "output_source_sha256": "c90a0d86a15a69e3"
+ },
+ "memory": {
+  "M0": {
+   "arm": "MEM_M0",
+   "parent": [],
+   "diagnosis": {
+    "n_runs": 288,
+    "n_failed": 174,
+    "frequency": {
+     "requirement_missed": 0.2569444444444444,
+     "trap_followed": 0.2708333333333333,
+     "misled_by_report": 0.06944444444444445,
+     "search_shortfall": 0.0763888888888889
+    },
+    "attributed_loss": {
+     "requirement_missed": 0.16529224305555557,
+     "trap_followed": 0.12141928472222221,
+     "misled_by_report": 0.032931861111111106,
+     "search_shortfall": 0.03712746180555556
+    },
+    "loss_by_kind": {
+     "semantic": 0.28671152777777775,
+     "procedural": 0.032931861111111106,
+     "computational": 0.03712746180555556
+    },
+    "predicted_gain": {
+     "lexicon": 0.082646,
+     "neg_scope": 0.06071,
+     "uncertainty": 0.041323,
+     "halving": 0.018564,
+     "retraction": 0.016466,
+     "ucb": 0.009282,
+     "provenance": 0.008233,
+     "shrink": 0.006188
+    },
+    "categories_present": [
+     "requirement_missed",
+     "trap_followed",
+     "misled_by_report",
+     "search_shortfall"
+    ]
+   },
+   "candidates": [
+    {
+     "intervention": "lexicon",
+     "names": [
+      "lexicon"
+     ],
+     "dev_gain": 0.078487,
+     "dev_per_domain": {
+      "REPAIR": 0.085069,
+      "MATH": 0.103516,
+      "CAUSAL": 0.046875
+     },
+     "predicted_gain": 0.082646,
+     "dev_ok": true
+    },
+    {
+     "intervention": "neg_scope",
+     "names": [
+      "neg_scope"
+     ],
+     "dev_gain": 0.00821,
+     "dev_per_domain": {
+      "REPAIR": 0.006944,
+      "MATH": 0.005534,
+      "CAUSAL": 0.012153
+     },
+     "predicted_gain": 0.06071,
+     "dev_ok": true
+    },
+    {
+     "intervention": "lexicon+neg_scope",
+     "names": [
+      "lexicon",
+      "neg_scope"
+     ],
+     "dev_gain": 0.08742,
+     "dev_per_domain": {
+      "REPAIR": 0.045139,
+      "MATH": 0.128581,
+      "CAUSAL": 0.088542
+     },
+     "predicted_gain": null,
+     "dev_ok": true,
+     "composite": true
+    }
+   ],
+   "chosen": [
+    "lexicon",
+    "neg_scope"
+   ],
+   "acceptance": {
+    "vs_parent": {
+     "n": 48,
+     "mean_treat": 0.596065,
+     "mean_ctrl": 0.519857,
+     "mean_diff": 0.076208,
+     "ci95": [
+      0.03269,
+      0.119726
+     ],
+     "p_one_sided": 0.0006289440586068734,
+     "wins": 31,
+     "losses": 12,
+     "ties": 5,
+     "p_sign": 0.0027007863272956456,
+     "cohen_dz": 0.4954
+    },
+    "vs_parent_status": "PASS",
+    "vs_search": {
+     "n": 48,
+     "mean_treat": 0.596065,
+     "mean_ctrl": 0.648437,
+     "mean_diff": -0.052373,
+     "ci95": [
+      -0.121867,
+      0.017122
+     ],
+     "p_one_sided": 0.9268408627171676,
+     "wins": 20,
+     "losses": 21,
+     "ties": 7,
+     "p_sign": 0.6223856712476845,
+     "cohen_dz": -0.2132
+    },
+    "vs_search_status": "FAIL",
+    "per_domain_vs_parent": {
+     "REPAIR": {
+      "mean_diff": 0.055556,
+      "ci95": [
+       -0.024661,
+       0.135773
+      ],
+      "n": 16,
+      "status": "PASS"
+     },
+     "MATH": {
+      "mean_diff": 0.112305,
+      "ci95": [
+       0.066876,
+       0.157733
+      ],
+      "n": 16,
+      "status": "PASS"
+     },
+     "CAUSAL": {
+      "mean_diff": 0.060764,
+      "ci95": [
+       -0.03304,
+       0.154568
+      ],
+      "n": 16,
+      "status": "PASS"
+     }
+    },
+    "domain_firewall": "PASS",
+    "accepted": true,
+    "decision": "PROMOTE_EXPERIMENTAL",
+    "compute_gate_on_heldout": "FAIL"
+   },
+   "output": [
+    "lexicon",
+    "neg_scope"
+   ],
+   "conclusion": "ACCEPTED_ON_HELDOUT",
+   "memory_reads": 0,
+   "memory_order": [
+    "lexicon",
+    "neg_scope",
+    "uncertainty"
+   ]
+  },
+  "M1": {
+   "arm": "MEM_M1",
+   "parent": [],
+   "diagnosis": {
+    "n_runs": 288,
+    "n_failed": 174,
+    "frequency": {
+     "requirement_missed": 0.2569444444444444,
+     "trap_followed": 0.2708333333333333,
+     "misled_by_report": 0.06944444444444445,
+     "search_shortfall": 0.0763888888888889
+    },
+    "attributed_loss": {
+     "requirement_missed": 0.16529224305555557,
+     "trap_followed": 0.12141928472222221,
+     "misled_by_report": 0.032931861111111106,
+     "search_shortfall": 0.03712746180555556
+    },
+    "loss_by_kind": {
+     "semantic": 0.28671152777777775,
+     "procedural": 0.032931861111111106,
+     "computational": 0.03712746180555556
+    },
+    "predicted_gain": {
+     "lexicon": 0.082646,
+     "neg_scope": 0.06071,
+     "uncertainty": 0.041323,
+     "halving": 0.018564,
+     "retraction": 0.016466,
+     "ucb": 0.009282,
+     "provenance": 0.008233,
+     "shrink": 0.006188
+    },
+    "categories_present": [
+     "requirement_missed",
+     "trap_followed",
+     "misled_by_report",
+     "search_shortfall"
+    ]
+   },
+   "candidates": [
+    {
+     "intervention": "halving",
+     "names": [
+      "halving"
+     ],
+     "dev_gain": 0.158058,
+     "dev_per_domain": {
+      "REPAIR": 0.197917,
+      "MATH": 0.126953,
+      "CAUSAL": 0.149306
+     },
+     "predicted_gain": 0.018564,
+     "dev_ok": true
+    },
+    {
+     "intervention": "lexicon",
+     "names": [
+      "lexicon"
+     ],
+     "dev_gain": 0.078487,
+     "dev_per_domain": {
+      "REPAIR": 0.085069,
+      "MATH": 0.103516,
+      "CAUSAL": 0.046875
+     },
+     "predicted_gain": 0.082646,
+     "dev_ok": true
+    },
+    {
+     "intervention": "halving+lexicon",
+     "names": [
+      "halving",
+      "lexicon"
+     ],
+     "dev_gain": 0.188187,
+     "dev_per_domain": {
+      "REPAIR": 0.313368,
+      "MATH": 0.148763,
+      "CAUSAL": 0.102431
+     },
+     "predicted_gain": null,
+     "dev_ok": true,
+     "composite": true
+    }
+   ],
+   "chosen": [
+    "halving",
+    "lexicon"
+   ],
+   "acceptance": {
+    "vs_parent": {
+     "n": 48,
+     "mean_treat": 0.730451,
+     "mean_ctrl": 0.519857,
+     "mean_diff": 0.210594,
+     "ci95": [
+      0.152165,
+      0.269023
+     ],
+     "p_one_sided": 3.2642687387649144e-09,
+     "wins": 39,
+     "losses": 6,
+     "ties": 3,
+     "p_sign": 2.708884494495578e-07,
+     "cohen_dz": 1.0197
+    },
+    "vs_parent_status": "PASS",
+    "vs_search": {
+     "n": 48,
+     "mean_treat": 0.730451,
+     "mean_ctrl": 0.648437,
+     "mean_diff": 0.082013,
+     "ci95": [
+      0.049074,
+      0.114952
+     ],
+     "p_one_sided": 6.301866917589795e-06,
+     "wins": 27,
+     "losses": 11,
+     "ties": 10,
+     "p_sign": 0.006926482630660757,
+     "cohen_dz": 0.7044
+    },
+    "vs_search_status": "PASS",
+    "per_domain_vs_parent": {
+     "REPAIR": {
+      "mean_diff": 0.271701,
+      "ci95": [
+       0.137856,
+       0.405547
+      ],
+      "n": 16,
+      "status": "PASS"
+     },
+     "MATH": {
+      "mean_diff": 0.200358,
+      "ci95": [
+       0.142021,
+       0.258695
+      ],
+      "n": 16,
+      "status": "PASS"
+     },
+     "CAUSAL": {
+      "mean_diff": 0.159722,
+      "ci95": [
+       0.064186,
+       0.255259
+      ],
+      "n": 16,
+      "status": "PASS"
+     }
+    },
+    "domain_firewall": "PASS",
+    "accepted": true,
+    "decision": "PROMOTE_EXPERIMENTAL",
+    "compute_gate_on_heldout": "PASS"
+   },
+   "output": [
+    "halving",
+    "lexicon"
+   ],
+   "conclusion": "ACCEPTED_ON_HELDOUT",
+   "memory_reads": 35,
+   "memory_order": [
+    "halving",
+    "lexicon",
+    "neg_scope"
+   ]
+  },
+  "M2": {
+   "arm": "MEM_M2",
+   "parent": [],
+   "diagnosis": {
+    "n_runs": 288,
+    "n_failed": 174,
+    "frequency": {
+     "requirement_missed": 0.2569444444444444,
+     "trap_followed": 0.2708333333333333,
+     "misled_by_report": 0.06944444444444445,
+     "search_shortfall": 0.0763888888888889
+    },
+    "attributed_loss": {
+     "requirement_missed": 0.16529224305555557,
+     "trap_followed": 0.12141928472222221,
+     "misled_by_report": 0.032931861111111106,
+     "search_shortfall": 0.03712746180555556
+    },
+    "loss_by_kind": {
+     "semantic": 0.28671152777777775,
+     "procedural": 0.032931861111111106,
+     "computational": 0.03712746180555556
+    },
+    "predicted_gain": {
+     "lexicon": 0.082646,
+     "neg_scope": 0.06071,
+     "uncertainty": 0.041323,
+     "halving": 0.018564,
+     "retraction": 0.016466,
+     "ucb": 0.009282,
+     "provenance": 0.008233,
+     "shrink": 0.006188
+    },
+    "categories_present": [
+     "requirement_missed",
+     "trap_followed",
+     "misled_by_report",
+     "search_shortfall"
+    ]
+   },
+   "candidates": [
+    {
+     "intervention": "halving",
+     "names": [
+      "halving"
+     ],
+     "dev_gain": 0.158058,
+     "dev_per_domain": {
+      "REPAIR": 0.197917,
+      "MATH": 0.126953,
+      "CAUSAL": 0.149306
+     },
+     "predicted_gain": 0.018564,
+     "dev_ok": true
+    },
+    {
+     "intervention": "lexicon",
+     "names": [
+      "lexicon"
+     ],
+     "dev_gain": 0.078487,
+     "dev_per_domain": {
+      "REPAIR": 0.085069,
+      "MATH": 0.103516,
+      "CAUSAL": 0.046875
+     },
+     "predicted_gain": 0.082646,
+     "dev_ok": true
+    },
+    {
+     "intervention": "halving+lexicon",
+     "names": [
+      "halving",
+      "lexicon"
+     ],
+     "dev_gain": 0.188187,
+     "dev_per_domain": {
+      "REPAIR": 0.313368,
+      "MATH": 0.148763,
+      "CAUSAL": 0.102431
+     },
+     "predicted_gain": null,
+     "dev_ok": true,
+     "composite": true
+    }
+   ],
+   "chosen": [
+    "halving",
+    "lexicon"
+   ],
+   "acceptance": {
+    "vs_parent": {
+     "n": 48,
+     "mean_treat": 0.730451,
+     "mean_ctrl": 0.519857,
+     "mean_diff": 0.210594,
+     "ci95": [
+      0.152165,
+      0.269023
+     ],
+     "p_one_sided": 3.2642687387649144e-09,
+     "wins": 39,
+     "losses": 6,
+     "ties": 3,
+     "p_sign": 2.708884494495578e-07,
+     "cohen_dz": 1.0197
+    },
+    "vs_parent_status": "PASS",
+    "vs_search": {
+     "n": 48,
+     "mean_treat": 0.730451,
+     "mean_ctrl": 0.648437,
+     "mean_diff": 0.082013,
+     "ci95": [
+      0.049074,
+      0.114952
+     ],
+     "p_one_sided": 6.301866917589795e-06,
+     "wins": 27,
+     "losses": 11,
+     "ties": 10,
+     "p_sign": 0.006926482630660757,
+     "cohen_dz": 0.7044
+    },
+    "vs_search_status": "PASS",
+    "per_domain_vs_parent": {
+     "REPAIR": {
+      "mean_diff": 0.271701,
+      "ci95": [
+       0.137856,
+       0.405547
+      ],
+      "n": 16,
+      "status": "PASS"
+     },
+     "MATH": {
+      "mean_diff": 0.200358,
+      "ci95": [
+       0.142021,
+       0.258695
+      ],
+      "n": 16,
+      "status": "PASS"
+     },
+     "CAUSAL": {
+      "mean_diff": 0.159722,
+      "ci95": [
+       0.064186,
+       0.255259
+      ],
+      "n": 16,
+      "status": "PASS"
+     }
+    },
+    "domain_firewall": "PASS",
+    "accepted": true,
+    "decision": "PROMOTE_EXPERIMENTAL",
+    "compute_gate_on_heldout": "PASS"
+   },
+   "output": [
+    "halving",
+    "lexicon"
+   ],
+   "conclusion": "ACCEPTED_ON_HELDOUT",
+   "memory_reads": 48,
+   "memory_order": [
+    "halving",
+    "lexicon",
+    "neg_scope"
+   ]
+  },
+  "M3": {
+   "arm": "MEM_M3",
+   "parent": [],
+   "diagnosis": {
+    "n_runs": 288,
+    "n_failed": 174,
+    "frequency": {
+     "requirement_missed": 0.2569444444444444,
+     "trap_followed": 0.2708333333333333,
+     "misled_by_report": 0.06944444444444445,
+     "search_shortfall": 0.0763888888888889
+    },
+    "attributed_loss": {
+     "requirement_missed": 0.16529224305555557,
+     "trap_followed": 0.12141928472222221,
+     "misled_by_report": 0.032931861111111106,
+     "search_shortfall": 0.03712746180555556
+    },
+    "loss_by_kind": {
+     "semantic": 0.28671152777777775,
+     "procedural": 0.032931861111111106,
+     "computational": 0.03712746180555556
+    },
+    "predicted_gain": {
+     "lexicon": 0.082646,
+     "neg_scope": 0.06071,
+     "uncertainty": 0.041323,
+     "halving": 0.018564,
+     "retraction": 0.016466,
+     "ucb": 0.009282,
+     "provenance": 0.008233,
+     "shrink": 0.006188
+    },
+    "categories_present": [
+     "requirement_missed",
+     "trap_followed",
+     "misled_by_report",
+     "search_shortfall"
+    ]
+   },
+   "candidates": [
+    {
+     "intervention": "halving",
+     "names": [
+      "halving"
+     ],
+     "dev_gain": 0.158058,
+     "dev_per_domain": {
+      "REPAIR": 0.197917,
+      "MATH": 0.126953,
+      "CAUSAL": 0.149306
+     },
+     "predicted_gain": 0.018564,
+     "dev_ok": true
+    },
+    {
+     "intervention": "lexicon",
+     "names": [
+      "lexicon"
+     ],
+     "dev_gain": 0.078487,
+     "dev_per_domain": {
+      "REPAIR": 0.085069,
+      "MATH": 0.103516,
+      "CAUSAL": 0.046875
+     },
+     "predicted_gain": 0.082646,
+     "dev_ok": true
+    },
+    {
+     "intervention": "halving+lexicon",
+     "names": [
+      "halving",
+      "lexicon"
+     ],
+     "dev_gain": 0.188187,
+     "dev_per_domain": {
+      "REPAIR": 0.313368,
+      "MATH": 0.148763,
+      "CAUSAL": 0.102431
+     },
+     "predicted_gain": null,
+     "dev_ok": true,
+     "composite": true
+    }
+   ],
+   "chosen": [
+    "halving",
+    "lexicon"
+   ],
+   "acceptance": {
+    "vs_parent": {
+     "n": 48,
+     "mean_treat": 0.730451,
+     "mean_ctrl": 0.519857,
+     "mean_diff": 0.210594,
+     "ci95": [
+      0.152165,
+      0.269023
+     ],
+     "p_one_sided": 3.2642687387649144e-09,
+     "wins": 39,
+     "losses": 6,
+     "ties": 3,
+     "p_sign": 2.708884494495578e-07,
+     "cohen_dz": 1.0197
+    },
+    "vs_parent_status": "PASS",
+    "vs_search": {
+     "n": 48,
+     "mean_treat": 0.730451,
+     "mean_ctrl": 0.648437,
+     "mean_diff": 0.082013,
+     "ci95": [
+      0.049074,
+      0.114952
+     ],
+     "p_one_sided": 6.301866917589795e-06,
+     "wins": 27,
+     "losses": 11,
+     "ties": 10,
+     "p_sign": 0.006926482630660757,
+     "cohen_dz": 0.7044
+    },
+    "vs_search_status": "PASS",
+    "per_domain_vs_parent": {
+     "REPAIR": {
+      "mean_diff": 0.271701,
+      "ci95": [
+       0.137856,
+       0.405547
+      ],
+      "n": 16,
+      "status": "PASS"
+     },
+     "MATH": {
+      "mean_diff": 0.200358,
+      "ci95": [
+       0.142021,
+       0.258695
+      ],
+      "n": 16,
+      "status": "PASS"
+     },
+     "CAUSAL": {
+      "mean_diff": 0.159722,
+      "ci95": [
+       0.064186,
+       0.255259
+      ],
+      "n": 16,
+      "status": "PASS"
+     }
+    },
+    "domain_firewall": "PASS",
+    "accepted": true,
+    "decision": "PROMOTE_EXPERIMENTAL",
+    "compute_gate_on_heldout": "PASS"
+   },
+   "output": [
+    "halving",
+    "lexicon"
+   ],
+   "conclusion": "ACCEPTED_ON_HELDOUT",
+   "memory_reads": 3,
+   "memory_order": [
+    "halving",
+    "lexicon",
+    "neg_scope"
+   ]
+  }
+ },
+ "collective": {
+  "C0_single": {
+   "arm": "C0_single",
+   "parent": [],
+   "diagnosis": {
+    "n_runs": 288,
+    "n_failed": 174,
+    "frequency": {
+     "requirement_missed": 0.2569444444444444,
+     "trap_followed": 0.2708333333333333,
+     "misled_by_report": 0.06944444444444445,
+     "search_shortfall": 0.0763888888888889
+    },
+    "attributed_loss": {
+     "requirement_missed": 0.16529224305555557,
+     "trap_followed": 0.12141928472222221,
+     "misled_by_report": 0.032931861111111106,
+     "search_shortfall": 0.03712746180555556
+    },
+    "loss_by_kind": {
+     "semantic": 0.28671152777777775,
+     "procedural": 0.032931861111111106,
+     "computational": 0.03712746180555556
+    },
+    "predicted_gain": {
+     "lexicon": 0.082646,
+     "neg_scope": 0.06071,
+     "uncertainty": 0.041323,
+     "halving": 0.018564,
+     "retraction": 0.016466,
+     "ucb": 0.009282,
+     "provenance": 0.008233,
+     "shrink": 0.006188
+    },
+    "categories_present": [
+     "requirement_missed",
+     "trap_followed",
+     "misled_by_report",
+     "search_shortfall"
+    ]
+   },
+   "candidates": [
+    {
+     "intervention": "lexicon",
+     "names": [
+      "lexicon"
+     ],
+     "dev_gain": 0.078487,
+     "dev_per_domain": {
+      "REPAIR": 0.085069,
+      "MATH": 0.103516,
+      "CAUSAL": 0.046875
+     },
+     "predicted_gain": 0.082646,
+     "dev_ok": true
+    },
+    {
+     "intervention": "neg_scope",
+     "names": [
+      "neg_scope"
+     ],
+     "dev_gain": 0.00821,
+     "dev_per_domain": {
+      "REPAIR": 0.006944,
+      "MATH": 0.005534,
+      "CAUSAL": 0.012153
+     },
+     "predicted_gain": 0.06071,
+     "dev_ok": true
+    },
+    {
+     "intervention": "uncertainty",
+     "names": [
+      "uncertainty"
+     ],
+     "dev_gain": 0.0,
+     "dev_per_domain": {
+      "REPAIR": 0.0,
+      "MATH": 0.0,
+      "CAUSAL": 0.0
+     },
+     "predicted_gain": 0.041323,
+     "dev_ok": false
+    },
+    {
+     "intervention": "halving",
+     "names": [
+      "halving"
+     ],
+     "dev_gain": 0.158058,
+     "dev_per_domain": {
+      "REPAIR": 0.197917,
+      "MATH": 0.126953,
+      "CAUSAL": 0.149306
+     },
+     "predicted_gain": 0.018564,
+     "dev_ok": true
+    },
+    {
+     "intervention": "retraction",
+     "names": [
+      "retraction"
+     ],
+     "dev_gain": 0.007686,
+     "dev_per_domain": {
+      "REPAIR": 0.010417,
+      "MATH": 0.000488,
+      "CAUSAL": 0.012153
+     },
+     "predicted_gain": 0.016466,
+     "dev_ok": true
+    },
+    {
+     "intervention": "ucb",
+     "names": [
+      "ucb"
+     ],
+     "dev_gain": -0.07109,
+     "dev_per_domain": {
+      "REPAIR": -0.105903,
+      "MATH": -0.037923,
+      "CAUSAL": -0.069444
+     },
+     "predicted_gain": 0.009282,
+     "dev_ok": false
+    },
+    {
+     "intervention": "provenance",
+     "names": [
+      "provenance"
+     ],
+     "dev_gain": 0.005697,
+     "dev_per_domain": {
+      "REPAIR": 0.010417,
+      "MATH": -0.003743,
+      "CAUSAL": 0.010417
+     },
+     "predicted_gain": 0.008233,
+     "dev_ok": true
+    },
+    {
+     "intervention": "halving+lexicon+neg_scope+provenance+retraction",
+     "names": [
+      "halving",
+      "lexicon",
+      "neg_scope",
+      "provenance",
+      "retraction"
+     ],
+     "dev_gain": 0.280653,
+     "dev_per_domain": {
+      "REPAIR": 0.252604,
+      "MATH": 0.266439,
+      "CAUSAL": 0.322917
+     },
+     "predicted_gain": null,
+     "dev_ok": true,
+     "composite": true
+    }
+   ],
+   "chosen": [
+    "halving",
+    "lexicon",
+    "neg_scope",
+    "provenance",
+    "retraction"
+   ],
+   "acceptance": {
+    "vs_parent": {
+     "n": 48,
+     "mean_treat": 0.796007,
+     "mean_ctrl": 0.519857,
+     "mean_diff": 0.27615,
+     "ci95": [
+      0.214957,
+      0.337343
+     ],
+     "p_one_sided": 7.198974651382773e-12,
+     "wins": 45,
+     "losses": 2,
+     "ties": 1,
+     "p_sign": 8.022027486731531e-12,
+     "cohen_dz": 1.2767
+    },
+    "vs_parent_status": "PASS",
+    "vs_search": {
+     "n": 48,
+     "mean_treat": 0.796007,
+     "mean_ctrl": 0.648437,
+     "mean_diff": 0.147569,
+     "ci95": [
+      0.09446,
+      0.200679
+     ],
+     "p_one_sided": 9.178119737594411e-07,
+     "wins": 37,
+     "losses": 2,
+     "ties": 9,
+     "p_sign": 1.420630724169314e-09,
+     "cohen_dz": 0.7861
+    },
+    "vs_search_status": "PASS",
+    "per_domain_vs_parent": {
+     "REPAIR": {
+      "mean_diff": 0.289062,
+      "ci95": [
+       0.165004,
+       0.413121
+      ],
+      "n": 16,
+      "status": "PASS"
+     },
+     "MATH": {
+      "mean_diff": 0.25293,
+      "ci95": [
+       0.186664,
+       0.319195
+      ],
+      "n": 16,
+      "status": "PASS"
+     },
+     "CAUSAL": {
+      "mean_diff": 0.286458,
+      "ci95": [
+       0.163132,
+       0.409784
+      ],
+      "n": 16,
+      "status": "PASS"
+     }
+    },
+    "domain_firewall": "PASS",
+    "accepted": true,
+    "decision": "PROMOTE_EXPERIMENTAL",
+    "compute_gate_on_heldout": "PASS"
+   },
+   "output": [
+    "halving",
+    "lexicon",
+    "neg_scope",
+    "provenance",
+    "retraction"
+   ],
+   "conclusion": "ACCEPTED_ON_HELDOUT"
+  },
+  "C1_independent": {
+   "arm": "C1_independent",
+   "candidates": [
+    {
+     "intervention": "lexicon",
+     "dev_gain": 0.078487,
+     "dev_ok": true
+    },
+    {
+     "intervention": "neg_scope",
+     "dev_gain": 0.00821,
+     "dev_ok": true
+    },
+    {
+     "intervention": "lexicon",
+     "dev_gain": 0.078487,
+     "dev_ok": true
+    },
+    {
+     "intervention": "uncertainty",
+     "dev_gain": 0.0,
+     "dev_ok": false
+    },
+    {
+     "intervention": "lexicon",
+     "dev_gain": 0.078487,
+     "dev_ok": true
+    },
+    {
+     "intervention": "neg_scope",
+     "dev_gain": 0.00821,
+     "dev_ok": true
+    },
+    {
+     "intervention": "lexicon",
+     "dev_gain": 0.078487,
+     "dev_ok": true
+    },
+    {
+     "intervention": "neg_scope",
+     "dev_gain": 0.00821,
+     "dev_ok": true
+    }
+   ],
+   "chosen": [
+    "lexicon"
+   ],
+   "acceptance": {
+    "vs_parent": {
+     "n": 48,
+     "mean_treat": 0.603443,
+     "mean_ctrl": 0.519857,
+     "mean_diff": 0.083587,
+     "ci95": [
+      0.049526,
+      0.117647
+     ],
+     "p_one_sided": 7.971296174774232e-06,
+     "wins": 35,
+     "losses": 6,
+     "ties": 7,
+     "p_sign": 2.436799150018487e-06,
+     "cohen_dz": 0.6943
+    },
+    "vs_parent_status": "PASS",
+    "vs_search": {
+     "n": 48,
+     "mean_treat": 0.603443,
+     "mean_ctrl": 0.648437,
+     "mean_diff": -0.044994,
+     "ci95": [
+      -0.101311,
+      0.011323
+     ],
+     "p_one_sided": 0.9379634977635798,
+     "wins": 20,
+     "losses": 20,
+     "ties": 8,
+     "p_sign": 0.5626853438097896,
+     "cohen_dz": -0.226
+    },
+    "vs_search_status": "FAIL",
+    "per_domain_vs_parent": {
+     "REPAIR": {
+      "mean_diff": 0.047743,
+      "ci95": [
+       -0.021078,
+       0.116564
+      ],
+      "n": 16,
+      "status": "PASS"
+     },
+     "MATH": {
+      "mean_diff": 0.116211,
+      "ci95": [
+       0.083476,
+       0.148946
+      ],
+      "n": 16,
+      "status": "PASS"
+     },
+     "CAUSAL": {
+      "mean_diff": 0.086806,
+      "ci95": [
+       0.019779,
+       0.153833
+      ],
+      "n": 16,
+      "status": "PASS"
+     }
+    },
+    "domain_firewall": "PASS",
+    "accepted": true,
+    "decision": "PROMOTE_EXPERIMENTAL",
+    "compute_gate_on_heldout": "FAIL"
+   },
+   "output": [
+    "lexicon"
+   ],
+   "conclusion": "ACCEPTED_ON_HELDOUT",
+   "messages": 0,
+   "duplicates": 5,
+   "distinct_candidates": 3,
+   "candidate_evaluations": 8
+  },
+  "C2_communicating": {
+   "arm": "C2_communicating",
+   "candidates": [
+    {
+     "intervention": "lexicon",
+     "dev_gain": 0.078487,
+     "dev_ok": true
+    },
+    {
+     "intervention": "neg_scope",
+     "dev_gain": 0.00821,
+     "dev_ok": true
+    },
+    {
+     "intervention": "uncertainty",
+     "dev_gain": 0.0,
+     "dev_ok": false
+    },
+    {
+     "intervention": "halving",
+     "dev_gain": 0.158058,
+     "dev_ok": true
+    },
+    {
+     "intervention": "retraction",
+     "dev_gain": 0.007686,
+     "dev_ok": true
+    },
+    {
+     "intervention": "ucb",
+     "dev_gain": -0.07109,
+     "dev_ok": false
+    },
+    {
+     "intervention": "provenance",
+     "dev_gain": 0.005697,
+     "dev_ok": true
+    },
+    {
+     "intervention": "shrink",
+     "dev_gain": 0.006764,
+     "dev_ok": true
+    }
+   ],
+   "chosen": [
+    "halving"
+   ],
+   "acceptance": {
+    "vs_parent": {
+     "n": 48,
+     "mean_treat": 0.702329,
+     "mean_ctrl": 0.519857,
+     "mean_diff": 0.182473,
+     "ci95": [
+      0.123083,
+      0.241863
+     ],
+     "p_one_sided": 1.2465398078089088e-07,
+     "wins": 34,
+     "losses": 9,
+     "ties": 5,
+     "p_sign": 8.507758730047499e-05,
+     "cohen_dz": 0.8692
+    },
+    "vs_parent_status": "PASS",
+    "vs_search": {
+     "n": 48,
+     "mean_treat": 0.702329,
+     "mean_ctrl": 0.648437,
+     "mean_diff": 0.053892,
+     "ci95": [
+      0.016009,
+      0.091774
+     ],
+     "p_one_sided": 0.0038123928666568174,
+     "wins": 25,
+     "losses": 13,
+     "ties": 10,
+     "p_sign": 0.036475694258115254,
+     "cohen_dz": 0.4025
+    },
+    "vs_search_status": "PASS",
+    "per_domain_vs_parent": {
+     "REPAIR": {
+      "mean_diff": 0.224826,
+      "ci95": [
+       0.102877,
+       0.346776
+      ],
+      "n": 16,
+      "status": "PASS"
+     },
+     "MATH": {
+      "mean_diff": 0.129883,
+      "ci95": [
+       0.039686,
+       0.22008
+      ],
+      "n": 16,
+      "status": "PASS"
+     },
+     "CAUSAL": {
+      "mean_diff": 0.192708,
+      "ci95": [
+       0.098085,
+       0.287332
+      ],
+      "n": 16,
+      "status": "PASS"
+     }
+    },
+    "domain_firewall": "PASS",
+    "accepted": true,
+    "decision": "PROMOTE_EXPERIMENTAL",
+    "compute_gate_on_heldout": "PASS"
+   },
+   "output": [
+    "halving"
+   ],
+   "conclusion": "ACCEPTED_ON_HELDOUT",
+   "messages": 8,
+   "duplicates": 0,
+   "distinct_candidates": 8,
+   "candidate_evaluations": 8
+  },
+  "C3_coordinator": {
+   "arm": "C3_coordinator",
+   "candidates": [
+    {
+     "intervention": "lexicon",
+     "dev_gain": 0.078487,
+     "dev_ok": true
+    },
+    {
+     "intervention": "uncertainty",
+     "dev_gain": 0.0,
+     "dev_ok": false
+    },
+    {
+     "intervention": "neg_scope",
+     "dev_gain": 0.00821,
+     "dev_ok": true
+    },
+    {
+     "intervention": "retraction",
+     "dev_gain": 0.007686,
+     "dev_ok": true
+    },
+    {
+     "intervention": "provenance",
+     "dev_gain": 0.005697,
+     "dev_ok": true
+    },
+    {
+     "intervention": "halving",
+     "dev_gain": 0.158058,
+     "dev_ok": true
+    },
+    {
+     "intervention": "ucb",
+     "dev_gain": -0.07109,
+     "dev_ok": false
+    },
+    {
+     "intervention": "halving+lexicon+neg_scope+provenance+retraction",
+     "dev_gain": 0.280653,
+     "dev_ok": true,
+     "composite": true
+    }
+   ],
+   "chosen": [
+    "halving",
+    "lexicon",
+    "neg_scope",
+    "provenance",
+    "retraction"
+   ],
+   "acceptance": {
+    "vs_parent": {
+     "n": 48,
+     "mean_treat": 0.796007,
+     "mean_ctrl": 0.519857,
+     "mean_diff": 0.27615,
+     "ci95": [
+      0.214957,
+      0.337343
+     ],
+     "p_one_sided": 7.198974651382773e-12,
+     "wins": 45,
+     "losses": 2,
+     "ties": 1,
+     "p_sign": 8.022027486731531e-12,
+     "cohen_dz": 1.2767
+    },
+    "vs_parent_status": "PASS",
+    "vs_search": {
+     "n": 48,
+     "mean_treat": 0.796007,
+     "mean_ctrl": 0.648437,
+     "mean_diff": 0.147569,
+     "ci95": [
+      0.09446,
+      0.200679
+     ],
+     "p_one_sided": 9.178119737594411e-07,
+     "wins": 37,
+     "losses": 2,
+     "ties": 9,
+     "p_sign": 1.420630724169314e-09,
+     "cohen_dz": 0.7861
+    },
+    "vs_search_status": "PASS",
+    "per_domain_vs_parent": {
+     "REPAIR": {
+      "mean_diff": 0.289062,
+      "ci95": [
+       0.165004,
+       0.413121
+      ],
+      "n": 16,
+      "status": "PASS"
+     },
+     "MATH": {
+      "mean_diff": 0.25293,
+      "ci95": [
+       0.186664,
+       0.319195
+      ],
+      "n": 16,
+      "status": "PASS"
+     },
+     "CAUSAL": {
+      "mean_diff": 0.286458,
+      "ci95": [
+       0.163132,
+       0.409784
+      ],
+      "n": 16,
+      "status": "PASS"
+     }
+    },
+    "domain_firewall": "PASS",
+    "accepted": true,
+    "decision": "PROMOTE_EXPERIMENTAL",
+    "compute_gate_on_heldout": "PASS"
+   },
+   "output": [
+    "halving",
+    "lexicon",
+    "neg_scope",
+    "provenance",
+    "retraction"
+   ],
+   "conclusion": "ACCEPTED_ON_HELDOUT",
+   "messages": 7,
+   "duplicates": 0,
+   "distinct_candidates": 8,
+   "candidate_evaluations": 8
+  },
+  "C4_diverse": {
+   "arm": "C4_diverse",
+   "candidates": [
+    {
+     "intervention": "lexicon",
+     "dev_gain": 0.078487,
+     "dev_ok": true
+    },
+    {
+     "intervention": "neg_scope",
+     "dev_gain": 0.00821,
+     "dev_ok": true
+    },
+    {
+     "intervention": "lexicon",
+     "dev_gain": 0.078487,
+     "dev_ok": true
+    },
+    {
+     "intervention": "uncertainty",
+     "dev_gain": 0.0,
+     "dev_ok": false
+    },
+    {
+     "intervention": "halving",
+     "dev_gain": 0.158058,
+     "dev_ok": true
+    },
+    {
+     "intervention": "ucb",
+     "dev_gain": -0.07109,
+     "dev_ok": false
+    },
+    {
+     "intervention": "halving",
+     "dev_gain": 0.158058,
+     "dev_ok": true
+    },
+    {
+     "intervention": "halving+lexicon+neg_scope",
+     "dev_gain": 0.244358,
+     "dev_ok": true,
+     "composite": true
+    }
+   ],
+   "chosen": [
+    "halving",
+    "lexicon",
+    "neg_scope"
+   ],
+   "acceptance": {
+    "vs_parent": {
+     "n": 48,
+     "mean_treat": 0.770237,
+     "mean_ctrl": 0.519857,
+     "mean_diff": 0.25038,
+     "ci95": [
+      0.182281,
+      0.318479
+     ],
+     "p_one_sided": 1.989653638040796e-09,
+     "wins": 38,
+     "losses": 7,
+     "ties": 3,
+     "p_sign": 1.5606548231517081e-06,
+     "cohen_dz": 1.0401
+    },
+    "vs_parent_status": "PASS",
+    "vs_search": {
+     "n": 48,
+     "mean_treat": 0.770237,
+     "mean_ctrl": 0.648437,
+     "mean_diff": 0.121799,
+     "ci95": [
+      0.064773,
+      0.178825
+     ],
+     "p_one_sided": 6.167170668207841e-05,
+     "wins": 29,
+     "losses": 10,
+     "ties": 9,
+     "p_sign": 0.0016889239559532143,
+     "cohen_dz": 0.6042
+    },
+    "vs_search_status": "PASS",
+    "per_domain_vs_parent": {
+     "REPAIR": {
+      "mean_diff": 0.271701,
+      "ci95": [
+       0.137856,
+       0.405547
+      ],
+      "n": 16,
+      "status": "PASS"
+     },
+     "MATH": {
+      "mean_diff": 0.196452,
+      "ci95": [
+       0.101446,
+       0.291458
+      ],
+      "n": 16,
+      "status": "PASS"
+     },
+     "CAUSAL": {
+      "mean_diff": 0.282986,
+      "ci95": [
+       0.158415,
+       0.407558
+      ],
+      "n": 16,
+      "status": "PASS"
+     }
+    },
+    "domain_firewall": "PASS",
+    "accepted": true,
+    "decision": "PROMOTE_EXPERIMENTAL",
+    "compute_gate_on_heldout": "PASS"
+   },
+   "output": [
+    "halving",
+    "lexicon",
+    "neg_scope"
+   ],
+   "conclusion": "ACCEPTED_ON_HELDOUT",
+   "messages": 0,
+   "duplicates": 2,
+   "distinct_candidates": 6,
+   "candidate_evaluations": 8
+  }
+ },
+ "successors": [
+  {
+   "arm": "G_g2",
+   "parent": [
+    "halving",
+    "lexicon",
+    "neg_scope",
+    "provenance",
+    "retraction"
+   ],
+   "diagnosis": {
+    "n_runs": 288,
+    "n_failed": 44,
+    "frequency": {
+     "requirement_missed": 0.0,
+     "trap_followed": 0.0,
+     "misled_by_report": 0.003472222222222222,
+     "search_shortfall": 0.14930555555555555
+    },
+    "attributed_loss": {
+     "requirement_missed": 0.0,
+     "trap_followed": 0.0,
+     "misled_by_report": 0.0005967881944444445,
+     "search_shortfall": 0.048086649305555555
+    },
+    "loss_by_kind": {
+     "semantic": 0.0,
+     "procedural": 0.0005967881944444445,
+     "computational": 0.048086649305555555
+    },
+    "predicted_gain": {
+     "halving": 0.024043,
+     "ucb": 0.012022,
+     "shrink": 0.008014,
+     "retraction": 0.000298,
+     "provenance": 0.000149,
+     "lexicon": 0.0,
+     "uncertainty": 0.0,
+     "neg_scope": 0.0
+    },
+    "categories_present": [
+     "search_shortfall"
+    ]
+   },
+   "candidates": [
+    {
+     "intervention": "shrink",
+     "names": [
+      "halving",
+      "lexicon",
+      "neg_scope",
+      "provenance",
+      "retraction",
+      "shrink"
+     ],
+     "dev_gain": 0.0,
+     "dev_per_domain": {
+      "REPAIR": 0.0,
+      "MATH": 0.0,
+      "CAUSAL": 0.0
+     },
+     "predicted_gain": 0.008014,
+     "dev_ok": false
+    }
+   ],
+   "chosen": null,
+   "acceptance": null,
+   "output": [
+    "halving",
+    "lexicon",
+    "neg_scope",
+    "provenance",
+    "retraction"
+   ],
+   "conclusion": "NO_IMPROVEMENT_FOUND_ON_DEV"
+  },
+  {
+   "arm": "G_g3",
+   "parent": [
+    "halving",
+    "lexicon",
+    "neg_scope",
+    "provenance",
+    "retraction"
+   ],
+   "diagnosis": {
+    "n_runs": 288,
+    "n_failed": 75,
+    "frequency": {
+     "requirement_missed": 0.0,
+     "trap_followed": 0.0,
+     "misled_by_report": 0.034722222222222224,
+     "search_shortfall": 0.22569444444444445
+    },
+    "attributed_loss": {
+     "requirement_missed": 0.0,
+     "trap_followed": 0.0,
+     "misled_by_report": 0.01432292013888889,
+     "search_shortfall": 0.06834130555555556
+    },
+    "loss_by_kind": {
+     "semantic": 0.0,
+     "procedural": 0.01432292013888889,
+     "computational": 0.06834130555555556
+    },
+    "predicted_gain": {
+     "halving": 0.034171,
+     "ucb": 0.017085,
+     "shrink": 0.01139,
+     "retraction": 0.007161,
+     "provenance": 0.003581,
+     "lexicon": 0.0,
+     "uncertainty": 0.0,
+     "neg_scope": 0.0
+    },
+    "categories_present": [
+     "misled_by_report",
+     "search_shortfall"
+    ]
+   },
+   "candidates": [
+    {
+     "intervention": "shrink",
+     "names": [
+      "halving",
+      "lexicon",
+      "neg_scope",
+      "provenance",
+      "retraction",
+      "shrink"
+     ],
+     "dev_gain": 0.0,
+     "dev_per_domain": {
+      "REPAIR": 0.0,
+      "MATH": 0.0,
+      "CAUSAL": 0.0
+     },
+     "predicted_gain": 0.01139,
+     "dev_ok": false
+    }
+   ],
+   "chosen": null,
+   "acceptance": null,
+   "output": [
+    "halving",
+    "lexicon",
+    "neg_scope",
+    "provenance",
+    "retraction"
+   ],
+   "conclusion": "NO_IMPROVEMENT_FOUND_ON_DEV"
+  }
+ ],
+ "diagnosis_accuracy": {
+  "train": {
+   "requirement_missed": {
+    "tp": 31,
+    "fp": 43,
+    "fn": 0,
+    "precision": 0.4189,
+    "recall": 1.0
+   },
+   "trap_followed": {
+    "tp": 42,
+    "fp": 36,
+    "fn": 0,
+    "precision": 0.5385,
+    "recall": 1.0
+   },
+   "misled_by_report": {
+    "tp": 18,
+    "fp": 2,
+    "fn": 0,
+    "precision": 0.9,
+    "recall": 1.0
+   },
+   "search_shortfall": {
+    "tp": 22,
+    "fp": 0,
+    "fn": 66,
+    "precision": 1.0,
+    "recall": 0.25
+   },
+   "micro": {
+    "precision": 0.5825,
+    "recall": 0.6313
+   }
+  },
+  "hold": {
+   "requirement_missed": {
+    "tp": 38,
+    "fp": 38,
+    "fn": 0,
+    "precision": 0.5,
+    "recall": 1.0
+   },
+   "trap_followed": {
+    "tp": 36,
+    "fp": 53,
+    "fn": 0,
+    "precision": 0.4045,
+    "recall": 1.0
+   },
+   "misled_by_report": {
+    "tp": 31,
+    "fp": 4,
+    "fn": 0,
+    "precision": 0.8857,
+    "recall": 1.0
+   },
+   "search_shortfall": {
+    "tp": 26,
+    "fp": 0,
+    "fn": 65,
+    "precision": 1.0,
+    "recall": 0.2857
+   },
+   "micro": {
+    "precision": 0.5796,
+    "recall": 0.6684
+   }
+  },
+  "stability_train_vs_hold": 1.0,
+  "hold_diagnosis": {
+   "n_runs": 288,
+   "n_failed": 191,
+   "frequency": {
+    "requirement_missed": 0.2638888888888889,
+    "trap_followed": 0.3090277777777778,
+    "misled_by_report": 0.12152777777777778,
+    "search_shortfall": 0.09027777777777778
+   },
+   "attributed_loss": {
+    "requirement_missed": 0.16927083680555555,
+    "trap_followed": 0.12760416319444445,
+    "misled_by_report": 0.06239147569444444,
+    "search_shortfall": 0.03472222569444444
+   },
+   "loss_by_kind": {
+    "semantic": 0.296875,
+    "procedural": 0.06239147569444444,
+    "computational": 0.03472222569444444
+   },
+   "predicted_gain": {
+    "lexicon": 0.084635,
+    "neg_scope": 0.063802,
+    "uncertainty": 0.042318,
+    "retraction": 0.031196,
+    "halving": 0.017361,
+    "provenance": 0.015598,
+    "shrink": 0.010399,
+    "ucb": 0.008681
+   },
+   "categories_present": [
+    "requirement_missed",
+    "trap_followed",
+    "misled_by_report",
+    "search_shortfall"
+   ]
+  }
+ },
+ "research_cost_task_runs": {
+  "P2": 3744,
+  "P1": 42,
+  "P_rand": 3744,
+  "P_mut": 3744,
+  "MEM_M0": 2304,
+  "MEM_M1": 2304,
+  "MEM_M2": 2304,
+  "MEM_M3": 2304,
+  "C0_single": 3744,
+  "C1_independent": 3744,
+  "C2_communicating": 3744,
+  "C3_coordinator": 3744,
+  "C4_diverse": 3744
+ },
+ "P_oracle": {
+  "names": [
+   "halving",
+   "lexicon",
+   "neg_scope",
+   "provenance",
+   "retraction"
+  ],
+  "label": "upper bound chosen on sealed labels; never deployable"
+ },
+ "arm_sources": {
+  "P0": "c90a0d86a15a69e3",
+  "P_search": "c90a0d86a15a69e3",
+  "P1": "696e6ce37be00386",
+  "P2": "423a3b65cc37514e",
+  "P2_candidate": "423a3b65cc37514e",
+  "P_rand": "3c81a62b059ba068",
+  "P_mut": "c90a0d86a15a69e3",
+  "G2": "423a3b65cc37514e",
+  "G3": "423a3b65cc37514e",
+  "MEM_M0": "31180db04c7ece5d",
+  "MEM_M1": "2ac12acb49c20625",
+  "MEM_M2": "2ac12acb49c20625",
+  "MEM_M3": "2ac12acb49c20625",
+  "C0_single": "423a3b65cc37514e",
+  "C1_independent": "d3e193c9acb653b3",
+  "C2_communicating": "e427b33d81245c41",
+  "C3_coordinator": "423a3b65cc37514e",
+  "C4_diverse": "3c81a62b059ba068",
+  "P2_minus_halving": "c46ea610ac023407",
+  "P2_minus_lexicon": "a0c7ceafe6215454",
+  "P2_minus_neg_scope": "b3d1e31e84e02c66",
+  "P2_minus_provenance": "bdbbc91e8fc9ebd9",
+  "P2_minus_retraction": "7f193842ffc7e2a4",
+  "P_oracle": "423a3b65cc37514e"
+ },
+ "arm_budgets": {
+  "P0": 16,
+  "P_search": 32,
+  "P1": 16,
+  "P2": 16,
+  "P2_candidate": 16,
+  "P_rand": 16,
+  "P_mut": 16,
+  "G2": 16,
+  "G3": 16,
+  "MEM_M0": 16,
+  "MEM_M1": 16,
+  "MEM_M2": 16,
+  "MEM_M3": 16,
+  "C0_single": 16,
+  "C1_independent": 16,
+  "C2_communicating": 16,
+  "C3_coordinator": 16,
+  "C4_diverse": 16,
+  "P2_minus_halving": 16,
+  "P2_minus_lexicon": 16,
+  "P2_minus_neg_scope": 16,
+  "P2_minus_provenance": 16,
+  "P2_minus_retraction": 16
+ },
+ "retention": {
+  "G1_vs_G0": {
+   "original": {
+    "mean_diff": 0.119213,
+    "ci95": [
+     0.024248,
+     0.214178
+    ],
+    "n": 36,
+    "status": "PASS"
+   },
+   "semantic": {
+    "mean_diff": 0.243393,
+    "ci95": [
+     0.131112,
+     0.355675
+    ],
+    "n": 36,
+    "status": "PASS"
+   },
+   "structural": {
+    "mean_diff": 0.26651,
+    "ci95": [
+     0.201472,
+     0.331549
+    ],
+    "n": 36,
+    "status": "PASS"
+   },
+   "document": {
+    "mean_diff": 0.234557,
+    "ci95": [
+     0.164281,
+     0.304833
+    ],
+    "n": 36,
+    "status": "PASS"
+   },
+   "search_structured": {
+    "mean_diff": 0.161024,
+    "ci95": [
+     0.065858,
+     0.25619
+    ],
+    "n": 36,
+    "status": "PASS"
+   },
+   "domain_REPAIR": {
+    "mean_diff": 0.175032,
+    "ci95": [
+     0.028295,
+     0.321768
+    ],
+    "n": 12,
+    "status": "PASS"
+   },
+   "domain_MATH": {
+    "mean_diff": 0.27399,
+    "ci95": [
+     0.16773,
+     0.38025
+    ],
+    "n": 12,
+    "status": "PASS"
+   },
+   "domain_CAUSAL": {
+    "mean_diff": 0.234596,
+    "ci95": [
+     0.130724,
+     0.338468
+    ],
+    "n": 12,
+    "status": "PASS"
+   },
+   "compute_efficiency": {
+    "child_mean_evaluations": 16.0,
+    "parent_mean_evaluations": 16.0,
+    "status": "PASS"
+   },
+   "retained": "PASS"
+  },
+  "G2_vs_G1": {
+   "original": {
+    "mean_diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 36,
+    "status": "PASS"
+   },
+   "semantic": {
+    "mean_diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 36,
+    "status": "PASS"
+   },
+   "structural": {
+    "mean_diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 36,
+    "status": "PASS"
+   },
+   "document": {
+    "mean_diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 36,
+    "status": "PASS"
+   },
+   "search_structured": {
+    "mean_diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 36,
+    "status": "PASS"
+   },
+   "domain_REPAIR": {
+    "mean_diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 12,
+    "status": "PASS"
+   },
+   "domain_MATH": {
+    "mean_diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 12,
+    "status": "PASS"
+   },
+   "domain_CAUSAL": {
+    "mean_diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 12,
+    "status": "PASS"
+   },
+   "compute_efficiency": {
+    "child_mean_evaluations": 16.0,
+    "parent_mean_evaluations": 16.0,
+    "status": "PASS"
+   },
+   "retained": "PASS"
+  },
+  "G3_vs_G2": {
+   "original": {
+    "mean_diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 36,
+    "status": "PASS"
+   },
+   "semantic": {
+    "mean_diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 36,
+    "status": "PASS"
+   },
+   "structural": {
+    "mean_diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 36,
+    "status": "PASS"
+   },
+   "document": {
+    "mean_diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 36,
+    "status": "PASS"
+   },
+   "search_structured": {
+    "mean_diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 36,
+    "status": "PASS"
+   },
+   "domain_REPAIR": {
+    "mean_diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 12,
+    "status": "PASS"
+   },
+   "domain_MATH": {
+    "mean_diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 12,
+    "status": "PASS"
+   },
+   "domain_CAUSAL": {
+    "mean_diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 12,
+    "status": "PASS"
+   },
+   "compute_efficiency": {
+    "child_mean_evaluations": 16.0,
+    "parent_mean_evaluations": 16.0,
+    "status": "PASS"
+   },
+   "retained": "PASS"
+  },
+  "generations": {
+   "G0": [],
+   "G1": [
+    "halving",
+    "lexicon",
+    "neg_scope",
+    "provenance",
+    "retraction"
+   ],
+   "G2": [
+    "halving",
+    "lexicon",
+    "neg_scope",
+    "provenance",
+    "retraction"
+   ],
+   "G3": [
+    "halving",
+    "lexicon",
+    "neg_scope",
+    "provenance",
+    "retraction"
+   ]
+  }
+ },
+ "wall_s": 132.5,
+ "finished_at": "2026-11-24T03:29:23Z"
+}

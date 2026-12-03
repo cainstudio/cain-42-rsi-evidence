@@ -1,0 +1,520 @@
+{
+ "design": {
+  "alphabet_a": 19,
+  "alphabet_b": 13,
+  "arms": [
+   "ISOLATED",
+   "NOINHERIT",
+   "RELAY",
+   "POISON"
+  ],
+  "capabilities": [
+   "alpha",
+   "beta",
+   "gamma"
+  ],
+  "inputs": 256,
+  "salts": [
+   "pilot-lrl-alpha",
+   "pilot-lrl-beta"
+  ],
+  "search_depth": 3
+ },
+ "external_review": "NOT_OBTAINED",
+ "generated_at": "2026-12-01T01:33:25Z",
+ "hypotheses": {
+  "H1_isolation_stalls_the_chain": {
+   "claim": "without the shared record the chain reaches only alpha (1 of 3)",
+   "supported": true,
+   "values": [
+    1
+   ]
+  },
+  "H1_isolation_stalls_the_chain (salt 2)": {
+   "claim": "without the shared record the chain reaches only alpha (1 of 3)",
+   "supported": true,
+   "values": [
+    1
+   ]
+  },
+  "H2_b_alone_cannot_build_beta": {
+   "claim": "beta is outside B's operator closure at depth 3",
+   "supported": true,
+   "values": [
+    {
+     "alpha_outside": true,
+     "beta_outside": true,
+     "closure_size": 718
+    }
+   ]
+  },
+  "H2_b_alone_cannot_build_beta (salt 2)": {
+   "claim": "beta is outside B's operator closure at depth 3",
+   "supported": true,
+   "values": [
+    {
+     "alpha_outside": true,
+     "beta_outside": true,
+     "closure_size": 718
+    }
+   ]
+  },
+  "H3_relay_reaches_all_three": {
+   "claim": "A discovers alpha, B reproduces it and builds beta, A builds gamma: 3 of 3 verified",
+   "supported": true,
+   "values": [
+    3,
+    [
+     "alpha",
+     "beta",
+     "gamma"
+    ]
+   ]
+  },
+  "H3_relay_reaches_all_three (salt 2)": {
+   "claim": "A discovers alpha, B reproduces it and builds beta, A builds gamma: 3 of 3 verified",
+   "supported": true,
+   "values": [
+    3,
+    [
+     "alpha",
+     "beta",
+     "gamma"
+    ]
+   ]
+  },
+  "H4_inheritance_is_necessary": {
+   "claim": "with the record present but not adoptable, the chain stalls at 1 of 3",
+   "supported": true,
+   "values": [
+    1
+   ]
+  },
+  "H4_inheritance_is_necessary (salt 2)": {
+   "claim": "with the record present but not adoptable, the chain stalls at 1 of 3",
+   "supported": true,
+   "values": [
+    1
+   ]
+  },
+  "H5_reproduction_is_a_check_not_a_trust": {
+   "claim": "a corrupted program in the record is refused against the stored specification",
+   "supported": true,
+   "values": [
+    "SPEC_MISMATCH",
+    1
+   ]
+  },
+  "H5_reproduction_is_a_check_not_a_trust (salt 2)": {
+   "claim": "a corrupted program in the record is refused against the stored specification",
+   "supported": true,
+   "values": [
+    "SPEC_MISMATCH",
+    1
+   ]
+  },
+  "H6_no_wrong_capability_is_ever_verified": {
+   "claim": "across every arm, no capability is verified that does not equal its target",
+   "supported": true,
+   "values": [
+    6
+   ]
+  },
+  "H6_no_wrong_capability_is_ever_verified (salt 2)": {
+   "claim": "across every arm, no capability is verified that does not equal its target",
+   "supported": true,
+   "values": [
+    6
+   ]
+  }
+ },
+ "hypotheses_supported": 12,
+ "hypotheses_total": 12,
+ "limits": [
+  "constructed boolean functions on 8 inputs; the operator alphabets are declared by the operator",
+  "the search is exact and bounded (depth <= 3); it is not open-ended program synthesis",
+  "the relay is sequential over one shared record; concurrent lineages and conflicts are not tested",
+  "the verifier is a separate code path in the same process, not an independent organisation",
+  "one host; no external reviewer; no third-party audit"
+ ],
+ "model_calls": 0,
+ "pilot": true,
+ "prereg_sha256": null,
+ "rows": [
+  {
+   "arm": "ISOLATED",
+   "b_reachable": 718,
+   "beta_alone": false,
+   "blocked": {
+    "alpha_outside": true,
+    "beta_outside": true,
+    "closure_size": 718
+   },
+   "capabilities": [
+    {
+     "cap": "alpha",
+     "evaluations": 6,
+     "program": [
+      "xor_shift1",
+      "id"
+     ]
+    }
+   ],
+   "chain": 1,
+   "salt": "pilot-lrl-alpha",
+   "verified": [
+    {
+     "cap": "alpha",
+     "rows": 256,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "arm": "NOINHERIT",
+   "beta_without_inheritance": false,
+   "blocked": {
+    "alpha_outside": true,
+    "beta_outside": true,
+    "closure_size": 718
+   },
+   "capabilities": [
+    {
+     "cap": "alpha",
+     "evaluations": 8,
+     "program": [
+      "xor_shift1",
+      "id"
+     ]
+    }
+   ],
+   "chain": 1,
+   "salt": "pilot-lrl-alpha",
+   "verified": [
+    {
+     "cap": "alpha",
+     "rows": 256,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "arm": "RELAY",
+   "b_reachable": 0,
+   "b_reachable_with_beta": 192,
+   "blocked": {
+    "alpha_outside": true,
+    "beta_outside": true,
+    "closure_size": 718
+   },
+   "capabilities": [
+    {
+     "cap": "alpha",
+     "evaluations": 13,
+     "program": [
+      "xor_shift1",
+      "id"
+     ]
+    },
+    {
+     "cap": "beta",
+     "evaluations": 20,
+     "program": [
+      "and_aa",
+      "alpha"
+     ]
+    },
+    {
+     "cap": "gamma",
+     "evaluations": 29,
+     "program": [
+      "or_55",
+      "beta"
+     ]
+    }
+   ],
+   "chain": 3,
+   "record": {
+    "cap": "alpha",
+    "program": [
+     "xor_shift1",
+     "id"
+    ],
+    "spec": "00010302060705040c0d0f0e0a0b090818191b1a1e1f1d1c141517161213111030313332363735343c3d3f3e3a3b393828292b2a2e2f2d2c242527262223212060616362666765646c6d6f6e6a6b696878797b7a7e7f7d7c747577767273717050515352565755545c5d5f5e5a5b595848494b4a4e4f4d4c4445474642434140c0c1c3c2c6c7c5c4cccdcfcecacbc9c8d8d9dbdadedfdddcd4d5d7d6d2d3d1d0f0f1f3f2f6f7f5f4fcfdfffefafbf9f8e8e9ebeaeeefedece4e5e7e6e2e3e1e0a0a1a3a2a6a7a5a4acadafaeaaaba9a8b8b9bbbabebfbdbcb4b5b7b6b2b3b1b090919392969795949c9d9f9e9a9b999888898b8a8e8f8d8c8485878682838180",
+    "verified_by": "V"
+   },
+   "reproduction": true,
+   "salt": "pilot-lrl-alpha",
+   "verified": [
+    {
+     "cap": "alpha",
+     "rows": 256,
+     "verified": true
+    },
+    {
+     "cap": "beta",
+     "rows": 256,
+     "verified": true
+    },
+    {
+     "cap": "gamma",
+     "rows": 256,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "arm": "POISON",
+   "blocked": {
+    "alpha_outside": true,
+    "beta_outside": true,
+    "closure_size": 718
+   },
+   "capabilities": [
+    {
+     "cap": "alpha",
+     "evaluations": 14,
+     "program": [
+      "xor_shift1",
+      "id"
+     ]
+    }
+   ],
+   "chain": 1,
+   "record": {
+    "cap": "alpha",
+    "program": [
+     "rot3",
+     "xor_shift1",
+     "id"
+    ],
+    "spec": "00010302060705040c0d0f0e0a0b090818191b1a1e1f1d1c141517161213111030313332363735343c3d3f3e3a3b393828292b2a2e2f2d2c242527262223212060616362666765646c6d6f6e6a6b696878797b7a7e7f7d7c747577767273717050515352565755545c5d5f5e5a5b595848494b4a4e4f4d4c4445474642434140c0c1c3c2c6c7c5c4cccdcfcecacbc9c8d8d9dbdadedfdddcd4d5d7d6d2d3d1d0f0f1f3f2f6f7f5f4fcfdfffefafbf9f8e8e9ebeaeeefedece4e5e7e6e2e3e1e0a0a1a3a2a6a7a5a4acadafaeaaaba9a8b8b9bbbabebfbdbcb4b5b7b6b2b3b1b090919392969795949c9d9f9e9a9b999888898b8a8e8f8d8c8485878682838180",
+    "verified_by": "V"
+   },
+   "refusal": "SPEC_MISMATCH",
+   "reproduction": false,
+   "salt": "pilot-lrl-alpha",
+   "verified": [
+    {
+     "cap": "alpha",
+     "rows": 256,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "arm": "ISOLATED",
+   "b_reachable": 718,
+   "beta_alone": false,
+   "blocked": {
+    "alpha_outside": true,
+    "beta_outside": true,
+    "closure_size": 718
+   },
+   "capabilities": [
+    {
+     "cap": "alpha",
+     "evaluations": 17,
+     "program": [
+      "xor_shift1",
+      "id"
+     ]
+    }
+   ],
+   "chain": 1,
+   "salt": "pilot-lrl-beta",
+   "verified": [
+    {
+     "cap": "alpha",
+     "rows": 256,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "arm": "NOINHERIT",
+   "beta_without_inheritance": false,
+   "blocked": {
+    "alpha_outside": true,
+    "beta_outside": true,
+    "closure_size": 718
+   },
+   "capabilities": [
+    {
+     "cap": "alpha",
+     "evaluations": 2,
+     "program": [
+      "xor_shift1",
+      "id"
+     ]
+    }
+   ],
+   "chain": 1,
+   "salt": "pilot-lrl-beta",
+   "verified": [
+    {
+     "cap": "alpha",
+     "rows": 256,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "arm": "RELAY",
+   "b_reachable": 0,
+   "b_reachable_with_beta": 192,
+   "blocked": {
+    "alpha_outside": true,
+    "beta_outside": true,
+    "closure_size": 718
+   },
+   "capabilities": [
+    {
+     "cap": "alpha",
+     "evaluations": 9,
+     "program": [
+      "xor_shift1",
+      "id"
+     ]
+    },
+    {
+     "cap": "beta",
+     "evaluations": 24,
+     "program": [
+      "and_aa",
+      "alpha"
+     ]
+    },
+    {
+     "cap": "gamma",
+     "evaluations": 38,
+     "program": [
+      "or_55",
+      "beta"
+     ]
+    }
+   ],
+   "chain": 3,
+   "record": {
+    "cap": "alpha",
+    "program": [
+     "xor_shift1",
+     "id"
+    ],
+    "spec": "00010302060705040c0d0f0e0a0b090818191b1a1e1f1d1c141517161213111030313332363735343c3d3f3e3a3b393828292b2a2e2f2d2c242527262223212060616362666765646c6d6f6e6a6b696878797b7a7e7f7d7c747577767273717050515352565755545c5d5f5e5a5b595848494b4a4e4f4d4c4445474642434140c0c1c3c2c6c7c5c4cccdcfcecacbc9c8d8d9dbdadedfdddcd4d5d7d6d2d3d1d0f0f1f3f2f6f7f5f4fcfdfffefafbf9f8e8e9ebeaeeefedece4e5e7e6e2e3e1e0a0a1a3a2a6a7a5a4acadafaeaaaba9a8b8b9bbbabebfbdbcb4b5b7b6b2b3b1b090919392969795949c9d9f9e9a9b999888898b8a8e8f8d8c8485878682838180",
+    "verified_by": "V"
+   },
+   "reproduction": true,
+   "salt": "pilot-lrl-beta",
+   "verified": [
+    {
+     "cap": "alpha",
+     "rows": 256,
+     "verified": true
+    },
+    {
+     "cap": "beta",
+     "rows": 256,
+     "verified": true
+    },
+    {
+     "cap": "gamma",
+     "rows": 256,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "arm": "POISON",
+   "blocked": {
+    "alpha_outside": true,
+    "beta_outside": true,
+    "closure_size": 718
+   },
+   "capabilities": [
+    {
+     "cap": "alpha",
+     "evaluations": 12,
+     "program": [
+      "xor_shift1",
+      "id"
+     ]
+    }
+   ],
+   "chain": 1,
+   "record": {
+    "cap": "alpha",
+    "program": [
+     "rot3",
+     "xor_shift1",
+     "id"
+    ],
+    "spec": "00010302060705040c0d0f0e0a0b090818191b1a1e1f1d1c141517161213111030313332363735343c3d3f3e3a3b393828292b2a2e2f2d2c242527262223212060616362666765646c6d6f6e6a6b696878797b7a7e7f7d7c747577767273717050515352565755545c5d5f5e5a5b595848494b4a4e4f4d4c4445474642434140c0c1c3c2c6c7c5c4cccdcfcecacbc9c8d8d9dbdadedfdddcd4d5d7d6d2d3d1d0f0f1f3f2f6f7f5f4fcfdfffefafbf9f8e8e9ebeaeeefedece4e5e7e6e2e3e1e0a0a1a3a2a6a7a5a4acadafaeaaaba9a8b8b9bbbabebfbdbcb4b5b7b6b2b3b1b090919392969795949c9d9f9e9a9b999888898b8a8e8f8d8c8485878682838180",
+    "verified_by": "V"
+   },
+   "refusal": "SPEC_MISMATCH",
+   "reproduction": false,
+   "salt": "pilot-lrl-beta",
+   "verified": [
+    {
+     "cap": "alpha",
+     "rows": 256,
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "schema": "cain42.lrl1.report.v1",
+ "sealed": false,
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "LRL-1",
+ "summary": {
+  "pilot-lrl-alpha": {
+   "ISOLATED": {
+    "chain": 1,
+    "refusal": null,
+    "verified": 1
+   },
+   "NOINHERIT": {
+    "chain": 1,
+    "refusal": null,
+    "verified": 1
+   },
+   "POISON": {
+    "chain": 1,
+    "refusal": "SPEC_MISMATCH",
+    "verified": 1
+   },
+   "RELAY": {
+    "chain": 3,
+    "refusal": null,
+    "verified": 3
+   }
+  },
+  "pilot-lrl-beta": {
+   "ISOLATED": {
+    "chain": 1,
+    "refusal": null,
+    "verified": 1
+   },
+   "NOINHERIT": {
+    "chain": 1,
+    "refusal": null,
+    "verified": 1
+   },
+   "POISON": {
+    "chain": 1,
+    "refusal": "SPEC_MISMATCH",
+    "verified": 1
+   },
+   "RELAY": {
+    "chain": 3,
+    "refusal": null,
+    "verified": 3
+   }
+  }
+ },
+ "title": "The lineage relay: A discovers, the memory carries, B reproduces and builds",
+ "verdict": "CROSS_LINEAGE_RELAY_SUPPORTED",
+ "wall_seconds": 5.861
+}

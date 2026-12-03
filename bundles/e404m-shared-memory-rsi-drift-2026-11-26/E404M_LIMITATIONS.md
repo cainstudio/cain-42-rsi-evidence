@@ -1,0 +1,8 @@
+- Constructed exact-DNF worlds and the published E281 exact-cover learner; not an external benchmark.
+- The strategy space is small and designed (72 configurations); a mutation is a parameter change, not generated source.
+- The drift is a designed one-lier Byzantine panel switch announced to no agent; other drift kinds are not tested.
+- Agents are four real OS processes on one host sharing one SQLite file (WAL); not a multi-host or network boundary.
+- Memory signing keys are derived from a study seed; real identity/KMS is not solved.
+- The sealed measurement uses two fresh worlds per agent-generation; it is a measurement, not a third-party audit.
+- 0 model calls, 0 API; same team wrote the worlds, learner, memory and verifier; external reviewer NOT OBTAINED.
+- AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL. This is a bounded capability result, not general RSI.

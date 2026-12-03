@@ -1,0 +1,99 @@
+{
+  "schema": "cain42.ksr11.causal-bottleneck-model.v1",
+  "generated_at": "2026-12-01T22:20:20Z",
+  "entity": "FIRME AI CORPORATION",
+  "central_question": "Why does CAIN demonstrate bounded first-order gains while recursive discovery repeatedly plateaus after Gen 1?",
+  "prioritized_root_bottleneck": "C1+C2+C3: Scalar priority mutation inside a fixed flat bottom-up beam solver cannot invent new problem representations (residuals, piecewise splits, bidirectional search, hierarchical abstractions).",
+  "candidate_causes": [
+    {
+      "id": "C1",
+      "explanation": "Scalar priority mutation cannot discover sufficiently expressive new strategies",
+      "supporting_evidence": "KSR-7 (H3 null/negative) and KSR-8 (R_SUPREME 0.3236 vs NR_RESTART 0.3354, RND 0.3354) both stalled at G1 despite expanding scalar features from 5 to 10.",
+      "contradictory_evidence": "G0->G1 gained +0.0479 in KSR-8 and +0.355/+0.233 in KSR-7, showing scalar priorities have real first-order value.",
+      "importance": 0.95,
+      "intervention": "Replace scalar priority mutation with typed StructuralPipelineAST discovery (representation transforms + search topologies + wake-sleep abstractions).",
+      "falsifier": "If typed structural discovery fails to beat KSR-8 scalar optimization and random structural search on unseen tasks, C1 is rejected."
+    },
+    {
+      "id": "C2",
+      "explanation": "The representation space is too narrow (flat expressions only; no residuals, conditionals, or learned abstractions)",
+      "supporting_evidence": "KSR-8 H3 expanded scalar features gave only +0.0083 (null); flat trees cannot express piecewise or multi-stage decompositions concisely.",
+      "contradictory_evidence": "None on complex unseen families.",
+      "importance": 0.92,
+      "intervention": "Add residual decomposition, piecewise conditional splitting, and typed parameterized lambda abstractions.",
+      "falsifier": "If adding structural representations produces <0.05 gain over flat expressions on unseen multi-step families."
+    },
+    {
+      "id": "C3",
+      "explanation": "Search operators cannot invent materially different search topologies (stuck in bottom-up beam)",
+      "supporting_evidence": "Fixed bottom-up beam exhausts budget at depth 2-3 regardless of priority score; NR_RESTART and FLAT tied R_SUPREME.",
+      "contradictory_evidence": "Small-depth tasks can be solved by beam alone.",
+      "importance": 0.9,
+      "intervention": "Introduce Bidirectional Meet-in-the-Middle (MITM) and CEGIS fast-probe search operators in the structural AST.",
+      "falsifier": "If MITM/CEGIS structural pipelines fail to beat bottom-up beam at equal evaluation budget."
+    },
+    {
+      "id": "C4",
+      "explanation": "Acceptance gate rejects useful discoveries or saturates early",
+      "supporting_evidence": "KSR-7 24-task gate saturated at 0.875; KSR-8 48-task gate admitted only 0.50/5 generations.",
+      "contradictory_evidence": "Doubling gate from 24->48 in KSR-8 did NOT unlock G2-G5 compounding, proving gate size alone is not the sole cause.",
+      "importance": 0.7,
+      "intervention": "Paired common-random-number multi-tier acceptance with uncertainty-aware promotion and regression guards.",
+      "falsifier": "If paired multi-tier acceptance admits false positives that collapse on sealed sets."
+    },
+    {
+      "id": "C5",
+      "explanation": "Credit assignment cannot identify which structural changes caused improvement",
+      "supporting_evidence": "KSR-7X showed extra meta-evals did not rescue selection; KSR-8 R_SUPREME lost to NR_RESTART.",
+      "contradictory_evidence": "None.",
+      "importance": 0.85,
+      "intervention": "Shapley / leave-one-component-out causal attribution over typed pipeline stages.",
+      "falsifier": "If Shapley causal selection fails to beat random and KSR-8 selection at equal compute."
+    },
+    {
+      "id": "C6",
+      "explanation": "Discovery budget is allocated poorly across tasks/mechanisms",
+      "supporting_evidence": "KSR-8 H10 AUTO_EIG_RQ tied FIXED_RQ (+0.0000) because budget reallocation without better structural operators hits the same ceiling.",
+      "contradictory_evidence": "NR_LONG (5x single budget) also plateaued at 0.3278 in KSR-8.",
+      "importance": 0.55,
+      "intervention": "Test double-compute non-recursive control (2x budget) explicitly against structural recursion.",
+      "falsifier": "If 2x non-recursive compute beats recursive structural discovery, compute allocation dominates recursion."
+    },
+    {
+      "id": "C7",
+      "explanation": "Evaluator cannot distinguish genuine novelty from random success / correlated static tools",
+      "supporting_evidence": "KSR-8 live Track 1 tied Blind 3x (88.9% vs 88.9%) because G0 was near ceiling (83.3%) and static gates had correlated coverage.",
+      "contradictory_evidence": "KSR-8B doubled swe (33.3%->66.7%) when tasks were harder.",
+      "importance": 0.8,
+      "intervention": "Build harder interacting-defect 6-domain tasks + factorial ablation + correlated-oracle audit + adversarial self-challenge.",
+      "falsifier": "If factorial ablation shows KSR-11 hybrid still ties blind 3x on hard interacting-defect tasks."
+    },
+    {
+      "id": "C8",
+      "explanation": "Task families are too predictable or saturated at G0",
+      "supporting_evidence": "KSR-8 Track 1 math/plan/mac hit 100% at G0 one-shot.",
+      "contradictory_evidence": "KSR-8 symbolic domains had only 27.6% G0 baseline (plenty of headroom, yet still plateaued!).",
+      "importance": 0.75,
+      "intervention": "Increase difficulty of live 6-domain tasks to interacting multi-defect bugs AND add deeper generator-disjoint symbolic families.",
+      "falsifier": "If G0 remains >85% on the new KSR-11 live suite."
+    },
+    {
+      "id": "C9",
+      "explanation": "The improvement mechanism itself is fixed even when parameters change",
+      "supporting_evidence": "KSR-8 mutated priority trees using a fixed mutation operator across G1-G5.",
+      "contradictory_evidence": "None.",
+      "importance": 0.88,
+      "intervention": "Allow the meta-discovery policy itself to update operator-composition weights, abstraction library, and causal pruning rules across generations.",
+      "falsifier": "If meta-updated discovery fails to beat frozen G1 discovery on fresh successor families."
+    },
+    {
+      "id": "C10",
+      "explanation": "Recursive process cannot discover improvements outside its inherited mechanism family",
+      "supporting_evidence": "KSR-7 H11 and KSR-8 H2 failed to beat the best pre-declared human heuristic.",
+      "contradictory_evidence": "Compositional combinations of primitives can exceed any single hand-coded heuristic if the primitive algebra is rich enough.",
+      "importance": 0.86,
+      "intervention": "Test autonomous typed pipeline composition + learned wake-sleep abstractions against BOTH random structural search AND strong human structural baselines.",
+      "falsifier": "If composed structural pipelines fail to beat the best single human structural pipeline on unseen families."
+    }
+  ]
+}

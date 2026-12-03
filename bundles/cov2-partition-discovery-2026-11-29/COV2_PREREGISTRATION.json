@@ -1,0 +1,31 @@
+{
+ "schema": "cain42.cov2.prereg.v1",
+ "frozen_at": "2026-11-29T12:29:26Z",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "question": "Can the hidden 3+3 partition be discovered rather than declared, and do interventions help?",
+ "relation": "COV-1 (OMEGA-000000911) showed coverage is the ceiling while declaring the partition; COV-2 removes that gift.",
+ "design": {
+  "generator": "COV-1 class, XOR of two 3-bit group trees, hidden partition (0,1,2)|(3,4,5)",
+  "learner": "enumerate all 10 partitions; inside each, the declared tree class; keep the best-fit pair",
+  "policies": {
+   "PASSIVE80": "80 iid uniform rows",
+   "PASSIVE200": "200 iid uniform rows",
+   "INTERVENTIONAL": "80 iid + 15 pairs x 4 settings with the other four features fixed = 320 rows"
+  },
+  "protocol": "score 200 clean labels per environment; 24 environments per salt; 2 salts"
+ },
+ "hypotheses": {
+  "D1_interventional_reaches_ceiling": "INTERVENTIONAL reaches >= 0.95 on 200 clean labels on both salts.",
+  "D2_interventions_beat_passive": "INTERVENTIONAL beats PASSIVE200 by >= 0.05 on both salts at a reported budget of 320 vs 200.",
+  "D3_partition_recovered": "INTERVENTIONAL recovers the true partition in >= 90% of environments on both salts.",
+  "D4_budget_reported": "Query counts are exact: INTERVENTIONAL 320, PASSIVE200 200.",
+  "D5_deterministic": "Recomputing every environment reproduces every row exactly on both salts.",
+  "D6_external_review": "BLOCKED (no outside reviewer)."
+ },
+ "verdict_rule": "PARTITION_DISCOVERY_SUPPORTED iff D1-D5 SUPPORTED",
+ "pilot_disclosure": "No pilot. Thresholds fixed before the run.",
+ "salt_commitments": [
+  "6fb5e42fe77840f0edf3810c1df98cd3305dc8c225565259c46e4b4b341164ec",
+  "2d7cad53b9204489bf1c5cc2c26054a4d2c7b465ddf9209d33d2f6c1781e2980"
+ ]
+}

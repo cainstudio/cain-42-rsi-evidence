@@ -1,0 +1,50 @@
+{
+ "schema": "cain42.e437m.preregistration.v1",
+ "evolution": "E437-M",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T18:52:55Z",
+ "title": "Signed question-answer binding",
+ "question": "E436-M showed a substituted question defeats the 3-oracle quorum. If every answer is signed and bound to the asked row, can the colony detect the substitution without truth, and what does it still need for liveness?",
+ "design": {
+  "arms": [
+   "honest",
+   "unsigned_sub",
+   "signed_sub",
+   "signed_sub_retry",
+   "signed_label_lie",
+   "signed_forge"
+  ],
+  "worlds_per_salt": 24,
+  "salts": [
+   "primary",
+   "replication"
+  ],
+  "binding": "answer = (qid, row, label, sig); the learner verifies sig and row == asked",
+  "thresholds": {
+   "H1": "unsigned_sub <= 0.35",
+   "H2": "signed_sub zero false accepts",
+   "H3": "signed_sub_retry >= 0.75",
+   "H4": "signed_label_lie >= 0.75",
+   "H5": "signed_forge >= 0.75 and zero forged accepted"
+  },
+  "verdict_rule": "SIGNED_QUESTION_BINDING_SUPPORTED iff H1-H6; PARTIAL iff >=3; else NOT_SUPPORTED"
+ },
+ "hypotheses": {
+  "H1": "unsigned substitution collapses",
+  "H2": "binding detects substitution with no false accept",
+  "H3": "binding + independent retry restores liveness",
+  "H4": "label lies are still handled by the quorum",
+  "H5": "forged signatures are rejected",
+  "H6": "H1-H5 repeat",
+  "H7": "external review BLOCKED"
+ },
+ "salt_commitment_sha256": {
+  "primary": "1f3e0150a4d4f2ee8857130e41aac8bd513814b7904a6d29a8ae05e339bec898",
+  "replication": "3317f466add58bde1bd1c350f9665a518bff2fd40e702c6bc9a89bfb1697f036"
+ },
+ "limits": [
+  "Constructed exact-DNF worlds; deterministic learner; one fixed mapping; the signature check is modelled, not a real Ed25519 exchange.",
+  "The independent retry source is truthful by construction.",
+  "One host; 0 model calls; no external reviewer; no AGI claim."
+ ]
+}

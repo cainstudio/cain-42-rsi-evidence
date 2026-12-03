@@ -1,0 +1,79 @@
+{
+ "schema": "cain42.ksr7.bottleneck-register.v1",
+ "generated_at": "2026-12-01T19:41:07Z",
+ "rule": "Every bottleneck names a reproducible limitation, a measured impact, a proposed repair and a test that would disprove the repair.",
+ "bottlenecks": [
+  {
+   "id": "K1",
+   "status": "CONFIRMED",
+   "title": "The improver does not improve the improver (level-3 plateau)",
+   "evidence": "H3: INT d=0.000 (identical by construction), BOOL d=-0.011 (SIGNIFICANT_BELOW_SESOI); H4 fails on both domains.",
+   "measured_impact": "0 further admissions after generation 1 in 6/6 lineages; all second-order contrasts null or negative.",
+   "repair": "Change the acceptance signal and the representation, not the recursion depth: paired evaluation with an explicit MDE, a sealed-predictive held-out split, and a priority grammar that can express features outside the five declared ones.",
+   "falsifier": "A level-2 candidate improver that beats Q0 at equal total evaluations on generator-disjoint tasks and clears SESOI on both domains."
+  },
+  {
+   "id": "K2",
+   "status": "CONFIRMED",
+   "title": "The acceptance signal saturates before the sealed endpoint",
+   "evidence": "At generation 1 the incumbent's dev rate is 0.875 (INT) / 0.792-0.917 (BOOL) while the sealed mean is 0.762 / 0.592; every later candidate fails the 24-task dev+verify gate.",
+   "measured_impact": "1 admission per lineage; the gate cannot resolve a 0.05 difference at n=24 (MDE 0.06-0.20 on dev-scale contrasts).",
+   "repair": "Paired dev/verify sets sized for MDE <= SESOI, or a sequential e-process that stops only when the 0.05 difference is resolved; calibrate dev->sealed transfer before admission.",
+   "falsifier": "Paired sets at n>=required_n where the admitted generation still fails to beat the incumbent on sealed."
+  },
+  {
+   "id": "K3",
+   "status": "CONFIRMED",
+   "title": "The meta-priority program has no leverage on the argmax",
+   "evidence": "R and NR_RESTART chose the same candidate in 5/5 INT generations on all 3 salts; the priority program reorders expansion but not the selected best.",
+   "measured_impact": "H2/H3/H6/H9 INT are IDENTICAL_BY_CONSTRUCTION, not tests.",
+   "repair": "Use a priority signal that changes the retained set (beam over diverse candidates, learned features from search traces), and report the fraction of generations where the priority changes the argmax as an instrumentation check.",
+   "falsifier": "A priority program that changes the selected candidate in >= 50% of generations and still loses to the control."
+  },
+  {
+   "id": "K4",
+   "status": "CONFIRMED",
+   "title": "No mechanism outside the declared library",
+   "evidence": "H11: INT d=-0.038 (best declared heuristic 0.800 vs discovered 0.762); BOOL d=+0.002 (informative null, MDE 0.005).",
+   "measured_impact": "The discovered improver is a small program (f2 / mul(f1,f3) / add(f1,f3)) and is not better than a hand-written heuristic chosen on the sealed set.",
+   "repair": "Expand the priority grammar and the object DSL, and require a mechanism to beat the best declared heuristic before it counts as a new mechanism.",
+   "falsifier": "A discovered mechanism that beats the best declared heuristic by >= SESOI on both domains."
+  },
+  {
+   "id": "K5",
+   "status": "CONFIRMED",
+   "title": "External reproduction remains zero",
+   "evidence": "/review-rsi.html: 0 signed attestations; the KSR-7 kit ships clean-copy reproduction only.",
+   "measured_impact": "Gate H is BLOCKED; no outside party has re-executed any KSR result.",
+   "repair": "Named external reviewer, source-available reproduction under an agreement, and a signed attestation published unedited.",
+   "falsifier": "One signed external attestation with a reproduced effect inside the preregistered CI."
+  },
+  {
+   "id": "K6",
+   "status": "CLOSED",
+   "title": "Governance probe expired instead of replay-blocked",
+   "evidence": "2/12 replay probes hit the 30 s JIT TTL and were refused as EXPIRED; all 65 admissions consumed exactly one permit.",
+   "measured_impact": "H12 failed only on the predicate, not on an unauthorized admission.",
+   "repair": "Corrected predicate (D3) accepts any typed JIT refusal; future probes capture the reason at close and mint within the TTL.",
+   "falsifier": "Any admission without a consumed permit, or a replay that is accepted."
+  },
+  {
+   "id": "K7",
+   "status": "OPEN",
+   "title": "Cost per accepted improvement is worse than the conventional control",
+   "evidence": "H7: 381.7 vs 295.0 meta evaluations per admission (INT); 392.5 vs 221.3 (BOOL).",
+   "measured_impact": "Recursion is not cheaper; it spends more to find the same single improvement.",
+   "repair": "Spend the budget where the acceptance signal is unresolved (confirm-to-decide), and stop a generation when its MDE cannot clear SESOI.",
+   "falsifier": "Cost(R) <= 0.8 x cost(NR_RESTART) with the same admission quality."
+  },
+  {
+   "id": "K8",
+   "status": "OPEN",
+   "title": "Operator-fixed research questions (not autonomous question generation)",
+   "evidence": "H1-H12 were written by the operator before the freeze; CAIN selected strategies, not questions.",
+   "measured_impact": "Gate A is PARTIAL: strategy selection is real, question generation is not demonstrated.",
+   "repair": "A preregistered question-generation arm whose proposed questions are scored by information gain and compared with an operator schedule.",
+   "falsifier": "Generated questions produce no more decision-grade discoveries than the fixed schedule at equal budget."
+  }
+ ]
+}

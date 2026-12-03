@@ -1,0 +1,65 @@
+{
+ "schema": "cain42.e203.preregistration.v1",
+ "evolution": "E203",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-24T18:48:17Z",
+ "question": "Does the E202 equal-search library advantage generalize to three fresh concept families with fresh salts?",
+ "design": {
+  "families": [
+   "D",
+   "E",
+   "F"
+  ],
+  "dev_tasks_per_family": 16,
+  "sealed_tasks_per_family": 48,
+  "sealed_total": 144,
+  "examples_per_task": 5,
+  "unseen_inputs_per_task": 200,
+  "generations": 4,
+  "promotion": "development only",
+  "final_search": "library, max_len=4, 24,000 candidates",
+  "depth4_control": "primitives, max_len=4, 24,000 candidates",
+  "controls": [
+   "frozen",
+   "random macro",
+   "2x",
+   "E201 2,000-candidate library"
+  ],
+  "fresh_salts": true,
+  "new_families": true,
+  "dev_seeds": {
+   "D": 40000,
+   "E": 50000,
+   "F": 60000
+  }
+ },
+ "hypotheses": {
+  "H1": "G1 vs G0 equal-search library positive, pooled p<0.05",
+  "H2": "G2 vs G1 positive, pooled p<0.05; Holm",
+  "H3": "final equal-search library beats depth-4",
+  "H4": "final beats random",
+  "H5": "final beats frozen",
+  "H6": "dev-only",
+  "H7": "E201 2,000-candidate baseline vs depth-4 (replication)"
+ },
+ "verdict_rule": "EQUAL_SEARCH_LIBRARY_SUPPORTED iff H1,H2 (Holm) and H3 and H5; PARTIAL_TWO_STEPS if H1&H2; otherwise NOT_SUPPORTED. H4/H7 reported.",
+ "engine_sha256": {
+  "e203/engine.py": "84a2df13413088533e8cc75b710e765533af6ac8348a2067b3ff8f4cdfda6793",
+  "e202/engine.py": "5ae50ecfc55ac4d5c82ab917be85796e6de2bd0561f856664a5acbcde42e0a71",
+  "e201/engine.py": "0b670bb11e732dcaab56f90b258b4b0392fbceae43448e17d9bfc2543222e18f"
+ },
+ "salt_commitments_sha256": {
+  "D": "22fed27081aa97e467856f28352b0e452bd40f41f962ab0f611bcb2f32742e25",
+  "E": "de9d71351f1db7c4f4656c6de9a21b8694483b9674858298552d436b52ac18c2",
+  "F": "95be47b47bd93d8595626b00659ed8f9d1e124b80e426d0f4bb5d880c2951cd1"
+ },
+ "salt_master_commitment_sha256": "0df5e867357c8a37ee0b8d0090eb2f1ee5c512fdb4da6eaf10f71e71e58b695f",
+ "limits": [
+  "3 fresh constructed families",
+  "same team",
+  "no external reviewer",
+  "no model calls",
+  "equal candidate budget, not wall-clock/energy",
+  "the E201 l2 is under-budget"
+ ]
+}

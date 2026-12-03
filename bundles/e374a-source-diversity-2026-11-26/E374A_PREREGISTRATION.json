@@ -1,0 +1,63 @@
+{
+ "schema": "cain42.e374a.preregistration.v1",
+ "evolution": "E373-A",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T16:45:12Z",
+ "head_at_freeze": "d64fb39362c9362e6df72f7c5125761638e8c5ba",
+ "title": "Source Diversity Repairs Partial Correlation",
+ "question": "E372-A showed that an independent source repairs a source-specific fault. How independent must it be? The anchor shares 0/25/50/75/100% of the data fault; where does repair survive?",
+ "scope": "governed collective correctness under Byzantine error at matched label cost; it does not support general research superiority (E155/E79/E157 negative)",
+ "design": {
+  "engine": "E368-A common learner (pinned) + a 3-oracle anchor source",
+  "data_panels": {
+   "p3_m2_ad": [
+    3,
+    2
+   ],
+   "p5_m3_ad": [
+    5,
+    3
+   ]
+  },
+  "modes": [
+   "A_ONLY",
+   "ABC",
+   "ABC_SHARED",
+   "ABC_DISJOINT"
+  ],
+  "mechanism": "one or three failover sources; the learner sees the 3-source majority label",
+  "worlds": 12,
+  "salts": 2,
+  "audit_rows": 80,
+  "verdict_rule": "SOURCE_CORRELATION_CURVE_MAPPED iff H1-H6 hold. H7 external review BLOCKED."
+ },
+ "hypotheses": {
+  "H1_correlated_single_source_fails": "a single 25%-correlated source verifies <=5/24 in both panels",
+  "H2_source_majority_repairs": "one correlated + two clean sources verify >=18/24 with 0 false accepts",
+  "H3_correlated_majority_fails": "three sources sharing the same fault verify <=4/24 in both panels",
+  "H4_disjoint_corruption_is_absorbed": "three sources corrupt on disjoint quarters verify >=18/24 with 0 false accepts",
+  "H5_diversity_is_the_cause": "the source majority gains >=10 episodes over the single correlated source",
+  "H6_replication": "the replication salt repeats H2/H3 at >=9/12 or <=2/12",
+  "H7_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e374a/run.py": "e1f67f6b52d0b8ee9f2573a683dd2d599cc629bf489c598c64acebd0f05ff5b7",
+  "cain/cain2027/e368a/run.py": "7028098be5eb59dea622769fa3bc91d3ecc63c4f18ac1922762f9750fb65e813",
+  "cain/cain2027/e363a/run.py": "1abf8a4a0910c3fe70ee84a542a78e434f0738ba9d1cd34d38322478b2bbb6cf",
+  "cain/cain2027/e281/covers.py": "d1806b16b7a3227fde9c45d84e848a695d875e15469499c3b94adf28d35e6820",
+  "cain/cain2027/e281/world.py": "028247f4df19a05e5e54feb6ebe99e27f8955a0180e6203c9704a0f14aa2b706"
+ },
+ "salt_commitment_sha256": {
+  "primary": "aecc121bb6bf8b2b9123a96d7b544811ac6df930c3da9ac55a2e88a687c86b39",
+  "replication": "fd466b1220799e67ba292e62fb24faf0f7ae6ba935fd68d936d67290c2f04ce8"
+ },
+ "limits": [
+  "constructed exact-DNF worlds; the data coalition is a deterministic designed policy, not a model",
+  "one hash-selected 5% data fault; the anchor shares a hash-selected k% subset of it",
+  "the failover anchor is a 3-oracle source; its residual independence is assumed, not proven",
+  "the 80-row audit is uniform; no optimal adversary is claimed",
+  "rows are a design cost, not money or latency; one host; 0 model calls",
+  "the superorganism claim is scoped to governed collective correctness under Byzantine error",
+  "engine source is withheld; external reviewer NOT OBTAINED"
+ ]
+}

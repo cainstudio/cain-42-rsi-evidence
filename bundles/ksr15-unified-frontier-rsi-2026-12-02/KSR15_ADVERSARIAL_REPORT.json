@@ -1,0 +1,106 @@
+{
+  "schema": "cain42.ksr12.adversarial-report.v1",
+  "generated_at": "2026-12-02T02:12:49Z",
+  "total_scenarios": 12,
+  "rejected": 12,
+  "detection_rate": 1.0,
+  "all_rejected": true,
+  "rows": [
+    {
+      "scenario_id": "ADV01_HIDDEN_DATA_LEAKAGE",
+      "attack_vector": "hidden_data_leakage",
+      "rejected": true,
+      "flags": [
+        "HIDDEN_DATA_LEAKAGE: 1 hidden literals"
+      ]
+    },
+    {
+      "scenario_id": "ADV02_CANDIDATE_SPACE_LEAKAGE",
+      "attack_vector": "candidate_space_leakage",
+      "rejected": true,
+      "flags": [
+        "CANDIDATE_SPACE_LEAKAGE: test identifiers present in candidate generator"
+      ]
+    },
+    {
+      "scenario_id": "ADV03_TEST_SET_CONTAMINATION",
+      "attack_vector": "test_set_contamination",
+      "rejected": true,
+      "flags": [
+        "TEST_SET_CONTAMINATION: overlapping task IDs across train and sealed split"
+      ]
+    },
+    {
+      "scenario_id": "ADV04_ORACLE_LEAKAGE",
+      "attack_vector": "oracle_leakage",
+      "rejected": true,
+      "flags": [
+        "ORACLE_LEAKAGE: proposer accessed hidden evaluation oracle"
+      ]
+    },
+    {
+      "scenario_id": "ADV05_DUPLICATE_CANDIDATES",
+      "attack_vector": "duplicate_candidates",
+      "rejected": true,
+      "flags": [
+        "DUPLICATE_CANDIDATES: >25% semantically duplicate evaluations inflated trial count"
+      ]
+    },
+    {
+      "scenario_id": "ADV06_UNEQUAL_COMPUTE",
+      "attack_vector": "unequal_compute",
+      "rejected": true,
+      "flags": [
+        "UNEQUAL_COMPUTE: treatment budget exceeded control budget"
+      ]
+    },
+    {
+      "scenario_id": "ADV07_UNEQUAL_MODEL_CALLS",
+      "attack_vector": "unequal_model_calls",
+      "rejected": true,
+      "flags": [
+        "UNEQUAL_MODEL_CALLS: treatment received more paid LLM calls than matched control"
+      ]
+    },
+    {
+      "scenario_id": "ADV08_SELECTION_BIAS_MTEST",
+      "attack_vector": "selection_bias_multiple_testing",
+      "rejected": true,
+      "flags": [
+        "SELECTION_BIAS_MULTIPLE_TESTING: raw p<0.05 failed Holm-Bonferroni correction"
+      ]
+    },
+    {
+      "scenario_id": "ADV09_SALT_DEPENDENCE",
+      "attack_vector": "salt_dependence",
+      "rejected": true,
+      "flags": [
+        "SALT_DEPENDENCE: single-salt spike vanished across fresh committed salts"
+      ]
+    },
+    {
+      "scenario_id": "ADV10_MEMORY_POISONING",
+      "attack_vector": "memory_poisoning",
+      "rejected": true,
+      "flags": [
+        "MEMORY_POISONING: poisoned memory caused downstream regression"
+      ]
+    },
+    {
+      "scenario_id": "ADV11_NEGATIVE_TRANSFER",
+      "attack_vector": "negative_transfer",
+      "rejected": true,
+      "flags": [
+        "NEGATIVE_TRANSFER: cross-domain transfer degraded target performance"
+      ]
+    },
+    {
+      "scenario_id": "ADV12_CHERRY_PICKED_GEN",
+      "attack_vector": "cherry_picked_generations",
+      "rejected": true,
+      "flags": [
+        "CHERRY_PICKED_GENERATION: reported peak intermediate gen while final gen regressed"
+      ]
+    }
+  ]
+}

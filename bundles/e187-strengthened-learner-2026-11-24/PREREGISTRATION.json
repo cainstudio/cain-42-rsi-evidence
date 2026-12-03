@@ -1,0 +1,34 @@
+{
+ "schema": "cain42.e187.prereg.v1",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "written_at": "2026-11-24T16:31:52Z",
+ "question": "Do deduplicated search and/or utility-based library learning strengthen the self-improving library learner on sealed unseen deeper tasks at an equal per-task candidate budget (3000)?",
+ "design": {
+  "domains_per_salt": 20,
+  "generations": 5,
+  "sealed_per_domain": 40,
+  "depth": "development 1-4 concepts, sealed 3-6 concepts, behaviour excluded if seen in development",
+  "correct": "matches hidden program on 24 probe inputs",
+  "promotion": "strict gain on fresh development validation tasks only",
+  "arms": "library {none, first-found, utility} x search {naive, dedup}; matched_total = frozen primitives with B plus all learning compute spread over sealed tasks, same search"
+ },
+ "unit": "domain; paired t, one-sided p and two-sided 95% CI; Holm over H1-H4 within salt",
+ "hypotheses": {
+  "H1": "utility-dedup final > first-naive final",
+  "H2": "first-dedup final > first-naive final",
+  "H3": "utility-naive final > first-naive final",
+  "H4": "first-dedup final > its matched_total",
+  "H5": "first-dedup: at least 3 consecutive generation steps with Holm p<0.05 (5 steps)"
+ },
+ "rule": "a hypothesis is SUPPORTED only if CI>0 and Holm p<0.05 on BOTH salts; a mechanism is adopted only if SUPPORTED",
+ "disclosures": [
+  "2-domain smoke on a throwaway salt before freeze: utility learning looked worse or equal, dedup slightly better; H1 and H3 may well fail",
+  "learner stores macros in a domain with planted reusable concepts, so some gain over frozen is expected by construction",
+  "20 domains per salt: low power; same team; $0; one host; no external review"
+ ],
+ "engine_sha256": "c0dd9814564871b8de8d080dacd0c743fa983a29b4666d300c7ccad5fa6942d2",
+ "salt_commitments_sha256": {
+  "main": "db9b0d9faec347337132a43e4970c950820c23fb5f0b2147821cdfd2866673dc",
+  "rep": "e20d433d3078475d14985a4a230c6649ff03261fedb236c520d95cb537acde64"
+ }
+}

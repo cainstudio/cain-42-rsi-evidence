@@ -1,0 +1,50 @@
+{
+ "created_at": "2026-12-01T01:06:52Z",
+ "decidability": {
+  "n_per_rung": 20,
+  "rule": "exact counts; one failed task fails the arm gate",
+  "unit": "one task at a rung"
+ },
+ "design": {
+  "arms": [
+   "FIXED",
+   "SELF_REWRITE",
+   "OPEN_STREAM",
+   "EXCHANGE_RANDOM",
+   "EXCHANGE",
+   "UNVERIFIED",
+   "ORACLE"
+  ],
+  "base_levels": [
+   1,
+   2,
+   3
+  ],
+  "exchange_packages": 97,
+  "levels": 100,
+  "tasks_per_rung": 20,
+  "tools_per_level": 8
+ },
+ "disclosure": {
+  "external_review": "NOT_OBTAINED",
+  "no_model_calls": true,
+  "scope": "constructive coverage architecture with 100 distinct tool families; 100 levels are coverage levels, not 100 levels of intelligence"
+ },
+ "engine_files": {
+  "cain/rsi_depth100/run.py": "cf05218f47bc26c9b321d34783b251f0a5ae3812658ab24e177bf13b35abca8b"
+ },
+ "hypotheses": {
+  "H1": "base 20/20 at rung 3 and 0/20 at rungs 4-100",
+  "H2": "verified exchange solves 20/20 at every rung 4..100 in 97 packages with 0 poison",
+  "H3": "depth is linear: 97 levels cost 97 packages, no superlinear or compounding gain",
+  "H4": "1,000 same-alphabet rewrites and an open stream stay 0/20",
+  "H5": "unverified admits 194 false tools; verified admits 0",
+  "H6": "H1-H5 on both salts"
+ },
+ "prereg_sha256": "535955eb01bf6295ffd19a763acf3426a6d9f0aa7b36c4c6b72ad8cb5d3d58e7",
+ "question": "Can a 100-level coverage architecture reach every level, and does depth compound?",
+ "salt_commitment": "ca89824a55c87fc29b5977119ef002f29be3209030e28d67cef2036f666e1a9f",
+ "schema": "cain42.rsi_depth100.preregistration.v1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "DEPTH-100"
+}

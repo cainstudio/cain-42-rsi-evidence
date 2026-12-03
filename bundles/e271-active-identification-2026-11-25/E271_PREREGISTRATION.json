@@ -1,0 +1,61 @@
+{
+ "schema": "cain42.e271.preregistration.v1",
+ "evolution": "E271",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T13:27:42Z",
+ "head_at_freeze": "3eac5c0f93607dc861978fc176fe68604ba68ec8",
+ "title": "Active structure identification: choosing labels to identify a DNF rule",
+ "question": "Can an active query policy identify the exact DNF rule with fewer labels than random labelling, when both start from the same 16 labels and have the same 80-label budget?",
+ "motivation": "E265-X recovered exact DNF structure from passive samples but left the mechanism open (H5 failed). E271 changes the interface: instead of more passive data, the learner chooses which row to label, using disagreement among the minimal covers still consistent with the labels it has.",
+ "design": {
+  "env": "noise-free DNF; 8 features; exact-length 3-literal terms; 3 terms; one negated literal",
+  "seed_labels": 16,
+  "budget": 80,
+  "arms": [
+   "active",
+   "random"
+  ],
+  "active_policy": "maintain every minimal <=3-term cover consistent with observed labels; ask the unlabelled row (from the next 96 in a fixed shuffle) with the highest min(positives, negatives) disagreement among surviving covers",
+  "random_policy": "uniformly random unlabelled row from the same fixed shuffle",
+  "identification": "all surviving covers are semantically identical to the true rule, with no enumeration cap hit; caps are counted and H4 fails if any cap is hit",
+  "cap": 800,
+  "sealed_worlds": {
+   "primary": 48,
+   "replication": 48
+  },
+  "seed_rule": "seed = int.from_bytes(sha256('e271' + salt + index)[:8], 'big')",
+  "checkpoint": "448-term candidate hash + single-term validation scores + hash chain; resume recompute",
+  "external": "NOT_OBTAINED",
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_active_identifies": "active identifies >= 44/48 primary worlds exactly within 80 labels",
+  "H2_fewer_labels": "active mean labels-to-identification is at least 20% lower than random AND the paired one-sided sign test (active < random, ties excluded) has p < 0.01",
+  "H3_replication": "the replication salt repeats H1 (>=44/48) and H2 (>=20% reduction, p < 0.01)",
+  "H4_exactness": "zero enumeration cap hits across all runs; every identified world ends with one distinct cover equal to the true rule",
+  "H5_budget_48": "at a 48-label budget active identifies more worlds than random (exact McNemar one-sided p < 0.05)",
+  "H6_checkpoint_resume": "checkpoint chain and resume recompute verify"
+ },
+ "verdict_rule": "ACTIVE_STRUCTURE_IDENTIFICATION_SUPPORTED iff H1-H6 are all SUPPORTED; H7 external review is BLOCKED and is not required to run",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "hypothesis": "H7_external_review"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e271/world.py": "0ae84c1ae6195179856209f04bf29d5f42e22182027dadfd05d77652945a5627",
+  "cain/cain2027/e271/active.py": "c8699d82384ae0079a586b645b594df2d2959e7cf596ce6fa88e6d2d5501cc5b",
+  "cain/cain2027/e271/run.py": "aaa3d75d73ac6dd1bc8793a9267b8b3832c1e44b1909598ecac86cedd702d50b",
+  "cain/cain2027/e271/prereg.py": "53140ba58f620acdca2ada8938e394bba2b1b2fd7914acdab91961778ae722fd"
+ },
+ "salt_commitment_sha256": {
+  "primary": "e81dcd9289a2939b76933da8dd28a32300add963c88db5b4ecd10b31349056de",
+  "replication": "47710a38e22d893e7f6f4444c41b9e6acec0503785fddcf57b7939e5ce3901a6"
+ },
+ "limits": [
+  "constructed noise-free DNF; 8 features, 3 terms of 3 literals, one negation",
+  "the active policy is a disagreement heuristic over enumerated covers, not a learned policy",
+  "48 sealed worlds per salt; 96 sealed worlds total; 80-label budget",
+  "external reviewer NOT OBTAINED; same team wrote worlds, policy and verifier",
+  "no third-party audit; no model call; no API spend; not general intelligence"
+ ]
+}

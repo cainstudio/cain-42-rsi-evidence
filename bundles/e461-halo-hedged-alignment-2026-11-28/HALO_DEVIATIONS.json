@@ -1,0 +1,35 @@
+{
+ "schema": "cain42.halo.deviations.v1",
+ "deviations": [
+  {
+   "id": "D0",
+   "phase": "design",
+   "kind": "PILOT_SELECTION",
+   "text": "The operating point (96 attempts per mission, a one-round probe, a tempered prior of 1 pseudo-observation per cell, the 1.2-nat ambiguity threshold) was fixed on two non-sealed pilot salts (artifacts/halo/pilot/, HALO_PILOT.json)."
+  },
+  {
+   "id": "D1",
+   "phase": "pre-result",
+   "kind": "SALT_BUG",
+   "text": "The first launch hashed the world on the salt LABEL rather than the salt value, so both 'salts' were the same world; the run is invalid and no result was retained (artifacts/halo/failed-local/). The engine now uses the revealed salt value; fresh salts were committed afterwards."
+  },
+  {
+   "id": "D2",
+   "phase": "pilot",
+   "kind": "PRIMARY_ARM_CHANGE",
+   "text": "On a fresh-salt pilot (artifacts/halo/pilot2/, HALO_PILOT2.json) the original primary arm (HEDGE_C3: hedge until 3.3:1, then commit) beat COMMIT1 by 27 on salt 1 and lost by 3 on salt 2. The primary policy was therefore fixed to the posterior-predictive rule (HEDGE_GREEDY), which minimises expected 0/1 loss for the chosen family and does not condition on a single alignment; the threshold variants remain secondary, reported arms. This choice was made BEFORE the sealed run, with fresh salts the designer had not seen. Misallocation and the near-oracle fraction are reported, not gated."
+  },
+  {
+   "id": "D3",
+   "phase": "pre-result",
+   "kind": "REPORTING",
+   "text": "The per-mission misallocation count is exported so the auditor can recompute the fraction; no number changed."
+  },
+  {
+   "id": "D4",
+   "phase": "post-run",
+   "kind": "VERIFIER_ONLY",
+   "text": "A pre-publication audit found three tamper classes the first auditor did not bind: an edit to a hypothesis detail field and an edit or deletion in the exported rows file. The rows file is now bound by rows_sha256 in the report and every hypothesis detail is checked against the replay. This is a reporting/verification change only: no world, salt, policy, threshold or measurement changed, and the same committed salts were retained (the earlier freeze is preserved as HALO_PREREGISTRATION_FREEZE.v1.json)."
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "schema": "cain42.e458p.preregistration.v1",
+ "evolution": "E458-P",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T13:21:49Z",
+ "head_at_freeze": "51cb55b56ab64557c855f526b482f5e9d20c099b",
+ "title": "The Cause Set: a minimal signed explanation of a governed promotion",
+ "question": "When a colony sharing one governed memory promotes a candidate, can it issue a minimal, signed, replayable set of the records that caused the decision, such that the set alone reproduces it, every single removal changes it, a random set of the same size does not, and a false record is rejected?",
+ "design": {
+  "domain": "8 candidates, 48 signed experiment records (6 per candidate, 4 agents), eligibility quorum 4, winner by mean score, ties to the lowest id",
+  "cause_set": "greedy minimal sufficient subset of records that replays the winner; every single removal must change the winner",
+  "random_control": "100 uniform subsets of the cause set's size",
+  "poison": "the insider adds three false 100-score records to the weakest candidate; verification recomputes each record from the salt, world, candidate and slot",
+  "worlds": "24 per committed salt (2 salts)",
+  "salts": 2,
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_sufficient_minimal": "every cause set replays the winner and every single removal changes it (24/24 both salts)",
+  "H2_compression": "mean cause-set size <= 40% of 48 records on both salts",
+  "H3_selection": "mean random same-size reproduction <= 0.50 on both salts",
+  "H4_cross_agent": "the cause set spans >=2 agents in >=80% of worlds on both salts",
+  "H5_poison": "unverified poison wins and appears in the cause set; verified recomputation rejects it and restores the winner",
+  "H6_governance": "chain, signatures, cross-tenant read/write, replay, no-authority and tamper detection pass on both salts",
+  "H7_external_review": "independent review (BLOCKED; NOT_OBTAINED)"
+ },
+ "verdict_rule": "CAUSE_SET_PROVENANCE_SUPPORTED iff H1-H6 are SUPPORTED; otherwise NOT_SUPPORTED",
+ "salts_commitment": {
+  "salt1": "81151f9c0030c075aa912cdefc7d7fe1ec8231c0ebb59244858e6340c3fcc560",
+  "salt2": "8e08e416a706126c2ea0db0edf7089ae91d7d9ecc673f6558ca22460a0a5e375"
+ },
+ "engine_sha256": {
+  "cain/cause_set/run.py": "ad76da66df542065590c4e4efd96ee46abdb347ad5f17f3d4809e3b024a61ed4",
+  "cain/cause_set/domain.py": "0b07c8954243d90e9bbb55280a3d78faabd80ca3c0658a67675426155ef4f254",
+  "cain/cause_set/memory.py": "2b02c7a1762473b6d9a28c533e2a649b4145773da1d605fdbad71f84b8e83f9b"
+ },
+ "limits": [
+  "Constructed scored-record microcosm; deterministic arithmetic, not LLM agents.",
+  "The eligibility quorum is four, so a candidate's minimal support includes four of its records; the measured questions are sufficiency, minimality, selection, cross-agent composition and poison.",
+  "The decision is a mean score with a fixed tie-break; it is not a trained model.",
+  "The insider is a declared weak adversary (three false 100-score records on the weakest candidate).",
+  "One host; two committed salts; external reviewer NOT OBTAINED."
+ ]
+}

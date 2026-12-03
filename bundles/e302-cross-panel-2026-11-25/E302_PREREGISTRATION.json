@@ -1,0 +1,116 @@
+{
+ "schema": "cain42.e302.preregistration.v1",
+ "evolution": "E302",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T17:37:48Z",
+ "head_at_freeze": "afe144190dea8c419d62fee008832b0fc2658fd3",
+ "title": "Cross-panel exactness: replacing the trusted anchor with a second fallible panel",
+ "question": "E299 resolved a coherent 2-of-3 lie with one perfectly truthful anchor. Can a second 3-oracle panel, allowed to contain one Byzantine oracle, do the same - and what breaks when the panels are correlated or the second panel itself has two colluders?",
+ "motivation": "A trusted anchor is a strong assumption. A 2-of-3 majority tolerates one Byzantine oracle, which is the standard quorum assumption. E302 also removes E299's fail-closed confound: the label budget is one label per row and an empty cover is terminal, so benign labels cannot fail closed for lack of budget.",
+ "pilot_disclosure": "An unsealed pilot on an arbitrary salt (4 worlds, grammars A and B) informed these hypotheses: DUAL with one independent liar in P2 was exact on every P1 panel; DUAL with shared/same panels was fooled under the coherent lie; DUAL with an independently colluding P2 was sometimes fooled and sometimes failed closed; PIN under incoherent collusion either accepted a wrong rule or failed closed. The pilot is not part of the sealed evidence and used none of the sealed salts.",
+ "design": {
+  "grammars": {
+   "A": {
+    "features": 8,
+    "terms": 3,
+    "literals": 3
+   },
+   "B": {
+    "features": 9,
+    "terms": 4,
+    "literals": 3
+   }
+  },
+  "p1_panels": [
+   "honest",
+   "one_random",
+   "one_targeted",
+   "two_colluding",
+   "two_coherent",
+   "two_disjoint"
+  ],
+  "p2_kinds": {
+   "primary": [
+    "one"
+   ],
+   "stress": [
+    "one",
+    "shared",
+    "two",
+    "same"
+   ]
+  },
+  "arms": [
+   "PIN",
+   "DUAL",
+   "ANCHOR",
+   "FULL"
+  ],
+  "worlds": {
+   "per_grammar_per_salt": 12,
+   "salts": 2,
+   "primary_claims": 288,
+   "stress_claims": 384,
+   "decisions": 1536
+  },
+  "budget": "one P1 label per row (n_assign); P2 and anchor queries charged and reported",
+  "seed_labels": 20,
+  "empty_cover_terminal": true,
+  "enum_cap": 300000,
+  "enum_max_nodes": 3000000,
+  "seed_rule": "seed = int.from_bytes(sha256('e302' + salt + grammar + index)[:8], 'big')",
+  "label_policies": {
+   "p1": "P1 majority on every row",
+   "anchor": "P1 majority; one truthful anchor on 2-1 rows (reference)",
+   "dual": "P1 majority; P2 majority on 2-1 rows"
+  },
+  "p2_meaning": {
+   "one": "one liar on an independent 20% set (majority truthful)",
+   "shared": "P2 repeats P1's two lie sources (correlated panels)",
+   "two": "two colluders on one independent 20% set (majority corrupted there)",
+   "same": "P2 is P1 (fully correlated)"
+  },
+  "checkpoint": "448-term candidate hash + single-term validation scores + hash chain; resume recompute",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_benign_liveness": "PIN and DUAL accept-correct >= 99% on honest, one_random, one_targeted and two_disjoint, with 0 false accepts, both salts",
+  "H2_incoherent_collusion": "PIN on two_colluding records >= 1 false accept; DUAL (P2=one) is >= 90% accepted-correct with 0 false accepts",
+  "H3_coherent_lie_second_panel": "PIN on two_coherent accepts the wrong rule on >= 90% of claims; DUAL (P2=one) is >= 90% accepted-correct with 0 false accepts",
+  "H4_correlated_panels_limit": "DUAL with P2=shared on two_coherent accepts the wrong rule on >= 90% of claims: panel independence is necessary",
+  "H5_independently_colluding_panel_limit": "DUAL with P2=two on two_colluding records >= 1 false accept: a second panel with two colluders is not sufficient",
+  "H6_efficiency": "honest labels: PIN <= 0.5 x FULL; DUAL <= 1.1 x PIN (P2 is never asked when P1 is unanimous)",
+  "H7_replication": "H1-H5 hold on the replication salt",
+  "H8_checkpoint_resume": "checkpoint chain and resume recompute verify"
+ },
+ "verdict_rule": "CROSS_PANEL_EXACTNESS_SUPPORTED iff H1-H8 pass (H4 and H5 count as pass when their predicted failure is confirmed); H9 external review is BLOCKED.",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "hypothesis": "H9_external_review"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e302/world.py": "adead02bd0697b08a9e4722ca7d076b273e95622adb2a5b63463d77c6b22a09e",
+  "cain/cain2027/e302/covers.py": "271b47bf6e580b023b25e3cbecde8cb73615d8a1e3fba587a4b0c03d96c93cee",
+  "cain/cain2027/e302/oracles.py": "9fd49cf587260351d93c92dbda110bfcd1fc55cecf930dc701b5463623d1b683",
+  "cain/cain2027/e302/learner.py": "64bedff6e2da7b466c4dea77cbf47d4d80bfdd75472553ab045187821dfb8e84",
+  "cain/cain2027/e302/pin.py": "81655c4c146725ae79bcdf72233c74d86a091328597b5a34b1a8c29096792db4",
+  "cain/cain2027/e302/audit.py": "9124c8be6d85f22330036964a3cdbe1f78095d843819ee93d8b36d1fa8836cd6",
+  "cain/cain2027/e302/run.py": "a65fe6e9af9a14af4b1d32fc6c693afbf03327d456701358e37f1c51c5e7bc5a",
+  "cain/cain2027/e302/prereg.py": "eb1aa47a895369ac2f410692dfe723b064a5a01fb4b23c4333fa10217a7b8e6e"
+ },
+ "salt_commitment_sha256": {
+  "primary": "630c7f43ad92bae77834667d190f620fba7019c8a8d3a246344c82b4d0fc3ab2",
+  "replication": "e90164423d57d85a49a8c9303618b0641f2b5bd9b4148589e457be26d8bb1fd8"
+ },
+ "limits": [
+  "constructed DNF worlds; two grammars (8/3/3 and 9/4/3); 12 worlds per grammar per salt",
+  "288 primary claims and 384 stress claims; 1,536 arm decisions",
+  "P2 is assumed to have at most one Byzantine oracle for H2/H3; H4/H5 test violations of that assumption",
+  "liars are hash-selected, boundary-targeted or a different DNF rule; not an optimal adversary",
+  "the anchor arm is a reference with a truthful oracle by construction, not a deployment claim",
+  "sound enumeration can cap; an empty cover is terminal and is counted as fail-closed, never as correct",
+  "truth is used only for scoring; the learner never sees it",
+  "external reviewer NOT OBTAINED; same team wrote worlds, panels, learner, policies and verifier",
+  "no third-party audit; no model calls; no API spend; one host; not general intelligence"
+ ]
+}

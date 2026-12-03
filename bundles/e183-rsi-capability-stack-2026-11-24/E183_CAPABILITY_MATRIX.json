@@ -1,0 +1,83 @@
+{
+ "schema": "cain42.e183.capabilities.v1",
+ "generated_at": "2026-11-24T16:00:34Z",
+ "label": "EXPLORATORY",
+ "run": "B (24 sealed tasks)",
+ "passed": 11,
+ "total": 12,
+ "tests": [
+  {
+   "id": "C01",
+   "feature": "failure diagnosis",
+   "passed": false,
+   "detail": "precision 0.41, recall 0.39 (predict macro-help on G0 failures)"
+  },
+  {
+   "id": "C02",
+   "feature": "macro proposal",
+   "passed": true,
+   "detail": "11 macros proposed"
+  },
+  {
+   "id": "C03",
+   "feature": "isolation (AST allowlist)",
+   "passed": true,
+   "detail": "import os refused; benign function accepted"
+  },
+  {
+   "id": "C04",
+   "feature": "independent sealed evaluation",
+   "passed": true,
+   "detail": "24 sealed tasks, new compositions, disjoint seeds"
+  },
+  {
+   "id": "C05",
+   "feature": "compute control",
+   "passed": true,
+   "detail": "frozen library at 2x budget each generation"
+  },
+  {
+   "id": "C06",
+   "feature": "promotion gate",
+   "passed": true,
+   "detail": "each generation promoted or rolled back"
+  },
+  {
+   "id": "C07",
+   "feature": "rollback path",
+   "passed": true,
+   "detail": "generation 3/4 rolled back after no sealed gain"
+  },
+  {
+   "id": "C08",
+   "feature": "rollback exactness",
+   "passed": true,
+   "detail": "duplicate-macro candidate 0.5417 <= parent 0.5417; parent kept"
+  },
+  {
+   "id": "C09",
+   "feature": "capability retention",
+   "passed": true,
+   "detail": "all G0-solved sealed tasks remain solved"
+  },
+  {
+   "id": "C10",
+   "feature": "compounding",
+   "passed": true,
+   "detail": "sealed curve [0.333333, 0.416667, 0.541667, 0.541667, 0.541667]"
+  },
+  {
+   "id": "C11",
+   "feature": "persistence",
+   "passed": true,
+   "detail": "checkpoint save/load hash and library match"
+  },
+  {
+   "id": "C12",
+   "feature": "kill switch",
+   "passed": true,
+   "detail": "kill before generation 1; library remains the frozen 12 primitives"
+  }
+ ],
+ "failure": "failure diagnosis (C01) is partial: precision 0.41, recall 0.39; this matches E179's generation-1 diagnosis blind spot (its diagnosis only flags patches matching observed errors, missing the largest available gain)."
+}

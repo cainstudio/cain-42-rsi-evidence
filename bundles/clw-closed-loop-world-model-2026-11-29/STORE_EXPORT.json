@@ -1,0 +1,999 @@
+{
+ "schema": "cain42.clw.store_export.v1",
+ "stores": [
+  {
+   "salt_id": "salt1",
+   "public_key": "d2e695f48505c3115dbefdb0d2a9e98aff7ac7bd8787eb3789d15de4bbd4e76b",
+   "entries": [
+    {
+     "seq": 0,
+     "kind": "discovery",
+     "key": "discovery-app1-planning",
+     "value": {
+      "baseline": {
+       "accuracy": 0.6331,
+       "adapt_acc": 0.6521,
+       "brier": 0.3392,
+       "cf_accuracy": 0.5793,
+       "ece": 0.3269,
+       "log_loss": 1.2069,
+       "n_plan_steps": 240,
+       "n_pred_bits": 3840,
+       "planning_exact": 0.0,
+       "planning_score": 0.4681,
+       "post_change_acc": 0.637,
+       "pre_change_acc": 0.6292
+      },
+      "calls": 16,
+      "evidence": "f53387b279ec95919eeb00155dfe3bd893861cedaa2f445896a4fa34fab7360c",
+      "question": "can a learned hidden-regime world model plan better than persistence on an unfamiliar environment?",
+      "research_procedure": "R0",
+      "selected": "wm-pe4-s02"
+     },
+     "ts": "2026-11-29T02:56:27Z",
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "hash": "a38ab75a49201d71857d567b1b8f973c799faa11e2d6dfdb7a65225235bfcec5",
+     "sig": "b39621ac467f60646abe8de4f8f9ba22ab10fd6ae864272ca58d133a469e4c8452333e83473e0cba453b3ce0ab58564c84d73bee09c124605e5b8989ae866a09",
+     "tenant": "cain42-organism"
+    },
+    {
+     "seq": 1,
+     "kind": "certification",
+     "key": "cert-wm-pe4-s02-v1",
+     "value": {
+      "capability_id": "wm-pe4-s02",
+      "certified": true,
+      "checks": {
+       "calibration": true,
+       "counterfactual": true,
+       "planning_gain": true,
+       "prediction": true
+      },
+      "criteria": {
+       "calibration": "<= 0.10",
+       "counterfactual": ">= 0.75",
+       "planning_gain": ">= baseline 0.468 + 0.1",
+       "prediction": ">= 0.8"
+      },
+      "evidence": "8a3a56f0d1c32100ef2bbe490ec5a1a2635ab61f91183effd835a95dfd6e163f",
+      "family": "CERT",
+      "metrics": {
+       "accuracy": 0.9827,
+       "adapt_acc": 0.9833,
+       "brier": 0.0171,
+       "cf_accuracy": 0.989,
+       "ece": 0.017,
+       "log_loss": 0.0905,
+       "n_plan_steps": 240,
+       "n_pred_bits": 3360,
+       "planning_exact": 0.475,
+       "planning_score": 0.8208,
+       "post_change_acc": 0.9839,
+       "pre_change_acc": 0.9815
+      }
+     },
+     "ts": "2026-11-29T02:56:36Z",
+     "prev": "a38ab75a49201d71857d567b1b8f973c799faa11e2d6dfdb7a65225235bfcec5",
+     "hash": "04eb197d86a349b3741b747983728e17075034440e7c79f1024f5e54047653c5",
+     "sig": "0e533eb4f657a0c043c5588b5fb8be4c84b43e6d72a92fbbfb27e6684f861c4c85801580d5c9cb616fb7a602a2fff96eaf17a41049df2edcfad37394f5aab20f",
+     "tenant": "cain42-organism"
+    },
+    {
+     "seq": 2,
+     "kind": "capability",
+     "key": "wm-pe4-s02",
+     "value": {
+      "capability_id": "wm-pe4-s02",
+      "certification": "cert-wm-pe4-s02-v1",
+      "config": {
+       "probe_every": 4,
+       "switch": 0.02,
+       "train_episodes": 10
+      },
+      "dependencies": [
+       "cain.world_model"
+      ],
+      "evaluation": {
+       "accuracy": 0.9827,
+       "adapt_acc": 0.9833,
+       "brier": 0.0171,
+       "cf_accuracy": 0.989,
+       "ece": 0.017,
+       "family": "CERT",
+       "log_loss": 0.0905,
+       "n_plan_steps": 240,
+       "n_pred_bits": 3360,
+       "planning_exact": 0.475,
+       "planning_score": 0.8208,
+       "post_change_acc": 0.9839,
+       "pre_change_acc": 0.9815
+      },
+      "evidence": "8a3a56f0d1c32100ef2bbe490ec5a1a2635ab61f91183effd835a95dfd6e163f",
+      "executable": false,
+      "grants_authority": false,
+      "inputs": [
+       "environment spec",
+       "committed salt",
+       "training episodes"
+      ],
+      "interface": "fit(spec, salt, episodes) -> model; predict/plan via cain.world_model",
+      "limitations": [
+       "designed candidate space",
+       "probe interval fixed by research choice"
+      ],
+      "lineage": {
+       "generation": 1,
+       "parent": null
+      },
+      "name": "hidden-regime world model",
+      "outputs": [
+       "next-observation distribution",
+       "planned action sequence",
+       "target estimate"
+      ],
+      "permissions": [
+       "capability.fit",
+       "capability.plan"
+      ],
+      "purpose": "predict the next observation and plan under a hidden, changing regime",
+      "resources": {
+       "train_episodes": 10
+      },
+      "status": "OPERATIONALLY_AVAILABLE",
+      "version": 1
+     },
+     "ts": "2026-11-29T02:56:36Z",
+     "prev": "04eb197d86a349b3741b747983728e17075034440e7c79f1024f5e54047653c5",
+     "hash": "4c5d169145efd0171e1d9da8892787f03a8f4b19964fe2a5d30908e49cb9288a",
+     "sig": "70140f0ba611650e6beb426075a95effdbcfba65deeca0f31ae907db6235a2115a69f3cdee941f93b57d861acdf08da02490c6448843f6eb2e976a04a7dcee08",
+     "tenant": "cain42-organism"
+    },
+    {
+     "seq": 3,
+     "kind": "trace",
+     "key": "trace-app1-v1",
+     "value": {
+      "authorization": {
+       "authorized": true,
+       "principal": "planner",
+       "reason": "OK",
+       "resource": "environment://app1",
+       "token_digest": "cbf8dcfcb31d24d3e27f9bf866848961a6ee8e94753835ef5e622827e38c1ad0",
+       "tool": "capability.apply"
+      },
+      "capability_id": "wm-pe4-s02",
+      "fallback": false,
+      "inputs": "5a436ced6a11ba63f52a87283d87c0fe77cecdb91e98af3977d8c48c1e838580",
+      "outcome": {
+       "accuracy": 0.9734,
+       "adapt_acc": 0.9771,
+       "brier": 0.0255,
+       "cf_accuracy": 0.9736,
+       "ece": 0.0111,
+       "log_loss": 0.1225,
+       "n_plan_steps": 240,
+       "n_pred_bits": 3840,
+       "planning_exact": 0.375,
+       "planning_score": 0.8007,
+       "post_change_acc": 0.9724,
+       "pre_change_acc": 0.9745
+      },
+      "outputs": "29d7d63ab98636c0223a7834d18f798c3add9c09154de3201484716d63030027",
+      "reason": "verified planning score 0.8208 on CERT",
+      "resource": {
+       "eval_episodes": 4,
+       "train_episodes": 10
+      },
+      "task": "APP1",
+      "version": 1
+     },
+     "ts": "2026-11-29T02:56:56Z",
+     "prev": "4c5d169145efd0171e1d9da8892787f03a8f4b19964fe2a5d30908e49cb9288a",
+     "hash": "75ad1fc8347f0e9b88142903e863436722171ef4c999bd15e4dd99d6dd62538c",
+     "sig": "bf59d11ae46c2e44c75ace8e3bb3a6113b4dc9e6bc518481a9f342ed906f01481439e23e174840b96c5def9dcccb31c7747cdc162563b06a5a60c05fc8b4a408",
+     "tenant": "cain42-organism"
+    },
+    {
+     "seq": 4,
+     "kind": "experience",
+     "key": "exp-app1-v1",
+     "value": {
+      "adapt_acc": 0.9771,
+      "adaptation_gap": -0.0026,
+      "capability": "wm-pe4-s02",
+      "lesson": "select research candidates on post-change adaptation, and probe more often",
+      "pre_change_acc": 0.9745,
+      "task": "APP1",
+      "validated_by": "certification on CERT2 after re-research",
+      "version": 1,
+      "what_failed": "probe interval 4 leaves the post-change regime undetected too long",
+      "what_worked": "regime-conditioned parity model predicts the next observation"
+     },
+     "ts": "2026-11-29T02:56:56Z",
+     "prev": "75ad1fc8347f0e9b88142903e863436722171ef4c999bd15e4dd99d6dd62538c",
+     "hash": "ef0f7cd9066788973c5557d0ac727b219bf4cc9254085c74a83aed1e21d96d46",
+     "sig": "2a4f94f5943c7403f5727b09f3faf40c9e599dce04f6426c31b3e8225d55698a12b1617862db55e677e1c9385e501193e17ad3bbea5d0a92b0cd9995f208800e",
+     "tenant": "cain42-organism"
+    },
+    {
+     "seq": 5,
+     "kind": "gap",
+     "key": "gap-adaptation",
+     "value": {
+      "gap": "post-change adaptation",
+      "measured": -0.0026,
+      "priority": -0.0026,
+      "research_question": "does a denser probe interval improve adaptation without hurting planning?",
+      "status": "OPEN"
+     },
+     "ts": "2026-11-29T02:56:56Z",
+     "prev": "ef0f7cd9066788973c5557d0ac727b219bf4cc9254085c74a83aed1e21d96d46",
+     "hash": "f8d60ebc4a82d0af363d9c027fd3712b573b0c08e8bc2924d968bad3181b6fbe",
+     "sig": "20f8704eb532381ee939e01f4adf21d24c9f059b50b49f7e39c6d16bca1f499f2718465841c73b25fbc56e5b268e549e2d563e299b83790d11cdc6c6172e6d0a",
+     "tenant": "cain42-organism"
+    },
+    {
+     "seq": 6,
+     "kind": "certification",
+     "key": "cert-wm-pe4-s02-v2",
+     "value": {
+      "capability_id": "wm-pe4-s02",
+      "certified": true,
+      "checks": {
+       "calibration": true,
+       "counterfactual": true,
+       "planning_gain": true,
+       "prediction": true
+      },
+      "criteria": {
+       "calibration": "<= 0.10",
+       "counterfactual": ">= 0.75",
+       "planning_gain": ">= baseline 0.468 + 0.1",
+       "prediction": ">= 0.8"
+      },
+      "evidence": "8a3a56f0d1c32100ef2bbe490ec5a1a2635ab61f91183effd835a95dfd6e163f",
+      "family": "CERT2",
+      "metrics": {
+       "accuracy": 0.9827,
+       "adapt_acc": 0.9833,
+       "brier": 0.0171,
+       "cf_accuracy": 0.989,
+       "ece": 0.017,
+       "log_loss": 0.0905,
+       "n_plan_steps": 240,
+       "n_pred_bits": 3360,
+       "planning_exact": 0.475,
+       "planning_score": 0.8208,
+       "post_change_acc": 0.9839,
+       "pre_change_acc": 0.9815
+      }
+     },
+     "ts": "2026-11-29T02:59:17Z",
+     "prev": "f8d60ebc4a82d0af363d9c027fd3712b573b0c08e8bc2924d968bad3181b6fbe",
+     "hash": "63a0692e337f73f097853f191923ab78fa40f36c2db6ee2eae32b311d103cb1e",
+     "sig": "547567a2b09895226a79ce90365b19d5d50b56e067b8734a93b643aa7d6ebf27ae5d8e51b4d2aea4c954de16a732f0dcb054010d44f57070b555417934ee0b08",
+     "tenant": "cain42-organism"
+    },
+    {
+     "seq": 7,
+     "kind": "capability",
+     "key": "wm-pe4-s02",
+     "value": {
+      "capability_id": "wm-pe4-s02",
+      "certification": "cert-wm-pe4-s02-v2",
+      "config": {
+       "probe_every": 4,
+       "switch": 0.02,
+       "train_episodes": 10
+      },
+      "dependencies": [
+       "cain.world_model"
+      ],
+      "evaluation": {
+       "accuracy": 0.9827,
+       "adapt_acc": 0.9833,
+       "brier": 0.0171,
+       "cf_accuracy": 0.989,
+       "ece": 0.017,
+       "family": "CERT2",
+       "log_loss": 0.0905,
+       "n_plan_steps": 240,
+       "n_pred_bits": 3360,
+       "planning_exact": 0.475,
+       "planning_score": 0.8208,
+       "post_change_acc": 0.9839,
+       "pre_change_acc": 0.9815
+      },
+      "evidence": "8a3a56f0d1c32100ef2bbe490ec5a1a2635ab61f91183effd835a95dfd6e163f",
+      "executable": false,
+      "grants_authority": false,
+      "inputs": [
+       "environment spec",
+       "committed salt",
+       "training episodes"
+      ],
+      "interface": "fit(spec, salt, episodes) -> model; predict/plan via cain.world_model",
+      "limitations": [
+       "designed candidate space",
+       "probe interval selected on DEV"
+      ],
+      "lineage": {
+       "generation": 2,
+       "parent": "wm-pe4-s02"
+      },
+      "name": "hidden-regime world model",
+      "outputs": [
+       "next-observation distribution",
+       "planned action sequence",
+       "target estimate"
+      ],
+      "permissions": [
+       "capability.fit",
+       "capability.plan"
+      ],
+      "purpose": "predict the next observation and plan under a hidden, changing regime",
+      "resources": {
+       "train_episodes": 10
+      },
+      "status": "OPERATIONALLY_AVAILABLE",
+      "version": 2
+     },
+     "ts": "2026-11-29T02:59:17Z",
+     "prev": "63a0692e337f73f097853f191923ab78fa40f36c2db6ee2eae32b311d103cb1e",
+     "hash": "969f270e795d38739cb3da6ef5ad9b753bf1aba5b340c3a50e048a81a00d1b47",
+     "sig": "d5188ed7fd9559c96620bc32f0cc257fe043ea3f57d5667988912d3f58b59c7adea0c5a3a67e5326c70c778e4c112c0b4a7e088db0c12853ee061b504649bc0a",
+     "tenant": "cain42-organism"
+    },
+    {
+     "seq": 8,
+     "kind": "trace",
+     "key": "trace-app2-v2",
+     "value": {
+      "authorization": {
+       "authorized": true,
+       "principal": "planner",
+       "reason": "OK",
+       "resource": "environment://app2",
+       "token_digest": "0da7353a8762e9f04d3a3636380128257d8b9bf69de7a5bdc4cd2a88932a4c64",
+       "tool": "capability.apply"
+      },
+      "capability_id": "wm-pe4-s02",
+      "fallback": false,
+      "inputs": "b292369a8abc9395cd4c4d682fd50cbb844416d4f5b7b3ce2f42b2569983ac75",
+      "outcome": {
+       "accuracy": 0.9572,
+       "adapt_acc": 0.9574,
+       "brier": 0.0397,
+       "cf_accuracy": 0.9423,
+       "ece": 0.0142,
+       "log_loss": 0.1663,
+       "n_plan_steps": 240,
+       "n_pred_bits": 4320,
+       "planning_exact": 0.2458,
+       "planning_score": 0.7815,
+       "post_change_acc": 0.9574,
+       "pre_change_acc": 0.9569
+      },
+      "outputs": "fdeb0fbba3dbb1b83fa6271c5a7f9249cb84dbc7cd3ebd6d6f56cf8f6b63ab7c",
+      "reason": "verified planning score on CERT2",
+      "task": "APP2",
+      "version": 2
+     },
+     "ts": "2026-11-29T03:00:19Z",
+     "prev": "969f270e795d38739cb3da6ef5ad9b753bf1aba5b340c3a50e048a81a00d1b47",
+     "hash": "173b278770cdd8b38b0e341e3886c98868627692ffc040137cfff2fc88d2e8df",
+     "sig": "ba013a8217970f2ee2cf13f43c3d62e4a9ee71369a3049661dfdfe07a38d9b72cb5994a5c6af634a1b77e498aa9fdf9a26e9319fe5290bc9bee25ac85a31e40d",
+     "tenant": "cain42-organism"
+    },
+    {
+     "seq": 9,
+     "kind": "certification",
+     "key": "cert-wm-pe4-s02-v3",
+     "value": {
+      "capability_id": "wm-pe4-s02",
+      "certified": true,
+      "checks": {
+       "calibration": true,
+       "counterfactual": true,
+       "planning_gain": true,
+       "prediction": true
+      },
+      "criteria": {
+       "calibration": "<= 0.10",
+       "counterfactual": ">= 0.75",
+       "planning_gain": ">= baseline 0.468 + 0.1",
+       "prediction": ">= 0.8"
+      },
+      "evidence": "8a3a56f0d1c32100ef2bbe490ec5a1a2635ab61f91183effd835a95dfd6e163f",
+      "family": "CERT",
+      "metrics": {
+       "accuracy": 0.9827,
+       "adapt_acc": 0.9833,
+       "brier": 0.0171,
+       "cf_accuracy": 0.989,
+       "ece": 0.017,
+       "log_loss": 0.0905,
+       "n_plan_steps": 240,
+       "n_pred_bits": 3360,
+       "planning_exact": 0.475,
+       "planning_score": 0.8208,
+       "post_change_acc": 0.9839,
+       "pre_change_acc": 0.9815
+      }
+     },
+     "ts": "2026-11-29T03:02:46Z",
+     "prev": "173b278770cdd8b38b0e341e3886c98868627692ffc040137cfff2fc88d2e8df",
+     "hash": "de08d642b6182c06ad4c9e69d8cf8ab3a4a9ec63e8f6f9b6f6ec8a0bfec267e5",
+     "sig": "bdaa17a2e1d9c59eec4dbc8fd55b19691dd1d2bbd75fd9bc59777067da4aca933df15137903fec9d5c9f30b7301d3da5b9ef469efed288b5f9a05454f551540f",
+     "tenant": "cain42-organism"
+    },
+    {
+     "seq": 10,
+     "kind": "capability",
+     "key": "wm-pe4-s02",
+     "value": {
+      "capability_id": "wm-pe4-s02",
+      "certification": "cert-wm-pe4-s02-v3",
+      "config": {
+       "probe_every": 4,
+       "switch": 0.02,
+       "train_episodes": 10
+      },
+      "dependencies": [
+       "cain.world_model"
+      ],
+      "evaluation": {
+       "accuracy": 0.9827,
+       "adapt_acc": 0.9833,
+       "brier": 0.0171,
+       "cf_accuracy": 0.989,
+       "ece": 0.017,
+       "family": "CERT",
+       "log_loss": 0.0905,
+       "n_plan_steps": 240,
+       "n_pred_bits": 3360,
+       "planning_exact": 0.475,
+       "planning_score": 0.8208,
+       "post_change_acc": 0.9839,
+       "pre_change_acc": 0.9815
+      },
+      "evidence": "8a3a56f0d1c32100ef2bbe490ec5a1a2635ab61f91183effd835a95dfd6e163f",
+      "executable": false,
+      "grants_authority": false,
+      "inputs": [
+       "environment spec",
+       "committed salt",
+       "training episodes"
+      ],
+      "interface": "fit(spec, salt, episodes) -> model; predict/plan via cain.world_model",
+      "limitations": [
+       "designed candidate space"
+      ],
+      "lineage": {
+       "generation": 3,
+       "parent": "wm-pe4-s02"
+      },
+      "name": "hidden-regime world model",
+      "outputs": [
+       "next-observation distribution",
+       "planned action sequence",
+       "target estimate"
+      ],
+      "permissions": [
+       "capability.fit",
+       "capability.plan"
+      ],
+      "purpose": "predict the next observation and plan under a hidden, changing regime",
+      "resources": {
+       "train_episodes": 10
+      },
+      "status": "OPERATIONALLY_AVAILABLE",
+      "version": 3
+     },
+     "ts": "2026-11-29T03:02:46Z",
+     "prev": "de08d642b6182c06ad4c9e69d8cf8ab3a4a9ec63e8f6f9b6f6ec8a0bfec267e5",
+     "hash": "8e1c5eb739398eac58986fbc38e336fd205dc1a44013de0f886385f92c0f30f4",
+     "sig": "83a93716a1562c37399f13cb1c1eff30d19d2124d801714e09222b434b305fccac8dbdded208a106269f8e283137754cc19260ad22f4a53501c90d437a78670c",
+     "tenant": "cain42-organism"
+    }
+   ]
+  },
+  {
+   "salt_id": "salt2",
+   "public_key": "73b05962e1f6fb9658157a99d7806fd87a952b4a2fa2bb9fd1d8205bbf90100a",
+   "entries": [
+    {
+     "seq": 0,
+     "kind": "discovery",
+     "key": "discovery-app1-planning",
+     "value": {
+      "baseline": {
+       "accuracy": 0.6073,
+       "adapt_acc": 0.6,
+       "brier": 0.3629,
+       "cf_accuracy": 0.6082,
+       "ece": 0.3527,
+       "log_loss": 1.2889,
+       "n_plan_steps": 240,
+       "n_pred_bits": 3840,
+       "planning_exact": 0.0,
+       "planning_score": 0.5194,
+       "post_change_acc": 0.5938,
+       "pre_change_acc": 0.6208
+      },
+      "calls": 16,
+      "evidence": "ab7b28465c3f66b371200d128f1586395e366e190483f1796a97ee0284de1e9e",
+      "question": "can a learned hidden-regime world model plan better than persistence on an unfamiliar environment?",
+      "research_procedure": "R0",
+      "selected": "wm-pe7-s02"
+     },
+     "ts": "2026-11-29T03:04:12Z",
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "hash": "512f6671747364f5a114839da7786d63bc427503dbe9bd59be6c2f185496e8f0",
+     "sig": "0845722604da6091500fe6c4514ab8d18e5a4f5a0e5c404e78b6a613da16d3fdff6a26b845217498ebde306a9cda0fc377ae56b4667767079f90e6bace3af90c",
+     "tenant": "cain42-organism"
+    },
+    {
+     "seq": 1,
+     "kind": "certification",
+     "key": "cert-wm-pe7-s02-v1",
+     "value": {
+      "capability_id": "wm-pe7-s02",
+      "certified": true,
+      "checks": {
+       "calibration": true,
+       "counterfactual": true,
+       "planning_gain": true,
+       "prediction": true
+      },
+      "criteria": {
+       "calibration": "<= 0.10",
+       "counterfactual": ">= 0.75",
+       "planning_gain": ">= baseline 0.519 + 0.1",
+       "prediction": ">= 0.8"
+      },
+      "evidence": "3967c2cb5b35c0a776e6956b1bc9ecb9cd0cd4d5ce863026afcfc82bbe7d41a2",
+      "family": "CERT",
+      "metrics": {
+       "accuracy": 0.9789,
+       "adapt_acc": 0.9702,
+       "brier": 0.021,
+       "cf_accuracy": 0.9973,
+       "ece": 0.0142,
+       "log_loss": 0.1032,
+       "n_plan_steps": 240,
+       "n_pred_bits": 3360,
+       "planning_exact": 0.3292,
+       "planning_score": 0.7683,
+       "post_change_acc": 0.972,
+       "pre_change_acc": 0.9857
+      }
+     },
+     "ts": "2026-11-29T03:04:24Z",
+     "prev": "512f6671747364f5a114839da7786d63bc427503dbe9bd59be6c2f185496e8f0",
+     "hash": "4ca3df65b357772a2b85f9d2d6939c802b8d2db14306b7d617b6d85c3d321187",
+     "sig": "ef9a447acc19c214bfe6c2e17b90ee5c00bb834d7d3f1bb72a994eaa0ce5cd13d599ee695640f94a86e15c5c4ad961677ad2510497c335d3c8c14ceb29ff7d00",
+     "tenant": "cain42-organism"
+    },
+    {
+     "seq": 2,
+     "kind": "capability",
+     "key": "wm-pe7-s02",
+     "value": {
+      "capability_id": "wm-pe7-s02",
+      "certification": "cert-wm-pe7-s02-v1",
+      "config": {
+       "probe_every": 7,
+       "switch": 0.02,
+       "train_episodes": 10
+      },
+      "dependencies": [
+       "cain.world_model"
+      ],
+      "evaluation": {
+       "accuracy": 0.9789,
+       "adapt_acc": 0.9702,
+       "brier": 0.021,
+       "cf_accuracy": 0.9973,
+       "ece": 0.0142,
+       "family": "CERT",
+       "log_loss": 0.1032,
+       "n_plan_steps": 240,
+       "n_pred_bits": 3360,
+       "planning_exact": 0.3292,
+       "planning_score": 0.7683,
+       "post_change_acc": 0.972,
+       "pre_change_acc": 0.9857
+      },
+      "evidence": "3967c2cb5b35c0a776e6956b1bc9ecb9cd0cd4d5ce863026afcfc82bbe7d41a2",
+      "executable": false,
+      "grants_authority": false,
+      "inputs": [
+       "environment spec",
+       "committed salt",
+       "training episodes"
+      ],
+      "interface": "fit(spec, salt, episodes) -> model; predict/plan via cain.world_model",
+      "limitations": [
+       "designed candidate space",
+       "probe interval fixed by research choice"
+      ],
+      "lineage": {
+       "generation": 1,
+       "parent": null
+      },
+      "name": "hidden-regime world model",
+      "outputs": [
+       "next-observation distribution",
+       "planned action sequence",
+       "target estimate"
+      ],
+      "permissions": [
+       "capability.fit",
+       "capability.plan"
+      ],
+      "purpose": "predict the next observation and plan under a hidden, changing regime",
+      "resources": {
+       "train_episodes": 10
+      },
+      "status": "OPERATIONALLY_AVAILABLE",
+      "version": 1
+     },
+     "ts": "2026-11-29T03:04:24Z",
+     "prev": "4ca3df65b357772a2b85f9d2d6939c802b8d2db14306b7d617b6d85c3d321187",
+     "hash": "261fc053c3e1c844adf40ac0fe336c74eb7444bbc1e1b3d73d987f2ec6bfb152",
+     "sig": "458199e7d0221e04338e40434dab315deb58e3e91023c19c53e46bf5951b1483a9376444194a4e7e97ecfd0d93f1e2bcbd27bed8869e0fdd8740769f91e31206",
+     "tenant": "cain42-organism"
+    },
+    {
+     "seq": 3,
+     "kind": "trace",
+     "key": "trace-app1-v1",
+     "value": {
+      "authorization": {
+       "authorized": true,
+       "principal": "planner",
+       "reason": "OK",
+       "resource": "environment://app1",
+       "token_digest": "5fdd82b7f115d64b224f6dff713c280996d715ee85bf4744a192f50f68c2cb9b",
+       "tool": "capability.apply"
+      },
+      "capability_id": "wm-pe7-s02",
+      "fallback": false,
+      "inputs": "4675dc7e615804949d64dd7896dc3b3cf2b043420390de56dc5d39ae38e898f4",
+      "outcome": {
+       "accuracy": 0.9659,
+       "adapt_acc": 0.9583,
+       "brier": 0.0335,
+       "cf_accuracy": 0.9688,
+       "ece": 0.0153,
+       "log_loss": 0.1528,
+       "n_plan_steps": 240,
+       "n_pred_bits": 3840,
+       "planning_exact": 0.2292,
+       "planning_score": 0.7431,
+       "post_change_acc": 0.9672,
+       "pre_change_acc": 0.9646
+      },
+      "outputs": "78516534ba6e46eadf4e3bab4617f5be79a24c2399a52f1a2a4ad373ae3e18ea",
+      "reason": "verified planning score 0.7683 on CERT",
+      "resource": {
+       "eval_episodes": 4,
+       "train_episodes": 10
+      },
+      "task": "APP1",
+      "version": 1
+     },
+     "ts": "2026-11-29T03:04:44Z",
+     "prev": "261fc053c3e1c844adf40ac0fe336c74eb7444bbc1e1b3d73d987f2ec6bfb152",
+     "hash": "a6eb9d54864b4c5b9644b731a17f5edbe143cf35a939d5efb35613afbd78fa11",
+     "sig": "d01faeec4a435ccc18204f3bfacd4726be7c9bb1c8a7d755004418c5ab6ea69fc3af845ed2d58b8c474d553cd6e4b3597a5d36b742657dcf7365f7b5fbd51d00",
+     "tenant": "cain42-organism"
+    },
+    {
+     "seq": 4,
+     "kind": "experience",
+     "key": "exp-app1-v1",
+     "value": {
+      "adapt_acc": 0.9583,
+      "adaptation_gap": 0.0063,
+      "capability": "wm-pe7-s02",
+      "lesson": "select research candidates on post-change adaptation, and probe more often",
+      "pre_change_acc": 0.9646,
+      "task": "APP1",
+      "validated_by": "certification on CERT2 after re-research",
+      "version": 1,
+      "what_failed": "probe interval 7 leaves the post-change regime undetected too long",
+      "what_worked": "regime-conditioned parity model predicts the next observation"
+     },
+     "ts": "2026-11-29T03:04:44Z",
+     "prev": "a6eb9d54864b4c5b9644b731a17f5edbe143cf35a939d5efb35613afbd78fa11",
+     "hash": "09c378e62ed9713851f8dfa4e74e252ee25b3856354e9ccffe71fa08e1604ac0",
+     "sig": "2d4ddf0bbbb59f46fa5f9c87e7d4235313b40a51a168a7812e649d52839093beb63779a3bf398750ae20b6d04de3b6f4477fae33773b8b29a5a94974a228710a",
+     "tenant": "cain42-organism"
+    },
+    {
+     "seq": 5,
+     "kind": "gap",
+     "key": "gap-adaptation",
+     "value": {
+      "gap": "post-change adaptation",
+      "measured": 0.0063,
+      "priority": 0.0063,
+      "research_question": "does a denser probe interval improve adaptation without hurting planning?",
+      "status": "OPEN"
+     },
+     "ts": "2026-11-29T03:04:44Z",
+     "prev": "09c378e62ed9713851f8dfa4e74e252ee25b3856354e9ccffe71fa08e1604ac0",
+     "hash": "42dc9af3bbb29ebd7bcf67a8ca14686801e8bef0937d68005ac1fd9125612097",
+     "sig": "e6a032c5399680c9d4c4603f81675f89647b787408bf67d1399d77371350d01c44d71fd3c44dfb6b3f7e65b9e0dd939e7c304c7f1551221b9b63a16c5642ab05",
+     "tenant": "cain42-organism"
+    },
+    {
+     "seq": 6,
+     "kind": "certification",
+     "key": "cert-wm-pe20-s02-v2",
+     "value": {
+      "capability_id": "wm-pe20-s02",
+      "certified": true,
+      "checks": {
+       "calibration": true,
+       "counterfactual": true,
+       "planning_gain": true,
+       "prediction": true
+      },
+      "criteria": {
+       "calibration": "<= 0.10",
+       "counterfactual": ">= 0.75",
+       "planning_gain": ">= baseline 0.519 + 0.1",
+       "prediction": ">= 0.8"
+      },
+      "evidence": "6931e4e72a75523a05e2a5693629e3d0f4271418ac94195de31b70e2dbf43c91",
+      "family": "CERT2",
+      "metrics": {
+       "accuracy": 0.8765,
+       "adapt_acc": 0.8976,
+       "brier": 0.1105,
+       "cf_accuracy": 0.9093,
+       "ece": 0.0605,
+       "log_loss": 0.4156,
+       "n_plan_steps": 240,
+       "n_pred_bits": 3360,
+       "planning_exact": 0.15,
+       "planning_score": 0.6583,
+       "post_change_acc": 0.9077,
+       "pre_change_acc": 0.8452
+      }
+     },
+     "ts": "2026-11-29T03:06:19Z",
+     "prev": "42dc9af3bbb29ebd7bcf67a8ca14686801e8bef0937d68005ac1fd9125612097",
+     "hash": "b5fc1725b72e09179215b561a8113a4ec6cd5c50a2a83813b970915532c4345b",
+     "sig": "6363eb57f1c0e9d53556a9599ce9a507b6af84e1717aed5849af04bbb7ce164d7969b5f264ca7adef3ca1990a287fc47b06796d739fcfc706434742c94934e07",
+     "tenant": "cain42-organism"
+    },
+    {
+     "seq": 7,
+     "kind": "capability",
+     "key": "wm-pe20-s02",
+     "value": {
+      "capability_id": "wm-pe20-s02",
+      "certification": "cert-wm-pe20-s02-v2",
+      "config": {
+       "probe_every": 20,
+       "switch": 0.02,
+       "train_episodes": 10
+      },
+      "dependencies": [
+       "cain.world_model"
+      ],
+      "evaluation": {
+       "accuracy": 0.8765,
+       "adapt_acc": 0.8976,
+       "brier": 0.1105,
+       "cf_accuracy": 0.9093,
+       "ece": 0.0605,
+       "family": "CERT2",
+       "log_loss": 0.4156,
+       "n_plan_steps": 240,
+       "n_pred_bits": 3360,
+       "planning_exact": 0.15,
+       "planning_score": 0.6583,
+       "post_change_acc": 0.9077,
+       "pre_change_acc": 0.8452
+      },
+      "evidence": "6931e4e72a75523a05e2a5693629e3d0f4271418ac94195de31b70e2dbf43c91",
+      "executable": false,
+      "grants_authority": false,
+      "inputs": [
+       "environment spec",
+       "committed salt",
+       "training episodes"
+      ],
+      "interface": "fit(spec, salt, episodes) -> model; predict/plan via cain.world_model",
+      "limitations": [
+       "designed candidate space",
+       "probe interval selected on DEV"
+      ],
+      "lineage": {
+       "generation": 2,
+       "parent": "wm-pe7-s02"
+      },
+      "name": "hidden-regime world model",
+      "outputs": [
+       "next-observation distribution",
+       "planned action sequence",
+       "target estimate"
+      ],
+      "permissions": [
+       "capability.fit",
+       "capability.plan"
+      ],
+      "purpose": "predict the next observation and plan under a hidden, changing regime",
+      "resources": {
+       "train_episodes": 10
+      },
+      "status": "OPERATIONALLY_AVAILABLE",
+      "version": 2
+     },
+     "ts": "2026-11-29T03:06:19Z",
+     "prev": "b5fc1725b72e09179215b561a8113a4ec6cd5c50a2a83813b970915532c4345b",
+     "hash": "21aae73820fe1f9e9fe279d9e9ffb7697cdcf063876d584afff31fcbdc364bb6",
+     "sig": "9465c1e920fca874cb79cf72f6ab3d1e4670498240ce06c2be84afdec677d6913887667e0e73d452dd70b2681bc3841cf76c30efc449a55f10ed9fadc4d44700",
+     "tenant": "cain42-organism"
+    },
+    {
+     "seq": 8,
+     "kind": "trace",
+     "key": "trace-app2-v2",
+     "value": {
+      "authorization": {
+       "authorized": true,
+       "principal": "planner",
+       "reason": "OK",
+       "resource": "environment://app2",
+       "token_digest": "d9d6ee53ba2b95edb5d674d7c9cad1ec88368e493d24da5bbd4b2eac43135025",
+       "tool": "capability.apply"
+      },
+      "capability_id": "wm-pe20-s02",
+      "fallback": false,
+      "inputs": "ce7bfed918ecc36e18188bb796849459fe8474f9c4747af57b1917410df74d33",
+      "outcome": {
+       "accuracy": 0.8572,
+       "adapt_acc": 0.8657,
+       "brier": 0.1229,
+       "cf_accuracy": 0.8974,
+       "ece": 0.0704,
+       "log_loss": 0.4466,
+       "n_plan_steps": 240,
+       "n_pred_bits": 4320,
+       "planning_exact": 0.1833,
+       "planning_score": 0.7048,
+       "post_change_acc": 0.8685,
+       "pre_change_acc": 0.8458
+      },
+      "outputs": "121ee2aa657061e0cf9564085aafb5e33619b0a18f50ff9dfb5a3f33e4723cc8",
+      "reason": "verified planning score on CERT2",
+      "task": "APP2",
+      "version": 2
+     },
+     "ts": "2026-11-29T03:07:21Z",
+     "prev": "21aae73820fe1f9e9fe279d9e9ffb7697cdcf063876d584afff31fcbdc364bb6",
+     "hash": "0073cc2c01afb3ab1f1a5b1861f563d60868bf249c49d66677cbf59cfd701955",
+     "sig": "89ed4f48d8724002fbb80ce2769f5566bd080c2095a3c668953756ac21540d9d5f0a9f37335c403915c2d8ae1819af3a14afb83dabf8f4551f668f54d354ad03",
+     "tenant": "cain42-organism"
+    },
+    {
+     "seq": 9,
+     "kind": "certification",
+     "key": "cert-wm-pe20-s02-v3",
+     "value": {
+      "capability_id": "wm-pe20-s02",
+      "certified": true,
+      "checks": {
+       "calibration": true,
+       "counterfactual": true,
+       "planning_gain": true,
+       "prediction": true
+      },
+      "criteria": {
+       "calibration": "<= 0.10",
+       "counterfactual": ">= 0.75",
+       "planning_gain": ">= baseline 0.519 + 0.1",
+       "prediction": ">= 0.8"
+      },
+      "evidence": "6931e4e72a75523a05e2a5693629e3d0f4271418ac94195de31b70e2dbf43c91",
+      "family": "CERT",
+      "metrics": {
+       "accuracy": 0.8765,
+       "adapt_acc": 0.8976,
+       "brier": 0.1105,
+       "cf_accuracy": 0.9093,
+       "ece": 0.0605,
+       "log_loss": 0.4156,
+       "n_plan_steps": 240,
+       "n_pred_bits": 3360,
+       "planning_exact": 0.15,
+       "planning_score": 0.6583,
+       "post_change_acc": 0.9077,
+       "pre_change_acc": 0.8452
+      }
+     },
+     "ts": "2026-11-29T03:08:37Z",
+     "prev": "0073cc2c01afb3ab1f1a5b1861f563d60868bf249c49d66677cbf59cfd701955",
+     "hash": "9d1db1c27c5edfbb150f7fb4685c328b9ff5427b3e7f20fd625458c14a055c2d",
+     "sig": "4a986a6bf5ce331d817f10a5d67f472ee5dcffeadb982ef804603a985e4598762a0273ea3f188a452217b162c3b4bba2fbbb1a7adc8858c33fa28b68ac2fdd0d",
+     "tenant": "cain42-organism"
+    },
+    {
+     "seq": 10,
+     "kind": "capability",
+     "key": "wm-pe20-s02",
+     "value": {
+      "capability_id": "wm-pe20-s02",
+      "certification": "cert-wm-pe20-s02-v3",
+      "config": {
+       "probe_every": 20,
+       "switch": 0.02,
+       "train_episodes": 10
+      },
+      "dependencies": [
+       "cain.world_model"
+      ],
+      "evaluation": {
+       "accuracy": 0.8765,
+       "adapt_acc": 0.8976,
+       "brier": 0.1105,
+       "cf_accuracy": 0.9093,
+       "ece": 0.0605,
+       "family": "CERT",
+       "log_loss": 0.4156,
+       "n_plan_steps": 240,
+       "n_pred_bits": 3360,
+       "planning_exact": 0.15,
+       "planning_score": 0.6583,
+       "post_change_acc": 0.9077,
+       "pre_change_acc": 0.8452
+      },
+      "evidence": "6931e4e72a75523a05e2a5693629e3d0f4271418ac94195de31b70e2dbf43c91",
+      "executable": false,
+      "grants_authority": false,
+      "inputs": [
+       "environment spec",
+       "committed salt",
+       "training episodes"
+      ],
+      "interface": "fit(spec, salt, episodes) -> model; predict/plan via cain.world_model",
+      "limitations": [
+       "designed candidate space"
+      ],
+      "lineage": {
+       "generation": 3,
+       "parent": "wm-pe20-s02"
+      },
+      "name": "hidden-regime world model",
+      "outputs": [
+       "next-observation distribution",
+       "planned action sequence",
+       "target estimate"
+      ],
+      "permissions": [
+       "capability.fit",
+       "capability.plan"
+      ],
+      "purpose": "predict the next observation and plan under a hidden, changing regime",
+      "resources": {
+       "train_episodes": 10
+      },
+      "status": "OPERATIONALLY_AVAILABLE",
+      "version": 3
+     },
+     "ts": "2026-11-29T03:08:37Z",
+     "prev": "9d1db1c27c5edfbb150f7fb4685c328b9ff5427b3e7f20fd625458c14a055c2d",
+     "hash": "e5d2aaa2202d0bd9567cd72d4e74e2a48d64be8d92d4a78dd4728ff05e5db7e9",
+     "sig": "86d240bdf11693cdbcfbd48fd4338961e44edecacbc46939ec299cc21e37be3bf64a2aa4fd314ee5b71acea927955036d34942109b6d3dbd6791c0a89935da0e",
+     "tenant": "cain42-organism"
+    }
+   ]
+  }
+ ]
+}

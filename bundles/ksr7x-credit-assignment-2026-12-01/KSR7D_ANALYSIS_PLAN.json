@@ -1,0 +1,22 @@
+{
+ "schema": "cain42.ksr7d.analysis_plan.v1",
+ "study": "KSR-7D",
+ "title": "Oracle ceiling of the sealed priority-program pools",
+ "kind": "retrospective analysis of already-sealed KSR-7C generation-1 pools",
+ "frozen_at": "2026-12-01T20:00:00Z",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED",
+ "question": "Is the remaining gap between the selected improver and the best available improver caused by selection noise or by an expressive ceiling of the priority grammar?",
+ "data": "KSR-7C_SEALED_RESULTS.json generation-1 pools for BASE32 and EXP256, both salts and domains; candidate programs only; endpoint recomputed on 80 sealed tasks per salt/domain",
+ "rule_frozen_before_computation": true,
+ "hypotheses": [
+  {"id":"D1","claim":"The oracle over the evaluated pool exceeds the selected candidate by >= 0.05 in both domains",
+   "null":"oracle - selected < 0.05 in either domain","alternative":"oracle - selected >= 0.05 in both"},
+  {"id":"D2","claim":"The oracle exceeds the best declared human heuristic by >= 0.05 in both domains",
+   "null":"oracle - best_human < 0.05 in either domain","alternative":"oracle - best_human >= 0.05 in both"},
+  {"id":"D3","claim":"The pilot-to-sealed rank correlation at the shipped budget is below 0.50 in both domains (selection signal is the binding constraint given D1)",
+   "null":"rho >= 0.50 in either domain","alternative":"rho < 0.50 in both"}
+ ],
+ "decision": "If D1 and D3 hold, the bottleneck is selection, not representation; if D1 fails, the grammar has no headroom in these pools (expressive ceiling).",
+ "compute": {"model_calls": 0, "api_usd": 0.0},
+ "limits": ["retrospective: the salts are already revealed", "one generation per salt/domain", "constructed DSL", "80-task endpoint, not the 200-task campaign endpoint"]
+}

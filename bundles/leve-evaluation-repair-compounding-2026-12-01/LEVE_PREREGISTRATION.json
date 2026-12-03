@@ -1,0 +1,126 @@
+{
+ "created_at": "2026-12-01T01:58:30Z",
+ "decidability": {
+  "n_per_salt": 120,
+  "note": "paired across the same worlds; per-cell means and the MDE are exported",
+  "sesoi": 0.15,
+  "unit": "one generation-2 task on one world"
+ },
+ "design": {
+  "K": 40,
+  "arms": [
+   "old",
+   "material_guard",
+   "oracle",
+   "random"
+  ],
+  "cap": 4800,
+  "generation_2": "one required true component; the next generation is solved only if the research process inherited that component. The stricter two-component pair is reported as a descriptive secondary metric.",
+  "inherit": 3,
+  "salts": 2,
+  "sesoi": 0.1,
+  "true_components": 3,
+  "worlds": 60
+ },
+ "engine_files": {
+  "cain/csp/run.py": "b5a1d9df314a2af66b6a2c8ce637f4523cffadcf66cd71e9fbecd41a9f96b203",
+  "cain/ctd/run.py": "3418d7b262f040b5f461b811fd6cba8db993bc46d1d07329436708940aa4e372",
+  "cain/dg7/run.py": "9fd5dcdfad03db3b5ee2baca1c1008db1fdb5d4eab0ad9a900d0430de0c20bf7",
+  "cain/leve/run.py": "22766cb230fd588ca4b720fac556cab85fd13c3803a696d7e6989caa292d309d",
+  "cain/mgt/run.py": "07a29b0918e1fcef370a80962787e28008a80a3cb19372ff78e447775a8863c0"
+ },
+ "hypotheses": {
+  "H1": "old gate inherits <= 0.5 true components of 3",
+  "H2": "the repaired gate inherits >= 1.0 true components",
+  "H3": "held-out generation-2 success: material - old >= 0.15 (paired, CONFIRMED)",
+  "H4": "both evaluating arms stay inside the 4,800-evaluation cap",
+  "H5": "the required component is always a true component",
+  "H6": "the oracle is an upper bound on the repaired gate"
+ },
+ "pilot": {
+  "headline": {
+   "gen2": {
+    "pilot-leve-alpha": {
+     "material_guard": 0.1667,
+     "old": 0.0833,
+     "oracle": 1.0,
+     "random": 0.0
+    },
+    "pilot-leve-beta": {
+     "material_guard": 0.3333,
+     "old": 0.0,
+     "oracle": 1.0,
+     "random": 0.0833
+    }
+   },
+   "gen2_pair": {
+    "pilot-leve-alpha": {
+     "material_guard": 0.1667,
+     "old": 0.0,
+     "oracle": 1.0,
+     "random": 0.0
+    },
+    "pilot-leve-beta": {
+     "material_guard": 0.0833,
+     "old": 0.0,
+     "oracle": 1.0,
+     "random": 0.0
+    }
+   },
+   "paired": {
+    "pilot-leve-alpha": {
+     "material_vs_old": {
+      "ci95": [
+       -0.079997,
+       0.24666366666666667
+      ],
+      "mde80": 0.23346541666666668,
+      "mean": 0.08333333333333333,
+      "n": 12,
+      "outcome": "UNDERPOWERED",
+      "sd": 0.28867513459481287,
+      "sesoi": 0.15
+     }
+    },
+    "pilot-leve-beta": {
+     "material_vs_old": {
+      "ci95": [
+       0.05475618077919486,
+       0.6119104858874718
+      ],
+      "mde80": 0.3981999526207553,
+      "mean": 0.3333333333333333,
+      "n": 12,
+      "outcome": "CONFIRMED",
+      "sd": 0.49236596391733095,
+      "sesoi": 0.15
+     }
+    }
+   },
+   "true_inherited": {
+    "pilot-leve-alpha": {
+     "material_guard": 1.0,
+     "old": 0.0833,
+     "oracle": 3.0,
+     "random": 0.25
+    },
+    "pilot-leve-beta": {
+     "material_guard": 0.9167,
+     "old": 0.0,
+     "oracle": 3.0,
+     "random": 0.1667
+    }
+   }
+  },
+  "hypotheses_supported": "10/12",
+  "note": "two non-sealed pilot salts, 6 worlds/cell. The pilot fixed the generation-2 endpoint: requiring a pair of components was underpowered at this budget, so the endpoint is one required true component and the pair is descriptive.",
+  "verdict": "NOT_SUPPORTED"
+ },
+ "prereg_sha256": "70be7dc2766624aea6c2a3c4b1885910e7f066987256469a0b2f76d474ea6f61",
+ "question": "The Level-E criterion is not a higher score: an improved research process must produce better subsequent improvements at a matched budget. MGT-1 repaired the promotion test. LEV-E1 asks whether that repair compounds into the next generation.",
+ "salt_commitment": "52f267d2212f3517416e9aa489dfffa412e7c8c9a436e933fdd550a3db3fa6ff",
+ "schema": "cain42.leve1.preregistration.v1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "LEV-E1",
+ "title": "Does repairing the evaluation rule produce better subsequent improvements?"
+}

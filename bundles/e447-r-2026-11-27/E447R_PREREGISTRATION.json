@@ -1,0 +1,43 @@
+{
+ "schema": "cain42.e447r.preregistration.v1",
+ "evolution": "E447-R",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T20:16:57Z",
+ "head_at_freeze": "69dd236f50410dfc57e77d2f8dbc52f258908a8f",
+ "title": "The external reviewer kit is ready; no external verdict is claimed",
+ "question": "Can a third party verify a sealed bundle without importing CAIN code, detect a one-byte tamper, verify a signed external attestation, and reject a tampered one?",
+ "design": {
+  "kit": [
+   "verify_all.py",
+   "verify_attestation.py",
+   "REVIEWER_GUIDE.md",
+   "attestation.schema.json"
+  ],
+  "target": "artifacts/e445m/bundle",
+  "attestation_schema": "cain42.external-review.v1",
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_kit_verifies_bundle": "the kit verifies the E445-M bundle's manifest, file hashes, Merkle and verifier",
+  "H2_tamper_rejected": "a one-byte change to the bundle is rejected",
+  "H3_attestation_verifies": "a signed attestation verifies with the reviewer public key",
+  "H4_tampered_attestation_rejected": "a changed verdict fails the signature",
+  "H5_no_external_verdict": "the kit self-test is labelled, and the external review status is AWAITING_EXTERNAL_REVIEWER",
+  "H6_external_review": "no external reviewer has signed (BLOCKED)"
+ },
+ "verdict_rule": "REVIEWER_KIT_READY iff H1-H5 SUPPORTED (H6 BLOCKED); otherwise NOT_SUPPORTED",
+ "salts_commitment": {
+  "salt1": "6348ed1f093ddaca8caee32729bf5695b73cbadb6d52ae278ba35bb8a4b0b8f5"
+ },
+ "engine_sha256": {
+  "reviewer_kit/verify_all.py": "8cfd6120653166fa12963276a862e0ced3ed6dbc953cf243b6e8bf0f7efbc294",
+  "reviewer_kit/verify_attestation.py": "109fa8f1106335b0d78a555a5db22a788bb7992111d827443d1821e400838e26",
+  "cain/review_kit/run.py": "a018b8136222e42eb71804bd27aa5238b3e2457f5f92d30f517b43bd8bf72e5b"
+ },
+ "limits": [
+  "The kit self-test uses a study key; it is not an external review.",
+  "The target is one sealed bundle (E445-M), not the whole corpus.",
+  "A signature proves the reviewer signed this attestation; it does not prove the reviewer is qualified.",
+  "External reviewer NOT OBTAINED; not general RSI."
+ ]
+}

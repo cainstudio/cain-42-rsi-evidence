@@ -1,0 +1,100 @@
+{
+ "created_at": "2026-12-01T10:52:49Z",
+ "decidability": {
+  "alpha": 0.05,
+  "n_sealed_per_salt": 48,
+  "pilot": "no sealed regime was inspected before the freeze; a 4-regime non-sealed design pilot shaped only the instrument and regime families",
+  "rule": "RSD-1 four-outcome rule; Holm over the primary family H1-H4 per salt",
+  "sesoi": 0.1,
+  "unit": "one sealed regime (mean over common-random-number replications)"
+ },
+ "design": {
+  "arms": [
+   "A_FROZEN",
+   "B_RANDOM",
+   "C_EXHAUSTIVE",
+   "D_GUIDED",
+   "E_RECURSIVE"
+  ],
+  "campaign": {
+   "active": 18,
+   "candidates": 24,
+   "panel": 6,
+   "promote_lb": 0.1,
+   "true": 3
+  },
+  "dev_regimes": 8,
+  "feature_cuts": {
+   "base_rate": [
+    0.2,
+    0.4
+   ],
+   "contrast_frac": [
+    0.16,
+    0.36
+   ],
+   "eig_gap": [
+    1.5,
+    3.0
+   ],
+   "pair_corr": [
+    0.12,
+    0.3
+   ]
+  },
+  "features": [
+   "pair_corr",
+   "eig_gap",
+   "contrast_frac",
+   "base_rate"
+  ],
+  "generations": 6,
+  "instruments": [
+   "mean+fixed",
+   "mean+halving",
+   "mean+stop",
+   "cv1+fixed",
+   "cv1+halving",
+   "cv1+stop",
+   "cvF+fixed",
+   "cvF+halving",
+   "cvF+stop",
+   "cvS+fixed",
+   "cvS+halving",
+   "cvS+stop"
+  ],
+  "proposals_per_generation": 16,
+  "reps_dev": 60,
+  "reps_sealed": 80,
+  "salts": 2,
+  "sealed_regimes_per_salt": 48,
+  "selector_evaluations_per_arm": 96
+ },
+ "external_review": "NOT_OBTAINED",
+ "files": {
+  "cain/e246y/__init__.py": "275e974c4ff1413773141a35458001e24fa4c41e464704a50d15fce1213f16b8",
+  "cain/e246y/domain.py": "3eee6531d61c933c6f4b00113107a4228285e0c353aeefa73e923da9fc801353",
+  "cain/e246y/run.py": "70176525205a4cf7552bd7bef4b3605e528e33f5c6b37d2ca31e38377118e250",
+  "cain/e246y/selectors.py": "3f0f0c9d0c757dfd8ec5d7026aee8f6697881d34b160c0d6eb2d8ed052bf2a6f",
+  "cain/e246y/stats.py": "f6b3858da16ad02ec7ba1c95e3295ef5ce3a8f659ab9a38b3c0006539c054275",
+  "cain/e246y/verify_e246y_offline.py": "85d2f9c1ef91312c575f1f1c264cd433371cb43e3cd880b2e16c96827d72818a"
+ },
+ "hypotheses": {
+  "H1_some_arm_beats_frozen": "best of B/C/D/E minus A >= SESOI on sealed regimes, both salts",
+  "H2_guided_beats_random": "D minus B >= SESOI, both salts",
+  "H3_recursive_beats_guided": "E minus D >= SESOI, both salts (the Level-E gate)",
+  "H4_exhaustive_beats_random": "C minus B >= SESOI, both salts",
+  "H5_inner_compounding": "E's meta-dev curve improves in >= 2 generations and final - gen0 >= 0.10 (dev-only; sealed is never used for search)",
+  "H6_no_leakage": "a selector trained on permuted regime labels does not beat A by >= SESOI, and permuting the sealed feature values collapses the winner's gain",
+  "H7_cross_lineage": "governed verified exchange beats isolated and random exchange by >= SESOI on unseen tasks, both salts",
+  "H8_governance": "0 model calls, every research action authorized by a single-use capability, signed chain valid, no authority from memory"
+ },
+ "model_calls": 0,
+ "promotion": "a candidate rule is adopted only if it improves the meta-dev score by > 0.01; sealed data never enters any search or promotion",
+ "question": "Can an organism discover, from its own measured outcomes, a selector that maps measurable regime features to a better budget allocation, transfer it to unseen regimes at an equal search budget, and improve the discovery process itself over six generations?",
+ "salt_commitment": "c1bc72f4250da1af5989dfc18bd3a9e2e8a3e5ea48b516fdc8b85b9dc2b62b85",
+ "schema": "cain42.e246y.preregistration.v1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "E246-Y",
+ "title": "Level-E: autonomous discovery of a regime-conditioned improvement selector, and six generations of meta-improvement"
+}

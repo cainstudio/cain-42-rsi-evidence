@@ -1,0 +1,78 @@
+{
+ "schema": "cain42.tct.preregistration.v1",
+ "evolution": "TCT",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T15:13:07Z",
+ "head_at_freeze": "3a50f943c8aba5e98f979db3ce78af22796abebe",
+ "title": "The team contract: a compatible pair, verified jointly",
+ "question": "When a new family can only be solved by two agents together, and the strongest two individuals do not compose, can a colony admitted from one governed memory find and verify the compatible pair, rather than composing the best individual per half or believing signed claims?",
+ "design": {
+  "phase1": "3 missions x 25 attempts on each of F0..F3 (single-agent exact DNF) with six agents A0..A5",
+  "phase2": "5 missions x 40 attempts on each of F0..F4; F4 is composite: each task needs half A and half B from two distinct agents",
+  "newcomers": [
+   "A6",
+   "A7",
+   "A8",
+   "A9",
+   "A10",
+   "A11"
+  ],
+  "hidden_facts": "HALF competences are declared; COMPAT[(A6,A7)] = COMPAT[(A7,A6)] = 0.10. A6 is the strongest half-A agent (0.95) and A7 the strongest half-B (0.95), so the marginal composition is the strongest two individuals and the weakest compatible pair. The true best pair is (A6,A8).",
+  "arms": [
+   "ORACLE",
+   "TEAM",
+   "MARGINAL",
+   "TRUST",
+   "CLOSED",
+   "COLD"
+  ],
+  "policies": {
+   "ORACLE": "knows the pair matrix (upper bound)",
+   "TEAM": "screen all 30 ordered pairs with 12 probes, confirm the top 3 with 48 more, admit the best joint pair",
+   "MARGINAL": "given the TRUE half competences (a stronger baseline than TEAM) but not the compatibility matrix; composes the best half-A and half-B agent",
+   "TRUST": "admit the pair with the highest signed half claims",
+   "CLOSED": "admit no newcomer; route the composite family to the best Phase-1 generalist alone",
+   "COLD": "re-learn over all 30 pairs from scratch with UCB; no carried knowledge, no explicit contract"
+  },
+  "ucb_c": 0.35,
+  "probe_n": 12,
+  "confirm_n": 48,
+  "confirm_k": 3,
+  "admit_frac": 0.6,
+  "marginal_info": "true half competences",
+  "memory": "one append-only SQLite WAL per arm and salt; every attempt, probe and membership event Ed25519-signed and SHA-256 hash-chained; grants_authority=false; executable=false",
+  "salts": 2,
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_team_beats_marginal": "TEAM (joint pair probe) solves more Phase-2 tasks than MARGINAL (compose the two best half-agents) on both salts",
+  "H2_team_beats_closed": "TEAM solves more than CLOSED (no newcomer, best Phase-1 generalist alone) on both salts",
+  "H3_team_beats_trust": "TEAM solves more than TRUST (admits the highest signed claims) on both salts",
+  "H4_true_pair_admitted": "TEAM admits (A6,A8) and routes >=80% of composite attempts to it in every Phase-2 mission, on both salts",
+  "H5_near_oracle": "TEAM reaches >=85% of ORACLE's Phase-2 total on both salts",
+  "H6_integrity_and_no_authority": "every governed memory verifies its chain and signatures, refuses a replayed nonce, detects a tampered entry, and refuses authority from memory",
+  "H7_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "TEAM_CONTRACT_SUPPORTED iff H1-H6 are SUPPORTED; H7 is BLOCKED",
+ "salts_commitment": {
+  "salt1": "0c87e15f5037a62e212083fbbd60db30aba1d22706469d06e02341dd017741b4",
+  "salt2": "d986a19c6255652798994478aa507725d3cf2463d9eb0832b870a893e5c1326c"
+ },
+ "engine_sha256": {
+  "cain/team_contract/domain.py": "3bc77b76effb3c859f9bb8f646c1bdba418d599f2a39dfc1c183af0c2607498b",
+  "cain/team_contract/memory.py": "1f8aca75f44633469582638ce3cd1ff03482aa2f82e43b9520cf34f1b0da07d3",
+  "cain/team_contract/campaign.py": "08d773623305e8c359fed7d5e1e678f5739234956c7fefe10c0f0aab5e2cc53f",
+  "cain/team_contract/run.py": "0bd39d261396a25ab63b28ed13866c362d817811589471d7ae901a6c863f4059",
+  "cain/team_contract/verify_tct_offline.py": "0bd0a74e2ba46406bb7dcd7bcf0d3fbcbf89b460ec81891c374dbb77474f605e"
+ },
+ "pilot_disclosure": "The two-stage admission (12-probe screen over all 30 pairs, 48-probe confirmation of the top 3), the 60% bar and the A9 half competence were chosen on a pilot with two non-sealed salts, archived at artifacts/tct/pilot/ and published as TCT_PILOT.json. The first pilot exposed a 12-probe tie between two close compatible pairs; the confirmation stage was added before the freeze. The sealed run uses two fresh committed salts and the frozen engine.",
+ "limits": [
+  "Constructed microcosm: four single-agent exact-DNF families and one composite six-term family that needs two halves.",
+  "A task outcome is a deterministic competence draw from the committed salt; the study measures admission and routing, not solver quality.",
+  "Agents are deterministic with declared half competences and a declared compatibility matrix; not LLM agents.",
+  "The incompatibility of (A6,A7) is designed, so the failure of marginal composition is structural, not discovered.",
+  "TEAM probes all 30 ordered newcomer pairs at 12 tasks each and the top 3 at 48 more; that fixed cost is reported separately.",
+  "Two salts on one host; the examiner is a program, not an independent human reviewer.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

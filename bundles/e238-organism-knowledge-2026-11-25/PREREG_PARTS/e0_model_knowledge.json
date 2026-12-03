@@ -1,0 +1,156 @@
+{
+ "schema": "cain42.e238.prereg_part.v1",
+ "owner_session": "cain-studio-platform-e0",
+ "track": "model knowledge -> governed store",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "design": {
+  "families": "A-F (E201/E203) + new G/H/I",
+  "model_input": "the family's 16 development tasks (5 examples each) + primitive list; never a sealed task",
+  "samples_per_family": {
+   "claude-haiku-5-5": 40,
+   "claude-sonnet-5-5": 12
+  },
+  "selection": "per family and model, the sample with the highest DEV rate (E202 dev evaluator); ties -> lowest sample index",
+  "gate": "E236 KnowledgeStore itemwise evidence gate",
+  "search": "depth <= 4, 24,000 candidates for every arm",
+  "arms": [
+   "frozen",
+   "learned",
+   "haiku_validated",
+   "haiku_raw",
+   "learned+haiku",
+   "sonnet_validated",
+   "sonnet_raw",
+   "learned+sonnet",
+   "random"
+  ],
+  "governance": "every model call: MCPGate ALLOW + signed single-use permit bound to SHA-256 of the prompt + signed receipt over SHA-256 of the response",
+  "spend": "hard cap $3.3 (e0 share of the owner's $5.82; c8 cap $2.30 in its own ledger); worst-case cost checked before each call, refused if it could cross"
+ },
+ "hypotheses": [
+  {
+   "id": "K1",
+   "statement": "validated Haiku-proposed knowledge beats frozen primitives",
+   "arms": [
+    "haiku_validated",
+    "frozen"
+   ],
+   "test": "exact McNemar one-sided, pooled over 9 families x 48 sealed tasks = 432, Holm over {K1..K4} per salt set",
+   "success_rule": "Holm p < 0.05 on main"
+  },
+  {
+   "id": "K2",
+   "statement": "validated Haiku-proposed knowledge beats search-learned knowledge (E202 protocol, same dev tasks)",
+   "arms": [
+    "haiku_validated",
+    "learned"
+   ],
+   "test": "exact McNemar one-sided, pooled over 9 families x 48 sealed tasks = 432, Holm over {K1..K4} per salt set",
+   "success_rule": "Holm p < 0.05 on main",
+   "prediction": "uncertain: E79/E75 found small local models weak; a frontier model reading examples may infer concepts directly"
+  },
+  {
+   "id": "K3",
+   "statement": "model knowledge adds to learned knowledge: learned+haiku beats learned",
+   "arms": [
+    "learned+haiku",
+    "learned"
+   ],
+   "test": "exact McNemar one-sided, pooled over 9 families x 48 sealed tasks = 432, Holm over {K1..K4} per salt set",
+   "success_rule": "Holm p < 0.05 on main"
+  },
+  {
+   "id": "K4",
+   "statement": "validated Haiku knowledge beats a random macro library of equal size",
+   "arms": [
+    "haiku_validated",
+    "random"
+   ],
+   "test": "exact McNemar one-sided, pooled over 9 families x 48 sealed tasks = 432, Holm over {K1..K4} per salt set",
+   "success_rule": "Holm p < 0.05 on main"
+  },
+  {
+   "id": "K5",
+   "statement": "the evidence gate does not cost capability: raw (unvalidated) proposals are not better than validated",
+   "arms": [
+    "haiku_raw",
+    "haiku_validated"
+   ],
+   "test": "count",
+   "success_rule": "raw-only minus validated-only <= 5 on main; reported with the number of proposals refused"
+  },
+  {
+   "id": "K6",
+   "statement": "K2 holds on the three NEW families G/H/I (never used before E238)",
+   "arms": [
+    "haiku_validated",
+    "learned"
+   ],
+   "test": "exact McNemar one-sided on 144 tasks",
+   "success_rule": "p < 0.05 on main"
+  },
+  {
+   "id": "K7",
+   "statement": "replication: K1, K2, K4 hold on the independent replication salt set",
+   "arms": [
+    "replication"
+   ],
+   "test": "same",
+   "success_rule": "all three hold"
+  },
+  {
+   "id": "K8",
+   "statement": "secondary: Sonnet 5.5 proposals vs Haiku 5.5 proposals (validated)",
+   "arms": [
+    "sonnet_validated",
+    "haiku_validated"
+   ],
+   "test": "exact McNemar two-sided",
+   "success_rule": "descriptive; no verdict depends on it"
+  }
+ ],
+ "verdict_rule": "MODEL_KNOWLEDGE_SUPPORTED iff K1, K2, K4 and K7 hold; K3, K5, K6 reported separately",
+ "salt_commitments_sha256": {
+  "main": {
+   "A": "da170cd8e3af3c2e72ebd99a82109f4a58efa8761635f57d14ee8177c5a8ef19",
+   "B": "94e77a44a3f5ad3ec618c1487eeb46f9022c7962031d2d7bf56f3c181aa29373",
+   "C": "beefca7a09c1009e7adb0aeee8d82a82e88b72914a7b01501fe1a8d31478f669",
+   "D": "69cbc7b4f88ab3c3f5bbf5f21c8c2f241f835ced6c4a38e57768a2acdabf4e20",
+   "E": "b54e1ff00ec9967af7ca06119faeebb07857b359ceb9ad6cc85610a3180fd1f8",
+   "F": "e570dd4696a1a1f4fb44732fe0578022f5a9ff9991ebe422f644ff621d116920",
+   "G": "cf2e9325d4bc5cf14315226283adbcef1fa5b37bb6a4333ecce5bf01f91408ce",
+   "H": "8b8ce08cc642ece0cc11ef038155352a1b0066ab9c59c085b139135511122720",
+   "I": "52841db7b3455ff44b0595d7a9eff34411389763b229ccefafc7decdefb041b1"
+  },
+  "replication": {
+   "A": "fded7ed6166933d554e55ad77c6ebe4c7c58f1af1d86f18e0a54f7511982f0bc",
+   "B": "a11edb65c760ebca022170778a14244a1819d6f8ed9258d1a7b1ba4f898d5e4a",
+   "C": "48fcacf1b77338a04e5e46e62c296a29929fecf2708b0bd19545b58e3adc5f1e",
+   "D": "69586b5086e2a465f0ebe61c3ab5ddb940589ddb1dd684440a305a6c61b784cb",
+   "E": "83bcd8a3a227e23228e5c92e97545d8459059fc9185f31452c3f896a7cd36fdc",
+   "F": "dbae341fb838f1e0c1dca6341549dbfcb65b421b0eec02b44434f0cd49a17d16",
+   "G": "ebb8d408108542a92d6b4a907d1412136b47d3b78753b605389403dcff5061b4",
+   "H": "149ad6c3d9c677a8311091897314d2952bc2550d1ecfd21e3179c146b2e451fb",
+   "I": "7528664c5ae3795ed0f85cc396d70781ecd9d23513a4bb274aca4db63bad1963"
+  }
+ },
+ "salt_master_commitment_sha256": "a53e2c753577cb1475fc58d80c947c46e32d665bc4d2abe53538560c46c2e23e",
+ "engine_sha256": {
+  "cain/cain2027/e238/proposer.py": "cd87605e7091f0755c5daf7b964825c4c4dd3bc0a19da573e37de9fbd6cae6f3",
+  "scripts/evolution238/e0_run.py": "d12fe003543e6954cbadd765d98e50af87ff48007175e84f4bde068f5e74db10",
+  "scripts/evolution238/e0_analyze.py": "6a1a4d01142059b363105ab7473c7d11449dc1f2cc46cef79d9d8edfc876ab5a",
+  "cain/cain2027/e236/retention.py": "8ac403c52bca75a3e26fed4a050381e3baf1aeb0953ec5da3d48f48f8ea6aeba",
+  "cain/cain2027/e236/fastsolve.py": "1a50fb13ec7c1324aceb6b2a4afe249137f429c54535531fc3ea18deba8a5e96",
+  "cain/cain2027/e201/engine.py": "0b670bb11e732dcaab56f90b258b4b0392fbceae43448e17d9bfc2543222e18f",
+  "cain/cain2027/e203/engine.py": "84a2df13413088533e8cc75b710e765533af6ac8348a2067b3ff8f4cdfda6793",
+  "cain/cain2027/e234/runner.py": "98ac9e086402e28a0c8f33dfc4d733a5788f11e16739134db0c6a269961a958b"
+ },
+ "smoke_disclosure": "no model call and no sealed task before the freeze; one count_tokens-free dry run of prompt construction only",
+ "limits": [
+  "constructed string domain",
+  "the model sees dev examples written by the same team",
+  "same host",
+  "no external reviewer"
+ ],
+ "written_at": "2026-11-25T00:59:10Z"
+}

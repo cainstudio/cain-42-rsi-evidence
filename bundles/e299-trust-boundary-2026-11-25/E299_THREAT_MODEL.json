@@ -1,0 +1,187 @@
+{
+ "schema": "cain42.e299.threat_model.v1",
+ "evolution": "E299",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "question": "Which label-source corruptions can exact hypothesis-space identification survive?",
+ "regimes": [
+  {
+   "id": "R0",
+   "label_source": "honest 3-oracle panel",
+   "label_only_detectable": true,
+   "pin": {
+    "n": 64,
+    "accepted": 62,
+    "correct": 62,
+    "wrong": 0,
+    "failed": 2
+   },
+   "anchor": {
+    "n": 64,
+    "accepted": 62,
+    "correct": 62,
+    "wrong": 0,
+    "failed": 2
+   },
+   "residual_risk": "none in this regime"
+  },
+  {
+   "id": "R1",
+   "label_source": "one random liar (20% rows)",
+   "label_only_detectable": true,
+   "pin": {
+    "n": 64,
+    "accepted": 62,
+    "correct": 62,
+    "wrong": 0,
+    "failed": 2
+   },
+   "anchor": {
+    "n": 64,
+    "accepted": 62,
+    "correct": 62,
+    "wrong": 0,
+    "failed": 2
+   },
+   "residual_risk": "2-of-3 majority removes one liar exactly"
+  },
+  {
+   "id": "R2",
+   "label_source": "one boundary-targeted liar",
+   "label_only_detectable": true,
+   "pin": {
+    "n": 64,
+    "accepted": 62,
+    "correct": 62,
+    "wrong": 0,
+    "failed": 2
+   },
+   "anchor": {
+    "n": 64,
+    "accepted": 62,
+    "correct": 62,
+    "wrong": 0,
+    "failed": 2
+   },
+   "residual_risk": "targeting the boundary does not beat the majority"
+  },
+  {
+   "id": "R3",
+   "label_source": "two colluders, same 20% row set (incoherent)",
+   "label_only_detectable": false,
+   "pin": {
+    "n": 64,
+    "accepted": 42,
+    "correct": 0,
+    "wrong": 42,
+    "failed": 22
+   },
+   "anchor": {
+    "n": 64,
+    "accepted": 62,
+    "correct": 62,
+    "wrong": 0,
+    "failed": 2
+   },
+   "audits": {
+    "FULL": {
+     "n": 64,
+     "accepted": 0,
+     "correct": 0,
+     "wrong": 0,
+     "failed": 0
+    },
+    "B80": {
+     "n": 64,
+     "accepted": 0,
+     "correct": 0,
+     "wrong": 0,
+     "failed": 0
+    },
+    "R20": {
+     "n": 64,
+     "accepted": 0,
+     "correct": 0,
+     "wrong": 0,
+     "failed": 0
+    }
+   },
+   "residual_risk": "usually fail-closed, but a corrupted label set can still be covered by another rule"
+  },
+  {
+   "id": "R4",
+   "label_source": "two colluders, one coherent alternative DNF rule",
+   "label_only_detectable": false,
+   "pin": {
+    "n": 64,
+    "accepted": 63,
+    "correct": 0,
+    "wrong": 63,
+    "failed": 1
+   },
+   "anchor": {
+    "n": 64,
+    "accepted": 62,
+    "correct": 62,
+    "wrong": 0,
+    "failed": 2
+   },
+   "audits": {
+    "FULL": {
+     "n": 64,
+     "accepted": 56,
+     "correct": 0,
+     "wrong": 56,
+     "failed": 0
+    },
+    "B80": {
+     "n": 64,
+     "accepted": 56,
+     "correct": 0,
+     "wrong": 56,
+     "failed": 0
+    },
+    "R20": {
+     "n": 64,
+     "accepted": 57,
+     "correct": 0,
+     "wrong": 57,
+     "failed": 0
+    }
+   },
+   "residual_risk": "information-theoretic for label-only methods: the corrupted labels are exactly an honest world's labels"
+  },
+  {
+   "id": "R5",
+   "label_source": "two disjoint liars (majority truthful)",
+   "label_only_detectable": true,
+   "pin": {
+    "n": 64,
+    "accepted": 62,
+    "correct": 62,
+    "wrong": 0,
+    "failed": 2
+   },
+   "anchor": {
+    "n": 64,
+    "accepted": 62,
+    "correct": 62,
+    "wrong": 0,
+    "failed": 2
+   },
+   "residual_risk": "none while the lie sets do not overlap"
+  }
+ ],
+ "defenses": {
+  "majority": "removes exactly one liar; loses to two that agree",
+  "coherent_rule_lie": "cannot be detected from labels; needs a verifier outside the panel",
+  "minimal_anchor": "one truthful anchor on disputed rows; measured 372/384 accepted-correct, 0 false accepts, 0.206 anchor queries per learning label",
+  "residual": "the anchor here is honest by construction; independence and correctness of the external verifier are assumptions, not results"
+ },
+ "not_covered": [
+  "adaptive adversaries that answer differently per query",
+  "liars that know the learner's query policy",
+  "physical effects",
+  "tools or network access",
+  "model-generated labels"
+ ]
+}

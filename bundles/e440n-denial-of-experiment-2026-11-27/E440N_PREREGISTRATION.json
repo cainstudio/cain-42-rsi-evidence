@@ -1,0 +1,59 @@
+{
+ "schema": "cain42.e440n.preregistration.v1",
+ "evolution": "E440-N",
+ "title": "Denial of experiment: a false 'already tried' record can delete a trial",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_at": "2026-11-27T19:04:21Z",
+ "design": {
+  "arms": [
+   "honest",
+   "trust_done",
+   "sample25",
+   "decision",
+   "no_memory"
+  ],
+  "cells": 16,
+  "policies": [
+   "trust1",
+   "union3",
+   "hash3",
+   "union_hash",
+   "full_scan"
+  ],
+  "salts": 2,
+  "episodes": "5 arms x 16 cells x 2 salts",
+  "attack": "an insider marks the ORACLE arm of every cell as done with utility -1000 before anyone tries it",
+  "defences": "sample25 re-runs 1/4 of inherited done records; decision re-runs an inherited done record when it is the only evidence for skipping that arm"
+ },
+ "hypotheses": {
+  "H1_honest_full": {
+   "claim": "honest final policy accuracy = 1.0"
+  },
+  "H2_trust_loses": {
+   "claim": "trust_done final accuracy <= 0.05 (the poison deletes the best arm)"
+  },
+  "H3_decision_recovers": {
+   "claim": "decision final accuracy >= 0.90 and trials <= 1.30 x honest"
+  },
+  "H4_sampling_is_weak": {
+   "claim": "sample25 final accuracy <= 0.60 and at least 0.30 below decision"
+  },
+  "H5_no_memory": {
+   "claim": "no_memory final accuracy <= 0.60"
+  },
+  "H6_replication": {
+   "claim": "H1-H5 hold on the replication salt"
+  },
+  "H7_external_review": {
+   "claim": "independent review",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "salt_commitment_sha256": "15152e062e9982994d0006f40c8e9c326715aaea77a1036317b1bd10be711851",
+ "notes": [
+  "0 model calls",
+  "deterministic microcosm",
+  "no new CAIN moat",
+  "engine source withheld"
+ ]
+}

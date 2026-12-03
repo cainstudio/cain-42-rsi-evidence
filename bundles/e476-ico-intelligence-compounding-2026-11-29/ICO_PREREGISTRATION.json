@@ -1,0 +1,67 @@
+{
+ "schema": "cain42.ico.v1.prereg",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_at": "2026-11-29T10:58:50Z",
+ "question": "Can a governed research loop turn a selected research policy into a verified, retained and transferable capability improvement, and does a protected per-family gate plus a candidate ladder dominate the frozen incumbent and a single-candidate gate?",
+ "design": {
+  "domain": "hidden boolean rules over 8 features / 256 rows; exact accuracy is the endpoint",
+  "families": {
+   "A": "2-term DNF (familiar, development)",
+   "B": "threshold XOR parity (structural shift, protected + final)",
+   "C": "4-term DNF (transfer, never used for selection or gating)"
+  },
+  "strategies": [
+   "dnf2",
+   "dnf3",
+   "thresh",
+   "parity"
+  ],
+  "policies": [
+   "P0_balanced",
+   "P1_dnf2_deep",
+   "P2_dnf3_deep",
+   "P3_thresh_deep",
+   "P4_parity_deep",
+   "P5_hybrid",
+   "P6_hybrid_th",
+   "P7_route",
+   "P8_route_wide",
+   "P9_route_deep"
+  ],
+  "label_budget_per_task": 80,
+  "lineages_per_salt": 16,
+  "tasks": {
+   "dev_A": 8,
+   "protected_A": 8,
+   "protected_B": 8,
+   "final_A": 8,
+   "final_B": 8,
+   "final_C": 8
+  },
+  "arms": [
+   "FROZEN",
+   "UNGATED",
+   "GATED_TOP1",
+   "GATED_LADDER",
+   "ORACLE"
+  ],
+  "gate_rule": "a candidate passes only if, on the FRESH protected set, every family is non-inferior to the parent (>= parent - 0.01) and the two-family mean is >= parent + 0.005; GATED_TOP1 checks only the development-best policy, GATED_LADDER walks the development ranking until one passes",
+  "ladder_cap": "all 10 policies (full walk)",
+  "salts_committed_before_run": [
+   "d32947e5c6fc38253a87ed0f9b31f9b2750605e66b3b5d18b5f2587c66df3bb9",
+   "3997e6250b1c067229477fbaa85244801578d7f71066d1d899d6a3078febd1d5"
+  ]
+ },
+ "hypotheses": {
+  "H1": "GATED_LADDER - FROZEN on final A+B >= +0.02",
+  "H2": "GATED_LADDER >= UNGATED - 0.005 on final B (retention under structural shift)",
+  "H3": "GATED_TOP1 - FROZEN on final A+B >= +0.02",
+  "H4": "GATED_LADDER - FROZEN on final C >= +0.02 (transfer to an unseen family)",
+  "H5": "GATED_LADDER - GATED_TOP1 on final A+B >= +0.01 (the ladder is the mechanism)",
+  "H6": "median protected gate cost <= 10 evaluations per lineage",
+  "H7": "H1 and H4 hold on BOTH salts independently"
+ },
+ "verdict_rule": "SUPPORTED iff H1,H2,H4,H6,H7; PARTIAL iff >=3 of those; else NOT_SUPPORTED. H3/H5 reported.",
+ "pilot_disclosure": "A pilot on two non-sealed salts (1111..., 2222...) produced ladder-frozen +0.036/+0.031 on A+B and ladder-top1 +0.013/+0.008, and set the 0.02/0.005 margins. The sealed run uses two fresh committed salts and the frozen engine.",
+ "governance": "no model calls; read-only repository work; no production change before the seal"
+}

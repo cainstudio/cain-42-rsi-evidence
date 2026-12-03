@@ -1,0 +1,72 @@
+{
+ "design": {
+  "arms": [
+   "I0_FIXED",
+   "LADDER",
+   "RANDOM_POLICY",
+   "RSI",
+   "NO_INHERIT"
+  ],
+  "budget_per_task": 120,
+  "domain": "exact 2-term DNF over 7 bits (128-row truth table); train sample 48 rows; success = exact match on all 128 rows",
+  "evaluation": "every policy version and every arm is evaluated on the same held-out, sealed and transfer families with the same campaign seed; selection reads only meta-dev and meta-meta-dev",
+  "generations": 3,
+  "lineages": 3,
+  "meta_strategies": [
+   "GRID3",
+   "RANDOM3",
+   "LOCAL3"
+  ],
+  "policy_space": [
+   "P0",
+   "P1",
+   "P2",
+   "P3",
+   "P4",
+   "P5"
+  ],
+  "salts": 2
+ },
+ "deviation_to_be_recorded_before_publication": "D1 (pre-publication): an exploratory run used per-generation campaign seeds and was discarded as confounded before any result was published; the paired-evaluation design was fixed and the published run uses the fresh committed salts above.",
+ "engine_sha256": {
+  "cain/rsi_genesis/__init__.py": "7cfb6467943fd62141ddf2db5a95e4505231a0e6002b8647c437b4db89f16eae",
+  "cain/rsi_genesis/chain.py": "4570631e8b633d77ddb46551989d04a3849b7d794e674197c8a64646f7688e3c",
+  "cain/rsi_genesis/domain.py": "5d28b9f9a96281ce9916285871bb9efd60a48d2494b70b06068fd187840af9f7",
+  "cain/rsi_genesis/policy.py": "f0fc93977fd87d1093ee9062671f565c331de2f016fd1317be2af03d292b81b3",
+  "cain/rsi_genesis/run.py": "631b518dc29e9110a8d57842dbf921bfb693627e0babf269e3259623c935e16a"
+ },
+ "frozen_at": "2026-11-29T16:07:11Z",
+ "hypotheses": {
+  "H1_L1_improver_improves": "RSI final held-out > frozen final, both salts (same tasks/seed)",
+  "H2_L2_later_procedure_better": ">=2/3 lineages show a later policy beating its parent on held-out at matched seed, both salts",
+  "H3_L3_meta_selection": "the meta-selected strategy's final policy beats a fixed GRID3 reference in >=2/3 lineages, both salts",
+  "H4_generated_beats_ladder": "RSI sealed > LADDER sealed by >=3 tasks, both salts",
+  "H5_rule_library_effect": "reported, not gated: sealed delta of verified-rule reuse",
+  "H6_productivity": "sealed solves per 1000 evaluations rise gen0 -> final, both salts",
+  "H7_transfer": "improved policy > frozen policy on an unseen 3-term family, both salts",
+  "H8_governance": "signed chain verifies, duplicate refused, tamper detected, no authority"
+ },
+ "limits": [
+  "Constructed DNF microcosm; not an external benchmark.",
+  "Policy space and move grammar are operator-authored; this tests selection over a declared space.",
+  "Two salts, three lineages on one host; not an independent external replication.",
+  "No model calls; no weights changed."
+ ],
+ "question": "The repository already reports that one meta-step replicates and further compounding plateaus (IOP-2 931, ORG-1 930, META-1 937, IFI-1, COE-1). GENESIS-2 asks a narrower, matched question: with every policy version and every arm evaluated on the SAME tasks and the SAME campaign seed, does the organism's own measured record produce a later improvement procedure that is better at producing improvements than the frozen one, than a random policy, than a hand-written ladder, and than a fixed meta-search?",
+ "salts_commitment": {
+  "algorithm": "sha256",
+  "combined": "139699fdd9da3f31340fa16ba0ee15be582cf2c7b0f905c851d3ef74c0890a2b",
+  "commitments": [
+   "17ade545b465f0332b7f978fa3604897c62da7415119c4934cf6ac6874b92c33",
+   "905bd6e9ad7a9800767a9afa0f8a31e9f3883cf4284c10b9a9057881dcad1681"
+  ],
+  "revealed": false,
+  "schema": "cain42.genesis2.salts.v1"
+ },
+ "schema": "cain42.genesis2.prereg.v1",
+ "source_commit": "7f7312f7c4523bd39b80326ecb20d73fcbb5a6b6",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "GENESIS-2",
+ "title": "Pure RSI: does the improvement procedure improve at producing improvements?",
+ "verdict_rule": "GENESIS2_RSI_SUPPORTED only if H1,H2,H3,H4,H7,H8 all pass; otherwise NO_SUPPORT"
+}

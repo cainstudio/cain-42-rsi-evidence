@@ -1,0 +1,56 @@
+{
+ "schema": "cain42.smf.deviations.v1",
+ "deviations": [
+  {
+   "id": "D1",
+   "recorded_at": "2026-11-27T13:55:00Z",
+   "when": "after the first launch crashed and before any sealed run, bundle or seal existed",
+   "crash": "the NO_ADMISSION arm raised KeyError: 'm0' (`levels_canon[1][plan[1]['hub']]`); the real two-host loop had completed, no report was written",
+   "design_corrections": [
+    "the poisoned claim now REPLACES the generation-1 hub key instead of being added beside it; adding it beside the real hub did not exercise blind trust",
+    "the churn control is MEMORY_LOSS_CHURN (the same governed memory with the departed agent's entries deleted) instead of ISOLATED_CHURN, because the isolated arm holds almost no library and cannot measure a loss",
+    "proposers are assigned round-robin so every agent owns parts at every level; part-a ownership previously concentrated on atlas and left cetus out of deep bands, so the churn test had no cetus-dependent tasks",
+    "sealed evaluation uses an exact compiled depth-<=2 index (behaviour hash join) instead of a repeated breadth-first search; the endpoint is unchanged (the program must execute to the target) and development uses the two parent behaviours directly"
+   ],
+   "disclosed_risk": "an unsealed dry run of the corrected arm code on the frozen salts was used to check that the design produced a measurable spread; H1, H2, H3, H5 and H9 thresholds were fixed before that dry run and are unchanged. H4's criterion was restated for the replacement arm after the dry run: FULL must solve every cetus-dependent task and MEMORY_LOSS_CHURN must lose at least 25% of them. This is disclosed, not hidden.",
+   "unchanged": [
+    "salts and their commitments",
+    "sealed band sizes (12 per band, 6 bands, 2 salts)",
+    "the two-host memory, the frontier schedule, the poison claims",
+    "the verdict rule",
+    "0 model calls"
+   ]
+  },
+  {
+   "id": "D2",
+   "recorded_at": "2026-11-27T14:05:00Z",
+   "when": "after the first completed two-host run and before any bundle or seal existed",
+   "corrections": [
+    "the verdict aggregator rejected H6's disclosed-reference label PARITY, so a clean sweep of H1-H5/H7-H9 returned NOT_SUPPORTED; H6 is a reference and now cannot decide the verdict",
+    "the remote OS probe received only the first 40 library entries and therefore could not resolve the three deep targets (match=false); it now receives the full final library"
+   ],
+   "unchanged": [
+    "salts",
+    "sealed tasks",
+    "arms",
+    "thresholds for H1-H5 and H7-H9",
+    "every count and measurement other than the probe payload"
+   ],
+   "disclosed_risk": "the run was repeated to apply two code corrections; no measurement was selected or discarded, and the first run's report is preserved as SMF_RUN_REPORT.v1.json and is not published."
+  },
+  {
+   "id": "D3",
+   "recorded_at": "2026-11-27T14:20:00Z",
+   "when": "during report assembly, before the bundle and seal",
+   "correction": "`freeze_smf.py --amend` rewrote SMF_DEVIATIONS.json with an empty list, erasing D1 and D2 at the second amendment. The file was restored from the recorded text; the freeze script now preserves an existing deviations file. No measurement or threshold changed.",
+   "unchanged": [
+    "salts",
+    "sealed tasks",
+    "arms",
+    "thresholds",
+    "counts",
+    "verdict"
+   ]
+  }
+ ]
+}

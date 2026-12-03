@@ -1,0 +1,44 @@
+{
+ "schema": "cain42.e263.preregistration.v1",
+ "evolution": "E263",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T12:33:46Z",
+ "head_at_freeze": "2163b49ceace37757d73edd26c9f56687c86415a",
+ "question": "Does a full DNF grammar generalise to sealed rules that require negated literals when development rules use positive literals only, while a restricted grammar cannot?",
+ "design": {
+  "env": "DNF, 6 binary features, 240 train/120 test",
+  "dev": 16,
+  "sealed": 24,
+  "dev_rules": "positive literals only (x_i=1)",
+  "sealed_rules": "at least one negated literal (x_i=0)",
+  "grammar_full": "60 terms (positive+negated) -> 1830 rules",
+  "grammar_restricted": "15 positive terms -> 120 rules",
+  "selection": "fit/val split; val selects",
+  "arms": "full, restricted, G0 table, random",
+  "checkpoint": "full candidate val table + hash chain; resume recompute",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_full_gt_restricted": "full beats restricted on sealed",
+  "H2_full_gt_table": "full beats G0 table",
+  "H3_exact": "full solves 24/24 sealed exactly",
+  "H4_checkpoint_resume": "checkpoint/resume verifies"
+ },
+ "verdict_rule": "HELD_OUT_STRUCTURE_SUPPORTED iff H1-H4",
+ "external_review": {
+  "status": "NOT_OBTAINED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e263/world.py": "a2c467601b28e1e33d15c0883ca82d66f7f180f332c88eb3a65dfa5c4e0975df",
+  "cain/cain2027/e263/rules.py": "fd3b639d92dd4c0acf00af9967737ece82fb21b45d063408f4e2d125f1e9c870",
+  "cain/cain2027/e263/run.py": "990d4af3d1acac56456095fcf2b8ac6526da4ca52769d8d7140d5cde78b0b8af",
+  "cain/cain2027/e263/prereg.py": "1158a950127f0f10c673d55851b7cb2d7f07cff87447f0b3bdfcdcc749188b58"
+ },
+ "salt_commitment_sha256": "62de87d2f5f9fcc0e9bdbb0acc948555876f200fd5662ac39a5179475c472c19",
+ "limits": [
+  "constructed DNF; 16 dev + 24 sealed worlds",
+  "2-term rules of 2 literals; held-out structure is negation",
+  "external reviewer NOT OBTAINED",
+  "same team; no third-party audit"
+ ]
+}

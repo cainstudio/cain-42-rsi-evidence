@@ -1,0 +1,17 @@
+{
+ "schema": "cain42.e433n.deviations.v1",
+ "deviations": [
+  {
+   "id": "D1",
+   "when": "before the v2 run",
+   "kind": "metric correction, fresh salts",
+   "detail": "v1 measured work as index queries + payload inspections only, so a full scan's 256 candidate ids were never counted and it appeared cheaper than union+hash at (1,1). v2 counts ids scanned and hash checks as well. The design, grid, policies, hypotheses and thresholds are unchanged. v1 artifacts, salts, report and freeze are preserved as *.v1.json; v2 uses fresh committed salts."
+  },
+  {
+   "id": "D2",
+   "when": "before the v2 report",
+   "kind": "analysis logic fix, no measurement change",
+   "detail": "the cheapest-exact-policy helper tested f>0,g=0 before f=3, so the f=3,g<3 cells expected union3 instead of full_scan. The ordering was fixed; no row, salt, design, threshold or hypothesis changed. The run is deterministic on the frozen salts."
+  }
+ ]
+}

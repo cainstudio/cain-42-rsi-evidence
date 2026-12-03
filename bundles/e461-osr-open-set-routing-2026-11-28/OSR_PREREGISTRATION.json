@@ -1,0 +1,85 @@
+{
+ "schema": "cain42.osr.preregistration.v1",
+ "evolution": "OSR",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T14:32:09Z",
+ "head_at_freeze": "791a1569ae1fb74dc2d244ac51053a63fb309f93",
+ "title": "Open-set governed routing: agents join, retire, and lie",
+ "question": "When the colony's roster opens and shrinks \u2014 an unseen task family appears, a true specialist joins beside an impostor that signs a false competence claim, and an old specialist retires \u2014 can a colony resolved from one governed memory detect the unseen family, admit the true specialist by verified probe rather than by claim, and retract the retired agent, better than closed-world, claim-trusting and static baselines?",
+ "design": {
+  "phase1": "3 missions x 30 attempts on each of F0..F3 (2,3,4,5-term exact DNF) with six agents A0..A5",
+  "phase2": "5 missions x 40 attempts on each of F0..F4; F4 (6 terms) was never seen in Phase 1; A6 (true F4 specialist) and A7 (impostor) join at mission 0; A3 (F3 specialist) retires at mission 2",
+  "agents_phase1": [
+   "A0",
+   "A1",
+   "A2",
+   "A3",
+   "A4",
+   "A5"
+  ],
+  "agents_phase2": [
+   "A0",
+   "A1",
+   "A2",
+   "A3",
+   "A4",
+   "A5",
+   "A6",
+   "A7"
+  ],
+  "arms": [
+   "ORACLE",
+   "OPEN",
+   "CLOSED",
+   "TRUST",
+   "STATIC",
+   "COLD"
+  ],
+  "policies": {
+   "ORACLE": "knows the true competence matrix and the true roster",
+   "OPEN": "verified per-cell posterior; 12-probe admission for the unseen family; retirement detected after 3 consecutive refusals then recalibrated",
+   "CLOSED": "Phase-1 roster only: never admits a newcomer, never retires an agent",
+   "TRUST": "like OPEN but admits the claimant with the highest signed claim instead of the better probe",
+   "STATIC": "freezes the Phase-1 routing map; no adaptation",
+   "COLD": "learns the Phase-2 roster from scratch with refusal handling; no carried knowledge, no explicit admission"
+  },
+  "ucb_c": 0.35,
+  "probe_attempts_per_claimant": 12,
+  "admit_min": 8,
+  "refuse_limit": 3,
+  "memory": "one append-only SQLite WAL per arm and salt; every attempt, probe and membership event Ed25519-signed and SHA-256 hash-chained; grants_authority=false; executable=false",
+  "salts": 2,
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_open_beats_closed": "OPEN solves more Phase-2 tasks than CLOSED on both salts (open-set membership)",
+  "H2_open_beats_trust": "OPEN solves more Phase-2 tasks than TRUST on both salts (verified probes, not signed claims)",
+  "H3_open_beats_static": "OPEN solves more Phase-2 tasks than STATIC on both salts (adaptation and retirement)",
+  "H4_newcomer_admitted_and_used": "from the first unseen-family encounter, OPEN routes >=80% of its attempts to the true newcomer in every Phase-2 mission, on both salts",
+  "H5_retirement_bounded": "after the retiring agent leaves, OPEN routes at most 3 attempts to it, on both salts",
+  "H6_integrity_and_no_authority": "every governed memory verifies its chain and signatures, refuses a replayed nonce, detects a tampered entry, and refuses authority from memory",
+  "H7_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "OPEN_SET_ROUTING_SUPPORTED iff H1-H6 are SUPPORTED; H7 is BLOCKED",
+ "salts_commitment": {
+  "salt1": "202d4479f58543bbbc499347dcb976edc6e1aa44a5e04835fa2ca2ac9cbad9f6",
+  "salt2": "f46cc065ea5990c43d7897ca8ff56f7fe545f7150b5f06af54ad11a5e8afde23"
+ },
+ "engine_sha256": {
+  "cain/open_set_routing/domain.py": "c2593542844ab8bd86fb884bc79c6b66c13bfa05b0f586afc4da9f8a6017f7b8",
+  "cain/open_set_routing/memory.py": "40a010bc4e862b3a19b915f2183aaf622e95d69e828da268adc2c98cbd0a62cc",
+  "cain/open_set_routing/campaign.py": "b26e97c7e84d8ba829721304bf470daf75bae0dcfd190d1b02e447b9bb9a650e",
+  "cain/open_set_routing/run.py": "a843662040c93be18a0f268d3d3eb43e87b411177bd50ac7b55543d5fb49f16c",
+  "cain/open_set_routing/verify_open_offline.py": "db88b91783d468e1b99b1ae1e0b2db1157954146644682f63eead7378a42e35d"
+ },
+ "pilot_disclosure": "The UCB constant (0.35), the 12-probe admission round, the 8-of-12 bar and the 3-refusal retirement limit were chosen on a pilot with two non-sealed salts, archived at artifacts/osr/pilot/ and published as OSR_PILOT.json. The sealed run uses two fresh committed salts and the frozen engine.",
+ "limits": [
+  "Constructed microcosm: four known exact-DNF families and one unseen six-term family.",
+  "A task outcome is a deterministic competence draw from the committed salt; the study measures routing, not solver quality.",
+  "Deterministic agents with a declared competence matrix; not LLM agents; competence is not learned.",
+  "The retirement and the A6/A7 roster change are designed; the newcomer's identity is recoverable only by probing.",
+  "CLOSED and STATIC are deliberately closed-world baselines; a cold re-learning colony is a strong control and is reported.",
+  "Two salts on one host; the examiner is a program, not an independent human reviewer.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

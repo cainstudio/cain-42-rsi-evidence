@@ -1,0 +1,107 @@
+{
+ "schema": "cain42.e232.preregistration.v1",
+ "evolution": "E232",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-24T20:26:42Z",
+ "head_at_freeze": "0b6a8a1f784c26018de105106a9b7ae0aabb24bb",
+ "questions": [
+  "Does a frozen source-domain knowledge library transfer content to a structurally different target domain with no target development, beyond a size- and length-matched random library?",
+  "Is the comparison depth-matched on primitive composition, candidate evaluations and memory size?",
+  "Does the content advantage appear in a third state space and in reverse transfer?",
+  "When the target world changes, does inherited knowledge help, harm, or need selective revision?",
+  "Can a learning-mechanism variant selected on source development improve sealed target transfer?",
+  "Does a 5-generation mechanism chain improve on its predecessor under development-only promotion?"
+ ],
+ "design": {
+  "source": "Z6 sequences, length 7-10; 48 single-chunk development tasks (2-op chunks), 12 validation, 20 sealed",
+  "target": "Z101 vectors, length 6; 20 shared-concept + 20 target-only tasks; 5 examples + 7 held-out; filtered so a primitive 60,000-candidate depth-8 search cannot solve examples+held-out",
+  "target_development": "20 target development tasks exist only for the separately reported upper-bound arm; the content arm never sees them",
+  "content_arm": "exact frozen source macros + target primitives; no target development",
+  "random_arm": "same number and length multiset as the learned macros, random op sequences",
+  "scratch_arm": "target primitives only",
+  "compute_arm": "target primitives only, 2x candidate budget",
+  "budgets": {
+   "candidate_budget": 60000,
+   "compute_budget": 120000,
+   "max_primitive_depth": 6,
+   "max_library_entries": 8,
+   "max_macros": 24
+  },
+  "source_learning": "development-only; frequency-ranked contiguous subsequences; validation non-decreasing; 4 generations",
+  "experiments": {
+   "A": "main and replication salt pairs; content vs random vs scratch vs compute vs target-dev upper bound",
+   "B": "depth-matched fairness, frozen gen-1 library, wall-clock, overlap diagnostics",
+   "C": "third state space (Z13, length 8) and reverse transfer (Z101 source -> Z6 target)",
+   "D": "drift: shared chunks reversed; full, selective, confidence-ordered, reset and fresh learning; retention on the original target",
+   "E": "five mechanism variants; promote on source validation only, then sealed target",
+   "F": "five successive mechanism generations; promotion on source validation only; sealed target recorded for analysis, not promotion"
+  },
+  "domains_not_run": [
+   "graph structures",
+   "rule-based environments",
+   "natural language",
+   "external benchmarks"
+  ]
+ },
+ "hypotheses": {
+  "H1": "content > random on the main sealed target (exact McNemar, Holm)",
+  "H2": "content > scratch (manipulation check; target is scratch-filtered)",
+  "H3": "content > 2x compute",
+  "H4": "the main direction replicates on a fresh salt pair",
+  "H5": "depth and candidate budgets are matched",
+  "H6": "target-development upper bound >= content (reported separately)",
+  "H7": "content > random on the shared-concept subset; target-only subset reported as the boundary",
+  "H8": "content > random in the third state space (Z13, length 8)",
+  "H9": "content > random in reverse transfer (Z101 -> Z6)",
+  "H10": "drift: inherited full knowledge can harm; selective/fresh adaptation recovers",
+  "H11": "a mechanism variant selected on source validation improves sealed target transfer over M0",
+  "H12": "the 5-generation chain produces at least one valid mechanism promotion; a plateau is reported as such"
+ },
+ "verdict_rules": {
+  "content_transfer": "CONTENT_TRANSFER_SUPPORTED iff H1 and H4 and the shared-subset direction hold; CONTENT_TRANSFER_PARTIAL if main holds but replication does not; otherwise NOT_SUPPORTED",
+  "fairness": "PASS iff candidate budget, primitive depth and memory size are matched and H1 holds; otherwise PARTIAL",
+  "cross_domain": "PARTIAL if either third-state-space or reverse transfer holds; otherwise FAIL",
+  "recursive": "PARTIAL if any mechanism promotion is sealed-tested; FAIL if none; plateau is recorded explicitly"
+ },
+ "gates": [
+  "G1 baseline reconciled",
+  "G2 direct frozen transfer",
+  "G3 depth-matched controls",
+  "G4 cross-domain abstractions",
+  "G5 continual knowledge",
+  "G6 negative transfer",
+  "G7 learning mechanism",
+  "G8 recursive improvement",
+  "G9 fresh-salt replication",
+  "G10 governance",
+  "G11 offline verification",
+  "G12 public claims accurate"
+ ],
+ "engine_sha256": {
+  "e232/engine.py": "1cd1f0cdfdf1671321ec8521a6cd0ff965e041a82feff3db3b1c1736255d3f98",
+  "e232/run.py": "e1a21a3e8186da00da4c91de7cdefadc1019744520bc4b601cbf0d30f11c2a19"
+ },
+ "salt_commitments_sha256": {
+  "s_main": "68c657d8dc9d13a2b46a52e9b311a1def9a3cf832a69299d853ced891628842e",
+  "t_main": "0ec4b447da1d1017369d66097563d644d16257be36fb0ee8549447c0f13126d0",
+  "s_rep": "843949d3f0ef99fa75a4303feea6f28d0197cb677b87d11acfad6c293cf94495",
+  "t_rep": "a569dc2e2e366fc117cd976692f2b97dc139eea0566b11bedda414b52882529c",
+  "s_third": "eab803906485656e33fcce239acee2d30f057aa46416645f11aff8a905ea3852",
+  "t_third": "a6a5c5b93ea2ae8fa2c7aa83647c84e4169fabb635a38371b6bf8fe6f6fbd5ed",
+  "s_rev": "409ed81c0d9156a30472f64ef06caeb8de39b5044f07f8a38dc4bc9d798aa789",
+  "t_rev": "79fabb3a04b6949de19dc53de5ae12de8cc591714df8c35c9deab02fcc9550ca"
+ },
+ "salt_master_commitment_sha256": "47a290ade312ce4e2b3aead87e591619e4c66dbeb4c03c437e724ae911df1cd6",
+ "limits": [
+  "designed vocabulary-transfer microcosm",
+  "source tasks are single 2-op chunks",
+  "target shared tasks are compositions of the same chunks",
+  "target-only subset measures the boundary",
+  "target is filtered to be unreachable by the primitive 60k search",
+  "no graph or rule-based domain",
+  "same team",
+  "no external reviewer",
+  "local deterministic compute",
+  "no MCPGate execution of the experiment; publication is OMEGA-sealed"
+ ]
+}

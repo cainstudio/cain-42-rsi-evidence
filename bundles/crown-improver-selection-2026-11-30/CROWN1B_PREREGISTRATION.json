@@ -1,0 +1,46 @@
+{
+ "schema": "cain42.crown1b.prereg.v1",
+ "study": "CROWN-1b",
+ "question": "CROWN-1 found clade selection worse than own-score at 72 dev runs/generation, where B saw 4 children vs A's 12. At 216 runs/generation (B: 12 children + 24 grandchildren; A: 36 children), does clade selection beat own-score?",
+ "design": {
+  "domain": "concatenated deceptive traps k=5, tight linkage, m=4+2g traps, 3000 evals per run; improver = GA genome (7 genes)",
+  "generations": 6,
+  "lineages_per_salt": 6,
+  "dev_tasks": 6,
+  "sealed_tasks": 12,
+  "arms": {
+   "A": "own-score: 36 children x 6 dev",
+   "B": "clade: 12 children + 2 grandchildren each, x 6 dev",
+   "C": "random child",
+   "D": "frozen"
+  },
+  "matched_budget": "A and B each 216 dev runs per generation"
+ },
+ "hypotheses": {
+  "H1_primary": "mean over gens 3-6 of sealed(B)-sealed(A), paired over 12 lineages, 95% CI lower bound > 0, and positive on each salt",
+  "H2_compounding": "OLS slope over gens 1-6 of (B-D) minus slope of (A-D), paired, CI lower > 0",
+  "H3": "mean gens 3-6 sealed(B)-sealed(C) CI lower > 0",
+  "H4_first_order": "mean gens 3-6 sealed(A)-sealed(D) CI lower > 0",
+  "H5_retention": "gen-6 genome of B on gen-1 sealed tasks >= D - 0.02 (mean)",
+  "kill": "if H3 fails, report 'clade selection adds nothing over random'",
+  "statistics": "t-interval on paired lineage means (df=11); no multiplicity correction beyond reporting all five"
+ },
+ "salt_commitments": [
+  "109e86e50fcada8df42f7c06fb257b7df31b010e8f3fd99c3fe1bb2281d8c3fd",
+  "4e818899b6849d7ff433b79bc71ee0674c525a15576b4287d4076e83e1bd6f2c"
+ ],
+ "code_sha256": {
+  "cain/crown_lab/domain.py": "ee987449ca579b37813a12e64364f0f3f4c8565266f4e284e0f6b2b4b668b61b",
+  "cain/crown_lab/lab_b.py": "dbd50d9d30b17e9b5db1be20e5bc0ab03db801c409321bf7f9c3acd367ed0c86"
+ },
+ "governance": "local compute only; no external effects, no model calls; no MCPGate path exercised (disclosed)",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "provenance": "Follow-up chosen AFTER seeing CROWN-1 (exploratory-confirmatory: hypotheses identical to CROWN-1, fresh salts). Not a re-analysis of CROWN-1.",
+ "deviations": [
+  {
+   "id": "D1",
+   "when": "pre-result",
+   "what": "first launch (commit 87834dba6) died with SyntaxError (malformed docstring) before any row was written; docstring repaired, code hash re-frozen; salts, design and hypotheses unchanged (salts had not been used)."
+  }
+ ]
+}

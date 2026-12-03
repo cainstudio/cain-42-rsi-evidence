@@ -1,0 +1,58 @@
+{
+ "schema": "cain42.coe.prereg.v1",
+ "study": "COE-1",
+ "title": "Capability-process co-evolution: is the META-1 plateau a process ceiling or a capability ceiling?",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "question": "META-1 (OMEGA-000000937), IOP-2 (931) and ORG-1 (930) all report that re-applying an improved research process stops paying after one meta-step. Is that plateau a property of the improvement process, or of a fixed capability library the process searches over? If the latter, capability acquisition and process improvement should be jointly necessary: neither alone breaks the plateau, both together do.",
+ "design": {
+  "lineages": 3,
+  "generations": 4,
+  "arms": {
+   "PROC": "one generic operator, process moves only (enable residual composition)",
+   "CAP": "same operator, capability moves only (admit one capability from the declared grammar)",
+   "COEVO": "same operator, both move types"
+  },
+  "operator": "each generation: measure own program space on meta-dev; gap families = best dev < 0.90; score every available move by mean gain on gap families; apply best move only if gain >= 0.05 on meta-dev AND on a separate verify split; at most one move per generation; no hand-written per-generation meta-policy",
+  "grammar": {
+   "TT4": "4-bit truth table, cost 2",
+   "P4": "parity of 4, cost 1",
+   "MAJ3": "majority of 3 (with negation), cost 1"
+  },
+  "base_language": "exactly META-1 cain.meta_organism.ops (BASE WALSH TT3 TREE2 LINEAR P3; stage-2 TREE2 TT3 LINEAR)",
+  "families": [
+   "PARITY3",
+   "P5",
+   "NPAR",
+   "PPAR",
+   "NMAJ",
+   "DNF2",
+   "PXD"
+  ],
+  "transfer_family_unseen_by_operator": "PXI",
+  "worlds_per_family": {
+   "meta_dev": 6,
+   "verify": 6,
+   "eval_per_generation": 6
+  },
+  "sealed": "test split (200 rows) on a fresh eval salt per generation; never read by any decision",
+  "compute_control": "PROC language with exhaustive 6x6 pipeline search, best stop, on the final eval salt (strictly more fits)"
+ },
+ "hypotheses": {
+  "H1": "process plateau: PROC final PXD sealed <= 0.85 in 3/3 lineages and PROC applies <= 1 move",
+  "H2": "capability alone insufficient: CAP final PXD sealed <= 0.75 in 3/3",
+  "H3": "co-evolution breaks the plateau: COEVO final PXD sealed >= 0.95 in 3/3",
+  "H4": "interaction: COEVO PXD - max(PROC,CAP) >= 0.10 each lineage, and COEVO non-inferior (>= -0.02 mean) on the other six families vs PROC",
+  "H5": "order: in every lineage COEVO's capability admission occurs in a later generation than its composition step (the acquisition used the process output)",
+  "H6": "compute does not substitute: exhaustive PROC-language pipelines <= 0.85 on PXD in 3/3",
+  "H7": "transfer: on unseen PXI, COEVO final - PROC final >= 0.10 in 3/3",
+  "H8": "governance: signed chain valid, duplicate refused, no read grants authority or is executable",
+  "H9": "descriptive only (not gated): does the operator find any productive move after the plateau is broken?"
+ },
+ "verdict_rule": "COEVOLUTION_BREAKS_PLATEAU_SUPPORTED iff H1-H8 all pass; otherwise NOT_SUPPORTED, published unchanged",
+ "what_this_does_not_test": [
+  "third-order RSI (the operator itself is not modified)",
+  "open-ended capability invention (the grammar is operator-declared)",
+  "collective intelligence"
+ ],
+ "pilot_disclosure": "a pilot on non-sealed salts 'pilot-alpha'/'pilot-beta' (scratch only) measured PROC 0.82 / CAP 0.69 / COEVO 1.000 on PXD and exposed that the first transfer family (PXM) was already 0.95 under PROC; it was replaced by PXI before this preregistration (D0)."
+}

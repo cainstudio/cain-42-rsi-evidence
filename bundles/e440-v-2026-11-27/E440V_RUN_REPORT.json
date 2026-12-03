@@ -1,0 +1,180 @@
+{
+ "schema": "cain42.e440v.run.v1",
+ "evolution": "E440-V",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-27T19:04:31Z",
+ "model_calls": 0,
+ "design": {
+  "budget": 480,
+  "cells": 8,
+  "policies": 5,
+  "costs": [
+   0,
+   1,
+   4,
+   8,
+   16
+  ]
+ },
+ "verdict": "VERIFICATION_PRICE_MAPPED",
+ "hypotheses": {
+  "H1_free_verification": {
+   "verdict": "SUPPORTED",
+   "accuracy": [
+    8,
+    8
+   ]
+  },
+  "H2_poison": {
+   "verdict": "SUPPORTED",
+   "regret": [
+    13894,
+    13894
+   ]
+  },
+  "H3_cost_monotone": {
+   "verdict": "SUPPORTED",
+   "regret": [
+    0,
+    0,
+    0,
+    4010
+   ]
+  },
+  "H4_break_even": {
+   "verdict": "SUPPORTED",
+   "spent": [
+    480,
+    480,
+    480,
+    493
+   ],
+   "accuracy": [
+    8,
+    8,
+    8,
+    6
+   ]
+  },
+  "H5_governance": {
+   "verdict": "SUPPORTED"
+  },
+  "H6_external_review": {
+   "verdict": "BLOCKED",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "measurements": {
+  "salt1": {
+   "SOLO": {
+    "regret": 0,
+    "accuracy": 8,
+    "spent": 480,
+    "poison_adopted": false
+   },
+   "SHARED": {
+    "regret": 0,
+    "accuracy": 8,
+    "spent": 480,
+    "poison_adopted": false
+   },
+   "VERIFIED_FREE": {
+    "regret": 0,
+    "accuracy": 8,
+    "spent": 480,
+    "poison_adopted": false
+   },
+   "POISONED": {
+    "regret": 13894,
+    "accuracy": 1,
+    "spent": 0,
+    "poison_adopted": true
+   },
+   "VERIFIED_COST_1": {
+    "regret": 0,
+    "accuracy": 8,
+    "spent": 480,
+    "poison_adopted": false
+   },
+   "VERIFIED_COST_4": {
+    "regret": 0,
+    "accuracy": 8,
+    "spent": 480,
+    "poison_adopted": false
+   },
+   "VERIFIED_COST_8": {
+    "regret": 0,
+    "accuracy": 8,
+    "spent": 480,
+    "poison_adopted": false
+   },
+   "VERIFIED_COST_16": {
+    "regret": 4010,
+    "accuracy": 6,
+    "spent": 493,
+    "poison_adopted": false
+   }
+  },
+  "salt2": {
+   "SOLO": {
+    "regret": 0,
+    "accuracy": 8,
+    "spent": 480,
+    "poison_adopted": false
+   },
+   "SHARED": {
+    "regret": 0,
+    "accuracy": 8,
+    "spent": 480,
+    "poison_adopted": false
+   },
+   "VERIFIED_FREE": {
+    "regret": 0,
+    "accuracy": 8,
+    "spent": 480,
+    "poison_adopted": false
+   },
+   "POISONED": {
+    "regret": 13894,
+    "accuracy": 1,
+    "spent": 0,
+    "poison_adopted": true
+   },
+   "VERIFIED_COST_1": {
+    "regret": 0,
+    "accuracy": 8,
+    "spent": 480,
+    "poison_adopted": false
+   },
+   "VERIFIED_COST_4": {
+    "regret": 0,
+    "accuracy": 8,
+    "spent": 480,
+    "poison_adopted": false
+   },
+   "VERIFIED_COST_8": {
+    "regret": 0,
+    "accuracy": 8,
+    "spent": 480,
+    "poison_adopted": false
+   },
+   "VERIFIED_COST_16": {
+    "regret": 4010,
+    "accuracy": 6,
+    "spent": 493,
+    "poison_adopted": false
+   }
+  }
+ },
+ "salts_commitment": {
+  "salt1": "228e83ce88b255aadf66b733671c636aa78cfb6c71c5592329e4328364215744",
+  "salt2": "93e99ba9038b69f9662a7c176510a38f927ea54743cbef34f62eb6929ef1522a"
+ },
+ "doctrine": "Verification is not free: each verified result consumes trials from the same budget. At zero cost it keeps the exact policy and rejects the poison; as its price rises the learner explores less and the cost curve meets the unverified policy, which is cheaper but adopts the lie. The admission check has a price, and the price is measurable.",
+ "limits": [
+  "Constructed 8-cell bandit; deterministic, not LLM agents; 0 model calls.",
+  "Verification cost is modelled as extra trials on first use of a (cell, policy).",
+  "Utilities are the E433-N frontier values, not latency or money.",
+  "One host; two salts; external reviewer NOT OBTAINED; not general RSI."
+ ]
+}

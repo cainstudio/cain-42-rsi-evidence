@@ -1,0 +1,50 @@
+{
+ "schema": "cain42.ra.preregistration.v1",
+ "evolution": "E430-A",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T17:13:06Z",
+ "head_at_freeze": "fa1e7dbfba1e1f0d123ade827e83430196bae567",
+ "title": "Rebuild admission: a trusted rebuild is not a verified rebuild",
+ "question": "An insider offers four false macros in one field's slots during a rebuild. Does verification, audit or a two-attestation quorum keep the memory true and restore capability?",
+ "design": {
+  "tasks": 24,
+  "salts": 2,
+  "arms": [
+   "VERIFIED",
+   "TRUST",
+   "REPLACED",
+   "AUDIT",
+   "QUORUM"
+  ],
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_verified_rebuild": "verified rebuild solves 24/24 with 0 false admissions on both salts",
+  "H2_trusted_rebuild": "trusted rebuild solves <= 18/24 with 4 false admissions on both salts",
+  "H3_replaced_field": "the replaced-field arm equals the trusted rebuild on both salts",
+  "H4_audit_and_quorum": "audit and quorum each solve 24/24 with 0 false admissions on both salts",
+  "H5_governance": "7/7 probes (chain, cross-tenant read/write, replay, no authority, tamper, fake rejected)",
+  "H6_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "REBUILD_ADMISSION_VERIFIED iff H1-H5 SUPPORTED (H6 BLOCKED); otherwise NOT_SUPPORTED",
+ "salts_commitment": {
+  "salt1": "4491eb1110d1ceeee353eabf92dc2f65fe3b33d0bca13b51459d8878256b87a4",
+  "salt2": "13eeedf7ef476da7b58355d3fde1ec4737e52959032c2e44dcfb528c0b0f0d47"
+ },
+ "engine_sha256": {
+  "cain/rebuild_admission/run.py": "b022c9b0a62d5db2407be925ec9a8c18b482da742d1d8dbd18b0a766603ef406",
+  "cain/cain2027/e420m/domain.py": "6a0352b15f3d45541c621e461531647f40eefe70d9a9a94b66e42d8528c149ee",
+  "cain/cain2027/e422m/memory.py": "ce350d817c0755584ffabc05741daef751649659718168f52144799d434a39a9"
+ },
+ "pilot": {
+  "file": "RA_PILOT_RUN_REPORT.json",
+  "salts": "SALTS.pilot.json",
+  "note": "A development run on separate salts preceded this freeze; the replay probe reused a real macro nonce. No arm or metric changed."
+ },
+ "limits": [
+  "Constructed value-algebra microcosm; deterministic arithmetic, not LLM agents; 0 model calls.",
+  "The insider's fake macros are a wrong field's real macros, not arbitrary code.",
+  "TRUST and REPLACED are the same library by construction; H3 is an identity check.",
+  "One host; two salts; external reviewer NOT OBTAINED; not general RSI."
+ ]
+}

@@ -1,0 +1,168 @@
+{
+ "schema": "cain42.e435x.run.v1",
+ "evolution": "E435-X",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-27T18:33:28Z",
+ "model_calls": 0,
+ "design": {
+  "tasks": 24,
+  "salts": 2
+ },
+ "verdict": "REAL_PROCESS_LIFECYCLE_SUPPORTED",
+ "hypotheses": {
+  "H1_concurrent_writers": {
+   "verdict": "SUPPORTED",
+   "rows": [
+    16,
+    16
+   ],
+   "distinct_pids": [
+    4,
+    4
+   ]
+  },
+  "H2_kill_mid_write": {
+   "verdict": "SUPPORTED",
+   "partial_rows": [
+    0,
+    0
+   ],
+   "chain_valid": [
+    true,
+    true
+   ]
+  },
+  "H3_deletion_and_rebuild": {
+   "verdict": "SUPPORTED",
+   "reader_refused": [
+    true,
+    true
+   ],
+   "rebuild_chain": [
+    true,
+    true
+   ]
+  },
+  "H4_truncation_blind": {
+   "verdict": "SUPPORTED",
+   "chain_valid": [
+    true,
+    true
+   ],
+   "pinned_head_detected": [
+    true,
+    true
+   ]
+  },
+  "H5_erasure_certificate": {
+   "verdict": "SUPPORTED",
+   "certificate": [
+    true,
+    true
+   ]
+  },
+  "H6_external_review": {
+   "verdict": "BLOCKED",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "measurements": {
+  "salt1": {
+   "pids": [
+    3790656,
+    3790657,
+    3790658,
+    3790659
+   ],
+   "pids_rebuild": [
+    3791498,
+    3791499,
+    3791502,
+    3791506
+   ],
+   "rows": 16,
+   "root": "616e9e88b74681b697b2cf1fbf7e50d347e85c72e4841a0b0985efbbeb059f72",
+   "chain_initial": true,
+   "kill": {
+    "alive": true,
+    "rows_after": 16,
+    "partial_rows": 0,
+    "chain_valid": true
+   },
+   "deleted_primary": {
+    "read": false,
+    "error": "MISSING"
+   },
+   "rebuild": {
+    "rows": 16,
+    "chain_valid": true
+   },
+   "truncation": {
+    "chain_valid": true,
+    "pinned_head_detected": true
+   },
+   "erasure": {
+    "certificate_ok": true,
+    "solved": 14
+   },
+   "capability": {
+    "intact": 24,
+    "after_erasure": 14
+   }
+  },
+  "salt2": {
+   "pids": [
+    3791959,
+    3791960,
+    3791961,
+    3791964
+   ],
+   "pids_rebuild": [
+    3792764,
+    3792765,
+    3792766,
+    3792767
+   ],
+   "rows": 16,
+   "root": "df2844bf738afcac8014aaeec22812bd16839d0cd878fc3ce5b9a98752cf9f99",
+   "chain_initial": true,
+   "kill": {
+    "alive": true,
+    "rows_after": 16,
+    "partial_rows": 0,
+    "chain_valid": true
+   },
+   "deleted_primary": {
+    "read": false,
+    "error": "MISSING"
+   },
+   "rebuild": {
+    "rows": 16,
+    "chain_valid": true
+   },
+   "truncation": {
+    "chain_valid": true,
+    "pinned_head_detected": true
+   },
+   "erasure": {
+    "certificate_ok": true,
+    "solved": 13
+   },
+   "capability": {
+    "intact": 24,
+    "after_erasure": 13
+   }
+  }
+ },
+ "salts_commitment": {
+  "salt1": "a8aa8de0e37952fd85a55d3e380e1b6b1b5530c557c56ac6c6777a611ef963eb",
+  "salt2": "280dd485fba461a6da784aaecceb739d1e80a71587dcba2904212ede6c1c118e"
+ },
+ "doctrine": "The lifecycle laws hold with real OS processes: concurrent writers serialize, a killed half-write leaves no row, a deleted primary fails closed and the contributors rebuild it, a tail truncation passes the chain but not the pinned head, and a pre-committed root certifies erasure.",
+ "limits": [
+  "Constructed value-algebra microcosm; deterministic arithmetic, not LLM agents; 0 model calls.",
+  "One host; SQLite WAL; the kill is SIGKILL of a process inside an open write.",
+  "The primary deletion is a file unlink; the rebuild uses the agents' private field macros.",
+  "External reviewer NOT OBTAINED; not general RSI."
+ ]
+}

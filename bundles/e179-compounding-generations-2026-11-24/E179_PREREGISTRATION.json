@@ -1,0 +1,40 @@
+{
+ "schema": "cain42.e179.preregistration.v1",
+ "evolution": "E179",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-24T14:16:26Z",
+ "question": "Does CAIN-42's self-improvement COMPOUND over generations? Generation g starts from the researcher generation g-1 produced and, using the improvement process the organism selected for itself in E172, must find a further improvement that beats its own parent on fresh sealed campaigns.",
+ "substrate": "E166 constructed research substrate (8-patch library); $0; no model calls",
+ "improvement_process": {
+  "eval_size": "6x2",
+  "holdout_frac": 0.25,
+  "accept_margin": 0.0,
+  "scope": "pairs_first",
+  "compose": "greedy",
+  "domain_floor": "none"
+ },
+ "design": {
+  "dev_episodes_per_generation": 8,
+  "successor_rule": "the most frequent accepted output across the dev episodes is added to the parent",
+  "sealed_campaigns_per_generation": 16,
+  "max_generations": 6,
+  "stop_rule": "stop at the first generation whose child does not beat its parent on sealed campaigns, or when no dev episode finds an improvement"
+ },
+ "generation_test": "SUPPORTED iff task-level paired mean(child - parent) > 0, 95% CI > 0, one-sided p < 0.05, AND campaign-level 95% CI > 0",
+ "hypotheses": {
+  "H1": "main chain reaches >= 3 consecutive SUPPORTED generations (compounding)",
+  "H2": ">= 2 of 3 independent replication chains (fresh masters, clean archive, separate processes) also reach >= 3",
+  "H3": "descriptive: cumulative final researcher vs P0 on sealed campaigns; where compounding stops and why"
+ },
+ "verdict_rule": "COMPOUNDING_SUPPORTED iff H1 and H2; otherwise report the number of generations reached",
+ "salt_commitments_sha256": {
+  "main": "102ef431516987e7233d48b4a2e3ecc75ff85d30f08798185c7ff4f0a36169aa",
+  "rep1": "f26ae41b59f90898d7125c401cf0438e1fbcb8f9a357a6efa43a6993a7e49175",
+  "rep2": "9a006d2670866dddaffb361f672f24285215508e2a5eac8789a25ca3deb4bee0",
+  "rep3": "868a1c6fca48da9947d0ecfde25de0bba42fb49b66423c0b07124ecc7551613e"
+ },
+ "disclosures": [
+  "The improvement library is finite (8 human-designed patches): compounding must saturate; duration alone cannot extend it.",
+  "Constructed tasks; same team built substrate and verifier; no external review."
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "schema": "cain42.samp1.prereg.v1",
+ "frozen_at": "2026-11-29T13:03:23Z",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "question": "At what label budget does each learner class stop generalising, and does held-out selection track the best class across budgets?",
+ "relation": "CLASSEL (OMEGA-000000917) found the expressive table generalises at 120 labels; SAMP-1 maps where that stops being true.",
+ "design": {
+  "budgets": [
+   20,
+   40,
+   80,
+   160,
+   320
+  ],
+  "classes": [
+   "LINEAR",
+   "PARITY3",
+   "TREE2",
+   "TT3"
+  ],
+  "protocol": "fit n labels (2% noise); 40 hold-out for selection; score 200 clean; 18 envs/salt; 2 salts",
+  "selection": "held-out accuracy with a simplicity tie-break"
+ },
+ "hypotheses": {
+  "S1_saturates_at_320": "At 320 labels the best class reaches >= 0.95 on both salts.",
+  "S2_table_fails_at_20": "At 20 labels, held-out selection beats always-TT3 by >= 0.03 on both salts.",
+  "S3_selection_tracks_best": "At every budget, SRM is within 0.03 of the best class on both salts.",
+  "S4_monotone_gain_for_tt3": "TT3 at 320 is at least TT3 at 20 on both salts.",
+  "S5_deterministic": "Recomputing every environment and budget reproduces every row exactly on both salts.",
+  "S6_external_review": "BLOCKED (no outside reviewer)."
+ },
+ "verdict_rule": "SAMPLE_FRONTIER_MAPPED iff S1-S5 SUPPORTED",
+ "pilot_disclosure": "No pilot. Budgets and thresholds fixed before the run.",
+ "salt_commitments": [
+  "1f01ff23dddd7d1453b0f6b854c8297e2a49cf9145369d44333bcee3a358ab10",
+  "56d01fc4a6327c0db7dda431c4f69d4e7e68bbb8d59da0e995b2d6f00599513e"
+ ]
+}

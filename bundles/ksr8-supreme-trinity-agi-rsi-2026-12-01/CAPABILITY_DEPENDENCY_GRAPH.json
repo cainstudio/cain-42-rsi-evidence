@@ -1,0 +1,114 @@
+{
+  "schema": "cain42.ksr8.capability-dependency-graph.v1",
+  "generated_at": "2026-12-01T21:01:08Z",
+  "entity": "FIRME AI CORPORATION",
+  "five_engines": {
+    "E1_GENERAL_INTELLIGENCE": {
+      "module": "cain/ksr8/domains.py",
+      "domains": [
+        "swe",
+        "sec",
+        "math",
+        "sci",
+        "plan",
+        "mac"
+      ],
+      "depends_on": [
+        "E5_GOVERNANCE_EVIDENCE"
+      ]
+    },
+    "E2_AUTONOMOUS_DISCOVERY": {
+      "module": "cain/ksr8/discovery_roles.py",
+      "roles": [
+        "CapabilityDiagnostician",
+        "ResearchQuestionGenerator",
+        "HypothesisInventor",
+        "AdversarialResearcher",
+        "ExperimentDesigner",
+        "MechanismSynthesizer",
+        "ImplementationAgent",
+        "IndependentEvaluator",
+        "StatisticalAuditor",
+        "MetaImprovementResearcher"
+      ],
+      "depends_on": [
+        "E1_GENERAL_INTELLIGENCE",
+        "E5_GOVERNANCE_EVIDENCE"
+      ]
+    },
+    "E3_RECURSIVE_IMPROVEMENT": {
+      "module": "cain/ksr8/meta_evolution.py",
+      "capabilities": [
+        "resolution_matched_acceptance_gate",
+        "expanded_compositional_representation",
+        "adaptive_plateau_breaker",
+        "multigenerational_G0_G5_lineage",
+        "validated_causal_failure_memory"
+      ],
+      "depends_on": [
+        "E2_AUTONOMOUS_DISCOVERY",
+        "E5_GOVERNANCE_EVIDENCE"
+      ]
+    },
+    "E4_COLLECTIVE_INTELLIGENCE": {
+      "module": "cain/ksr8/live_trinity_campaign.py",
+      "capabilities": [
+        "multi_agent_collective_4_role_pipeline",
+        "multi_lineage_3lin_exchange",
+        "cross_domain_transfer_6_domains",
+        "autonomous_capability_acquisition"
+      ],
+      "depends_on": [
+        "E1_GENERAL_INTELLIGENCE",
+        "E2_AUTONOMOUS_DISCOVERY",
+        "E3_RECURSIVE_IMPROVEMENT",
+        "E5_GOVERNANCE_EVIDENCE"
+      ]
+    },
+    "E5_GOVERNANCE_EVIDENCE": {
+      "module": "cain/ksr8/trinity_gates.py",
+      "production_components": [
+        "keystone.engine.scan (FALSEWORK)",
+        "keystone.vuln_static.findings (PROOFLOOP)",
+        "keystone.guard.check_fix (KEYSTONE Guard)",
+        "keystone.ci.check_diff (KEYSTONE CI)",
+        "cain.jit_capability.JITCapabilityIssuer",
+        "bwrap no-network sandbox",
+        "Ed25519 + RFC 6962 Merkle + OMEGA seal"
+      ],
+      "depends_on": []
+    }
+  },
+  "edges": [
+    [
+      "E5_GOVERNANCE_EVIDENCE",
+      "E1_GENERAL_INTELLIGENCE",
+      "enforces sandbox + zero hidden-test leakage"
+    ],
+    [
+      "E5_GOVERNANCE_EVIDENCE",
+      "E2_AUTONOMOUS_DISCOVERY",
+      "enforces role separation + JIT permits"
+    ],
+    [
+      "E2_AUTONOMOUS_DISCOVERY",
+      "E3_RECURSIVE_IMPROVEMENT",
+      "supplies EIG-ranked questions & candidate mechanisms"
+    ],
+    [
+      "E3_RECURSIVE_IMPROVEMENT",
+      "E4_COLLECTIVE_INTELLIGENCE",
+      "supplies validated causal memory & evolved search policies"
+    ],
+    [
+      "E4_COLLECTIVE_INTELLIGENCE",
+      "E1_GENERAL_INTELLIGENCE",
+      "evaluates collective repairs across 6 domains"
+    ],
+    [
+      "E4_COLLECTIVE_INTELLIGENCE",
+      "E5_GOVERNANCE_EVIDENCE",
+      "submits sealed artifacts for offline verification & OMEGA sealing"
+    ]
+  ]
+}

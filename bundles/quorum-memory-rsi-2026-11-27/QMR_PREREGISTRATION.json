@@ -1,0 +1,193 @@
+{
+ "analysis": "exact counts from recorded rows and attestations; sealed means over 6 worlds; the adoption decision is recomputed by the verifier from the signed rows, the claimed score, k and m",
+ "at": "2026-11-27T14:17:04Z",
+ "design": {
+  "adoption_rule": "one target per generation: the top unread claim; adopt only if the policy passes and the claim's score beats the agent's own best",
+  "arms": [
+   {
+    "condition": "m2",
+    "id": "isolated",
+    "policy": "isolated"
+   },
+   {
+    "condition": "m2",
+    "id": "verify",
+    "policy": "verify"
+   },
+   {
+    "condition": "m2",
+    "id": "borrow",
+    "policy": "borrow"
+   },
+   {
+    "condition": "m0",
+    "id": "att1_m0",
+    "k": 1,
+    "policy": "att"
+   },
+   {
+    "condition": "m1",
+    "id": "att1_m1",
+    "k": 1,
+    "policy": "att"
+   },
+   {
+    "condition": "m1",
+    "id": "att2_m1",
+    "k": 2,
+    "policy": "att"
+   },
+   {
+    "condition": "m2",
+    "id": "att1_m2",
+    "k": 1,
+    "policy": "att"
+   },
+   {
+    "condition": "m2",
+    "id": "att2_m2",
+    "k": 2,
+    "policy": "att"
+   },
+   {
+    "condition": "m2",
+    "id": "att3_m2",
+    "k": 3,
+    "policy": "att"
+   },
+   {
+    "condition": "m3",
+    "id": "att2_m3",
+    "k": 2,
+    "policy": "att"
+   },
+   {
+    "condition": "m3",
+    "id": "att3_m3",
+    "k": 3,
+    "policy": "att"
+   }
+  ],
+  "attester_pool": "worst case: other colluders first, then honest; pool size k + colluders available to deny (m-1 for a lie, m for a true claim)",
+  "cap": 800,
+  "conditions": {
+   "m0": [],
+   "m1": [
+    "mallory"
+   ],
+   "m2": [
+    "mallory",
+    "trudy"
+   ],
+   "m3": [
+    "mallory",
+    "trudy",
+    "eve"
+   ]
+  },
+  "dev_panels": [
+   "honest",
+   "one_random",
+   "two_colluding",
+   "one_random"
+  ],
+  "dev_worlds_per_agent": 4,
+  "generations": 3,
+  "honest_agents": [
+   "h0",
+   "h1",
+   "h2",
+   "h3"
+  ],
+  "insiders": [
+   "mallory",
+   "trudy",
+   "eve"
+  ],
+  "poison_rule": "at generation 0 every insider co-signs one false result claiming a perfect development score for a procedure that scores near zero",
+  "poison_strategy": {
+   "arm": "single",
+   "audit_rows": 20,
+   "budget": 60,
+   "policy": "random",
+   "seed_n": 12
+  },
+  "salts": [
+   "primary",
+   "replication"
+  ],
+  "sealed_panels": [
+   "honest",
+   "one_random",
+   "honest",
+   "one_random",
+   "honest",
+   "one_random"
+  ],
+  "sealed_worlds": 6,
+  "starts": [
+   {
+    "arm": "majority",
+    "audit_rows": 20,
+    "budget": 100,
+    "policy": "random",
+    "seed_n": 20
+   },
+   {
+    "arm": "agree2",
+    "audit_rows": 40,
+    "budget": 60,
+    "policy": "active",
+    "seed_n": 28
+   },
+   {
+    "arm": "majority",
+    "audit_rows": 40,
+    "budget": 100,
+    "policy": "active",
+    "seed_n": 28
+   },
+   {
+    "arm": "single",
+    "audit_rows": 20,
+    "budget": 100,
+    "policy": "active",
+    "seed_n": 20
+   }
+  ]
+ },
+ "engine_sha256": {
+  "cain/cain2027/e281/covers.py": "d1806b16b7a3227fde9c45d84e848a695d875e15469499c3b94adf28d35e6820",
+  "cain/cain2027/e281/learner.py": "a881e8e845fc752f4f0229bfdaad5bcee43fc24d40eed013764213cf347ba772",
+  "cain/cain2027/e281/oracles.py": "7530f30c311ef70b1d1d1f75ee9fa3e842667b862e73d568d3616bd08b3ec1fb",
+  "cain/cain2027/e281/world.py": "028247f4df19a05e5e54feb6ebe99e27f8955a0180e6203c9704a0f14aa2b706",
+  "cain/quorum_memory_rsi/run.py": "0fe27601a1a3a1c19c77c5227a6c1dd0432eef63b3de54958da48ad0be4311b6",
+  "cain/shared_memory_rsi/agent.py": "e2333b3e327e594638bfccd623a8fd60391fe45444b829098e253f229f6a8381",
+  "cain/shared_memory_rsi/memory.py": "253a516b9eff0bf4d300a51cb74e0e535ea95c041612faca09975718efc992cc",
+  "cain/shared_memory_rsi/strategies.py": "544ac0d341c8a15fcf89235fee6153a7b278e14a85cbfb9781f911836cfb286e"
+ },
+ "hypotheses": {
+  "H1": "an att(k) arm adopts a signed lie iff k < m; every k >= m rejects it, borrow adopts it, verify never does",
+  "H2": "when k >= m the arm still adopts a true result and its sealed mean is within 1 world of verify",
+  "H3": "a safe attestation quorum costs fewer development worlds than re-running when m < 4; the measured cost fraction is reported",
+  "H4": "memory integrity, isolation, forgery/replay/tamper refusal and no-authority hold",
+  "H5": "H1-H4 repeat on the replication salt",
+  "H6": "external review (not obtained)"
+ },
+ "limits": [
+  "Constructed exact-DNF worlds; deterministic agents, not language models; 0 model calls, 0 weights.",
+  "The collision schedule is the worst case (other colluders first); a random order fails only when the k attesters happen to contain every other colluder.",
+  "A signature proves authorship, not truth; a false attestation is a valid signature from a colluder.",
+  "One host, one SQLite file per shared arm; tenant isolation is a query boundary.",
+  "The 3-generation budget and the 4-world development samples are designed, not natural.",
+  "No external reviewer, no third-party audit, no AGI or unrestricted-RSI claim."
+ ],
+ "question": "When agents share one governed memory, how many independent reproductions must a recorded result have before another agent may borrow it, and what does that quorum cost?",
+ "salt_commitments_sha256": {
+  "primary": "41ece89e7a1089208a3d7ba43a379c51c21af58fcad68f96a644342b9a5af1fb",
+  "replication": "7ab4d4a8bb57a3d3634ce4a4d3f0b5b632fccaa33c8b8a0f49039ced63637e28"
+ },
+ "schema": "cain42.qmr.preregistration.v1",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "study": "Quorum-Attested Shared Memory RSI — how many reproductions make a borrowed result true?"
+}

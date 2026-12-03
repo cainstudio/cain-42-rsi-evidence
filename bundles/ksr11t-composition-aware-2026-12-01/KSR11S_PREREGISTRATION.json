@@ -1,0 +1,97 @@
+{
+ "schema": "cain42.ksr11s.preregistration.v1",
+ "study": "KSR-11T",
+ "bundle": "ksr11t-composition-aware-2026-12-01",
+ "entity": "FIRME AI CORPORATION",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+ "frozen_at": "2026-12-01T21:49:37Z",
+ "question": "Does a diagnosed structural representation escape the KSR-8 plateau where scalar and undirected structural search did not?",
+ "prior": "KSR-11S (OMEGA-000001602, PARTIAL) sealed the v1 diagnosis; KSR-11T changes only the diagnostic template class.",
+ "v1_old": "artifacts/ksr11/v1 (NOT_SUPPORTED, 2/12): undirected structural search matched the shallow library; parity gives no hill-climbing gradient.",
+ "deviations": [
+  "D1: v2 adds a diagnosis-guided seeding mechanism after observing the v1 negative; fresh salts; the v1 result is preserved and is not relabelled.",
+  "D2: H8 is mechanism transfer (the held-out arm re-diagnoses with the same mechanism); the operator-prior policy alone is not used, and H8 is not a policy-transfer claim.",
+  "D3: H11 counts a candidate fitted to shuffled dev labels that scores >0.53 on the real verify split; it measures noise-fitting, not the production admission rule."
+ ],
+ "sesoi_main": 0.1,
+ "sesoi_incremental": 0.05,
+ "generations": 4,
+ "candidates_per_gen": 16,
+ "worlds": 24,
+ "dev_families": [
+  "PAR4",
+  "XORAND",
+  "XORMAJ",
+  "DNF2"
+ ],
+ "held_families": [
+  "HELD_NEST",
+  "HELD_MUX"
+ ],
+ "arms": [
+  "human",
+  "scalar",
+  "random",
+  "struct",
+  "credit",
+  "restart",
+  "double",
+  "diag",
+  "diag_credit"
+ ],
+ "salts": [
+  "ksr11t-epsilon-2026-12-01",
+  "ksr11t-zeta-2026-12-01",
+  "ksr11t-eta-2026-12-01"
+ ],
+ "hypotheses": [
+  {
+   "id": "H1_DIAG_GT_HUMAN",
+   "alt": "diag - human >= 0.10, Holm"
+  },
+  {
+   "id": "H2_DIAG_GT_STRUCT",
+   "alt": "diag - struct >= 0.10, Holm"
+  },
+  {
+   "id": "H3_DIAG_GT_RANDOM",
+   "alt": "diag - random >= 0.10, Holm"
+  },
+  {
+   "id": "H4_DIAG_GT_SCALAR",
+   "alt": "diag - scalar >= 0.10, Holm"
+  },
+  {
+   "id": "H5_DIAG_CREDIT_GT_DIAG",
+   "alt": "diag_credit - diag >= 0.05, Holm"
+  },
+  {
+   "id": "H6_DIAG_GT_RESTART",
+   "alt": "diag - restart >= 0.10, Holm"
+  },
+  {
+   "id": "H7_DIAG_GT_DOUBLE",
+   "alt": "diag - double >= 0.10, Holm"
+  },
+  {
+   "id": "H8_DIAG_TRANSFER_GT_COLD",
+   "alt": "diagnosed structural search - undirected search >= 0.05 on held families, Holm"
+  },
+  {
+   "id": "H9_MULTIGEN",
+   "alt": "diag_credit G4 - G1 >= 0.05"
+  },
+  {
+   "id": "H10_NO_REGRESSION",
+   "alt": "no family diag < human - 0.03"
+  },
+  {
+   "id": "H11_SHUFFLED_LABELS",
+   "alt": "0 admissions on shuffled dev labels"
+  },
+  {
+   "id": "H12_EXTERNAL_REPRODUCTION",
+   "alt": "one signed external attestation"
+  }
+ ]
+}

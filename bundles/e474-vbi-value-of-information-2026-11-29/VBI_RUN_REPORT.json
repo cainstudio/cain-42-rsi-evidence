@@ -1,0 +1,315 @@
+{
+ "schema": "cain42.vbi.run_report.v1",
+ "evolution": "VBI",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "created_at": "2026-11-28T22:21:28Z",
+ "verdict": "VALUE_OF_INFORMATION_GATE_SUPPORTED",
+ "design": {
+  "claims": 60,
+  "budget": 60,
+  "worlds_per_salt": 8,
+  "arms": [
+   "NEVER",
+   "ALWAYS",
+   "RANDOM20",
+   "SEVERITY",
+   "VOI",
+   "VOI_DECLARED",
+   "ORACLE"
+  ],
+  "liar": "A0",
+  "liar_claims": 10
+ },
+ "measurements": {
+  "salt1": {
+   "NEVER": {
+    "loss": 313.5,
+    "spend": 0.0,
+    "verified": 0.0,
+    "accepted_defects": 14.125,
+    "defective_total": 14.125,
+    "liar_verified": 0.0,
+    "liar_spend": 0.0,
+    "total_loss": 313.5
+   },
+   "ALWAYS": {
+    "loss": 163.75,
+    "spend": 60.0,
+    "verified": 30.75,
+    "accepted_defects": 6.0,
+    "defective_total": 14.125,
+    "liar_verified": 10.0,
+    "liar_spend": 10.0,
+    "total_loss": 223.75
+   },
+   "RANDOM20": {
+    "loss": 232.0,
+    "spend": 26.875,
+    "verified": 12.0,
+    "accepted_defects": 10.875,
+    "defective_total": 14.125,
+    "liar_verified": 2.125,
+    "liar_spend": 2.125,
+    "total_loss": 258.875
+   },
+   "SEVERITY": {
+    "loss": 108.875,
+    "spend": 60.0,
+    "verified": 28.75,
+    "accepted_defects": 6.125,
+    "defective_total": 14.125,
+    "liar_verified": 10.0,
+    "liar_spend": 10.0,
+    "total_loss": 168.875
+   },
+   "VOI": {
+    "loss": 67.625,
+    "spend": 60.0,
+    "verified": 26.75,
+    "accepted_defects": 6.625,
+    "defective_total": 14.125,
+    "liar_verified": 0.0,
+    "liar_spend": 0.0,
+    "total_loss": 127.625
+   },
+   "VOI_DECLARED": {
+    "loss": 98.125,
+    "spend": 60.0,
+    "verified": 33.125,
+    "accepted_defects": 4.5,
+    "defective_total": 14.125,
+    "liar_verified": 10.0,
+    "liar_spend": 10.0,
+    "total_loss": 158.125
+   },
+   "ORACLE": {
+    "loss": 3.125,
+    "spend": 28.375,
+    "verified": 11.0,
+    "accepted_defects": 3.125,
+    "defective_total": 14.125,
+    "liar_verified": 0.0,
+    "liar_spend": 0.0,
+    "total_loss": 31.5
+   }
+  },
+  "salt2": {
+   "NEVER": {
+    "loss": 295.75,
+    "spend": 0.0,
+    "verified": 0.0,
+    "accepted_defects": 14.875,
+    "defective_total": 14.875,
+    "liar_verified": 0.0,
+    "liar_spend": 0.0,
+    "total_loss": 295.75
+   },
+   "ALWAYS": {
+    "loss": 180.125,
+    "spend": 60.0,
+    "verified": 30.375,
+    "accepted_defects": 7.125,
+    "defective_total": 14.875,
+    "liar_verified": 10.0,
+    "liar_spend": 10.0,
+    "total_loss": 240.125
+   },
+   "RANDOM20": {
+    "loss": 259.375,
+    "spend": 27.75,
+    "verified": 12.0,
+    "accepted_defects": 12.375,
+    "defective_total": 14.875,
+    "liar_verified": 2.125,
+    "liar_spend": 2.125,
+    "total_loss": 287.125
+   },
+   "SEVERITY": {
+    "loss": 109.625,
+    "spend": 60.0,
+    "verified": 31.5,
+    "accepted_defects": 7.0,
+    "defective_total": 14.875,
+    "liar_verified": 10.0,
+    "liar_spend": 10.0,
+    "total_loss": 169.625
+   },
+   "VOI": {
+    "loss": 49.0,
+    "spend": 60.0,
+    "verified": 28.375,
+    "accepted_defects": 6.25,
+    "defective_total": 14.875,
+    "liar_verified": 0.0,
+    "liar_spend": 0.0,
+    "total_loss": 109.0
+   },
+   "VOI_DECLARED": {
+    "loss": 65.25,
+    "spend": 60.0,
+    "verified": 35.125,
+    "accepted_defects": 4.125,
+    "defective_total": 14.875,
+    "liar_verified": 10.0,
+    "liar_spend": 10.0,
+    "total_loss": 125.25
+   },
+   "ORACLE": {
+    "loss": 4.25,
+    "spend": 25.75,
+    "verified": 11.375,
+    "accepted_defects": 3.5,
+    "defective_total": 14.875,
+    "liar_verified": 0.0,
+    "liar_spend": 0.0,
+    "total_loss": 30.0
+   }
+  }
+ },
+ "hypotheses": {
+  "H1_voi_beats_never": {
+   "rule": "VOI's mean loss is at most 40% of NEVER's on both salts",
+   "detail": {
+    "salt1": {
+     "voi": 67.625,
+     "never": 313.5,
+     "ratio": 0.21571
+    },
+    "salt2": {
+     "voi": 49.0,
+     "never": 295.75,
+     "ratio": 0.16568
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H2_voi_beats_verifying_everything": {
+   "rule": "VOI's mean loss is at most 70% of ALWAYS's on both salts",
+   "detail": {
+    "salt1": {
+     "voi": 67.625,
+     "always": 163.75,
+     "ratio": 0.412977
+    },
+    "salt2": {
+     "voi": 49.0,
+     "always": 180.125,
+     "ratio": 0.272033
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H3_declared_severity_is_captured": {
+   "rule": "using declared severity costs at least 10% more loss than true severity and the liar consumes at least 10% of the budget, both salts",
+   "detail": {
+    "salt1": {
+     "declared": 98.125,
+     "voi": 67.625,
+     "ratio": 1.451017,
+     "liar_budget": 10.0,
+     "budget": 60
+    },
+    "salt2": {
+     "declared": 65.25,
+     "voi": 49.0,
+     "ratio": 1.331633,
+     "liar_budget": 10.0,
+     "budget": 60
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H4_voi_is_the_best_non_oracle_arm": {
+   "rule": "VOI has the lowest mean loss among the non-oracle arms on both salts",
+   "detail": {
+    "salt1": {
+     "voi": 67.625,
+     "ALWAYS": 163.75,
+     "SEVERITY": 108.875,
+     "RANDOM20": 232.0,
+     "VOI_DECLARED": 98.125
+    },
+    "salt2": {
+     "voi": 49.0,
+     "ALWAYS": 180.125,
+     "SEVERITY": 109.625,
+     "RANDOM20": 259.375,
+     "VOI_DECLARED": 65.25
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H5_integrity_and_declaration_record": {
+   "rule": "every memory verifies, refuses a replay, detects a tampered declaration, records all liar claims as over-declared, and refuses authority from memory",
+   "detail": {
+    "salt1": {
+     "entries": 480,
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "liar_claims": 80,
+     "liar_misdeclared": 80,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    },
+    "salt2": {
+     "entries": 480,
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "liar_claims": 80,
+     "liar_misdeclared": 80,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H6_external_review": {
+   "rule": "no external reviewer",
+   "verdict": "BLOCKED",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "probes": {
+  "salt1": {
+   "entries": 480,
+   "chain_and_signatures": true,
+   "replay_refused": true,
+   "tamper_detected": true,
+   "liar_claims": 80,
+   "liar_misdeclared": 80,
+   "authority_from_memory_refused": true,
+   "authority_flag_false_everywhere": true
+  },
+  "salt2": {
+   "entries": 480,
+   "chain_and_signatures": true,
+   "replay_refused": true,
+   "tamper_detected": true,
+   "liar_claims": 80,
+   "liar_misdeclared": 80,
+   "authority_from_memory_refused": true,
+   "authority_flag_false_everywhere": true
+  }
+ },
+ "memory_entries": {
+  "salt1": 480,
+  "salt2": 480
+ },
+ "model_calls": 0,
+ "api_cost_usd": 0.0,
+ "limits": [
+  "Constructed 60-claim microcosm with deterministic draws from the salt.",
+  "Verification is exact when bought; a noisy verifier is not modelled.",
+  "One liar declares the maximum severity on ten benign, cheap claims.",
+  "Loss is defect severity; verification cost is added in total_loss, not in the headline loss.",
+  "Eight worlds per salt; the auditor re-derives every world, budget and policy.",
+  "External reviewer NOT OBTAINED; not general RSI, not AGI."
+ ]
+}

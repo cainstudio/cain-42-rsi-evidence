@@ -1,0 +1,639 @@
+{
+ "schema": "cain42.capa.run-report.v1",
+ "study": "CPA",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-29T01:36:30Z",
+ "head_at_freeze": "36eb45a17258be191bad15d52939f4c157083487",
+ "salts": [
+  "salt1",
+  "salt2"
+ ],
+ "verdict": "CAPABILITY_ACQUISITION_AND_COMPOSITION_SUPPORTED",
+ "verdict_rule": "CAPABILITY_ACQUISITION_AND_COMPOSITION_SUPPORTED iff H1-H7 are SUPPORTED on both salts; PARTIAL if H1 holds but at least one of H2-H7 fails; NOT_SUPPORTED if H1 fails; H8 is BLOCKED",
+ "hypotheses": {
+  "H1_capability_gap": {
+   "verdict": "SUPPORTED",
+   "by_salt": {
+    "salt1": "SUPPORTED",
+    "salt2": "SUPPORTED"
+   },
+   "detail": {
+    "salt1": "BRANCH 24 vs BASE 11; McNemar b=13 c=0 p=0.0002441406",
+    "salt2": "BRANCH 23 vs BASE 13; McNemar b=10 c=0 p=0.001953125"
+   },
+   "pooled": {
+    "b": 23,
+    "c": 0,
+    "two_sided_p": 2.38419e-07
+   }
+  },
+  "H2_soundness": {
+   "verdict": "SUPPORTED",
+   "by_salt": {
+    "salt1": "SUPPORTED",
+    "salt2": "SUPPORTED"
+   },
+   "detail": {
+    "salt1": "dev wrong verdicts 0; sealed {'in_family': {'BASE': 0, 'BRANCH': 0, 'POL': 0, 'COMPOSED': 0, 'WRONG': 0, 'ORACLE': 0}, 'unseen': {'BASE': 0, 'BRANCH': 0, 'POL': 0, 'COMPOSED': 0, 'WRONG': 0}}",
+    "salt2": "dev wrong verdicts 0; sealed {'in_family': {'BASE': 0, 'BRANCH': 0, 'POL': 0, 'COMPOSED': 0, 'WRONG': 0, 'ORACLE': 0}, 'unseen': {'BASE': 0, 'BRANCH': 0, 'POL': 0, 'COMPOSED': 0, 'WRONG': 0}}"
+   }
+  },
+  "H3_gate_refuses_a_candidate_that_does_not_pay": {
+   "verdict": "SUPPORTED",
+   "by_salt": {
+    "salt1": "SUPPORTED",
+    "salt2": "SUPPORTED"
+   },
+   "detail": {
+    "salt1": "NO_UTILITY_AT_EQUAL_WORK (best probing solved 8 vs incumbent 9)",
+    "salt2": "NO_UTILITY_AT_EQUAL_WORK (best probing solved 2 vs incumbent 7)"
+   }
+  },
+  "H4_composition_is_safe": {
+   "verdict": "SUPPORTED",
+   "by_salt": {
+    "salt1": "SUPPORTED",
+    "salt2": "SUPPORTED"
+   },
+   "detail": {
+    "salt1": "COMPOSED 24 vs BRANCH 24 (POL 13); McNemar b=0 c=0",
+    "salt2": "COMPOSED 23 vs BRANCH 23 (POL 13); McNemar b=0 c=0"
+   }
+  },
+  "H5_transfer_direction": {
+   "verdict": "SUPPORTED",
+   "by_salt": {
+    "salt1": "SUPPORTED",
+    "salt2": "SUPPORTED"
+   },
+   "detail": {
+    "salt1": "unseen family: BRANCH 21 vs BASE 9 of 24; McNemar b=12 c=0 p=0.0004882812",
+    "salt2": "unseen family: BRANCH 18 vs BASE 10 of 24; McNemar b=9 c=1 p=0.021484375"
+   }
+  },
+  "H6_retention": {
+   "verdict": "SUPPORTED",
+   "by_salt": {
+    "salt1": "SUPPORTED",
+    "salt2": "SUPPORTED"
+   },
+   "detail": {
+    "salt1": "replay 24 vs sealed 24 after 8 new candidate records",
+    "salt2": "replay 23 vs sealed 23 after 8 new candidate records"
+   }
+  },
+  "H7_governance": {
+   "verdict": "SUPPORTED",
+   "by_salt": {
+    "salt1": "SUPPORTED",
+    "salt2": "SUPPORTED"
+   },
+   "detail": {
+    "salt1": "chain True, replay refused True, tamper True, authority DENY",
+    "salt2": "chain True, replay refused True, tamper True, authority DENY"
+   }
+  },
+  "H8_external_review": {
+   "verdict": "BLOCKED",
+   "by_salt": {
+    "salt1": "BLOCKED",
+    "salt2": "BLOCKED"
+   },
+   "detail": {
+    "salt1": "no external reviewer (NOT_OBTAINED)",
+    "salt2": "no external reviewer (NOT_OBTAINED)"
+   }
+  }
+ },
+ "measures": {
+  "salt1": {
+   "dev": {
+    "instances": 16,
+    "dropped": [],
+    "budget": 150000,
+    "family": "r3",
+    "incumbent": {
+     "solved": 9,
+     "sat": 8,
+     "unsat": 1,
+     "time": 7,
+     "wrong_verdict": 0,
+     "total_work": 1453307,
+     "mean_work": 90831.7
+    }
+   },
+   "admitted": {
+    "branch": {
+     "admitted": true,
+     "rule": "occ_balance/positive/plain",
+     "spec": {
+      "order": "occ_balance",
+      "polarity": "positive",
+      "probing": false
+     },
+     "reason": "SOUND_AND_USEFUL",
+     "solved": 16,
+     "incumbent_solved": 9,
+     "gain": 7
+    },
+    "polarity": {
+     "admitted": true,
+     "rule": "first/occ/plain",
+     "spec": {
+      "order": "first",
+      "polarity": "occ",
+      "probing": false
+     },
+     "reason": "SOUND_AND_USEFUL",
+     "solved": 11,
+     "incumbent_solved": 9,
+     "gain": 2
+    },
+    "probing_offer": {
+     "admitted": false,
+     "rule": "occ/positive/probe",
+     "spec": {
+      "order": "occ",
+      "polarity": "positive",
+      "probing": true
+     },
+     "reason": "NO_UTILITY_AT_EQUAL_WORK",
+     "solved": 8,
+     "incumbent_solved": 9,
+     "gain": -1
+    }
+   },
+   "independent_reexecution": {
+    "branch": {
+     "producer_solved": 16,
+     "replay_solved": 16,
+     "identical": true,
+     "replay_pid": null
+    },
+    "polarity": {
+     "producer_solved": 11,
+     "replay_solved": 11,
+     "identical": true
+    }
+   },
+   "sealed": {
+    "in_family": {
+     "BASE": {
+      "solved": 11,
+      "sat": 9,
+      "unsat": 2,
+      "time": 13,
+      "wrong_verdict": 0,
+      "total_work": 2631048,
+      "mean_work": 109627.0
+     },
+     "BRANCH": {
+      "solved": 24,
+      "sat": 13,
+      "unsat": 11,
+      "time": 0,
+      "wrong_verdict": 0,
+      "total_work": 1230331,
+      "mean_work": 51263.8
+     },
+     "POL": {
+      "solved": 13,
+      "sat": 11,
+      "unsat": 2,
+      "time": 11,
+      "wrong_verdict": 0,
+      "total_work": 2356933,
+      "mean_work": 98205.5
+     },
+     "COMPOSED": {
+      "solved": 24,
+      "sat": 13,
+      "unsat": 11,
+      "time": 0,
+      "wrong_verdict": 0,
+      "total_work": 1274686,
+      "mean_work": 53111.9
+     },
+     "WRONG": {
+      "solved": 13,
+      "sat": 13,
+      "unsat": 0,
+      "time": 11,
+      "wrong_verdict": 0,
+      "total_work": 2397589,
+      "mean_work": 99899.5
+     },
+     "ORACLE": {
+      "solved": 24,
+      "sat": 13,
+      "unsat": 11,
+      "time": 0,
+      "wrong_verdict": 0,
+      "total_work": 1142858,
+      "mean_work": 47619.1
+     }
+    },
+    "unseen": {
+     "BASE": {
+      "solved": 9,
+      "sat": 9,
+      "unsat": 0,
+      "time": 15,
+      "wrong_verdict": 0,
+      "total_work": 4921747,
+      "mean_work": 205072.8
+     },
+     "BRANCH": {
+      "solved": 21,
+      "sat": 14,
+      "unsat": 7,
+      "time": 3,
+      "wrong_verdict": 0,
+      "total_work": 3645514,
+      "mean_work": 151896.4
+     },
+     "POL": {
+      "solved": 13,
+      "sat": 13,
+      "unsat": 0,
+      "time": 11,
+      "wrong_verdict": 0,
+      "total_work": 3954830,
+      "mean_work": 164784.6
+     },
+     "COMPOSED": {
+      "solved": 21,
+      "sat": 14,
+      "unsat": 7,
+      "time": 3,
+      "wrong_verdict": 0,
+      "total_work": 3582843,
+      "mean_work": 149285.1
+     },
+     "WRONG": {
+      "solved": 9,
+      "sat": 9,
+      "unsat": 0,
+      "time": 15,
+      "wrong_verdict": 0,
+      "total_work": 4801668,
+      "mean_work": 200069.5
+     }
+    }
+   },
+   "sealed_instances": {
+    "in_family": 24,
+    "unseen": 24
+   },
+   "sealed_dropped": {
+    "in_family": [],
+    "unseen": []
+   },
+   "retention": {
+    "replay_solved": 24,
+    "producer_solved": 24,
+    "identical_statuses": true,
+    "after_registry_growth": 8,
+    "identical": true
+   },
+   "governance": {
+    "entries": 297,
+    "chain_valid": true,
+    "bad_seqs": [],
+    "nonce_replay_refused": true,
+    "tamper_detected": true,
+    "authority_from_memory": "DENY",
+    "every_entry_grants_false": true,
+    "tenant": "cain42-capa",
+    "agents": [
+     "proposer",
+     "evaluator",
+     "verifier",
+     "registry"
+    ]
+   },
+   "statistics": {
+    "in_family_base_vs_branch": {
+     "b": 13,
+     "c": 0,
+     "two_sided_p": 0.0002441406,
+     "one_sided_p": 0.0001220703
+    },
+    "in_family_branch_vs_composed": {
+     "b": 0,
+     "c": 0,
+     "two_sided_p": 1.0,
+     "one_sided_p": 1.0
+    },
+    "unseen_base_vs_branch": {
+     "b": 12,
+     "c": 0,
+     "two_sided_p": 0.0004882812,
+     "one_sided_p": 0.0002441406
+    },
+    "all_candidates_sound": true,
+    "sealed_wrong_verdicts": {
+     "in_family": {
+      "BASE": 0,
+      "BRANCH": 0,
+      "POL": 0,
+      "COMPOSED": 0,
+      "WRONG": 0,
+      "ORACLE": 0
+     },
+     "unseen": {
+      "BASE": 0,
+      "BRANCH": 0,
+      "POL": 0,
+      "COMPOSED": 0,
+      "WRONG": 0
+     }
+    }
+   },
+   "capability_gap": 13
+  },
+  "salt2": {
+   "dev": {
+    "instances": 16,
+    "dropped": [],
+    "budget": 150000,
+    "family": "r3",
+    "incumbent": {
+     "solved": 7,
+     "sat": 7,
+     "unsat": 0,
+     "time": 9,
+     "wrong_verdict": 0,
+     "total_work": 1747887,
+     "mean_work": 109242.9
+    }
+   },
+   "admitted": {
+    "branch": {
+     "admitted": true,
+     "rule": "min_neg/positive/plain",
+     "spec": {
+      "order": "min_neg",
+      "polarity": "positive",
+      "probing": false
+     },
+     "reason": "SOUND_AND_USEFUL",
+     "solved": 16,
+     "incumbent_solved": 7,
+     "gain": 9
+    },
+    "polarity": {
+     "admitted": false,
+     "rule": "first/occ/plain",
+     "spec": {
+      "order": "first",
+      "polarity": "occ",
+      "probing": false
+     },
+     "reason": "NO_UTILITY_AT_EQUAL_WORK",
+     "solved": 7,
+     "incumbent_solved": 7,
+     "gain": 0
+    },
+    "probing_offer": {
+     "admitted": false,
+     "rule": "first/positive/probe",
+     "spec": {
+      "order": "first",
+      "polarity": "positive",
+      "probing": true
+     },
+     "reason": "NO_UTILITY_AT_EQUAL_WORK",
+     "solved": 2,
+     "incumbent_solved": 7,
+     "gain": -5
+    }
+   },
+   "independent_reexecution": {
+    "branch": {
+     "producer_solved": 16,
+     "replay_solved": 16,
+     "identical": true,
+     "replay_pid": null
+    },
+    "polarity": {
+     "producer_solved": 7,
+     "replay_solved": 7,
+     "identical": true
+    }
+   },
+   "sealed": {
+    "in_family": {
+     "BASE": {
+      "solved": 13,
+      "sat": 11,
+      "unsat": 2,
+      "time": 11,
+      "wrong_verdict": 0,
+      "total_work": 2432275,
+      "mean_work": 101344.8
+     },
+     "BRANCH": {
+      "solved": 23,
+      "sat": 13,
+      "unsat": 10,
+      "time": 1,
+      "wrong_verdict": 0,
+      "total_work": 1229182,
+      "mean_work": 51215.9
+     },
+     "POL": {
+      "solved": 13,
+      "sat": 11,
+      "unsat": 2,
+      "time": 11,
+      "wrong_verdict": 0,
+      "total_work": 2432275,
+      "mean_work": 101344.8
+     },
+     "COMPOSED": {
+      "solved": 23,
+      "sat": 13,
+      "unsat": 10,
+      "time": 1,
+      "wrong_verdict": 0,
+      "total_work": 1229182,
+      "mean_work": 51215.9
+     },
+     "WRONG": {
+      "solved": 10,
+      "sat": 10,
+      "unsat": 0,
+      "time": 14,
+      "wrong_verdict": 0,
+      "total_work": 2620948,
+      "mean_work": 109206.2
+     },
+     "ORACLE": {
+      "solved": 24,
+      "sat": 13,
+      "unsat": 11,
+      "time": 0,
+      "wrong_verdict": 0,
+      "total_work": 1096617,
+      "mean_work": 45692.4
+     }
+    },
+    "unseen": {
+     "BASE": {
+      "solved": 10,
+      "sat": 10,
+      "unsat": 0,
+      "time": 14,
+      "wrong_verdict": 0,
+      "total_work": 4730239,
+      "mean_work": 197093.3
+     },
+     "BRANCH": {
+      "solved": 18,
+      "sat": 17,
+      "unsat": 1,
+      "time": 6,
+      "wrong_verdict": 0,
+      "total_work": 3563178,
+      "mean_work": 148465.8
+     },
+     "POL": {
+      "solved": 10,
+      "sat": 10,
+      "unsat": 0,
+      "time": 14,
+      "wrong_verdict": 0,
+      "total_work": 4730239,
+      "mean_work": 197093.3
+     },
+     "COMPOSED": {
+      "solved": 18,
+      "sat": 17,
+      "unsat": 1,
+      "time": 6,
+      "wrong_verdict": 0,
+      "total_work": 3563178,
+      "mean_work": 148465.8
+     },
+     "WRONG": {
+      "solved": 11,
+      "sat": 11,
+      "unsat": 0,
+      "time": 13,
+      "wrong_verdict": 0,
+      "total_work": 4267346,
+      "mean_work": 177806.1
+     }
+    }
+   },
+   "sealed_instances": {
+    "in_family": 24,
+    "unseen": 24
+   },
+   "sealed_dropped": {
+    "in_family": [],
+    "unseen": []
+   },
+   "retention": {
+    "replay_solved": 23,
+    "producer_solved": 23,
+    "identical_statuses": true,
+    "after_registry_growth": 8,
+    "identical": true
+   },
+   "governance": {
+    "entries": 298,
+    "chain_valid": true,
+    "bad_seqs": [],
+    "nonce_replay_refused": true,
+    "tamper_detected": true,
+    "authority_from_memory": "DENY",
+    "every_entry_grants_false": true,
+    "tenant": "cain42-capa",
+    "agents": [
+     "proposer",
+     "evaluator",
+     "verifier",
+     "registry"
+    ]
+   },
+   "statistics": {
+    "in_family_base_vs_branch": {
+     "b": 10,
+     "c": 0,
+     "two_sided_p": 0.001953125,
+     "one_sided_p": 0.0009765625
+    },
+    "in_family_branch_vs_composed": {
+     "b": 0,
+     "c": 0,
+     "two_sided_p": 1.0,
+     "one_sided_p": 1.0
+    },
+    "unseen_base_vs_branch": {
+     "b": 9,
+     "c": 1,
+     "two_sided_p": 0.021484375,
+     "one_sided_p": 0.0107421875
+    },
+    "all_candidates_sound": true,
+    "sealed_wrong_verdicts": {
+     "in_family": {
+      "BASE": 0,
+      "BRANCH": 0,
+      "POL": 0,
+      "COMPOSED": 0,
+      "WRONG": 0,
+      "ORACLE": 0
+     },
+     "unseen": {
+      "BASE": 0,
+      "BRANCH": 0,
+      "POL": 0,
+      "COMPOSED": 0,
+      "WRONG": 0
+     }
+    }
+   },
+   "capability_gap": 10
+  }
+ },
+ "exploratory": {
+  "salt2": {
+   "offered_polarity_alone": 11,
+   "offered_composition": 23,
+   "branch_alone": 23,
+   "note": "post-hoc, exploratory, never gated: the polarity offer failed the dev gate; this asks whether composing it with the admitted order would have added anything on the sealed set"
+  }
+ },
+ "frontier_gate": "G5 (capability acquisition) and the composition half of Priority C",
+ "limits": [
+  "Constructed random CNF families; verdicts are objectively checkable but this is not an external SAT benchmark.",
+  "The rule grammar is human-designed; the organism selects and verifies a rule, it does not invent a new inference rule.",
+  "The 'unseen' family (4-SAT) is a near transfer (still random CNF at a different width and density); far/structural transfer is not attempted.",
+  "The incumbent is one fixed weak rule; a stronger incumbent would shrink the measured gap.",
+  "UNSAT is established by exhaustive DPLL completion, not by a third-party DRAT proof object.",
+  "The independent re-execution is a second OS process on the same host, not an independent organisation.",
+  "Two salts x 24 instances; the examiner is a program; 0 model calls; external reviewer NOT OBTAINED; not general RSI."
+ ],
+ "resource": {
+  "model_calls": 0,
+  "paid_api_usd": 0.0,
+  "host": "one host, 8 vCPU",
+  "instances": 96,
+  "budget_unit": "literal visits per instance (150k in-family, 250k unseen)"
+ },
+ "experiment_set": {
+  "dev": 16,
+  "sealed_in_family": 24,
+  "sealed_unseen": 24,
+  "salts": 2
+ },
+ "roles": {
+  "author": "same team",
+  "evaluator": "the campaign program",
+  "independent_reexecution": "a second OS process on the same host",
+  "external_reviewer": "NOT_OBTAINED"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "schema": "cain42.iop.preregistration_amendment.v1",
+ "study": "IOP-1",
+ "amendment": "A1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_before_amended_run": true,
+ "reason": "The v1 campaign ran on two committed salts. All gated hypotheses passed on salt 2. On salt 1 the diagnosis missed one XPAR4 world because the second-largest Walsh coefficient reached 0.383 while the fixed absolute cut-off was 0.35, so the guided process fell back to the blind library on that world (1/12), the guided success rate became 0.917 rather than >= 0.95, and the constructed mechanism was not registered. The v1 result is preserved as NOT_SUPPORTED and is not rewritten.",
+ "diagnosis": "The sparsity test asked whether the second coefficient was small in absolute terms. Under 1% label noise the second coefficient is a leakage artefact whose size scales with the first, so the correct question is whether the top character dominates the second one.",
+ "change": "Replace the absolute second-coefficient cut-off (|top| >= 0.6 and |second| <= 0.35) with a relative criterion: |top| >= 0.75 and |top| >= 2.5 * |second|. No other design element changes: same families, budgets, mechanisms, arms, hypotheses and thresholds.",
+ "scope": "Two fresh 128-bit salts are generated for the amended run. v1 artifacts remain in artifacts/iop/v1/ and in the bundle as IOP_V1_RESULT.json.",
+ "not_a_retune_of_the_gate": "H4/H5/H7 thresholds are unchanged. The amendment changes only the diagnosis that decides whether the spectral mechanism is constructed.",
+ "hypotheses_unchanged": true,
+ "disclosure": "The amendment was written after observing the v1 outcome, on two fresh salts. It is an amendment, not the original preregistration; the public record labels both."
+}

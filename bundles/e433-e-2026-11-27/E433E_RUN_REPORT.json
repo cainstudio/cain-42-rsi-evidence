@@ -1,0 +1,203 @@
+{
+ "schema": "cain42.e433e.run.v1",
+ "evolution": "E433-E",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-27T18:13:26Z",
+ "model_calls": 0,
+ "design": {
+  "tasks": 24,
+  "salts": 2,
+  "arms": [
+   "KEEP",
+   "TOMBSTONE",
+   "HARD_DELETE_TAIL",
+   "HARD_DELETE_MIDDLE",
+   "MUTATE",
+   "COMMIT_DELETE"
+  ]
+ },
+ "verdict": "ERASURE_PROOF_BOUNDARY_SUPPORTED",
+ "hypotheses": {
+  "H1_keep": {
+   "verdict": "SUPPORTED",
+   "proof": true,
+   "content": true,
+   "solved": 24
+  },
+  "H2_tombstone": {
+   "verdict": "SUPPORTED",
+   "proof": true,
+   "content": true,
+   "solved": 17
+  },
+  "H3_truncation_blind": {
+   "verdict": "SUPPORTED",
+   "chain_proof": [
+    true,
+    true
+   ],
+   "note": "a tail delete is invisible to the chain; a pinned head is required to detect truncation"
+  },
+  "H4_middle_and_mutation": {
+   "verdict": "SUPPORTED",
+   "middle": [
+    false,
+    false
+   ],
+   "mutation": [
+    false,
+    false
+   ]
+  },
+  "H5_commit_delete": {
+   "verdict": "SUPPORTED",
+   "proof": [
+    true,
+    true
+   ],
+   "content": [
+    false,
+    false
+   ]
+  },
+  "H6_external_review": {
+   "verdict": "BLOCKED",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "measurements": {
+  "salt1": {
+   "arms": {
+    "KEEP": {
+     "proof": true,
+     "content": true,
+     "solved": 24
+    },
+    "TOMBSTONE": {
+     "proof": true,
+     "content": true,
+     "solved": 17
+    },
+    "HARD_DELETE_TAIL": {
+     "proof": true,
+     "content": false,
+     "solved": 17
+    },
+    "HARD_DELETE_MIDDLE": {
+     "proof": false,
+     "content": false,
+     "solved": 15
+    },
+    "MUTATE": {
+     "proof": false,
+     "content": false,
+     "solved": 17
+    },
+    "COMMIT_DELETE": {
+     "proof": true,
+     "content": false,
+     "solved": 17
+    }
+   },
+   "evidence": {
+    "root": "17614d8900669fec4d4284e6bafac3f4de5cb069b6102c8cf283c18be56f3910",
+    "keys": [
+     "0-0",
+     "0-1",
+     "0-2",
+     "0-3",
+     "1-0",
+     "1-1",
+     "1-2",
+     "1-3",
+     "2-0",
+     "2-1",
+     "2-2",
+     "2-3",
+     "3-0",
+     "3-1",
+     "3-2",
+     "3-3"
+    ],
+    "deleted": [
+     "3-0",
+     "3-1",
+     "3-2",
+     "3-3"
+    ]
+   }
+  },
+  "salt2": {
+   "arms": {
+    "KEEP": {
+     "proof": true,
+     "content": true,
+     "solved": 24
+    },
+    "TOMBSTONE": {
+     "proof": true,
+     "content": true,
+     "solved": 13
+    },
+    "HARD_DELETE_TAIL": {
+     "proof": true,
+     "content": false,
+     "solved": 13
+    },
+    "HARD_DELETE_MIDDLE": {
+     "proof": false,
+     "content": false,
+     "solved": 20
+    },
+    "MUTATE": {
+     "proof": false,
+     "content": false,
+     "solved": 13
+    },
+    "COMMIT_DELETE": {
+     "proof": true,
+     "content": false,
+     "solved": 13
+    }
+   },
+   "evidence": {
+    "root": "63cf045a7458db79182075142c8306ee560ec8c5d2ab5a9ae797bc53b64200fe",
+    "keys": [
+     "0-0",
+     "0-1",
+     "0-2",
+     "0-3",
+     "1-0",
+     "1-1",
+     "1-2",
+     "1-3",
+     "2-0",
+     "2-1",
+     "2-2",
+     "2-3",
+     "3-0",
+     "3-1",
+     "3-2",
+     "3-3"
+    ],
+    "deleted": [
+     "3-0",
+     "3-1",
+     "3-2",
+     "3-3"
+    ]
+   }
+  }
+ },
+ "salts_commitment": {
+  "salt1": "9efc2ff0c7303bb28a93e7bca04bcde9ba0b3658dff90916bd71edbc34ab5149",
+  "salt2": "56b1947acee406035df1ef1beaa777b9aa6599dc56adf78588a9bfaf133b42fd"
+ },
+ "doctrine": "Erase only what you committed to first. A tombstone keeps the content and the chain; a hard delete breaks the chain; mutating a payload is indistinguishable from tampering; commit-then-delete keeps a verifiable certificate of the erased set but cannot keep the content.",
+ "limits": [
+  "Constructed value-algebra microcosm; deterministic arithmetic, not LLM agents; 0 model calls.",
+  "Erasure is a SQL delete or payload mutation, not a disk wipe.",
+  "The pre-commitment root is a SHA-256 over the stored entry hashes, held in the report.",
+  "One host; two salts; external reviewer NOT OBTAINED; not general RSI."
+ ]
+}

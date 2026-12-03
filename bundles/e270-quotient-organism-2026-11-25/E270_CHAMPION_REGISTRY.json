@@ -1,0 +1,984 @@
+{
+ "champions": [
+  {
+   "ast_configuration": {
+    "beam_width": 18,
+    "budget_alloc_expr": {
+     "op": "Const",
+     "val": 1.1
+    },
+    "capability_gate_expr": {
+     "op": "Const",
+     "val": 0.0
+    },
+    "dedup_states": true,
+    "digest": "8839efd6b0dfd2b9ba950f1685ad919cb834399b41deb18699e48701e5f7dd35",
+    "knowledge_policy_expr": {
+     "op": "Const",
+     "val": 1.0
+    },
+    "macro_cap": 4,
+    "macro_first_enabled": false,
+    "macro_gate_expr": {
+     "a": {
+      "name": "freq",
+      "op": "Var"
+     },
+     "b": {
+      "op": "Const",
+      "val": 1.5
+     },
+     "op": "Sub"
+    },
+    "mitm_expr": {
+     "op": "Const",
+     "val": 0.0
+    },
+    "mutation_op": "frozen_e243_baseline",
+    "parent_id": "6c14d2535",
+    "preimage_gate_expr": {
+     "op": "Const",
+     "val": 0.0
+    },
+    "priority_expr": {
+     "a": {
+      "a": {
+       "op": "Const",
+       "val": 0.55
+      },
+      "b": {
+       "name": "closeness",
+       "op": "Var"
+      },
+      "op": "Mul"
+     },
+     "b": {
+      "a": {
+       "a": {
+        "op": "Const",
+        "val": 0.45
+       },
+       "b": {
+        "name": "macro_len",
+        "op": "Var"
+       },
+       "op": "Mul"
+      },
+      "b": {
+       "a": {
+        "op": "Const",
+        "val": 0.05
+       },
+       "b": {
+        "name": "depth_frac",
+        "op": "Var"
+       },
+       "op": "Mul"
+      },
+      "op": "Sub"
+     },
+     "op": "Add"
+    },
+    "program_id": "CHAMPION_E243",
+    "schedule_expr": {
+     "op": "Const",
+     "val": 0.0
+    },
+    "target_module": "all",
+    "tier2_enabled": false,
+    "total_nodes": 20
+   },
+   "calibration_by_domain": {
+    "algebra": 0,
+    "graph_rules": 7,
+    "pomdp_plan": 8
+   },
+   "calibration_solved": 15,
+   "calibration_total": 28,
+   "champion_id": "CHAMPION_E243",
+   "compute_budget_per_task": 480,
+   "cryptographic_digest": "8839efd6b0dfd2b9ba950f1685ad919cb834399b41deb18699e48701e5f7dd35",
+   "known_failure_modes": [
+    "Flat mixed-atom beam stalls at depth 7-8"
+   ],
+   "omega_seal": "OMEGA-000000184",
+   "parent_lineage": "6c14d2535",
+   "promotion_eligibility": "immutable_reference_predecessor",
+   "source_commit": "6c14d2535"
+  },
+  {
+   "ast_configuration": {
+    "beam_width": 24,
+    "budget_alloc_expr": {
+     "else": {
+      "op": "Const",
+      "val": 1.25
+     },
+     "lhs": {
+      "name": "pomdp_shifted",
+      "op": "Var"
+     },
+     "op": "IfGt",
+     "rhs": {
+      "op": "Const",
+      "val": 0.5
+     },
+     "then": {
+      "op": "Const",
+      "val": 2.0
+     }
+    },
+    "capability_gate_expr": {
+     "op": "Const",
+     "val": 0.0
+    },
+    "dedup_states": true,
+    "digest": "74d29a63cbed7c672863e0eefa2084bd87f6c842a1d036b4c0a683af68822c9b",
+    "knowledge_policy_expr": {
+     "else": {
+      "op": "Const",
+      "val": -1.0
+     },
+     "lhs": {
+      "name": "cal_gain",
+      "op": "Var"
+     },
+     "op": "IfGt",
+     "rhs": {
+      "op": "Const",
+      "val": 0.0
+     },
+     "then": {
+      "op": "Const",
+      "val": 1.0
+     }
+    },
+    "macro_cap": 8,
+    "macro_first_enabled": false,
+    "macro_gate_expr": {
+     "a": {
+      "name": "freq",
+      "op": "Var"
+     },
+     "b": {
+      "op": "Const",
+      "val": 1.5
+     },
+     "op": "Sub"
+    },
+    "mitm_expr": {
+     "op": "Const",
+     "val": 0.0
+    },
+    "mutation_op": "frozen_e245_recursive_ast",
+    "parent_id": "7e3d9a971",
+    "preimage_gate_expr": {
+     "op": "Const",
+     "val": 0.0
+    },
+    "priority_expr": {
+     "else": {
+      "a": {
+       "a": {
+        "op": "Const",
+        "val": 0.95
+       },
+       "b": {
+        "name": "closeness",
+        "op": "Var"
+       },
+       "op": "Mul"
+      },
+      "b": {
+       "a": {
+        "op": "Const",
+        "val": 0.65
+       },
+       "b": {
+        "name": "macro_len",
+        "op": "Var"
+       },
+       "op": "Mul"
+      },
+      "op": "Add"
+     },
+     "lhs": {
+      "name": "is_deep",
+      "op": "Var"
+     },
+     "op": "IfGt",
+     "rhs": {
+      "op": "Const",
+      "val": 0.5
+     },
+     "then": {
+      "a": {
+       "a": {
+        "op": "Const",
+        "val": 1.55
+       },
+       "b": {
+        "name": "macro_len",
+        "op": "Var"
+       },
+       "op": "Mul"
+      },
+      "b": {
+       "a": {
+        "op": "Const",
+        "val": 1.15
+       },
+       "b": {
+        "name": "closeness",
+        "op": "Var"
+       },
+       "op": "Mul"
+      },
+      "op": "Add"
+     }
+    },
+    "program_id": "CHAMPION_E245_RECURSIVE",
+    "schedule_expr": {
+     "op": "Const",
+     "val": 0.0
+    },
+    "target_module": "all",
+    "tier2_enabled": true,
+    "total_nodes": 34
+   },
+   "calibration_by_domain": {
+    "algebra": 0,
+    "graph_rules": 7,
+    "pomdp_plan": 12
+   },
+   "calibration_solved": 19,
+   "calibration_total": 28,
+   "champion_id": "CHAMPION_E245_RECURSIVE",
+   "compute_budget_per_task": 480,
+   "cryptographic_digest": "74d29a63cbed7c672863e0eefa2084bd87f6c842a1d036b4c0a683af68822c9b",
+   "known_failure_modes": [
+    "Branching starvation; no MITM"
+   ],
+   "omega_seal": "OMEGA-000000188",
+   "parent_lineage": "7e3d9a971",
+   "promotion_eligibility": "immutable_reference_predecessor",
+   "source_commit": "7e3d9a971"
+  },
+  {
+   "ast_configuration": {
+    "beam_width": 16,
+    "budget_alloc_expr": {
+     "else": {
+      "op": "Const",
+      "val": 1.25
+     },
+     "lhs": {
+      "name": "pomdp_shifted",
+      "op": "Var"
+     },
+     "op": "IfGt",
+     "rhs": {
+      "op": "Const",
+      "val": 0.5
+     },
+     "then": {
+      "op": "Const",
+      "val": 2.0
+     }
+    },
+    "capability_gate_expr": {
+     "op": "Const",
+     "val": 0.0
+    },
+    "dedup_states": true,
+    "digest": "4187448c3c2f90e3cd31817f462e2df4b4e206b28257e2e292d5c23dc290afc4",
+    "knowledge_policy_expr": {
+     "else": {
+      "op": "Const",
+      "val": -1.0
+     },
+     "lhs": {
+      "name": "cal_gain",
+      "op": "Var"
+     },
+     "op": "IfGt",
+     "rhs": {
+      "op": "Const",
+      "val": 0.0
+     },
+     "then": {
+      "op": "Const",
+      "val": 1.0
+     }
+    },
+    "macro_cap": 6,
+    "macro_first_enabled": true,
+    "macro_gate_expr": {
+     "a": {
+      "a": {
+       "name": "freq",
+       "op": "Var"
+      },
+      "b": {
+       "name": "len_gain",
+       "op": "Var"
+      },
+      "op": "Mul"
+     },
+     "b": {
+      "a": {
+       "op": "Const",
+       "val": 0.2
+      },
+      "b": {
+       "a": {
+        "op": "Const",
+        "val": 0.1
+       },
+       "b": {
+        "name": "lib_load",
+        "op": "Var"
+       },
+       "op": "Mul"
+      },
+      "op": "Add"
+     },
+     "op": "Sub"
+    },
+    "mitm_expr": {
+     "op": "Const",
+     "val": 0.0
+    },
+    "mutation_op": "frozen_e248_champion_ast",
+    "parent_id": "83d5ca3fc",
+    "preimage_gate_expr": {
+     "op": "Const",
+     "val": 0.0
+    },
+    "priority_expr": {
+     "else": {
+      "a": {
+       "a": {
+        "op": "Const",
+        "val": 0.95
+       },
+       "b": {
+        "name": "closeness",
+        "op": "Var"
+       },
+       "op": "Mul"
+      },
+      "b": {
+       "a": {
+        "op": "Const",
+        "val": 0.65
+       },
+       "b": {
+        "name": "macro_len",
+        "op": "Var"
+       },
+       "op": "Mul"
+      },
+      "op": "Add"
+     },
+     "lhs": {
+      "name": "is_deep",
+      "op": "Var"
+     },
+     "op": "IfGt",
+     "rhs": {
+      "op": "Const",
+      "val": 0.5
+     },
+     "then": {
+      "a": {
+       "a": {
+        "op": "Const",
+        "val": 1.55
+       },
+       "b": {
+        "name": "macro_len",
+        "op": "Var"
+       },
+       "op": "Mul"
+      },
+      "b": {
+       "a": {
+        "op": "Const",
+        "val": 1.15
+       },
+       "b": {
+        "name": "closeness",
+        "op": "Var"
+       },
+       "op": "Mul"
+      },
+      "op": "Add"
+     }
+    },
+    "program_id": "CHAMPION_E248_AST",
+    "schedule_expr": {
+     "else": {
+      "op": "Const",
+      "val": 0.0
+     },
+     "lhs": {
+      "name": "has_macros",
+      "op": "Var"
+     },
+     "op": "IfGt",
+     "rhs": {
+      "op": "Const",
+      "val": 0.5
+     },
+     "then": {
+      "op": "Const",
+      "val": 0.45
+     }
+    },
+    "target_module": "all",
+    "tier2_enabled": false,
+    "total_nodes": 44
+   },
+   "calibration_by_domain": {
+    "algebra": 1,
+    "graph_rules": 7,
+    "pomdp_plan": 12
+   },
+   "calibration_solved": 20,
+   "calibration_total": 28,
+   "champion_id": "CHAMPION_E248_AST",
+   "compute_budget_per_task": 480,
+   "cryptographic_digest": "4187448c3c2f90e3cd31817f462e2df4b4e206b28257e2e292d5c23dc290afc4",
+   "known_failure_modes": [
+    "Forward-only macro beam; no MITM"
+   ],
+   "omega_seal": "OMEGA-000000200",
+   "parent_lineage": "83d5ca3fc",
+   "promotion_eligibility": "immutable_reference_predecessor",
+   "source_commit": "83d5ca3fc"
+  },
+  {
+   "ast_configuration": {
+    "beam_width": 16,
+    "budget_alloc_expr": {
+     "else": {
+      "op": "Const",
+      "val": 1.25
+     },
+     "lhs": {
+      "name": "pomdp_shifted",
+      "op": "Var"
+     },
+     "op": "IfGt",
+     "rhs": {
+      "op": "Const",
+      "val": 0.5
+     },
+     "then": {
+      "op": "Const",
+      "val": 2.0
+     }
+    },
+    "capability_gate_expr": {
+     "op": "Const",
+     "val": 0.0
+    },
+    "dedup_states": true,
+    "digest": "aaf04c20e40c5bc053cc57a7a836835bdbf532bcc7fa855c1e8c3d210f1e4575",
+    "knowledge_policy_expr": {
+     "else": {
+      "op": "Const",
+      "val": -1.0
+     },
+     "lhs": {
+      "name": "cal_gain",
+      "op": "Var"
+     },
+     "op": "IfGt",
+     "rhs": {
+      "op": "Const",
+      "val": 0.0
+     },
+     "then": {
+      "op": "Const",
+      "val": 1.0
+     }
+    },
+    "macro_cap": 6,
+    "macro_first_enabled": true,
+    "macro_gate_expr": {
+     "a": {
+      "a": {
+       "name": "freq",
+       "op": "Var"
+      },
+      "b": {
+       "name": "len_gain",
+       "op": "Var"
+      },
+      "op": "Mul"
+     },
+     "b": {
+      "a": {
+       "op": "Const",
+       "val": 0.2
+      },
+      "b": {
+       "a": {
+        "op": "Const",
+        "val": 0.1
+       },
+       "b": {
+        "name": "lib_load",
+        "op": "Var"
+       },
+       "op": "Mul"
+      },
+      "op": "Add"
+     },
+     "op": "Sub"
+    },
+    "mitm_expr": {
+     "else": {
+      "op": "Const",
+      "val": 0.0
+     },
+     "lhs": {
+      "name": "has_inverse",
+      "op": "Var"
+     },
+     "op": "IfGt",
+     "rhs": {
+      "op": "Const",
+      "val": 0.5
+     },
+     "then": {
+      "else": {
+       "op": "Const",
+       "val": 0.0
+      },
+      "lhs": {
+       "name": "has_macros",
+       "op": "Var"
+      },
+      "op": "IfGt",
+      "rhs": {
+       "op": "Const",
+       "val": 0.5
+      },
+      "then": {
+       "else": {
+        "op": "Const",
+        "val": 0.0
+       },
+       "lhs": {
+        "name": "target_depth",
+        "op": "Var"
+       },
+       "op": "IfGt",
+       "rhs": {
+        "op": "Const",
+        "val": 5.0
+       },
+       "then": {
+        "op": "Const",
+        "val": 0.75
+       }
+      }
+     }
+    },
+    "mutation_op": "frozen_e258_champion_ast",
+    "parent_id": "102e5bcdc",
+    "preimage_gate_expr": {
+     "op": "Const",
+     "val": 0.0
+    },
+    "priority_expr": {
+     "else": {
+      "a": {
+       "a": {
+        "op": "Const",
+        "val": 0.95
+       },
+       "b": {
+        "name": "closeness",
+        "op": "Var"
+       },
+       "op": "Mul"
+      },
+      "b": {
+       "a": {
+        "op": "Const",
+        "val": 0.65
+       },
+       "b": {
+        "name": "macro_len",
+        "op": "Var"
+       },
+       "op": "Mul"
+      },
+      "op": "Add"
+     },
+     "lhs": {
+      "name": "is_deep",
+      "op": "Var"
+     },
+     "op": "IfGt",
+     "rhs": {
+      "op": "Const",
+      "val": 0.5
+     },
+     "then": {
+      "a": {
+       "a": {
+        "op": "Const",
+        "val": 1.55
+       },
+       "b": {
+        "name": "macro_len",
+        "op": "Var"
+       },
+       "op": "Mul"
+      },
+      "b": {
+       "a": {
+        "op": "Const",
+        "val": 1.15
+       },
+       "b": {
+        "name": "closeness",
+        "op": "Var"
+       },
+       "op": "Mul"
+      },
+      "op": "Add"
+     }
+    },
+    "program_id": "CHAMPION_E258_AST",
+    "schedule_expr": {
+     "else": {
+      "op": "Const",
+      "val": 0.0
+     },
+     "lhs": {
+      "name": "has_macros",
+      "op": "Var"
+     },
+     "op": "IfGt",
+     "rhs": {
+      "op": "Const",
+      "val": 0.5
+     },
+     "then": {
+      "op": "Const",
+      "val": 0.45
+     }
+    },
+    "target_module": "all",
+    "tier2_enabled": false,
+    "total_nodes": 56
+   },
+   "calibration_by_domain": {
+    "algebra": 1,
+    "graph_rules": 7,
+    "pomdp_plan": 12
+   },
+   "calibration_solved": 20,
+   "calibration_total": 28,
+   "champion_id": "CHAMPION_E258_AST",
+   "compute_budget_per_task": 480,
+   "cryptographic_digest": "aaf04c20e40c5bc053cc57a7a836835bdbf532bcc7fa855c1e8c3d210f1e4575",
+   "known_failure_modes": [
+    "Even-depth 2-op-only MITM; no odd-depth bridge or quotient preimage"
+   ],
+   "omega_seal": "OMEGA-000000211",
+   "parent_lineage": "102e5bcdc",
+   "promotion_eligibility": "immutable_reference_predecessor",
+   "source_commit": "102e5bcdc"
+  },
+  {
+   "ast_configuration": {
+    "beam_width": 16,
+    "budget_alloc_expr": {
+     "else": {
+      "op": "Const",
+      "val": 1.25
+     },
+     "lhs": {
+      "name": "pomdp_shifted",
+      "op": "Var"
+     },
+     "op": "IfGt",
+     "rhs": {
+      "op": "Const",
+      "val": 0.5
+     },
+     "then": {
+      "op": "Const",
+      "val": 2.0
+     }
+    },
+    "capability_gate_expr": {
+     "else": {
+      "op": "Const",
+      "val": 0.0
+     },
+     "lhs": {
+      "name": "has_macros",
+      "op": "Var"
+     },
+     "op": "IfGt",
+     "rhs": {
+      "op": "Const",
+      "val": 0.5
+     },
+     "then": {
+      "else": {
+       "else": {
+        "op": "Const",
+        "val": 0.75
+       },
+       "lhs": {
+        "name": "unit_witness_count",
+        "op": "Var"
+       },
+       "op": "IfGt",
+       "rhs": {
+        "op": "Const",
+        "val": 0.5
+       },
+       "then": {
+        "op": "Const",
+        "val": 0.9
+       }
+      },
+      "lhs": {
+       "name": "has_odd_depth",
+       "op": "Var"
+      },
+      "op": "IfGt",
+      "rhs": {
+       "op": "Const",
+       "val": 0.5
+      },
+      "then": {
+       "op": "Const",
+       "val": 1.0
+      }
+     }
+    },
+    "dedup_states": true,
+    "digest": "d9d1bcc8b941a8610df7e1a468f01132a568699414249113e65a62bf9f0034c4",
+    "knowledge_policy_expr": {
+     "else": {
+      "op": "Const",
+      "val": -1.0
+     },
+     "lhs": {
+      "name": "cal_gain",
+      "op": "Var"
+     },
+     "op": "IfGt",
+     "rhs": {
+      "op": "Const",
+      "val": 0.0
+     },
+     "then": {
+      "op": "Const",
+      "val": 1.0
+     }
+    },
+    "macro_cap": 8,
+    "macro_first_enabled": true,
+    "macro_gate_expr": {
+     "a": {
+      "a": {
+       "name": "freq",
+       "op": "Var"
+      },
+      "b": {
+       "name": "len_gain",
+       "op": "Var"
+      },
+      "op": "Mul"
+     },
+     "b": {
+      "a": {
+       "op": "Const",
+       "val": 0.05
+      },
+      "b": {
+       "name": "lib_load",
+       "op": "Var"
+      },
+      "op": "Mul"
+     },
+     "op": "Sub"
+    },
+    "mitm_expr": {
+     "else": {
+      "op": "Const",
+      "val": 0.0
+     },
+     "lhs": {
+      "name": "has_inverse",
+      "op": "Var"
+     },
+     "op": "IfGt",
+     "rhs": {
+      "op": "Const",
+      "val": 0.5
+     },
+     "then": {
+      "else": {
+       "op": "Const",
+       "val": 0.0
+      },
+      "lhs": {
+       "name": "has_macros",
+       "op": "Var"
+      },
+      "op": "IfGt",
+      "rhs": {
+       "op": "Const",
+       "val": 0.5
+      },
+      "then": {
+       "else": {
+        "op": "Const",
+        "val": 0.0
+       },
+       "lhs": {
+        "name": "target_depth",
+        "op": "Var"
+       },
+       "op": "IfGt",
+       "rhs": {
+        "op": "Const",
+        "val": 5.0
+       },
+       "then": {
+        "op": "Const",
+        "val": 0.75
+       }
+      }
+     }
+    },
+    "mutation_op": "frozen_e262_champion_ast",
+    "parent_id": "35c68deea",
+    "preimage_gate_expr": {
+     "op": "Const",
+     "val": 0.0
+    },
+    "priority_expr": {
+     "else": {
+      "a": {
+       "a": {
+        "op": "Const",
+        "val": 0.95
+       },
+       "b": {
+        "name": "closeness",
+        "op": "Var"
+       },
+       "op": "Mul"
+      },
+      "b": {
+       "a": {
+        "op": "Const",
+        "val": 0.65
+       },
+       "b": {
+        "name": "macro_len",
+        "op": "Var"
+       },
+       "op": "Mul"
+      },
+      "op": "Add"
+     },
+     "lhs": {
+      "name": "is_deep",
+      "op": "Var"
+     },
+     "op": "IfGt",
+     "rhs": {
+      "op": "Const",
+      "val": 0.5
+     },
+     "then": {
+      "a": {
+       "a": {
+        "op": "Const",
+        "val": 1.55
+       },
+       "b": {
+        "name": "macro_len",
+        "op": "Var"
+       },
+       "op": "Mul"
+      },
+      "b": {
+       "a": {
+        "op": "Const",
+        "val": 1.15
+       },
+       "b": {
+        "name": "closeness",
+        "op": "Var"
+       },
+       "op": "Mul"
+      },
+      "op": "Add"
+     }
+    },
+    "program_id": "CHAMPION_E262_AST",
+    "schedule_expr": {
+     "else": {
+      "op": "Const",
+      "val": 0.0
+     },
+     "lhs": {
+      "name": "has_macros",
+      "op": "Var"
+     },
+     "op": "IfGt",
+     "rhs": {
+      "op": "Const",
+      "val": 0.5
+     },
+     "then": {
+      "op": "Const",
+      "val": 0.45
+     }
+    },
+    "target_module": "all",
+    "tier2_enabled": false,
+    "total_nodes": 66
+   },
+   "calibration_by_domain": {
+    "algebra": 1,
+    "graph_rules": 7,
+    "pomdp_plan": 12
+   },
+   "calibration_solved": 20,
+   "calibration_total": 28,
+   "champion_id": "CHAMPION_E262_AST",
+   "compute_budget_per_task": 480,
+   "cryptographic_digest": "d9d1bcc8b941a8610df7e1a468f01132a568699414249113e65a62bf9f0034c4",
+   "known_failure_modes": [
+    "Bijective MITM only \u2014 fails when suffixes contain non-invertible many-to-one ops (sq, nad/ndf, f_latch, n_sq0/n_cdiff/n_clip3)"
+   ],
+   "omega_seal": "OMEGA-000000218",
+   "parent_lineage": "35c68deea",
+   "promotion_eligibility": "immutable_reference_predecessor",
+   "source_commit": "35c68deea"
+  }
+ ],
+ "entity": "FIRME AI CORPORATION",
+ "evolution": "E270",
+ "schema": "cain42.e270.champion_registry.v1",
+ "selected_strongest_predecessor": "CHAMPION_E262_AST",
+ "selection_salt": "isolated_cal_salt",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL"
+}

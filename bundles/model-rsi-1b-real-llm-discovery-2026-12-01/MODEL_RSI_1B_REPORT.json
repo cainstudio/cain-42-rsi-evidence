@@ -1,0 +1,206 @@
+{
+  "schema": "cain42.model_rsi1b.report.v1",
+  "study": "MODEL-RSI-1B",
+  "title": "MODEL-RSI-1B: Real Claude Haiku 4.5 model-assisted discovery & failure refinement on corrupted UCI datasets",
+  "generated_at": "2026-12-01T15:06:03Z",
+  "elapsed_s": 35.74,
+  "verdict": "MODEL_ASSISTED_MECHANISM_DISCOVERY_SUPPORTED",
+  "model_calls": 2,
+  "models_used": [
+    "claude-haiku-4-5-20251001"
+  ],
+  "total_input_tokens": 596,
+  "total_output_tokens": 785,
+  "api_usd": 0.004521,
+  "hard_cap_usd": 0.03,
+  "round1_proposals": [
+    {
+      "name": "Robust MAD Normalization",
+      "expr": "(x - med) / maximum(mad, 1e-8)",
+      "rationale": "MAD-based scaling resists outliers better than std_v for heavy-tailed distributions.",
+      "dev_acc": 0.799,
+      "valid": true
+    },
+    {
+      "name": "Clipped Winsorization",
+      "expr": "(clip(x, q25 - 1.5 * iqr, q75 + 1.5 * iqr) - mean_v) / std_v",
+      "rationale": "Clip extreme values to IQR bounds before standardization, eliminating spike influence.",
+      "dev_acc": 0.948,
+      "valid": true
+    },
+    {
+      "name": "Inverse Hyperbolic Sine Transform",
+      "expr": "arcsinh((x - med) / maximum(mad, 1e-8))",
+      "rationale": "Arcsinh compresses heavy tails symmetrically while preserving rank order and normality.",
+      "dev_acc": 0.9587,
+      "valid": true
+    }
+  ],
+  "round2_proposals": [
+    {
+      "name": "Signed Log-MAD Normalization",
+      "expr": "sign(x - med) * log1p(abs(x - med) / maximum(mad, 1e-8))",
+      "rationale": "Preserves sign throughout. Log1p compresses large deviations nonlinearly while log(0)=0 handles near-median values. Avoids tanh's flattening in tails.",
+      "dev_acc": 0.9587,
+      "valid": true
+    },
+    {
+      "name": "Clipped Arcsinh Transform",
+      "expr": "arcsinh((clip(x, q25 - 1.5 * iqr, q75 + 1.5 * iqr) - med) / maximum(mad, 1e-8))",
+      "rationale": "Combines Round 1 success (IQR clipping removes spikes) with arcsinh's proven tail-compression. Centers on median post-clip for robustness.",
+      "dev_acc": 0.9718,
+      "valid": true
+    },
+    {
+      "name": "Adaptive Sign-Preserving Sinh-sqrt",
+      "expr": "sign(x - med) * sqrt(abs(arcsinh((x - med) / maximum(mad, 1e-8))))",
+      "rationale": "Applies sqrt to arcsinh output to further compress extreme tails while maintaining rank and sign. Monotonic: arcsinh is bijective, sqrt preserves order on [0,\u221e), sign applied last.",
+      "dev_acc": 0.9618,
+      "valid": true
+    }
+  ],
+  "selected_round1": {
+    "name": "Inverse Hyperbolic Sine Transform",
+    "expr": "arcsinh((x - med) / maximum(mad, 1e-8))",
+    "rationale": "Arcsinh compresses heavy tails symmetrically while preserving rank order and normality.",
+    "dev_acc": 0.9587,
+    "valid": true
+  },
+  "selected_round2": {
+    "name": "Clipped Arcsinh Transform",
+    "expr": "arcsinh((clip(x, q25 - 1.5 * iqr, q75 + 1.5 * iqr) - med) / maximum(mad, 1e-8))",
+    "rationale": "Combines Round 1 success (IQR clipping removes spikes) with arcsinh's proven tail-compression. Centers on median post-clip for robustness.",
+    "dev_acc": 0.9718,
+    "valid": true
+  },
+  "sealed_summary": {
+    "CONV_STANDARD": 0.7728,
+    "RANDOM_AST": 0.7661,
+    "MANUAL_IQR_CLIP": 0.9344,
+    "MODEL_ROUND1_BEST": 0.9422,
+    "MODEL_ROUND2_BEST": 0.9663
+  },
+  "hypotheses": {
+    "H1_MODEL_R1_gt_CONV": {
+      "n": 16,
+      "mean_a": 0.942153,
+      "mean_b": 0.772808,
+      "mean_diff": 0.169345,
+      "sd": 0.073976,
+      "se": 0.018494,
+      "t": 9.1568,
+      "p_one_sided": 0.0,
+      "ci95": [
+        0.133098,
+        0.205593
+      ],
+      "mde80": 0.051812,
+      "cohen_d": 2.2892,
+      "wins": 16,
+      "losses": 0,
+      "ties": 0,
+      "sesoi": 0.04,
+      "supported": true,
+      "p_holm": 0.0,
+      "supported_holm": true
+    },
+    "H2_MODEL_R2_gt_CONV": {
+      "n": 16,
+      "mean_a": 0.966314,
+      "mean_b": 0.772808,
+      "mean_diff": 0.193507,
+      "sd": 0.087512,
+      "se": 0.021878,
+      "t": 8.8448,
+      "p_one_sided": 0.0,
+      "ci95": [
+        0.150627,
+        0.236387
+      ],
+      "mde80": 0.061293,
+      "cohen_d": 2.2112,
+      "wins": 16,
+      "losses": 0,
+      "ties": 0,
+      "sesoi": 0.04,
+      "supported": true,
+      "p_holm": 0.0,
+      "supported_holm": true
+    },
+    "H3_MODEL_R2_gt_RANDOM_AST": {
+      "n": 16,
+      "mean_a": 0.966314,
+      "mean_b": 0.766136,
+      "mean_diff": 0.200179,
+      "sd": 0.085397,
+      "se": 0.021349,
+      "t": 9.3764,
+      "p_one_sided": 0.0,
+      "ci95": [
+        0.158335,
+        0.242022
+      ],
+      "mde80": 0.059812,
+      "cohen_d": 2.3441,
+      "wins": 16,
+      "losses": 0,
+      "ties": 0,
+      "sesoi": 0.04,
+      "supported": true,
+      "p_holm": 0.0,
+      "supported_holm": true
+    },
+    "H4_MODEL_R2_gt_MODEL_R1": {
+      "n": 16,
+      "mean_a": 0.966314,
+      "mean_b": 0.942153,
+      "mean_diff": 0.024162,
+      "sd": 0.026684,
+      "se": 0.006671,
+      "t": 3.6219,
+      "p_one_sided": 0.00014625145233226888,
+      "ci95": [
+        0.011087,
+        0.037237
+      ],
+      "mde80": 0.01869,
+      "cohen_d": 0.9055,
+      "wins": 14,
+      "losses": 1,
+      "ties": 1,
+      "sesoi": 0.005,
+      "supported": true,
+      "p_holm": 0.00014625145233226888,
+      "supported_holm": true
+    },
+    "H5_MODEL_R2_gt_OR_TIE_MANUAL": {
+      "n": 16,
+      "mean_a": 0.966314,
+      "mean_b": 0.93438,
+      "mean_diff": 0.031935,
+      "sd": 0.027537,
+      "se": 0.006884,
+      "t": 4.6388,
+      "p_one_sided": 1.7524279702918477e-06,
+      "ci95": [
+        0.018442,
+        0.045427
+      ],
+      "mde80": 0.019287,
+      "cohen_d": 1.1597,
+      "wins": 15,
+      "losses": 0,
+      "ties": 1,
+      "sesoi": 0.0,
+      "supported": true,
+      "p_holm": 3.5048559405836954e-06,
+      "supported_holm": true
+    }
+  },
+  "hypotheses_supported": 5,
+  "hypotheses_total": 5,
+  "rows_sha256": "d2a50a314787ab78839924f3d17c7afefbcd7d6ea0dab7652e2d257003b47b47",
+  "prereg_sha256": "c6e4493069344ca34133cf7a2a3f657106f5df0e3fc07810f19f2093cb3c4e63",
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+  "entity": "FIRME AI CORPORATION"
+}

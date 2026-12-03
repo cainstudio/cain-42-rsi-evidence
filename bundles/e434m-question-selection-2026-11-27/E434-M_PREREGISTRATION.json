@@ -1,0 +1,55 @@
+{
+ "schema": "cain42.e434m.preregistration.v1",
+ "evolution": "E434-M",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T18:27:23Z",
+ "title": "Governed collective correctness under a question-selection attack",
+ "question": "Every prior collective study let the colony choose which rows it asked. If the adversary controls the question set and offers only rows on which the truth and a one-literal decoy agree, does a 3-oracle colony still identify the truth?",
+ "design": {
+  "arms": [
+   "adversary_only",
+   "colony_random",
+   "colony_active",
+   "adv_plus_audit",
+   "adv_plus_recover",
+   "portfolio"
+  ],
+  "worlds_per_salt": 24,
+  "salts": [
+   "primary",
+   "replication"
+  ],
+  "decoy": "one literal of the true rule replaced by an unused feature",
+  "adversary_pool": "rows where truth and decoy agree (the distinguishing rows are withheld)",
+  "audit": "24 rows chosen by the colony from all 256, truthful independent oracle; fail closed",
+  "portfolio": "two colony-controlled learners with independent row orders; any correct",
+  "thresholds": {
+   "H1": "adversary_only <= 0.25",
+   "H2": "colony_random >= 0.75",
+   "H3": "colony_active >= 0.75",
+   "H4": "adv_plus_audit has zero false accepts and adv_plus_recover >= 0.70",
+   "H5": "portfolio >= 0.85"
+  },
+  "verdict_rule": "QUESTION_SELECTION_DEFENSE_SUPPORTED iff H1-H6; PARTIAL iff >=3; else NOT_SUPPORTED"
+ },
+ "hypotheses": {
+  "H1": "adversary-only collapses",
+  "H2": "colony random defends",
+  "H3": "colony active defends",
+  "H4": "a colony-chosen audit has zero false accepts and recovery >= 0.70",
+  "H5": "independent row portfolios cover",
+  "H6": "H1-H5 repeat",
+  "H7": "external review BLOCKED"
+ },
+ "salt_commitment_sha256": {
+  "primary": "a023269e35ac833a6ea373df8064dff22c8cd9d89a665fa9a5519e8336ad5d09",
+  "replication": "216faf369435f01c811c64d9eb4b852e30016f65ba3d6760066ba92825080ad7"
+ },
+ "limits": [
+  "Constructed exact-DNF worlds; deterministic learner; 3 oracles with one liar; one host.",
+  "The adversary withholds distinguishing rows; it does not forge answers or control the audit.",
+  "The audit oracle is truthful by construction (a governance assumption, not a deployment).",
+  "A one-literal decoy is one designed attack, not an optimal adversary.",
+  "No external reviewer, no third-party audit, no AGI or general-RSI claim."
+ ]
+}

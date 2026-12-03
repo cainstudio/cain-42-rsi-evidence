@@ -1,0 +1,100 @@
+{
+ "schema": "cain42.e170.preregistration.v1",
+ "evolution": "E170",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-24T11:09:39Z",
+ "question": "Can CAIN-42 improve its own improvement process? The improvement process is the E166 meta-researcher; its policy theta is a compute-neutral genome. The organism searches theta automatically on meta-development campaigns; the selected theta* is then compared with the original theta0 on fresh campaigns by the quality of the improvements each process produces.",
+ "theta0": {
+  "order": "predicted",
+  "compose": "greedy_all",
+  "dev_margin": 0.0,
+  "domain_floor": -0.02,
+  "hold_rule": "superiority",
+  "composite_slots": 1,
+  "explanation_discount": "harmonic"
+ },
+ "space": {
+  "order": [
+   "predicted",
+   "family_alternating",
+   "diagnosis_flat"
+  ],
+  "compose": [
+   "greedy_all",
+   "top2",
+   "none"
+  ],
+  "dev_margin": [
+   0.0,
+   0.005,
+   0.01,
+   0.02
+  ],
+  "domain_floor": [
+   -0.02,
+   -0.01,
+   -0.005,
+   0.0
+  ],
+  "hold_rule": [
+   "superiority",
+   "point_positive"
+  ],
+  "composite_slots": [
+   1,
+   2
+  ],
+  "explanation_discount": [
+   "harmonic",
+   "flat"
+  ]
+ },
+ "compute_neutrality": "every theta spends exactly K=8 candidate evaluations on dev, one diagnosis pass, <= 2 held-out passes",
+ "meta_search": {
+  "rounds": 4,
+  "mutants_per_round": 6,
+  "meta_dev_campaigns": 8,
+  "selection": "keep a mutant only if its mean improvement (output vs P0 on each meta-dev campaign's own evaluation set) exceeds the incumbent's",
+  "rng_seed": 1700
+ },
+ "meta_test": {
+  "campaigns": 40,
+  "eval_tasks_per_campaign": 36,
+  "renderings": [
+   "A|canonical|clean",
+   "B|canonical|clean",
+   "A|shuffled|clean",
+   "A|canonical|noisy",
+   "B|shuffled|noisy",
+   "struct",
+   "C|canonical|clean"
+  ],
+  "random_theta_seed": 170
+ },
+ "replication": {
+  "campaigns": 20,
+  "how": "clean git archive of the frozen commit, separate process, fresh secret salt committed before the run"
+ },
+ "hypotheses": {
+  "H0": "the meta-search changes theta (otherwise H1/H2/H5 are NOT_TESTABLE)",
+  "H1": "PRIMARY: theta* - theta0, quality of produced improvements on the meta-test evaluation sets; SUPPORTED iff 95% CI > 0, Holm p < 0.05 and the campaign-clustered CI > 0; effects below 0.01 are labelled SUPPORTED_SMALL (owner: even a small real effect counts, but is labelled as small)",
+  "H2": "theta* - random theta (selection, not luck)",
+  "H3": "non-inferiority on held-out wording family C",
+  "H4": "per-domain non-inferiority",
+  "H5": "fresh replication: theta* - theta0 with the same rule"
+ },
+ "multiplicity": "Holm over H1, H2",
+ "practical_threshold": 0.01,
+ "stopping_rule": "fixed N; no interim looks at meta-test rows; theta* fixed before the meta-test starts",
+ "disclosures": [
+  "The improvement process searched is a parameterised version of a human-designed meta-researcher; the organism selects among policies in a designed space, it does not write the process from scratch.",
+  "Constructed tasks (E166 environment); same team built tasks, process, evaluator.",
+  "A 3-theta timing smoke test on a throwaway salt was run before the freeze."
+ ],
+ "code_sha256": {
+  "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "analyze.py": "0a08fa41e99603167a7b7c826bf9ca44c682d0326979c603d80bfa72e8c9b1f7",
+  "experiments.py": "658a722004a63a02d8c796313b7617d5c806c7329301643a59dfec59d2fa3997",
+  "process.py": "73fa5c05551fe52428ca6f1a209daf1204900175e2fbef1e5c24a28f5a3087fc"
+ }
+}

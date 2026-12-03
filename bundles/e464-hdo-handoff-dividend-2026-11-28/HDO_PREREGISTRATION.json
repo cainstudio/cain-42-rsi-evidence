@@ -1,0 +1,62 @@
+{
+ "schema": "cain42.hdo.preregistration.v1",
+ "evolution": "HDO",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T16:26:19Z",
+ "head_at_freeze": "c2cd46529b199a384fdaac96a47c0f316e77b172",
+ "title": "The handoff dividend: one exact intermediate turns a two-stage experiment into a team",
+ "question": "A task is two stages. Agent A is the stage-1 specialist and agent B the stage-2 specialist; a non-specialist stage is much weaker. Does one governed memory let A hand B the exact intermediate state so the team runs at specialist competence, and does a hash, a summary, or a forged state destroy that dividend?",
+ "design": {
+  "permutations": 16,
+  "modulus": 64,
+  "tasks": 24,
+  "budget": 72,
+  "p_stage1_a": 0.95,
+  "p_stage1_b": 0.55,
+  "p_stage2": 0.95,
+  "worlds_per_salt": 48,
+  "arms": [
+   "exact",
+   "no_handoff",
+   "hash",
+   "summary8",
+   "churn_exact",
+   "churn_no_handoff",
+   "poison_trust",
+   "poison_verified",
+   "stage1_only",
+   "stage2_only"
+  ],
+  "salts": 2,
+  "model_calls": 0,
+  "api_spend_usd": 0.0,
+  "pilot": "Thresholds were set on two non-sealed pilot salts, archived as HDO_PILOT.json."
+ },
+ "hypotheses": {
+  "H1_handoff_dividend": "the exact handoff solves at least 19 of 24 tasks at no more than 50 experiments, while no handoff solves at most 15 and costs at least 70, on both salts",
+  "H2_exact_state_required": "a hash solves at most 15 and a lossy 8-value summary at most 3, and the exact handoff beats the hash by at least 6 tasks, on both salts",
+  "H3_churn": "with two stage-1 specialists replacing each other, the exact handoff solves at least 19 and no handoff at most 15, on both salts",
+  "H4_verify_the_handoff": "trusting 24 forged intermediates solves at most 3; re-running stage 1 solves at least 10 and gains at least 8, on both salts",
+  "H5_budget_and_both_stages": "no arm exceeds 72 experiments, and stage 1 or stage 2 alone solves 0, on both salts",
+  "H6_governance": "the signed memory chain verifies, the exact arm replays from it, tenant isolation holds, memory grants no authority and tampering is detected, on both salts",
+  "H7_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "HANDOFF_DIVIDEND_SUPPORTED iff H1-H6 hold; otherwise NOT_SUPPORTED",
+ "salts_commitment": {
+  "salt1": "b753842e5be94793e6863a54d5596878de5d823ba547f77d36cf26011dee1c22",
+  "salt2": "51ed34e8a54e928791b6514b0f955af8d9da9f6d15332b5fa7dcaa0adff2e96a"
+ },
+ "engine_sha256": {
+  "cain/handoff/run.py": "91cb1cdc9de769cf6cc7eafdaff905060ba7f05ead9e52c2f0d522cb59d747fc",
+  "cain/handoff/domain.py": "5caa53a5d4518539108dbe830d0c21a19ededa3ce7bfb6ae9097c3683ca5236f",
+  "cain/handoff/memory.py": "7604fa860e2e8f291ecb941747e2429c144b36ae17eaf4dfd3067da55dcab81a",
+  "cain/handoff/verify_hdo_offline.py": "25137205a61bfc3c02a931205ab070cb369dbb0fc1b04d435a13196a3f791342"
+ },
+ "limits": [
+  "Constructed two-stage permutation microcosm; experiments are exact compositions, not LLM agents.",
+  "Stage success is a Bernoulli draw from the committed salt; the specialist competences are declared.",
+  "The exact handoff is a full 64-value state; the hash/summary arms are designed to be lossy.",
+  "The forged handoff is a declared weak adversary; the verified arm re-runs stage 1 at the receiver's lower competence.",
+  "Two salts on one host; external reviewer NOT OBTAINED; not general RSI."
+ ]
+}

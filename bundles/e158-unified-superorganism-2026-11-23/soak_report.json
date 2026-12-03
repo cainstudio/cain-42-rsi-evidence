@@ -1,0 +1,48 @@
+{
+  "schema": "cain42.e158.soak_report.v1",
+  "generated_at": "2026-11-23T17:22:04Z",
+  "e158_local_persistent_runtime_test": {
+    "scope": "SHORT_SINGLE_HOST_DURABILITY_AND_RECOVERY_TEST (NOT a 6h/24h/48h soak)",
+    "actual_seconds": 32.83,
+    "workers_started": 3,
+    "worker_sigkilled_pid": 1091277,
+    "replacement_worker_recovered": true,
+    "tasks_enqueued": 60,
+    "task_counts": {
+      "DEAD_LETTER": 1,
+      "DONE": 59
+    },
+    "dead_letter_handled": true,
+    "checkpoints_written": 12,
+    "completed_at_fence": 59,
+    "completed_after_fence": 59,
+    "effects_after_kill_switch": 0,
+    "duplicate_completions": 0,
+    "idempotent_replay_refused": true,
+    "event_chain": {
+      "ok": true,
+      "events": 80,
+      "head": "667e3eaad212190bb7582f10e32cf4520f96b1c9d4fbb5c79b5e2a957fb33106"
+    },
+    "status": "PASS_LOCAL_RECOVERY_MECHANICS"
+  },
+  "long_duration_soaks": {
+    "6h_soak": {
+      "status": "NOT_RUN_IN_SESSION",
+      "reason": "Single-session execution horizon; short recovery test executed above."
+    },
+    "24h_soak": {
+      "status": "NOT_RUN_IN_SESSION",
+      "reason": "Single-session execution horizon."
+    },
+    "48h_multi_region_soak_cain_mr_03": {
+      "service": "cain-mr-soak-48h-2026-11-22.service",
+      "status": "IN_PROGRESS_NOT_YET_VERIFIED",
+      "completed": false,
+      "final_verifier_passed": false,
+      "last_checkpoint": "2026-11-23T16:30:05Z published checkpoint-0027.json height=587451 counters={'requests': 9980, 'allow': 9536, 'deny': 444, 'errors': 191, 'dag_submits': 0, 'faults': 76, 'restarts': 76, 'checks': 9241, 'divergences': 0, 'anomalies': 0, 'checkpoints': 28, 'view_changes_seen': 1548, 'cached_replies': 0, 'fault_command_failures': 0, 'check_errors': 930, 'check_errors_expected': 561, 'unexpected_check_errors': 369, 'max_unexpected_check_streak': 59}",
+      "note": "Running live (~27h/48h elapsed); cannot declare PASS before 48h completion and final independent verifier."
+    }
+  },
+  "honest_disclosure": "24/7 operation is NOT claimed from a short recovery test or an in-progress soak."
+}

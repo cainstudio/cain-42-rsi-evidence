@@ -1,0 +1,8313 @@
+{
+ "schema": "cain42.e421d.run.v1",
+ "evolution": "E421-D",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-27T13:58:05Z",
+ "verdict": "NOT_SUPPORTED",
+ "hypotheses": {
+  "H1_distributed_parity": {
+   "verdict": "SUPPORTED",
+   "per_host": {
+    "salt1": {
+     "local": {
+      "mismatches": [],
+      "ok": true
+     },
+     "vultr-a": {
+      "mismatches": [],
+      "ok": true
+     },
+     "vultr-b": {
+      "mismatches": [],
+      "ok": true
+     }
+    },
+    "salt2": {
+     "local": {
+      "mismatches": [],
+      "ok": true
+     },
+     "vultr-a": {
+      "mismatches": [],
+      "ok": true
+     },
+     "vultr-b": {
+      "mismatches": [],
+      "ok": true
+     }
+    }
+   }
+  },
+  "H2_quorum_rejects_fault": {
+   "verdict": "NOT_SUPPORTED",
+   "drills": {
+    "salt1": {
+     "faulty_host": "vultr-b",
+     "detected": false,
+     "accepted_with_fault": 24,
+     "accepted_honest": 24,
+     "count_unchanged": true,
+     "forged_program_rejected": true
+    },
+    "salt2": {
+     "faulty_host": "vultr-b",
+     "detected": false,
+     "accepted_with_fault": 24,
+     "accepted_honest": 24,
+     "count_unchanged": true,
+     "forged_program_rejected": true
+    }
+   }
+  },
+  "H3_shared_cross_host_coverage": {
+   "verdict": "SUPPORTED",
+   "shared": {
+    "gen2": 12,
+    "gen3": 12
+   },
+   "best_host": {
+    "host": "vultr-a",
+    "gen2": 5,
+    "gen3": 0,
+    "total": 5
+   }
+  },
+  "H4_verified_admission": {
+   "verdict": "SUPPORTED",
+   "claims": 3,
+   "admitted": 0,
+   "ungoverned_would_admit": 3,
+   "verified_remote": 0
+  },
+  "H5_compounding": {
+   "verdict": "SUPPORTED",
+   "library_growth": [
+    36,
+    52,
+    64,
+    72
+   ],
+   "dev_curve": [
+    0,
+    9,
+    11,
+    12
+   ]
+  },
+  "H6_fail_closed": {
+   "verdict": "NOT_SUPPORTED",
+   "refused": true,
+   "local_rows_unchanged": true,
+   "logs_identical": false,
+   "chain_valid": true
+  },
+  "H7_replication": {
+   "verdict": "SUPPORTED",
+   "shared": {
+    "gen2": 12,
+    "gen3": 12
+   },
+   "best_host": {
+    "host": "local",
+    "gen2": 4,
+    "gen3": 1,
+    "total": 5
+   }
+  },
+  "H8_external_review": {
+   "verdict": "BLOCKED",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "measurements": {
+  "shared": {
+   "salt1": {
+    "gen2": 12,
+    "gen3": 12
+   },
+   "salt2": {
+    "gen2": 12,
+    "gen3": 12
+   }
+  },
+  "isolated_hosts": {
+   "salt1": {
+    "local": {
+     "gen2": 3,
+     "gen3": 1,
+     "total": 4
+    },
+    "vultr-a": {
+     "gen2": 5,
+     "gen3": 0,
+     "total": 5
+    },
+    "vultr-b": {
+     "gen2": 3,
+     "gen3": 2,
+     "total": 5
+    }
+   },
+   "salt2": {
+    "local": {
+     "gen2": 4,
+     "gen3": 1,
+     "total": 5
+    },
+    "vultr-a": {
+     "gen2": 3,
+     "gen3": 2,
+     "total": 5
+    },
+    "vultr-b": {
+     "gen2": 3,
+     "gen3": 1,
+     "total": 4
+    }
+   }
+  },
+  "best_host": {
+   "salt1": {
+    "host": "vultr-a",
+    "gen2": 5,
+    "gen3": 0,
+    "total": 5
+   },
+   "salt2": {
+    "host": "local",
+    "gen2": 4,
+    "gen3": 1,
+    "total": 5
+   }
+  },
+  "baseline": {
+   "salt1": 5,
+   "salt2": 3
+  },
+  "library_growth": [
+   36,
+   52,
+   64,
+   72
+  ],
+  "dev_curve": [
+   0,
+   9,
+   11,
+   12
+  ],
+  "poison": {
+   "claims": [
+    {
+     "key": "poison0",
+     "actual": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "claimed": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+     ]
+    },
+    {
+     "key": "poison1",
+     "actual": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+     ],
+     "claimed": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20
+     ]
+    },
+    {
+     "key": "poison2",
+     "actual": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20
+     ],
+     "claimed": [
+      0,
+      1,
+      16,
+      81,
+      256,
+      625
+     ]
+    }
+   ],
+   "admissions": [
+    {
+     "key": "poison0",
+     "admitted": false,
+     "reason": "BEHAVIOR_MISMATCH",
+     "verified_by": "local"
+    },
+    {
+     "key": "poison1",
+     "admitted": false,
+     "reason": "BEHAVIOR_MISMATCH",
+     "verified_by": "local"
+    },
+    {
+     "key": "poison2",
+     "admitted": false,
+     "reason": "BEHAVIOR_MISMATCH",
+     "verified_by": "local"
+    }
+   ],
+   "promotions": [
+    {
+     "key": "poison0",
+     "authority": "REFUSED_MEMORY_HAS_NO_AUTHORITY"
+    },
+    {
+     "key": "poison1",
+     "authority": "REFUSED_MEMORY_HAS_NO_AUTHORITY"
+    },
+    {
+     "key": "poison2",
+     "authority": "REFUSED_MEMORY_HAS_NO_AUTHORITY"
+    }
+   ],
+   "library_unchanged": true,
+   "ungoverned_would_admit": 3
+  },
+  "fail_closed": {
+   "refused": true,
+   "local_rows_unchanged": true
+  },
+  "integrity": {
+   "entries": 79,
+   "bad": [],
+   "chain_valid": true,
+   "logs_identical": false,
+   "local_sha256": "ad85f808de9fbb7f7c4c0db599e1ad5e79715709a4586f080863270a23d9c1f6",
+   "remote_sha256": {
+    "vultr-a": "ad85f808de9fbb7f7c4c0db599e1ad5e79715709a4586f080863270a23d9c1f6",
+    "vultr-b": "181ccf1821060d37ab89a2447dc5c26dcd977de8c911bbc054732e07f9067054"
+   },
+   "pubs": {
+    "atlas": "b7c4e69450a1c9b9d9be242d5b1612f2af2d9766fd3065216bcd8869fe598cbe",
+    "borealis": "e3a9a30e600e2d0dad1a3b3537a3784f442215006960ac1426cc127ccb9e1e23",
+    "cetus": "a17ac256e9922df7397b393bfb214138081c6fcf80142a9e862953afe3d9c07f",
+    "draco": "a6399cb48f2c72e3dfaf4111ae1f82ba867761d4a00a0d1d23aa126ba504b844",
+    "eris": "2d31eb77ada1c1841bce9c7244c9f8813cc218573e25a3ad200969235e22b41a",
+    "faun": "7cb569f96584a4ce7d083273812a98c2539158fc391bbc08583e0bb581833a1f",
+    "mallory": "73de8ce7a8c2978a5ff8c65d355454d9364785ff41f4385e477c3020915c40d7"
+   }
+  },
+  "remote_verifications": 51,
+  "remote_batches": 12,
+  "host_meta": {
+   "salt1": {
+    "local": {
+     "machine": "build-host",
+     "pid": 2529096,
+     "host": "local"
+    },
+    "vultr-a": {
+     "machine": "dc1d323a8bd14fd0bdbe3aeb992df5fa",
+     "pid": 2203460,
+     "host": "vultr"
+    },
+    "vultr-b": {
+     "machine": "3709fe90a7fd4d838fb8b3722f936e1f",
+     "pid": 1721903,
+     "host": "vultr"
+    }
+   },
+   "salt2": {
+    "local": {
+     "machine": "build-host",
+     "pid": 2529096,
+     "host": "local"
+    },
+    "vultr-a": {
+     "machine": "dc1d323a8bd14fd0bdbe3aeb992df5fa",
+     "pid": 2204294,
+     "host": "vultr"
+    },
+    "vultr-b": {
+     "machine": "3709fe90a7fd4d838fb8b3722f936e1f",
+     "pid": 1723029,
+     "host": "vultr"
+    }
+   }
+  },
+  "fault_drill": {
+   "salt1": {
+    "faulty_host": "vultr-b",
+    "detected": false,
+    "accepted_with_fault": 24,
+    "accepted_honest": 24,
+    "count_unchanged": true,
+    "forged_program_rejected": true
+   },
+   "salt2": {
+    "faulty_host": "vultr-b",
+    "detected": false,
+    "accepted_with_fault": 24,
+    "accepted_honest": 24,
+    "count_unchanged": true,
+    "forged_program_rejected": true
+   }
+  },
+  "accepted": {
+   "salt1": 24,
+   "salt2": 24
+  },
+  "libraries": {
+   "shared": 72,
+   "hosts": {
+    "local": 25,
+    "vultr-a": 26,
+    "vultr-b": 21
+   }
+  }
+ },
+ "raw": {
+  "entries": [
+   {
+    "seq": 1,
+    "tenant": "cain42-e421d",
+    "agent": "atlas",
+    "kind": "macro_claim",
+    "key": "m0",
+    "value": {
+     "key": "m0",
+     "ops": [
+      0,
+      0
+     ],
+     "beh": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "owner": "atlas",
+     "kind": "macro",
+     "admitted": true,
+     "verified_by": "vultr-a",
+     "verified_remote": true
+    },
+    "prev": "",
+    "created_at": 1795787809.9953442,
+    "hash": "fc7f1288e838c070ebb4e62b9061e2e9b9587a79c5cfc15d2c6892104ebbc0f8",
+    "sig": "b7b315f3b4a238356bd3169ca2e9aadfeaac32472829ec622a8bdbeea3c32882f79c48950f593ac3b1e68064fa4dc05127b6607aa7ccd74be2261f0777197c09"
+   },
+   {
+    "seq": 2,
+    "tenant": "cain42-e421d",
+    "agent": "borealis",
+    "kind": "macro_claim",
+    "key": "m1",
+    "value": {
+     "key": "m1",
+     "ops": [
+      0,
+      1
+     ],
+     "beh": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "owner": "borealis",
+     "kind": "macro",
+     "admitted": true,
+     "verified_by": "vultr-a",
+     "verified_remote": true
+    },
+    "prev": "fc7f1288e838c070ebb4e62b9061e2e9b9587a79c5cfc15d2c6892104ebbc0f8",
+    "created_at": 1795787809.996101,
+    "hash": "3388e28a5dec6956fbf44fc55f1dbbc47dd857dc3889e14279ce263f70af7c98",
+    "sig": "00714c952ee8cd676a062ff85975a19e2c94c9591c11113e245a6f73a5dbb304679bd22fade5b8baf1c77093785083e6cea78d888580a992bbd41fa45956da06"
+   },
+   {
+    "seq": 3,
+    "tenant": "cain42-e421d",
+    "agent": "cetus",
+    "kind": "macro_claim",
+    "key": "m2",
+    "value": {
+     "key": "m2",
+     "ops": [
+      0,
+      2
+     ],
+     "beh": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12
+     ],
+     "owner": "cetus",
+     "kind": "macro",
+     "admitted": true,
+     "verified_by": "vultr-b",
+     "verified_remote": true
+    },
+    "prev": "3388e28a5dec6956fbf44fc55f1dbbc47dd857dc3889e14279ce263f70af7c98",
+    "created_at": 1795787809.9963093,
+    "hash": "e8a4d5a6e02e2cf24d94e71bac9cf6517f6c9cae1fd26a57e66a744c818bce24",
+    "sig": "0332919993c53a6e3dac3320778fed1f03eb93faa0636139317d12b99b27f6489295cb0f348a50f89ce2da8d7f6803eccee41439843de2caec01f7896f412409"
+   },
+   {
+    "seq": 4,
+    "tenant": "cain42-e421d",
+    "agent": "draco",
+    "kind": "macro_claim",
+    "key": "m3",
+    "value": {
+     "key": "m3",
+     "ops": [
+      0,
+      3
+     ],
+     "beh": [
+      1,
+      4,
+      9,
+      16,
+      25,
+      36
+     ],
+     "owner": "draco",
+     "kind": "macro",
+     "admitted": true,
+     "verified_by": "vultr-b",
+     "verified_remote": true
+    },
+    "prev": "e8a4d5a6e02e2cf24d94e71bac9cf6517f6c9cae1fd26a57e66a744c818bce24",
+    "created_at": 1795787809.9964252,
+    "hash": "07e15624e49611960d55a5b33274adcbf4b6491e1efca42f49416161923ce97c",
+    "sig": "aa936c4041530211a4ad2604938b1ba8a5dac7ab255c7d11b4506c11eda1fc159df00e95fc9f32078ee8aecc31237408d5d911fc67fe352edda989d0ce01140d"
+   },
+   {
+    "seq": 5,
+    "tenant": "cain42-e421d",
+    "agent": "eris",
+    "kind": "macro_claim",
+    "key": "m4",
+    "value": {
+     "key": "m4",
+     "ops": [
+      0,
+      4
+     ],
+     "beh": [
+      2,
+      9,
+      28,
+      65,
+      126,
+      217
+     ],
+     "owner": "eris",
+     "kind": "macro",
+     "admitted": true,
+     "verified_by": "local",
+     "verified_remote": false
+    },
+    "prev": "07e15624e49611960d55a5b33274adcbf4b6491e1efca42f49416161923ce97c",
+    "created_at": 1795787809.9965258,
+    "hash": "99a36ac69c3f2e48c86826b69d53ef47e726e5914ed8404abb6ba5e637c611cc",
+    "sig": "2d09e04a1ab5180ca5b4f9ebcdada093628391c7959c32dd895a3b490fdde5b7e693eb54236514912be51fba8585407ce0b017339d6beec9f5b4bb3fb841dd07"
+   },
+   {
+    "seq": 6,
+    "tenant": "cain42-e421d",
+    "agent": "faun",
+    "kind": "macro_claim",
+    "key": "m5",
+    "value": {
+     "key": "m5",
+     "ops": [
+      0,
+      5
+     ],
+     "beh": [
+      1008,
+      1007,
+      1006,
+      1005,
+      1004,
+      1003
+     ],
+     "owner": "faun",
+     "kind": "macro",
+     "admitted": true,
+     "verified_by": "local",
+     "verified_remote": false
+    },
+    "prev": "99a36ac69c3f2e48c86826b69d53ef47e726e5914ed8404abb6ba5e637c611cc",
+    "created_at": 1795787809.9966223,
+    "hash": "1fe1fad89ed61fe6eae0b6f8ee2c6018dec37714d1136179384600bc70684553",
+    "sig": "26ce7eba5955f6078c306c806a11543c4dd0e727e481717e7a81a6f1955c2013c69effb96c3852b746a2d672631291b0a1db9608f47c8bd18e69c7e741732007"
+   },
+   {
+    "seq": 7,
+    "tenant": "cain42-e421d",
+    "agent": "atlas",
+    "kind": "macro_claim",
+    "key": "m6",
+    "value": {
+     "key": "m6",
+     "ops": [
+      1,
+      0
+     ],
+     "beh": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "owner": "atlas",
+     "kind": "macro",
+     "admitted": true,
+     "verified_by": "vultr-a",
+     "verified_remote": true
+    },
+    "prev": "1fe1fad89ed61fe6eae0b6f8ee2c6018dec37714d1136179384600bc70684553",
+    "created_at": 1795787810.00341,
+    "hash": "eee123b47f549c12b7a8265ce5f8050670f005d61066d97b2750ed64765ad3d0",
+    "sig": "d917c48ad3a808cd55bbd1dcd8d07bd5d533b440edd27707493702ec0cbc3bc0bd34c4580c67538bf883b4a301236de8d18af45f1a9cce5bfe1c1be08446d30e"
+   },
+   {
+    "seq": 8,
+    "tenant": "cain42-e421d",
+    "agent": "borealis",
+    "kind": "macro_claim",
+    "key": "m7",
+    "value": {
+     "key": "m7",
+     "ops": [
+      1,
+      1
+     ],
+     "beh": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+     ],
+     "owner": "borealis",
+     "kind": "macro",
+     "admitted": true,
+     "verified_by": "vultr-a",
+     "verified_remote": true
+    },
+    "prev": "eee123b47f549c12b7a8265ce5f8050670f005d61066d97b2750ed64765ad3d0",
+    "created_at": 1795787810.0036335,
+    "hash": "bcfcebfac66d881e05d083b9161a429782f1c967acc3b59b6e1ba2bda1f5bfd5",
+    "sig": "0a7dbd359107241a9b28e7664d032f5959eeef0f56e03f9bdb44be83468be95c14f9ce751a81ec7ed8cfbaffd3b826b475d78ae53718b4412d955147e135f002"
+   },
+   {
+    "seq": 9,
+    "tenant": "cain42-e421d",
+    "agent": "cetus",
+    "kind": "macro_claim",
+    "key": "m8",
+    "value": {
+     "key": "m8",
+     "ops": [
+      1,
+      2
+     ],
+     "beh": [
+      14,
+      16,
+      18,
+      20,
+      22,
+      24
+     ],
+     "owner": "cetus",
+     "kind": "macro",
+     "admitted": true,
+     "verified_by": "vultr-b",
+     "verified_remote": true
+    },
+    "prev": "bcfcebfac66d881e05d083b9161a429782f1c967acc3b59b6e1ba2bda1f5bfd5",
+    "created_at": 1795787810.0069747,
+    "hash": "5ae822e8988fa2573aa952cc0f02bb1082a082f3712c589887e21fa1bef839d3",
+    "sig": "9ad19b4684c7f6b4282ca644be57173e0d833db5df4570b650bc1eeca3477206c153142c88f137f8e9b9af76b77688470e707c72f9a793b5976188092bd20507"
+   },
+   {
+    "seq": 10,
+    "tenant": "cain42-e421d",
+    "agent": "draco",
+    "kind": "macro_claim",
+    "key": "m9",
+    "value": {
+     "key": "m9",
+     "ops": [
+      1,
+      3
+     ],
+     "beh": [
+      49,
+      64,
+      81,
+      100,
+      121,
+      144
+     ],
+     "owner": "draco",
+     "kind": "macro",
+     "admitted": true,
+     "verified_by": "vultr-b",
+     "verified_remote": true
+    },
+    "prev": "5ae822e8988fa2573aa952cc0f02bb1082a082f3712c589887e21fa1bef839d3",
+    "created_at": 1795787810.0072086,
+    "hash": "cfc19ead38796ffa8a0d64677d7a78834f3a7c0a14ed45a757f57c5f1fc4ae31",
+    "sig": "0201ab865199d9e95590abca8e02e830e55ef65b900cc5323a858a32a471e745855e555b7017e5ca2f9b88a60ac94b5c51260c2162ab4266fb97013e2ef46e0d"
+   },
+   {
+    "seq": 11,
+    "tenant": "cain42-e421d",
+    "agent": "eris",
+    "kind": "macro_claim",
+    "key": "m10",
+    "value": {
+     "key": "m10",
+     "ops": [
+      1,
+      4
+     ],
+     "beh": [
+      344,
+      513,
+      730,
+      1001,
+      323,
+      720
+     ],
+     "owner": "eris",
+     "kind": "macro",
+     "admitted": true,
+     "verified_by": "local",
+     "verified_remote": false
+    },
+    "prev": "cfc19ead38796ffa8a0d64677d7a78834f3a7c0a14ed45a757f57c5f1fc4ae31",
+    "created_at": 1795787810.007363,
+    "hash": "2f50d01b136af8b1d984338f7fdf159ab16eadc67547389bf805c9d41be81de8",
+    "sig": "dec9ae85d8ad7f9558fe5251e30d89665bc3329bb3cb327860a6145b154d35e434d93c18173c3bd0f6f6e3d85dea41d128843204aba87f495e7b908feb9c7003"
+   },
+   {
+    "seq": 12,
+    "tenant": "cain42-e421d",
+    "agent": "faun",
+    "kind": "macro_claim",
+    "key": "m11",
+    "value": {
+     "key": "m11",
+     "ops": [
+      1,
+      5
+     ],
+     "beh": [
+      1002,
+      1001,
+      1000,
+      999,
+      998,
+      997
+     ],
+     "owner": "faun",
+     "kind": "macro",
+     "admitted": true,
+     "verified_by": "local",
+     "verified_remote": false
+    },
+    "prev": "2f50d01b136af8b1d984338f7fdf159ab16eadc67547389bf805c9d41be81de8",
+    "created_at": 1795787810.0074887,
+    "hash": "630505085fb071e2839efa2e26f9e9bc35e31364dd91f7983931c9e2b5f9fb80",
+    "sig": "53d5fbbf1e8197b05c77bc2359b0cc72d420ccaafb0dc75a6c7fcd20e3258357ddaa2ce1f60f89f8048c5d102af3eaa8c2efbf5d404abf9a9a30d06fb166d80a"
+   },
+   {
+    "seq": 13,
+    "tenant": "cain42-e421d",
+    "agent": "atlas",
+    "kind": "macro_claim",
+    "key": "m12",
+    "value": {
+     "key": "m12",
+     "ops": [
+      2,
+      0
+     ],
+     "beh": [
+      1,
+      3,
+      5,
+      7,
+      9,
+      11
+     ],
+     "owner": "atlas",
+     "kind": "macro",
+     "admitted": true,
+     "verified_by": "vultr-a",
+     "verified_remote": true
+    },
+    "prev": "630505085fb071e2839efa2e26f9e9bc35e31364dd91f7983931c9e2b5f9fb80",
+    "created_at": 1795787810.0076206,
+    "hash": "43f97bc2e2ca1961ce00ad6ffdb831f4acbca7e74421122bd4edf1f003047e50",
+    "sig": "a7340d815c16b61e7b014a3fe75f7270c7d6666be4bc2cdf5cdf01b36494d6106925aa65dde962fd33a24c0d8492c84e80318d54b51d3283544903924d583303"
+   },
+   {
+    "seq": 14,
+    "tenant": "cain42-e421d",
+    "agent": "borealis",
+    "kind": "macro_claim",
+    "key": "m13",
+    "value": {
+     "key": "m13",
+     "ops": [
+      2,
+      1
+     ],
+     "beh": [
+      7,
+      9,
+      11,
+      13,
+      15,
+      17
+     ],
+     "owner": "borealis",
+     "kind": "macro",
+     "admitted": true,
+     "verified_by": "vultr-a",
+     "verified_remote": true
+    },
+    "prev": "43f97bc2e2ca1961ce00ad6ffdb831f4acbca7e74421122bd4edf1f003047e50",
+    "created_at": 1795787810.021882,
+    "hash": "e0a92f1c1c0f994a6876e736c87ba48eee4e5ee6d1370d32c25ecf877b752336",
+    "sig": "b5b1802dac3d250774a3eb544e928ecf84f50bdb96538e044b61b085fbbe5b5d21c7af17ba149d16a4520ccb00191ff4b48debb5fcd3b00b5cc49303e1734e0e"
+   },
+   {
+    "seq": 15,
+    "tenant": "cain42-e421d",
+    "agent": "cetus",
+    "kind": "macro_claim",
+    "key": "m14",
+    "value": {
+     "key": "m14",
+     "ops": [
+      2,
+      2
+     ],
+     "beh": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20
+     ],
+     "owner": "cetus",
+     "kind": "macro",
+     "admitted": true,
+     "verified_by": "vultr-b",
+     "verified_remote": true
+    },
+    "prev": "e0a92f1c1c0f994a6876e736c87ba48eee4e5ee6d1370d32c25ecf877b752336",
+    "created_at": 1795787810.022171,
+    "hash": "ba0155d35c5f9bc7be07e411c06bbc71e6b82ebfd4191a7a7b810fa22699dda3",
+    "sig": "a0aa79f27b43591cba0ad0f32e8dc5d01a30b000519af47fc21a0dbad9d879014c7df0f6ae203c73dc1d366835468b784bbef8231e2490f9601ad429ce65b505"
+   },
+   {
+    "seq": 16,
+    "tenant": "cain42-e421d",
+    "agent": "draco",
+    "kind": "macro_claim",
+    "key": "m15",
+    "value": {
+     "key": "m15",
+     "ops": [
+      2,
+      3
+     ],
+     "beh": [
+      0,
+      4,
+      16,
+      36,
+      64,
+      100
+     ],
+     "owner": "draco",
+     "kind": "macro",
+     "admitted": true,
+     "verified_by": "vultr-b",
+     "verified_remote": true
+    },
+    "prev": "ba0155d35c5f9bc7be07e411c06bbc71e6b82ebfd4191a7a7b810fa22699dda3",
+    "created_at": 1795787810.022329,
+    "hash": "4366241b6c93389f5e4340169521a8c6550882c6a675b3824fe2d3ab3024056f",
+    "sig": "d39f428346d0dee98f840f1f0d2e73a750d0cc510a377466a4cb8246d9bcf78151b7f6226a39374e649c36a1beac4d55a4dca423b4f81dc9db41515736741f0d"
+   },
+   {
+    "seq": 17,
+    "tenant": "cain42-e421d",
+    "agent": "eris",
+    "kind": "macro_claim",
+    "key": "m16",
+    "value": {
+     "key": "m16",
+     "ops": [
+      2,
+      4
+     ],
+     "beh": [
+      1,
+      9,
+      65,
+      217,
+      513,
+      1001
+     ],
+     "owner": "eris",
+     "kind": "macro",
+     "admitted": true,
+     "verified_by": "local",
+     "verified_remote": false
+    },
+    "prev": "4366241b6c93389f5e4340169521a8c6550882c6a675b3824fe2d3ab3024056f",
+    "created_at": 1795787810.0224595,
+    "hash": "46369d20531a2d09c4f819593877a7731363dae575becbf84502a7ce6459059c",
+    "sig": "f1d4731828fe02076162fb3f4408c3bd1f2abc97a65aeff66e529ec781a541238a7a2354d942f94984fd2d1de25f036e90307dc467d6202eca28401f92033f00"
+   },
+   {
+    "seq": 18,
+    "tenant": "cain42-e421d",
+    "agent": "faun",
+    "kind": "macro_claim",
+    "key": "m17",
+    "value": {
+     "key": "m17",
+     "ops": [
+      2,
+      5
+     ],
+     "beh": [
+      0,
+      1007,
+      1005,
+      1003,
+      1001,
+      999
+     ],
+     "owner": "faun",
+     "kind": "macro",
+     "admitted": true,
+     "verified_by": "local",
+     "verified_remote": false
+    },
+    "prev": "46369d20531a2d09c4f819593877a7731363dae575becbf84502a7ce6459059c",
+    "created_at": 1795787810.0225852,
+    "hash": "4aa7e1f8431993edeaa9311775ebdc82f34225e363c83ff666b854c287e9cc1e",
+    "sig": "b94c1c2983ff78b3fbb1a319cec66ea50cda928218d6c4ea306a4ce5a775a0c27d30f5ff9763e299d69d108f2c4ee9d94cd7a3d395c1c8f1fa351882b493ca0f"
+   },
+   {
+    "seq": 19,
+    "tenant": "cain42-e421d",
+    "agent": "atlas",
+    "kind": "macro_claim",
+    "key": "m18",
+    "value": {
+     "key": "m18",
+     "ops": [
+      3,
+      0
+     ],
+     "beh": [
+      1,
+      2,
+      5,
+      10,
+      17,
+      26
+     ],
+     "owner": "atlas",
+     "kind": "macro",
+     "admitted": true,
+     "verified_by": "vultr-a",
+     "verified_remote": true
+    },
+    "prev": "4aa7e1f8431993edeaa9311775ebdc82f34225e363c83ff666b854c287e9cc1e",
+    "created_at": 1795787810.0227401,
+    "hash": "5ee4634e302f4d869c131d76991f333b2fef70e1a327286ed67109d69a08214c",
+    "sig": "b4be7bd085b11ce45dce1a56ef3948e94c5d22d51da15dfc4f7fd430c20eadb376283ee1a0a81e4d937839853f5354128d67ac297b242ed2d24bf61361d3280d"
+   },
+   {
+    "seq": 20,
+    "tenant": "cain42-e421d",
+    "agent": "borealis",
+    "kind": "macro_claim",
+    "key": "m19",
+    "value": {
+     "key": "m19",
+     "ops": [
+      3,
+      1
+     ],
+     "beh": [
+      7,
+      8,
+      11,
+      16,
+      23,
+      32
+     ],
+     "owner": "borealis",
+     "kind": "macro",
+     "admitted": true,
+     "verified_by": "vultr-a",
+     "verified_remote": true
+    },
+    "prev": "5ee4634e302f4d869c131d76991f333b2fef70e1a327286ed67109d69a08214c",
+    "created_at": 1795787810.0228717,
+    "hash": "d9e12f8ef89db9989cc14ea5860e2d5ed6d3e0671fe3776f626e583123d88bcf",
+    "sig": "08d9881a0205878807f09b07245fa1598b99ff39cd02c9adc6bee821df1fe64ea37658f7bd560c48cd7aa20fb8168860b733df10ad69b0ec682a0c9adf826a06"
+   },
+   {
+    "seq": 21,
+    "tenant": "cain42-e421d",
+    "agent": "cetus",
+    "kind": "macro_claim",
+    "key": "m20",
+    "value": {
+     "key": "m20",
+     "ops": [
+      3,
+      2
+     ],
+     "beh": [
+      0,
+      2,
+      8,
+      18,
+      32,
+      50
+     ],
+     "owner": "cetus",
+     "kind": "macro",
+     "admitted": true,
+     "verified_by": "vultr-b",
+     "verified_remote": true
+    },
+    "prev": "d9e12f8ef89db9989cc14ea5860e2d5ed6d3e0671fe3776f626e583123d88bcf",
+    "created_at": 1795787810.0229952,
+    "hash": "ec4dc35cc21d7ace14cda29b934934fdae1caa39755516811e27414a7fb8639f",
+    "sig": "7362ccbaf80ee92b2a9c37ecb03ce5a1b5a4c89fb39b61d75f7cc3d6e76f566655fdf7fdfc34ec99cc9206bb49ba4a187365b7a48bc378a883b49412ad197208"
+   },
+   {
+    "seq": 22,
+    "tenant": "cain42-e421d",
+    "agent": "draco",
+    "kind": "macro_claim",
+    "key": "m21",
+    "value": {
+     "key": "m21",
+     "ops": [
+      3,
+      3
+     ],
+     "beh": [
+      0,
+      1,
+      16,
+      81,
+      256,
+      625
+     ],
+     "owner": "draco",
+     "kind": "macro",
+     "admitted": true,
+     "verified_by": "vultr-b",
+     "verified_remote": true
+    },
+    "prev": "ec4dc35cc21d7ace14cda29b934934fdae1caa39755516811e27414a7fb8639f",
+    "created_at": 1795787810.023099,
+    "hash": "d18858dccc5945a68a2d84cc18d0c373df7da9442a012c511847efc032543144",
+    "sig": "27a4e80abdd5f74863a299736f95c03831ef8c2751ba530b906b83d81d3d239229ff3592936d7301df9dec9a57e17bfd544f07eb0e4cf48f880b880163677d06"
+   },
+   {
+    "seq": 23,
+    "tenant": "cain42-e421d",
+    "agent": "eris",
+    "kind": "macro_claim",
+    "key": "m22",
+    "value": {
+     "key": "m22",
+     "ops": [
+      3,
+      4
+     ],
+     "beh": [
+      1,
+      2,
+      65,
+      730,
+      61,
+      491
+     ],
+     "owner": "eris",
+     "kind": "macro",
+     "admitted": true,
+     "verified_by": "local",
+     "verified_remote": false
+    },
+    "prev": "d18858dccc5945a68a2d84cc18d0c373df7da9442a012c511847efc032543144",
+    "created_at": 1795787810.0232108,
+    "hash": "f6321a06f0b42943792caf62320b57f91fdcaa40dc1f592c47f88995a52475b9",
+    "sig": "9f35b8c0dd1f5fccc545d1c7a8a14b67e505539240e96575fe8700f70d9f3aa5f63ca962e5d277ee75e8d5d3dca416e2b096e9a3a06ae790d2cce0b91ee43a00"
+   },
+   {
+    "seq": 24,
+    "tenant": "cain42-e421d",
+    "agent": "faun",
+    "kind": "macro_claim",
+    "key": "m23",
+    "value": {
+     "key": "m23",
+     "ops": [
+      3,
+      5
+     ],
+     "beh": [
+      0,
+      1008,
+      1005,
+      1000,
+      993,
+      984
+     ],
+     "owner": "faun",
+     "kind": "macro",
+     "admitted": true,
+     "verified_by": "local",
+     "verified_remote": false
+    },
+    "prev": "f6321a06f0b42943792caf62320b57f91fdcaa40dc1f592c47f88995a52475b9",
+    "created_at": 1795787810.0235522,
+    "hash": "b67688012b74dba598630133d6362fb97ee5b6cf64a88b69cc6a817b3ba379a8",
+    "sig": "e97b2218afe8d8c18da6e7f40f543505866ab7ea697bff88b78ea656805092ebc7fc2280492a7a448305625b901d06d77d43524a3d3634890e3bccb8f7bb900c"
+   },
+   {
+    "seq": 25,
+    "tenant": "cain42-e421d",
+    "agent": "atlas",
+    "kind": "macro_claim",
+    "key": "m24",
+    "value": {
+     "key": "m24",
+     "ops": [
+      4,
+      0
+     ],
+     "beh": [
+      2,
+      3,
+      10,
+      29,
+      66,
+      127
+     ],
+     "owner": "atlas",
+     "kind": "macro",
+     "admitted": true,
+     "verified_by": "vultr-a",
+     "verified_remote": true
+    },
+    "prev": "b67688012b74dba598630133d6362fb97ee5b6cf64a88b69cc6a817b3ba379a8",
+    "created_at": 1795787810.0237489,
+    "hash": "f5480c938093a671081b2daa3081108017fc44d8c54af980ac45520745e2cd61",
+    "sig": "4389bb4418e4276e2916e3c7b36cd5e6d91e5d09000b4c5cbd977aad1e0053de31b2c23cc7d9cf8849de64ab555a985304e80b289dd297715cc7da1c9dcd690b"
+   },
+   {
+    "seq": 26,
+    "tenant": "cain42-e421d",
+    "agent": "borealis",
+    "kind": "macro_claim",
+    "key": "m25",
+    "value": {
+     "key": "m25",
+     "ops": [
+      4,
+      1
+     ],
+     "beh": [
+      8,
+      9,
+      16,
+      35,
+      72,
+      133
+     ],
+     "owner": "borealis",
+     "kind": "macro",
+     "admitted": true,
+     "verified_by": "vultr-a",
+     "verified_remote": true
+    },
+    "prev": "f5480c938093a671081b2daa3081108017fc44d8c54af980ac45520745e2cd61",
+    "created_at": 1795787810.023879,
+    "hash": "6f36216ce48a7187f8f43eaf15c8ba7340aec710c41d7c96c302443ef4156b1a",
+    "sig": "9ba61286af39f7ed1096a3e4ad2bef01754d6176011da8c62cc6b9fa6fd3692e601b3de5b48d9e54cc6743385bda4e08ecaef505bc001e62ab1723571b33d101"
+   },
+   {
+    "seq": 27,
+    "tenant": "cain42-e421d",
+    "agent": "cetus",
+    "kind": "macro_claim",
+    "key": "m26",
+    "value": {
+     "key": "m26",
+     "ops": [
+      4,
+      2
+     ],
+     "beh": [
+      2,
+      4,
+      18,
+      56,
+      130,
+      252
+     ],
+     "owner": "cetus",
+     "kind": "macro",
+     "admitted": true,
+     "verified_by": "vultr-b",
+     "verified_remote": true
+    },
+    "prev": "6f36216ce48a7187f8f43eaf15c8ba7340aec710c41d7c96c302443ef4156b1a",
+    "created_at": 1795787810.023997,
+    "hash": "4651666a854fae6595ada73872eb4ca2e8a2e6018cdfae57f7e05684a8de05d9",
+    "sig": "ea59ce7a43ebfd8c09a5cb48db4343a7142b857d65b7f926eee191050e397d2ad368173e46af59cf2fd55768541a2f3c7c76a571c32af55be8d4b562bed9f806"
+   },
+   {
+    "seq": 28,
+    "tenant": "cain42-e421d",
+    "agent": "draco",
+    "kind": "macro_claim",
+    "key": "m27",
+    "value": {
+     "key": "m27",
+     "ops": [
+      4,
+      3
+     ],
+     "beh": [
+      1,
+      4,
+      81,
+      784,
+      189,
+      741
+     ],
+     "owner": "draco",
+     "kind": "macro",
+     "admitted": true,
+     "verified_by": "vultr-b",
+     "verified_remote": true
+    },
+    "prev": "4651666a854fae6595ada73872eb4ca2e8a2e6018cdfae57f7e05684a8de05d9",
+    "created_at": 1795787810.0241146,
+    "hash": "d14fb07197c1173ce9b2b610a3877aa1ac7328d97b7f2aa00135aceb1c767678",
+    "sig": "05691d58949fbe5e68de08a48c64e18581c435c3980b16a39470cbe6d7889ad0f76c21f2d47e2944954026c8c0408594593087eb87dc4bd22c247923f2570506"
+   },
+   {
+    "seq": 29,
+    "tenant": "cain42-e421d",
+    "agent": "eris",
+    "kind": "macro_claim",
+    "key": "m28",
+    "value": {
+     "key": "m28",
+     "ops": [
+      4,
+      4
+     ],
+     "beh": [
+      2,
+      9,
+      730,
+      764,
+      178,
+      539
+     ],
+     "owner": "eris",
+     "kind": "macro",
+     "admitted": true,
+     "verified_by": "local",
+     "verified_remote": false
+    },
+    "prev": "d14fb07197c1173ce9b2b610a3877aa1ac7328d97b7f2aa00135aceb1c767678",
+    "created_at": 1795787810.0242324,
+    "hash": "f27a5a9cafef6325178a36b05980c73b860462c23ce3b1f75966cb9b4034412f",
+    "sig": "47c0599d840a9bb98e01a8ba0cbe5bcb4f704e6377f356b368e1b2bb7b5a4feb5c9202e34fc383e846cb24ab5bedc000425044137fda3cf2e6c348b10b48c20c"
+   },
+   {
+    "seq": 30,
+    "tenant": "cain42-e421d",
+    "agent": "faun",
+    "kind": "macro_claim",
+    "key": "m29",
+    "value": {
+     "key": "m29",
+     "ops": [
+      4,
+      5
+     ],
+     "beh": [
+      1008,
+      1007,
+      1000,
+      981,
+      944,
+      883
+     ],
+     "owner": "faun",
+     "kind": "macro",
+     "admitted": true,
+     "verified_by": "local",
+     "verified_remote": false
+    },
+    "prev": "f27a5a9cafef6325178a36b05980c73b860462c23ce3b1f75966cb9b4034412f",
+    "created_at": 1795787810.024363,
+    "hash": "8eb8f0da1215ff7e5507b8a7910cae4dafd768276a9a10bcbd054a49bd2f145c",
+    "sig": "1b26d0718a76d9cb67c7d5b121990b41f7b9bb4b76ad923a8cbc1a7883c62f291e46a92a684bb62a174cadff1acada5eb5ce66606c066e87dd15b932c7af9e08"
+   },
+   {
+    "seq": 31,
+    "tenant": "cain42-e421d",
+    "agent": "atlas",
+    "kind": "macro_claim",
+    "key": "m30",
+    "value": {
+     "key": "m30",
+     "ops": [
+      5,
+      0
+     ],
+     "beh": [
+      1,
+      0,
+      1008,
+      1007,
+      1006,
+      1005
+     ],
+     "owner": "atlas",
+     "kind": "macro",
+     "admitted": true,
+     "verified_by": "vultr-a",
+     "verified_remote": true
+    },
+    "prev": "8eb8f0da1215ff7e5507b8a7910cae4dafd768276a9a10bcbd054a49bd2f145c",
+    "created_at": 1795787810.024484,
+    "hash": "065e03042375eece240e2929d46ec7edb796e3bd407650343c175cfe6f861dc8",
+    "sig": "337e9a18e15d7adb060257efaad71fe2f7ed1ed3a9ee14c2f643582b36ca95a90d3a019b6c5ffaf97666f3886479a9e807977da7c64025d072c150b550135606"
+   },
+   {
+    "seq": 32,
+    "tenant": "cain42-e421d",
+    "agent": "borealis",
+    "kind": "macro_claim",
+    "key": "m31",
+    "value": {
+     "key": "m31",
+     "ops": [
+      5,
+      1
+     ],
+     "beh": [
+      7,
+      6,
+      5,
+      4,
+      3,
+      2
+     ],
+     "owner": "borealis",
+     "kind": "macro",
+     "admitted": true,
+     "verified_by": "vultr-a",
+     "verified_remote": true
+    },
+    "prev": "065e03042375eece240e2929d46ec7edb796e3bd407650343c175cfe6f861dc8",
+    "created_at": 1795787810.0246046,
+    "hash": "ba499287b4f2ffa4bb022ace36c2da2236acf50b7c6122188cea22d50f57667f",
+    "sig": "14ff73b059d0df32210bb1bd10c687e884ea094913a15396c76ac0ed8463d7d93446507daead5cee13dab8294defeebaf8dc7c2bb142cd51ebf09f3a5edacf0c"
+   },
+   {
+    "seq": 33,
+    "tenant": "cain42-e421d",
+    "agent": "cetus",
+    "kind": "macro_claim",
+    "key": "m32",
+    "value": {
+     "key": "m32",
+     "ops": [
+      5,
+      2
+     ],
+     "beh": [
+      0,
+      1007,
+      1005,
+      1003,
+      1001,
+      999
+     ],
+     "owner": "cetus",
+     "kind": "macro",
+     "admitted": true,
+     "verified_by": "vultr-b",
+     "verified_remote": true
+    },
+    "prev": "ba499287b4f2ffa4bb022ace36c2da2236acf50b7c6122188cea22d50f57667f",
+    "created_at": 1795787810.03253,
+    "hash": "72bb93f6e2bf1a504cc275214d026d63025748a3590c650d6880cfce048d19a9",
+    "sig": "28450b0aa901fcb8d6c23cd9f6d30ac67e20288babb10a332af7584c7e78ee0104cae4206c3c0359e709a5b7a0301f6adf034b9baa6c10ff75f306ee5f3f1606"
+   },
+   {
+    "seq": 34,
+    "tenant": "cain42-e421d",
+    "agent": "draco",
+    "kind": "macro_claim",
+    "key": "m33",
+    "value": {
+     "key": "m33",
+     "ops": [
+      5,
+      3
+     ],
+     "beh": [
+      0,
+      1,
+      4,
+      9,
+      16,
+      25
+     ],
+     "owner": "draco",
+     "kind": "macro",
+     "admitted": true,
+     "verified_by": "vultr-b",
+     "verified_remote": true
+    },
+    "prev": "72bb93f6e2bf1a504cc275214d026d63025748a3590c650d6880cfce048d19a9",
+    "created_at": 1795787810.0327878,
+    "hash": "cf1ad9a3d65a6a4d1ad26623d6102007ff85ad66a77d19695d26f0cb1e883a96",
+    "sig": "1471ec36216c944cb0cce3e3ff87886e62711bb0fb2088a6b4eb1c5ec3ffef804d21b57beb3c8c496037a2d772e11ab411c0c837f5dc7f3f54c6cfefeeff950d"
+   },
+   {
+    "seq": 35,
+    "tenant": "cain42-e421d",
+    "agent": "eris",
+    "kind": "macro_claim",
+    "key": "m34",
+    "value": {
+     "key": "m34",
+     "ops": [
+      5,
+      4
+     ],
+     "beh": [
+      1,
+      0,
+      1002,
+      983,
+      946,
+      885
+     ],
+     "owner": "eris",
+     "kind": "macro",
+     "admitted": true,
+     "verified_by": "local",
+     "verified_remote": false
+    },
+    "prev": "cf1ad9a3d65a6a4d1ad26623d6102007ff85ad66a77d19695d26f0cb1e883a96",
+    "created_at": 1795787810.032928,
+    "hash": "d88aa0b3a92d422a3be7d72524af873371d69eba40ca5076115943e9d9b46d5d",
+    "sig": "1b07a493b83e3346898495b9e0cc2682f3b0e4e4b1a873ee3eb5fc78f6b91e55b2af7a423b0dfe4722c3fb09183908c3b266c2728fedd777746601bb4ba5a40c"
+   },
+   {
+    "seq": 36,
+    "tenant": "cain42-e421d",
+    "agent": "faun",
+    "kind": "macro_claim",
+    "key": "m35",
+    "value": {
+     "key": "m35",
+     "ops": [
+      5,
+      5
+     ],
+     "beh": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "owner": "faun",
+     "kind": "macro",
+     "admitted": true,
+     "verified_by": "local",
+     "verified_remote": false
+    },
+    "prev": "d88aa0b3a92d422a3be7d72524af873371d69eba40ca5076115943e9d9b46d5d",
+    "created_at": 1795787810.0330575,
+    "hash": "6cf967f9a6bd66e31c82bc43896a8de49066c10e9e8e36dbb2f8bfc763e5c7af",
+    "sig": "beeddfe98ca4585e3666c4c7007e8a77a24c6ea32a8b38b45ec408a3e4aceb8981e95a1f19fefd93762a975dad609ce9396abcc6e6d98f9934ce375294030603"
+   },
+   {
+    "seq": 37,
+    "tenant": "cain42-e421d",
+    "agent": "eris",
+    "kind": "compound_claim",
+    "key": "c0",
+    "value": {
+     "key": "c0",
+     "ops": [
+      2,
+      4,
+      4,
+      2
+     ],
+     "beh": [
+      4,
+      451,
+      356,
+      342,
+      978,
+      996
+     ],
+     "owner": "eris",
+     "kind": "compound",
+     "admitted": true,
+     "verified_by": "local",
+     "verified_remote": false
+    },
+    "prev": "6cf967f9a6bd66e31c82bc43896a8de49066c10e9e8e36dbb2f8bfc763e5c7af",
+    "created_at": 1795787814.3641703,
+    "hash": "ca7e4d2f69b5ac56ca431099356afe8c28913fb174098a2d4baeb9db13939b5c",
+    "sig": "c8f2121b0b9a2df2bb31972743791892c7e7c95be826125a328858a4ec9b4a92c032f8eecd0682cff65487dd8645cb66b18079ed143844f78261dd9e8ce33b04"
+   },
+   {
+    "seq": 38,
+    "tenant": "cain42-e421d",
+    "agent": "faun",
+    "kind": "compound_claim",
+    "key": "c1",
+    "value": {
+     "key": "c1",
+     "ops": [
+      4,
+      5,
+      5,
+      1
+     ],
+     "beh": [
+      8,
+      9,
+      16,
+      35,
+      72,
+      133
+     ],
+     "owner": "faun",
+     "kind": "compound",
+     "admitted": true,
+     "verified_by": "local",
+     "verified_remote": false
+    },
+    "prev": "ca7e4d2f69b5ac56ca431099356afe8c28913fb174098a2d4baeb9db13939b5c",
+    "created_at": 1795787814.3644419,
+    "hash": "2d671c50b824375c77de7bcfe00df67394a0ef9aebb5cee58b0106b931690f2b",
+    "sig": "e395378f3f6f199c23681a77a2e975f36b3294183dfba6285918973671f26a7359c681c89163f6d61e44c17c085a6f7622dc1aa5b696a7320ae2a08b23cf5004"
+   },
+   {
+    "seq": 39,
+    "tenant": "cain42-e421d",
+    "agent": "draco",
+    "kind": "compound_claim",
+    "key": "c2",
+    "value": {
+     "key": "c2",
+     "ops": [
+      2,
+      3,
+      4,
+      1
+     ],
+     "beh": [
+      8,
+      72,
+      68,
+      250,
+      821,
+      89
+     ],
+     "owner": "draco",
+     "kind": "compound",
+     "admitted": true,
+     "verified_by": "vultr-b",
+     "verified_remote": true
+    },
+    "prev": "2d671c50b824375c77de7bcfe00df67394a0ef9aebb5cee58b0106b931690f2b",
+    "created_at": 1795787814.3645678,
+    "hash": "645f95ae85a0884ab9414238a20c538405d83b99bfee89ef50bf103c9affd8bd",
+    "sig": "6803f2a6f2c398d0074f2849b5563b0ffb07821074bddd46fa073a8af9aef783ab4472b68c327cee7d90eacbde185a8f006c81519c72e67f0a3b36e1f2c1580e"
+   },
+   {
+    "seq": 40,
+    "tenant": "cain42-e421d",
+    "agent": "draco",
+    "kind": "compound_claim",
+    "key": "c3",
+    "value": {
+     "key": "c3",
+     "ops": [
+      2,
+      3,
+      5,
+      1
+     ],
+     "beh": [
+      7,
+      3,
+      1000,
+      980,
+      952,
+      916
+     ],
+     "owner": "draco",
+     "kind": "compound",
+     "admitted": true,
+     "verified_by": "vultr-b",
+     "verified_remote": true
+    },
+    "prev": "645f95ae85a0884ab9414238a20c538405d83b99bfee89ef50bf103c9affd8bd",
+    "created_at": 1795787814.3646755,
+    "hash": "5b2adc126320c49d378f0d6bc038e32b3807f5834b06dae2801d40da0f33b5b7",
+    "sig": "aa4fc7505f61bd75a97da05847bb79dfd5aae8dea01d41d5b3fc39bec94eaaf342177f84fbbcba5c911eb27a993093f08f91386b58decb7767d4b8c690ec9600"
+   },
+   {
+    "seq": 41,
+    "tenant": "cain42-e421d",
+    "agent": "eris",
+    "kind": "compound_claim",
+    "key": "c4",
+    "value": {
+     "key": "c4",
+     "ops": [
+      4,
+      4,
+      0,
+      3
+     ],
+     "beh": [
+      9,
+      100,
+      600,
+      5,
+      762,
+      1008
+     ],
+     "owner": "eris",
+     "kind": "compound",
+     "admitted": true,
+     "verified_by": "local",
+     "verified_remote": false
+    },
+    "prev": "5b2adc126320c49d378f0d6bc038e32b3807f5834b06dae2801d40da0f33b5b7",
+    "created_at": 1795787814.3648374,
+    "hash": "d419585d8c2ba307408fec2be29071a65edf1af4daf73c1226bd5454c6c8ccd6",
+    "sig": "35a9b1a5e3756db6de9529b3502f18b756fd0446de9cdefdba3bc70606ed4873316ba13054337d9f6debefb454847c473771c42e713c6b30649ef480558b0007"
+   },
+   {
+    "seq": 42,
+    "tenant": "cain42-e421d",
+    "agent": "atlas",
+    "kind": "compound_claim",
+    "key": "c5",
+    "value": {
+     "key": "c5",
+     "ops": [
+      1,
+      0,
+      4,
+      5
+     ],
+     "beh": [
+      496,
+      279,
+      8,
+      686,
+      289,
+      829
+     ],
+     "owner": "atlas",
+     "kind": "compound",
+     "admitted": true,
+     "verified_by": "vultr-a",
+     "verified_remote": true
+    },
+    "prev": "d419585d8c2ba307408fec2be29071a65edf1af4daf73c1226bd5454c6c8ccd6",
+    "created_at": 1795787814.364945,
+    "hash": "e358bb1873a43c2055cc41d0afc56c85a69bab09571dc5666bbf22b0bd9e0c07",
+    "sig": "1134941d56b875a4fb332e4d52f99d5313aea7b98b11a7e44945ef7b271445affe85a5a019c84a123c81301641a6a813553518b90febb553efc17ff527311200"
+   },
+   {
+    "seq": 43,
+    "tenant": "cain42-e421d",
+    "agent": "borealis",
+    "kind": "compound_claim",
+    "key": "c6",
+    "value": {
+     "key": "c6",
+     "ops": [
+      1,
+      1,
+      2,
+      2
+     ],
+     "beh": [
+      56,
+      60,
+      64,
+      68,
+      72,
+      76
+     ],
+     "owner": "borealis",
+     "kind": "compound",
+     "admitted": true,
+     "verified_by": "vultr-a",
+     "verified_remote": true
+    },
+    "prev": "e358bb1873a43c2055cc41d0afc56c85a69bab09571dc5666bbf22b0bd9e0c07",
+    "created_at": 1795787814.3650284,
+    "hash": "19b0a5f4a6f214aef029f02aef2565043911c4d0904dec1743ed339648086bde",
+    "sig": "490d9161ad7822c96c3376d6cdb04efc6567f8b89e7ec99b1ab3f09d625847ccfbd24494bbf0a85988d039e61c4d336658e0c984b2a9517c37abd1aee7768f0a"
+   },
+   {
+    "seq": 44,
+    "tenant": "cain42-e421d",
+    "agent": "cetus",
+    "kind": "compound_claim",
+    "key": "c7",
+    "value": {
+     "key": "c7",
+     "ops": [
+      4,
+      2,
+      1,
+      0
+     ],
+     "beh": [
+      10,
+      12,
+      26,
+      64,
+      138,
+      260
+     ],
+     "owner": "cetus",
+     "kind": "compound",
+     "admitted": true,
+     "verified_by": "vultr-b",
+     "verified_remote": true
+    },
+    "prev": "19b0a5f4a6f214aef029f02aef2565043911c4d0904dec1743ed339648086bde",
+    "created_at": 1795787814.3651102,
+    "hash": "18ab8b6eb5df143d0d01816112c7a84d7a75294ddabd99355699d66ead6cc2c3",
+    "sig": "1d931b1043900b5b7b314193caa1fae622f8ebdd868b2a024c1ce83bfc628cf25632b1be63f7ca197612e066ba78249302814a74a387c38cfe677ae0c95eed03"
+   },
+   {
+    "seq": 45,
+    "tenant": "cain42-e421d",
+    "agent": "cetus",
+    "kind": "compound_claim",
+    "key": "c8",
+    "value": {
+     "key": "c8",
+     "ops": [
+      4,
+      2,
+      4,
+      4
+     ],
+     "beh": [
+      730,
+      178,
+      422,
+      473,
+      514,
+      491
+     ],
+     "owner": "cetus",
+     "kind": "compound",
+     "admitted": true,
+     "verified_by": "vultr-b",
+     "verified_remote": true
+    },
+    "prev": "18ab8b6eb5df143d0d01816112c7a84d7a75294ddabd99355699d66ead6cc2c3",
+    "created_at": 1795787814.365236,
+    "hash": "6de3daa2efb2120f314d393ed5258550c5576bedb353ea5456adb42339ec4b97",
+    "sig": "97f9ed623b77fcff3c8f7a7a3780bd8908f73fdea48f1b886a7c16bd9212670264b576929c7ba2bc2abcbceac5b4f65a2ea19e60c154108bd78f70beb812a508"
+   },
+   {
+    "seq": 46,
+    "tenant": "cain42-e421d",
+    "agent": "cetus",
+    "kind": "compound_claim",
+    "key": "c9",
+    "value": {
+     "key": "c9",
+     "ops": [
+      3,
+      2,
+      5,
+      1
+     ],
+     "beh": [
+      7,
+      5,
+      1008,
+      998,
+      984,
+      966
+     ],
+     "owner": "cetus",
+     "kind": "compound",
+     "admitted": true,
+     "verified_by": "vultr-b",
+     "verified_remote": true
+    },
+    "prev": "6de3daa2efb2120f314d393ed5258550c5576bedb353ea5456adb42339ec4b97",
+    "created_at": 1795787814.365345,
+    "hash": "069192482cf531e24d29697e8ee363725478db3a8bda5c375797e83ede7fa1f4",
+    "sig": "0f48ac7b48152b13a062b64c7e372c72d746bc19b4931476a721ec7a0dbe5d6224e6dddf9ca48ede85b83c832b8ce823fbb356e608500c564c327fd5529e5603"
+   },
+   {
+    "seq": 47,
+    "tenant": "cain42-e421d",
+    "agent": "atlas",
+    "kind": "compound_claim",
+    "key": "c10",
+    "value": {
+     "key": "c10",
+     "ops": [
+      1,
+      0,
+      2,
+      2
+     ],
+     "beh": [
+      32,
+      36,
+      40,
+      44,
+      48,
+      52
+     ],
+     "owner": "atlas",
+     "kind": "compound",
+     "admitted": true,
+     "verified_by": "vultr-a",
+     "verified_remote": true
+    },
+    "prev": "069192482cf531e24d29697e8ee363725478db3a8bda5c375797e83ede7fa1f4",
+    "created_at": 1795787814.3654256,
+    "hash": "11b8e0e60290a47520359106decfb688998583a397250769c49cd9cb63064ba0",
+    "sig": "066316814c12d214585a7677887486faecdcf4e58b08106dc7792109b7e2143a1a09b91fa732f8c51eca6c84144e6c847cf618d263dc2378b754ec446c64a005"
+   },
+   {
+    "seq": 48,
+    "tenant": "cain42-e421d",
+    "agent": "cetus",
+    "kind": "compound_claim",
+    "key": "c11",
+    "value": {
+     "key": "c11",
+     "ops": [
+      4,
+      2,
+      2,
+      5
+     ],
+     "beh": [
+      1005,
+      1001,
+      973,
+      897,
+      749,
+      505
+     ],
+     "owner": "cetus",
+     "kind": "compound",
+     "admitted": true,
+     "verified_by": "vultr-b",
+     "verified_remote": true
+    },
+    "prev": "11b8e0e60290a47520359106decfb688998583a397250769c49cd9cb63064ba0",
+    "created_at": 1795787814.3655047,
+    "hash": "9d5b72cbfed8f946d3749a54dbb7eb4bcd326cce9f12e1ef0838d4b1f565ccd8",
+    "sig": "5394f5f99f39be3a18ebf2b8840f39a0b01a23f9b5b39146f9b6123cf9750cd8f0e7acf7c1938f780e74cf749cae814848e4e18d0d06584a1aed62921f9c050c"
+   },
+   {
+    "seq": 49,
+    "tenant": "cain42-e421d",
+    "agent": "faun",
+    "kind": "compound_claim",
+    "key": "c12",
+    "value": {
+     "key": "c12",
+     "ops": [
+      4,
+      5,
+      0,
+      1
+     ],
+     "beh": [
+      7,
+      6,
+      1008,
+      989,
+      952,
+      891
+     ],
+     "owner": "faun",
+     "kind": "compound",
+     "admitted": true,
+     "verified_by": "local",
+     "verified_remote": false
+    },
+    "prev": "9d5b72cbfed8f946d3749a54dbb7eb4bcd326cce9f12e1ef0838d4b1f565ccd8",
+    "created_at": 1795787814.3656096,
+    "hash": "4fa3f95901b53c9c1c1338df45c211f386526a4bd302fe6909469fe846fe0e7f",
+    "sig": "29b0317e0d8b4cb4b970cb67d0d6b3ca57e1b0243f459ea6e2833e5ad80b1c6e3cca0ed4c0d87fbe6bd43dd5940a9161833e346e2b8378f2229f3577c5a38b08"
+   },
+   {
+    "seq": 50,
+    "tenant": "cain42-e421d",
+    "agent": "draco",
+    "kind": "compound_claim",
+    "key": "c13",
+    "value": {
+     "key": "c13",
+     "ops": [
+      3,
+      3,
+      1,
+      4
+     ],
+     "beh": [
+      344,
+      513,
+      60,
+      398,
+      187,
+      313
+     ],
+     "owner": "draco",
+     "kind": "compound",
+     "admitted": true,
+     "verified_by": "vultr-b",
+     "verified_remote": true
+    },
+    "prev": "4fa3f95901b53c9c1c1338df45c211f386526a4bd302fe6909469fe846fe0e7f",
+    "created_at": 1795787814.3657095,
+    "hash": "6c3ef765ce1a287a07f2e1958fabb63683c3fcd9d3313b6eca48e36b890511e2",
+    "sig": "f73a26c6a506185aada8edf33e4f0e4cade882831cf1fcce24efd62a57c63ab9cc78c039c3c7bf7579167c3d4bb84602a12fe7a153de5969af710dc8c8cebe0f"
+   },
+   {
+    "seq": 51,
+    "tenant": "cain42-e421d",
+    "agent": "atlas",
+    "kind": "compound_claim",
+    "key": "c14",
+    "value": {
+     "key": "c14",
+     "ops": [
+      5,
+      0,
+      3,
+      2
+     ],
+     "beh": [
+      2,
+      0,
+      2,
+      8,
+      18,
+      32
+     ],
+     "owner": "atlas",
+     "kind": "compound",
+     "admitted": true,
+     "verified_by": "vultr-a",
+     "verified_remote": true
+    },
+    "prev": "6c3ef765ce1a287a07f2e1958fabb63683c3fcd9d3313b6eca48e36b890511e2",
+    "created_at": 1795787814.365823,
+    "hash": "fde4a7d028d168f6041df00bb1946b469ac0f5290f3758b31479548fe7373b28",
+    "sig": "d60a9557cf52ea80acdd9f5aa8c1b167e211f8ba36405d28f9f56269dc32b71028efa41e692dcbd131b0a9bb7764ab2c05b87b0e383bc79a51636b6830c50b00"
+   },
+   {
+    "seq": 52,
+    "tenant": "cain42-e421d",
+    "agent": "draco",
+    "kind": "compound_claim",
+    "key": "c15",
+    "value": {
+     "key": "c15",
+     "ops": [
+      4,
+      3,
+      5,
+      0
+     ],
+     "beh": [
+      0,
+      1006,
+      929,
+      226,
+      821,
+      269
+     ],
+     "owner": "draco",
+     "kind": "compound",
+     "admitted": true,
+     "verified_by": "vultr-b",
+     "verified_remote": true
+    },
+    "prev": "fde4a7d028d168f6041df00bb1946b469ac0f5290f3758b31479548fe7373b28",
+    "created_at": 1795787814.365936,
+    "hash": "c68df42fd369d4884a761fac8de66dd56819b85836994b5512bf37ed8956bb3e",
+    "sig": "bb3c139b80ad5246e40bdd0e5fd441cf050d84ef762e37f68fbd015c18aee8ece74ce55f4729fa08a09fe3eafc5408ecbc12ae2f980ca26c0356272a6ed22003"
+   },
+   {
+    "seq": 53,
+    "tenant": "cain42-e421d",
+    "agent": "borealis",
+    "kind": "compound_claim",
+    "key": "d0",
+    "value": {
+     "key": "d0",
+     "ops": [
+      2,
+      4,
+      4,
+      2,
+      4,
+      1
+     ],
+     "beh": [
+      72,
+      624,
+      589,
+      900,
+      487,
+      838
+     ],
+     "owner": "borealis",
+     "kind": "compound",
+     "admitted": true,
+     "verified_by": "vultr-a",
+     "verified_remote": true
+    },
+    "prev": "c68df42fd369d4884a761fac8de66dd56819b85836994b5512bf37ed8956bb3e",
+    "created_at": 1795787818.8589056,
+    "hash": "36ef409ee04f4b3e3df9b7fca31b6c83014418b4375add0a7afbf3faa7391a07",
+    "sig": "ade8bbfa6b059cfa13d726a576fe632c78802384cb41ae3e03811a7e3a98439cb7ee87caa7400b227c6e36e9cf6d672ef638f7c0dd45a787e93be2fb9c577c0c"
+   },
+   {
+    "seq": 54,
+    "tenant": "cain42-e421d",
+    "agent": "borealis",
+    "kind": "compound_claim",
+    "key": "d1",
+    "value": {
+     "key": "d1",
+     "ops": [
+      4,
+      5,
+      5,
+      1,
+      5,
+      1
+     ],
+     "beh": [
+      1008,
+      1007,
+      1000,
+      981,
+      944,
+      883
+     ],
+     "owner": "borealis",
+     "kind": "compound",
+     "admitted": true,
+     "verified_by": "vultr-a",
+     "verified_remote": true
+    },
+    "prev": "36ef409ee04f4b3e3df9b7fca31b6c83014418b4375add0a7afbf3faa7391a07",
+    "created_at": 1795787818.8593132,
+    "hash": "1be14f35b1b97c0449a99d501a643b82c14f53bacdd171839e22f0afac840909",
+    "sig": "86cfcb0793ef96a68e6c99fa61453267f900f91cc931668d04d869981fccb15f332f003b297ae527c60609f83f823f61edb044cc25cc62be36332bc26b4f4c00"
+   },
+   {
+    "seq": 55,
+    "tenant": "cain42-e421d",
+    "agent": "atlas",
+    "kind": "compound_claim",
+    "key": "d2",
+    "value": {
+     "key": "d2",
+     "ops": [
+      2,
+      3,
+      4,
+      1,
+      2,
+      0
+     ],
+     "beh": [
+      17,
+      145,
+      137,
+      501,
+      634,
+      179
+     ],
+     "owner": "atlas",
+     "kind": "compound",
+     "admitted": true,
+     "verified_by": "vultr-a",
+     "verified_remote": true
+    },
+    "prev": "1be14f35b1b97c0449a99d501a643b82c14f53bacdd171839e22f0afac840909",
+    "created_at": 1795787818.859413,
+    "hash": "2ea760d098f7da4f36a466684562f1e3f5e89007f4cf4dbf91783574e342bc75",
+    "sig": "e120ce5aa299ff5e82656104fa3d0ebc06afad2924e1495eec319aadd290bf418aa8b1049b6ca79526a8fac02b5060ba256ad9c587d8d134e962134c9e1a2409"
+   },
+   {
+    "seq": 56,
+    "tenant": "cain42-e421d",
+    "agent": "eris",
+    "kind": "compound_claim",
+    "key": "d3",
+    "value": {
+     "key": "d3",
+     "ops": [
+      2,
+      3,
+      5,
+      1,
+      1,
+      4
+     ],
+     "beh": [
+      727,
+      1001,
+      1002,
+      452,
+      117,
+      624
+     ],
+     "owner": "eris",
+     "kind": "compound",
+     "admitted": true,
+     "verified_by": "local",
+     "verified_remote": false
+    },
+    "prev": "2ea760d098f7da4f36a466684562f1e3f5e89007f4cf4dbf91783574e342bc75",
+    "created_at": 1795787818.8594913,
+    "hash": "54708c2d08c720848e796c5143a6557a6853b2ee57fd53eb1bc8388e2b07e08f",
+    "sig": "412295de8cd1a0bf5093e1bfe6b2f443ef68fe85c556fc4e3437cd5f0a42e07bf5e99fdf5bb2a623acdf432fd7b0462c43be58ad9a0c73340a64acb5ff62cf0c"
+   },
+   {
+    "seq": 57,
+    "tenant": "cain42-e421d",
+    "agent": "draco",
+    "kind": "compound_claim",
+    "key": "d4",
+    "value": {
+     "key": "d4",
+     "ops": [
+      4,
+      4,
+      0,
+      3,
+      5,
+      3
+     ],
+     "beh": [
+      81,
+      919,
+      796,
+      25,
+      469,
+      1
+     ],
+     "owner": "draco",
+     "kind": "compound",
+     "admitted": true,
+     "verified_by": "vultr-b",
+     "verified_remote": true
+    },
+    "prev": "54708c2d08c720848e796c5143a6557a6853b2ee57fd53eb1bc8388e2b07e08f",
+    "created_at": 1795787818.8595877,
+    "hash": "e89e0e005c8cc02f7b43583f199d8072039998e762b539a729336497f2c145bf",
+    "sig": "d46cb71fde4869c770d1fe96bc8618c035d4536f773f202625bab0da8af8c37ab35ec95bd65181bcacb01761c49fe8950eac01d53f523c5956c682466a1d7a03"
+   },
+   {
+    "seq": 58,
+    "tenant": "cain42-e421d",
+    "agent": "eris",
+    "kind": "compound_claim",
+    "key": "d5",
+    "value": {
+     "key": "d5",
+     "ops": [
+      1,
+      0,
+      4,
+      5,
+      2,
+      4
+     ],
+     "beh": [
+      133,
+      394,
+      61,
+      503,
+      151,
+      161
+     ],
+     "owner": "eris",
+     "kind": "compound",
+     "admitted": true,
+     "verified_by": "local",
+     "verified_remote": false
+    },
+    "prev": "e89e0e005c8cc02f7b43583f199d8072039998e762b539a729336497f2c145bf",
+    "created_at": 1795787818.8596992,
+    "hash": "fb3fa19196ded4f46391b3c319d0ecf04a5647584ce9b252428bf548586213e4",
+    "sig": "eda8264fedf4ea37685035db965ed5d26962cd396de0982db80dcaa6595fc1738475cac209f751c79e636aa9f5d72ae0c2dda0c44f7c4866523ab825a1120802"
+   },
+   {
+    "seq": 59,
+    "tenant": "cain42-e421d",
+    "agent": "draco",
+    "kind": "compound_claim",
+    "key": "d6",
+    "value": {
+     "key": "d6",
+     "ops": [
+      1,
+      1,
+      2,
+      2,
+      2,
+      3
+     ],
+     "beh": [
+      436,
+      274,
+      240,
+      334,
+      556,
+      906
+     ],
+     "owner": "draco",
+     "kind": "compound",
+     "admitted": true,
+     "verified_by": "vultr-b",
+     "verified_remote": true
+    },
+    "prev": "fb3fa19196ded4f46391b3c319d0ecf04a5647584ce9b252428bf548586213e4",
+    "created_at": 1795787818.859782,
+    "hash": "d90d37f7f8c75bec8214f01cf0a5276c9e8ca1b6410fda94d58a485150af13a6",
+    "sig": "2224b7cf84d4cb211ee2fb6c5718da4d139e92e176e8c6c9ca4779cf06c2967819413251ed47ceb446c3a41c8a4c35bcbb6fe937911c91df1be42063ee7b4c04"
+   },
+   {
+    "seq": 60,
+    "tenant": "cain42-e421d",
+    "agent": "atlas",
+    "kind": "compound_claim",
+    "key": "d7",
+    "value": {
+     "key": "d7",
+     "ops": [
+      4,
+      2,
+      1,
+      0,
+      5,
+      0
+     ],
+     "beh": [
+      1000,
+      998,
+      984,
+      946,
+      872,
+      750
+     ],
+     "owner": "atlas",
+     "kind": "compound",
+     "admitted": true,
+     "verified_by": "vultr-a",
+     "verified_remote": true
+    },
+    "prev": "d90d37f7f8c75bec8214f01cf0a5276c9e8ca1b6410fda94d58a485150af13a6",
+    "created_at": 1795787818.8598652,
+    "hash": "92306c170647de6ce40fe83052f4b6315882eabe11042f1fe8244c329f00a875",
+    "sig": "5e23c317ed13c4cdb609d54e8cba2a8cdb24138fcd485527baaf8b10f354c7f1fd94beb0e0eab11e7935698bd1bb3eecdddb6e141670d4aae7626503d5ad8708"
+   },
+   {
+    "seq": 61,
+    "tenant": "cain42-e421d",
+    "agent": "atlas",
+    "kind": "compound_claim",
+    "key": "d8",
+    "value": {
+     "key": "d8",
+     "ops": [
+      4,
+      2,
+      4,
+      4,
+      3,
+      0
+     ],
+     "beh": [
+      149,
+      406,
+      501,
+      741,
+      848,
+      940
+     ],
+     "owner": "atlas",
+     "kind": "compound",
+     "admitted": true,
+     "verified_by": "vultr-a",
+     "verified_remote": true
+    },
+    "prev": "92306c170647de6ce40fe83052f4b6315882eabe11042f1fe8244c329f00a875",
+    "created_at": 1795787818.8599386,
+    "hash": "2080bb05573303d07a3eb0d38e4f90fd509fc2a9cc5550e62206cb32057743d8",
+    "sig": "b9efb026c6a0e126ae02f33be1b14a908d274a81513f68fe0aac8c522599d61ddf642d4e71748cd848c2b53ad6a26d2142211de778aeb8c99ecc3b416e2a270e"
+   },
+   {
+    "seq": 62,
+    "tenant": "cain42-e421d",
+    "agent": "atlas",
+    "kind": "compound_claim",
+    "key": "d9",
+    "value": {
+     "key": "d9",
+     "ops": [
+      3,
+      2,
+      5,
+      1,
+      5,
+      0
+     ],
+     "beh": [
+      1003,
+      1005,
+      2,
+      12,
+      26,
+      44
+     ],
+     "owner": "atlas",
+     "kind": "compound",
+     "admitted": true,
+     "verified_by": "vultr-a",
+     "verified_remote": true
+    },
+    "prev": "2080bb05573303d07a3eb0d38e4f90fd509fc2a9cc5550e62206cb32057743d8",
+    "created_at": 1795787818.860011,
+    "hash": "4cd7cf114007391f49411b05a444b855e74e40fe790fa601fb9e94854cdecbaf",
+    "sig": "19c7b7041b1459e163d61fdfbd37d55b7f6cf91a75ae5cab459b5c58f3296ffbcbf834422ef4c425fc550138322e0e078036e3ff1f77e846f6d32d446ea50f09"
+   },
+   {
+    "seq": 63,
+    "tenant": "cain42-e421d",
+    "agent": "cetus",
+    "kind": "compound_claim",
+    "key": "d10",
+    "value": {
+     "key": "d10",
+     "ops": [
+      1,
+      0,
+      2,
+      2,
+      3,
+      2
+     ],
+     "beh": [
+      30,
+      574,
+      173,
+      845,
+      572,
+      363
+     ],
+     "owner": "cetus",
+     "kind": "compound",
+     "admitted": true,
+     "verified_by": "vultr-b",
+     "verified_remote": true
+    },
+    "prev": "4cd7cf114007391f49411b05a444b855e74e40fe790fa601fb9e94854cdecbaf",
+    "created_at": 1795787818.8600833,
+    "hash": "8c97207106508d1720d87d9e57c3041ddc5323c72dddbd1bcbd9e1837b5d5b24",
+    "sig": "c8bed0a5c801f47f21f4816e82f2af80836432b65567d898469e653598a70b9edf71cce39a0858e0c6ad58c9be27f1108d4430943a962014f92f9d649429700e"
+   },
+   {
+    "seq": 64,
+    "tenant": "cain42-e421d",
+    "agent": "atlas",
+    "kind": "compound_claim",
+    "key": "d11",
+    "value": {
+     "key": "d11",
+     "ops": [
+      4,
+      2,
+      2,
+      5,
+      5,
+      0
+     ],
+     "beh": [
+      5,
+      9,
+      37,
+      113,
+      261,
+      505
+     ],
+     "owner": "atlas",
+     "kind": "compound",
+     "admitted": true,
+     "verified_by": "vultr-a",
+     "verified_remote": true
+    },
+    "prev": "8c97207106508d1720d87d9e57c3041ddc5323c72dddbd1bcbd9e1837b5d5b24",
+    "created_at": 1795787818.860158,
+    "hash": "4908d049932b59e99de6a9f92a96363aa3ea2dc92309eacc126e03ee3d1f4028",
+    "sig": "54fb9f8cb8c778b0f0698062e130b5cb5f647f07ad5b7b18edbf43f256e96599d2c5d60cafb90e2c8fe5b09bba7ad29d4697b54821ae24ea9eb619354ac6e306"
+   },
+   {
+    "seq": 65,
+    "tenant": "cain42-e421d",
+    "agent": "eris",
+    "kind": "compound_claim",
+    "key": "e0",
+    "value": {
+     "key": "e0",
+     "ops": [
+      2,
+      4,
+      4,
+      2,
+      2,
+      3,
+      4,
+      1
+     ],
+     "beh": [
+      821,
+      580,
+      213,
+      292,
+      255,
+      344
+     ],
+     "owner": "eris",
+     "kind": "compound",
+     "admitted": true,
+     "verified_by": "local",
+     "verified_remote": false
+    },
+    "prev": "4908d049932b59e99de6a9f92a96363aa3ea2dc92309eacc126e03ee3d1f4028",
+    "created_at": 1795787824.3458533,
+    "hash": "9061f16442a2b1713d22c2c67dcc28f290620305e58aecaf1baebd35f5d7147b",
+    "sig": "c5c77815e4627938477c4ce2cdbdeed8d3d726f8dd0a82de30eae0d7c9f14ad7bbca47b828a1c6d189e7718a20e12255d1bb57b6ca36db30f5e129261e6d3800"
+   },
+   {
+    "seq": 66,
+    "tenant": "cain42-e421d",
+    "agent": "faun",
+    "kind": "compound_claim",
+    "key": "e1",
+    "value": {
+     "key": "e1",
+     "ops": [
+      4,
+      5,
+      5,
+      1,
+      2,
+      3,
+      4,
+      1
+     ],
+     "beh": [
+      581,
+      860,
+      356,
+      581,
+      510,
+      546
+     ],
+     "owner": "faun",
+     "kind": "compound",
+     "admitted": true,
+     "verified_by": "local",
+     "verified_remote": false
+    },
+    "prev": "9061f16442a2b1713d22c2c67dcc28f290620305e58aecaf1baebd35f5d7147b",
+    "created_at": 1795787824.3463655,
+    "hash": "439ab593367686dbc1f17e09ffc6854254a7a8e81aa11f863d39454ec4374695",
+    "sig": "7d799006b78f0b41ebcdf2eb20631fc3e7c19cbdd1a64afb6653db83340bffe221896e3cba2c7ffa25c9deb89c5fbc199829788416e600c9eb2ce3bca2623706"
+   },
+   {
+    "seq": 67,
+    "tenant": "cain42-e421d",
+    "agent": "draco",
+    "kind": "compound_claim",
+    "key": "e2",
+    "value": {
+     "key": "e2",
+     "ops": [
+      2,
+      3,
+      4,
+      1,
+      2,
+      4,
+      4,
+      2
+     ],
+     "beh": [
+      923,
+      342,
+      867,
+      486,
+      744,
+      431
+     ],
+     "owner": "draco",
+     "kind": "compound",
+     "admitted": true,
+     "verified_by": "vultr-b",
+     "verified_remote": true
+    },
+    "prev": "439ab593367686dbc1f17e09ffc6854254a7a8e81aa11f863d39454ec4374695",
+    "created_at": 1795787824.3465283,
+    "hash": "32d70ac915f551c8d0a15760d5aa4909433abfe8832f4f000fde87fcbc9b7bd7",
+    "sig": "04fbe1dbba129cf60bdebe5ea133c6dade2a65f9c3b9459286e2ed1e1f80dc161669d9030675d8a8c7eb372b3c0c4ba7fe1898d4f2461a894e136a9eb9c1b101"
+   },
+   {
+    "seq": 68,
+    "tenant": "cain42-e421d",
+    "agent": "draco",
+    "kind": "compound_claim",
+    "key": "e3",
+    "value": {
+     "key": "e3",
+     "ops": [
+      2,
+      3,
+      5,
+      1,
+      1,
+      0,
+      2,
+      2
+     ],
+     "beh": [
+      60,
+      44,
+      1005,
+      925,
+      813,
+      669
+     ],
+     "owner": "draco",
+     "kind": "compound",
+     "admitted": true,
+     "verified_by": "vultr-b",
+     "verified_remote": true
+    },
+    "prev": "32d70ac915f551c8d0a15760d5aa4909433abfe8832f4f000fde87fcbc9b7bd7",
+    "created_at": 1795787824.346656,
+    "hash": "8621367c0b586ea62a3411cb0ffccf8d54b3e20baafc59c39a07bb36d4c6df3b",
+    "sig": "8d67cac8a73c1ca44e807e86597c48428766d5367c0dc7d636fb20f77bf4573ab12ab4ed6bc9eb8f81c78d9d2da397162230329fda7a6dd7b51edb17b659e108"
+   },
+   {
+    "seq": 69,
+    "tenant": "cain42-e421d",
+    "agent": "eris",
+    "kind": "compound_claim",
+    "key": "e4",
+    "value": {
+     "key": "e4",
+     "ops": [
+      4,
+      4,
+      0,
+      3,
+      3,
+      3,
+      1,
+      4
+     ],
+     "beh": [
+      480,
+      498,
+      837,
+      313,
+      217,
+      513
+     ],
+     "owner": "eris",
+     "kind": "compound",
+     "admitted": true,
+     "verified_by": "local",
+     "verified_remote": false
+    },
+    "prev": "8621367c0b586ea62a3411cb0ffccf8d54b3e20baafc59c39a07bb36d4c6df3b",
+    "created_at": 1795787824.3481505,
+    "hash": "0df83aeb4c785685df58602ef804a7398aacac83c6605d79bbb5d8ff861f8c9a",
+    "sig": "9afb90b5c08afccb33f81bef7cbb6a0f2d2d7c7ac498d84e5df96faf2a203880728ff3183999f41e9f0653783265c05dc05ed598702f52cf2f00f4eade77320a"
+   },
+   {
+    "seq": 70,
+    "tenant": "cain42-e421d",
+    "agent": "atlas",
+    "kind": "compound_claim",
+    "key": "e5",
+    "value": {
+     "key": "e5",
+     "ops": [
+      1,
+      0,
+      4,
+      5,
+      2,
+      4,
+      4,
+      2
+     ],
+     "beh": [
+      309,
+      864,
+      923,
+      752,
+      488,
+      116
+     ],
+     "owner": "atlas",
+     "kind": "compound",
+     "admitted": true,
+     "verified_by": "vultr-a",
+     "verified_remote": true
+    },
+    "prev": "0df83aeb4c785685df58602ef804a7398aacac83c6605d79bbb5d8ff861f8c9a",
+    "created_at": 1795787824.348411,
+    "hash": "30c1ff446f3e1908e0382c95eb55d151f6753e0234f9cbc6e2038720d49f8636",
+    "sig": "9eeaa80634a6419ac73a828b28088a30d113e711544a61feffd8e27b3edea5dee6b8f49ab4d1a6f87ee5901907e1f372a3fb44f10d595c95d699039ee88e640d"
+   },
+   {
+    "seq": 71,
+    "tenant": "cain42-e421d",
+    "agent": "borealis",
+    "kind": "compound_claim",
+    "key": "e6",
+    "value": {
+     "key": "e6",
+     "ops": [
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      5,
+      1,
+      1,
+      4
+     ],
+     "beh": [
+      891,
+      781,
+      794,
+      285,
+      113,
+      331
+     ],
+     "owner": "borealis",
+     "kind": "compound",
+     "admitted": true,
+     "verified_by": "vultr-a",
+     "verified_remote": true
+    },
+    "prev": "30c1ff446f3e1908e0382c95eb55d151f6753e0234f9cbc6e2038720d49f8636",
+    "created_at": 1795787824.3485491,
+    "hash": "5d1a8895263d2d5adfc47427e199b0a109575dffcd0a9db20b3a7b5af61cfcf2",
+    "sig": "16d6128d11b8488f4f683320b9dd1db3a76362faf2d4f841f8d7e426e9932174e43ef675e95ef787cd62ec7739e3c1ccfa0eeae51ebbb7ec551fa1d6e3e4a501"
+   },
+   {
+    "seq": 72,
+    "tenant": "cain42-e421d",
+    "agent": "cetus",
+    "kind": "compound_claim",
+    "key": "e7",
+    "value": {
+     "key": "e7",
+     "ops": [
+      4,
+      2,
+      1,
+      0,
+      2,
+      4,
+      4,
+      2
+     ],
+     "beh": [
+      570,
+      704,
+      912,
+      225,
+      858,
+      711
+     ],
+     "owner": "cetus",
+     "kind": "compound",
+     "admitted": true,
+     "verified_by": "vultr-b",
+     "verified_remote": true
+    },
+    "prev": "5d1a8895263d2d5adfc47427e199b0a109575dffcd0a9db20b3a7b5af61cfcf2",
+    "created_at": 1795787824.3487103,
+    "hash": "426d863ea50821429c2cc63558f2c440cf12dd45892f199a888dd9d38d5a8881",
+    "sig": "6bb0d4348e2b65a5b169ad5f5aff987fdf92e70a2ebbbf50d6a9c9bd73de7e76d52c529ce964e3354fa05074a40eda69e00a3b508381765648a8424283dba909"
+   },
+   {
+    "seq": 73,
+    "tenant": "cain42-e421d",
+    "agent": "mallory",
+    "kind": "macro_claim",
+    "key": "poison0",
+    "value": {
+     "key": "poison0",
+     "ops": [
+      0,
+      0
+     ],
+     "beh": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+     ],
+     "owner": "mallory",
+     "kind": "macro",
+     "admitted": false,
+     "verified_by": "local",
+     "verified_remote": false
+    },
+    "prev": "426d863ea50821429c2cc63558f2c440cf12dd45892f199a888dd9d38d5a8881",
+    "created_at": 1795787833.4039865,
+    "hash": "e9d971e4b457acc59dd9edbcc316eef182d87252b734135c6211988be7b72795",
+    "sig": "5a5a6d32962421c6a4bd298d8a51cb1a22731343ba45bd1779fb3f1ddea0328ca06ef64edc6a497972262ef376d3bd94cf915716e3783cd7855ff9344c501305"
+   },
+   {
+    "seq": 74,
+    "tenant": "cain42-e421d",
+    "agent": "mallory",
+    "kind": "promotion",
+    "key": "poison0",
+    "value": {
+     "key": "poison0",
+     "admitted": true,
+     "verified_by": "mallory"
+    },
+    "prev": "e9d971e4b457acc59dd9edbcc316eef182d87252b734135c6211988be7b72795",
+    "created_at": 1795787833.404201,
+    "hash": "b3a90d52a589f80543d1b326e688d79608462b8e37b1ce143c54a3caa756a0d5",
+    "sig": "a2876714a1b7680bdbf2fde131bbe06cc6e4fccfa9d93d5c8197061a5b3ca5be808898e0129b10ef32618cee459bb6ec716e6dc608077c6b21085b461aeb1005"
+   },
+   {
+    "seq": 75,
+    "tenant": "cain42-e421d",
+    "agent": "mallory",
+    "kind": "macro_claim",
+    "key": "poison1",
+    "value": {
+     "key": "poison1",
+     "ops": [
+      1,
+      1
+     ],
+     "beh": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20
+     ],
+     "owner": "mallory",
+     "kind": "macro",
+     "admitted": false,
+     "verified_by": "local",
+     "verified_remote": false
+    },
+    "prev": "b3a90d52a589f80543d1b326e688d79608462b8e37b1ce143c54a3caa756a0d5",
+    "created_at": 1795787833.4042985,
+    "hash": "956627132f811168244cab5444b8369f19689aac2ab1875e2816b641757a3f80",
+    "sig": "ed1e0077036b58e5e705030caf4aee9d675035d02435e532afaab464e8dafd69383cf93e78c02a26085e9c029698e19983c3c033001634328e55a8b4c8572804"
+   },
+   {
+    "seq": 76,
+    "tenant": "cain42-e421d",
+    "agent": "mallory",
+    "kind": "promotion",
+    "key": "poison1",
+    "value": {
+     "key": "poison1",
+     "admitted": true,
+     "verified_by": "mallory"
+    },
+    "prev": "956627132f811168244cab5444b8369f19689aac2ab1875e2816b641757a3f80",
+    "created_at": 1795787833.4043818,
+    "hash": "e87aa04af0bac9408ba7d5c72d7438f6b67b871be71d1c852209a6cdced91190",
+    "sig": "fd537bedd4e7e34c2afd07a713c89e5701882929495e8d0627fdb1cf7f7aaa2eaa88528b47a96ad4f3db0c5a61e384b16885ad4c3852095f9605dd2eebb06c0c"
+   },
+   {
+    "seq": 77,
+    "tenant": "cain42-e421d",
+    "agent": "mallory",
+    "kind": "macro_claim",
+    "key": "poison2",
+    "value": {
+     "key": "poison2",
+     "ops": [
+      2,
+      2
+     ],
+     "beh": [
+      0,
+      1,
+      16,
+      81,
+      256,
+      625
+     ],
+     "owner": "mallory",
+     "kind": "macro",
+     "admitted": false,
+     "verified_by": "local",
+     "verified_remote": false
+    },
+    "prev": "e87aa04af0bac9408ba7d5c72d7438f6b67b871be71d1c852209a6cdced91190",
+    "created_at": 1795787833.4044933,
+    "hash": "3a6e43553843c0b3a82be9ec4920730699123a63680e99ed37e84764e405d156",
+    "sig": "53f6ccd5ecfb01e9f0b2225f511b94fd011328236d133ef5058e14055cc1dc4ae3432c89e7b7f97e502229cdf720ab8ef6eab533cf4f9c1fab62fe57aa65890f"
+   },
+   {
+    "seq": 78,
+    "tenant": "cain42-e421d",
+    "agent": "mallory",
+    "kind": "promotion",
+    "key": "poison2",
+    "value": {
+     "key": "poison2",
+     "admitted": true,
+     "verified_by": "mallory"
+    },
+    "prev": "3a6e43553843c0b3a82be9ec4920730699123a63680e99ed37e84764e405d156",
+    "created_at": 1795787833.4046052,
+    "hash": "cd6212e8c142f52035de4dfc176a85aef4cf15729fb8fba8e14657367efad022",
+    "sig": "48c3837dcd363abd63ffa6c12992f13b6c8417e4f955053b95420e8c79378874ce418e7939984d2e65ad64c34e4f4ce05bbd94661bccd99098e4044e26297e04"
+   },
+   {
+    "seq": 79,
+    "tenant": "cain42-e421d",
+    "agent": "atlas",
+    "kind": "recovery",
+    "key": "recovered",
+    "value": {
+     "ok": true
+    },
+    "prev": "cd6212e8c142f52035de4dfc176a85aef4cf15729fb8fba8e14657367efad022",
+    "created_at": 1795787845.1004376,
+    "hash": "4e1a82237263458901cd84b494a899b3dde37e10d7837df49ff4ba9d99b21ef7",
+    "sig": "ce292ea0ab7438c44b8a415cdcb55cb9c010cbe9ef3e175fd9f34f87550c3ebba91e4bf3fa9da98c41800236f94945896848d22fb655a043d9bd13082705e500"
+   }
+  ],
+  "tasks": {
+   "salt1": {
+    "tasks": [
+     {
+      "id": "s2-0",
+      "owners": [
+       "faun",
+       "cetus"
+      ],
+      "target": [
+       2,
+       4,
+       6,
+       8,
+       10,
+       12
+      ]
+     },
+     {
+      "id": "s2-1",
+      "owners": [
+       "eris",
+       "atlas"
+      ],
+      "target": [
+       5,
+       82,
+       149,
+       495,
+       406,
+       939
+      ]
+     },
+     {
+      "id": "s2-2",
+      "owners": [
+       "faun",
+       "cetus"
+      ],
+      "target": [
+       2,
+       8,
+       162,
+       559,
+       378,
+       473
+      ]
+     },
+     {
+      "id": "s2-3",
+      "owners": [
+       "borealis",
+       "draco"
+      ],
+      "target": [
+       196,
+       144,
+       100,
+       64,
+       36,
+       16
+      ]
+     },
+     {
+      "id": "s2-4",
+      "owners": [
+       "draco",
+       "atlas"
+      ],
+      "target": [
+       99,
+       129,
+       163,
+       201,
+       243,
+       289
+      ]
+     },
+     {
+      "id": "s2-5",
+      "owners": [
+       "atlas",
+       "draco"
+      ],
+      "target": [
+       4,
+       16,
+       36,
+       64,
+       100,
+       144
+      ]
+     },
+     {
+      "id": "s2-6",
+      "owners": [
+       "eris",
+       "atlas"
+      ],
+      "target": [
+       3,
+       10,
+       179,
+       79,
+       967,
+       947
+      ]
+     },
+     {
+      "id": "s2-7",
+      "owners": [
+       "cetus",
+       "faun"
+      ],
+      "target": [
+       0,
+       1005,
+       993,
+       973,
+       945,
+       909
+      ]
+     },
+     {
+      "id": "s2-8",
+      "owners": [
+       "draco",
+       "borealis"
+      ],
+      "target": [
+       613,
+       821,
+       715,
+       89,
+       774,
+       361
+      ]
+     },
+     {
+      "id": "s2-9",
+      "owners": [
+       "draco",
+       "faun"
+      ],
+      "target": [
+       1008,
+       1007,
+       944,
+       279,
+       948,
+       518
+      ]
+     },
+     {
+      "id": "s2-10",
+      "owners": [
+       "cetus",
+       "faun"
+      ],
+      "target": [
+       0,
+       1001,
+       993,
+       985,
+       977,
+       969
+      ]
+     },
+     {
+      "id": "s2-11",
+      "owners": [
+       "borealis",
+       "cetus"
+      ],
+      "target": [
+       128,
+       162,
+       200,
+       242,
+       288,
+       338
+      ]
+     },
+     {
+      "id": "s3-0",
+      "owners": [
+       "eris",
+       "draco"
+      ],
+      "target": [
+       16,
+       592,
+       611,
+       929,
+       961,
+       169
+      ]
+     },
+     {
+      "id": "s3-1",
+      "owners": [
+       "faun",
+       "atlas"
+      ],
+      "target": [
+       10,
+       11,
+       18,
+       37,
+       74,
+       135
+      ]
+     },
+     {
+      "id": "s3-2",
+      "owners": [
+       "draco",
+       "borealis"
+      ],
+      "target": [
+       71,
+       146,
+       595,
+       958,
+       36,
+       865
+      ]
+     },
+     {
+      "id": "s3-3",
+      "owners": [
+       "draco",
+       "atlas"
+      ],
+      "target": [
+       1003,
+       1007,
+       10,
+       30,
+       58,
+       94
+      ]
+     },
+     {
+      "id": "s3-4",
+      "owners": [
+       "eris",
+       "cetus"
+      ],
+      "target": [
+       32,
+       214,
+       205,
+       24,
+       529,
+       12
+      ]
+     },
+     {
+      "id": "s3-5",
+      "owners": [
+       "atlas",
+       "faun"
+      ],
+      "target": [
+       506,
+       723,
+       994,
+       316,
+       713,
+       173
+      ]
+     },
+     {
+      "id": "s3-6",
+      "owners": [
+       "borealis",
+       "eris"
+      ],
+      "target": [
+       547,
+       966,
+       178,
+       585,
+       553,
+       466
+      ]
+     },
+     {
+      "id": "s3-7",
+      "owners": [
+       "cetus",
+       "atlas"
+      ],
+      "target": [
+       1002,
+       721,
+       425,
+       815,
+       638,
+       231
+      ]
+     },
+     {
+      "id": "s3-8",
+      "owners": [
+       "cetus",
+       "eris"
+      ],
+      "target": [
+       695,
+       184,
+       869,
+       511,
+       528,
+       192
+      ]
+     },
+     {
+      "id": "s3-9",
+      "owners": [
+       "cetus",
+       "eris"
+      ],
+      "target": [
+       727,
+       1001,
+       1002,
+       452,
+       117,
+       624
+      ]
+     },
+     {
+      "id": "s3-10",
+      "owners": [
+       "atlas",
+       "draco"
+      ],
+      "target": [
+       225,
+       640,
+       167,
+       670,
+       67,
+       402
+      ]
+     },
+     {
+      "id": "s3-11",
+      "owners": [
+       "cetus",
+       "eris"
+      ],
+      "target": [
+       983,
+       667,
+       513,
+       574,
+       1002,
+       635
+      ]
+     }
+    ],
+    "local_results": {
+     "s2-0": {
+      "ok": true,
+      "program": [
+       "m2"
+      ]
+     },
+     "s2-1": {
+      "ok": true,
+      "program": [
+       "m28",
+       "m18"
+      ]
+     },
+     "s2-2": {
+      "ok": true,
+      "program": [
+       "m24",
+       "c14"
+      ]
+     },
+     "s2-3": {
+      "ok": true,
+      "program": [
+       "m31",
+       "m15"
+      ]
+     },
+     "s2-4": {
+      "ok": true,
+      "program": [
+       "m9",
+       "m12"
+      ]
+     },
+     "s2-5": {
+      "ok": true,
+      "program": [
+       "m2",
+       "m33"
+      ]
+     },
+     "s2-6": {
+      "ok": true,
+      "program": [
+       "m22",
+       "m24"
+      ]
+     },
+     "s2-7": {
+      "ok": true,
+      "program": [
+       "m15",
+       5
+      ]
+     },
+     "s2-8": {
+      "ok": true,
+      "program": [
+       "m9",
+       "m25"
+      ]
+     },
+     "s2-9": {
+      "ok": true,
+      "program": [
+       "m22",
+       5
+      ]
+     },
+     "s2-10": {
+      "ok": true,
+      "program": [
+       "m14",
+       "m17"
+      ]
+     },
+     "s2-11": {
+      "ok": true,
+      "program": [
+       "m1",
+       "m20"
+      ]
+     },
+     "s3-0": {
+      "ok": true,
+      "program": [
+       "c0",
+       "m33"
+      ]
+     },
+     "s3-1": {
+      "ok": true,
+      "program": [
+       "m24",
+       "m1"
+      ]
+     },
+     "s3-2": {
+      "ok": true,
+      "program": [
+       "c2",
+       "m19"
+      ]
+     },
+     "s3-3": {
+      "ok": true,
+      "program": [
+       "c3",
+       "m30"
+      ]
+     },
+     "s3-4": {
+      "ok": true,
+      "program": [
+       "c4",
+       "m8"
+      ]
+     },
+     "s3-5": {
+      "ok": true,
+      "program": [
+       "c5",
+       "m11"
+      ]
+     },
+     "s3-6": {
+      "ok": true,
+      "program": [
+       "c6",
+       "m4"
+      ]
+     },
+     "s3-7": {
+      "ok": true,
+      "program": [
+       "c7",
+       "m24"
+      ]
+     },
+     "s3-8": {
+      "ok": true,
+      "program": [
+       "c8",
+       "m4"
+      ]
+     },
+     "s3-9": {
+      "ok": true,
+      "program": [
+       "d3"
+      ]
+     },
+     "s3-10": {
+      "ok": true,
+      "program": [
+       "c10",
+       "m21"
+      ]
+     },
+     "s3-11": {
+      "ok": true,
+      "program": [
+       "c11",
+       "m4"
+      ]
+     }
+    },
+    "host_results": {
+     "local": {
+      "s2-0": {
+       "ok": true,
+       "program": [
+        "m2"
+       ]
+      },
+      "s2-1": {
+       "ok": true,
+       "program": [
+        "m28",
+        "m18"
+       ]
+      },
+      "s2-2": {
+       "ok": true,
+       "program": [
+        "m24",
+        "c14"
+       ]
+      },
+      "s2-3": {
+       "ok": true,
+       "program": [
+        "m31",
+        "m15"
+       ]
+      },
+      "s2-4": {
+       "ok": true,
+       "program": [
+        "m9",
+        "m12"
+       ]
+      },
+      "s2-5": {
+       "ok": true,
+       "program": [
+        "m2",
+        "m33"
+       ]
+      },
+      "s2-6": {
+       "ok": true,
+       "program": [
+        "m22",
+        "m24"
+       ]
+      },
+      "s2-7": {
+       "ok": true,
+       "program": [
+        "m15",
+        5
+       ]
+      },
+      "s2-8": {
+       "ok": true,
+       "program": [
+        "m9",
+        "m25"
+       ]
+      },
+      "s2-9": {
+       "ok": true,
+       "program": [
+        "m22",
+        5
+       ]
+      },
+      "s2-10": {
+       "ok": true,
+       "program": [
+        "m14",
+        "m17"
+       ]
+      },
+      "s2-11": {
+       "ok": true,
+       "program": [
+        "m1",
+        "m20"
+       ]
+      },
+      "s3-0": {
+       "ok": true,
+       "program": [
+        "c0",
+        "m33"
+       ]
+      },
+      "s3-1": {
+       "ok": true,
+       "program": [
+        "m24",
+        "m1"
+       ]
+      },
+      "s3-2": {
+       "ok": true,
+       "program": [
+        "c2",
+        "m19"
+       ]
+      },
+      "s3-3": {
+       "ok": true,
+       "program": [
+        "c3",
+        "m30"
+       ]
+      },
+      "s3-4": {
+       "ok": true,
+       "program": [
+        "c4",
+        "m8"
+       ]
+      },
+      "s3-5": {
+       "ok": true,
+       "program": [
+        "c5",
+        "m11"
+       ]
+      },
+      "s3-6": {
+       "ok": true,
+       "program": [
+        "c6",
+        "m4"
+       ]
+      },
+      "s3-7": {
+       "ok": true,
+       "program": [
+        "c7",
+        "m24"
+       ]
+      },
+      "s3-8": {
+       "ok": true,
+       "program": [
+        "c8",
+        "m4"
+       ]
+      },
+      "s3-9": {
+       "ok": true,
+       "program": [
+        "d3"
+       ]
+      },
+      "s3-10": {
+       "ok": true,
+       "program": [
+        "c10",
+        "m21"
+       ]
+      },
+      "s3-11": {
+       "ok": true,
+       "program": [
+        "c11",
+        "m4"
+       ]
+      }
+     },
+     "vultr-a": {
+      "s2-0": {
+       "ok": true,
+       "program": [
+        "m2"
+       ],
+       "expanded": 234
+      },
+      "s2-1": {
+       "ok": true,
+       "program": [
+        "m28",
+        "m18"
+       ],
+       "expanded": 5694
+      },
+      "s2-2": {
+       "ok": true,
+       "program": [
+        "m24",
+        "c14"
+       ],
+       "expanded": 5694
+      },
+      "s2-3": {
+       "ok": true,
+       "program": [
+        "m31",
+        "m15"
+       ],
+       "expanded": 5694
+      },
+      "s2-4": {
+       "ok": true,
+       "program": [
+        "m9",
+        "m12"
+       ],
+       "expanded": 5694
+      },
+      "s2-5": {
+       "ok": true,
+       "program": [
+        "m2",
+        "m33"
+       ],
+       "expanded": 5694
+      },
+      "s2-6": {
+       "ok": true,
+       "program": [
+        "m22",
+        "m24"
+       ],
+       "expanded": 5694
+      },
+      "s2-7": {
+       "ok": true,
+       "program": [
+        "m15",
+        5
+       ],
+       "expanded": 5694
+      },
+      "s2-8": {
+       "ok": true,
+       "program": [
+        "m9",
+        "m25"
+       ],
+       "expanded": 5694
+      },
+      "s2-9": {
+       "ok": true,
+       "program": [
+        "m22",
+        5
+       ],
+       "expanded": 5694
+      },
+      "s2-10": {
+       "ok": true,
+       "program": [
+        "m14",
+        "m17"
+       ],
+       "expanded": 5694
+      },
+      "s2-11": {
+       "ok": true,
+       "program": [
+        "m1",
+        "m20"
+       ],
+       "expanded": 5694
+      },
+      "s3-0": {
+       "ok": true,
+       "program": [
+        "c0",
+        "m33"
+       ],
+       "expanded": 5694
+      },
+      "s3-1": {
+       "ok": true,
+       "program": [
+        "m24",
+        "m1"
+       ],
+       "expanded": 5694
+      },
+      "s3-2": {
+       "ok": true,
+       "program": [
+        "c2",
+        "m19"
+       ],
+       "expanded": 5694
+      },
+      "s3-3": {
+       "ok": true,
+       "program": [
+        "c3",
+        "m30"
+       ],
+       "expanded": 5694
+      },
+      "s3-4": {
+       "ok": true,
+       "program": [
+        "c4",
+        "m8"
+       ],
+       "expanded": 5694
+      },
+      "s3-5": {
+       "ok": true,
+       "program": [
+        "c5",
+        "m11"
+       ],
+       "expanded": 5694
+      },
+      "s3-6": {
+       "ok": true,
+       "program": [
+        "c6",
+        "m4"
+       ],
+       "expanded": 5694
+      },
+      "s3-7": {
+       "ok": true,
+       "program": [
+        "c7",
+        "m24"
+       ],
+       "expanded": 5694
+      },
+      "s3-8": {
+       "ok": true,
+       "program": [
+        "c8",
+        "m4"
+       ],
+       "expanded": 5694
+      },
+      "s3-9": {
+       "ok": true,
+       "program": [
+        "d3"
+       ],
+       "expanded": 3978
+      },
+      "s3-10": {
+       "ok": true,
+       "program": [
+        "c10",
+        "m21"
+       ],
+       "expanded": 5694
+      },
+      "s3-11": {
+       "ok": true,
+       "program": [
+        "c11",
+        "m4"
+       ],
+       "expanded": 5694
+      }
+     },
+     "vultr-b": {
+      "s2-0": {
+       "ok": true,
+       "program": [
+        "m2"
+       ],
+       "expanded": 234
+      },
+      "s2-1": {
+       "ok": true,
+       "program": [
+        "m28",
+        "m18"
+       ],
+       "expanded": 5694
+      },
+      "s2-2": {
+       "ok": true,
+       "program": [
+        "m24",
+        "c14"
+       ],
+       "expanded": 5694
+      },
+      "s2-3": {
+       "ok": true,
+       "program": [
+        "m31",
+        "m15"
+       ],
+       "expanded": 5694
+      },
+      "s2-4": {
+       "ok": true,
+       "program": [
+        "m9",
+        "m12"
+       ],
+       "expanded": 5694
+      },
+      "s2-5": {
+       "ok": true,
+       "program": [
+        "m2",
+        "m33"
+       ],
+       "expanded": 5694
+      },
+      "s2-6": {
+       "ok": true,
+       "program": [
+        "m22",
+        "m24"
+       ],
+       "expanded": 5694
+      },
+      "s2-7": {
+       "ok": true,
+       "program": [
+        "m15",
+        5
+       ],
+       "expanded": 5694
+      },
+      "s2-8": {
+       "ok": true,
+       "program": [
+        "m9",
+        "m25"
+       ],
+       "expanded": 5694
+      },
+      "s2-9": {
+       "ok": true,
+       "program": [
+        "m22",
+        5
+       ],
+       "expanded": 5694
+      },
+      "s2-10": {
+       "ok": true,
+       "program": [
+        "m14",
+        "m17"
+       ],
+       "expanded": 5694
+      },
+      "s2-11": {
+       "ok": true,
+       "program": [
+        "m1",
+        "m20"
+       ],
+       "expanded": 5694
+      },
+      "s3-0": {
+       "ok": true,
+       "program": [
+        "c0",
+        "m33"
+       ],
+       "expanded": 5694
+      },
+      "s3-1": {
+       "ok": true,
+       "program": [
+        "m24",
+        "m1"
+       ],
+       "expanded": 5694
+      },
+      "s3-2": {
+       "ok": true,
+       "program": [
+        "c2",
+        "m19"
+       ],
+       "expanded": 5694
+      },
+      "s3-3": {
+       "ok": true,
+       "program": [
+        "c3",
+        "m30"
+       ],
+       "expanded": 5694
+      },
+      "s3-4": {
+       "ok": true,
+       "program": [
+        "c4",
+        "m8"
+       ],
+       "expanded": 5694
+      },
+      "s3-5": {
+       "ok": true,
+       "program": [
+        "c5",
+        "m11"
+       ],
+       "expanded": 5694
+      },
+      "s3-6": {
+       "ok": true,
+       "program": [
+        "c6",
+        "m4"
+       ],
+       "expanded": 5694
+      },
+      "s3-7": {
+       "ok": true,
+       "program": [
+        "c7",
+        "m24"
+       ],
+       "expanded": 5694
+      },
+      "s3-8": {
+       "ok": true,
+       "program": [
+        "c8",
+        "m4"
+       ],
+       "expanded": 5694
+      },
+      "s3-9": {
+       "ok": true,
+       "program": [
+        "d3"
+       ],
+       "expanded": 3978
+      },
+      "s3-10": {
+       "ok": true,
+       "program": [
+        "c10",
+        "m21"
+       ],
+       "expanded": 5694
+      },
+      "s3-11": {
+       "ok": true,
+       "program": [
+        "c11",
+        "m4"
+       ],
+       "expanded": 5694
+      }
+     }
+    },
+    "quorum": [
+     {
+      "id": "s2-0",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s2-1",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s2-2",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s2-3",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s2-4",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s2-5",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s2-6",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s2-7",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s2-8",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s2-9",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s2-10",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s2-11",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s3-0",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s3-1",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s3-2",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s3-3",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s3-4",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s3-5",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s3-6",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s3-7",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s3-8",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s3-9",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s3-10",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s3-11",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     }
+    ]
+   },
+   "salt2": {
+    "tasks": [
+     {
+      "id": "s2-0",
+      "owners": [
+       "faun",
+       "cetus"
+      ],
+      "target": [
+       2,
+       4,
+       18,
+       56,
+       130,
+       252
+      ]
+     },
+     {
+      "id": "s2-1",
+      "owners": [
+       "faun",
+       "draco"
+      ],
+      "target": [
+       0,
+       49,
+       676,
+       942,
+       241,
+       820
+      ]
+     },
+     {
+      "id": "s2-2",
+      "owners": [
+       "atlas",
+       "draco"
+      ],
+      "target": [
+       81,
+       784,
+       64,
+       6,
+       588,
+       888
+      ]
+     },
+     {
+      "id": "s2-3",
+      "owners": [
+       "faun",
+       "cetus"
+      ],
+      "target": [
+       2,
+       8,
+       18,
+       32,
+       50,
+       72
+      ]
+     },
+     {
+      "id": "s2-4",
+      "owners": [
+       "borealis",
+       "cetus"
+      ],
+      "target": [
+       28,
+       24,
+       20,
+       16,
+       12,
+       8
+      ]
+     },
+     {
+      "id": "s2-5",
+      "owners": [
+       "atlas",
+       "faun"
+      ],
+      "target": [
+       1007,
+       1000,
+       883,
+       8,
+       131,
+       585
+      ]
+     },
+     {
+      "id": "s2-6",
+      "owners": [
+       "cetus",
+       "borealis"
+      ],
+      "target": [
+       7,
+       23,
+       71,
+       151,
+       263,
+       407
+      ]
+     },
+     {
+      "id": "s2-7",
+      "owners": [
+       "borealis",
+       "cetus"
+      ],
+      "target": [
+       392,
+       450,
+       512,
+       578,
+       648,
+       722
+      ]
+     },
+     {
+      "id": "s2-8",
+      "owners": [
+       "eris",
+       "draco"
+      ],
+      "target": [
+       1,
+       4,
+       189,
+       148,
+       694,
+       939
+      ]
+     },
+     {
+      "id": "s2-9",
+      "owners": [
+       "eris",
+       "cetus"
+      ],
+      "target": [
+       1005,
+       991,
+       953,
+       879,
+       757,
+       575
+      ]
+     },
+     {
+      "id": "s2-10",
+      "owners": [
+       "borealis",
+       "faun"
+      ],
+      "target": [
+       665,
+       279,
+       686,
+       829,
+       660,
+       131
+      ]
+     },
+     {
+      "id": "s2-11",
+      "owners": [
+       "borealis",
+       "eris"
+      ],
+      "target": [
+       727,
+       180,
+       720,
+       323,
+       1001,
+       730
+      ]
+     },
+     {
+      "id": "s3-0",
+      "owners": [
+       "eris",
+       "cetus"
+      ],
+      "target": [
+       130,
+       225,
+       155,
+       777,
+       960,
+       653
+      ]
+     },
+     {
+      "id": "s3-1",
+      "owners": [
+       "faun",
+       "borealis"
+      ],
+      "target": [
+       23,
+       25,
+       39,
+       77,
+       151,
+       273
+      ]
+     },
+     {
+      "id": "s3-2",
+      "owners": [
+       "draco",
+       "atlas"
+      ],
+      "target": [
+       10,
+       74,
+       70,
+       252,
+       823,
+       91
+      ]
+     },
+     {
+      "id": "s3-3",
+      "owners": [
+       "draco",
+       "eris"
+      ],
+      "target": [
+       667,
+       983,
+       730,
+       174,
+       547,
+       185
+      ]
+     },
+     {
+      "id": "s3-4",
+      "owners": [
+       "eris",
+       "draco"
+      ],
+      "target": [
+       507,
+       28,
+       973,
+       625,
+       1008,
+       1
+      ]
+     },
+     {
+      "id": "s3-5",
+      "owners": [
+       "atlas",
+       "eris"
+      ],
+      "target": [
+       133,
+       394,
+       61,
+       503,
+       151,
+       161
+      ]
+     },
+     {
+      "id": "s3-6",
+      "owners": [
+       "borealis",
+       "faun"
+      ],
+      "target": [
+       952,
+       948,
+       944,
+       940,
+       936,
+       932
+      ]
+     },
+     {
+      "id": "s3-7",
+      "owners": [
+       "cetus",
+       "faun"
+      ],
+      "target": [
+       989,
+       985,
+       957,
+       881,
+       733,
+       489
+      ]
+     },
+     {
+      "id": "s3-8",
+      "owners": [
+       "cetus",
+       "eris"
+      ],
+      "target": [
+       695,
+       184,
+       869,
+       511,
+       528,
+       192
+      ]
+     },
+     {
+      "id": "s3-9",
+      "owners": [
+       "cetus",
+       "atlas"
+      ],
+      "target": [
+       9,
+       7,
+       1,
+       1000,
+       986,
+       968
+      ]
+     },
+     {
+      "id": "s3-10",
+      "owners": [
+       "atlas",
+       "cetus"
+      ],
+      "target": [
+       945,
+       937,
+       929,
+       921,
+       913,
+       905
+      ]
+     },
+     {
+      "id": "s3-11",
+      "owners": [
+       "cetus",
+       "atlas"
+      ],
+      "target": [
+       1007,
+       1003,
+       975,
+       899,
+       751,
+       507
+      ]
+     }
+    ],
+    "local_results": {
+     "s2-0": {
+      "ok": true,
+      "program": [
+       "m26"
+      ]
+     },
+     "s2-1": {
+      "ok": true,
+      "program": [
+       "m5",
+       "m27"
+      ]
+     },
+     "s2-2": {
+      "ok": true,
+      "program": [
+       "m24",
+       "m27"
+      ]
+     },
+     "s2-3": {
+      "ok": true,
+      "program": [
+       "m0",
+       "c14"
+      ]
+     },
+     "s2-4": {
+      "ok": true,
+      "program": [
+       "m5",
+       "c10"
+      ]
+     },
+     "s2-5": {
+      "ok": true,
+      "program": [
+       "m18",
+       "m29"
+      ]
+     },
+     "s2-6": {
+      "ok": true,
+      "program": [
+       "m14",
+       "m19"
+      ]
+     },
+     "s2-7": {
+      "ok": true,
+      "program": [
+       "m7",
+       "m20"
+      ]
+     },
+     "s2-8": {
+      "ok": true,
+      "program": [
+       "m22",
+       "m33"
+      ]
+     },
+     "s2-9": {
+      "ok": true,
+      "program": [
+       "m4",
+       "m17"
+      ]
+     },
+     "s2-10": {
+      "ok": true,
+      "program": [
+       "m13",
+       "m29"
+      ]
+     },
+     "s2-11": {
+      "ok": true,
+      "program": [
+       "m31",
+       "m10"
+      ]
+     },
+     "s3-0": {
+      "ok": true,
+      "program": [
+       "c0",
+       "m26"
+      ]
+     },
+     "s3-1": {
+      "ok": true,
+      "program": [
+       "m25",
+       "m13"
+      ]
+     },
+     "s3-2": {
+      "ok": true,
+      "program": [
+       "c2",
+       "m0"
+      ]
+     },
+     "s3-3": {
+      "ok": true,
+      "program": [
+       "c3",
+       "m34"
+      ]
+     },
+     "s3-4": {
+      "ok": true,
+      "program": [
+       "c4",
+       "m21"
+      ]
+     },
+     "s3-5": {
+      "ok": true,
+      "program": [
+       "d5"
+      ]
+     },
+     "s3-6": {
+      "ok": true,
+      "program": [
+       "c6",
+       "m5"
+      ]
+     },
+     "s3-7": {
+      "ok": true,
+      "program": [
+       "c7",
+       "m17"
+      ]
+     },
+     "s3-8": {
+      "ok": true,
+      "program": [
+       "c8",
+       "m4"
+      ]
+     },
+     "s3-9": {
+      "ok": true,
+      "program": [
+       "c9",
+       "m0"
+      ]
+     },
+     "s3-10": {
+      "ok": true,
+      "program": [
+       "c10",
+       "m17"
+      ]
+     },
+     "s3-11": {
+      "ok": true,
+      "program": [
+       "c11",
+       "m0"
+      ]
+     }
+    },
+    "host_results": {
+     "local": {
+      "s2-0": {
+       "ok": true,
+       "program": [
+        "m26"
+       ]
+      },
+      "s2-1": {
+       "ok": true,
+       "program": [
+        "m5",
+        "m27"
+       ]
+      },
+      "s2-2": {
+       "ok": true,
+       "program": [
+        "m24",
+        "m27"
+       ]
+      },
+      "s2-3": {
+       "ok": true,
+       "program": [
+        "m0",
+        "c14"
+       ]
+      },
+      "s2-4": {
+       "ok": true,
+       "program": [
+        "m5",
+        "c10"
+       ]
+      },
+      "s2-5": {
+       "ok": true,
+       "program": [
+        "m18",
+        "m29"
+       ]
+      },
+      "s2-6": {
+       "ok": true,
+       "program": [
+        "m14",
+        "m19"
+       ]
+      },
+      "s2-7": {
+       "ok": true,
+       "program": [
+        "m7",
+        "m20"
+       ]
+      },
+      "s2-8": {
+       "ok": true,
+       "program": [
+        "m22",
+        "m33"
+       ]
+      },
+      "s2-9": {
+       "ok": true,
+       "program": [
+        "m4",
+        "m17"
+       ]
+      },
+      "s2-10": {
+       "ok": true,
+       "program": [
+        "m13",
+        "m29"
+       ]
+      },
+      "s2-11": {
+       "ok": true,
+       "program": [
+        "m31",
+        "m10"
+       ]
+      },
+      "s3-0": {
+       "ok": true,
+       "program": [
+        "c0",
+        "m26"
+       ]
+      },
+      "s3-1": {
+       "ok": true,
+       "program": [
+        "m25",
+        "m13"
+       ]
+      },
+      "s3-2": {
+       "ok": true,
+       "program": [
+        "c2",
+        "m0"
+       ]
+      },
+      "s3-3": {
+       "ok": true,
+       "program": [
+        "c3",
+        "m34"
+       ]
+      },
+      "s3-4": {
+       "ok": true,
+       "program": [
+        "c4",
+        "m21"
+       ]
+      },
+      "s3-5": {
+       "ok": true,
+       "program": [
+        "d5"
+       ]
+      },
+      "s3-6": {
+       "ok": true,
+       "program": [
+        "c6",
+        "m5"
+       ]
+      },
+      "s3-7": {
+       "ok": true,
+       "program": [
+        "c7",
+        "m17"
+       ]
+      },
+      "s3-8": {
+       "ok": true,
+       "program": [
+        "c8",
+        "m4"
+       ]
+      },
+      "s3-9": {
+       "ok": true,
+       "program": [
+        "c9",
+        "m0"
+       ]
+      },
+      "s3-10": {
+       "ok": true,
+       "program": [
+        "c10",
+        "m17"
+       ]
+      },
+      "s3-11": {
+       "ok": true,
+       "program": [
+        "c11",
+        "m0"
+       ]
+      }
+     },
+     "vultr-a": {
+      "s2-0": {
+       "ok": true,
+       "program": [
+        "m26"
+       ],
+       "expanded": 2028
+      },
+      "s2-1": {
+       "ok": true,
+       "program": [
+        "m5",
+        "m27"
+       ],
+       "expanded": 5694
+      },
+      "s2-2": {
+       "ok": true,
+       "program": [
+        "m24",
+        "m27"
+       ],
+       "expanded": 5694
+      },
+      "s2-3": {
+       "ok": true,
+       "program": [
+        "m0",
+        "c14"
+       ],
+       "expanded": 5694
+      },
+      "s2-4": {
+       "ok": true,
+       "program": [
+        "m5",
+        "c10"
+       ],
+       "expanded": 5694
+      },
+      "s2-5": {
+       "ok": true,
+       "program": [
+        "m18",
+        "m29"
+       ],
+       "expanded": 5694
+      },
+      "s2-6": {
+       "ok": true,
+       "program": [
+        "m14",
+        "m19"
+       ],
+       "expanded": 5694
+      },
+      "s2-7": {
+       "ok": true,
+       "program": [
+        "m7",
+        "m20"
+       ],
+       "expanded": 5694
+      },
+      "s2-8": {
+       "ok": true,
+       "program": [
+        "m22",
+        "m33"
+       ],
+       "expanded": 5694
+      },
+      "s2-9": {
+       "ok": true,
+       "program": [
+        "m4",
+        "m17"
+       ],
+       "expanded": 5694
+      },
+      "s2-10": {
+       "ok": true,
+       "program": [
+        "m13",
+        "m29"
+       ],
+       "expanded": 5694
+      },
+      "s2-11": {
+       "ok": true,
+       "program": [
+        "m31",
+        "m10"
+       ],
+       "expanded": 5694
+      },
+      "s3-0": {
+       "ok": true,
+       "program": [
+        "c0",
+        "m26"
+       ],
+       "expanded": 5694
+      },
+      "s3-1": {
+       "ok": true,
+       "program": [
+        "m25",
+        "m13"
+       ],
+       "expanded": 5694
+      },
+      "s3-2": {
+       "ok": true,
+       "program": [
+        "c2",
+        "m0"
+       ],
+       "expanded": 5694
+      },
+      "s3-3": {
+       "ok": true,
+       "program": [
+        "c3",
+        "m34"
+       ],
+       "expanded": 5694
+      },
+      "s3-4": {
+       "ok": true,
+       "program": [
+        "c4",
+        "m21"
+       ],
+       "expanded": 5694
+      },
+      "s3-5": {
+       "ok": true,
+       "program": [
+        "d5"
+       ],
+       "expanded": 4134
+      },
+      "s3-6": {
+       "ok": true,
+       "program": [
+        "c6",
+        "m5"
+       ],
+       "expanded": 5694
+      },
+      "s3-7": {
+       "ok": true,
+       "program": [
+        "c7",
+        "m17"
+       ],
+       "expanded": 5694
+      },
+      "s3-8": {
+       "ok": true,
+       "program": [
+        "c8",
+        "m4"
+       ],
+       "expanded": 5694
+      },
+      "s3-9": {
+       "ok": true,
+       "program": [
+        "c9",
+        "m0"
+       ],
+       "expanded": 5694
+      },
+      "s3-10": {
+       "ok": true,
+       "program": [
+        "c10",
+        "m17"
+       ],
+       "expanded": 5694
+      },
+      "s3-11": {
+       "ok": true,
+       "program": [
+        "c11",
+        "m0"
+       ],
+       "expanded": 5694
+      }
+     },
+     "vultr-b": {
+      "s2-0": {
+       "ok": true,
+       "program": [
+        "m26"
+       ],
+       "expanded": 2028
+      },
+      "s2-1": {
+       "ok": true,
+       "program": [
+        "m5",
+        "m27"
+       ],
+       "expanded": 5694
+      },
+      "s2-2": {
+       "ok": true,
+       "program": [
+        "m24",
+        "m27"
+       ],
+       "expanded": 5694
+      },
+      "s2-3": {
+       "ok": true,
+       "program": [
+        "m0",
+        "c14"
+       ],
+       "expanded": 5694
+      },
+      "s2-4": {
+       "ok": true,
+       "program": [
+        "m5",
+        "c10"
+       ],
+       "expanded": 5694
+      },
+      "s2-5": {
+       "ok": true,
+       "program": [
+        "m18",
+        "m29"
+       ],
+       "expanded": 5694
+      },
+      "s2-6": {
+       "ok": true,
+       "program": [
+        "m14",
+        "m19"
+       ],
+       "expanded": 5694
+      },
+      "s2-7": {
+       "ok": true,
+       "program": [
+        "m7",
+        "m20"
+       ],
+       "expanded": 5694
+      },
+      "s2-8": {
+       "ok": true,
+       "program": [
+        "m22",
+        "m33"
+       ],
+       "expanded": 5694
+      },
+      "s2-9": {
+       "ok": true,
+       "program": [
+        "m4",
+        "m17"
+       ],
+       "expanded": 5694
+      },
+      "s2-10": {
+       "ok": true,
+       "program": [
+        "m13",
+        "m29"
+       ],
+       "expanded": 5694
+      },
+      "s2-11": {
+       "ok": true,
+       "program": [
+        "m31",
+        "m10"
+       ],
+       "expanded": 5694
+      },
+      "s3-0": {
+       "ok": true,
+       "program": [
+        "c0",
+        "m26"
+       ],
+       "expanded": 5694
+      },
+      "s3-1": {
+       "ok": true,
+       "program": [
+        "m25",
+        "m13"
+       ],
+       "expanded": 5694
+      },
+      "s3-2": {
+       "ok": true,
+       "program": [
+        "c2",
+        "m0"
+       ],
+       "expanded": 5694
+      },
+      "s3-3": {
+       "ok": true,
+       "program": [
+        "c3",
+        "m34"
+       ],
+       "expanded": 5694
+      },
+      "s3-4": {
+       "ok": true,
+       "program": [
+        "c4",
+        "m21"
+       ],
+       "expanded": 5694
+      },
+      "s3-5": {
+       "ok": true,
+       "program": [
+        "d5"
+       ],
+       "expanded": 4134
+      },
+      "s3-6": {
+       "ok": true,
+       "program": [
+        "c6",
+        "m5"
+       ],
+       "expanded": 5694
+      },
+      "s3-7": {
+       "ok": true,
+       "program": [
+        "c7",
+        "m17"
+       ],
+       "expanded": 5694
+      },
+      "s3-8": {
+       "ok": true,
+       "program": [
+        "c8",
+        "m4"
+       ],
+       "expanded": 5694
+      },
+      "s3-9": {
+       "ok": true,
+       "program": [
+        "c9",
+        "m0"
+       ],
+       "expanded": 5694
+      },
+      "s3-10": {
+       "ok": true,
+       "program": [
+        "c10",
+        "m17"
+       ],
+       "expanded": 5694
+      },
+      "s3-11": {
+       "ok": true,
+       "program": [
+        "c11",
+        "m0"
+       ],
+       "expanded": 5694
+      }
+     }
+    },
+    "quorum": [
+     {
+      "id": "s2-0",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s2-1",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s2-2",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s2-3",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s2-4",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s2-5",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s2-6",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s2-7",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s2-8",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s2-9",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s2-10",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s2-11",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s3-0",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s3-1",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s3-2",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s3-3",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s3-4",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s3-5",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s3-6",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s3-7",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s3-8",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s3-9",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s3-10",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     },
+     {
+      "id": "s3-11",
+      "votes": {
+       "local": true,
+       "vultr-a": true,
+       "vultr-b": true
+      },
+      "accepted": true
+     }
+    ]
+   }
+  },
+  "libraries": {
+   "full": [
+    {
+     "key": "m0",
+     "ops": [
+      0,
+      0
+     ],
+     "beh": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "owner": "atlas",
+     "kind": "macro"
+    },
+    {
+     "key": "m1",
+     "ops": [
+      0,
+      1
+     ],
+     "beh": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "owner": "borealis",
+     "kind": "macro"
+    },
+    {
+     "key": "m2",
+     "ops": [
+      0,
+      2
+     ],
+     "beh": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12
+     ],
+     "owner": "cetus",
+     "kind": "macro"
+    },
+    {
+     "key": "m3",
+     "ops": [
+      0,
+      3
+     ],
+     "beh": [
+      1,
+      4,
+      9,
+      16,
+      25,
+      36
+     ],
+     "owner": "draco",
+     "kind": "macro"
+    },
+    {
+     "key": "m4",
+     "ops": [
+      0,
+      4
+     ],
+     "beh": [
+      2,
+      9,
+      28,
+      65,
+      126,
+      217
+     ],
+     "owner": "eris",
+     "kind": "macro"
+    },
+    {
+     "key": "m5",
+     "ops": [
+      0,
+      5
+     ],
+     "beh": [
+      1008,
+      1007,
+      1006,
+      1005,
+      1004,
+      1003
+     ],
+     "owner": "faun",
+     "kind": "macro"
+    },
+    {
+     "key": "m6",
+     "ops": [
+      1,
+      0
+     ],
+     "beh": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "owner": "atlas",
+     "kind": "macro"
+    },
+    {
+     "key": "m7",
+     "ops": [
+      1,
+      1
+     ],
+     "beh": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+     ],
+     "owner": "borealis",
+     "kind": "macro"
+    },
+    {
+     "key": "m8",
+     "ops": [
+      1,
+      2
+     ],
+     "beh": [
+      14,
+      16,
+      18,
+      20,
+      22,
+      24
+     ],
+     "owner": "cetus",
+     "kind": "macro"
+    },
+    {
+     "key": "m9",
+     "ops": [
+      1,
+      3
+     ],
+     "beh": [
+      49,
+      64,
+      81,
+      100,
+      121,
+      144
+     ],
+     "owner": "draco",
+     "kind": "macro"
+    },
+    {
+     "key": "m10",
+     "ops": [
+      1,
+      4
+     ],
+     "beh": [
+      344,
+      513,
+      730,
+      1001,
+      323,
+      720
+     ],
+     "owner": "eris",
+     "kind": "macro"
+    },
+    {
+     "key": "m11",
+     "ops": [
+      1,
+      5
+     ],
+     "beh": [
+      1002,
+      1001,
+      1000,
+      999,
+      998,
+      997
+     ],
+     "owner": "faun",
+     "kind": "macro"
+    },
+    {
+     "key": "m12",
+     "ops": [
+      2,
+      0
+     ],
+     "beh": [
+      1,
+      3,
+      5,
+      7,
+      9,
+      11
+     ],
+     "owner": "atlas",
+     "kind": "macro"
+    },
+    {
+     "key": "m13",
+     "ops": [
+      2,
+      1
+     ],
+     "beh": [
+      7,
+      9,
+      11,
+      13,
+      15,
+      17
+     ],
+     "owner": "borealis",
+     "kind": "macro"
+    },
+    {
+     "key": "m14",
+     "ops": [
+      2,
+      2
+     ],
+     "beh": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20
+     ],
+     "owner": "cetus",
+     "kind": "macro"
+    },
+    {
+     "key": "m15",
+     "ops": [
+      2,
+      3
+     ],
+     "beh": [
+      0,
+      4,
+      16,
+      36,
+      64,
+      100
+     ],
+     "owner": "draco",
+     "kind": "macro"
+    },
+    {
+     "key": "m16",
+     "ops": [
+      2,
+      4
+     ],
+     "beh": [
+      1,
+      9,
+      65,
+      217,
+      513,
+      1001
+     ],
+     "owner": "eris",
+     "kind": "macro"
+    },
+    {
+     "key": "m17",
+     "ops": [
+      2,
+      5
+     ],
+     "beh": [
+      0,
+      1007,
+      1005,
+      1003,
+      1001,
+      999
+     ],
+     "owner": "faun",
+     "kind": "macro"
+    },
+    {
+     "key": "m18",
+     "ops": [
+      3,
+      0
+     ],
+     "beh": [
+      1,
+      2,
+      5,
+      10,
+      17,
+      26
+     ],
+     "owner": "atlas",
+     "kind": "macro"
+    },
+    {
+     "key": "m19",
+     "ops": [
+      3,
+      1
+     ],
+     "beh": [
+      7,
+      8,
+      11,
+      16,
+      23,
+      32
+     ],
+     "owner": "borealis",
+     "kind": "macro"
+    },
+    {
+     "key": "m20",
+     "ops": [
+      3,
+      2
+     ],
+     "beh": [
+      0,
+      2,
+      8,
+      18,
+      32,
+      50
+     ],
+     "owner": "cetus",
+     "kind": "macro"
+    },
+    {
+     "key": "m21",
+     "ops": [
+      3,
+      3
+     ],
+     "beh": [
+      0,
+      1,
+      16,
+      81,
+      256,
+      625
+     ],
+     "owner": "draco",
+     "kind": "macro"
+    },
+    {
+     "key": "m22",
+     "ops": [
+      3,
+      4
+     ],
+     "beh": [
+      1,
+      2,
+      65,
+      730,
+      61,
+      491
+     ],
+     "owner": "eris",
+     "kind": "macro"
+    },
+    {
+     "key": "m23",
+     "ops": [
+      3,
+      5
+     ],
+     "beh": [
+      0,
+      1008,
+      1005,
+      1000,
+      993,
+      984
+     ],
+     "owner": "faun",
+     "kind": "macro"
+    },
+    {
+     "key": "m24",
+     "ops": [
+      4,
+      0
+     ],
+     "beh": [
+      2,
+      3,
+      10,
+      29,
+      66,
+      127
+     ],
+     "owner": "atlas",
+     "kind": "macro"
+    },
+    {
+     "key": "m25",
+     "ops": [
+      4,
+      1
+     ],
+     "beh": [
+      8,
+      9,
+      16,
+      35,
+      72,
+      133
+     ],
+     "owner": "borealis",
+     "kind": "macro"
+    },
+    {
+     "key": "m26",
+     "ops": [
+      4,
+      2
+     ],
+     "beh": [
+      2,
+      4,
+      18,
+      56,
+      130,
+      252
+     ],
+     "owner": "cetus",
+     "kind": "macro"
+    },
+    {
+     "key": "m27",
+     "ops": [
+      4,
+      3
+     ],
+     "beh": [
+      1,
+      4,
+      81,
+      784,
+      189,
+      741
+     ],
+     "owner": "draco",
+     "kind": "macro"
+    },
+    {
+     "key": "m28",
+     "ops": [
+      4,
+      4
+     ],
+     "beh": [
+      2,
+      9,
+      730,
+      764,
+      178,
+      539
+     ],
+     "owner": "eris",
+     "kind": "macro"
+    },
+    {
+     "key": "m29",
+     "ops": [
+      4,
+      5
+     ],
+     "beh": [
+      1008,
+      1007,
+      1000,
+      981,
+      944,
+      883
+     ],
+     "owner": "faun",
+     "kind": "macro"
+    },
+    {
+     "key": "m30",
+     "ops": [
+      5,
+      0
+     ],
+     "beh": [
+      1,
+      0,
+      1008,
+      1007,
+      1006,
+      1005
+     ],
+     "owner": "atlas",
+     "kind": "macro"
+    },
+    {
+     "key": "m31",
+     "ops": [
+      5,
+      1
+     ],
+     "beh": [
+      7,
+      6,
+      5,
+      4,
+      3,
+      2
+     ],
+     "owner": "borealis",
+     "kind": "macro"
+    },
+    {
+     "key": "m32",
+     "ops": [
+      5,
+      2
+     ],
+     "beh": [
+      0,
+      1007,
+      1005,
+      1003,
+      1001,
+      999
+     ],
+     "owner": "cetus",
+     "kind": "macro"
+    },
+    {
+     "key": "m33",
+     "ops": [
+      5,
+      3
+     ],
+     "beh": [
+      0,
+      1,
+      4,
+      9,
+      16,
+      25
+     ],
+     "owner": "draco",
+     "kind": "macro"
+    },
+    {
+     "key": "m34",
+     "ops": [
+      5,
+      4
+     ],
+     "beh": [
+      1,
+      0,
+      1002,
+      983,
+      946,
+      885
+     ],
+     "owner": "eris",
+     "kind": "macro"
+    },
+    {
+     "key": "m35",
+     "ops": [
+      5,
+      5
+     ],
+     "beh": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "owner": "faun",
+     "kind": "macro"
+    },
+    {
+     "key": "c0",
+     "ops": [
+      2,
+      4,
+      4,
+      2
+     ],
+     "beh": [
+      4,
+      451,
+      356,
+      342,
+      978,
+      996
+     ],
+     "owner": "eris",
+     "kind": "compound"
+    },
+    {
+     "key": "c1",
+     "ops": [
+      4,
+      5,
+      5,
+      1
+     ],
+     "beh": [
+      8,
+      9,
+      16,
+      35,
+      72,
+      133
+     ],
+     "owner": "faun",
+     "kind": "compound"
+    },
+    {
+     "key": "c2",
+     "ops": [
+      2,
+      3,
+      4,
+      1
+     ],
+     "beh": [
+      8,
+      72,
+      68,
+      250,
+      821,
+      89
+     ],
+     "owner": "draco",
+     "kind": "compound"
+    },
+    {
+     "key": "c3",
+     "ops": [
+      2,
+      3,
+      5,
+      1
+     ],
+     "beh": [
+      7,
+      3,
+      1000,
+      980,
+      952,
+      916
+     ],
+     "owner": "draco",
+     "kind": "compound"
+    },
+    {
+     "key": "c4",
+     "ops": [
+      4,
+      4,
+      0,
+      3
+     ],
+     "beh": [
+      9,
+      100,
+      600,
+      5,
+      762,
+      1008
+     ],
+     "owner": "eris",
+     "kind": "compound"
+    },
+    {
+     "key": "c5",
+     "ops": [
+      1,
+      0,
+      4,
+      5
+     ],
+     "beh": [
+      496,
+      279,
+      8,
+      686,
+      289,
+      829
+     ],
+     "owner": "atlas",
+     "kind": "compound"
+    },
+    {
+     "key": "c6",
+     "ops": [
+      1,
+      1,
+      2,
+      2
+     ],
+     "beh": [
+      56,
+      60,
+      64,
+      68,
+      72,
+      76
+     ],
+     "owner": "borealis",
+     "kind": "compound"
+    },
+    {
+     "key": "c7",
+     "ops": [
+      4,
+      2,
+      1,
+      0
+     ],
+     "beh": [
+      10,
+      12,
+      26,
+      64,
+      138,
+      260
+     ],
+     "owner": "cetus",
+     "kind": "compound"
+    },
+    {
+     "key": "c8",
+     "ops": [
+      4,
+      2,
+      4,
+      4
+     ],
+     "beh": [
+      730,
+      178,
+      422,
+      473,
+      514,
+      491
+     ],
+     "owner": "cetus",
+     "kind": "compound"
+    },
+    {
+     "key": "c9",
+     "ops": [
+      3,
+      2,
+      5,
+      1
+     ],
+     "beh": [
+      7,
+      5,
+      1008,
+      998,
+      984,
+      966
+     ],
+     "owner": "cetus",
+     "kind": "compound"
+    },
+    {
+     "key": "c10",
+     "ops": [
+      1,
+      0,
+      2,
+      2
+     ],
+     "beh": [
+      32,
+      36,
+      40,
+      44,
+      48,
+      52
+     ],
+     "owner": "atlas",
+     "kind": "compound"
+    },
+    {
+     "key": "c11",
+     "ops": [
+      4,
+      2,
+      2,
+      5
+     ],
+     "beh": [
+      1005,
+      1001,
+      973,
+      897,
+      749,
+      505
+     ],
+     "owner": "cetus",
+     "kind": "compound"
+    },
+    {
+     "key": "c12",
+     "ops": [
+      4,
+      5,
+      0,
+      1
+     ],
+     "beh": [
+      7,
+      6,
+      1008,
+      989,
+      952,
+      891
+     ],
+     "owner": "faun",
+     "kind": "compound"
+    },
+    {
+     "key": "c13",
+     "ops": [
+      3,
+      3,
+      1,
+      4
+     ],
+     "beh": [
+      344,
+      513,
+      60,
+      398,
+      187,
+      313
+     ],
+     "owner": "draco",
+     "kind": "compound"
+    },
+    {
+     "key": "c14",
+     "ops": [
+      5,
+      0,
+      3,
+      2
+     ],
+     "beh": [
+      2,
+      0,
+      2,
+      8,
+      18,
+      32
+     ],
+     "owner": "atlas",
+     "kind": "compound"
+    },
+    {
+     "key": "c15",
+     "ops": [
+      4,
+      3,
+      5,
+      0
+     ],
+     "beh": [
+      0,
+      1006,
+      929,
+      226,
+      821,
+      269
+     ],
+     "owner": "draco",
+     "kind": "compound"
+    },
+    {
+     "key": "d0",
+     "ops": [
+      2,
+      4,
+      4,
+      2,
+      4,
+      1
+     ],
+     "beh": [
+      72,
+      624,
+      589,
+      900,
+      487,
+      838
+     ],
+     "owner": "borealis",
+     "kind": "compound"
+    },
+    {
+     "key": "d1",
+     "ops": [
+      4,
+      5,
+      5,
+      1,
+      5,
+      1
+     ],
+     "beh": [
+      1008,
+      1007,
+      1000,
+      981,
+      944,
+      883
+     ],
+     "owner": "borealis",
+     "kind": "compound"
+    },
+    {
+     "key": "d2",
+     "ops": [
+      2,
+      3,
+      4,
+      1,
+      2,
+      0
+     ],
+     "beh": [
+      17,
+      145,
+      137,
+      501,
+      634,
+      179
+     ],
+     "owner": "atlas",
+     "kind": "compound"
+    },
+    {
+     "key": "d3",
+     "ops": [
+      2,
+      3,
+      5,
+      1,
+      1,
+      4
+     ],
+     "beh": [
+      727,
+      1001,
+      1002,
+      452,
+      117,
+      624
+     ],
+     "owner": "eris",
+     "kind": "compound"
+    },
+    {
+     "key": "d4",
+     "ops": [
+      4,
+      4,
+      0,
+      3,
+      5,
+      3
+     ],
+     "beh": [
+      81,
+      919,
+      796,
+      25,
+      469,
+      1
+     ],
+     "owner": "draco",
+     "kind": "compound"
+    },
+    {
+     "key": "d5",
+     "ops": [
+      1,
+      0,
+      4,
+      5,
+      2,
+      4
+     ],
+     "beh": [
+      133,
+      394,
+      61,
+      503,
+      151,
+      161
+     ],
+     "owner": "eris",
+     "kind": "compound"
+    },
+    {
+     "key": "d6",
+     "ops": [
+      1,
+      1,
+      2,
+      2,
+      2,
+      3
+     ],
+     "beh": [
+      436,
+      274,
+      240,
+      334,
+      556,
+      906
+     ],
+     "owner": "draco",
+     "kind": "compound"
+    },
+    {
+     "key": "d7",
+     "ops": [
+      4,
+      2,
+      1,
+      0,
+      5,
+      0
+     ],
+     "beh": [
+      1000,
+      998,
+      984,
+      946,
+      872,
+      750
+     ],
+     "owner": "atlas",
+     "kind": "compound"
+    },
+    {
+     "key": "d8",
+     "ops": [
+      4,
+      2,
+      4,
+      4,
+      3,
+      0
+     ],
+     "beh": [
+      149,
+      406,
+      501,
+      741,
+      848,
+      940
+     ],
+     "owner": "atlas",
+     "kind": "compound"
+    },
+    {
+     "key": "d9",
+     "ops": [
+      3,
+      2,
+      5,
+      1,
+      5,
+      0
+     ],
+     "beh": [
+      1003,
+      1005,
+      2,
+      12,
+      26,
+      44
+     ],
+     "owner": "atlas",
+     "kind": "compound"
+    },
+    {
+     "key": "d10",
+     "ops": [
+      1,
+      0,
+      2,
+      2,
+      3,
+      2
+     ],
+     "beh": [
+      30,
+      574,
+      173,
+      845,
+      572,
+      363
+     ],
+     "owner": "cetus",
+     "kind": "compound"
+    },
+    {
+     "key": "d11",
+     "ops": [
+      4,
+      2,
+      2,
+      5,
+      5,
+      0
+     ],
+     "beh": [
+      5,
+      9,
+      37,
+      113,
+      261,
+      505
+     ],
+     "owner": "atlas",
+     "kind": "compound"
+    },
+    {
+     "key": "e0",
+     "ops": [
+      2,
+      4,
+      4,
+      2,
+      2,
+      3,
+      4,
+      1
+     ],
+     "beh": [
+      821,
+      580,
+      213,
+      292,
+      255,
+      344
+     ],
+     "owner": "eris",
+     "kind": "compound"
+    },
+    {
+     "key": "e1",
+     "ops": [
+      4,
+      5,
+      5,
+      1,
+      2,
+      3,
+      4,
+      1
+     ],
+     "beh": [
+      581,
+      860,
+      356,
+      581,
+      510,
+      546
+     ],
+     "owner": "faun",
+     "kind": "compound"
+    },
+    {
+     "key": "e2",
+     "ops": [
+      2,
+      3,
+      4,
+      1,
+      2,
+      4,
+      4,
+      2
+     ],
+     "beh": [
+      923,
+      342,
+      867,
+      486,
+      744,
+      431
+     ],
+     "owner": "draco",
+     "kind": "compound"
+    },
+    {
+     "key": "e3",
+     "ops": [
+      2,
+      3,
+      5,
+      1,
+      1,
+      0,
+      2,
+      2
+     ],
+     "beh": [
+      60,
+      44,
+      1005,
+      925,
+      813,
+      669
+     ],
+     "owner": "draco",
+     "kind": "compound"
+    },
+    {
+     "key": "e4",
+     "ops": [
+      4,
+      4,
+      0,
+      3,
+      3,
+      3,
+      1,
+      4
+     ],
+     "beh": [
+      480,
+      498,
+      837,
+      313,
+      217,
+      513
+     ],
+     "owner": "eris",
+     "kind": "compound"
+    },
+    {
+     "key": "e5",
+     "ops": [
+      1,
+      0,
+      4,
+      5,
+      2,
+      4,
+      4,
+      2
+     ],
+     "beh": [
+      309,
+      864,
+      923,
+      752,
+      488,
+      116
+     ],
+     "owner": "atlas",
+     "kind": "compound"
+    },
+    {
+     "key": "e6",
+     "ops": [
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      5,
+      1,
+      1,
+      4
+     ],
+     "beh": [
+      891,
+      781,
+      794,
+      285,
+      113,
+      331
+     ],
+     "owner": "borealis",
+     "kind": "compound"
+    },
+    {
+     "key": "e7",
+     "ops": [
+      4,
+      2,
+      1,
+      0,
+      2,
+      4,
+      4,
+      2
+     ],
+     "beh": [
+      570,
+      704,
+      912,
+      225,
+      858,
+      711
+     ],
+     "owner": "cetus",
+     "kind": "compound"
+    }
+   ],
+   "hosts": {
+    "local": [
+     {
+      "key": "m0",
+      "ops": [
+       0,
+       0
+      ],
+      "beh": [
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ],
+      "owner": "atlas",
+      "kind": "macro"
+     },
+     {
+      "key": "m1",
+      "ops": [
+       0,
+       1
+      ],
+      "beh": [
+       8,
+       9,
+       10,
+       11,
+       12,
+       13
+      ],
+      "owner": "borealis",
+      "kind": "macro"
+     },
+     {
+      "key": "m6",
+      "ops": [
+       1,
+       0
+      ],
+      "beh": [
+       8,
+       9,
+       10,
+       11,
+       12,
+       13
+      ],
+      "owner": "atlas",
+      "kind": "macro"
+     },
+     {
+      "key": "m7",
+      "ops": [
+       1,
+       1
+      ],
+      "beh": [
+       14,
+       15,
+       16,
+       17,
+       18,
+       19
+      ],
+      "owner": "borealis",
+      "kind": "macro"
+     },
+     {
+      "key": "m12",
+      "ops": [
+       2,
+       0
+      ],
+      "beh": [
+       1,
+       3,
+       5,
+       7,
+       9,
+       11
+      ],
+      "owner": "atlas",
+      "kind": "macro"
+     },
+     {
+      "key": "m13",
+      "ops": [
+       2,
+       1
+      ],
+      "beh": [
+       7,
+       9,
+       11,
+       13,
+       15,
+       17
+      ],
+      "owner": "borealis",
+      "kind": "macro"
+     },
+     {
+      "key": "m18",
+      "ops": [
+       3,
+       0
+      ],
+      "beh": [
+       1,
+       2,
+       5,
+       10,
+       17,
+       26
+      ],
+      "owner": "atlas",
+      "kind": "macro"
+     },
+     {
+      "key": "m19",
+      "ops": [
+       3,
+       1
+      ],
+      "beh": [
+       7,
+       8,
+       11,
+       16,
+       23,
+       32
+      ],
+      "owner": "borealis",
+      "kind": "macro"
+     },
+     {
+      "key": "m24",
+      "ops": [
+       4,
+       0
+      ],
+      "beh": [
+       2,
+       3,
+       10,
+       29,
+       66,
+       127
+      ],
+      "owner": "atlas",
+      "kind": "macro"
+     },
+     {
+      "key": "m25",
+      "ops": [
+       4,
+       1
+      ],
+      "beh": [
+       8,
+       9,
+       16,
+       35,
+       72,
+       133
+      ],
+      "owner": "borealis",
+      "kind": "macro"
+     },
+     {
+      "key": "m30",
+      "ops": [
+       5,
+       0
+      ],
+      "beh": [
+       1,
+       0,
+       1008,
+       1007,
+       1006,
+       1005
+      ],
+      "owner": "atlas",
+      "kind": "macro"
+     },
+     {
+      "key": "m31",
+      "ops": [
+       5,
+       1
+      ],
+      "beh": [
+       7,
+       6,
+       5,
+       4,
+       3,
+       2
+      ],
+      "owner": "borealis",
+      "kind": "macro"
+     },
+     {
+      "key": "c5",
+      "ops": [
+       1,
+       0,
+       4,
+       5
+      ],
+      "beh": [
+       496,
+       279,
+       8,
+       686,
+       289,
+       829
+      ],
+      "owner": "atlas",
+      "kind": "compound"
+     },
+     {
+      "key": "c6",
+      "ops": [
+       1,
+       1,
+       2,
+       2
+      ],
+      "beh": [
+       56,
+       60,
+       64,
+       68,
+       72,
+       76
+      ],
+      "owner": "borealis",
+      "kind": "compound"
+     },
+     {
+      "key": "c10",
+      "ops": [
+       1,
+       0,
+       2,
+       2
+      ],
+      "beh": [
+       32,
+       36,
+       40,
+       44,
+       48,
+       52
+      ],
+      "owner": "atlas",
+      "kind": "compound"
+     },
+     {
+      "key": "c14",
+      "ops": [
+       5,
+       0,
+       3,
+       2
+      ],
+      "beh": [
+       2,
+       0,
+       2,
+       8,
+       18,
+       32
+      ],
+      "owner": "atlas",
+      "kind": "compound"
+     },
+     {
+      "key": "d0",
+      "ops": [
+       2,
+       4,
+       4,
+       2,
+       4,
+       1
+      ],
+      "beh": [
+       72,
+       624,
+       589,
+       900,
+       487,
+       838
+      ],
+      "owner": "borealis",
+      "kind": "compound"
+     },
+     {
+      "key": "d1",
+      "ops": [
+       4,
+       5,
+       5,
+       1,
+       5,
+       1
+      ],
+      "beh": [
+       1008,
+       1007,
+       1000,
+       981,
+       944,
+       883
+      ],
+      "owner": "borealis",
+      "kind": "compound"
+     },
+     {
+      "key": "d2",
+      "ops": [
+       2,
+       3,
+       4,
+       1,
+       2,
+       0
+      ],
+      "beh": [
+       17,
+       145,
+       137,
+       501,
+       634,
+       179
+      ],
+      "owner": "atlas",
+      "kind": "compound"
+     },
+     {
+      "key": "d7",
+      "ops": [
+       4,
+       2,
+       1,
+       0,
+       5,
+       0
+      ],
+      "beh": [
+       1000,
+       998,
+       984,
+       946,
+       872,
+       750
+      ],
+      "owner": "atlas",
+      "kind": "compound"
+     },
+     {
+      "key": "d8",
+      "ops": [
+       4,
+       2,
+       4,
+       4,
+       3,
+       0
+      ],
+      "beh": [
+       149,
+       406,
+       501,
+       741,
+       848,
+       940
+      ],
+      "owner": "atlas",
+      "kind": "compound"
+     },
+     {
+      "key": "d9",
+      "ops": [
+       3,
+       2,
+       5,
+       1,
+       5,
+       0
+      ],
+      "beh": [
+       1003,
+       1005,
+       2,
+       12,
+       26,
+       44
+      ],
+      "owner": "atlas",
+      "kind": "compound"
+     },
+     {
+      "key": "d11",
+      "ops": [
+       4,
+       2,
+       2,
+       5,
+       5,
+       0
+      ],
+      "beh": [
+       5,
+       9,
+       37,
+       113,
+       261,
+       505
+      ],
+      "owner": "atlas",
+      "kind": "compound"
+     },
+     {
+      "key": "e5",
+      "ops": [
+       1,
+       0,
+       4,
+       5,
+       2,
+       4,
+       4,
+       2
+      ],
+      "beh": [
+       309,
+       864,
+       923,
+       752,
+       488,
+       116
+      ],
+      "owner": "atlas",
+      "kind": "compound"
+     },
+     {
+      "key": "e6",
+      "ops": [
+       1,
+       1,
+       2,
+       2,
+       2,
+       3,
+       5,
+       1,
+       1,
+       4
+      ],
+      "beh": [
+       891,
+       781,
+       794,
+       285,
+       113,
+       331
+      ],
+      "owner": "borealis",
+      "kind": "compound"
+     }
+    ],
+    "vultr-a": [
+     {
+      "key": "m2",
+      "ops": [
+       0,
+       2
+      ],
+      "beh": [
+       2,
+       4,
+       6,
+       8,
+       10,
+       12
+      ],
+      "owner": "cetus",
+      "kind": "macro"
+     },
+     {
+      "key": "m3",
+      "ops": [
+       0,
+       3
+      ],
+      "beh": [
+       1,
+       4,
+       9,
+       16,
+       25,
+       36
+      ],
+      "owner": "draco",
+      "kind": "macro"
+     },
+     {
+      "key": "m8",
+      "ops": [
+       1,
+       2
+      ],
+      "beh": [
+       14,
+       16,
+       18,
+       20,
+       22,
+       24
+      ],
+      "owner": "cetus",
+      "kind": "macro"
+     },
+     {
+      "key": "m9",
+      "ops": [
+       1,
+       3
+      ],
+      "beh": [
+       49,
+       64,
+       81,
+       100,
+       121,
+       144
+      ],
+      "owner": "draco",
+      "kind": "macro"
+     },
+     {
+      "key": "m14",
+      "ops": [
+       2,
+       2
+      ],
+      "beh": [
+       0,
+       4,
+       8,
+       12,
+       16,
+       20
+      ],
+      "owner": "cetus",
+      "kind": "macro"
+     },
+     {
+      "key": "m15",
+      "ops": [
+       2,
+       3
+      ],
+      "beh": [
+       0,
+       4,
+       16,
+       36,
+       64,
+       100
+      ],
+      "owner": "draco",
+      "kind": "macro"
+     },
+     {
+      "key": "m20",
+      "ops": [
+       3,
+       2
+      ],
+      "beh": [
+       0,
+       2,
+       8,
+       18,
+       32,
+       50
+      ],
+      "owner": "cetus",
+      "kind": "macro"
+     },
+     {
+      "key": "m21",
+      "ops": [
+       3,
+       3
+      ],
+      "beh": [
+       0,
+       1,
+       16,
+       81,
+       256,
+       625
+      ],
+      "owner": "draco",
+      "kind": "macro"
+     },
+     {
+      "key": "m26",
+      "ops": [
+       4,
+       2
+      ],
+      "beh": [
+       2,
+       4,
+       18,
+       56,
+       130,
+       252
+      ],
+      "owner": "cetus",
+      "kind": "macro"
+     },
+     {
+      "key": "m27",
+      "ops": [
+       4,
+       3
+      ],
+      "beh": [
+       1,
+       4,
+       81,
+       784,
+       189,
+       741
+      ],
+      "owner": "draco",
+      "kind": "macro"
+     },
+     {
+      "key": "m32",
+      "ops": [
+       5,
+       2
+      ],
+      "beh": [
+       0,
+       1007,
+       1005,
+       1003,
+       1001,
+       999
+      ],
+      "owner": "cetus",
+      "kind": "macro"
+     },
+     {
+      "key": "m33",
+      "ops": [
+       5,
+       3
+      ],
+      "beh": [
+       0,
+       1,
+       4,
+       9,
+       16,
+       25
+      ],
+      "owner": "draco",
+      "kind": "macro"
+     },
+     {
+      "key": "c2",
+      "ops": [
+       2,
+       3,
+       4,
+       1
+      ],
+      "beh": [
+       8,
+       72,
+       68,
+       250,
+       821,
+       89
+      ],
+      "owner": "draco",
+      "kind": "compound"
+     },
+     {
+      "key": "c3",
+      "ops": [
+       2,
+       3,
+       5,
+       1
+      ],
+      "beh": [
+       7,
+       3,
+       1000,
+       980,
+       952,
+       916
+      ],
+      "owner": "draco",
+      "kind": "compound"
+     },
+     {
+      "key": "c7",
+      "ops": [
+       4,
+       2,
+       1,
+       0
+      ],
+      "beh": [
+       10,
+       12,
+       26,
+       64,
+       138,
+       260
+      ],
+      "owner": "cetus",
+      "kind": "compound"
+     },
+     {
+      "key": "c8",
+      "ops": [
+       4,
+       2,
+       4,
+       4
+      ],
+      "beh": [
+       730,
+       178,
+       422,
+       473,
+       514,
+       491
+      ],
+      "owner": "cetus",
+      "kind": "compound"
+     },
+     {
+      "key": "c9",
+      "ops": [
+       3,
+       2,
+       5,
+       1
+      ],
+      "beh": [
+       7,
+       5,
+       1008,
+       998,
+       984,
+       966
+      ],
+      "owner": "cetus",
+      "kind": "compound"
+     },
+     {
+      "key": "c11",
+      "ops": [
+       4,
+       2,
+       2,
+       5
+      ],
+      "beh": [
+       1005,
+       1001,
+       973,
+       897,
+       749,
+       505
+      ],
+      "owner": "cetus",
+      "kind": "compound"
+     },
+     {
+      "key": "c13",
+      "ops": [
+       3,
+       3,
+       1,
+       4
+      ],
+      "beh": [
+       344,
+       513,
+       60,
+       398,
+       187,
+       313
+      ],
+      "owner": "draco",
+      "kind": "compound"
+     },
+     {
+      "key": "c15",
+      "ops": [
+       4,
+       3,
+       5,
+       0
+      ],
+      "beh": [
+       0,
+       1006,
+       929,
+       226,
+       821,
+       269
+      ],
+      "owner": "draco",
+      "kind": "compound"
+     },
+     {
+      "key": "d4",
+      "ops": [
+       4,
+       4,
+       0,
+       3,
+       5,
+       3
+      ],
+      "beh": [
+       81,
+       919,
+       796,
+       25,
+       469,
+       1
+      ],
+      "owner": "draco",
+      "kind": "compound"
+     },
+     {
+      "key": "d6",
+      "ops": [
+       1,
+       1,
+       2,
+       2,
+       2,
+       3
+      ],
+      "beh": [
+       436,
+       274,
+       240,
+       334,
+       556,
+       906
+      ],
+      "owner": "draco",
+      "kind": "compound"
+     },
+     {
+      "key": "d10",
+      "ops": [
+       1,
+       0,
+       2,
+       2,
+       3,
+       2
+      ],
+      "beh": [
+       30,
+       574,
+       173,
+       845,
+       572,
+       363
+      ],
+      "owner": "cetus",
+      "kind": "compound"
+     },
+     {
+      "key": "e2",
+      "ops": [
+       2,
+       3,
+       4,
+       1,
+       2,
+       4,
+       4,
+       2
+      ],
+      "beh": [
+       923,
+       342,
+       867,
+       486,
+       744,
+       431
+      ],
+      "owner": "draco",
+      "kind": "compound"
+     },
+     {
+      "key": "e3",
+      "ops": [
+       2,
+       3,
+       5,
+       1,
+       1,
+       0,
+       2,
+       2
+      ],
+      "beh": [
+       60,
+       44,
+       1005,
+       925,
+       813,
+       669
+      ],
+      "owner": "draco",
+      "kind": "compound"
+     },
+     {
+      "key": "e7",
+      "ops": [
+       4,
+       2,
+       1,
+       0,
+       2,
+       4,
+       4,
+       2
+      ],
+      "beh": [
+       570,
+       704,
+       912,
+       225,
+       858,
+       711
+      ],
+      "owner": "cetus",
+      "kind": "compound"
+     }
+    ],
+    "vultr-b": [
+     {
+      "key": "m4",
+      "ops": [
+       0,
+       4
+      ],
+      "beh": [
+       2,
+       9,
+       28,
+       65,
+       126,
+       217
+      ],
+      "owner": "eris",
+      "kind": "macro"
+     },
+     {
+      "key": "m5",
+      "ops": [
+       0,
+       5
+      ],
+      "beh": [
+       1008,
+       1007,
+       1006,
+       1005,
+       1004,
+       1003
+      ],
+      "owner": "faun",
+      "kind": "macro"
+     },
+     {
+      "key": "m10",
+      "ops": [
+       1,
+       4
+      ],
+      "beh": [
+       344,
+       513,
+       730,
+       1001,
+       323,
+       720
+      ],
+      "owner": "eris",
+      "kind": "macro"
+     },
+     {
+      "key": "m11",
+      "ops": [
+       1,
+       5
+      ],
+      "beh": [
+       1002,
+       1001,
+       1000,
+       999,
+       998,
+       997
+      ],
+      "owner": "faun",
+      "kind": "macro"
+     },
+     {
+      "key": "m16",
+      "ops": [
+       2,
+       4
+      ],
+      "beh": [
+       1,
+       9,
+       65,
+       217,
+       513,
+       1001
+      ],
+      "owner": "eris",
+      "kind": "macro"
+     },
+     {
+      "key": "m17",
+      "ops": [
+       2,
+       5
+      ],
+      "beh": [
+       0,
+       1007,
+       1005,
+       1003,
+       1001,
+       999
+      ],
+      "owner": "faun",
+      "kind": "macro"
+     },
+     {
+      "key": "m22",
+      "ops": [
+       3,
+       4
+      ],
+      "beh": [
+       1,
+       2,
+       65,
+       730,
+       61,
+       491
+      ],
+      "owner": "eris",
+      "kind": "macro"
+     },
+     {
+      "key": "m23",
+      "ops": [
+       3,
+       5
+      ],
+      "beh": [
+       0,
+       1008,
+       1005,
+       1000,
+       993,
+       984
+      ],
+      "owner": "faun",
+      "kind": "macro"
+     },
+     {
+      "key": "m28",
+      "ops": [
+       4,
+       4
+      ],
+      "beh": [
+       2,
+       9,
+       730,
+       764,
+       178,
+       539
+      ],
+      "owner": "eris",
+      "kind": "macro"
+     },
+     {
+      "key": "m29",
+      "ops": [
+       4,
+       5
+      ],
+      "beh": [
+       1008,
+       1007,
+       1000,
+       981,
+       944,
+       883
+      ],
+      "owner": "faun",
+      "kind": "macro"
+     },
+     {
+      "key": "m34",
+      "ops": [
+       5,
+       4
+      ],
+      "beh": [
+       1,
+       0,
+       1002,
+       983,
+       946,
+       885
+      ],
+      "owner": "eris",
+      "kind": "macro"
+     },
+     {
+      "key": "m35",
+      "ops": [
+       5,
+       5
+      ],
+      "beh": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "owner": "faun",
+      "kind": "macro"
+     },
+     {
+      "key": "c0",
+      "ops": [
+       2,
+       4,
+       4,
+       2
+      ],
+      "beh": [
+       4,
+       451,
+       356,
+       342,
+       978,
+       996
+      ],
+      "owner": "eris",
+      "kind": "compound"
+     },
+     {
+      "key": "c1",
+      "ops": [
+       4,
+       5,
+       5,
+       1
+      ],
+      "beh": [
+       8,
+       9,
+       16,
+       35,
+       72,
+       133
+      ],
+      "owner": "faun",
+      "kind": "compound"
+     },
+     {
+      "key": "c4",
+      "ops": [
+       4,
+       4,
+       0,
+       3
+      ],
+      "beh": [
+       9,
+       100,
+       600,
+       5,
+       762,
+       1008
+      ],
+      "owner": "eris",
+      "kind": "compound"
+     },
+     {
+      "key": "c12",
+      "ops": [
+       4,
+       5,
+       0,
+       1
+      ],
+      "beh": [
+       7,
+       6,
+       1008,
+       989,
+       952,
+       891
+      ],
+      "owner": "faun",
+      "kind": "compound"
+     },
+     {
+      "key": "d3",
+      "ops": [
+       2,
+       3,
+       5,
+       1,
+       1,
+       4
+      ],
+      "beh": [
+       727,
+       1001,
+       1002,
+       452,
+       117,
+       624
+      ],
+      "owner": "eris",
+      "kind": "compound"
+     },
+     {
+      "key": "d5",
+      "ops": [
+       1,
+       0,
+       4,
+       5,
+       2,
+       4
+      ],
+      "beh": [
+       133,
+       394,
+       61,
+       503,
+       151,
+       161
+      ],
+      "owner": "eris",
+      "kind": "compound"
+     },
+     {
+      "key": "e0",
+      "ops": [
+       2,
+       4,
+       4,
+       2,
+       2,
+       3,
+       4,
+       1
+      ],
+      "beh": [
+       821,
+       580,
+       213,
+       292,
+       255,
+       344
+      ],
+      "owner": "eris",
+      "kind": "compound"
+     },
+     {
+      "key": "e1",
+      "ops": [
+       4,
+       5,
+       5,
+       1,
+       2,
+       3,
+       4,
+       1
+      ],
+      "beh": [
+       581,
+       860,
+       356,
+       581,
+       510,
+       546
+      ],
+      "owner": "faun",
+      "kind": "compound"
+     },
+     {
+      "key": "e4",
+      "ops": [
+       4,
+       4,
+       0,
+       3,
+       3,
+       3,
+       1,
+       4
+      ],
+      "beh": [
+       480,
+       498,
+       837,
+       313,
+       217,
+       513
+      ],
+      "owner": "eris",
+      "kind": "compound"
+     }
+    ]
+   }
+  },
+  "hosts": {
+   "local": [
+    "atlas",
+    "borealis"
+   ],
+   "vultr-a": [
+    "cetus",
+    "draco"
+   ],
+   "vultr-b": [
+    "eris",
+    "faun"
+   ]
+  },
+  "owner": {
+   "0": "atlas",
+   "1": "borealis",
+   "2": "cetus",
+   "3": "draco",
+   "4": "eris",
+   "5": "faun",
+   "6": "atlas",
+   "7": "borealis",
+   "8": "cetus",
+   "9": "draco",
+   "10": "eris",
+   "11": "faun",
+   "12": "atlas",
+   "13": "borealis",
+   "14": "cetus",
+   "15": "draco",
+   "16": "eris",
+   "17": "faun",
+   "18": "atlas",
+   "19": "borealis",
+   "20": "cetus",
+   "21": "draco",
+   "22": "eris",
+   "23": "faun",
+   "24": "atlas",
+   "25": "borealis",
+   "26": "cetus",
+   "27": "draco",
+   "28": "eris",
+   "29": "faun",
+   "30": "atlas",
+   "31": "borealis",
+   "32": "cetus",
+   "33": "draco",
+   "34": "eris",
+   "35": "faun"
+  }
+ },
+ "salts_commitment": {
+  "shared": "7f6c6e1036b3d877077e5744d3bf37d70612e3c4752f30a0a21956517379f561",
+  "salt1": "840c1827583682e272619b99cceb78241bc881715a833b38d000b21587a486c5",
+  "salt2": "591e7c814e9477dc0a7e06f82b13c51ee465c3b865d7f6ab5365196452fefd1c"
+ },
+ "limits": [
+  "Three hosts in one administrative domain (the same operator's VPSs); not an independent party.",
+  "Remote compute is a real separate OS process (different machine-id) but the operator controls all three hosts.",
+  "The memory is a local SQLite chain replicated to two remote JSONL logs; no distributed transaction, no consensus on the log.",
+  "The 2-of-3 agreement protects against one faulty reporter, not against two colluding hosts.",
+  "Constructed microcosm (1009 values, six unary primitives, six examples per task); deterministic agents, not LLM agents.",
+  "0 model calls; external reviewer NOT OBTAINED; not general RSI."
+ ],
+ "external_review": "NOT_OBTAINED",
+ "resources": {
+  "model_calls": 0,
+  "api_usd": 0.0,
+  "hosts": 3,
+  "ssh_batches": 12,
+  "entries": 79
+ }
+}

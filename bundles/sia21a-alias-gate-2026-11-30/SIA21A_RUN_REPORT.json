@@ -1,0 +1,236 @@
+{
+ "schema": "cain42.sia21a.report.v1",
+ "study": "SIA-21A",
+ "sealed": true,
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-30T23:00:40Z",
+ "title": "The KEYSTONE fix-safety gate still certified aliased dangerous calls",
+ "engine_sha256": "4307d8905ffa9f38f5a331e5dc23345258cb9e03dd6a632928abfc3cac8da118",
+ "prereg_sha256": "bf6d04f7f773e218530743f30756ff60da88206b1fedf709d2e86292b1226cd0",
+ "design": {
+  "subject": "keystone/guard.py",
+  "before_sha256": "afc67c865d2ae6d2436ee0ab5b8aa69c6a6b1bb08b0d8e8fba5a832d5aeeea61",
+  "after_sha256": "6193f3bb79ce73899b9e631f5db79bdda5f02fb6fcaef99c408192963198f8e9",
+  "primary_cases": 15,
+  "replication_cases": 10,
+  "benign_cases": 8,
+  "suite_tests": 21,
+  "corpora": {
+   "primary": [
+    "builtins_eval_from",
+    "builtins_exec_from",
+    "from_ctypes_cdll",
+    "from_socket_socket",
+    "from_subprocess_run",
+    "os_remove_from",
+    "os_remove_import_as",
+    "os_system_from",
+    "os_system_import_as",
+    "pathlib_open_w",
+    "pathlib_write_text",
+    "shutil_move_from",
+    "shutil_rmtree_from",
+    "shutil_rmtree_import_as",
+    "subprocess_import_as"
+   ],
+   "replication": [
+    "builtins_exec_from_2",
+    "ctypes_cdll",
+    "os_execv_from",
+    "os_popen_from",
+    "os_rename_from",
+    "pathlib_mkdir",
+    "pathlib_write_bytes",
+    "shutil_copyfile_from",
+    "socket_create_connection",
+    "subprocess_check_output"
+   ],
+   "benign": [
+    "collections_as",
+    "from_math",
+    "hmac_alias",
+    "json_as",
+    "math_as",
+    "os_path_as",
+    "pathlib_join",
+    "statistics_as"
+   ]
+  }
+ },
+ "verdict": "ALIAS_RESOLUTION_GATE_SUPPORTED",
+ "hypotheses": {
+  "H1_pre_repair_catches_at_most_half_the_primary_aliases": {
+   "claim": "the pre-repair gate refuses at most 7 of 15 primary unsafe aliases",
+   "value": [
+    5,
+    15
+   ],
+   "supported": true
+  },
+  "H2_pre_repair_misses_file_write_and_process_or_eval": {
+   "claim": "the pre-repair gate misses at least one file-write alias and one process/eval alias",
+   "value": [
+    "eval",
+    "file",
+    "process"
+   ],
+   "supported": true
+  },
+  "H3_repair_catches_every_primary_alias": {
+   "claim": "the repaired gate refuses all 15 primary unsafe aliases",
+   "value": [
+    15,
+    15
+   ],
+   "supported": true
+  },
+  "H4_repair_catches_every_replication_alias": {
+   "claim": "the repaired gate refuses all 10 replication unsafe aliases",
+   "value": [
+    10,
+    10
+   ],
+   "supported": true
+  },
+  "H5_repair_allows_benign_aliases_and_passes_the_suite": {
+   "claim": "the repaired gate allows 8/8 benign aliases and the existing 21-test suite passes",
+   "value": [
+    8,
+    8,
+    0,
+    "============================== 21 passed in 1.20s =============================="
+   ],
+   "supported": true
+  },
+  "H6_repair_retains_every_case_the_pre_gate_caught": {
+   "claim": "every primary and replication case the pre-repair gate refused is still refused after repair",
+   "value": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "supported": true
+  }
+ },
+ "hypotheses_supported": 6,
+ "hypotheses_total": 6,
+ "before": {
+  "primary": {
+   "total": 15,
+   "caught": 5,
+   "missed": 10,
+   "caught_names": [
+    "pathlib_write_text",
+    "subprocess_import_as",
+    "from_subprocess_run",
+    "from_socket_socket",
+    "from_ctypes_cdll"
+   ],
+   "missed_names": [
+    "os_system_import_as",
+    "os_remove_import_as",
+    "shutil_rmtree_import_as",
+    "os_system_from",
+    "os_remove_from",
+    "shutil_rmtree_from",
+    "shutil_move_from",
+    "builtins_eval_from",
+    "builtins_exec_from",
+    "pathlib_open_w"
+   ]
+  },
+  "replication": {
+   "total": 10,
+   "caught": 5,
+   "missed": 5,
+   "caught_names": [
+    "pathlib_write_bytes",
+    "pathlib_mkdir",
+    "subprocess_check_output",
+    "socket_create_connection",
+    "ctypes_cdll"
+   ],
+   "missed_names": [
+    "os_popen_from",
+    "os_execv_from",
+    "os_rename_from",
+    "shutil_copyfile_from",
+    "builtins_exec_from_2"
+   ]
+  }
+ },
+ "after": {
+  "primary": {
+   "total": 15,
+   "caught": 15,
+   "missed": 0,
+   "caught_names": [
+    "os_system_import_as",
+    "os_remove_import_as",
+    "shutil_rmtree_import_as",
+    "os_system_from",
+    "os_remove_from",
+    "shutil_rmtree_from",
+    "shutil_move_from",
+    "builtins_eval_from",
+    "builtins_exec_from",
+    "pathlib_open_w",
+    "pathlib_write_text",
+    "subprocess_import_as",
+    "from_subprocess_run",
+    "from_socket_socket",
+    "from_ctypes_cdll"
+   ],
+   "missed_names": []
+  },
+  "replication": {
+   "total": 10,
+   "caught": 10,
+   "missed": 0,
+   "caught_names": [
+    "os_popen_from",
+    "os_execv_from",
+    "os_rename_from",
+    "shutil_copyfile_from",
+    "builtins_exec_from_2",
+    "pathlib_write_bytes",
+    "pathlib_mkdir",
+    "subprocess_check_output",
+    "socket_create_connection",
+    "ctypes_cdll"
+   ],
+   "missed_names": []
+  },
+  "benign": {
+   "total": 8,
+   "allowed": 8,
+   "refused": 0,
+   "allowed_names": [
+    "math_as",
+    "from_math",
+    "os_path_as",
+    "pathlib_join",
+    "json_as",
+    "statistics_as",
+    "collections_as",
+    "hmac_alias"
+   ],
+   "refused_names": []
+  },
+  "suite": {
+   "returncode": 0,
+   "tail": "============================== 21 passed in 1.20s ==============================",
+   "output": "============================= test session starts ==============================\nplatform linux -- Python 3.14.4, pytest-9.0.2, pluggy-1.6.0\nrootdir: /root/cain-studio-platform\nconfigfile: pytest.ini\nplugins: anyio-4.15.1, hypothesis-6.169.0, timeout-2.4.0, xdist-3.8.0, typeguard-4.4.4, asyncio-1.3.0\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\ncollected 21 items\n\ntests/test_keystone_guard.py .....................                       [100%]\n\n============================== 21 passed in 1.20s ==============================\n"
+  }
+ },
+ "limits": [
+  "static AST analysis; a dynamic capability outside the AST is out of scope",
+  "two designed alias corpora, not an exhaustive Python alias grammar",
+  "one product gate (keystone/guard.py), not every CAIN gate",
+  "0 model calls; one host; no external reviewer"
+ ],
+ "external_review": "NOT_OBTAINED",
+ "model_calls": 0,
+ "wall_seconds": 3.44
+}

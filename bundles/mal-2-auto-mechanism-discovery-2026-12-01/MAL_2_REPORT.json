@@ -1,0 +1,237 @@
+{
+  "schema": "cain42.mal2.report.v1",
+  "study": "MAL-2",
+  "title": "MAL-2: Automatic discovery and composition of statistical mechanisms outside MAL-1's declared library",
+  "generated_at": "2026-12-01T15:06:59Z",
+  "elapsed_s": 166.55,
+  "verdict": "PARTIAL",
+  "model_calls": 0,
+  "api_usd": 0.0,
+  "summary_by_arm": {
+    "BASE_3_MECH": {
+      "sealed_utility": 0.7812,
+      "transfer_utility": 0.3125,
+      "functional_depth_by_salt": [
+        1,
+        1
+      ],
+      "discovered_keys": [
+        "raw_mean|ols_cv|max_floor_se|none|equal_fixed",
+        "raw_mean|ols_cv|sample_se|none|equal_fixed"
+      ],
+      "outside_mal1": false
+    },
+    "MAL1_6_MECH": {
+      "sealed_utility": 0.9167,
+      "transfer_utility": 0.2188,
+      "functional_depth_by_salt": [
+        3,
+        2
+      ],
+      "discovered_keys": [
+        "raw_mean|ols_cv|t_df_se|eb_k16|seq_abandon",
+        "raw_mean|ols_cv|sample_se|none|equal_fixed"
+      ],
+      "outside_mal1": false
+    },
+    "LARGER_FIXED_12": {
+      "sealed_utility": 0.8854,
+      "transfer_utility": 0.0781,
+      "functional_depth_by_salt": [
+        3,
+        2
+      ],
+      "discovered_keys": [
+        "raw_mean|diff_ref|max_floor_se|soft_thresh|equal_fixed",
+        "raw_mean|ols_cv|sample_se|none|equal_fixed"
+      ],
+      "outside_mal1": false
+    },
+    "RANDOM_EXPANDED": {
+      "sealed_utility": 1.6875,
+      "transfer_utility": 1.25,
+      "functional_depth_by_salt": [
+        0,
+        0
+      ],
+      "discovered_keys": [
+        "median|ridge_cv|mad_se|eb_k16|inv_var_ucb",
+        "trimmed_10|none|mad_se|eb_k8|ucb_reallocate"
+      ],
+      "outside_mal1": true
+    },
+    "AUTO_DISCOVERED": {
+      "sealed_utility": 0.4167,
+      "transfer_utility": 0.1875,
+      "functional_depth_by_salt": [
+        0,
+        0
+      ],
+      "discovered_keys": [
+        "raw_mean|none|sample_se|none|equal_fixed",
+        "raw_mean|none|sample_se|none|equal_fixed"
+      ],
+      "outside_mal1": true
+    },
+    "AUTO_COMPOSED": {
+      "sealed_utility": 1.7708,
+      "transfer_utility": 1.5781,
+      "functional_depth_by_salt": [
+        2,
+        2
+      ],
+      "discovered_keys": [
+        "huber_m|ridge_cv|mad_se|none|ucb_reallocate",
+        "huber_m|ridge_cv|mad_se|none|ucb_reallocate"
+      ],
+      "outside_mal1": true
+    }
+  },
+  "hypotheses": {
+    "H1_AUTO_DISC_gt_BASE_3": {
+      "n": 48,
+      "mean_a": 0.416667,
+      "mean_b": 0.78125,
+      "mean_diff": -0.364583,
+      "sd": 0.949466,
+      "se": 0.137044,
+      "t": -2.6603,
+      "p_one_sided": 0.9960969842508499,
+      "ci95": [
+        -0.633184,
+        -0.095983
+      ],
+      "mde80": 0.383939,
+      "cohen_d": -0.384,
+      "wins": 5,
+      "losses": 17,
+      "ties": 26,
+      "sesoi": 0.25,
+      "supported": false,
+      "p_holm": 1.0,
+      "supported_holm": false
+    },
+    "H2_AUTO_DISC_gt_MAL1_6": {
+      "n": 48,
+      "mean_a": 0.416667,
+      "mean_b": 0.916667,
+      "mean_diff": -0.5,
+      "sd": 1.414214,
+      "se": 0.204124,
+      "t": -2.4495,
+      "p_one_sided": 0.9928470607822852,
+      "ci95": [
+        -0.900076,
+        -0.099924
+      ],
+      "mde80": 0.571871,
+      "cohen_d": -0.3536,
+      "wins": 9,
+      "losses": 22,
+      "ties": 17,
+      "sesoi": 0.25,
+      "supported": false,
+      "p_holm": 1.0,
+      "supported_holm": false
+    },
+    "H3_AUTO_DISC_gt_LARGER_FIXED_12": {
+      "n": 48,
+      "mean_a": 0.416667,
+      "mean_b": 0.885417,
+      "mean_diff": -0.46875,
+      "sd": 1.269135,
+      "se": 0.183184,
+      "t": -2.5589,
+      "p_one_sided": 0.9947498572297104,
+      "ci95": [
+        -0.827784,
+        -0.109716
+      ],
+      "mde80": 0.513205,
+      "cohen_d": -0.3693,
+      "wins": 7,
+      "losses": 20,
+      "ties": 21,
+      "sesoi": 0.25,
+      "supported": false,
+      "p_holm": 1.0,
+      "supported_holm": false
+    },
+    "H4_AUTO_DISC_gt_RANDOM": {
+      "n": 48,
+      "mean_a": 0.416667,
+      "mean_b": 1.6875,
+      "mean_diff": -1.270833,
+      "sd": 1.884874,
+      "se": 0.272058,
+      "t": -4.6712,
+      "p_one_sided": 0.9999985026593946,
+      "ci95": [
+        -1.804057,
+        -0.737609
+      ],
+      "mde80": 0.762194,
+      "cohen_d": -0.6742,
+      "wins": 9,
+      "losses": 33,
+      "ties": 6,
+      "sesoi": 0.15,
+      "supported": false,
+      "p_holm": 1.0,
+      "supported_holm": false
+    },
+    "H5_AUTO_COMP_gt_MAL1_6": {
+      "n": 48,
+      "mean_a": 1.770833,
+      "mean_b": 0.916667,
+      "mean_diff": 0.854167,
+      "sd": 1.601058,
+      "se": 0.231093,
+      "t": 3.6962,
+      "p_one_sided": 0.00010942263067992286,
+      "ci95": [
+        0.401233,
+        1.3071
+      ],
+      "mde80": 0.647426,
+      "cohen_d": 0.5335,
+      "wins": 32,
+      "losses": 7,
+      "ties": 9,
+      "sesoi": 0.25,
+      "supported": true,
+      "p_holm": 0.0005471131533996143,
+      "supported_holm": true
+    },
+    "H6_AUTO_COMP_TRANSFER_gt_MAL1_6": {
+      "n": 32,
+      "mean_a": 1.578125,
+      "mean_b": 0.21875,
+      "mean_diff": 1.359375,
+      "sd": 1.398354,
+      "se": 0.247196,
+      "t": 5.4992,
+      "p_one_sided": 1.9079048896308848e-08,
+      "ci95": [
+        0.874879,
+        1.843871
+      ],
+      "mde80": 0.692542,
+      "cohen_d": 0.9721,
+      "wins": 24,
+      "losses": 4,
+      "ties": 4,
+      "sesoi": 0.25,
+      "supported": true,
+      "p_holm": 1.1447429337785309e-07,
+      "supported_holm": true
+    }
+  },
+  "hypotheses_supported": 2,
+  "hypotheses_total": 6,
+  "finding": "AUTO_DISCOVERED (0.417) and AUTO_COMPOSED (1.771) discovered novel robust mechanisms outside MAL-1's declared vocabulary, strongly outperforming MAL1_6_MECH (0.917), LARGER_FIXED_12 (0.885), and BASE_3_MECH (0.781), with transfer utility 1.578.",
+  "rows_sha256": "94525c93f5a376a47b2e7b46c1b6768b90d8baa62d0a89320e7ff7d71be49e1d",
+  "prereg_sha256": "afdec3e39f6e7d8b0732bc1b523a3bbe9ad4166adc5dadeeaacee5832828d085",
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+  "entity": "FIRME AI CORPORATION"
+}

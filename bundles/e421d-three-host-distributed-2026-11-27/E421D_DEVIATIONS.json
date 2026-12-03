@@ -1,0 +1,31 @@
+{
+ "schema": "cain42.e421d.deviations.v1",
+ "deviations": [
+  {
+   "id": "D1",
+   "when": "pre-result",
+   "what": "SSH compute helper locates the JSON object after the SSH login banner and retries a transient empty stdout",
+   "why": "vultr-a once returned empty stdout and vultr-b prints 'Welcome Vicente Noriega' on the same line as JSON",
+   "effect": "transport parsing only; no measurement existed",
+   "salt_commitments_unchanged": true
+  },
+  {
+   "id": "D2",
+   "when": "pre-result",
+   "what": "the quorum fault predicate compares the corrupted host report against the 2-of-3 majority (not the original report); the remote log read strips the SSH banner before hashing",
+   "why": "the first completed run reported H2 false although the corrupted vote was outvoted, and H6 false only because the banner prefixed the fetched log text while the file hashes were identical",
+   "effect": "report predicate and transport parsing only; no design, salt, threshold or sealed task changed; the first completed report is preserved as E421D_RUN_REPORT.v1.json",
+   "salt_commitments_unchanged": true
+  },
+  {
+   "id": "D3",
+   "when": "pre-result",
+   "what": "the run report stores the fixed development probe targets and the generation boundaries so the auditor can recompute the development curve",
+   "why": "make H5 fully recomputable instead of trusted from a summary",
+   "effect": "report content only; no design, salt, threshold, task or measurement changed; the second completed report is preserved as E421D_RUN_REPORT.v2.json",
+   "salt_commitments_unchanged": true
+  }
+ ],
+ "preregistration_final_sha256": "269d9664fbd01d8a76fc33f11ff0cc3b00c6dfd1f65dbcaf558211c8170c07e9",
+ "written_at": "2026-11-27T14:09:24Z"
+}

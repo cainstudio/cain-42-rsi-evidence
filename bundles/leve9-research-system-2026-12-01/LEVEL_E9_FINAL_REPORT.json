@@ -1,0 +1,718 @@
+{
+ "schema": "cain42.level_e9.final_report.v1",
+ "study": "LEVEL-E-9",
+ "title": "Autonomous discovery of the research system under matched compute, six generations",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "generated_at": "2026-12-01T10:57:47Z",
+ "verdict": "PARTIAL",
+ "primary_gate_passed": false,
+ "primary_gate": "H1 (E>A) and H2 (E>C) and H4 (E gen5>gen2) after Holm, plus every adversarial audit",
+ "headline": "The research process learns once (+0.463 from its cold start) and beats a frozen baseline (+0.633), and the learned ranker adds +0.171 over depth-random. But at exactly equal meta-compute it does not beat exhaustive search (+0.0417, p=0.086, below SESOI 0.10) or a random policy (-0.055), it does not compound (generation 5 is -0.151 below generation 2), and it transfers negatively (-0.213). Level E is NOT SUPPORTED by this experiment.",
+ "hypotheses": {
+  "H1_E_gt_A_frozen": {
+   "n": 720,
+   "mean": 0.633333,
+   "sd": 1.158629,
+   "se": 0.04318,
+   "t": 14.667442,
+   "p_one_sided": 5.209981069223139e-49,
+   "ci95": [
+    0.548701,
+    0.717965
+   ],
+   "mde80": 0.120989,
+   "required_n": 1054,
+   "wins": 461,
+   "losses": 179,
+   "supported": true,
+   "p_holm": 3.6469867484561976e-48,
+   "supported_holm": true
+  },
+  "H2_E_gt_C_compute_matched": {
+   "n": 720,
+   "mean": 0.041667,
+   "sd": 0.817702,
+   "se": 0.030474,
+   "t": 1.367287,
+   "p_one_sided": 0.08576762292049252,
+   "ci95": [
+    -0.018062,
+    0.101396
+   ],
+   "mde80": 0.085388,
+   "required_n": 525,
+   "wins": 223,
+   "losses": 183,
+   "supported": false,
+   "p_holm": 0.34307049168197007,
+   "supported_holm": false
+  },
+  "H3_E_gt_B_random": {
+   "n": 720,
+   "mean": -0.054861,
+   "sd": 0.762091,
+   "se": 0.028401,
+   "t": -1.93163,
+   "p_one_sided": 0.9732973919569613,
+   "ci95": [
+    -0.110528,
+    0.000806
+   ],
+   "mde80": 0.079581,
+   "required_n": 456,
+   "wins": 210,
+   "losses": 202,
+   "supported": false,
+   "p_holm": 1.0,
+   "supported_holm": false
+  },
+  "H4_E_gen6_gt_gen2_recursive": {
+   "n": 720,
+   "mean": -0.151389,
+   "sd": 0.665041,
+   "se": 0.024785,
+   "t": -6.108184,
+   "p_one_sided": 0.999999999496143,
+   "ci95": [
+    -0.199967,
+    -0.102811
+   ],
+   "mde80": 0.069446,
+   "required_n": 348,
+   "wins": 154,
+   "losses": 216,
+   "supported": false,
+   "p_holm": 1.0,
+   "supported_holm": false
+  },
+  "H5_E_no_negative_transfer": {
+   "n": 720,
+   "mean": -0.213194,
+   "sd": 1.228444,
+   "se": 0.045781,
+   "t": -4.656791,
+   "p_one_sided": 0.9999983941212751,
+   "ci95": [
+    -0.302926,
+    -0.123463
+   ],
+   "mde80": 0.128279,
+   "required_n": 1185,
+   "wins": 260,
+   "losses": 358,
+   "supported": false,
+   "p_holm": 1.0,
+   "supported_holm": false
+  },
+  "H6_E_gen6_gt_gen0_total": {
+   "n": 720,
+   "mean": 0.4625,
+   "sd": 0.919188,
+   "se": 0.034256,
+   "t": 13.501243,
+   "p_one_sided": 7.687980824841019e-42,
+   "ci95": [
+    0.395358,
+    0.529642
+   ],
+   "mde80": 0.095986,
+   "required_n": 664,
+   "wins": 466,
+   "losses": 169,
+   "supported": true,
+   "p_holm": 4.612788494904612e-41,
+   "supported_holm": true
+  },
+  "H7_E_gt_F_depth_random": {
+   "n": 720,
+   "mean": 0.170833,
+   "sd": 0.669718,
+   "se": 0.024959,
+   "t": 6.844581,
+   "p_one_sided": 3.835002211429654e-12,
+   "ci95": [
+    0.121914,
+    0.219753
+   ],
+   "mde80": 0.069935,
+   "required_n": 353,
+   "wins": 213,
+   "losses": 103,
+   "supported": true,
+   "p_holm": 1.9175011057148268e-11,
+   "supported_holm": true
+  }
+ },
+ "generation_table": {
+  "A_FROZEN": [
+   0.0792,
+   0.091,
+   0.0965,
+   0.1729,
+   0.0931,
+   0.1549
+  ],
+  "B_RANDOM": [
+   0.9208,
+   0.6194,
+   0.7507,
+   0.8236,
+   0.7188,
+   0.8431
+  ],
+  "C_MATCHED": [
+   0.8167,
+   0.7826,
+   0.4139,
+   0.8611,
+   0.6299,
+   0.7465
+  ],
+  "D_GUIDED": [
+   0.3382,
+   0.8417,
+   0.9271,
+   0.8319,
+   0.8201,
+   0.7875
+  ],
+  "E_RECURSIVE": [
+   0.3382,
+   0.8417,
+   0.9271,
+   0.7889,
+   0.7979,
+   0.7882
+  ],
+  "F_DEPTH_RANDOM": [
+   0.6687,
+   0.8049,
+   0.7632,
+   0.7271,
+   0.6507,
+   0.6174
+  ]
+ },
+ "common_set_table": {
+  "A_FROZEN": [
+   0.1549,
+   0.1549,
+   0.1549,
+   0.1549,
+   0.1549,
+   0.1549
+  ],
+  "B_RANDOM": [
+   0.941,
+   0.6896,
+   0.7312,
+   0.8743,
+   0.7507,
+   0.8431
+  ],
+  "C_MATCHED": [
+   0.8771,
+   0.8389,
+   0.4465,
+   0.8979,
+   0.666,
+   0.7465
+  ],
+  "D_GUIDED": [
+   0.3257,
+   0.8944,
+   0.9396,
+   0.9083,
+   0.8917,
+   0.7875
+  ],
+  "E_RECURSIVE": [
+   0.3257,
+   0.8944,
+   0.9396,
+   0.8215,
+   0.8361,
+   0.7882
+  ],
+  "F_DEPTH_RANDOM": [
+   0.6438,
+   0.8611,
+   0.8035,
+   0.7507,
+   0.6556,
+   0.6174
+  ]
+ },
+ "shift_yield": {
+  "A_FROZEN": 0.5507,
+  "B_RANDOM": 0.8507,
+  "C_MATCHED": 0.7236,
+  "D_GUIDED": 0.7375,
+  "E_RECURSIVE": 0.7639,
+  "F_DEPTH_RANDOM": 0.5833
+ },
+ "attribution": {
+  "E_minus_C": {
+   "mean": 0.041667,
+   "sd": 0.817702,
+   "n": 720
+  },
+  "F_depth_random_minus_C": {
+   "mean": -0.129167,
+   "sd": 0.888411,
+   "n": 720
+  },
+  "F_depth_random_minus_A": {
+   "mean": 0.4625,
+   "sd": 1.101578,
+   "n": 720
+  },
+  "B_random_minus_A": {
+   "mean": 0.688194,
+   "sd": 1.180362,
+   "n": 720
+  }
+ },
+ "audit": {
+  "schema": "cain42.level_e9.audit.v1",
+  "generated_at": "2026-12-01T10:55:46Z",
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+  "compute": {
+   "campaign_evals_seen": [
+    480
+   ],
+   "meta_budget": 256,
+   "meta_offenders": [],
+   "ok": true
+  },
+  "null_calibration": {
+   "E_RECURSIVE": {
+    "mean_utility": -0.117188,
+    "false_promotions_per_world": 0.2344
+   },
+   "C_MATCHED": {
+    "mean_utility": -0.221354,
+    "false_promotions_per_world": 0.4427
+   },
+   "A_FROZEN": {
+    "mean_utility": -1.494792,
+    "false_promotions_per_world": 2.9896
+   },
+   "ok": true
+  },
+  "label_permutation": {
+   "E_RECURSIVE": {
+    "observed_mean": 0.772917,
+    "permuted_mean": -0.383333,
+    "observed_minus_permuted": 1.15625
+   },
+   "C_MATCHED": {
+    "observed_mean": 0.7125,
+    "permuted_mean": -0.4375,
+    "observed_minus_permuted": 1.15
+   },
+   "A_FROZEN": {
+    "observed_mean": 0.0875,
+    "permuted_mean": -1.15,
+    "observed_minus_permuted": 1.2375
+   },
+   "observed_E_minus_C": 0.060417,
+   "permuted_E_minus_C": 0.054167,
+   "ok": true
+  },
+  "saturation": {
+   "by_salt": {
+    "3d7969da0c8c25ba899a91e9e9d0bff600cb62fdc9f92bbbcfb95b7193586214": {
+     "oracle_mean": 0.833333,
+     "oracle_cfg": [
+      "halving",
+      "fresh",
+      "mean",
+      3,
+      0.55
+     ],
+     "runner_up_mean": 0.822917
+    },
+    "ebbe506fa090830953808dc00bbd44b63df70c01e68cda21d7cdf9b0b9807b0e": {
+     "oracle_mean": 0.963542,
+     "oracle_cfg": [
+      "halving",
+      "fresh",
+      "lcb",
+      3,
+      0.55
+     ],
+     "runner_up_mean": 0.9375
+    }
+   },
+   "baseline_mean": 0.154861,
+   "E_mean": 0.788195,
+   "max_possible": 3.0,
+   "headroom": 2.845139
+  },
+  "determinism": {
+   "checked": 144,
+   "mismatches": [],
+   "ok": true
+  },
+  "leakage": {
+   "dev_splits": "dev-{arm}-{tag}",
+   "sealed_splits": "sealed-{gen}-{tag}",
+   "audit_splits": "audit-null",
+   "disjoint_prefixes": true,
+   "selection_uses": "development only; sealed utilities are never fed to any arm"
+  },
+  "all_ok": true
+ },
+ "baseline": {
+  "schema": "cain42.level_e9.baseline.v1",
+  "generated_at": "2026-12-01T10:57:47Z",
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+  "canonical_registry": {
+   "path": "artifacts/evidence_registry/RSI_RECORD_CANONICAL.json",
+   "generated_at": "2026-12-01T04:19:02Z",
+   "distinct_rows": 109,
+   "summary": "109 distinct self-improvement experiment rows in this record (union of the working copies and the last commit); negatives preserved. AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL."
+  },
+  "squares": {
+   "path": "artifacts/dominion/RSI_SQUARES_REGISTRY.json",
+   "generated_at": "2026-12-01T04:30:50Z",
+   "count": 15,
+   "summary": {
+    "STALE_COUNT": 1,
+    "VERIFIED": 13,
+    "VERIFIED_UNSEALED": 1,
+    "newest": [
+     "LEV-E1 (1484)"
+    ]
+   }
+  },
+  "level_e": {
+   "e246": "NOT_SUPPORTED (2026-11-25, preserved)",
+   "level_e5": "LEVEL_E_NOT_SUPPORTED",
+   "level_e6": "NOT_SUPPORTED",
+   "leve2": "NOT_SUPPORTED (ceiling)",
+   "lve7": "PARTIAL (compute confound)",
+   "lve8": "PARTIAL (underpowered, MDE 3.16)",
+   "leve9": "this study"
+  },
+  "bottlenecks": [
+   {
+    "id": "B1",
+    "name": "underpowered RSI contrasts",
+    "evidence": "RSD-1, seal 995: 80.0% of 50 contrasts underpowered at 5 points; median MDE 16.4 points"
+   },
+   {
+    "id": "B2",
+    "name": "compute confounds",
+    "evidence": "LVE-7: compute-matched search solved 10.0 vs feedback rule; the gain was compute"
+   },
+   {
+    "id": "B3",
+    "name": "ceiling / saturation",
+    "evidence": "LEV-E2: human and guided orders both hit the ceiling; random caught up"
+   },
+   {
+    "id": "B4",
+    "name": "operator-supplied structure",
+    "evidence": "MAL-1 / LEV-E2 library and order; this study declares 64 systems but not the winner"
+   },
+   {
+    "id": "B5",
+    "name": "selection noise and winner's curse",
+    "evidence": "E423-R: ranking reliable, winner not; pilot-audit SIA-12M: 10.5% one-directional pilot flips"
+   },
+   {
+    "id": "B6",
+    "name": "negative transfer",
+    "evidence": "this study H5 -0.213; SIA-4: meta policy below the gate"
+   },
+   {
+    "id": "B7",
+    "name": "external review absent",
+    "evidence": "all RSI studies: 0 external attestations; internal/record-level only"
+   }
+  ],
+  "note": "recorded before LEV-E9's own result; no historical record rewritten"
+ },
+ "benchmark": {
+  "schema": "cain42.level_e9.benchmark.v1",
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+  "definitions": {
+   "yield_per_campaign": {
+    "definition": "+1 per true promotion, -0.5 per false promotion",
+    "unit": "yield points",
+    "max": 3.0
+   },
+   "true_promotions_per_campaign": {
+    "definition": "number of genuinely beneficial programmes promoted",
+    "unit": "programmes",
+    "max": 3.0
+   },
+   "false_promotions_per_campaign": {
+    "definition": "number of null programmes promoted",
+    "unit": "programmes"
+   },
+   "campaign_evaluations": {
+    "definition": "Bernoulli row evaluations spent in one sealed campaign",
+    "unit": "evaluations",
+    "value": 480
+   },
+   "meta_evaluations_per_generation": {
+    "definition": "development campaign evaluations spent to choose a system",
+    "unit": "evaluations",
+    "value": 256
+   },
+   "discovery_efficiency": {
+    "definition": "yield_per_campaign / (meta_evaluations_per_generation + campaign_evaluations) * 1000",
+    "unit": "yield per 1,000 evaluations"
+   },
+   "meta_improvement": {
+    "definition": "E generation 5 - E generation 0 on the same final sealed families",
+    "unit": "yield points",
+    "value": 0.4625
+   },
+   "recursion": {
+    "definition": "E generation 5 - E generation 2 on the same final sealed families",
+    "unit": "yield points",
+    "value": -0.151389
+   },
+   "transfer": {
+    "definition": "A shift - E shift on a 6-true shifted family (positive = E retained more)",
+    "unit": "yield points",
+    "value": -0.213194
+   },
+   "attribution": {
+    "definition": "E generation 5 - F depth-random generation 5",
+    "unit": "yield points",
+    "value": 0.170833
+   },
+   "verification": {
+    "definition": "record-level checks passed by the standalone verifier",
+    "unit": "checks"
+   },
+   "external_reproduction": {
+    "definition": "independent researcher or organisation attestations",
+    "unit": "attestations",
+    "value": 0
+   }
+  },
+  "values": {
+   "generation_yield": {
+    "A_FROZEN": [
+     0.0792,
+     0.091,
+     0.0965,
+     0.1729,
+     0.0931,
+     0.1549
+    ],
+    "B_RANDOM": [
+     0.9208,
+     0.6194,
+     0.7507,
+     0.8236,
+     0.7188,
+     0.8431
+    ],
+    "C_MATCHED": [
+     0.8167,
+     0.7826,
+     0.4139,
+     0.8611,
+     0.6299,
+     0.7465
+    ],
+    "D_GUIDED": [
+     0.3382,
+     0.8417,
+     0.9271,
+     0.8319,
+     0.8201,
+     0.7875
+    ],
+    "E_RECURSIVE": [
+     0.3382,
+     0.8417,
+     0.9271,
+     0.7889,
+     0.7979,
+     0.7882
+    ],
+    "F_DEPTH_RANDOM": [
+     0.6687,
+     0.8049,
+     0.7632,
+     0.7271,
+     0.6507,
+     0.6174
+    ]
+   },
+   "common_set_yield": {
+    "A_FROZEN": [
+     0.1549,
+     0.1549,
+     0.1549,
+     0.1549,
+     0.1549,
+     0.1549
+    ],
+    "B_RANDOM": [
+     0.941,
+     0.6896,
+     0.7312,
+     0.8743,
+     0.7507,
+     0.8431
+    ],
+    "C_MATCHED": [
+     0.8771,
+     0.8389,
+     0.4465,
+     0.8979,
+     0.666,
+     0.7465
+    ],
+    "D_GUIDED": [
+     0.3257,
+     0.8944,
+     0.9396,
+     0.9083,
+     0.8917,
+     0.7875
+    ],
+    "E_RECURSIVE": [
+     0.3257,
+     0.8944,
+     0.9396,
+     0.8215,
+     0.8361,
+     0.7882
+    ],
+    "F_DEPTH_RANDOM": [
+     0.6438,
+     0.8611,
+     0.8035,
+     0.7507,
+     0.6556,
+     0.6174
+    ]
+   },
+   "shift_yield": {
+    "A_FROZEN": 0.5507,
+    "B_RANDOM": 0.8507,
+    "C_MATCHED": 0.7236,
+    "D_GUIDED": 0.7375,
+    "E_RECURSIVE": 0.7639,
+    "F_DEPTH_RANDOM": 0.5833
+   },
+   "oracle_mean": {
+    "3d7969da0c8c25ba899a91e9e9d0bff600cb62fdc9f92bbbcfb95b7193586214": {
+     "oracle_mean": 0.833333,
+     "oracle_cfg": [
+      "halving",
+      "fresh",
+      "mean",
+      3,
+      0.55
+     ],
+     "runner_up_mean": 0.822917
+    },
+    "ebbe506fa090830953808dc00bbd44b63df70c01e68cda21d7cdf9b0b9807b0e": {
+     "oracle_mean": 0.963542,
+     "oracle_cfg": [
+      "halving",
+      "fresh",
+      "lcb",
+      3,
+      0.55
+     ],
+     "runner_up_mean": 0.9375
+    }
+   },
+   "baseline_mean": 0.154861,
+   "e_mean": 0.788195,
+   "saturation_headroom": 2.845139,
+   "attribution": {
+    "E_minus_C": {
+     "mean": 0.041667,
+     "sd": 0.817702,
+     "n": 720
+    },
+    "F_minus_C": {
+     "mean": -0.129167,
+     "sd": 0.888411,
+     "n": 720
+    },
+    "F_minus_A": {
+     "mean": 0.4625,
+     "sd": 1.101578,
+     "n": 720
+    },
+    "B_minus_A": {
+     "mean": 0.688194,
+     "sd": 1.180362,
+     "n": 720
+    }
+   },
+   "model_calls": 0,
+   "api_usd": 0.0
+  },
+  "note": "no composite RSI score is published; raw values are primary"
+ },
+ "statistics": {
+  "sesoi": 0.1,
+  "n_per_salt": 360,
+  "pairs": 720,
+  "alpha_one_sided": 0.05,
+  "planned_mde80": 0.087571,
+  "pilot_sd": 0.838607,
+  "pilot_mde": 0.239823,
+  "power": 0.8,
+  "multiplicity": "Holm across 7 hypotheses"
+ },
+ "deviations": [
+  {
+   "id": "D1",
+   "stage": "pre-seal",
+   "what": "The compute audit found that `fresh` systems promoting fewer than top-k candidates spent fewer than 480 campaign evaluations (360/384/416 observed).",
+   "fix": "The campaign now confirms the full shortlist of exactly top-k candidates (a candidate below the screen threshold is still confirmed but cannot be promoted), so every campaign spends exactly BUDGET=480 evaluations.",
+   "effect": "Engine changed; the pre-fix sealed run was discarded before sealing and preserved under artifacts/level_e9/v1/. Fresh salts were committed and the sealed set was re-run. No design, hypothesis, SESOI, n or verdict rule changed.",
+   "prior_run_preserved": "artifacts/level_e9/v1/"
+  },
+  {
+   "id": "D2",
+   "stage": "pre-seal",
+   "what": "After the D1 fix, the compute audit still saw campaigns spending 360-480 of 480 because integer allocation left a remainder (uniform 416//40, two-stage/halving/frontier remainders).",
+   "fix": "All four allocations now spread the exact remainder across their targets (`_spread`), so every campaign spends exactly 480 evaluations.",
+   "effect": "Engine changed; the pre-fix sealed set was discarded before sealing and preserved under artifacts/level_e9/v2/. Fresh salts were committed and the sealed set re-run. No design, hypothesis, SESOI, n or verdict rule changed.",
+   "scientific_note": "The unequal-spend pilot/v2 produced a much larger apparent E-C effect (+0.43) than the equal-spend design (+0.10). This is a compute-accounting artifact that the audit caught; it is reported, not hidden.",
+   "prior_run_preserved": "artifacts/level_e9/v2/"
+  }
+ ],
+ "limits": [
+  "constructed research microcosm; not a customer or real-world workload",
+  "the 64-system space and the cold-start design are operator-declared; the winning system is not supplied, but the space is",
+  "deterministic agents, not LLM agents; 0 model calls, $0 API",
+  "record-level verification; the engine source is withheld and not re-executed by the public verifier",
+  "two salts on one host; not an independent reviewer or organisation",
+  "the shifted family is a designed distribution shift, not a new domain",
+  "equal meta-budget and equal per-campaign spend are audited, but wall-clock and energy are not equalised",
+  "H4 and H5 are decisive negatives in this design; do not generalise them to all meta-learning"
+ ],
+ "next_hypothesis": "Recursive meta-selection regresses after generation 2 because each generation re-selects from a noisy dev estimate and the learner's model drifts; a frozen meta-policy (no further updates after validation) should retain generation-2 performance and beat an unconstrained recursive updater at equal compute.",
+ "historical": {
+  "e246": "preserved NOT_SUPPORTED",
+  "level_e": "preserved negatives/partials",
+  "note": "LEV-E9 is the successor; no historical evidence modified"
+ },
+ "resources": {
+  "seconds": 98.19,
+  "model_calls": 0,
+  "api_usd": 0.0,
+  "host": "one host"
+ },
+ "preregistration_sha256": "cb852c90b2a340b28b23d9c73792e2d50c2f79be5e115ae170aa3c24c68de035",
+ "salt_commitment": "2ff571a812972b60d4a9d785912e8f32500f665c579549cab42687aee8c89f49",
+ "rows": 56160
+}

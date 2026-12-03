@@ -1,0 +1,40 @@
+{
+ "schema": "cain42.blind_grammar.prereg.v1",
+ "study": "BLIND-GRAMMAR-1",
+ "status_line": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "question": "Can a discovery method learned on one blinded mechanism generator be transferred to a second, independently generated one?",
+ "conditions": {
+  "BIASED": "hidden order mostly ascending (sigma 1.0)",
+  "UNBIASED": "hidden order is a random permutation (sigma 20.0)"
+ },
+ "arms": [
+  "FROZEN",
+  "RANDOM",
+  "GIVEN",
+  "GREEDY1",
+  "GREEDY2",
+  "MEMORY"
+ ],
+ "budget": {
+  "mechanisms": 10,
+  "applications": 6,
+  "probe_cap": 120
+ },
+ "n_test_per_condition_per_salt": 96,
+ "n_dev_for_policy_selection": 64,
+ "sesoi": 0.05,
+ "salts_committed": {
+  "bg1-alpha": "03affcfa88c5ddede69bfe2f42a05755512f7c43134e07c05305555fa6a2a0de",
+  "bg1-beta": "990e6357a2a44e5d099513c603d985977cdbd1a1f2ef1e455e73b80de88857f7"
+ },
+ "hypotheses": {
+  "H1_biased_transfer": "BIASED: MEMORY - RANDOM >= SESOI, both salts",
+  "H2_no_false_gain": "UNBIASED: |MEMORY - RANDOM| <= SESOI, both salts",
+  "H3_upper_bound": "GIVEN > RANDOM in both conditions, both salts",
+  "H4_budget_matched": "every arm uses <= probe cap; applications == 6",
+  "H5_more_evidence_helps": "BIASED: GREEDY2 > GREEDY1",
+  "H6_replicated": "H1 and H2 hold on both salts"
+ },
+ "falsifier": "if MEMORY does not beat RANDOM in BIASED, the learned discovery method does not transfer across blinded generators",
+ "stopping_rule": "one run on the frozen engine"
+}

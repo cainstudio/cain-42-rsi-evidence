@@ -1,0 +1,168 @@
+{
+ "design": "Five development families, one held-out family never shown or named. Same arms, same search budget, same number of admitted primitives as MOD-1. Scored on the held-out family (transfer) and on the seen families (retention).",
+ "generated_at": "2026-11-29T23:52:02Z",
+ "holdout_family": "TREE2",
+ "hypotheses": {
+  "H1_transfer_beats_random": {
+   "pass": false,
+   "per_salt": {
+    "t1": -0.035156,
+    "t2": -0.004464,
+    "t3": -0.016741
+   }
+  },
+  "H2_transfer_beats_declared": {
+   "pass": false,
+   "per_salt": {
+    "t1": -0.018973,
+    "t2": 0.011161,
+    "t3": -0.013951
+   }
+  },
+  "H3_retention_non_inferior": {
+   "pass": true,
+   "per_salt": {
+    "t1": 0.035417,
+    "t2": 0.0625,
+    "t3": 0.073958
+   }
+  }
+ },
+ "limits": [
+  "Constructed boolean family; one held-out family.",
+  "The model was not told the held-out family exists, so this tests transfer without any hint.",
+  "Three salts on one host; no external reviewer.",
+  "A negative transfer result does not show the method cannot generalise with a better prompt or a larger palette."
+ ],
+ "model": "claude-sonnet-5-5",
+ "model_primitives": {
+  "t1": [
+   {
+    "expr": "b(0)^b(1)^b(2)^b(3)^b(4)^b(5)^b(6)^b(7)",
+    "intent": "Full 8-bit parity as a building block for the PARITY_* families."
+   },
+   {
+    "expr": "b(0)^b(1)^b(2)^b(3)",
+    "intent": "Parity of the low nibble, to combine with AND, OR or MAJ against other terms."
+   },
+   {
+    "expr": "b(4)^b(5)^b(6)^b(7)",
+    "intent": "Parity of the high nibble, the counterpart to the low-nibble parity."
+   },
+   {
+    "expr": "maj3(b(0),b(1),b(2))",
+    "intent": "Majority of the first three bits, for PARITY_MAJ-style combinations."
+   },
+   {
+    "expr": "(b(0)&b(1))|(b(2)&b(3))",
+    "intent": "Two-term DNF over the low nibble for DNF2-style functions."
+   },
+   {
+    "expr": "(b(4)&b(5))|(b(6)&b(7))",
+    "intent": "Two-term DNF over the high nibble, to pair with the low-nibble DNF."
+   }
+  ],
+  "t2": [
+   {
+    "expr": "b(0)^b(1)^b(2)^b(3)^b(4)^b(5)^b(6)^b(7)",
+    "intent": "Full 8-bit parity as a building block for the PARITY_* families."
+   },
+   {
+    "expr": "b(0)^b(1)^b(2)^b(3)",
+    "intent": "Parity of the low nibble, to combine with AND, OR or MAJ against other terms."
+   },
+   {
+    "expr": "b(4)^b(5)^b(6)^b(7)",
+    "intent": "Parity of the high nibble, the counterpart to the low-nibble parity."
+   },
+   {
+    "expr": "maj3(b(0),b(1),b(2))",
+    "intent": "Majority of the first three bits, for PARITY_MAJ-style combinations."
+   },
+   {
+    "expr": "(b(0)&b(1))|(b(2)&b(3))",
+    "intent": "Two-term DNF over the low nibble for DNF2-style functions."
+   },
+   {
+    "expr": "(b(4)&b(5))|(b(6)&b(7))",
+    "intent": "Two-term DNF over the high nibble, to pair with the low-nibble DNF."
+   }
+  ],
+  "t3": [
+   {
+    "expr": "b(0)^b(1)^b(2)^b(3)^b(4)^b(5)^b(6)^b(7)",
+    "intent": "Full 8-bit parity as a building block for the PARITY_* families."
+   },
+   {
+    "expr": "b(0)^b(1)^b(2)^b(3)",
+    "intent": "Parity of the low nibble, to combine with AND, OR or MAJ against other terms."
+   },
+   {
+    "expr": "b(4)^b(5)^b(6)^b(7)",
+    "intent": "Parity of the high nibble, the counterpart to the low-nibble parity."
+   },
+   {
+    "expr": "maj3(b(0),b(1),b(2))",
+    "intent": "Majority of the first three bits, for PARITY_MAJ-style combinations."
+   },
+   {
+    "expr": "(b(0)&b(1))|(b(2)&b(3))",
+    "intent": "Two-term DNF over the low nibble for DNF2-style functions."
+   },
+   {
+    "expr": "(b(4)&b(5))|(b(6)&b(7))",
+    "intent": "Two-term DNF over the high nibble, to pair with the low-nibble DNF."
+   }
+  ]
+ },
+ "salts": {
+  "t1": {
+   "holdout": {
+    "DECLARED": 0.714286,
+    "MODEL_PLUS": 0.695312,
+    "RANDOM_PLUS": 0.730469
+   },
+   "seen": {
+    "DECLARED": 0.766667,
+    "MODEL_PLUS": 0.802083,
+    "RANDOM_PLUS": 0.827604
+   }
+  },
+  "t2": {
+   "holdout": {
+    "DECLARED": 0.691964,
+    "MODEL_PLUS": 0.703125,
+    "RANDOM_PLUS": 0.707589
+   },
+   "seen": {
+    "DECLARED": 0.7625,
+    "MODEL_PLUS": 0.825,
+    "RANDOM_PLUS": 0.776042
+   }
+  },
+  "t3": {
+   "holdout": {
+    "DECLARED": 0.705357,
+    "MODEL_PLUS": 0.691406,
+    "RANDOM_PLUS": 0.708147
+   },
+   "seen": {
+    "DECLARED": 0.754167,
+    "MODEL_PLUS": 0.828125,
+    "RANDOM_PLUS": 0.804167
+   }
+  }
+ },
+ "schema": "cain42.mod1b.final.v1",
+ "seen_families": [
+  "PARITY3",
+  "PARITY_AND",
+  "PARITY_OR",
+  "DNF2",
+  "PARITY_MAJ"
+ ],
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "MOD-1b",
+ "title": "Does a model-invented primitive transfer to a family it never saw?",
+ "verdict": "TRANSFER_NOT_SUPPORTED"
+}

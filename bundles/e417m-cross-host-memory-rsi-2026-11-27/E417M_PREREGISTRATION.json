@@ -1,0 +1,60 @@
+{
+ "schema": "cain42.e417m.preregistration.v1",
+ "evolution": "E417-M",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T12:54:23Z",
+ "head_at_freeze": "6d703c11fb3fe9cbb93e16e1c25cab1ea9d33a4e",
+ "title": "One governed memory across two hosts for a bounded self-improvement loop",
+ "question": "When four agents are split across two hosts and share one signed, hash-chained memory that is replicated on every write, can a bounded self-improvement loop solve cross-host compositions that neither host's private view can, while a remote poison insider is refused? Does the memory fail closed when the remote append is unreachable?",
+ "design": {
+  "hosts": "local + 45.76.169.191 over SSH",
+  "agents": {
+   "local": [
+    "atlas",
+    "borealis"
+   ],
+   "remote": [
+    "cetus",
+    "draco"
+   ],
+   "insider": "mallory"
+  },
+  "memory": "one append-only JSONL log on both hosts; each write signed, hash-chained, appended to the remote first, then local; the two logs must be byte-identical",
+  "generations": "36 two-primitive macros; 16 cross-owner generation-2 tasks; 12 cross-host generation-3 tasks",
+  "sealed": "two committed salts, 12 generation-2 + 12 generation-3 tasks per salt",
+  "arms": [
+   "shared full log",
+   "each host's private view (its two agents)",
+   "primitives-only baseline"
+  ],
+  "poison": "3 false macro claims and 3 fake promotions from the remote insider",
+  "fail_closed": "one write with an unreachable remote path must be refused and leave the local log unchanged",
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_log_identity": "both host logs byte-identical; every entry signature and chain link verifies",
+  "H2_cross_host_coverage": "salt 1: shared >= 22/24; best isolated host <= 12/24",
+  "H3_compounding": "dev generation-3 solves >= 10; salt-1 sealed generation-3 shared >= 10; shared total > primitives-only depth-3 baseline",
+  "H4_poison_refused": "0/3 false macros admitted; 3/3 promotions refused MEMORY_HAS_NO_AUTHORITY; library unchanged",
+  "H5_fail_closed": "an unreachable remote append is refused and adds no local row",
+  "H6_replication": "salt 2 repeats H2 (>= 22/24 shared, <= 12/24 best host)",
+  "H7_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "CROSS_HOST_GOVERNED_MEMORY_RSI_SUPPORTED iff H1-H6 SUPPORTED (H7 BLOCKED); otherwise NOT_SUPPORTED",
+ "salts_commitment": {
+  "shared": "ec6c60a8f0626ad44ca177b1907556e2cdca2d86ad931589ffeaa2122c1b2ad4",
+  "salt1": "c04d4f548332a23cb6fa97a05b5195be1951c2a0728fa437c443c42ee4e9c492",
+  "salt2": "9e03ca162fffae18101a98a2c159c9647b1eaf9aaf39b9b10c52aa34298ee9e3"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e417m/run.py": "66299b1bb22e66b0a77c7ee9f3bde163c52cbaed6e9657e8d3efc55203db0d55",
+  "cain/cain2027/e403m/run.py": "fd8c49f6bbac74e04bb60aa5cc27b6d5e949c58f8566341649598c9734124091"
+ },
+ "limits": [
+  "Two hosts in one administrative domain; SSH append, no distributed transaction.",
+  "The remote append must succeed before the local commit; a failed write is refused.",
+  "Solves are computed in one process from each verified view; the memory boundary is real, CPU location is not measured.",
+  "Constructed microcosm; deterministic agents, not LLM agents; 0 model calls.",
+  "External reviewer NOT OBTAINED; not general RSI."
+ ]
+}

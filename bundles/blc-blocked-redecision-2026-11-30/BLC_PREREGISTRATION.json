@@ -1,0 +1,42 @@
+{
+ "created_at": "2026-11-30T17:18:32Z",
+ "decidability": {
+  "rule": "CONFIRMED / INFORMATIVE_NULL / UNDERPOWERED / NEGATIVE at MDE=2.801585*SE",
+  "sesoi": 0.05,
+  "unit": "one paired observation"
+ },
+ "design": {
+  "block_rule": "the prefix encoded in the pair id by the original study",
+  "estimator": "blocked fixed-effects mean with pooled within-block variance; point estimate unchanged",
+  "placebo": "same block sizes, values randomly reassigned; must not reduce the SE",
+  "placebo_draws": 200,
+  "sesoi": 0.05,
+  "source": "artifacts/rsd/RSD_ROWS.json (sealed RSD-1 extraction; sha256 in engine_files)",
+  "z_mde": 2.801585
+ },
+ "disclosure": {
+  "pilot": "one unsealed pilot on two non-sealed salts passed 6/6 after H4 was reformulated. The first H4 used the all-contrast median SE ratio, which is 1.0 because 34 of 50 contrasts are unaffected by blocking and made the test uninformative; H4 now tests the per-source reduction and that no source is hurt. No sealed run existed.",
+  "pilot_verdict": "BLOCKED_REDECISION_SUPPORTED",
+  "why_META_1": "META-1 is the only source whose pair ids carry a repeated task-family block (6 families x 3 pairs); the hypothesis tests a per-source reduction, not a named source."
+ },
+ "engine_files": {
+  "artifacts/rsd/RSD_ROWS.json": "4dd5543ae58e10811e91d95e1942f949ddc6a447842fe2fffb41d48011d2c0c7",
+  "cain/blc/design.py": "2bc3989349bb28d4e20485a23447b0d805e7c70509166c79b92d01d42e97ebf7",
+  "cain/blc/run.py": "f409c5dbd5e560656b8163ef92fbbb2a782bef846532875bceb509633fcf9d05"
+ },
+ "hypotheses": {
+  "H1_point_estimate_unchanged": "|mean_blocked - mean_plain| <= 1e-12 for all 50 contrasts",
+  "H2_more_contrasts_become_decidable": "decidable (MDE <= 0.05) rises by at least 5 of 50",
+  "H3_no_verdict_flips_to_confirmed": "no contrast changes verdict to CONFIRMED",
+  "H4_blocking_reduces_se_in_a_source_and_never_hurts": "some source's median blocked/plain SE <= 0.50 and no source > 1.05",
+  "H5_random_reblock_does_not_explain_it": "on the best source, median placebo/plain SE >= 0.90",
+  "H6_replicated_under_salt2": "the count and safety claims hold and the placebo control holds under a second salt"
+ },
+ "prereg_sha256": "5d697fe8f5ac3c1524a70387f9733045f245649c4acf0cefc9123abed1b1c7a4",
+ "question": "RSD-1 pooled every paired observation of every contrast and used a plain SD/sqrt(n) standard error. The source studies paired within a block (salt, lineage, task family) that is already encoded in the pair id. Does the design-implied block structure change how many contrasts are decidable, and does any verdict change?",
+ "salt_commitment": "046a5f71e103aa9f22c7579d392ec127c22acd933d70526841a08be4c5329804",
+ "schema": "cain42.blc.preregistration.v1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "BLC-1",
+ "title": "Re-deciding the RSD-1 docket with the block structure the original studies used"
+}

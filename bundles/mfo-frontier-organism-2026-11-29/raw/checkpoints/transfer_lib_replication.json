@@ -1,0 +1,84 @@
+{
+  "library": {
+    "cap_uci_breast_cancer_standard_c1.0_k0": {
+      "capability_id": "cap_uci_breast_cancer_standard_c1.0_k0",
+      "specification": "Compositional pipeline: transform=standard, pairwise_interactions_top_k=0, L2_C=1.0",
+      "provenance": "Induced on uci_breast_cancer (n_tr=398, n_val=171)",
+      "acquisition_history": [
+        "screened 6 pipelines on uci_breast_cancer; val_acc=0.9825"
+      ],
+      "applicability_boundary": {
+        "source_signature": {
+          "n_samples": 398.0,
+          "n_features": 30.0,
+          "mean_abs_skew": 1.7484462367352387,
+          "mean_kurtosis": 10.734661438540297,
+          "sparsity": 0.004522613065326633
+        },
+        "max_skew_tol": 4.371115591838096,
+        "min_val_gain_over_scratch": 0.0
+      },
+      "uncertainty_estimate": 0.0175,
+      "failure_profile": "Degrades under severe label inversion or adversarial sign-flipped transfer; guarded by validation gate + rollback.",
+      "verification_test": {
+        "source": "uci_breast_cancer",
+        "val_acc": 0.9825,
+        "passed": true
+      },
+      "transfer_test": {
+        "status": "PENDING_TARGET"
+      },
+      "retention_test": {
+        "status": "PENDING_RESTART"
+      },
+      "rollback_path": "revert_to_scratch_pipeline(disable=cap_uci_breast_cancer_standard_c1.0_k0)",
+      "transform_kind": "standard",
+      "reg_c": 1.0,
+      "interaction_top_k": 0,
+      "active": false
+    },
+    "cap_uci_wine_standard_c1.0_k0": {
+      "capability_id": "cap_uci_wine_standard_c1.0_k0",
+      "specification": "Compositional pipeline: transform=standard, pairwise_interactions_top_k=0, L2_C=1.0",
+      "provenance": "Induced on uci_wine (n_tr=124, n_val=54)",
+      "acquisition_history": [
+        "screened 6 pipelines on uci_wine; val_acc=1.0000"
+      ],
+      "applicability_boundary": {
+        "source_signature": {
+          "n_samples": 124.0,
+          "n_features": 13.0,
+          "mean_abs_skew": 0.4366106001980163,
+          "mean_kurtosis": 2.7610876653798146,
+          "sparsity": 0.0
+        },
+        "max_skew_tol": 3.0,
+        "min_val_gain_over_scratch": 0.0
+      },
+      "uncertainty_estimate": 0.01,
+      "failure_profile": "Degrades under severe label inversion or adversarial sign-flipped transfer; guarded by validation gate + rollback.",
+      "verification_test": {
+        "source": "uci_wine",
+        "val_acc": 1.0,
+        "passed": true
+      },
+      "transfer_test": {
+        "status": "PENDING_TARGET"
+      },
+      "retention_test": {
+        "status": "PENDING_RESTART"
+      },
+      "rollback_path": "revert_to_scratch_pipeline(disable=cap_uci_wine_standard_c1.0_k0)",
+      "transform_kind": "standard",
+      "reg_c": 1.0,
+      "interaction_top_k": 0,
+      "active": true
+    }
+  },
+  "evicted_rollbacks": [
+    {
+      "capability_id": "cap_uci_breast_cancer_standard_c1.0_k0",
+      "reason": "negative_transfer_detected(val_acc=0.014)"
+    }
+  ]
+}

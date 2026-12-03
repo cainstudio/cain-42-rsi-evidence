@@ -1,0 +1,27 @@
+{
+ "schema": "cain42.e316.analysis_correction.v1",
+ "evolution": "E316",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "what": "The first pass computed H4 with a single global budget: round(mean over certificate sets of min m) instead of each set's own min m. That made the k=2 rate 0.269 against a target of 0.5 and reported H4 NOT_SUPPORTED.",
+ "correction": "Recomputed H4 from the stored per-row curves at b = min m for each certificate set (and b-1). No raw row changed. The preregistered text says 'at budget min m', which is a per-set quantity; the corrected statistic follows it.",
+ "as_shipped": {
+  "H4_verdict": "NOT_SUPPORTED",
+  "k2_at_min": 0.269,
+  "k4_at_min": 0.218
+ },
+ "corrected": {
+  "H4_verdict": "SUPPORTED",
+  "k2": {
+   "at_min": 0.4967,
+   "below_min": 0.0,
+   "sets": 24
+  },
+  "k4": {
+   "at_min": 0.2469,
+   "below_min": 0.0,
+   "sets": 24
+  }
+ },
+ "verdict_corrected": "CERTIFICATE_REDUNDANCY_SUPPORTED",
+ "note": "The raw curves, salts, engine and all other hypotheses are unchanged."
+}

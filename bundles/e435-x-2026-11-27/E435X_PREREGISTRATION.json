@@ -1,0 +1,44 @@
+{
+ "schema": "cain42.e435x.preregistration.v1",
+ "evolution": "E435-X",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T18:33:22Z",
+ "head_at_freeze": "90c9765c00a46f713c3258c3347897f39af32319",
+ "title": "The real-process memory lifecycle",
+ "kind": "real OS-process drill",
+ "question": "Do the lifecycle laws hold with four real writer processes, a SIGKILL inside an open write, a deleted primary, a rebuild, a tail truncation and a pre-committed erasure?",
+ "design": {
+  "tasks": 24,
+  "salts": 2,
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_concurrent_writers": "16 rows, chain valid, 4 distinct PIDs on both salts",
+  "H2_kill_mid_write": "the killed half-write leaves 0 partial rows and a valid chain on both salts",
+  "H3_deletion_and_rebuild": "a deleted primary is refused by a new reader; the rebuild has a valid chain and solves 24/24 on both salts",
+  "H4_truncation_blind": "a tail truncation passes the chain but is detected by the pinned head on both salts",
+  "H5_erasure_certificate": "the pre-committed root verifies the erased set on both salts",
+  "H6_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "REAL_PROCESS_LIFECYCLE_SUPPORTED iff H1-H5 SUPPORTED (H6 BLOCKED); otherwise NOT_SUPPORTED",
+ "salts_commitment": {
+  "salt1": "a8aa8de0e37952fd85a55d3e380e1b6b1b5530c557c56ac6c6777a611ef963eb",
+  "salt2": "280dd485fba461a6da784aaecceb739d1e80a71587dcba2904212ede6c1c118e"
+ },
+ "engine_sha256": {
+  "cain/real_process_lifecycle/run.py": "78f005a3b70aa93cb33adcbe10b909d973a02d7aa76da5b71e3411c4c4d57b99",
+  "cain/cain2027/e420m/domain.py": "6a0352b15f3d45541c621e461531647f40eefe70d9a9a94b66e42d8528c149ee",
+  "cain/cain2027/e422m/memory.py": "ce350d817c0755584ffabc05741daef751649659718168f52144799d434a39a9"
+ },
+ "pilot": {
+  "file": "E435X_PILOT_RUN_REPORT.json",
+  "salts": "SALTS.pilot.json",
+  "note": "A development run preceded this freeze; the writer pool was replaced by four explicit processes and the deleted-primary reader now opens read-only. No threshold or law changed."
+ },
+ "limits": [
+  "Constructed value-algebra microcosm; deterministic arithmetic, not LLM agents; 0 model calls.",
+  "One host; SQLite WAL; the kill is SIGKILL of a process inside an open write.",
+  "The primary deletion is a file unlink; the rebuild uses the agents' private field macros.",
+  "External reviewer NOT OBTAINED; not general RSI."
+ ]
+}

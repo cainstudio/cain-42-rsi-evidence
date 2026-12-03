@@ -1,0 +1,59 @@
+{
+ "schema": "cain42.e241.preregistration.v1",
+ "evolution": "E241",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T01:32:33Z",
+ "head_at_freeze": "61454fd164914ec888959127004e622f4b5c7b6e",
+ "questions": [
+  "Can a budget-capped model write selector code that makes the deterministic learner reach more sealed tasks than the reference selector, a primitive search and the strongest compute-matched control?",
+  "Does model-written code remain safe and valid under a static allowlist and a restricted subprocess?",
+  "Does the code selector beat the strongest parameter policy from E239 at the same sealed budget?"
+ ],
+ "design": {
+  "domain": "E201 string families A and B for development; C held out of screening; sealed evaluation A/B/C at depth 4 and 24,000 candidates (the E202 setting where a library can change the reachable set)",
+  "selector_signature": "def select(dev_solved, prim_names, max_macros, seed)",
+  "proposals": 32,
+  "max_macros": 8,
+  "screening": "families A and B development tasks, depth 2, 2,000 candidates; score = mean development rate",
+  "finalists": "top 4 model selectors by development, reference selector, random macro library, primitives at depth 4/24k, primitives at depth 6/60k, strongest E239 parameter policy",
+  "sealed": "9 arms x A/B/C x 48 program-disjoint tasks; fresh salts committed before any sealed task",
+  "model": "claude-haiku-5-5",
+  "hard_budget_usd": 5.5,
+  "budget_rule": "E154 client reserves worst-case cost under a file lock and refuses any call above the cap; every call is ledgered",
+  "sandbox": "AST allowlist (no imports, no while, no dunder names, limited attributes and builtins) plus an isolated subprocess with a 2 s timeout",
+  "ordering": "all model selector code is committed by SHA-256 before the first sealed task; code is withheld from the public bundle"
+ },
+ "hypotheses": {
+  "H1_model_gt_reference": "model_top beats the reference selector on pooled sealed tasks (exact McNemar, one-sided p<0.05)",
+  "H2_model_gt_primitives": "model_top beats the primitive depth-4/24k search",
+  "H3_model_gt_compute_max": "model_top beats the primitive depth-6/60k search",
+  "H4_selector_validity": "at least 90% of model selectors are safe and valid (gating)",
+  "H5_model_gt_parameter": "model_top beats the strongest E239 parameter policy at the same sealed budget (secondary)"
+ },
+ "verdict_rule": "MODEL_WRITTEN_SELECTOR_SUPPORTED iff H1 and H2 and H3 and H4 are all supported; H5 is reported but does not gate",
+ "engine_sha256": {
+  "cain/cain2027/e241/sandbox.py": "8ab95ce2e6d6923bd7a9c2081ca3c93ae8ac8949d34970b7971c1862d95f0d21",
+  "cain/cain2027/e241/selector.py": "e5d5cde6d6bc62b1600ee45ac17f487447ab3d62fbd622416f1d29f5b7fd303c",
+  "cain/cain2027/e241/model.py": "1a2ab66054142f8742c96e60b5f7bfccabcd0f5f13f90a55e71ee7de7326530c",
+  "cain/cain2027/e241/run.py": "7c73447b2c0f21de06eb8b6f426582fb2a1c6d8d58b108cab26246bc8a9be91b",
+  "cain/cain2027/e241/prereg.py": "4a00df597d92894b22770ddfd2b6ca61fd5aee2c8d97c5d6cb3dcee3ba4fe024",
+  "cain/cain2027/e201/engine.py": "0b670bb11e732dcaab56f90b258b4b0392fbceae43448e17d9bfc2543222e18f"
+ },
+ "salt_commitments_sha256": {
+  "salt_A": "211eb395ee81739b8ef7983f7202a386752243213c4490a456766244558058fb",
+  "salt_B": "9c04a3fccc5fcc8540919d7cd69bac74db4ffe881af748bdcba127fbebcbc1a8",
+  "salt_C": "e2efbebe5f6a90df35401ea8722d7545c5c2c7a9f4d174a891f3d85cefb4f14f"
+ },
+ "salt_master_commitment_sha256": "e87356bc25250b3d7346423c46721bedf464c263ca5027e1429e1ae3c3d8363f",
+ "limits": [
+  "constructed string domain; no natural-language or scientific benchmark",
+  "one model (claude-haiku-5-5), one effort setting, one run",
+  "the selector chooses from solved development programs; it does not write the learner or the evaluator",
+  "sealed tasks are program-disjoint but from the same generators",
+  "the strongest control uses depth 6 and 60,000 candidates; a win only by spending more is not a selector improvement",
+  "model-written selector code is withheld from the public bundle; its SHA-256 and the selected macro libraries are published",
+  "the verifier re-applies published witnesses; it does not re-run the selector code or the search",
+  "same team wrote the engine, controls and verifier; no external reviewer",
+  "API cost is an estimate from token counts at published list prices, not provider billing"
+ ]
+}

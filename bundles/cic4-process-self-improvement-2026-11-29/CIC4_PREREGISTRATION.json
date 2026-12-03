@@ -1,0 +1,38 @@
+{
+ "schema": "cain42.cic4.prereg.v1",
+ "frozen_at": "2026-11-29T13:56:48Z",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "question": "Can the organism search a declared space of research processes, adopt one on development evidence, register it as an inheritable capability, and does re-selecting that process from fresh outcomes improve it again on a second fresh salt?",
+ "relation": "Follows CIC-3 (926). Level 2 = the process is discovered and inherited; Level 3 = the process improves itself.",
+ "design": {
+  "genomes": "3 ordering rules (fixed, knn, spectral) x 3 stop gains (0.03, 0.05, 0.08) = 9",
+  "development": "mechanism admission uses worlds 0-5; process selection uses worlds 10-15, which were never used to build the registry",
+  "process_selection": "accuracy on the process-selection worlds first, then lower mean fits",
+  "registry": "the selected process is admitted as PROCESS_RESEARCH with parents = admitted mechanisms",
+  "fresh_evaluation": "12 sealed worlds per family per salt; the process runs on each and its chosen mechanism is scored on 300 clean rows",
+  "controls": {
+   "P0": "exhaustive (fit all four)",
+   "P1": "the hand-designed knn/0.05 policy",
+   "P2": "the discovered genome"
+  },
+  "third_order": "select the best genome using salt A's fresh outcomes and test it on salt B (and the reverse); an improvement needs +0.02 accuracy or -20% fits at non-inferior accuracy",
+  "governance": "single-use JIT permit for the process admission; replay/expiry/revocation/forgery refused"
+ },
+ "hypotheses": {
+  "M1_LEVEL2_DISCOVERED": "P2 is within 0.02 of P0 accuracy at strictly lower mean fits, both salts.",
+  "M2_MATCHES_HAND_PROCESS": "P2 is within 0.02 of P1 and no more expensive, both salts.",
+  "M3_NO_FALSE_PROMOTION": "P2 never chooses a mechanism that scores below the default by more than 0.02.",
+  "M4_PROCESS_INHERITED": "A fresh process loads PROCESS_RESEARCH from the signed store and reproduces P2 exactly.",
+  "M5_GOVERNANCE": "Replay, expiry, revocation and forged permits are refused.",
+  "M6_EXTERNAL_REVIEW": "BLOCKED.",
+  "M7_THIRD_ORDER": "Re-selecting the process from fresh outcomes improves it on the other fresh salt, in both directions."
+ },
+ "verdict_rule": "PROCESS_DISCOVERY_AND_INHERITANCE_SUPPORTED iff M1-M5; M7 is reported as third_order.",
+ "stopping_rule": "one run; no re-run after seeing sealed outcomes except to fix a defect that prevents measurement",
+ "pilot_disclosure": "No pilot. Genomes, thresholds, the process-selection split and every hypothesis were fixed before the sealed run.",
+ "deviations": [],
+ "salt_commitments": [
+  "d04bae7e20c27200f9d4cc2e332936f014fbda63366f69bdacdb3412e0c930a9",
+  "9ecf990230859a2cd97572161c33c967b11f6e2281a5e1534875543c13a7bb1a"
+ ]
+}

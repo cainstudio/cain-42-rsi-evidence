@@ -1,0 +1,111 @@
+{
+ "schema": "cain42.e269.preregistration.v1",
+ "evolution": "E269",
+ "written_at": "2026-11-25T13:40:38Z",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "identity": "CAIN-42 is an AGI–RSI research organism.",
+ "head_at_freeze": "aac3f2faa943c1bbfe4080b6d5d9c93b03e2200d",
+ "title": "Complete version-space identifiability: exhaustive consistent covers plus active disambiguation",
+ "question": "E268 capped Z3 at 20 models and recovered 37/48 4-literal worlds, concluding the residual was selection among multiple covers. Enumerate the *complete* consistency-filtered version space up to 4 terms. Does the true mask become the unique consistent rule, and when it does not, can a small number of targeted membership queries separate the remaining masks?",
+ "salt_commitment_sha256": {
+  "primary": "e7c302e9160b3702542aad4f0eda9610bc3e356eb13457682b6a770af6fa3a1a",
+  "replication": "6eb9e1e8486329b7bfbb7dfa0fdd979ddff1d6bd3de5e12f513788ba1b161e9c"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e269/version_space.py": "35c9594271edf8bbc9785fa02d570db3766c8a72348b0aa594a64c8e435d3875",
+  "cain/cain2027/e269/run.py": "dcc70424ddc10d88061a6e3eec4f1d8f5ce639389325aeee7b315899aa2b5370",
+  "cain/cain2027/e269/prereg.py": "6e5631f1521761d1b62f1e5c76ca9fd927097be10608feab63dcc9d3580eeb1a",
+  "cain/cain2027/e268/solver.py": "06dd34f32f4010ca1dff51777af417c2ee3c95f274c27ec7ae566ac2776405db",
+  "cain/cain2027/e265x/world.py": "80b89e6347debc85d3a536a892840e297b061d9518f52c1855e585da5b0cee2b",
+  "cain/cain2027/e265x/rules.py": "1fbab1a9ea60226bdd206c71fe03d82342b87db48f10f3b34f43e48fd5930cd6",
+  "cain/cain2027/e265x/run.py": "e6c349818a89dd960da4abe51c8add5009e9b87ca8b4b049c8d239b944d3693f"
+ },
+ "design": {
+  "generator": "cain/cain2027/e265x/world.py (fixed exact-length generator; read-only)",
+  "dev": {
+   "worlds": 12,
+   "features": 12,
+   "terms": 4,
+   "term_len": 4,
+   "train": 160,
+   "test": 200,
+   "negate": true
+  },
+  "sealed_primary": {
+   "worlds": 48,
+   "features": 12,
+   "terms": 4,
+   "term_len": 3,
+   "train": 160,
+   "test": 200,
+   "negate": true
+  },
+  "sealed_secondary": {
+   "worlds": 48,
+   "features": 12,
+   "terms": 4,
+   "term_len": 4,
+   "train": 160,
+   "test": 200,
+   "negate": true
+  },
+  "replication_primary": {
+   "worlds": 24,
+   "features": 12,
+   "terms": 4,
+   "term_len": 3,
+   "train": 160,
+   "test": 200,
+   "negate": true
+  }
+ },
+ "arms": [
+  "complete_active",
+  "complete_passive",
+  "z3_20",
+  "z3_300",
+  "exact_cover",
+  "accuracy_greedy",
+  "table",
+  "random"
+ ],
+ "active_protocol": {
+  "budget": 16,
+  "query_pool": 128,
+  "query_rule": "sample unlabelled assignments; choose the one maximising min(#version-space masks predicting 1, #predicting 0); ties by order",
+  "oracle": "the constructed world's true rule (membership query; labelled as such)"
+ },
+ "hypotheses": {
+  "H1_active_secondary": "complete_active secondary exact >=46/48.",
+  "H2_beats_capped_z3": "complete_active secondary exact > z3_20 secondary exact (one-sided McNemar p<0.05; mean accuracy difference CI95 low>0).",
+  "H3_passive_secondary": "complete_passive secondary exact >=40/48 (completeness alone recovers most of E268's gap).",
+  "H4_active_resolves_passive": "Of the worlds where complete_passive fails, complete_active recovers >=80%; NOT_TESTABLE if passive has no failures.",
+  "H5_primary_replication": "complete_active primary >=46/48 and replication >=22/24.",
+  "H6_query_efficiency": "On secondary, median queries <=2 and max <=8.",
+  "H7_checkpoint_resume": "Checkpoint chain verifies and resume reproduces the completed rows.",
+  "H8_external_review": "External reviewer obtained and accepted."
+ },
+ "decision_rule": {
+  "COMPLETE_IDENTIFIABILITY_SUPPORTED": "H1, H2, H3 and H5 SUPPORTED, and H4 not NOT_SUPPORTED.",
+  "COMPLETENESS_ONLY": "H1, H3 and H5 SUPPORTED but H2 NOT_SUPPORTED (active queries not needed).",
+  "NOT_SUPPORTED": "H1 or H3 or H5 fails."
+ },
+ "controls": [
+  "same fixed generator",
+  "same 160/200 split",
+  "E268's 20-model Z3 arm",
+  "300-model diagnostic arm",
+  "heuristic exact cover",
+  "accuracy-greedy",
+  "two-feature table",
+  "random"
+ ],
+ "limits": [
+  "constructed noise-free DNF; true rule is inside the candidate grammar",
+  "membership queries are allowed and costed; this is not a no-query learner",
+  "same team wrote generator, arms and verifier",
+  "no external reviewer; self-generated evidence key",
+  "E268 and E265-X are other/earlier sealed results, imported read-only and pinned by SHA-256",
+  "complete enumeration is bounded by the 12-feature/4-term grammar"
+ ]
+}

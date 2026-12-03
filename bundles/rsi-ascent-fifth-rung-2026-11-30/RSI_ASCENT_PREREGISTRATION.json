@@ -1,0 +1,60 @@
+{
+ "created_at": "2026-11-30T23:16:15Z",
+ "decidability": {
+  "n": 100,
+  "paired_unit": "campaign",
+  "rule": "paired 95% CI must exclude zero and the point estimate must clear the declared SESOI",
+  "sesoi_downstream": 0.015,
+  "sesoi_selection": 0.012
+ },
+ "design": {
+  "arms": [
+   "FROZEN",
+   "M0",
+   "TWO_X",
+   "M1",
+   "M1_SHUFFLED",
+   "RANDOM",
+   "ORACLE"
+  ],
+  "n_campaigns": 100,
+  "n_dev": 8,
+  "n_fresh": 64,
+  "n_policies": 40,
+  "prior_weight": 4.0,
+  "rungs": {
+   "R1": "FROZEN",
+   "R2": "M0",
+   "R3": "TWO_X + M0 trend",
+   "R4": "M1 selection",
+   "R5": "M1 fresh-task gain over M0"
+  },
+  "unit": "one campaign; the downstream endpoint is 64 fresh tasks per campaign"
+ },
+ "disclosure": {
+  "export_revision": "the first sealed run omitted the memory chain from the exported rows; the engine now exports the same 100 entries per salt so the standalone verifier can check the chain. No campaign, policy, salt, threshold or measurement changed.",
+  "external_review": "NOT_OBTAINED",
+  "no_model_calls": true,
+  "pilot": "an unsealed pilot on two fixed strings selected the shrinkage weight (4) and the gates; the sealed run uses fresh random salts",
+  "scope": "constructed policy-selection microcosm; the 40 policies are declared labels with latent capability, not deployed algorithms"
+ },
+ "engine_files": {
+  "cain/rsi_ascent/run.py": "92adeba2eefcb8930c14ae1fc6cce46bc00ad99bea305ecdce790f2105d085b3"
+ },
+ "hypotheses": {
+  "H1": "M0 selected capability exceeds FROZEN by >=0.05 on both salts",
+  "H2": "2x samples add <0.010 over M0 and |M0 campaign slope| < 0.0002 on both salts (the plateau)",
+  "H3": "M1 selection exceeds M0 by >=0.012 with paired 95% CI > 0 on both salts",
+  "H4": "M1 fresh-task gain over M0 is >=0.015 with paired 95% CI > 0 on both salts",
+  "H5": "last-20 M1 retains >=98% of oracle capability; M0 does not",
+  "H6": "shuffled history gains <0.005 over M0 and M1 beats 2x by >=0.010 on both salts",
+  "H7": "H1-H6 hold on both committed salts"
+ },
+ "prereg_sha256": "aeb89339c38520b9ea401a025330c1437f42e0b85b202486653caa6e82191cc6",
+ "question": "At RSI rung 3 the organism can select a research policy for the current campaign but each campaign starts from zero. Does one governed memory of prior campaigns produce better improvements on fresh tasks, moving the ladder to rungs 4 and 5?",
+ "salt_commitment": "f259240eef1b4ccabb927d0765d7cb42eeb7a76911493b2d07522d066d183f6e",
+ "schema": "cain42.rsi_ascent.preregistration.v1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "RSI-ASCENT",
+ "title": "The third-rung plateau is memorylessness; governed cross-campaign memory reaches the fifth rung"
+}

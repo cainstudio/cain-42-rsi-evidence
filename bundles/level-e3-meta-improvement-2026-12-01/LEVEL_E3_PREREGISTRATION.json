@@ -1,0 +1,50 @@
+{
+ "cost": {
+  "api_usd": 0.0,
+  "model_calls": 0
+ },
+ "created_at": "2026-12-01T02:07:34Z",
+ "design": {
+  "P0": "6 operators x 10 dev worlds, take the best",
+  "P1": "screen 6 x 5, confirm top 3 x 10, adopt only if it beats BASE by SESOI/2 else fall back to BASE",
+  "budget_per_process": 60,
+  "dev_worlds": 10,
+  "heldout_worlds_per_family": 48,
+  "improvement_produced": "solved(procedure) - solved(BASE) on a family the process never saw",
+  "operators": [
+   "overlap",
+   "joint",
+   "joint_pen",
+   "likelihood",
+   "bootstrap",
+   "residual"
+  ],
+  "paired_unit": "held-out world",
+  "salts": [
+   "leve3-alpha",
+   "leve3-beta"
+  ],
+  "sesoi": 0.1
+ },
+ "hypotheses": {
+  "H1_heldout_B": "P1 improvement - P0 improvement >= 0.10 on B, both salts",
+  "H2_heldout_C": "the same on C, both salts",
+  "H3_product_changed": "P1 returns a different procedure than P0 on both salts",
+  "H4_budget_matched": "both spend exactly 60 evaluations",
+  "H5_no_regression": "P1's procedure is not worse than BASE on meta-dev",
+  "H6_replicated": "H1 and H2 hold on both fresh salts"
+ },
+ "limits": [
+  "constructed Boolean family; not a benchmark",
+  "operator library is operator-declared (six scoring rules)",
+  "near transfer: fresh worlds of the same generator family",
+  "one host; two salts; no external reviewer; no independent reproduction"
+ ],
+ "prereg_sha256": "de41aebdd2d1434d7da68e88d83fc8636b7a54d45f0198e55feec18bf4faceba",
+ "question": "At a matched meta-budget, does an improved process (screen + held-out confirmation + regression gate) produce a procedure whose downstream improvement on unseen families exceeds that produced by a single-stage process?",
+ "schema": "cain42.level_e3.prereg.v1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "stop_rule": "one run on the frozen engine; no re-run to improve the result",
+ "study": "LEVEL-E3",
+ "title": "Does an improved research process produce better subsequent improvements?"
+}

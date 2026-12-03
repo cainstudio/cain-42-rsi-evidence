@@ -1,0 +1,45 @@
+{
+ "schema": "cain42.e440v.preregistration.v1",
+ "evolution": "E440-V",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T19:04:31Z",
+ "head_at_freeze": "623888ef9b44eb468d7b71182f054de1557fd58b",
+ "title": "The price of verification in policy learning",
+ "question": "At a fixed trial budget, how much can verification cost before the verified learner loses to the unverified one, and when does the unverified learner adopt the poison?",
+ "design": {
+  "budget": 480,
+  "cells": 8,
+  "policies": 5,
+  "costs": [
+   0,
+   1,
+   4,
+   8,
+   16
+  ],
+  "salts": 2,
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_free_verification": "at zero cost both solo and verified reach 8/8 exact on both salts",
+  "H2_poison": "the poisoned learner adopts trust1 and its regret is at least 10x the shared learner's on salt 1",
+  "H3_cost_monotone": "verified regret is non-decreasing from cost 1 to 16 on salt 1",
+  "H4_break_even": "the cost curve bends: a positive verification cost reduces accuracy or exhausts the budget",
+  "H5_governance": "no non-poisoned arm adopts the poison",
+  "H6_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "VERIFICATION_PRICE_MAPPED iff H1-H5 SUPPORTED (H6 BLOCKED); otherwise NOT_SUPPORTED",
+ "salts_commitment": {
+  "salt1": "228e83ce88b255aadf66b733671c636aa78cfb6c71c5592329e4328364215744",
+  "salt2": "93e99ba9038b69f9662a7c176510a38f927ea54743cbef34f62eb6929ef1522a"
+ },
+ "engine_sha256": {
+  "cain/verification_price/run.py": "9e4bef48d70c86beecf45a0e832c1e77ee09d5cffef2e4b300f8a0dbb0e6e8ed"
+ },
+ "limits": [
+  "Constructed bandit; deterministic, not LLM agents; 0 model calls.",
+  "Verification cost is extra trials on first use of a (cell, policy).",
+  "Utilities are frontier values, not latency or money.",
+  "One host; two salts; external reviewer NOT OBTAINED; not general RSI."
+ ]
+}

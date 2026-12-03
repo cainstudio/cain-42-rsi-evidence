@@ -1,0 +1,39 @@
+{
+ "schema": "cain42.e186.preregistration.v1",
+ "evolution": "E186",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "written_at": "2026-11-24T16:21:49Z",
+ "question": "Does library-learning self-improvement compound per generation when promotion uses development tasks only, and is the gain due to shared structure rather than library size, compute or leakage?",
+ "design": {
+  "domains_per_salt": 64,
+  "generations": 5,
+  "sealed_tasks_per_domain": 30,
+  "unit_of_inference": "domain",
+  "promotion": "development validation solved count strictly increases; sealed tasks never read by improver",
+  "arms": [
+   "chain",
+   "random macros of matched count and lengths",
+   "frozen primitives given the chain's total improvement compute (max program length 5)",
+   "concept drift: 1, 3 or 6 of 6 level-1 concepts replaced in sealed tasks; 6 = null domain"
+  ]
+ },
+ "test": "paired over domains, two-sided 95% t interval, one-sided t-test p; Holm over the five steps in H1",
+ "hypotheses": {
+  "H1": ">=3 consecutive steps (generation g vs g-1) with mean gain > 0, CI > 0 and Holm p < 0.05",
+  "H2": "final chain > random-macro library, CI > 0",
+  "H3": "final chain > equal-total-compute frozen search, CI > 0",
+  "H4": "null domain (drift 6): final minus G0 has 95% CI upper bound < 0.05 of sealed tasks",
+  "H5": "gain falls monotonically with drift 0 > 1 > 3 > 6 (means)"
+ },
+ "verdict_rule": "CONDITIONAL_COMPOUNDING_SUPPORTED iff H1-H4 hold on BOTH salts",
+ "disclosures": [
+  "Engine smoke-tested on 3 domains of a throwaway salt before freeze: H1-H3 are expected to hold BY CONSTRUCTION (hidden programs are a concept hierarchy and the learner stores solved development programs); the smoke already reached 30/30. The informative tests are H4/H5 and the controls.",
+  "Child library contains the parent library and search is exhaustive within budget, so losses between steps are nearly impossible structurally.",
+  "The 12 primitives and hierarchy are designed by the same team; no model, $0, one host, no external review."
+ ],
+ "engine_sha256": "3ce180d90c0a8b30460110d5f6ebf0823df0b106f09004a1c6ca8fddaf40e742",
+ "salt_commitments_sha256": {
+  "main": "1699e100df4ac4ed8be30e34793619be5a8353945cfdd923f8533ca0386054dc",
+  "rep": "59382ba4e660b405db45d5bd38b8f5321fac4c83b1b701ef0f6291ecdb48cdd5"
+ }
+}

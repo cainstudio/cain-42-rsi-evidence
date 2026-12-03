@@ -1,0 +1,57 @@
+{
+ "schema": "cain42.exs.preregistration.v1",
+ "evolution": "EXS",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T20:14:01Z",
+ "head_at_freeze": "6f03537d70fe0f497b1d17ba7cce6c30d5291d55",
+ "title": "The experiment set is part of the claim",
+ "question": "A colony shares one governed memory under a fixed 240-label budget and must publish one design and claim it improves. Does it matter whether the design set was committed before the labels, whether the winner was confirmed on rows it never saw, and whether the search was corrected for multiplicity?",
+ "design": {
+  "world": "twelve 64-row designs; null (all 0.50), global (all 0.594), local (one design 0.906); a fresh world per campaign",
+  "budget": 240,
+  "arms": {
+   "scan_only": "scan all 12 on 16 rows each, test the winner on those same 16 rows",
+   "topup_fresh": "the same scan, then the winner's 48 UNREAD rows (64-row test)",
+   "topup_reused": "the same scan, then four copies of the 16 scan rows called a fresh confirmation (64-row test)",
+   "committed_pool": "eight designs signed before the labels, 30 rows each, one pooled test",
+   "committed_best_bonf": "the same data, pick the best of the eight and test at alpha/8",
+   "oracle": "knows which design improves"
+  },
+  "thresholds": "one-sided normal bound at alpha=0.01 (alpha/8 for the corrected pick)",
+  "campaigns_per_world": 200,
+  "salts": 2,
+  "model_calls": 0,
+  "memory": "one append-only SQLite WAL per salt and arm; every campaign Ed25519-signed and SHA-256 hash-chained with its scan and confirmation rows; grants_authority=false; executable=false"
+ },
+ "hypotheses": {
+  "H1_selection_and_fake_confirmation_inflate": "on null worlds, scanning twelve designs and testing the winner on the scan rows exceeds 2% false declarations, and calling four copies of those rows a fresh confirmation exceeds 40%, both salts",
+  "H2_commitment_or_correction_controls": "fresh confirmation, a signed committed pool and a corrected pick inside the committed set each hold the null rate at or below 1.5%, both salts",
+  "H3_pooling_wins_a_global_effect": "when every design improves, the committed pool is correct on >=65% of campaigns and beats fresh-confirming one winner by >=50 points, both salts",
+  "H4_fresh_confirmation_wins_a_local_effect": "when one design improves, fresh-confirming the winner on its unread rows is correct on >=90% of campaigns and beats the pool by >=50 points, both salts",
+  "H5_integrity_provenance_and_no_authority": "every governed memory verifies its chain and signatures, refuses a replayed nonce, detects a tampered entry, refuses authority from memory, and records a fresh-confirmation arm with zero scan-row reuse and a fake-confirmation arm with reuse in every campaign",
+  "H6_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "EXPERIMENT_SET_COMMITMENT_SUPPORTED iff H1-H5 are SUPPORTED; H6 is BLOCKED",
+ "salts_commitment": {
+  "salt1": "44db7c79eba640a8af771abb12e0fc76f81ab46fd5409d54eba3174816bd648b",
+  "salt2": "5331aaa9f26f1fe7bfa6f5081a86e65ff0d12e2fe3932281226188ad4ad6ba7f"
+ },
+ "engine_sha256": {
+  "cain/experiment_set/domain.py": "79b7f69880ef83f029e0cc0f0713c305890075115e31ae756ca962c55321dbb9",
+  "cain/experiment_set/memory.py": "1d189087bd5c83db2ee0dde5057ab0f216d4bf32b86533ba0ea743b0417896a6",
+  "cain/experiment_set/campaign.py": "32d754f0eaa9c4f4a71b02a4f5d09ed3484b1cbb39926cbc9621c3801b49f045",
+  "cain/experiment_set/run.py": "9ba157d4ef08dbcaf47e88c0b5d42d7e645ef7ec2c89786a1620e28bd5146cbd",
+  "cain/experiment_set/verify_exs_offline.py": "4dedc7805f9ac769b0f8c30b1c487497279fc1250c2d1c93606debe330aa0c3c"
+ },
+ "pilot_disclosure": "Design constants (twelve 64-row designs, 16-row scan, 48-row fresh confirmation, eight committed designs at 30 rows, alpha 0.01, 200 campaigns, the three world regimes) were chosen on a pilot with two non-sealed salts, archived at artifacts/exs/pilot/ and published as EXS_PILOT.json. An earlier draft confirmed the winner by drawing 48 rows independently of the scan set, so 'fresh' rows overlapped the scan; the fresh set is now the winner's 48 UNREAD rows. No sealed result existed.",
+ "limits": [
+  "Constructed microcosm: twelve 64-row designs and three world regimes; a fresh world per campaign.",
+  "The colony is four deterministic policies, not LLM agents; the study measures experimental commitment, not intelligence.",
+  "The committed set is eight designs chosen by the salt before the labels; other set sizes and commitment mechanisms are not tested.",
+  "Corrections are Bonferroni over the searched designs (alpha/12, alpha/8); step-down or hierarchical procedures are not tested.",
+  "Effect sizes are fixed (global 0.594, local 0.906); the boundary between 'pool' and 'confirm one' is not mapped.",
+  "Two salts on one host; the examiner is a program, not an independent human reviewer.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ],
+ "naming_note": "Verdict name aligned with the study title before publication; no measurement, arm, threshold or salt changed."
+}

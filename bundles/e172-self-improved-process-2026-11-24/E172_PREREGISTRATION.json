@@ -1,0 +1,98 @@
+{
+ "schema": "cain42.e172.preregistration.v1",
+ "evolution": "E172",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-24T11:22:58Z",
+ "question": "Starting from its own earlier (E165-era) improvement process, can CAIN-42 automatically find a better way to run its improvement process at the same research budget, such that the improvements it produces are better on fresh campaigns it never saw?",
+ "headline_disclosure": "theta0 is the organism's own E165-era process, which E166 showed is weaker; humans made that fix in E166. E172 tests whether the organism makes the leap itself.",
+ "theta0": {
+  "eval_size": "2x1",
+  "holdout_frac": 0.0,
+  "accept_margin": 0.01,
+  "scope": "singles",
+  "compose": "none",
+  "domain_floor": "none"
+ },
+ "space": {
+  "eval_size": [
+   "2x1",
+   "6x1",
+   "6x2",
+   "16x2"
+  ],
+  "holdout_frac": [
+   0.0,
+   0.25,
+   0.4
+  ],
+  "accept_margin": [
+   0.0,
+   0.01,
+   0.02
+  ],
+  "scope": [
+   "singles",
+   "singles_then_pairs",
+   "pairs_first"
+  ],
+  "compose": [
+   "none",
+   "greedy"
+  ],
+  "domain_floor": [
+   "none",
+   -0.02
+  ]
+ },
+ "research_budget_task_runs_per_episode": 1152,
+ "meta_search": {
+  "rounds": 4,
+  "mutants_per_round": 6,
+  "meta_dev_campaigns": 8,
+  "rng_seed": 1720,
+  "mutation_size": "1-3 components",
+  "selection": "keep a mutant only if the improvements it produces score higher (vs P0) on the meta-development campaigns' own evaluation sets"
+ },
+ "meta_test": {
+  "campaigns": 40,
+  "eval_tasks_per_campaign": 36,
+  "renderings": [
+   "A|canonical|clean",
+   "B|canonical|clean",
+   "A|shuffled|clean",
+   "A|canonical|noisy",
+   "B|shuffled|noisy",
+   "struct",
+   "C|canonical|clean"
+  ],
+  "random_theta_seed": 172
+ },
+ "replication": {
+  "campaigns": 20,
+  "how": "clean git archive of the frozen commit, separate process, fresh secret salt"
+ },
+ "hypotheses": {
+  "H0": "the meta-search changes theta (else H1/H2/H5 NOT_TESTABLE)",
+  "H1": "PRIMARY: improvements produced by theta* minus those produced by theta0 on fresh campaigns; SUPPORTED iff 95% CI > 0, Holm p < 0.05 and campaign-clustered CI > 0; below 0.01 labelled SUPPORTED_SMALL",
+  "H2": "theta* minus a random policy",
+  "H3": "held-out wording family C non-inferiority",
+  "H4": "per-domain non-inferiority",
+  "H5": "fresh replication with the same rule"
+ },
+ "multiplicity": "Holm over H1, H2",
+ "practical_threshold": 0.01,
+ "stopping_rule": "fixed N; theta* fixed before the meta-test",
+ "disclosures": [
+  "A 3-policy timing smoke test on a throwaway salt was run before the freeze.",
+  "E170 (same day) searched from today's E166 process and found no better policy; E172 deliberately starts from the earlier process and says so in its headline.",
+  "Designed policy space; constructed tasks; same team; $0, no model calls."
+ ],
+ "code_sha256": {
+  "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "analyze.py": "cd332670dd85ed53fe2fa49808e4d276c5c7d8822d26ac21dfc8fe079131ab40",
+  "evidence.py": "c4c29ce1e778f5497a238a08a8e30cef3e6fc274f3875b404f5eac68881ea0ab",
+  "experiments.py": "33f6b6be84b56dfa350efaac2004400c8edb729184180dd0a8cbefcf39398895",
+  "process.py": "82a16c7b26caa76294b87ec40c654ebe938ab48ae239fcfb9016859723584fd6",
+  "verify_e172_offline.py": "90430a8a9942cc16e4806267bde35cfe59db503f7d16c9c53447f867f504609d"
+ }
+}

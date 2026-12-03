@@ -1,0 +1,48 @@
+{
+ "schema": "cain42.e165.failure_diagnosis.v1",
+ "generated_at": "2026-11-24T02:10:02Z",
+ "findings": [
+  {
+   "id": "F-DEV-SEALED-GAP",
+   "finding": "the diagnosis-guided source patch improved the development batch and degraded sealed quality",
+   "evidence": "H4 -0.040925 (CI [-0.102388, 0.020538]); accepted-patch effect -0.068208",
+   "cause": "the dev batch (6 problems) is too small and the diagnosis thresholds select a patch that overfits it",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "F-PARAPHRASE",
+   "finding": "the patch is worse under meaning-preserving paraphrase",
+   "evidence": "H1 CONTRADICTED, diff -0.097503",
+   "cause": "candidate/feature order sensitivity of the UCB/failure-aware selector",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "F-STRUCTURE",
+   "finding": "the patch is worse on structurally new tasks",
+   "evidence": "H2 CONTRADICTED, diff -0.174365",
+   "cause": "the patch is tuned to the dev scale and candidate count",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "F-COMPUTE",
+   "finding": "2x budget on the frozen P0 beats the source patch",
+   "evidence": "P_search beats P1 by +0.229",
+   "cause": "the source change is not a better researcher, it is a weaker use of the same budget",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "F-INACTIVE",
+   "finding": "memory and collective arms selected the same source",
+   "evidence": "H9 NOT_TESTABLE; H10 NOT_TESTABLE",
+   "cause": "the candidate set and diagnosis collapse to one best patch at this scale",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "F-SOURCE",
+   "finding": "source changes were behavioral in 3/5 seeds but not better",
+   "evidence": "behavioral rate 0.6",
+   "cause": "behavioral change is necessary but not sufficient; the change must be validated on held-out families",
+   "status": "CONFIRMED"
+  }
+ ]
+}

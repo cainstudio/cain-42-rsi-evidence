@@ -1,0 +1,58 @@
+{
+ "schema": "cain42.e464t.preregistration.v1",
+ "evolution": "E464-T",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T16:23:51Z",
+ "head_at_freeze": "d2cf66241b49e41ae9c0f896025fef498211e934",
+ "title": "Truth maintenance under retraction: a support set is a claim, not a proof",
+ "question": "Many agents share one governed memory of derived facts. One base fact is retracted. Which derived facts are now invalid, and what does it cost to be right? A dependency graph written by the agents answers that cheaply \u2014 but only if the support claims are true. Does re-executing the invalidated facts recover correctness at a fraction of a full recomputation, and what does one forged support claim cost?",
+ "design": {
+  "base_facts": 12,
+  "derived_facts": 20,
+  "agents": 4,
+  "worlds_per_salt": 40,
+  "retractions": 1,
+  "forgeries": 1,
+  "opaque_rules": "the colony sees the reported support, not the rule body",
+  "policies": [
+   "stale",
+   "deps",
+   "deps_verified",
+   "sample4",
+   "sample8",
+   "recompute_all",
+   "oracle"
+  ],
+  "measure": "correct answers, stale uses, refusals, derivations over twenty queries",
+  "salts": 2,
+  "model_calls": 0,
+  "api_spend_usd": 0.0
+ },
+ "hypotheses": {
+  "H1_retraction_breaks_untracked_belief": "with honest records the untracked policy answers stale on at least 4 of 20 queries while the dependency policy answers stale on none, on both salts",
+  "H2_verify_is_cheaper_than_recompute": "with honest records, invalidating and re-executing the affected facts answers all 20 correctly with no stale use at no more than half the derivations of a full recomputation, on both salts",
+  "H3_support_is_a_claim": "with one forged support claim, both the dependency policy and the invalidate-and-verify policy answer stale on at least one query while a full recomputation answers stale on none, on both salts",
+  "H4_sampling_is_not_a_guarantee": "with one forged support claim, a four-fact audit still answers stale in at least half the worlds while a full recomputation never does, on both salts",
+  "H5_ledger_replays_and_grants_nothing": "the signed memory chain verifies, a duplicate write is refused, a foreign tenant sees nothing, memory cannot authorize, tampering is detected, and four real OS processes append to one chain, on both salts",
+  "H6_replication": "both committed salts show H1-H4 in the same direction",
+  "H7_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "TRUTH_MAINTENANCE_VERIFICATION_SUPPORTED iff H1-H6 hold; otherwise NOT_SUPPORTED",
+ "salts_commitment": {
+  "salt1": "4918ddb2ff44c58da86e2dafa00379eb892c10d2fdff1a7c44c969296a36da37",
+  "salt2": "7e285e0d75805315288b6016fa05e2e448378540bf0a166885bdff6c14e1cc36"
+ },
+ "engine_sha256": {
+  "cain/truth_maintenance/run.py": "66a13b66eeecd654f79aa5c0a6eef76aa9a38e3fecdf23af10921d0afda89390",
+  "cain/truth_maintenance/domain.py": "47be83f8835a91bb72b309c53223f020eb33372c0322a7c8e0fa5d4ba45ae7a2",
+  "cain/truth_maintenance/memory.py": "6de1ca3b4b6da1312b142626c5f2b99e00b298c0b64d1e7db4350079c35941ee"
+ },
+ "limits": [
+  "Constructed fact/derivation microcosm over deterministic booleans, not LLM agents.",
+  "The rules are opaque by design; the colony sees only the reported support, which is what makes support a claim.",
+  "The retraction, the forged support and the sample sizes are designed, not discovered.",
+  "One retraction and one forgery per world; correlated retractions and multiple forgeries are not tested.",
+  "Two salts on one host; one SQLite file per salt; external reviewer NOT OBTAINED.",
+  "Not general RSI and not AGI."
+ ]
+}

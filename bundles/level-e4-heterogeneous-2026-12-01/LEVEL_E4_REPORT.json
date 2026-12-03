@@ -1,0 +1,2663 @@
+{
+ "api_usd": 0.0,
+ "design": {
+  "budget": 60,
+  "dev_worlds": 60,
+  "heldout_worlds": 40,
+  "mixtures": {
+   "H1": 0.5,
+   "H2": 0.3,
+   "dev": 0.5
+  },
+  "operators": [
+   "litmax",
+   "joint",
+   "overlap"
+  ],
+  "policy": "lit-only if best-literals sample fit >= theta else XOR+literals",
+  "salts": [
+   "leve4-alpha",
+   "leve4-beta"
+  ],
+  "sesoi": 0.1,
+  "thetas": [
+   0.5,
+   0.85,
+   0.95,
+   0.999
+  ]
+ },
+ "generated_at": "2026-12-01T02:44:19Z",
+ "hypotheses": {
+  "H1_policy_beats_frozen_H1": {
+   "claim": "POLICY improvement - FROZEN improvement >= 0.10 on H1 (50/50), both salts",
+   "supported": false,
+   "values": {
+    "leve4-alpha": -0.125,
+    "leve4-beta": 0.1499999999999999
+   }
+  },
+  "H2_policy_beats_frozen_shifted": {
+   "claim": "the same on H2 (30/70 shifted mixture), both salts",
+   "supported": true,
+   "values": {
+    "leve4-alpha": 0.22499999999999998,
+    "leve4-beta": 0.25
+   }
+  },
+  "H3_beats_random_policy": {
+   "claim": "POLICY > RANDOM by >= 0.05 on both families, both salts",
+   "supported": false,
+   "values": {
+    "leve4-alpha": {
+     "H1": -0.22499999999999998,
+     "H2": -0.07499999999999996
+    },
+    "leve4-beta": {
+     "H1": 0.0,
+     "H2": 0.0
+    }
+   }
+  },
+  "H4_budget_matched": {
+   "claim": "FROZEN, RANDOM and POLICY each spend exactly 60 evaluations",
+   "supported": true,
+   "values": {
+    "leve4-alpha": {
+     "FROZEN": 60,
+     "POLICY": 60,
+     "RANDOM": 60
+    },
+    "leve4-beta": {
+     "FROZEN": 60,
+     "POLICY": 60,
+     "RANDOM": 60
+    }
+   }
+  },
+  "H5_product_differs": {
+   "claim": "POLICY returns a different product from FROZEN on both salts",
+   "supported": true,
+   "values": {
+    "leve4-alpha": [
+     [
+      "op",
+      "joint"
+     ],
+     [
+      "policy",
+      0.95
+     ]
+    ],
+    "leve4-beta": [
+     [
+      "op",
+      "joint"
+     ],
+     [
+      "policy",
+      0.999
+     ]
+    ]
+   }
+  },
+  "H6_replicated": {
+   "claim": "H1 and H2 hold on both fresh salts",
+   "supported": false,
+   "values": {}
+  }
+ },
+ "hypotheses_supported": 3,
+ "hypotheses_total": 6,
+ "limits": [
+  "constructed Boolean mixture; not a benchmark",
+  "the product space is operator-declared (three operators, four thresholds)",
+  "the policy gain is attributable to the conditional product class, not to a better single operator",
+  "held-out families are near transfer (fresh worlds, same generator)",
+  "one host; two salts; no external reviewer; no independent reproduction"
+ ],
+ "model_calls": 0,
+ "prereg_sha256": "41fab604f6f6323e84b0fa29ebdc896c768aadeb15904a739dbf4845287dc394",
+ "primary_claim_supported": false,
+ "salts": {
+  "leve4-alpha": {
+   "held": {
+    "H1": {
+     "base": 0.5,
+     "improvement": {
+      "FROZEN": 0.275,
+      "ORACLE": 0.375,
+      "POLICY": 0.15000000000000002,
+      "RANDOM": 0.375
+     },
+     "mix": 0.5,
+     "oracle_policy": "0.999",
+     "paired_P_vs_F": {
+      "ci95": [
+       -0.2995686992826342,
+       0.04956869928263416
+      ],
+      "mcnemar_p": 0.266845703125,
+      "mde80": 0.24956198744384742,
+      "mean": -0.125,
+      "n": 40,
+      "only_A": 4,
+      "only_B": 9,
+      "outcome": "UNDERPOWERED"
+     },
+     "paired_P_vs_R": {
+      "ci95": [
+       -0.3560587067515341,
+       -0.0939412932484659
+      ],
+      "mcnemar_p": 0.00390625,
+      "mde80": 0.18736045730499928,
+      "mean": -0.225,
+      "n": 40,
+      "only_A": 0,
+      "only_B": 9,
+      "outcome": "NEGATIVE"
+     },
+     "rates": {
+      "BASE": 0.5,
+      "FROZEN": 0.775,
+      "ORACLE": 0.875,
+      "POLICY": 0.65,
+      "RANDOM": 0.875
+     },
+     "rows": [
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "c0339dad398154bc619d782622afe441bfb8d8393e9239684d96d060fd06bc60",
+       "type": "X"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "844e21000de9a9463df2fb34f7a340f06960d8030c611f17cd7036b16b743b7d",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "e288ee0af76fe455dafcc613df7f18f6f66892d08e65f06eeea5dccdf655ca48",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "f559d7384f351a7abcce3c3b58a8698f91adad7a707a9f1f4adaee07aa3f4b6a",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "8913248cc8a9023223fa87cb2affda37b264443e9d4a13f2b8ee710d669d3cf1",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "b6956d22c7e44b6d9571e4116cf8339aaab7d12198320a2e57711de1402dfbe9",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "3b764e7bbc3a4af823092a0a7f2bbfe326e8bb6a7afeefbd450181dd80e2d723",
+       "type": "Z"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 0,
+        "0.999": 1
+       },
+       "policy": 0,
+       "random": 1,
+       "seed": "d5853f9c4af1ee4651103f586a4cac71b2057d81f1f60ce118d2ce888835279d",
+       "type": "X"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 0,
+        "0.999": 1
+       },
+       "policy": 0,
+       "random": 1,
+       "seed": "6914cc481db84bd01d1ff4c73fcea67ccd2485261c053af87707698ae19b1ecc",
+       "type": "X"
+      },
+      {
+       "base": 0,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 0,
+        "0.999": 0
+       },
+       "policy": 0,
+       "random": 0,
+       "seed": "3dcc1ba6eadc7fb30f57f1b657d945130dba34129a4f2c7837ed37cd77cf2719",
+       "type": "X"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 0,
+        "0.999": 1
+       },
+       "policy": 0,
+       "random": 1,
+       "seed": "8577ae0a234adc1c5086651e0c6d8e3331fb3caa6646575ac2e29dd567633760",
+       "type": "X"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "cb81f294fc81d18e62f4d08e3cc2db60f017d4572c99b559852cca7f8c2754f9",
+       "type": "Z"
+      },
+      {
+       "base": 0,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 0,
+        "0.999": 0
+       },
+       "policy": 0,
+       "random": 0,
+       "seed": "8213c7202dff355e9257d0785b4ab191d5a41ae910c4780ee2770e5315ddd57a",
+       "type": "X"
+      },
+      {
+       "base": 1,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "60721486cfb5a07d75ef9819b6e04718e559b1a447e96d3d9c2971479815ec45",
+       "type": "Z"
+      },
+      {
+       "base": 0,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 0,
+        "0.999": 0
+       },
+       "policy": 0,
+       "random": 0,
+       "seed": "291c09374a30e6e4699f8bd9065fb257a2b8fa35876eb50c33cbd493fcd1385b",
+       "type": "X"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "ac4e620b956aec9b1b8dcc04832cbde24c51d7866e7cb248e5ac7ad311f13c0d",
+       "type": "X"
+      },
+      {
+       "base": 1,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "eb5b2b127b62bc3c1dbadbbe992e1d8943ffc709dd5493ea85b1967c78e7bd1f",
+       "type": "Z"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 0,
+        "0.999": 1
+       },
+       "policy": 0,
+       "random": 1,
+       "seed": "bed3c292004448ac79e484285a8c75b54bab0085ee92860b393a31f1d54ce70a",
+       "type": "X"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "a4c44a6d3c1d3490807f25efd9a06cb5944231faac47219a3f271ac87afc8352",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "3dd01de0dafa1b59c8e2173ad723daab9fc430780dadfcc115d958449e08a922",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "c0bca38ac552a5e66eaf197b86022ab86ae81e680d921a074c5e0931d42896c1",
+       "type": "Z"
+      },
+      {
+       "base": 0,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 0,
+        "0.999": 0
+       },
+       "policy": 0,
+       "random": 0,
+       "seed": "3aefbd352189209a922742e5628df04aedb20baa96a4407451c1cad239e7bee8",
+       "type": "X"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "3035c5a5fa32cca623f36cf3717d2cca30cbdc79512e640e93cbc98c17f1552a",
+       "type": "Z"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "a4dfb353d26c2bbfc06055be430d425e5192bc472b3ed3c7ea3f2d5cc0665979",
+       "type": "X"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "256df56645f2c00a9d0d967a523b1e2afff5012ad5b1df0d9274e2294308a633",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "bc59f7f4f1f4b56064e93015310ead3f95fec2715f0c3d0c97dabb0ac57a66bf",
+       "type": "Z"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 0,
+        "0.999": 1
+       },
+       "policy": 0,
+       "random": 1,
+       "seed": "10ab783e26f2bb2b51aa91fa8ed3d8a4ea457172ab572190afb27c4a3d29fb4a",
+       "type": "X"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "cb2ed958cd5e4dc0602ea11e132db5e0e52df322f1197dd283b1dc3cdbd99c19",
+       "type": "Z"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 0,
+        "0.999": 1
+       },
+       "policy": 0,
+       "random": 1,
+       "seed": "cea2d1982137d58ff500f26393b8780f3caa45a08c7054852ea198fc268bac4d",
+       "type": "X"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 0,
+        "0.999": 1
+       },
+       "policy": 0,
+       "random": 1,
+       "seed": "c83dfc683778f84af382fe770bc452f608e7c7b43015e2604def54c3dd8148c5",
+       "type": "X"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "6b1c192e44c67a67cf010f846a985b957d1fbfb8109bd89062694da3d1ea385b",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "c0fa3eb353eec1491d2c3aeec88e902deecd3e9a40bb64cae93df77a035c0165",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "c382ce5f788dca07ec7e51526322e19910ae894982bb3cd22da60decdf34737c",
+       "type": "Z"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "64e4b505efdb1cf67e3aea9da09100bc4eeaff17a0be29c450002052b3abf115",
+       "type": "X"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "1326fdc886ace843839359e54b4953754beaf250dd5262f875d1a9623456d9e3",
+       "type": "X"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "668a80ff9b563266e048590b2eaaedc35af3b79e39628e09523740ad42bddba0",
+       "type": "X"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 0,
+        "0.999": 1
+       },
+       "policy": 0,
+       "random": 1,
+       "seed": "d9268a7d6adbaefd4cdf52ed956d9b467a9405122cf4a81038df5908a3ee219d",
+       "type": "X"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "73216adaa3445edb6b16f15a9c79bf65daa1bd7a9dc93fb3f8dfebe8efe49518",
+       "type": "Z"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 0,
+        "0.999": 1
+       },
+       "policy": 0,
+       "random": 1,
+       "seed": "368f7fc6dcd5c6e5cd8807419d88d8ff2fa0d822d8d789932862492e082199ee",
+       "type": "X"
+      },
+      {
+       "base": 0,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 0,
+        "0.999": 0
+       },
+       "policy": 0,
+       "random": 0,
+       "seed": "2f519ea8435dbc42c52154dd3e1718656f168174f8b37bffd9dcb53b875ed81a",
+       "type": "X"
+      }
+     ]
+    },
+    "H2": {
+     "base": 0.625,
+     "improvement": {
+      "FROZEN": 0.025000000000000022,
+      "ORACLE": 0.32499999999999996,
+      "POLICY": 0.25,
+      "RANDOM": 0.32499999999999996
+     },
+     "mix": 0.3,
+     "oracle_policy": "0.999",
+     "paired_P_vs_F": {
+      "ci95": [
+       0.04624942173304941,
+       0.4037505782669506
+      ],
+      "mcnemar_p": 0.03515625,
+      "mde80": 0.25554036750203857,
+      "mean": 0.225,
+      "n": 40,
+      "only_A": 12,
+      "only_B": 3,
+      "outcome": "CONFIRMED"
+     },
+     "paired_P_vs_R": {
+      "ci95": [
+       -0.15766568444412338,
+       0.007665684444123383
+      ],
+      "mcnemar_p": 0.25,
+      "mde80": 0.11817818765940497,
+      "mean": -0.075,
+      "n": 40,
+      "only_A": 0,
+      "only_B": 3,
+      "outcome": "UNDERPOWERED"
+     },
+     "rates": {
+      "BASE": 0.625,
+      "FROZEN": 0.65,
+      "ORACLE": 0.95,
+      "POLICY": 0.875,
+      "RANDOM": 0.95
+     },
+     "rows": [
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "67f79fb1dbc24dc803116842a0b21346f8bab8f275bd71140dd740d2f9ab072d",
+       "type": "X"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "55b92290cb5f6016c9db40fa79c7974e40b9794fdee38801c92df56125d4c878",
+       "type": "X"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 0,
+        "0.999": 1
+       },
+       "policy": 0,
+       "random": 1,
+       "seed": "377c4353ced9f713f7d76499d11bf2560f1660af80e9a35be7cba91831306874",
+       "type": "X"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "1c9d8cd46b0dff39cea6e885cff24916d6f8873faf738ef37170edeec25af632",
+       "type": "X"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "7bbd155cd86b0e8c3f0e62afe19708362f7f49843abd21557f9377380c62f537",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "0f0e8e7c098edaac138a7174e3d28477ce54c53388fdfab619200736439bfc79",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "31d6f42d9408bdd5240f03fd2495faaab0ebd89412a8914f5bde0486f9555ea2",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "a05c17527d143b20c35b4cb804323bd2ef7fe7265207a94b70470788038ea3ba",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "5a17f28b19fc796965fb37bd6299459898f4024492f0e8cdb82dced0f26df5d9",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "570b0178df302001622e9abde37b9ee2dd425aa3ef1a7918a3bd52fdebbfafff",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "84e3eb4fe310e11f16ea63d01baa9db2386d6840b2f74b980345b95ea6378f97",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "c652744f94ca1c748b5a0d7abbd19dbad8c9522915174893b7420dac85cdfe2b",
+       "type": "Z"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 0,
+        "0.999": 1
+       },
+       "policy": 0,
+       "random": 1,
+       "seed": "f7dc69a597b9c57849394bb676c02e13b885b464548ad4bd62b71d213cb7d340",
+       "type": "X"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "8829364e01ab0adbd68d09ababcd657d4a843a0eb5ac6be6a466f5453b1e5c0d",
+       "type": "Z"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "1410eb037c43c5de5f276021f6d5553e9384abe37822eb712f5ca8ed4eb6fee8",
+       "type": "X"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "fae6977798c1f442e989ed13bd3cb927b7c2556d5350bcbc9ce442c4848ab37e",
+       "type": "Z"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "fc320e20fdba796bb2552283b909deed9591b83de0634985540386970b80a504",
+       "type": "X"
+      },
+      {
+       "base": 0,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 0,
+        "0.999": 0
+       },
+       "policy": 0,
+       "random": 0,
+       "seed": "bf7ec854a86eee6896c8d8a9e66b9289a3559a9c0cfd5c0463966531402974e9",
+       "type": "X"
+      },
+      {
+       "base": 1,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "fec29b47d1cd836ebff7dbdf58c1de55e233eefb35bc783ea6e4da58d660a7a9",
+       "type": "Z"
+      },
+      {
+       "base": 0,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 0,
+        "0.999": 0
+       },
+       "policy": 0,
+       "random": 0,
+       "seed": "f791182ec367c03d72d9ddfb435cde6dfa7fbb737336037f79797cf34a38187b",
+       "type": "X"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "476b4339ffc5d58a2ca038f7e1acd07acaaff146424b9c2953c11ecc417b6e5a",
+       "type": "Z"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "9b18f5d2fc86aaa2a43e586e12ac1819a347aabbe39794159b1116194f0942fe",
+       "type": "X"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 0,
+        "0.999": 1
+       },
+       "policy": 0,
+       "random": 1,
+       "seed": "9d61321937cab397df558cd3f75ee85c6181738232e5f0cad4d4260f30ef9db3",
+       "type": "X"
+      },
+      {
+       "base": 1,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "d97eed99d60c1e42d536093bc2cda6ae6b6b94d0d5e76cf5f735d0093022ca59",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "a10de51202ef3e7845df94320b172b693b54f3d03d0bc9afe4168c51e19a2c59",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "672b6e853217caea70d8c666508ab867ad05366f383b69826e0717f7785fa859",
+       "type": "Z"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "f321b456d4161e6d64b3bf70d99549fc0a19590ade536b0da5f9e17b9f719c9e",
+       "type": "X"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "df1838c76ca7c0a87508b2a44742d6e052a363ee42c05bb5d347c730a5c2c42a",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "91be34e16b379c4428dd623f8542b848903d117a9e975d69041d15757e3395ab",
+       "type": "Z"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "4dc5cf757a0fbbe64418ef131f5cb2c709575f5bc789f4c7619facb7817daaed",
+       "type": "X"
+      },
+      {
+       "base": 1,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "1851457e26ef359ae943a7bc3dfee5f8cca625681a6d92efa00f9e64b382be10",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "b7e5883ebfca1b234bdd768c1a7992d0a91c97852bf2a30e46c8cd42dc5f313b",
+       "type": "Z"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "87d6a839a48500cb0401ebb282ff0b129b1cb52483350b0aadc786165c1a9f50",
+       "type": "X"
+      },
+      {
+       "base": 1,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "742f0ec26744a89c93748f3a986508e34e350c8bfb2095a217dd5cc33f8a3985",
+       "type": "Z"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "f1db0815bada6122b87cdcf7218f3a73324af5f1f386409841ea89903a430eee",
+       "type": "X"
+      },
+      {
+       "base": 1,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "467f70528265663ad3e5bf9d329df79603b1070aaf340ba8abdc18f82195e5ec",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "6954608a6e395b65c84026b994a866155412be2f0d752602cf99d323e9da6bd4",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "94732803ae6083b22f9bae64e575ad5d5286e44dcd72aa27ff1a8728480aed9d",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "008018be9d0916e8430466bbc155360cef2eef9b01aa364379ead8d2cb0b38e3",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "1fc0e217925008c4ce45f1dd3641522df0a8d0e2efb7a3202e9376cd77bdb372",
+       "type": "Z"
+      }
+     ]
+    }
+   },
+   "logs": {
+    "FROZEN": {
+     "kind": "FROZEN",
+     "scores": {
+      "joint": 0.7,
+      "litmax": 0.4,
+      "overlap": 0.2
+     },
+     "spent": 60
+    },
+    "POLICY": {
+     "base_dev": 0.6,
+     "confirm": {
+      "0.85": 0.55,
+      "0.95": 0.8
+     },
+     "kind": "POLICY",
+     "screen": {
+      "0.5": 0.4,
+      "0.85": 0.6,
+      "0.95": 0.8,
+      "0.999": 0.6
+     },
+     "spent": 60
+    },
+    "RANDOM": {
+     "kind": "RANDOM",
+     "screen": {
+      "0.5": 0.4666666666666667,
+      "0.85": 0.4,
+      "0.95": 0.8,
+      "0.999": 0.9333333333333333
+     },
+     "spent": 60
+    }
+   },
+   "products": {
+    "FROZEN": [
+     "op",
+     "joint"
+    ],
+    "POLICY": [
+     "policy",
+     0.95
+    ],
+    "RANDOM": [
+     "policy",
+     0.999
+    ]
+   }
+  },
+  "leve4-beta": {
+   "held": {
+    "H1": {
+     "base": 0.65,
+     "improvement": {
+      "FROZEN": 0.15000000000000002,
+      "ORACLE": 0.29999999999999993,
+      "POLICY": 0.29999999999999993,
+      "RANDOM": 0.29999999999999993
+     },
+     "mix": 0.5,
+     "oracle_policy": "0.999",
+     "paired_P_vs_F": {
+      "ci95": [
+       0.0003025272981092286,
+       0.29969747270189073
+      ],
+      "mcnemar_p": 0.109375,
+      "mde80": 0.21400628495443774,
+      "mean": 0.15,
+      "n": 40,
+      "only_A": 8,
+      "only_B": 2,
+      "outcome": "CONFIRMED"
+     },
+     "paired_P_vs_R": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "mcnemar_p": 1.0,
+      "mde80": 0.0,
+      "mean": 0,
+      "n": 40,
+      "only_A": 0,
+      "only_B": 0,
+      "outcome": "INFORMATIVE_NULL"
+     },
+     "rates": {
+      "BASE": 0.65,
+      "FROZEN": 0.8,
+      "ORACLE": 0.95,
+      "POLICY": 0.95,
+      "RANDOM": 0.95
+     },
+     "rows": [
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "b08173334c04f670a057893017b6031cba161a06216924527dc27cc0d49618e5",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "2162e503557b272685a18a17414f7a86e719bbfe5562f05047e052795a732a18",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "b9de64e8e67242dae4a5a94c118ec3e8222ca4bc6c71e047a0900b08dae9fa5e",
+       "type": "Z"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "6d433bd95209a11a874f79afe6d339a0e942a1befb8e0b50d4fd628e03b68c1b",
+       "type": "X"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "e7f5e11d69848073f4e376bf9ce9313bf3fa3b2fbd758212e320ddf538f71f74",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "361e976f20b32ef06b8acf90a1968d177201e78c485a58e3d1311fcb449edaf4",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "78566284573fb899fa24258595d02c5ef8b7e6b7ef61ce6c342141d1a2449623",
+       "type": "Z"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "bbe3c21a9304dda94c1c2770405a693b49431c20b9783672464cd5783b8bf628",
+       "type": "X"
+      },
+      {
+       "base": 1,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "006c7dee2684f8349b927fd7307ebeb895f56f5fecc3392ed5776b330032a403",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "a14ef251f4d4accb51ae1df0b73eb3fa035be94ad7644e9501972202cec79340",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "21217370f3e8f85cb60833cf78b355491bdf256b2aef26756ccb0d4dcfd2719c",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "ed840e853cb1d221e511f2c0cce421edbdd27e5d68a31e8b46f752738d3baab2",
+       "type": "Z"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 0,
+        "0.999": 0
+       },
+       "policy": 0,
+       "random": 0,
+       "seed": "b66bcce5eef78d27818e0d1dbd0d9fbee98469d4a9c63250761f78bb0cebd61b",
+       "type": "X"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "001ec3aca9bdb6f7e847d0e758c32ab2c99884b7df215182d7f44a79ef57472b",
+       "type": "X"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "81778d1e2aff19913532dc8656fbb666133e82f55c58b77034dabbaf0eb1d463",
+       "type": "Z"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "95cca69051d1bcf4506959fa3073c351ffa5215f12dcdbeb8750ecf366ab239b",
+       "type": "X"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 0,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "218d787f209bf7a85e71063d7dbb81dc3aaa2eb2eba9490dad498fded41e752f",
+       "type": "X"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "c8481988fd7b4b12f9d06e246ea6cd7eaaba78e80e74e3032aaac3fc438ecf12",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "333c6180b834c79460efefd6a21d6e0166b88521620e625a68f2e6ed2f524bf0",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "d06865b6f4552c212d82c12a30d3d30a5424eaeb313b55e79e580ec058e3ba1c",
+       "type": "Z"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "9945941a089b631aa62f98dd697dc05e462f6b1f893691a1968c240c4fb48e5a",
+       "type": "X"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "bd4017aa561b6d65f98971f1b378b754961c931405f77324c4cfd40629a20989",
+       "type": "X"
+      },
+      {
+       "base": 1,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "ffeefb5f16852f4cd3bc9dfb43d00aa71cc05759c8acb3f37415bf571e81ede4",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "5003af040e5130cf4425c0378681a0981bc5ed75ae9c8eec39449276692c485a",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "3f3bc5a9b45d8cd14998c4d454e88e6abed0be1ee2715586cc25db4ae82cf606",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "6454507521c1b134add5ac3767168ebaa7f4315bc4433c9de6dcde4cf4382cb2",
+       "type": "Z"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 0,
+        "0.999": 0
+       },
+       "policy": 0,
+       "random": 0,
+       "seed": "d7708ea82cba8fbb3f2a06070f0bce0feff742b1da9deb6decb2a48584ea72d0",
+       "type": "X"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "ef9c854753275d097b47e09e08d09d773ff02b87b51ad8c65698ab5c070c870d",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "184b34edefdb768e4ab0b65d1204125f4141ee1e43ff49c6fa02a6506063c063",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "5299dae96c5965f141f7f993af4aa3563d981c0ee149b2b6d927b32af02786d8",
+       "type": "Z"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 0,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "3811a3cb1b5c69d75aa3e95a6ac0bf055d0248578e24af7914b52494df2315e3",
+       "type": "X"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "d9e7d863e348163737f4d2502a8dc0f075e4ffc8bc5404469ff5b3a3569ee053",
+       "type": "X"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "d757715a64afcd0d1551facfb3f99268b9db53c334376ff31a960718f5422186",
+       "type": "X"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "64850c08fd195aea2e5d1dd53e4b6f63733b5901b4c28fea40717078031d07e7",
+       "type": "Z"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "dc5349d85101870ffabde21c68826455b4bbb056f8cf320bda839c20a3380448",
+       "type": "X"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "74f686ec77fd2dbeccbd575eb0b6f8015e098790d221da89dedb901c6728efb5",
+       "type": "X"
+      },
+      {
+       "base": 1,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "7d6b87e001ee556c8a9a30c4042e0361d310be4d9176ae7933e0586ef5819050",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 0,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "b46cc9e2319397f7f2d8c23a3873ac4a2af4bde31c968df91e3836eff2a4818b",
+       "type": "X"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "156c18c89aca7ad4d53f639a5a2a4c2bb32a63c436f6b765054dd24b72686f52",
+       "type": "X"
+      },
+      {
+       "base": 1,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "acc2024c9dcfb1b4e41bc0325771a4781d35c3f72a620cc6604e0dd0eb056bd4",
+       "type": "Z"
+      }
+     ]
+    },
+    "H2": {
+     "base": 0.675,
+     "improvement": {
+      "FROZEN": 0.0,
+      "ORACLE": 0.25,
+      "POLICY": 0.25,
+      "RANDOM": 0.25
+     },
+     "mix": 0.3,
+     "oracle_policy": "0.999",
+     "paired_P_vs_F": {
+      "ci95": [
+       0.11409845192481888,
+       0.3859015480751811
+      ],
+      "mcnemar_p": 0.001953125,
+      "mde80": 0.19428374372788648,
+      "mean": 0.25,
+      "n": 40,
+      "only_A": 10,
+      "only_B": 0,
+      "outcome": "CONFIRMED"
+     },
+     "paired_P_vs_R": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "mcnemar_p": 1.0,
+      "mde80": 0.0,
+      "mean": 0,
+      "n": 40,
+      "only_A": 0,
+      "only_B": 0,
+      "outcome": "INFORMATIVE_NULL"
+     },
+     "rates": {
+      "BASE": 0.675,
+      "FROZEN": 0.675,
+      "ORACLE": 0.925,
+      "POLICY": 0.925,
+      "RANDOM": 0.925
+     },
+     "rows": [
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "397d77c95ef4afec23e380fbcc3db6c974c1a1d8016330b9f553bf108ae5a536",
+       "type": "Z"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 0,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "a13e8ef8bf0415da1ff54aa3ba0e84155baea7bb1af4fbdca8062dd35d795b0c",
+       "type": "X"
+      },
+      {
+       "base": 1,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "a7c07138796344e25c4101ebf3125a4f6f43fecbeed2c5b7240bd1d79550485c",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "465789034e45751637306b0aa1a59bfbf02fadbe3b38da75fc33cf1f7ef8e7a3",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "197de5db1bb16af702b66d8560500ac444eef06da9761ade8bfe65b1b344107c",
+       "type": "Z"
+      },
+      {
+       "base": 0,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 0,
+        "0.999": 0
+       },
+       "policy": 0,
+       "random": 0,
+       "seed": "6461c916ad077dc49eb7315fb6f1178c9f365e7085245bb50187682f89582e8b",
+       "type": "X"
+      },
+      {
+       "base": 1,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "5c4cb17122d8ad4fc64ed09717d7e448544161fc93fdfa052797698115153b9c",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "70303103281da68551903c6695742f425eae09234686fd022c9b8ce0cc31ee27",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "bb0ae3d26797cad99e33977fe6fa82c1a57fb71254d5e6d713a282144eef16f4",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "0b2b23a1bd67d868c765c78c0f9f3c1f10bcef0a94bce9efe607eb9aaef35246",
+       "type": "Z"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "51ac9989b584a7fb8fadfacdf1e038a4be0af3e2c902a8ddab0cf0c206809391",
+       "type": "X"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "66d8efd265349db3c9bc5281c6b25b896e91f77cc7dd5256c7d576aae1681191",
+       "type": "X"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "17787c520baffd9d6450355b16e529e49a9fe4bb157507bbf690dac9bd167932",
+       "type": "Z"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "8d2afb9b25ffc20f850c655740f545bf10d396b3c9890aa0295ffc6f68e3bbd0",
+       "type": "X"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "01c0e9471d2ffb3bd9e7c95ea232ee6cebec9a095f1e21a137b0f4cc4f8b5c38",
+       "type": "Z"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "8870500c8c6f5c6d880a6476c2d95e03fdbb13572f71b3f1f1a117196e47630d",
+       "type": "X"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "d63e06326342049af724e001d34f404d4a6fc200f1239296fc9f0d72f44ca437",
+       "type": "Z"
+      },
+      {
+       "base": 0,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 0,
+        "0.999": 0
+       },
+       "policy": 0,
+       "random": 0,
+       "seed": "35ce4ecf3ca8864f9768f175811ece444d20889ee634fd2460b1a8c4a2d219ff",
+       "type": "X"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "6b1a422bcb65a8dae37bf76a2fe3672f264546b9965a10ea259cb64ddb6fe6d3",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "b7c9bb818388aaed2d7e54d37f5c33735f168f1bce65d553323a6142dbf8c6f9",
+       "type": "Z"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "a53017ca8e859505f4ad6723ab5e8e36cb457798afc87328ecb7fb8e7b5d5740",
+       "type": "X"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 0,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "bca19d81c671996d23e249b4f5f6f37c230ba8b311ffd9392b2f10179935be1c",
+       "type": "X"
+      },
+      {
+       "base": 1,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "ea6196910ca65d2b2210b2b541d84576462835eee0ad244fce759c1866f7c27a",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "88d45ed73df63d03042f76abfb06266b99065bdc41f01987c8822c0f3f7810c0",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "06af358bce057485c85cca056de8996c949bc1d904d292ad768e2212ce1dded0",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "af19958c56ef5e90d9ad75eed4ebe4cb49c41187365003cfc3c3672d6ebe3443",
+       "type": "Z"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 0,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "bfa6feefb4b06c69034fc281aebd981576eceb6fb40172768026a6d84bcb37a8",
+       "type": "X"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "eeb00260f74e717014c952e38dd9138ecc8f867428e625686b70c5e998aba9f9",
+       "type": "X"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "950c836575e680ff40895d6ce3b1e43df481ef94a88778457def1ddb7ae019bd",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "b21b78d3ad8cbcc540af5a86db899ac4ff45a2c062040c05abf670d34dd3f7dc",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "452f93bf309ca20757dd49d33177932a061ee6c7a5f12f0ac8b2bda53fe1ac23",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "2e51c3370f37160c0519f070faf614a721f41b58eae0a143a04c70ce4d8ebe15",
+       "type": "Z"
+      },
+      {
+       "base": 0,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 0,
+        "0.999": 0
+       },
+       "policy": 0,
+       "random": 0,
+       "seed": "d475492e3b55b11b241d2f29aacc66f4e49125a3e4a1e4a79e3b1f70296c1005",
+       "type": "X"
+      },
+      {
+       "base": 1,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "521a4b38d0076dccced5a6904c453a1e04845d74cf208740f8892fc03a9708cc",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 0,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "1949d8b66ec2ffbdb654c4c1191329a539d4fd36f20ae5734ef880e1ea058751",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "c82abf78bdd078986002eeeaf478587518f996c0fca664e2beb792ac3a2c262a",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "b72f1d37018387360ddd29ec5533e3caa299111da5197f55e7cb028c75a9cf48",
+       "type": "Z"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "af0b6cdd5b9361b7cff4fbcfd64551d7736a03496ec5a2eb21fcd08cf46e32be",
+       "type": "Z"
+      },
+      {
+       "base": 0,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 0,
+        "0.85": 0,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "60072c160f9d6ad2dd3efc9782c4e6ca0966b691ef14f9712da1569488502cc4",
+       "type": "X"
+      },
+      {
+       "base": 1,
+       "frozen": 1,
+       "oracle": {
+        "0.5": 1,
+        "0.85": 1,
+        "0.95": 1,
+        "0.999": 1
+       },
+       "policy": 1,
+       "random": 1,
+       "seed": "b061bd511bdb87e8376c8bc8fb6f501a3502ffe6eef68a2f6540850d357f47f7",
+       "type": "Z"
+      }
+     ]
+    }
+   },
+   "logs": {
+    "FROZEN": {
+     "kind": "FROZEN",
+     "scores": {
+      "joint": 0.85,
+      "litmax": 0.35,
+      "overlap": 0.25
+     },
+     "spent": 60
+    },
+    "POLICY": {
+     "base_dev": 0.6,
+     "confirm": {
+      "0.85": 0.6,
+      "0.999": 1.0
+     },
+     "kind": "POLICY",
+     "screen": {
+      "0.5": 0.0,
+      "0.85": 0.6,
+      "0.95": 0.6,
+      "0.999": 0.8
+     },
+     "spent": 60
+    },
+    "RANDOM": {
+     "kind": "RANDOM",
+     "screen": {
+      "0.5": 0.4,
+      "0.85": 0.4,
+      "0.95": 0.7333333333333333,
+      "0.999": 1.0
+     },
+     "spent": 60
+    }
+   },
+   "products": {
+    "FROZEN": [
+     "op",
+     "joint"
+    ],
+    "POLICY": [
+     "policy",
+     0.999
+    ],
+    "RANDOM": [
+     "policy",
+     0.999
+    ]
+   }
+  }
+ },
+ "schema": "cain42.level_e4.report.v1",
+ "sealed": true,
+ "seconds": 27.715,
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "LEVEL-E4",
+ "title": "A Level-E test with a heterogeneous product space (policy vs single operator)",
+ "verdict": "LEVEL_E_NOT_SUPPORTED"
+}

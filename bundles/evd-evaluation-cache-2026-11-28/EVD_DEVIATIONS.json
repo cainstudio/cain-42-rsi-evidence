@@ -1,0 +1,23 @@
+{
+ "schema": "cain42.evd.deviations.v1",
+ "deviations": [
+  {
+   "id": "D0",
+   "phase": "design",
+   "kind": "PILOT_SELECTION",
+   "text": "Design constants (192 rows, 12 designs, 128-label budget, the 70/30 preference split, alpha 0.01, 200 campaigns) were chosen on a pilot with two non-sealed salts (artifacts/evd/pilot/, EVD_PILOT.json). The sealed run uses two fresh committed salts and the frozen engine."
+  },
+  {
+   "id": "D1",
+   "phase": "pre-freeze",
+   "kind": "DESIGN_CHANGE",
+   "text": "An earlier draft drew ONE fixed world per salt, so the emitted 'false-promotion rate' was a property of that world (0% or ~20%) rather than a rate. The world is now redrawn independently for every campaign, before the freeze and before any sealed result existed. No arm, threshold or hypothesis changed."
+  },
+  {
+   "id": "D2",
+   "phase": "post-run/pre-publication",
+   "kind": "VERIFIER_FIX",
+   "text": "The auditor's H5 read a report field the run report does not carry; it now reads the probe table from the H5 hypothesis detail and additionally binds the pre-registered hypothesis texts. Verifier-only: no measurement, arm, threshold, salt or hypothesis changed; the freeze record's verifier hash is amended."
+  }
+ ]
+}

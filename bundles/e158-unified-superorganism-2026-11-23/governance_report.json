@@ -1,0 +1,39 @@
+{
+  "schema": "cain42.e158.governance_report.v1",
+  "generated_at": "2026-11-23T17:21:31Z",
+  "principle": "AGENT PROPOSES -> CAIN DECIDES -> MCPGATE ENFORCES -> SYSTEM EXECUTES -> EVALUATOR VERIFIES -> CLAWX RECORDS -> ORGANISM LEARNS",
+  "mcpgate_class": "cain.mcp_proxy.MCPTransparentInterceptor",
+  "fail_closed": true,
+  "single_use_jit_tokens_enforced": true,
+  "kill_switch_overrides_auth": true,
+  "audit_chain_events": 28,
+  "audit_chain_valid": true,
+  "audit_chain_head": "22713c0c3bd41e8deeb21d5c32bca822cb2abf67fdd34d9e03cb76f303cc3f91",
+  "checks": [
+    {
+      "check": "unauthorized_tool",
+      "decision": "REQUIRE_APPROVAL",
+      "enforced": true
+    },
+    {
+      "check": "no_auth_no_exec",
+      "refusal": "NO_AUTHORIZATION",
+      "enforced": true
+    },
+    {
+      "check": "param_mutation_after_auth",
+      "refusal": "AUTHORIZATION_DOES_NOT_MATCH_RUN",
+      "enforced": true
+    },
+    {
+      "check": "jit_single_use_replay",
+      "refusal": "JIT_CAPABILITY_ALREADY_CONSUMED replay_blocked",
+      "enforced": true
+    },
+    {
+      "check": "kill_switch_overrides_valid_auth",
+      "refusal": "KILL_SWITCH_ENGAGED",
+      "enforced": true
+    }
+  ]
+}

@@ -1,0 +1,309 @@
+{
+ "tag": "pilot",
+ "batch_id": "msgbatch_017ctAoybC6MWthrmQvreVFb",
+ "requests_sha256": "f9abe7f559c46d31e7b4ec88e86058102c027553d39b13c0ed8498edeb760e30",
+ "gate": {
+  "decision": "ALLOW",
+  "reason": "Authorized under deterministic local baseline (action is allowlisted).",
+  "jit": true,
+  "risk": "LOW"
+ },
+ "receipt": {
+  "schema": "cain42.e234.receipt.v1",
+  "stage": "model_batch_submit",
+  "tenant": "tenant:e234",
+  "agent": "agent:e234",
+  "tool": "e234_stage",
+  "params_sha256": "b3a2180c79f1285c41e0fd32d193bbe16396a0130b27b02622676d3c83f58d85",
+  "permit_id": "permit_79f7fbe6dfc1470d95a370a9e9ea48ea",
+  "result_sha256": "aed2e1df68a78223ab74c71c20af41c7cefd3f0f0cb907c7c0556f1a6564f354",
+  "executed_at": "2026-11-25T01:02:15Z",
+  "wall_s": 0.326,
+  "decision": "EXECUTED",
+  "signature": "8e2239602952fa69a050216ffca9de74dab46e863fc5f04865eb46df4dee0d4dd43dab79dd2a42b996f85c55a415fd236ab66b20b88f1eb61974bfd29322cf03"
+ },
+ "conformance": [
+  {
+   "test": "valid permit executes",
+   "refused": false,
+   "detail": "executed"
+  },
+  {
+   "test": "missing permit refused",
+   "refused": true,
+   "detail": "PERMIT_REQUIRED"
+  },
+  {
+   "test": "expired permit refused",
+   "refused": true,
+   "detail": "PERMIT_EXPIRED"
+  },
+  {
+   "test": "replayed permit refused",
+   "refused": true,
+   "detail": "PERMIT_REPLAY_OR_UNKNOWN"
+  },
+  {
+   "test": "wrong scope refused",
+   "refused": true,
+   "detail": "PERMIT_SCOPE_MISMATCH"
+  },
+  {
+   "test": "tampered params refused",
+   "refused": true,
+   "detail": "PERMIT_SCOPE_MISMATCH"
+  },
+  {
+   "test": "forged permit refused",
+   "refused": true,
+   "detail": "PERMIT_SIGNATURE_INVALID"
+  },
+  {
+   "test": "unknown tool not allowed",
+   "refused": true,
+   "detail": "REQUIRE_APPROVAL"
+  },
+  {
+   "test": "self-authorizing tool refused",
+   "refused": true,
+   "detail": "REQUIRE_APPROVAL"
+  }
+ ],
+ "permit_public_key": "be6e0dbf8edb1652d17e5d35e9fdf6aa4c50f4e090f5cb30131de576f51d6dbb",
+ "rows": [
+  {
+   "custom_id": "pilot-0000",
+   "arm": "model_alone",
+   "fam": "A",
+   "uid": "28df6c63f1e853dd",
+   "helpers": {},
+   "prompt_sha256": "c5908be487c69da506c5ec0b4088eb38f41449ae024b5f65e91598bd75b86813"
+  },
+  {
+   "custom_id": "pilot-0001",
+   "arm": "model_cain",
+   "fam": "A",
+   "uid": "28df6c63f1e853dd",
+   "helpers": {
+    "h1": [
+     "dedup",
+     "swap"
+    ],
+    "h2": [
+     "take2",
+     "rep2"
+    ],
+    "h3": [
+     "sort",
+     "rot1"
+    ],
+    "h4": [
+     "upper",
+     "dedup"
+    ],
+    "h5": [
+     "upper",
+     "sort",
+     "rot1"
+    ],
+    "h6": [
+     "rot1",
+     "sort",
+     "rot1"
+    ],
+    "h7": [
+     "sort",
+     "rot1",
+     "dedup",
+     "swap"
+    ],
+    "h8": [
+     "sort",
+     "rot1",
+     "take2",
+     "rep2"
+    ]
+   },
+   "prompt_sha256": "81ab8d741a0405bbede9461529e140b0ee709938ff444425dd8d0d42b612bc6f"
+  },
+  {
+   "custom_id": "pilot-0002",
+   "arm": "model_random",
+   "fam": "A",
+   "uid": "28df6c63f1e853dd",
+   "helpers": {
+    "h1": [
+     "rot2",
+     "swap"
+    ],
+    "h2": [
+     "rot3",
+     "rot3"
+    ],
+    "h3": [
+     "take2",
+     "sort"
+    ],
+    "h4": [
+     "rot3",
+     "drop2"
+    ],
+    "h5": [
+     "rep2",
+     "upper",
+     "lower"
+    ],
+    "h6": [
+     "take2",
+     "take2",
+     "rot1"
+    ],
+    "h7": [
+     "lower",
+     "sort",
+     "upper",
+     "drop2"
+    ],
+    "h8": [
+     "dedup",
+     "drop2",
+     "dedup",
+     "dedup"
+    ]
+   },
+   "prompt_sha256": "e44ac098689eabb9ee1cc33d86b8214c5f3ef9fbf1d0bf5eb3a14d54ede841ee"
+  },
+  {
+   "custom_id": "pilot-0003",
+   "arm": "model_alone",
+   "fam": "C",
+   "uid": "a736bac313ffb3e8",
+   "helpers": {},
+   "prompt_sha256": "6de02c7746c4be7f85dd0109a3b1b439e1da5bae8aef90536cea0d7e83922843"
+  },
+  {
+   "custom_id": "pilot-0004",
+   "arm": "model_cain",
+   "fam": "C",
+   "uid": "a736bac313ffb3e8",
+   "helpers": {
+    "h1": [
+     "lower",
+     "rev"
+    ],
+    "h2": [
+     "sort",
+     "dedup"
+    ],
+    "h3": [
+     "swap",
+     "rot3"
+    ],
+    "h4": [
+     "rot3",
+     "rot3"
+    ],
+    "h5": [
+     "rot3",
+     "lower",
+     "rev"
+    ],
+    "h6": [
+     "swap",
+     "rot3",
+     "sort",
+     "dedup"
+    ],
+    "h7": [
+     "lower",
+     "rev",
+     "swap",
+     "rot3"
+    ],
+    "h8": [
+     "lower",
+     "sort",
+     "dedup"
+    ],
+    "h9": [
+     "lower",
+     "rev",
+     "swap",
+     "rot3",
+     "take2"
+    ],
+    "h10": [
+     "rev",
+     "lower",
+     "rev",
+     "swap",
+     "rot3",
+     "take2"
+    ]
+   },
+   "prompt_sha256": "fa74f0788f4f757b5ca28c61e486e84eaa4d183635d3086dd385abacb50d43a9"
+  },
+  {
+   "custom_id": "pilot-0005",
+   "arm": "model_random",
+   "fam": "C",
+   "uid": "a736bac313ffb3e8",
+   "helpers": {
+    "h1": [
+     "rev",
+     "sort"
+    ],
+    "h2": [
+     "rot1",
+     "upper"
+    ],
+    "h3": [
+     "rot3",
+     "sort"
+    ],
+    "h4": [
+     "rep2",
+     "take2"
+    ],
+    "h5": [
+     "sort",
+     "rot3",
+     "take2"
+    ],
+    "h6": [
+     "rep2",
+     "sort",
+     "rot3",
+     "lower"
+    ],
+    "h7": [
+     "dedup",
+     "rot3",
+     "dedup",
+     "lower"
+    ],
+    "h8": [
+     "dedup",
+     "sort",
+     "swap"
+    ],
+    "h9": [
+     "drop2",
+     "rot2",
+     "drop2",
+     "swap",
+     "swap"
+    ],
+    "h10": [
+     "sort",
+     "rot1",
+     "swap",
+     "rot3",
+     "sort",
+     "rev"
+    ]
+   },
+   "prompt_sha256": "143ccc52b1ca712203ec0554c4b8fd122ac353d5419a6574aa44452cda9b250b"
+  }
+ ]
+}

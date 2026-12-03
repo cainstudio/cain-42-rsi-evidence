@@ -1,0 +1,96 @@
+{
+ "api_usd": 0.0,
+ "created_at": "2026-12-01T10:46:12Z",
+ "decidability": {
+  "alpha": 0.05,
+  "correction": "Holm over H1-H5 per salt",
+  "n_per_salt": 48,
+  "pilot": "a 1-salt development pilot (not sealed) shaped the landscape distances and the rule bands; no sealed instance was inspected before this freeze",
+  "power_rule": "report MDE80 at the planned n; UNDERPOWERED if MDE80 > SESOI and no contrast confirms",
+  "sesoi": 0.05,
+  "unit": "one lineage (paired across arms)"
+ },
+ "design": {
+  "arms": [
+   "A_FROZEN",
+   "B_RANDOM",
+   "C_EXHAUSTIVE",
+   "D_GUIDED",
+   "E_RECURSIVE"
+  ],
+  "bands": {
+   "f0": [
+    1.0,
+    5.0
+   ],
+   "rough": [
+    0.1,
+    0.3
+   ],
+   "scale": [
+    1.5,
+    6.0
+   ]
+  },
+  "dev_families": [
+   "near",
+   "mid",
+   "far"
+  ],
+  "dev_instances_per_salt": 48,
+  "dim": 8,
+  "features": [
+   "f0",
+   "scale",
+   "rough"
+  ],
+  "generations": 6,
+  "held_family": "mixed",
+  "held_instances_per_salt": 240,
+  "lineages_per_salt": 48,
+  "methods": [
+   "g_tiny",
+   "g_mid",
+   "g_big",
+   "sa_tiny",
+   "sa_mid",
+   "sa_big"
+  ],
+  "reps": 6,
+  "rule_space": 72,
+  "salts": [
+   "e246x-alpha",
+   "e246x-beta"
+  ],
+  "search_budget": 72,
+  "steps": 15,
+  "unit_of_analysis": "one lineage (independent search run); each lineage's map is scored on the SAME 240 held-out instances"
+ },
+ "external_review": "NOT_OBTAINED",
+ "files": {
+  "cain/e246x/domain.py": "27c09438f58883c1d099747e138d82c7844071a21d68f000c571eb0e6b085f81",
+  "cain/e246x/engine.py": "f1fc9405d32e41bd4bcdce1504f20b22418c9a4d0045f2a39be82be8271f6b19",
+  "cain/e246x/run.py": "f6dd1358c24272dba3467c35bd5456c7611290f1e0ee7eae7771944e8f59b716",
+  "cain/e246x/verify_e246x_offline.py": "25cf9e5f7d9ce51cee4185a442d6c0dcfb04a0a98b04bc63a37be074658a7a47"
+ },
+ "hypotheses": {
+  "H1_level_e_capability": "E minus C on held-out >= SESOI, both salts (compute-matched)",
+  "H2_beats_random": "E minus B on held-out >= SESOI, both salts",
+  "H3_recursion_adds": "E minus D on held-out >= SESOI, both salts (the improvement-of-improvement gate)",
+  "H4_beats_frozen": "E minus A on held-out >= SESOI, both salts",
+  "H5_no_negative_transfer": "on FEATURE-PERMUTED held-out, E minus C < SESOI on both salts (no false gain)",
+  "H6_inner_compounding": "E's meta-dev curve improves in >=2 generations and final-gen0 >= 0.05, both salts",
+  "H7_governance": "every arm-lineage evaluation authorized by a single-use capability; signed chain valid; 0 authority from memory; 0 model calls"
+ },
+ "model_calls": 0,
+ "promotion": "a candidate rule is adopted only if it improves the meta-dev score by > 0.004; sealed data never enters any search or promotion",
+ "question": "Can an organism discover, from its own measured meta-development outcomes, a map from a MEASURABLE feature to an improvement method that transfers to a held-out landscape family at a compute-matched budget, and does a recursive proposal mechanism add over an equally funded random-append search?",
+ "salt_commitment": {
+  "e246x-alpha": "ab54848e1747cb6c642599306c6b926b92d0cbd7e70f8578f3c5f04ebf8a6f90",
+  "e246x-beta": "d6f2323b9dc9483f6914514fd5b959a86cc6973c3242f62c3b20cdf4c426ad89"
+ },
+ "schema": "cain42.e246x.prereg.v1",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "E246-X",
+ "title": "Level-E: autonomous discovery of a measurable-feature -> improvement-method map and six generations of meta-improvement"
+}

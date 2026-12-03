@@ -1,0 +1,64 @@
+{
+ "schema": "cain42.lex2.preregistration.v1",
+ "study": "LEX-2",
+ "title": "Induced divergence: disjoint curricula, then cross-lineage exchange",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_at": "2026-11-29T17:56:19Z",
+ "question": "LEX-1 found that exchange transferred nothing because the two lineages had converged. If their curricula are made disjoint, does exchange then let each lineage produce capabilities it could not produce alone?",
+ "design": {
+  "lineages": {
+   "A": "inheritance-first, curricula classes 0-9",
+   "B": "abstraction-first, curricula classes 10-19"
+  },
+  "phase1": "3 generations each on its OWN disjoint curriculum; generation 0 warm-up at 240",
+  "phase2": "one 20-task batch: 6 tasks from A's classes, 6 from B's, 8 unseen; each lineage solves it three ways",
+  "arms": [
+   "ISOLATED (own library)",
+   "EXCHANGE (union)",
+   "RETRIEVED (foreign capabilities whose first op family it already uses)"
+  ]
+ },
+ "budget": {
+  "phase1": 160,
+  "warmup": 240,
+  "phase2": 400,
+  "same_for_every_arm": true
+ },
+ "replicates": {
+  "salts": 2,
+  "reps": 3
+ },
+ "hypotheses": {
+  "H1_exchange_raises_production": {
+   "pass": "EXCHANGE >= ISOLATED + 3 (summed over 3 reps) on both salts"
+  },
+  "H2_foreign_capabilities_carry_the_gain": {
+   "pass": ">= 5 foreign-attributed solves in every replicate"
+  },
+  "H3_classes_cross_the_boundary": {
+   "pass": "each lineage solves >= 4 of the other lineage's 6 class tasks under EXCHANGE, on both salts"
+  },
+  "H4_no_own_class_regression": {
+   "pass": "EXCHANGE own-class solves >= ISOLATED own-class solves - 2 on both salts"
+  },
+  "H5_cheap_import_also_works": {
+   "pass": "RETRIEVED >= ISOLATED + 3 on both salts"
+  },
+  "H6_no_new_class_regression": {
+   "pass": "EXCHANGE unseen-class solves >= ISOLATED unseen-class solves - 2 on both salts"
+  },
+  "H7_governance": {
+   "pass": "single-use permits, replay refused, no authority from memory"
+  }
+ },
+ "verdict_rule": "SUPPORTED if H1 and H3. PARTIAL if H1 or H5. NOT_SUPPORTED otherwise.",
+ "salt_commitments": {
+  "salt_1": "94229b55000ef5daa56ee593c481104a60ff86cab4291ab87962226c5addf681",
+  "salt_2": "9e320b336c45356c1294b412ceaeb339ed7d8738d5264ccfe6ac9ca67dc0b23a"
+ },
+ "limits": [
+  "constructed tasks; operator-declared alphabet; one host",
+  "foreign attribution is structural (the winning capability or schema parent came from the other lineage)",
+  "the auditor re-executes every reported program but does not re-derive the search"
+ ]
+}
