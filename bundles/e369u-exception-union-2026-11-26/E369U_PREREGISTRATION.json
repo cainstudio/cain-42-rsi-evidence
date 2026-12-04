@@ -1,0 +1,57 @@
+{
+ "schema": "cain42.e369u.preregistration.v1",
+ "evolution": "E369-U",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T15:16:53Z",
+ "head_at_freeze": "9f5ce5b4f36d3413c04c03ed93d0069953013df2",
+ "title": "The Exception Set Is Not a Safe Exclusion",
+ "question": "E368-X leased only the complement of the exception set and chose the second drift outside it. Is that lease sound when the second change lands inside the exception set, and can a union lease cover both directions without a full sweep?",
+ "design": {
+  "instances": "2 salts x 2 grammars x 6 worlds = 24; two second-drift cases = 48 episodes",
+  "cases": [
+   "OUTSIDE a new row outside E and the certificate",
+   "INSIDE the exception row r1 reverts to R0"
+  ],
+  "policies": [
+   "PERMANENT",
+   "COMPLEMENT_ONLY",
+   "E_ONLY",
+   "UNION",
+   "FULL"
+  ],
+  "uses": 60,
+  "second_at": 10,
+  "lease": 32,
+  "verdict_rule": "EXCEPTION_LEASE_UNION_SUPPORTED iff H1-H6 pass; H7 external review is BLOCKED"
+ },
+ "hypotheses": {
+  "H1_complement_blind_inside": "complement-only catches outside <=7 and is wrong on all 50 inside uses in 24/24 primary instances",
+  "H2_e_only_blind_outside": "E-only catches inside at 0 wrong and is wrong on all 50 outside uses in 24/24 primary instances",
+  "H3_union_covers_both": "the union lease is exact inside and <=7 outside in 24/24 primary episodes",
+  "H4_union_cost": "the union lease stays at most 14% of a full check in 24/24 primary episodes",
+  "H5_union_exact_after": "the union lease ends exact after re-recovery in 24/24 primary episodes",
+  "H6_replication": "H1-H5 all hold on replication",
+  "H7_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e369u/run.py": "a80a210ed3488d6c0a755efee489615ac859cb22f4a1980babc4515001f876a5"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e358/run.py": "a492132e6fe699fb786430e1ae6eb45f672178c8fbd6f16f0e3478fd04820d2c",
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788",
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1"
+ },
+ "salt_commitment_sha256": {
+  "primary": "d031a02cb59d974a3df24d0c361914cf6bca821872dcd0ada5b3ced479179044",
+  "replication": "8d581b888e17b08a3c5892cc46d2faec10fbbb524bda9b8a4a45e3e9219de119"
+ },
+ "limits": [
+  "constructed exact-length DNF worlds; one-row drifts only",
+  "the exception set is the detected row; the second drift is either a new row or the same row reverted",
+  "a mismatch toggles exception membership; a change that is not a single row is not modelled",
+  "the union lease is a fixed public order; a hidden order changes the mean, not the bound",
+  "labels are a design cost, not money or latency; one host; 0 model calls; $0 API",
+  "engine source withheld; the standalone verifier recomputes latency, wrong uses, costs and hypotheses",
+  "external reviewer NOT OBTAINED; no third-party audit; not general intelligence"
+ ]
+}

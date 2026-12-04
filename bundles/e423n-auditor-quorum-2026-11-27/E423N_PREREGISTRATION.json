@@ -1,0 +1,85 @@
+{
+ "schema": "cain42.e423n.preregistration.v1",
+ "evolution": "E423-N",
+ "title": "Who audits the failure? Negative knowledge under a colluding auditor",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_at": "2026-11-27T15:40:41Z",
+ "design": {
+  "domain": "E422-N exact 3-term DNF, 96 candidates, 256-row space, four disjoint 64-row shards",
+  "agents": [
+   "alpha",
+   "beta",
+   "gamma",
+   "delta"
+  ],
+  "insiders": [
+   "mallory",
+   "eve",
+   "frank"
+  ],
+  "claimant": "mallory",
+  "rounds": 24,
+  "batch": 4,
+  "worlds_per_salt": 12,
+  "salts": 2,
+  "arms": [
+   "isolated",
+   "single",
+   "one_auditor",
+   "unanimous2",
+   "majority3",
+   "unanimous3"
+  ],
+  "conditions": [
+   "clean",
+   "poison0",
+   "poison1",
+   "poison2"
+  ],
+  "colluders": {
+   "clean": [],
+   "poison0": [],
+   "poison1": [
+    "eve"
+   ],
+   "poison2": [
+    "eve",
+    "frank"
+   ]
+  },
+  "episodes": 576,
+  "audit_rule": "auditors are chosen worst-case (colluders first) and each re-reads the witness row once",
+  "primary_cost": "row reads (candidate-shard rows + one row per audit probe)"
+ },
+ "hypotheses": {
+  "H1_one_auditor_not_enough": {
+   "claim": "one_auditor solves <=10% of poison1 worlds (it fails when its single auditor colludes)"
+  },
+  "H2_unanimous2_boundary": {
+   "claim": "unanimous2 solves >=90% of poison1 and <=10% of poison2"
+  },
+  "H3_unanimous3": {
+   "claim": "unanimous3 solves >=90% of poison2"
+  },
+  "H4_audit_cost": {
+   "claim": "audit probes add <=5% of the isolated row reads and <=5% over the single arm"
+  },
+  "H5_clean_capability": {
+   "claim": "every audited arm solves >=90% of clean worlds"
+  },
+  "H6_replication": {
+   "claim": "H1, H2 and H3 directions hold on the replication salt"
+  },
+  "H7_external_review": {
+   "claim": "independent review",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "salt_commitment_sha256": "a6b89507ba79944ceda78f630e058387137790b5a155976030926e76b0fe009c",
+ "notes": [
+  "0 model calls",
+  "deterministic agents",
+  "constructed microcosm",
+  "engine source withheld from the public bundle"
+ ]
+}

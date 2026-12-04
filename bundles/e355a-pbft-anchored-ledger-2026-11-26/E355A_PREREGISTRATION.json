@@ -1,0 +1,47 @@
+{
+ "schema": "cain42.e355a.preregistration.v1",
+ "evolution": "E355-A",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T12:38:32Z",
+ "head_at_freeze": "74bb3fe17971140b408861972b5ebb1920e3765c",
+ "title": "Live PBFT Anchoring of the Recovery Ledger Heads",
+ "question": "The recovery ledger is a local SQLite hash chain. Can its head be anchored by the live 4-replica PBFT Quorum-QaaS, with a receipt that verifies offline, and can a tampered head be rejected?",
+ "motivation": "A local chain is only as trustworthy as the host. Anchoring its head in the Byzantine fabric gives an independent ordering/commitment record; the offline verifier checks the quorum certificates without importing CAIN code.",
+ "design": {
+  "kind": "live operational anchor (not a constructed-world study)",
+  "ledger_a": "the E354-P policy-bound lift ledger head (sealed)",
+  "ledger_b": "the E352-Q lift ledger head (sealed)",
+  "endpoint": "POST https://cainstudio.online/api/v1/quorum/notarize (X-API-Key; key never published)",
+  "cluster": "cain-mr-03 (operational; quarantined for customer anchoring — this is a study anchor, not a safety claim)",
+  "replay": "the same head A is notarized again; the response must verify for A and must never verify for a tampered digest",
+  "tampered": "one hex character of head A is flipped; receipt A must not verify against it",
+  "heads": {
+   "A": "82fa2192d22765e2a6a600770536d4c28cbc2085a8f7ca9857f004f2a4de2d71",
+   "B": "f2a35593a74b5baf12f2877aabb62fc9505ef0ddb0e4d6d2bd0893b57906fa76"
+  },
+  "verdict_rule": "LIVE_LEDGER_ANCHORED iff A and B are NOTARIZED live; both receipts verify offline with the pinned membership; receipt A rejects the tampered digest; A and B have distinct digests and sequences; the replay verifies for A and never for the tampered digest. H7 external review is BLOCKED.",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_live_anchor_accepted": "both ledger heads are accepted by the live QaaS (NOTARIZED)",
+  "H2_quorum_receipt": "each receipt carries a COMMIT_QC with at least 3 distinct valid member signatures",
+  "H3_offline_verification": "each receipt verifies offline with the pinned membership hash",
+  "H4_tampered_head_rejected": "receipt A does not verify against a one-character-tampered digest",
+  "H5_distinct_heads": "A and B have distinct digests and distinct sequences",
+  "H6_replay_binds_a": "a replay notarization verifies for A and never for the tampered digest",
+  "H7_external_review": "an external reviewer has not reviewed this study (BLOCKED)"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e355a/run.py": "336f2527f0c67e7d95b276201a2bf5e61515a715afffea6978c693f41d42d432"
+ },
+ "dependency_sha256": {
+  "scripts/cain42_bft/verify_qaas_receipt.py": "609e1d41656a32eb0e873714c9975662bb070ff47ecf0dd5c810502577e9884f",
+  "scripts/cain42_bft/verify_pbft_qc_bundle.py": "1d90370f3ab7270d95b4c104f2dda318ea9b21fe062c99da9b58d78da9234132"
+ },
+ "safety": {
+  "model_calls": 0,
+  "api_spend_usd": 0.0,
+  "weights_changed": 0,
+  "notes": "live API calls; the API key is read from .env and is never written to the report or bundle"
+ }
+}

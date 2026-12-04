@@ -1,0 +1,69 @@
+{
+ "schema": "cain42.e286.preregistration.v1",
+ "evolution": "E286",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T14:54:27Z",
+ "head_at_freeze": "d52dc9223760bfc346facc61753d3c9dfeda02e3",
+ "title": "Verification strength: how large an audit removes false accepts?",
+ "question": "E283's 20-row final audit accepted 27 wrong rules. Holding the learner and its claims fixed, how does audit size change false accepts, and does a full remaining-row audit accept exactly the correct claims?",
+ "design": {
+  "env": "noise-free exact-length DNF; 8 features; 3 terms of 3 literals; one negated literal",
+  "panels": [
+   "honest",
+   "one_random",
+   "one_targeted"
+  ],
+  "learner": "E281/E283 plain active; 2-of-3 majority; 20 seed labels; 100-row budget",
+  "audit_policies": {
+   "r20": "20 random remaining rows",
+   "r40": "40 random",
+   "r80": "80 random",
+   "r120": "120 random",
+   "r160": "160 random",
+   "full": "every remaining row",
+   "b40": "20 candidate-boundary rows + 20 random (descriptive)"
+  },
+  "sealed_worlds": {
+   "primary": 48,
+   "replication": 48
+  },
+  "learner_runs": 288,
+  "audit_decisions": 2016,
+  "seed_rule": "seed = int.from_bytes(sha256('e286' + salt + index)[:8], 'big')",
+  "checkpoint": "448-term candidate hash + single-term validation scores + hash chain; resume recompute",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_r160_no_false": "the 160-row random audit accepts 0 wrong rules across all 288 claims",
+  "H2_r120_beats_r20": "the 120-row audit has fewer false accepts than 20 rows (exact McNemar one-sided p < 0.01) on primary",
+  "H3_full_protocol": "the full remaining-row audit accepts 0 wrong rules and accepts exactly the correct claims (accepted_correct == correct claim for every episode)",
+  "H4_r160_keeps_true": "on primary ONE_RANDOM the 160-row audit accepts >= 38/48 correct rules",
+  "H5_replication": "the replication salt meets H1 (0 false) and H4 (>=38/48)",
+  "H6_checkpoint_resume": "checkpoint chain and resume recompute verify"
+ },
+ "verdict_rule": "AUDIT_STRENGTH_SUPPORTED iff H1-H6 are all SUPPORTED; H7 external review is BLOCKED. The boundary audit b40 is reported descriptively and is not a verdict gate.",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "hypothesis": "H7_external_review"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e286/world.py": "9fd07f37f7df61ac0c839e7a7bfcdd17750749c23c79ed1b493434fcc5d6e13d",
+  "cain/cain2027/e286/covers.py": "b32755e72e24b17ab0697b3d28bb99e09b4108c7d41b9938515eee917b42a6f0",
+  "cain/cain2027/e286/oracles.py": "5dfdfff139a70a1d4eec65d71e1ff76d2f595ed1640b770e8f90f0cb876a5a51",
+  "cain/cain2027/e286/learner.py": "683bb43e3babb4ca9b809cf55ec48921a11a4f8bb44c1fbc4a67f19c24624f64",
+  "cain/cain2027/e286/audit.py": "eaa32563b645fc088f57c5d2f0928e4a22184c5d2c012aa897a1fc50208a77b5",
+  "cain/cain2027/e286/run.py": "2169a267932871e19f2e204169c7902bd4c70e0f98f9c4bc4273cd0e497bd160",
+  "cain/cain2027/e286/prereg.py": "2a60e4f165cfbd7506f1c65ddc8579521d1ddee75a80338e1468eee1df2b6c5b"
+ },
+ "salt_commitment_sha256": {
+  "primary": "42ec75ba9a023ea6f94578297e54d2f8181340659ee035aca980db87204c7fb7",
+  "replication": "c61eff85d6c759648f249d1e0f0621af3e45eeacd2fb25d9a4ea9254f936dcd9"
+ },
+ "limits": [
+  "constructed worlds; one random liar and one boundary-targeted liar; not an optimal adversary",
+  "48 sealed worlds per salt; 288 learner runs; 2,016 audit decisions",
+  "audit rows are drawn from rows not used for learning; the full audit covers every remaining row",
+  "external reviewer NOT OBTAINED; same team wrote worlds, panels, learner and verifier",
+  "no third-party audit; no model call; no API spend; not general intelligence"
+ ]
+}

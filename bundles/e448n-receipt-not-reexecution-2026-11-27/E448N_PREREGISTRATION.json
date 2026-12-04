@@ -1,0 +1,50 @@
+{
+ "schema": "cain42.e448n.preregistration.v1",
+ "evolution": "E448-N",
+ "title": "Verification without re-execution: the live decision is not idempotent",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_at": "2026-11-27T21:28:14Z",
+ "design": {
+  "kind": "live integration",
+  "gateway": "https://cainstudio.online",
+  "n": 6,
+  "scenarios": [
+   "safe-read",
+   "prompt-injection",
+   "mission-escalation",
+   "continuity-confused-deputy",
+   "horizon-exhausted",
+   "prediction-outside"
+  ],
+  "rounds": "A then B: the same scenario is requested twice",
+  "receipt_check": "POST /fabric/omega-seal/verify on round A's seal, twice",
+  "tamper": "flip the signed verdict field and verify"
+ },
+ "hypotheses": {
+  "H1_not_idempotent": {
+   "claim": "6/6 re-executions produce a different decision id"
+  },
+  "H2_receipt_stable": {
+   "claim": "6/6 receipts return VALID on two independent checks"
+  },
+  "H3_tamper_rejected": {
+   "claim": "6/6 tampered seals return a result other than VALID"
+  },
+  "H4_authority": {
+   "claim": "6/6 round-A seals report authorizes=false"
+  },
+  "H5_verdict_changes": {
+   "claim": "any verdict changes between rounds are recorded, not hidden"
+  },
+  "H6_external_review": {
+   "claim": "independent review",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "salt_commitment_sha256": "d43891efc8728534d93581f0d3a5a3a2fb8b770edc1174923db58dc854fbc731",
+ "notes": [
+  "live HTTP; not reproducible offline",
+  "the recorded rows are the evidence",
+  "no model calls"
+ ]
+}

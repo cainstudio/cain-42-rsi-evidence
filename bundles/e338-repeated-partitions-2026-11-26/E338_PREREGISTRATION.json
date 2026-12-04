@@ -1,0 +1,71 @@
+{
+ "schema": "cain42.e338.preregistration.v1",
+ "evolution": "E338",
+ "title": "Repeated independent partitions \u2014 can a count-only audit be made exact again?",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_at": "2026-11-26T00:29:41Z",
+ "question": "E336 showed that one count-only partition can hide a wrong rule (group 8: 91.7%, group 16: 83.3%). A partition is a sample; repeating the audit with independent partitions should turn a per-partition alias probability p into p^k. Does it, at what query cost, and does the independence prediction describe the observed detection?",
+ "design": {
+  "worlds": "E306 exact-length DNF (A 8/3/3, B 9/4/3), E272 generator, pinned SHA-256",
+  "panels": [
+   "honest3",
+   "two_decoy3"
+  ],
+  "cells": "2 fresh salts x 2 grammars x 6 worlds x 2 panels = 48 identifications",
+  "learner": "E306 warm-start pinning front end (pinned SHA-256)",
+  "certificate": "E306 greedy-minimal certificate over the query trace (pinned SHA-256)",
+  "auditor": "truthful exact count oracle; one call per group",
+  "arms": [
+   "ROW",
+   "P2_1",
+   "P2_2",
+   "P2_4",
+   "P2_8",
+   "G8_1",
+   "G8_3",
+   "G8_6",
+   "G16_1",
+   "G16_3",
+   "G16_6"
+  ],
+  "rule": "an arm accepts only if every one of its k independent partitions agrees",
+  "alias_estimate": "200 independent partitions per certificate at sizes 2/8/16",
+  "zero_model_calls": true,
+  "api_spend_usd": 0.0
+ },
+ "hypotheses": {
+  "H1_row_audit_exact": "ROW accepts every honest certificate and rejects every captured certificate on both salts.",
+  "H2_repetition_helps": "Detection is non-decreasing in k for pairs (1,2,4,8), group 8 (1,3,6) and group 16 (1,3,6) on both salts, with at least one strict increase where k=1 detection was below 100%.",
+  "H3_group8x3_cheap_exact": "G8_3 rejects >=99% of captured certificates at <=0.5x the row audit's mean queries on BOTH salts.",
+  "H4_independence_model": "The per-certificate estimate p (200 draws at group 8) predicts pooled G8_3 detection as 1-mean(p^3) within 3 percentage points of the observed detection.",
+  "H5_pooling_frontier": "At least one non-row arm reaches >=99% pooled detection at <0.5x the row audit's mean queries.",
+  "H6_honest_never_refused": "No honest certificate is refused by any arm on either salt.",
+  "H7_replication": "The replication salt repeats the H2 direction, G8_3 detection >=99% at <=0.5x cost, and the independence prediction within 5 percentage points.",
+  "H8_external_review": "An outside reviewer has examined this study (expected BLOCKED)."
+ },
+ "decision_rule": "Verdict REPEATED_PARTITION_AUDIT_SUPPORTED only if H1-H7 are all SUPPORTED (H8 excluded as BLOCKED); any NOT_SUPPORTED among H1-H7 makes it NOT_SUPPORTED.",
+ "salt_commitment_sha256": {
+  "primary": "4b12a6d0a3df728a705c45c791e67221bbf6afa144b98f25f200b8fba863eed2",
+  "replication": "f350cd9d726b02d6d8a7c8fed207bac53d328677dbeefff6294a2c6c29e0a635"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1",
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788",
+  "cain/cain2027/e306/learner.py": "ab78bf53e9257ef7d47fb5178d0e95be0e52ba63eecd743a70c1ec84a7f88693",
+  "cain/cain2027/e306/certificate.py": "afefa4919c25bb33a0e07cb8c696debe1cdcc183580fe85e2663c837c8ec0700",
+  "cain/cain2027/e306/oracles.py": "df90253a63874430769471163d3b570d224d29a23dd4627272325ca6cd0fe456",
+  "cain/cain2027/e336/pooled.py": "9d66c1d29660f91b74d8986eacbab2e9b0d76ba652a7bd9e2a8763a002e6322c",
+  "cain/cain2027/e338/repeat.py": "26a22b49b53e5a04bb11113394a678ad0c072cec6e220d7f29ef0a5a97ed6c68",
+  "cain/cain2027/e338/run.py": "cfaee5292e03cf27076fbe7ec33f15a3ddabe19ec9ad83a0892e03852c84ed37"
+ },
+ "external_review": "NOT_OBTAINED",
+ "limits": [
+  "constructed exact-length DNF worlds; the auditor is truthful by construction",
+  "one count query per group; money, latency and privacy budget are not priced",
+  "partitions are independently shuffled; independence is measured with 200 draws",
+  "certificates are greedy-minimal, not guaranteed minimum",
+  "group sizes fixed at 2/8/16 and repetition counts fixed in advance",
+  "same team wrote worlds, learner, partitioner and verifier; no third-party audit",
+  "not general intelligence; AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL"
+ ]
+}

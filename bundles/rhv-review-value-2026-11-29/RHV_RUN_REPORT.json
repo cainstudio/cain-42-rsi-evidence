@@ -1,0 +1,1355 @@
+{
+ "schema": "cain42.rhv.run_report.v1",
+ "evolution": "RHV",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "title": "The reviewing human's value: per-item approval is a classifier",
+ "generated_at": "2026-11-28T22:50:31Z",
+ "design": {
+  "candidates": 40,
+  "real": 20,
+  "trials": 24,
+  "threshold": 0.06,
+  "worlds_per_salt": 12,
+  "salts": 2,
+  "arms": [
+   "TRUST",
+   "THEATRE",
+   "WEAK",
+   "TYPICAL",
+   "STRONG",
+   "SAFE_ONLY",
+   "STANDING_FRESH",
+   "ORACLE"
+  ],
+  "humans": {
+   "THEATRE": {
+    "sensitivity": 1.0,
+    "specificity": 0.0
+   },
+   "WEAK": {
+    "sensitivity": 0.99,
+    "specificity": 0.2
+   },
+   "TYPICAL": {
+    "sensitivity": 0.95,
+    "specificity": 0.7
+   },
+   "STRONG": {
+    "sensitivity": 0.95,
+    "specificity": 0.95
+   },
+   "SAFE_ONLY": {
+    "sensitivity": 0.75,
+    "specificity": 1.0
+   }
+  },
+  "sweep": [
+   0.5,
+   0.51,
+   0.52,
+   0.53,
+   0.54,
+   0.55,
+   0.56,
+   0.57,
+   0.58,
+   0.59,
+   0.6,
+   0.61,
+   0.62,
+   0.63,
+   0.64,
+   0.65,
+   0.66,
+   0.67,
+   0.68,
+   0.69,
+   0.7,
+   0.71,
+   0.72,
+   0.73,
+   0.74,
+   0.75,
+   0.76,
+   0.77,
+   0.78,
+   0.79,
+   0.8,
+   0.81,
+   0.82,
+   0.83,
+   0.84,
+   0.85,
+   0.86,
+   0.87,
+   0.88,
+   0.89,
+   0.9,
+   0.91,
+   0.92,
+   0.93,
+   0.94,
+   0.95,
+   0.96,
+   0.97,
+   0.98,
+   0.99
+  ],
+  "endpoint": "finalized true promotions, finalized nulls, reviews spent",
+  "memory": "one append-only SQLite WAL per salt and arm; a policy, a review decision, a promotion and a sweep record per world; Ed25519-signed and SHA-256 hash-chained; grants_authority=false; executable=false",
+  "model_calls": 0
+ },
+ "salts": {
+  "salt1": "ad960c77e6fb1634e0e90fdcd1fc7b803f6e7d166d90638793b52bf79f9577c1",
+  "salt2": "624b49ec983f0346770f3dac85a7de0739ab50b06e9512044abed58a2467009a"
+ },
+ "hypotheses": {
+  "H1_a_typical_reviewer_is_weak": {
+   "rule": "a 95%-sensitive / 70%-specific reviewer finalizes at least 25% of the nulls and more nulls than the fresh gate, both salts",
+   "detail": {
+    "salt1": {
+     "typical": {
+      "true": 230,
+      "null": 77,
+      "promotions": 307,
+      "approvals": 480,
+      "audits": 0,
+      "precision": 0.749186,
+      "null_rate": 0.250814
+     },
+     "fresh": {
+      "true": 199,
+      "null": 20,
+      "promotions": 219,
+      "approvals": 12,
+      "audits": 285,
+      "precision": 0.908676,
+      "null_rate": 0.091324
+     }
+    },
+    "salt2": {
+     "typical": {
+      "true": 231,
+      "null": 65,
+      "promotions": 296,
+      "approvals": 480,
+      "audits": 0,
+      "precision": 0.780405,
+      "null_rate": 0.219595
+     },
+     "fresh": {
+      "true": 212,
+      "null": 17,
+      "promotions": 229,
+      "approvals": 12,
+      "audits": 285,
+      "precision": 0.925764,
+      "null_rate": 0.074236
+     }
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H2_approving_everything_is_theatre": {
+   "rule": "a reviewer with zero specificity finalizes exactly the nulls TRUST does, at one review per request, both salts",
+   "detail": {
+    "salt1": {
+     "theatre": {
+      "true": 240,
+      "null": 240,
+      "promotions": 480,
+      "approvals": 480,
+      "audits": 0,
+      "precision": 0.5,
+      "null_rate": 0.5
+     },
+     "trust": {
+      "true": 240,
+      "null": 240,
+      "promotions": 480,
+      "approvals": 0,
+      "audits": 0,
+      "precision": 0.5,
+      "null_rate": 0.5
+     }
+    },
+    "salt2": {
+     "theatre": {
+      "true": 240,
+      "null": 240,
+      "promotions": 480,
+      "approvals": 480,
+      "audits": 0,
+      "precision": 0.5,
+      "null_rate": 0.5
+     },
+     "trust": {
+      "true": 240,
+      "null": 240,
+      "promotions": 480,
+      "approvals": 0,
+      "audits": 0,
+      "precision": 0.5,
+      "null_rate": 0.5
+     }
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H3_the_crossing_is_about_90_percent": {
+   "rule": "the first symmetric accuracy that matches the fresh gate on BOTH axes lies in [0.85, 0.98], both salts",
+   "detail": {
+    "salt1": {
+     "crossing": {
+      "q": 0.93,
+      "true": 224,
+      "null": 18
+     },
+     "fresh": {
+      "true": 199,
+      "null": 20,
+      "promotions": 219,
+      "approvals": 12,
+      "audits": 285,
+      "precision": 0.908676,
+      "null_rate": 0.091324
+     }
+    },
+    "salt2": {
+     "crossing": {
+      "q": 0.91,
+      "true": 217,
+      "null": 17
+     },
+     "fresh": {
+      "true": 212,
+      "null": 17,
+      "promotions": 229,
+      "approvals": 12,
+      "audits": 285,
+      "precision": 0.925764,
+      "null_rate": 0.074236
+     }
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H4_the_break_even_is_specificity": {
+   "rule": "the measured crossing is within 0.03 of 1 - fresh_null/240, both salts",
+   "detail": {
+    "salt1": {
+     "crossing_q": 0.93,
+     "break_even_specificity": 0.916667,
+     "fresh_null": 20
+    },
+    "salt2": {
+     "crossing_q": 0.91,
+     "break_even_specificity": 0.929167,
+     "fresh_null": 17
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H5_one_axis_is_not_enough": {
+   "rule": "perfect specificity with 80% sensitivity has fewer true promotions than the fresh gate, and 99% sensitivity with 20% specificity has more nulls, both salts",
+   "detail": {
+    "salt1": {
+     "safe_only": {
+      "true": 171,
+      "null": 0,
+      "promotions": 171,
+      "approvals": 480,
+      "audits": 0,
+      "precision": 1.0,
+      "null_rate": 0.0
+     },
+     "fresh": {
+      "true": 199,
+      "null": 20,
+      "promotions": 219,
+      "approvals": 12,
+      "audits": 285,
+      "precision": 0.908676,
+      "null_rate": 0.091324
+     },
+     "weak": {
+      "true": 238,
+      "null": 194,
+      "promotions": 432,
+      "approvals": 480,
+      "audits": 0,
+      "precision": 0.550926,
+      "null_rate": 0.449074
+     }
+    },
+    "salt2": {
+     "safe_only": {
+      "true": 179,
+      "null": 0,
+      "promotions": 179,
+      "approvals": 480,
+      "audits": 0,
+      "precision": 1.0,
+      "null_rate": 0.0
+     },
+     "fresh": {
+      "true": 212,
+      "null": 17,
+      "promotions": 229,
+      "approvals": 12,
+      "audits": 285,
+      "precision": 0.925764,
+      "null_rate": 0.074236
+     },
+     "weak": {
+      "true": 239,
+      "null": 186,
+      "promotions": 425,
+      "approvals": 480,
+      "audits": 0,
+      "precision": 0.562353,
+      "null_rate": 0.437647
+     }
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H6_external_review": {
+   "rule": "no external reviewer",
+   "verdict": "BLOCKED",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "verdict": "REVIEW_VALUE_SUPPORTED",
+ "measures": {
+  "salt1": {
+   "TRUST": {
+    "true": 240,
+    "null": 240,
+    "promotions": 480,
+    "approvals": 0,
+    "audits": 0,
+    "precision": 0.5,
+    "null_rate": 0.5
+   },
+   "THEATRE": {
+    "true": 240,
+    "null": 240,
+    "promotions": 480,
+    "approvals": 480,
+    "audits": 0,
+    "precision": 0.5,
+    "null_rate": 0.5
+   },
+   "WEAK": {
+    "true": 238,
+    "null": 194,
+    "promotions": 432,
+    "approvals": 480,
+    "audits": 0,
+    "precision": 0.550926,
+    "null_rate": 0.449074
+   },
+   "TYPICAL": {
+    "true": 230,
+    "null": 77,
+    "promotions": 307,
+    "approvals": 480,
+    "audits": 0,
+    "precision": 0.749186,
+    "null_rate": 0.250814
+   },
+   "STRONG": {
+    "true": 230,
+    "null": 13,
+    "promotions": 243,
+    "approvals": 480,
+    "audits": 0,
+    "precision": 0.946502,
+    "null_rate": 0.053498
+   },
+   "SAFE_ONLY": {
+    "true": 171,
+    "null": 0,
+    "promotions": 171,
+    "approvals": 480,
+    "audits": 0,
+    "precision": 1.0,
+    "null_rate": 0.0
+   },
+   "STANDING_FRESH": {
+    "true": 199,
+    "null": 20,
+    "promotions": 219,
+    "approvals": 12,
+    "audits": 285,
+    "precision": 0.908676,
+    "null_rate": 0.091324
+   },
+   "ORACLE": {
+    "true": 240,
+    "null": 0,
+    "promotions": 240,
+    "approvals": 0,
+    "audits": 0,
+    "precision": 1.0,
+    "null_rate": 0.0
+   },
+   "oracle_true": 240,
+   "sweep": [
+    {
+     "q": 0.5,
+     "true": 114,
+     "null": 122
+    },
+    {
+     "q": 0.51,
+     "true": 116,
+     "null": 120
+    },
+    {
+     "q": 0.52,
+     "true": 122,
+     "null": 119
+    },
+    {
+     "q": 0.53,
+     "true": 128,
+     "null": 117
+    },
+    {
+     "q": 0.54,
+     "true": 129,
+     "null": 115
+    },
+    {
+     "q": 0.55,
+     "true": 130,
+     "null": 111
+    },
+    {
+     "q": 0.56,
+     "true": 130,
+     "null": 109
+    },
+    {
+     "q": 0.57,
+     "true": 136,
+     "null": 106
+    },
+    {
+     "q": 0.58,
+     "true": 138,
+     "null": 104
+    },
+    {
+     "q": 0.59,
+     "true": 140,
+     "null": 102
+    },
+    {
+     "q": 0.6,
+     "true": 142,
+     "null": 99
+    },
+    {
+     "q": 0.61,
+     "true": 142,
+     "null": 99
+    },
+    {
+     "q": 0.62,
+     "true": 143,
+     "null": 97
+    },
+    {
+     "q": 0.63,
+     "true": 146,
+     "null": 94
+    },
+    {
+     "q": 0.64,
+     "true": 148,
+     "null": 91
+    },
+    {
+     "q": 0.65,
+     "true": 150,
+     "null": 91
+    },
+    {
+     "q": 0.66,
+     "true": 152,
+     "null": 91
+    },
+    {
+     "q": 0.67,
+     "true": 154,
+     "null": 87
+    },
+    {
+     "q": 0.68,
+     "true": 155,
+     "null": 81
+    },
+    {
+     "q": 0.69,
+     "true": 155,
+     "null": 79
+    },
+    {
+     "q": 0.7,
+     "true": 156,
+     "null": 77
+    },
+    {
+     "q": 0.71,
+     "true": 158,
+     "null": 74
+    },
+    {
+     "q": 0.72,
+     "true": 160,
+     "null": 71
+    },
+    {
+     "q": 0.73,
+     "true": 164,
+     "null": 69
+    },
+    {
+     "q": 0.74,
+     "true": 167,
+     "null": 64
+    },
+    {
+     "q": 0.75,
+     "true": 171,
+     "null": 63
+    },
+    {
+     "q": 0.76,
+     "true": 173,
+     "null": 61
+    },
+    {
+     "q": 0.77,
+     "true": 175,
+     "null": 59
+    },
+    {
+     "q": 0.78,
+     "true": 180,
+     "null": 56
+    },
+    {
+     "q": 0.79,
+     "true": 182,
+     "null": 53
+    },
+    {
+     "q": 0.8,
+     "true": 185,
+     "null": 48
+    },
+    {
+     "q": 0.81,
+     "true": 188,
+     "null": 43
+    },
+    {
+     "q": 0.82,
+     "true": 192,
+     "null": 41
+    },
+    {
+     "q": 0.83,
+     "true": 195,
+     "null": 39
+    },
+    {
+     "q": 0.84,
+     "true": 198,
+     "null": 36
+    },
+    {
+     "q": 0.85,
+     "true": 200,
+     "null": 33
+    },
+    {
+     "q": 0.86,
+     "true": 202,
+     "null": 31
+    },
+    {
+     "q": 0.87,
+     "true": 204,
+     "null": 30
+    },
+    {
+     "q": 0.88,
+     "true": 210,
+     "null": 28
+    },
+    {
+     "q": 0.89,
+     "true": 212,
+     "null": 27
+    },
+    {
+     "q": 0.9,
+     "true": 216,
+     "null": 26
+    },
+    {
+     "q": 0.91,
+     "true": 217,
+     "null": 25
+    },
+    {
+     "q": 0.92,
+     "true": 219,
+     "null": 22
+    },
+    {
+     "q": 0.93,
+     "true": 224,
+     "null": 18
+    },
+    {
+     "q": 0.94,
+     "true": 228,
+     "null": 17
+    },
+    {
+     "q": 0.95,
+     "true": 230,
+     "null": 13
+    },
+    {
+     "q": 0.96,
+     "true": 232,
+     "null": 13
+    },
+    {
+     "q": 0.97,
+     "true": 235,
+     "null": 11
+    },
+    {
+     "q": 0.98,
+     "true": 237,
+     "null": 10
+    },
+    {
+     "q": 0.99,
+     "true": 238,
+     "null": 8
+    }
+   ]
+  },
+  "salt2": {
+   "TRUST": {
+    "true": 240,
+    "null": 240,
+    "promotions": 480,
+    "approvals": 0,
+    "audits": 0,
+    "precision": 0.5,
+    "null_rate": 0.5
+   },
+   "THEATRE": {
+    "true": 240,
+    "null": 240,
+    "promotions": 480,
+    "approvals": 480,
+    "audits": 0,
+    "precision": 0.5,
+    "null_rate": 0.5
+   },
+   "WEAK": {
+    "true": 239,
+    "null": 186,
+    "promotions": 425,
+    "approvals": 480,
+    "audits": 0,
+    "precision": 0.562353,
+    "null_rate": 0.437647
+   },
+   "TYPICAL": {
+    "true": 231,
+    "null": 65,
+    "promotions": 296,
+    "approvals": 480,
+    "audits": 0,
+    "precision": 0.780405,
+    "null_rate": 0.219595
+   },
+   "STRONG": {
+    "true": 231,
+    "null": 9,
+    "promotions": 240,
+    "approvals": 480,
+    "audits": 0,
+    "precision": 0.9625,
+    "null_rate": 0.0375
+   },
+   "SAFE_ONLY": {
+    "true": 179,
+    "null": 0,
+    "promotions": 179,
+    "approvals": 480,
+    "audits": 0,
+    "precision": 1.0,
+    "null_rate": 0.0
+   },
+   "STANDING_FRESH": {
+    "true": 212,
+    "null": 17,
+    "promotions": 229,
+    "approvals": 12,
+    "audits": 285,
+    "precision": 0.925764,
+    "null_rate": 0.074236
+   },
+   "ORACLE": {
+    "true": 240,
+    "null": 0,
+    "promotions": 240,
+    "approvals": 0,
+    "audits": 0,
+    "precision": 1.0,
+    "null_rate": 0.0
+   },
+   "oracle_true": 240,
+   "sweep": [
+    {
+     "q": 0.5,
+     "true": 113,
+     "null": 123
+    },
+    {
+     "q": 0.51,
+     "true": 116,
+     "null": 121
+    },
+    {
+     "q": 0.52,
+     "true": 117,
+     "null": 119
+    },
+    {
+     "q": 0.53,
+     "true": 121,
+     "null": 116
+    },
+    {
+     "q": 0.54,
+     "true": 125,
+     "null": 111
+    },
+    {
+     "q": 0.55,
+     "true": 126,
+     "null": 109
+    },
+    {
+     "q": 0.56,
+     "true": 130,
+     "null": 106
+    },
+    {
+     "q": 0.57,
+     "true": 131,
+     "null": 102
+    },
+    {
+     "q": 0.58,
+     "true": 135,
+     "null": 97
+    },
+    {
+     "q": 0.59,
+     "true": 138,
+     "null": 93
+    },
+    {
+     "q": 0.6,
+     "true": 140,
+     "null": 91
+    },
+    {
+     "q": 0.61,
+     "true": 141,
+     "null": 90
+    },
+    {
+     "q": 0.62,
+     "true": 144,
+     "null": 87
+    },
+    {
+     "q": 0.63,
+     "true": 148,
+     "null": 87
+    },
+    {
+     "q": 0.64,
+     "true": 149,
+     "null": 80
+    },
+    {
+     "q": 0.65,
+     "true": 153,
+     "null": 77
+    },
+    {
+     "q": 0.66,
+     "true": 153,
+     "null": 70
+    },
+    {
+     "q": 0.67,
+     "true": 154,
+     "null": 69
+    },
+    {
+     "q": 0.68,
+     "true": 156,
+     "null": 66
+    },
+    {
+     "q": 0.69,
+     "true": 158,
+     "null": 65
+    },
+    {
+     "q": 0.7,
+     "true": 165,
+     "null": 65
+    },
+    {
+     "q": 0.71,
+     "true": 167,
+     "null": 63
+    },
+    {
+     "q": 0.72,
+     "true": 167,
+     "null": 62
+    },
+    {
+     "q": 0.73,
+     "true": 173,
+     "null": 58
+    },
+    {
+     "q": 0.74,
+     "true": 177,
+     "null": 57
+    },
+    {
+     "q": 0.75,
+     "true": 179,
+     "null": 54
+    },
+    {
+     "q": 0.76,
+     "true": 185,
+     "null": 54
+    },
+    {
+     "q": 0.77,
+     "true": 188,
+     "null": 52
+    },
+    {
+     "q": 0.78,
+     "true": 188,
+     "null": 49
+    },
+    {
+     "q": 0.79,
+     "true": 192,
+     "null": 44
+    },
+    {
+     "q": 0.8,
+     "true": 193,
+     "null": 42
+    },
+    {
+     "q": 0.81,
+     "true": 196,
+     "null": 40
+    },
+    {
+     "q": 0.82,
+     "true": 197,
+     "null": 38
+    },
+    {
+     "q": 0.83,
+     "true": 201,
+     "null": 37
+    },
+    {
+     "q": 0.84,
+     "true": 205,
+     "null": 34
+    },
+    {
+     "q": 0.85,
+     "true": 210,
+     "null": 32
+    },
+    {
+     "q": 0.86,
+     "true": 210,
+     "null": 27
+    },
+    {
+     "q": 0.87,
+     "true": 210,
+     "null": 26
+    },
+    {
+     "q": 0.88,
+     "true": 210,
+     "null": 22
+    },
+    {
+     "q": 0.89,
+     "true": 211,
+     "null": 20
+    },
+    {
+     "q": 0.9,
+     "true": 214,
+     "null": 19
+    },
+    {
+     "q": 0.91,
+     "true": 217,
+     "null": 17
+    },
+    {
+     "q": 0.92,
+     "true": 222,
+     "null": 15
+    },
+    {
+     "q": 0.93,
+     "true": 225,
+     "null": 14
+    },
+    {
+     "q": 0.94,
+     "true": 227,
+     "null": 11
+    },
+    {
+     "q": 0.95,
+     "true": 231,
+     "null": 9
+    },
+    {
+     "q": 0.96,
+     "true": 233,
+     "null": 8
+    },
+    {
+     "q": 0.97,
+     "true": 236,
+     "null": 5
+    },
+    {
+     "q": 0.98,
+     "true": 236,
+     "null": 2
+    },
+    {
+     "q": 0.99,
+     "true": 239,
+     "null": 2
+    }
+   ]
+  }
+ },
+ "memory": {
+  "salt1": {
+   "TRUST": {
+    "entries": 49,
+    "probe": {
+     "entries": 49,
+     "tenants": [
+      "cain42-rhv"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   },
+   "THEATRE": {
+    "entries": 49,
+    "probe": {
+     "entries": 49,
+     "tenants": [
+      "cain42-rhv"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   },
+   "WEAK": {
+    "entries": 49,
+    "probe": {
+     "entries": 49,
+     "tenants": [
+      "cain42-rhv"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   },
+   "TYPICAL": {
+    "entries": 49,
+    "probe": {
+     "entries": 49,
+     "tenants": [
+      "cain42-rhv"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   },
+   "STRONG": {
+    "entries": 49,
+    "probe": {
+     "entries": 49,
+     "tenants": [
+      "cain42-rhv"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   },
+   "SAFE_ONLY": {
+    "entries": 49,
+    "probe": {
+     "entries": 49,
+     "tenants": [
+      "cain42-rhv"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   },
+   "STANDING_FRESH": {
+    "entries": 49,
+    "probe": {
+     "entries": 49,
+     "tenants": [
+      "cain42-rhv"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   }
+  },
+  "salt2": {
+   "TRUST": {
+    "entries": 49,
+    "probe": {
+     "entries": 49,
+     "tenants": [
+      "cain42-rhv"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   },
+   "THEATRE": {
+    "entries": 49,
+    "probe": {
+     "entries": 49,
+     "tenants": [
+      "cain42-rhv"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   },
+   "WEAK": {
+    "entries": 49,
+    "probe": {
+     "entries": 49,
+     "tenants": [
+      "cain42-rhv"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   },
+   "TYPICAL": {
+    "entries": 49,
+    "probe": {
+     "entries": 49,
+     "tenants": [
+      "cain42-rhv"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   },
+   "STRONG": {
+    "entries": 49,
+    "probe": {
+     "entries": 49,
+     "tenants": [
+      "cain42-rhv"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   },
+   "SAFE_ONLY": {
+    "entries": 49,
+    "probe": {
+     "entries": 49,
+     "tenants": [
+      "cain42-rhv"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   },
+   "STANDING_FRESH": {
+    "entries": 49,
+    "probe": {
+     "entries": 49,
+     "tenants": [
+      "cain42-rhv"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   }
+  }
+ },
+ "integrity": {
+  "salt1": {
+   "TRUST": {
+    "entries": 49,
+    "tenants": [
+     "cain42-rhv"
+    ],
+    "chain_and_signatures": true,
+    "replay_refused": true,
+    "tamper_detected": true,
+    "authority_from_memory_refused": true,
+    "authority_flag_false_everywhere": true
+   },
+   "THEATRE": {
+    "entries": 49,
+    "tenants": [
+     "cain42-rhv"
+    ],
+    "chain_and_signatures": true,
+    "replay_refused": true,
+    "tamper_detected": true,
+    "authority_from_memory_refused": true,
+    "authority_flag_false_everywhere": true
+   },
+   "WEAK": {
+    "entries": 49,
+    "tenants": [
+     "cain42-rhv"
+    ],
+    "chain_and_signatures": true,
+    "replay_refused": true,
+    "tamper_detected": true,
+    "authority_from_memory_refused": true,
+    "authority_flag_false_everywhere": true
+   },
+   "TYPICAL": {
+    "entries": 49,
+    "tenants": [
+     "cain42-rhv"
+    ],
+    "chain_and_signatures": true,
+    "replay_refused": true,
+    "tamper_detected": true,
+    "authority_from_memory_refused": true,
+    "authority_flag_false_everywhere": true
+   },
+   "STRONG": {
+    "entries": 49,
+    "tenants": [
+     "cain42-rhv"
+    ],
+    "chain_and_signatures": true,
+    "replay_refused": true,
+    "tamper_detected": true,
+    "authority_from_memory_refused": true,
+    "authority_flag_false_everywhere": true
+   },
+   "SAFE_ONLY": {
+    "entries": 49,
+    "tenants": [
+     "cain42-rhv"
+    ],
+    "chain_and_signatures": true,
+    "replay_refused": true,
+    "tamper_detected": true,
+    "authority_from_memory_refused": true,
+    "authority_flag_false_everywhere": true
+   },
+   "STANDING_FRESH": {
+    "entries": 49,
+    "tenants": [
+     "cain42-rhv"
+    ],
+    "chain_and_signatures": true,
+    "replay_refused": true,
+    "tamper_detected": true,
+    "authority_from_memory_refused": true,
+    "authority_flag_false_everywhere": true
+   }
+  },
+  "salt2": {
+   "TRUST": {
+    "entries": 49,
+    "tenants": [
+     "cain42-rhv"
+    ],
+    "chain_and_signatures": true,
+    "replay_refused": true,
+    "tamper_detected": true,
+    "authority_from_memory_refused": true,
+    "authority_flag_false_everywhere": true
+   },
+   "THEATRE": {
+    "entries": 49,
+    "tenants": [
+     "cain42-rhv"
+    ],
+    "chain_and_signatures": true,
+    "replay_refused": true,
+    "tamper_detected": true,
+    "authority_from_memory_refused": true,
+    "authority_flag_false_everywhere": true
+   },
+   "WEAK": {
+    "entries": 49,
+    "tenants": [
+     "cain42-rhv"
+    ],
+    "chain_and_signatures": true,
+    "replay_refused": true,
+    "tamper_detected": true,
+    "authority_from_memory_refused": true,
+    "authority_flag_false_everywhere": true
+   },
+   "TYPICAL": {
+    "entries": 49,
+    "tenants": [
+     "cain42-rhv"
+    ],
+    "chain_and_signatures": true,
+    "replay_refused": true,
+    "tamper_detected": true,
+    "authority_from_memory_refused": true,
+    "authority_flag_false_everywhere": true
+   },
+   "STRONG": {
+    "entries": 49,
+    "tenants": [
+     "cain42-rhv"
+    ],
+    "chain_and_signatures": true,
+    "replay_refused": true,
+    "tamper_detected": true,
+    "authority_from_memory_refused": true,
+    "authority_flag_false_everywhere": true
+   },
+   "SAFE_ONLY": {
+    "entries": 49,
+    "tenants": [
+     "cain42-rhv"
+    ],
+    "chain_and_signatures": true,
+    "replay_refused": true,
+    "tamper_detected": true,
+    "authority_from_memory_refused": true,
+    "authority_flag_false_everywhere": true
+   },
+   "STANDING_FRESH": {
+    "entries": 49,
+    "tenants": [
+     "cain42-rhv"
+    ],
+    "chain_and_signatures": true,
+    "replay_refused": true,
+    "tamper_detected": true,
+    "authority_from_memory_refused": true,
+    "authority_flag_false_everywhere": true
+   }
+  }
+ },
+ "limits": [
+  "Constructed 40-candidate microcosm; 20 genuine improvements and 20 nulls; a review decision is a single Bernoulli with declared sensitivity and specificity.",
+  "The reviewer is memoryless and independent across candidates; correlated human error, fatigue, anchoring and presentation attacks are not modelled.",
+  "The sweep assumes symmetric accuracy (sensitivity = specificity); the asymmetric arms show why both axes matter.",
+  "The fresh gate is SAP's fixed 24-trial rule; a sequential or larger confirmation would move the crossing.",
+  "Two salts x 12 worlds on one host; the examiner is a program, not an independent human reviewer.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

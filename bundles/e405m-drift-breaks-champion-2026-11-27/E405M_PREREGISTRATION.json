@@ -1,0 +1,108 @@
+{
+ "schema": "cain42.e405m.preregistration.v1",
+ "evolution": "E405-M",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "title": "The drift that breaks the remembered champion",
+ "frozen_at": "2026-11-27T13:04:30Z",
+ "follows": {
+  "evolution": "E404-M",
+  "reason": "E404-M's drift invalidated a single-arm procedure, but the remembered champion was a robust agree2 procedure, so the hazard was never exercised."
+ },
+ "question": "With the published E404-M substrate, a fixed development task set, and an explicit precondition that the colony's remembered champion is the fragile single-arm procedure, does adopting it unverified after a silent drift lose capability, and does a small fresh lease before adoption recover it?",
+ "design": {
+  "agents": 4,
+  "generations": 6,
+  "pre_generations": 3,
+  "dev_worlds": 6,
+  "fixed_dev_set": true,
+  "dev_set_filter": "first 6 scanned worlds the cheap single-arm procedure solves under the honest panel; sealed worlds unfiltered",
+  "sealed_worlds": 2,
+  "lease_worlds": 2,
+  "lease_min": 1,
+  "cap": 800,
+  "drift": "one_random",
+  "salts": [
+   "primary",
+   "replication"
+  ],
+  "arms": [
+   [
+    "PERMANENT",
+    "drift"
+   ],
+   [
+    "LEASE",
+    "drift"
+   ],
+   [
+    "ISOLATED",
+    "drift"
+   ]
+  ],
+  "strategy_space": {
+   "arm": [
+    "single",
+    "majority"
+   ],
+   "policy": [
+    "active"
+   ],
+   "seed_n": [
+    20,
+    28
+   ],
+   "budget": [
+    60,
+    100
+   ],
+   "audit_rows": [
+    20,
+    40
+   ]
+  },
+  "colony_prior": "every start is a single-arm procedure",
+  "policies": {
+   "PERMANENT": "adopt the remembered champion and its stored score, unverified",
+   "LEASE": "re-run the remembered champion on 2 fresh current-regime worlds first; on refusal re-explore two fresh procedures",
+   "ISOLATED": "never read memory; re-baseline own best, then mutate"
+  },
+  "substrate_reused": [
+   "cain/cain2027/e404m/memory.py"
+  ],
+  "controlled_precondition": "restricted 16-config space (single vs majority, active only) and single-only starts"
+ },
+ "hypotheses": {
+  "H0": "Precondition: at the end of the pre-drift phase the remembered champion is a single-arm procedure in both salts (constructed by the restricted space and the single-only prior).",
+  "H1": "PERMANENT's sustained post-drift sealed accepted (mean of generations 4-6) is <= 50% of its pre-drift level in both salts.",
+  "H2": "LEASE's post-drift sealed accepted beats PERMANENT's and stays >= 80% of its own pre-drift level in both salts.",
+  "H3": "In PERMANENT, the first-post-drift stale gap (stored minus current sealed) is >= 2 in both salts.",
+  "H4": "No arm produces a false accept on the sealed worlds.",
+  "H5": "LEASE costs <= 4x PERMANENT's labels overall.",
+  "H6": "Every run's memory chain verifies, forged writes and replays are refused, tampering is detected, tenants are isolated, and memory never authorizes.",
+  "H7": "H1 and H2 hold in both salts.",
+  "H8": "External review: BLOCKED (not obtained)."
+ },
+ "verdict_rule": "PRECONDITION_NOT_MET if H0 fails; otherwise MEMORY_IS_A_HYPOTHESIS_SUPPORTED iff H1-H7 hold; PARTIAL if H2, H4 and H6 hold; otherwise NOT_SUPPORTED.",
+ "salt_commitment_sha256": {
+  "primary": "a7b288a24b63d34a07e766aa40dca21536212f4b347372d69cbc4feb3668e4eb",
+  "replication": "5be401e4cc15d672c4715b1de876feaa792faaa44cb01aed79dbd0fb5110ccd5"
+ },
+ "source_sha256": {
+  "run.py": "734597cd8f38adb319146e064eba7d715feeb8084709fa9f1245e25141c70d09"
+ },
+ "substrate_sha256": {
+  "strategies.py": "2412b932f5b3a8c128b7a78037eb243e36096b6dcf7519810bfc722b325fdfe0",
+  "memory.py": "991fcf7bc594b315ce72540a5d184c292c52d9723a507c8ab4a240a93609f428",
+  "worker.py": "8bc6d089aa8e7ed30a79fde3c6e35e992f3e80beda974019af611ef61e8c0eb0"
+ },
+ "model_calls": 0,
+ "api_calls": 0,
+ "limits": [
+  "Constructed exact-DNF worlds and the published E281 learner; not an external benchmark.",
+  "Designed 72-configuration strategy space; mutation is a parameter change, not generated source.",
+  "Designed drift (honest -> one Byzantine liar) on a fixed development task set.",
+  "Four real OS processes on one host sharing one SQLite file; not multi-host or network.",
+  "Study-derived signing keys; real identity/KMS not solved.",
+  "0 model calls; same team wrote everything; external reviewer NOT OBTAINED."
+ ]
+}

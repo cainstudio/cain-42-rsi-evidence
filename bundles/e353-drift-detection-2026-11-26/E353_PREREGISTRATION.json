@@ -1,0 +1,61 @@
+{
+ "schema": "cain42.e353.preregistration.v1",
+ "evolution": "E353",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T11:57:58Z",
+ "head_at_freeze": "93b1bbb089b533e49675830d923888e585628fbd",
+ "title": "The Certificate as a Complete Drift Detector",
+ "question": "Once a rule is accepted, how cheaply can a later change to another rule of the declared class be detected? A sound certificate excludes every wrong rule, so re-reading its m rows should detect every in-class drift. How does that cost compare with re-reading L random rows, and how many random rows are needed for 95% worst-case detection?",
+ "motivation": "A certificate is usually presented as an audit of a claim. It is also a state check: the cheapest complete detector for the declared class. Pricing it against a random lease turns the certificate into an operational primitive rather than a report.",
+ "design": {
+  "grammar": "exact-length DNF, n_features=8, term_len=2, at most K terms",
+  "class": {
+   "K2": "every distinct non-empty union of 1..2 term masks = 6,232 rules",
+   "K3": "every distinct non-empty union of 1..3 term masks = 219,144 rules"
+  },
+  "conditions": {
+   "T2_K2": "2-term truths, declared class K=2 (6 worlds x 2 salts)",
+   "T3_K3": "3-term truths, declared class K=3 (6 worlds x 2 salts)"
+  },
+  "worlds": 6,
+  "salts": 2,
+  "instances": 24,
+  "certificate": "best-of-5 greedy class certificate; soundness checked by the minimum margin over every wrong rule",
+  "random_lease": "L distinct uniformly random rows; P(detect h) = 1 - C(256-|D(h)|, L)/C(256, L)",
+  "near_rule": "a wrong rule with |D(h)| <= 40 rows",
+  "l95": "smallest L with 95% worst-case detection against the hardest rule d_min",
+  "verdict_rule": "CERTIFICATE_DRIFT_DETECTION_SUPPORTED iff H1-H6 hold. H7 external review is BLOCKED. The detection curve and per-condition ratios are reported descriptively.",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_certificate_detects_every_drift": "re-reading the certificate detects every wrong rule of the declared class in all 24 instances",
+  "H2_random_lease_at_same_cost_is_weak": "a random lease of the same number of rows has worst-case detection <=0.80 in every instance",
+  "H3_95pct_costs_at_least_twice": "the random rows needed for 95% worst-case detection are at least 2x the certificate in every instance",
+  "H4_mean_cost_multiple": "the mean 95% random-lease cost is at least 2.5x the certificate",
+  "H5_near_duplicates_are_common": "in >=12/24 instances the class has >=50 rules differing on at most 40 rows",
+  "H6_replication": "H1-H5 hold on the replication salt",
+  "H7_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e353/run.py": "1282925a69a294668600e1d8e6a716662d0cc2411941954228062f4a854bf185"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788",
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1"
+ },
+ "salt_commitment_sha256": {
+  "primary": "294b44a7b96b0f7fca18b302a4549b16e7436016c830516c711a33f61e550611",
+  "replication": "05af18846c2c453bc1d478fa4c81ab18e39f12f448acfcbda57bf2d4d97285ef"
+ },
+ "limits": [
+  "constructed exact-length DNF worlds (E306/E272 generator, two-literal terms, one negated literal)",
+  "the declared class is enumerated exhaustively (6,232 and 219,144 rules), not sampled",
+  "the certificate is the best-of-5 greedy hitting set; soundness is checked by the minimum margin",
+  "a random lease samples L distinct uniformly random rows from the 256",
+  "drift is a change to another rule of the declared class; drift outside the class is not modelled",
+  "detection probabilities are exact hypergeometric quantities, not simulations",
+  "rows are a design cost, not money or latency; one host; 0 model calls; $0 API; 0 weights",
+  "engine source is withheld from the public bundle; the standalone verifier recomputes summaries and the verdict from the raw rows (record-level)",
+  "external reviewer NOT OBTAINED; the same team wrote the worlds, class, lease model and verifier; no third-party audit; not general intelligence"
+ ]
+}

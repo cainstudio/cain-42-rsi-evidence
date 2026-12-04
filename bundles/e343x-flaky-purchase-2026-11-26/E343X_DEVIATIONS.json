@@ -1,0 +1,17 @@
+{
+ "schema": "cain42.e343x.deviations.v1",
+ "evolution": "E343-X",
+ "deviations": [
+  {
+   "id": "D0_namespace_restart",
+   "detail": "The first attempt was frozen as E343 at 02:52Z; a concurrent study claimed E343, committed its own package and overwrote cain/cain2027/e343/run.py while the launch was importing it, so the launch executed the other study's module and ended in a traceback with no result written. No world, anchor or purchase from that attempt was retained. This E343-X freeze starts from zero in a dedicated namespace with fresh salts.",
+   "result_retained": false
+  },
+  {
+   "id": "D1_pre_result_reporting_fix",
+   "detail": "The first E343-X launch computed its cells but crashed in report assembly (`decide` unpacked the hypothesis dict as a tuple) before writing any run report, checkpoint or row. A smoke test then exposed a second report-assembly defect: a fail-closed `other_rule` refusal (k correct certificates built, the next label set implying another rule) was counted as a wrong-rule family, when it is a refusal. The classification now records the truthful audit's own verdict: unsound = ambiguous or wrong, wrong-rule = the audit uniquely names a rule other than the claim. Both one-line reporting fixes precede any sealed result; no cell, hypothesis, threshold or design changed. Fresh salts were generated for the re-run (the two earlier salt files are retained beside the committed salt as salt.attempt1.json / salt.attempt2.json).",
+   "result_retained": false
+  }
+ ],
+ "note": "Thresholds were calibrated on an unsealed prototype (a separate salt, disclosed); the sealed run uses fresh salts and worlds it never saw."
+}

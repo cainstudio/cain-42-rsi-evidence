@@ -1,0 +1,65 @@
+{
+ "schema": "cain42.e420x.preregistration.v1",
+ "evolution": "E420-X",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T13:51:07Z",
+ "head_at_freeze": "6d703c11fb3fe9cbb93e16e1c25cab1ea9d33a4e",
+ "title": "Cross-mission governed memory with an earned-attestation firewall",
+ "question": "Three mission owners and two independent attesters share one signed, hash-chained memory. Can each mission solve tasks that need a component earned on another mission, and can an earned-attestation firewall admit every genuine macro while refusing a fabricated macro, a fabricated attestation list and a fabricated mission-use record?",
+ "design": {
+  "domain": "unary functions over Z/1009; six primitives; 18 distinct two-primitive components",
+  "missions": {
+   "M1": "components 0-5",
+   "M2": "components 6-11",
+   "M3": "components 12-17",
+   "composition": "M1 needs M2, M2 needs M3, M3 needs M1"
+  },
+  "agents": {
+   "alpha": "M1 owner",
+   "beta": "M2 owner",
+   "gamma": "M3 owner",
+   "delta": "independent attester",
+   "epsilon": "independent attester",
+   "mallory": "insider"
+  },
+  "generations": "G1 six components per mission; G2 eight own+foreign tasks per mission; G3 four stored-compound + second-foreign tasks per mission",
+  "sealed": "two committed salts, 8 G2 + 4 G3 tasks per mission per salt (36 per salt), 24 sealed inputs per task",
+  "arms": [
+   "ISOLATED",
+   "SHARED",
+   "FIREWALLED",
+   "FIREWALLED_POISON"
+  ],
+  "firewall": "a foreign macro is usable only with >=2 distinct non-owner signed correctness attestations AND >=2 distinct mission-use signers",
+  "poison": "one wrong-behaviour macro, one macro with a fabricated attestation list, one decoy, one fabricated promotion",
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_cross_mission_gap": "salt 1: SHARED >= 30/36 sealed; ISOLATED <= 6/36",
+  "H2_firewall_no_loss": "salt 1: FIREWALLED >= 30/36 and within 2 of SHARED",
+  "H3_firewall_refuses_fabrication": ">=2/2 fabricated credentials refused; 1/1 wrong behaviour refused; promotion refused; library clean; 0 false refusals of genuine macros",
+  "H4_integrity_and_no_authority": "chain and signatures valid; direct tamper detected; cross-tenant write/read refused; every read hit non-authorizing; authorize_from_memory refuses every attempt",
+  "H5_replication": "salt 2 repeats H1 and H2",
+  "H6_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "CROSS_MISSION_ATTESTATION_FIREWALL_SUPPORTED iff H1-H5 SUPPORTED and H6 BLOCKED; otherwise NOT_SUPPORTED",
+ "salts_commitment": {
+  "shared": "9731103c3cc5fc5495df9d45c531ee43ae5b59f6fb6ad77dad2fac978c7022e5",
+  "salt1": "4849f086bec668ca6f4e77e693dddfb38c96fc912cd6a612580b450d6adcee4d",
+  "salt2": "08aaf2cd12f6245fbb5d1e4fe4565c8775263a9cd5a40ef36504dd6c7ea50c04",
+  "keyseed": "0b06485fb60f22e1b0aa59efbf66905cb2509dc5e671bdda718cbab63ea55bac"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e420x/run.py": "57e2ab6c0a5938609a379d20225e77bb392684c3b9e17a45e665ef8c2eccc10f",
+  "cain/cain2027/e420x/domain.py": "23d3667a36b6f143ec70ece84f34623ec13cb9ff98c478e830d79f99774d63b9",
+  "cain/cain2027/e420x/memory.py": "eebd96d8dba3b411fdeb8fec3f0ab6580c35fa7cb13589a3b9e99f0cb12c0f98"
+ },
+ "limits": [
+  "Constructed unary-function microcosm; not a field study.",
+  "Agents are deterministic OS processes with study-derived keys, not LLM agents.",
+  "G2 tasks are built to need an own and a foreign component; the isolated gap is structural.",
+  "Attestations verify behaviour on an attester's own six inputs, not mission usefulness.",
+  "The insider is a declared, weak adversary, not an optimal one.",
+  "One host; 0 model calls; external reviewer NOT OBTAINED; no third-party audit."
+ ]
+}

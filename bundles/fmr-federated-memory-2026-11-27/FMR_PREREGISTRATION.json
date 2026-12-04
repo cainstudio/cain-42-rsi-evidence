@@ -1,0 +1,52 @@
+{
+ "schema": "cain42.fmr.preregistration.v1",
+ "evolution": "FMR",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T22:48:27Z",
+ "head_at_freeze": "5e617c5f456d60e984aae591d243959318934a71",
+ "title": "The privacy boundary of the governed-memory superorganism",
+ "question": "Can many agents sharing one governed memory identify a rule that no single agent can, because the labelled data is partitioned and non-exportable? What does it cost to audit a pooled statistic without pooling the data, and what can a row-sampling audit not see?",
+ "design": {
+  "domain": "5-literal DNF over 8 boolean features (distinct features); 1792 candidate rules; 256 possible rows",
+  "data": "eight owners each hold 32 labelled rows (stratified: 1 positive, 31 negatives); no raw row is admissible to the memory",
+  "memory": "append-only SQLite WAL; every record Ed25519-signed and SHA-256 hash-chained; only per-candidate error counts and a Merkle row commitment are admitted; grants_authority=false, executable=false",
+  "arms": [
+   "SOLO_SHARD",
+   "SOLO_EQUAL_COMPUTE (4 passes over the same rows)",
+   "ORACLE_POOLED (raw pooling, privacy-violating upper bound)",
+   "FEDERATED",
+   "FEDERATED_POISON (one under-reporting owner)"
+  ],
+  "audit": "reveal r in {1,2,4,8,16,32} and the law's r95 committed rows per shard, verify Merkle inclusion, reject a claim outside the sample bounds, exclude the shard, sum the rest",
+  "detection": "200 Monte Carlo draws per r against 1 - C(64-L, r)/C(64, r)",
+  "limit": "a pure over-report is tested at r in {8,16,32}",
+  "salts": 2,
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_privacy_boundary": "every single shard is underdetermined (>=2 consistent rules) on both salts, and four passes over the same 64 rows do not help",
+  "H2_federation_exact": "the pooled signed counts identify the rule exactly on both salts, matching the raw-pool oracle",
+  "H3_poison_hazard": "an under-reporting shard flips the winner on both salts",
+  "H4_audit_restores": "auditing at the law's r95 detects the liar and excluding it restores exactness on both salts",
+  "H5_detection_law": "detection matches the hypergeometric law within 0.05 on both salts",
+  "H6_raise_only_limit": "LIMIT_CONFIRMED: a pure over-report is not detected by row sampling at r<=32",
+  "H7_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "FEDERATED_PRIVACY_BOUNDARY_SUPPORTED iff H1-H5 hold and H6 is LIMIT_CONFIRMED; otherwise NOT_SUPPORTED",
+ "salts_commitment": {
+  "salt1": "0968173adf08d741f36e5a003b44942b2f45f1736601bf5acfb1cefe8b5b425d",
+  "salt2": "1db6f46c1edbca09e2af4363994f3ae016e27e2ad2d2b77b7be76691cca63ead"
+ },
+ "engine_sha256": {
+  "cain/federated_memory_rsi/run.py": "0be3292cad8c2770e0d08fe3546ef7c468f660a8da498cdef5548b99369b9bbb",
+  "cain/federated_memory_rsi/domain.py": "ac95b8813ccef4e71b53ea8ddbfad4a644102588c1cfba938328ae3c2ab4bf2b",
+  "cain/federated_memory_rsi/memory.py": "4708ec4c702439d0d2e8b3c71bbb6c653d0eac0dd17534cd96b0b48c8257604c"
+ },
+ "limits": [
+  "Constructed microcosm; deterministic arithmetic, not LLM agents.",
+  "Privacy is a property of the admissible objects, not an OS sandbox.",
+  "The audit is blind to a pure over-report; that limit is the object of H6.",
+  "Rows revealed are a privacy cost.",
+  "Two salts on one host; external reviewer NOT OBTAINED."
+ ]
+}

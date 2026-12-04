@@ -1,0 +1,97 @@
+{
+ "schema": "cain42.e388.preregistration.v1",
+ "evolution": "E388",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T19:20:20Z",
+ "head_at_freeze": "8b9f72c8587a8c95574623b7a5b0abaec85771b0",
+ "title": "The Quorum Safety-Liveness Frontier: The Same Q Sets Both",
+ "question": "E387 measured the safety boundary of a witness quorum (Q-1 colluders). What is the other side: with f colluders, how many honest witnesses may fail before the read cannot reach Q? How do safety and liveness trade off as Q grows?",
+ "motivation": "the same quorum Q sets both the colluder tolerance and the honest-failure margin; quantify the frontier.",
+ "design": {
+  "instances": "2 salts x 12 store seeds = 24 sealed; 8 development stores",
+  "records": 32,
+  "policies": [
+   [
+    "SINGLE",
+    1,
+    1
+   ],
+   [
+    "MAJ4",
+    4,
+    3
+   ],
+   [
+    "ALL4",
+    4,
+    4
+   ],
+   [
+    "MAJ7",
+    7,
+    4
+   ],
+   [
+    "BFT7",
+    7,
+    5
+   ],
+   [
+    "ALL7",
+    7,
+    7
+   ],
+   [
+    "MAJ10",
+    10,
+    6
+   ],
+   [
+    "BFT10",
+    10,
+    7
+   ],
+   [
+    "ALL10",
+    10,
+    10
+   ]
+  ],
+  "failure_rates": [
+   0.01,
+   0.05,
+   0.1
+  ],
+  "endpoint": "safety Q-1; honest-failure margin n-f-Q; availability P(Bin(n-f,p) <= margin); cost Q",
+  "verdict_rule": "QUORUM_SAFETY_LIVENESS_FRONTIER_SUPPORTED iff H1-H6 and H8 pass; H7 external review is BLOCKED"
+ },
+ "hypotheses": {
+  "H1_safety_is_q_minus_one": "the safety threshold is Q-1 colluders for every policy in 12/12 primary instances",
+  "H2_liveness_margin": "with f colluders the honest-failure margin is exactly n-f-Q (0 when negative) in 564/564 cases",
+  "H3_conservation_law": "safety + zero-colluder margin = (Q-1)+(n-Q) = n-1 for every policy in 12/12",
+  "H4_bft_has_no_liveness_margin": "the 2f+1 quorum at n=4/7/10 has d_max=0 at f=1/2/3 in 12/12",
+  "H5_majority_is_more_available": "at f=2 the majority is strictly more available than 2f+1 at p=1/5/10% for n=7 and n=10 in 12/12",
+  "H6_replication": "H1-H5 and H8 all hold on the 12 replication instances",
+  "H7_external_review": "external review is BLOCKED",
+  "H8_dev_selection": "development-only selection chooses MAJ7; on the sealed set it keeps safety >=2 and a 1-failure margin at f=2 at the fewest signatures in 12/12"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e388/run.py": "d8b89dad69e1c8e833761c670e20699ee0aa18da14bcae6bcc4ee7169a47a4c9"
+ },
+ "dependency_sha256": {},
+ "salt_commitment_sha256": {
+  "primary": "1c1304bcb4038711c421ff1e2139f23bd668531e76c281d4cc3bf54134167289",
+  "replication": "95b78365c629553fb1bc7cc3a10668abbdbc419dc795312d49b1c1a6496ec882"
+ },
+ "limits": [
+  "constructed stores and witnesses on one host; signatures modelled",
+  "witnesses assumed independent; a same-operator quorum collapses to one colluder",
+  "failures are independent with probability p; correlated failures are not modelled",
+  "the reader knows the membership and requires Q distinct signatures",
+  "every value is exact; availability is the binomial CDF, not a simulation",
+  "the cost is signature checks; network latency and money are unpriced",
+  "one host; 0 model calls; $0 API; 0 weights",
+  "engine source withheld; the standalone verifier recomputes every margin, availability and boundary",
+  "external reviewer NOT OBTAINED; no third-party audit; not general intelligence"
+ ]
+}

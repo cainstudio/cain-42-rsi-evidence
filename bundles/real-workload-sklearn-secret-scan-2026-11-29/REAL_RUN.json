@@ -1,0 +1,131 @@
+{
+ "schema": "cain42.real_workload.run.v1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-28T22:52:36Z",
+ "corpus": {
+  "root": "/usr/local/lib/python3.14/dist-packages/sklearn",
+  "kind": "real third-party source (scikit-learn installed package)",
+  "note": "real code, NOT customer data",
+  "files_scanned": 240,
+  "bytes_scanned": 4971689
+ },
+ "boundary": {
+  "interceptor": "cain.mcp_proxy.MCPTransparentInterceptor",
+  "tool": "fs.read_text",
+  "jit": "single-use",
+  "probes": [
+   {
+    "probe": "path_escape",
+    "interceptor_allowed": false,
+    "reason": "Action with blast radius 'TENANT_WIDE' requires quorum approval under zero-trust floor."
+   },
+   {
+    "probe": "denied_tool",
+    "allowed": false,
+    "reason": "Unknown action 'fs.read_text_restricted': not on the allowlist (default-deny). Add it to guard(allow=[...]) or CAIN_ALLOWED_ACTIONS, or approve it."
+   },
+   {
+    "probe": "replay",
+    "first": true,
+    "second": false,
+    "reason": "JIT_CAPABILITY_ALREADY_CONSUMED replay_blocked"
+   }
+  ]
+ },
+ "detectors": {
+  "v1_naive": "sk-(ant-)?[A-Za-z0-9_-]{18,}",
+  "v2_structural": "sk-(proj-|ant-apiNN-)?[A-Za-z0-9]{32,}"
+ },
+ "findings": {
+  "v1_hits": 9,
+  "v2_hits": 0,
+  "v1_files": [
+   "utils/_repr_html/tests/test_estimator.py"
+  ],
+  "v2_files": [],
+  "rows_with_hits": [
+   {
+    "path": "utils/_repr_html/tests/test_estimator.py",
+    "hits": [
+     {
+      "line": 64,
+      "rule": "openai_like",
+      "match_sha": "b0abb4855ae571a65bcb94125953b7f0ccd4bd3736f24c8a836a2151e395fda0",
+      "match_len": 26,
+      "snippet_sha": "ff0a154e18f17651c541ceda602907b1087a361a7456328d2accec2a0b7bf10a"
+     },
+     {
+      "line": 282,
+      "rule": "openai_like",
+      "match_sha": "b0abb4855ae571a65bcb94125953b7f0ccd4bd3736f24c8a836a2151e395fda0",
+      "match_len": 26,
+      "snippet_sha": "ff0a154e18f17651c541ceda602907b1087a361a7456328d2accec2a0b7bf10a"
+     },
+     {
+      "line": 291,
+      "rule": "openai_like",
+      "match_sha": "b0abb4855ae571a65bcb94125953b7f0ccd4bd3736f24c8a836a2151e395fda0",
+      "match_len": 26,
+      "snippet_sha": "ff0a154e18f17651c541ceda602907b1087a361a7456328d2accec2a0b7bf10a"
+     },
+     {
+      "line": 328,
+      "rule": "openai_like",
+      "match_sha": "b0abb4855ae571a65bcb94125953b7f0ccd4bd3736f24c8a836a2151e395fda0",
+      "match_len": 26,
+      "snippet_sha": "1b3e51070079eff355309d22103ee3002701c86ef6284fbb073ee63290c4961a"
+     },
+     {
+      "line": 367,
+      "rule": "openai_like",
+      "match_sha": "7267f9163425e91100b453aeb0952283ed59080b9abc7ca54511aadb16970cd1",
+      "match_len": 21,
+      "snippet_sha": "49811ae8b6e67b79f84204a10518f1fad96f703102d4aa13622bad2bbd9bdc72"
+     },
+     {
+      "line": 378,
+      "rule": "openai_like",
+      "match_sha": "b0abb4855ae571a65bcb94125953b7f0ccd4bd3736f24c8a836a2151e395fda0",
+      "match_len": 26,
+      "snippet_sha": "1da300efd176cd44a44fd4f69b5984efbc6e61bc6982f94f86c268b28fe2062e"
+     },
+     {
+      "line": 436,
+      "rule": "openai_like",
+      "match_sha": "84fa86392da98b3be90d671cfa5fb57a15499e6d6b0290ab11d9dbf88ef7b85f",
+      "match_len": 21,
+      "snippet_sha": "55cc61f61968112ff463a69f8e73b06f12c1b043e077f3b01fd4c994b74f2b0e"
+     },
+     {
+      "line": 440,
+      "rule": "openai_like",
+      "match_sha": "84fa86392da98b3be90d671cfa5fb57a15499e6d6b0290ab11d9dbf88ef7b85f",
+      "match_len": 21,
+      "snippet_sha": "cb3f95d0bba9710627e7f956a37fd67aca20d49eb02542df214b675779c61f59"
+     },
+     {
+      "line": 623,
+      "rule": "openai_like",
+      "match_sha": "b0abb4855ae571a65bcb94125953b7f0ccd4bd3736f24c8a836a2151e395fda0",
+      "match_len": 26,
+      "snippet_sha": "815dd5367674e8cf6df348db7d9f5c2caca3f25201c61baacf95f5aacd3327e0"
+     }
+    ]
+   }
+  ]
+ },
+ "timings_us": {
+  "p50": 11880.417820066214,
+  "p95": 28888.525906950235,
+  "max": 2626717.505045235
+ },
+ "model_calls": 0,
+ "api_cost_usd": 0.0,
+ "limits": [
+  "Real third-party source, not a customer's data; no labels, so recall is unknown.",
+  "The detector is heuristic; a hit is a lead, not a proven secret.",
+  "The corpus is one package on one host; 240 of its .py files.",
+  "Boundary is in-process on loopback, not the deployed MCPGate cluster.",
+  "Secret values are never written; only hashes and lengths are recorded."
+ ]
+}

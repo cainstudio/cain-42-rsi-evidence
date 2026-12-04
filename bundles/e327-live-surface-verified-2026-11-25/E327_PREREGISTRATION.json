@@ -1,0 +1,61 @@
+{
+ "schema": "cain42.e327.preregistration.v1",
+ "evolution": "E327",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T21:17:52Z",
+ "head_at_freeze": "f33b84df24ddcdfac58d8f6c8cd1439a614ba7ef",
+ "title": "Live surface verification after the Hugging Face upload",
+ "question": "Does every current E3xx claim serve its exact snapshot and evidence body on cainstudio, mcpgate, clawx and the HF Space, with seals matching, every top block present, and run-aware canonical order?",
+ "scope": "claims C-E3xx in clawx-site/rsi-claims.json, excluding C-E327 itself",
+ "namespace": "E326 was claimed concurrently by another session's completeness/quantization study; this live verification moved to E327 before any publication.",
+ "design": {
+  "surfaces": [
+   "cainstudio.online",
+   "mcpgate.online",
+   "clawx.click",
+   "HF Space raw"
+  ],
+  "checks": [
+   "HTTP 200",
+   "content identity",
+   "seal parity",
+   "blocks present",
+   "run-aware order",
+   "four injected defects"
+  ],
+  "model_calls": 0,
+  "api_spend_usd": 0.0
+ },
+ "hypotheses": {
+  "H1_http_200": "every page and snapshot returns HTTP 200 on all four surfaces",
+  "H2_content_identity": "snapshots and HF pages byte-match; the three sites' <main> body matches",
+  "H3_seal_parity": "live snapshot seal == claim seal",
+  "H4_blocks_present": "every claim block is on all three live homepages",
+  "H5_canonical_order": "within each live run, blocks are descending by OMEGA seal",
+  "H6_injected_defects": "four injected defects are detected"
+ },
+ "verdict_rule": "LIVE_SURFACE_VERIFIED iff H1-H6; H7 external review is BLOCKED.",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "hypothesis": "H7_external_review"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e327/live.py": "ee484f3cc1575e5885fd91859c27dd98436f21c0f176ebfe3698e49f2ac53cef",
+  "cain/cain2027/e327/prereg.py": "a29ef741272cfef07c175cc1cc83f706457aa2be935013e70266ed49c5efd271"
+ },
+ "deviations": [
+  {
+   "id": "D4",
+   "what": "a first run's report showed cainstudio missing/out-of-order because the injection tests mutated the shared homes dict",
+   "why": "the verdict was unaffected (H4/H5 were computed before injection) but the evidence JSON contradicted itself",
+   "fix": "injection now operates on deep copies; re-frozen and re-run before publication",
+   "results_retained": false
+  }
+ ],
+ "limits": [
+  "live HTTP at generated_at; a concurrent publish can change the surface after it",
+  "the three sites inject a nav/header, so page identity is the <main> body; snapshots and HF pages are byte-compared",
+  "current E3xx claims only",
+  "no third-party audit; external reviewer NOT OBTAINED"
+ ]
+}

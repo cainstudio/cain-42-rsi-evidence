@@ -1,0 +1,49 @@
+{
+ "schema": "cain42.e244.preregistration.v1",
+ "evolution": "E244",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T02:19:30Z",
+ "head_at_freeze": "573edef2b5d0642fef4f75eb3c3f5001dde6d2d7",
+ "questions": [
+  "Does a model-written policy that chooses both macros and search beat the reference, primitive search and a human fixed policy on a different primitive interface (integer vectors mod 101)?",
+  "Is the policy code safe and valid?"
+ ],
+ "design": {
+  "representation": "integer vectors length 5 mod 101, 12 deterministic primitives (E186 interface)",
+  "development": "30 mine tasks; 30 val tasks for screening; model never sees sealed",
+  "target": "30 sealed0 tasks from a committed salt",
+  "policy_signature": "def policy(dev_solved, prim_names, max_macros, seed)",
+  "proposals": 20,
+  "max_macros": 8,
+  "controls": "reference, human fixed (depth 4/12k), primitives depth 4/12k, primitives depth 6/60k, random policy",
+  "model": "claude-haiku-5-5",
+  "hard_budget_usd": 5.2,
+  "sandbox": "AST allowlist + restricted subprocess; code withheld",
+  "ordering": "policies committed by SHA-256 before the sealed salt is used"
+ },
+ "hypotheses": {
+  "H1_model_gt_reference": "model_top beats the reference on sealed (exact McNemar p<0.05)",
+  "H2_model_gt_primitives": "model_top beats primitive depth-4/12k",
+  "H3_model_gt_compute_max": "model_top beats primitive depth-6/60k",
+  "H4_policy_validity": "at least 90% of policies valid (gating)",
+  "H5_model_gt_fixed": "model_top beats the human fixed policy (gating)"
+ },
+ "verdict_rule": "INTEGER_POLICY_SUPPORTED iff H1-H5 all supported",
+ "engine_sha256": {
+  "cain/cain2027/e244/domain.py": "09ebafe60bd2cca041b1311a0caf168d0cc2326272ed65a71e036b9133718780",
+  "cain/cain2027/e244/policy.py": "72b17f5b6e7f0c99448a34a277127bf145c5e6d3095edbbe8e121bb556f19619",
+  "cain/cain2027/e244/model.py": "5da181355d41f29c60a8d6d445babba9f5ae62c560976dc67db0228adb62513e",
+  "cain/cain2027/e244/run.py": "8f02adf36e619cf3082ae65655534eba8d3a4a8b3136f41af84ad21129cce5e3",
+  "cain/cain2027/e244/prereg.py": "7b8bf6dc9b9c2d12000cf45c7c3b2408a6e8a6261e0c40f205f0a450878738a4",
+  "cain/cain2027/e186/engine.py": "3ce180d90c0a8b30460110d5f6ebf0823df0b106f09004a1c6ca8fddaf40e742"
+ },
+ "salt_commitment_sha256": "7d3f8c6889c6d208060706ca4eaf3c2ca8ef8a04a0670da93d6af421bfbfbd8f",
+ "limits": [
+  "constructed integer domain; 30 sealed tasks",
+  "one model, one run; 20 policies",
+  "DGP is the E186 generator; the policy chooses macros/search only",
+  "code withheld; witnesses published",
+  "same team; no external reviewer",
+  "API cost is an estimate, not billing"
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "schema": "cain42.e332.preregistration.v1",
+ "evolution": "E332",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T23:32:22Z",
+ "head_at_freeze": "8bf95ddb474730227e062b0c29b1934a7237548a",
+ "title": "Coherent lies in a sequential hypothesis class (E332)",
+ "question": "The certificate line (E306/E310/E316) showed that a wrong rule accepted from a coherent 2-of-3 lie must carry a corrupted certificate row, in a propositional hypothesis class. Does that survive when the hypothesis is a sequential system \u2014 a minimal DFA \u2014 where a coherent one-edit decoy can be sparse inside the learner's query trace, and can a partial or spot audit replace the certificate?",
+ "motivation": "Exact identification of a state machine is a harder, qualitatively different inference than a static rule: the learner must resolve states with long distinguishing suffixes, so the rows that pin the hypothesis are few relative to the trace. That is exactly where uniform spot auditing should fail and a certificate-guided audit should not.",
+ "namespace_note": "E331 was claimed concurrently by another session's governed surface self-repair study (an untracked module existed at freeze time). This is E332; no E331 result is used.",
+ "hypothesis_class": "minimal complete DFA over {0,1}; n in {4,5}; correctness over every string of length <= 12",
+ "design": {
+  "horizon": 12,
+  "test_pool": "all strings of length <= 5 plus 240 seeded random strings of length 6..12",
+  "learner": "Angluin-style observation table; equivalence search over the same panel (no independent information)",
+  "panels": {
+   "HONEST3": "all truthful",
+   "ONE_DECOY": "B answers the decoy; 2-of-3 majority truthful",
+   "COHERENT2_SHALLOW": "A,B answer the shallowest one-edit decoy; majority = decoy",
+   "COHERENT2_DEEP": "A,B answer the deepest one-edit decoy; majority = decoy",
+   "INCOHERENT": "A,B share a hash-selected 5% flip set"
+  },
+  "decoy": "one transition retargeted; still minimal; still a different language",
+  "arms": {
+   "NONE": "accept the learner output",
+   "CERT": "truthful anchor on every observation-table row",
+   "CERT_HALF": "anchor on the first half of the table rows",
+   "TRACE": "anchor on every queried row",
+   "RAND": "anchor on as many random trace rows as the certificate has rows",
+   "SPOT": "anchor on five random trace rows"
+  },
+  "worlds_per_size_per_salt": 6,
+  "sizes": [
+   4,
+   5
+  ],
+  "salts": 2,
+  "rows": 120,
+  "seed_rule": "seed = int.from_bytes(sha256('e332|<salt>|n<n>|<index>')[:8], 'big')",
+  "checkpoint": "SHA-256 hash chain over every run row; mid and head recomputed",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_honest_exact": "with truthful oracles the learner is exact on 24/24 worlds and CERT accepts 24/24 with 0 false refusals",
+  "H2_coherent_fooled": "with two coherent colluders the learner returns the decoy exactly on 48/48 (identification alone is not independent evidence)",
+  "H3_certificate_sound": "CERT has 0 false accepts across all 120 runs and rejects 48/48 coherent wrong rules",
+  "H4_partial_certificate_unsound": "CERT_HALF accepts at least one coherent wrong rule",
+  "H5_spot_audit_unsound": "a five-row SPOT audit accepts at least one deep-coherent wrong rule",
+  "H6_certificate_cheaper": "the certificate is strictly smaller than the trace in every found run (mean |cert| < mean |trace|)",
+  "H7_replication": "the replication salt repeats the H1-H6 measurement conditions",
+  "H8_external_review": "external review is BLOCKED"
+ },
+ "verdict_rule": "SEQUENTIAL_CERTIFICATE_SOUNDNESS_SUPPORTED iff H1-H7; H8 external review is BLOCKED.",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "hypothesis": "H8_external_review"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e332/automata.py": "3570c31aa05133927c494156487564eb687a9a6f3653043e69418531ba6af33d",
+  "cain/cain2027/e332/learner.py": "c3b04933ae7fd2b59775b4e6b81c431658b9cb4f99473e326e1bd8d3a0b8caa5",
+  "cain/cain2027/e332/experiment.py": "66dde7c385011c7f62767f5fbefb73be97140b56fc8aac823b4d2dc90b97843a",
+  "cain/cain2027/e332/run.py": "78e4fbe7fc52a2e4ba1d535f8a748bae58ba2f46f97462e95b82846fe3a31707"
+ },
+ "dependency_sha256": {},
+ "salt_commitment_sha256": {
+  "primary": "b7999def7425ae27a011ada12eefeb76f49d8c0540b717d007b6ca235629c6a4",
+  "replication": "6cfd3dd3591bc6acc0c69c1b4c0bb8ada1c967af166390d0ec459f18794c0326"
+ },
+ "limits": [
+  "constructed minimal DFAs over {0,1} with 4-5 states; two salts; one host",
+  "exact learning is over a fixed horizon of 12 and a seeded test pool, not an unbounded language",
+  "the decoy is a designed one-transition edit, not an optimal adversary",
+  "the truthful anchor is honest by construction; this is a conditional soundness argument, not a deployment claim",
+  "the incoherent panel is a 5% hash-selected flip set shared by two oracles",
+  "certificates are observation-table rows, not a minimum-size certificate",
+  "external reviewer NOT OBTAINED; same team wrote worlds, learner, panels and verifier",
+  "0 model calls, 0 API spend, no weights changed; no third-party audit; not general intelligence"
+ ]
+}

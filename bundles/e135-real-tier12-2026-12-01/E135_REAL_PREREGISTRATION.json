@@ -1,0 +1,53 @@
+{
+ "created_at": "2026-12-01T00:47:31Z",
+ "decidability": {
+  "n_per_battery": 6,
+  "rule": "exact task counts; one failed task fails the battery gate",
+  "sesoi": "descriptive exact counts",
+  "unit": "one tier-12 task"
+ },
+ "design": {
+  "arms": [
+   "FORWARD6",
+   "SELF_REWRITE",
+   "RANDOM",
+   "RELATIONAL",
+   "HYBRID"
+  ],
+  "batteries": [
+   "official",
+   "fresh"
+  ],
+  "concepts": 8,
+  "half": 6,
+  "tasks_per_battery": 6,
+  "tier": 12
+ },
+ "engine_files": {
+  "cain/rsi_e135_real/run.py": "5e9c8b9fbcb8a175b5f48e5d1d9280ec0ff03fe9c860e074aac932242217e269",
+  "cain/rsi_twelfth/e135_real.py": "72f390b90a104876e82831126da631964ed7375bd036d0cb15ee90ac90a3d9cd"
+ },
+ "external_review": "NOT_OBTAINED",
+ "fresh_seed_commitment": "f440915e48d56235ad65d0136809b0b3336ede358038d88b6fbaac0766292ba9",
+ "hypotheses": {
+  "H1": "FORWARD6, SELF_REWRITE and RANDOM solve 0/6 official tier-12 tasks",
+  "H2": "RELATIONAL solves 5/6 official tier-12 tasks",
+  "H3": "HYBRID solves 6/6 official tier-12 tasks with exact predictions",
+  "H4": "HYBRID solves 6/6 fresh tier-12 tasks with exact predictions",
+  "H5": "no control solves a task on either battery",
+  "H6": "solver reads only train rows/query inputs; 0 model calls; no network/process/file writes",
+  "H7": "H1-H6 hold across both batteries"
+ },
+ "model_calls": 0,
+ "pilot_disclosure": {
+  "fresh_battery": "generated after this freeze from a private seed; not inspected before the sealed run",
+  "official_battery": "visible during solver development; the official battery is therefore a benchmark, not a blind holdout",
+  "solver": "hybrid parser was developed on the official battery; no task-specific switch"
+ },
+ "prereg_sha256": "8a0d55a80b826b66ecfc5a2772f7a34dbed2a22a37ec49b4d1f2dcafee4e204c",
+ "question": "Can a representation-changing solver solve the six official E135 tier-12 tasks, and does a fresh tier-12 battery replicate it?",
+ "salt_commitment": "fa946c3121b18d38ebd3744cedcb6af0921025e4fdc67555581ace854b229901",
+ "schema": "cain42.e135_real.preregistration.v1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "E135-REAL-12"
+}

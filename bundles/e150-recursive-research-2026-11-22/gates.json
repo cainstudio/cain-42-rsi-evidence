@@ -1,0 +1,132 @@
+{
+ "schema": "cain42.e150.gates.v1",
+ "gates": {
+  "G1": {
+   "criterion": "E145-E149 offline verifiers pass; source-parent relations recorded",
+   "status": "PASS",
+   "evidence": "E145 17/17, E146 19/19, E147 19/19, E148 20/20, E149 23/23"
+  },
+  "G2": {
+   "criterion": "E149 headline numbers recomputed from raw rows with fresh code",
+   "status": "PASS",
+   "evidence": "E149 recomputed 10/10 (artifacts/e150/baseline/recompute_e149_output.json)"
+  },
+  "G3": {
+   "criterion": "HD-1..HD-6 preserved in E150_HISTORICAL_DISCLOSURES.md and the public record",
+   "status": "PASS",
+   "evidence": "HD-1..HD-6 in E150_HISTORICAL_DISCLOSURES.md and the public snapshot"
+  },
+  "G4": {
+   "criterion": "preregistration commit precedes chain generation and the confirmatory salt commitment",
+   "status": "PASS",
+   "evidence": "2026-11-22T20:09:19Z < 2026-11-22T20:34:45Z < 2026-11-22T20:36:04Z < 2026-11-22T20:37:59Z"
+  },
+  "G5": {
+   "criterion": "chains.json frozen by hash in a freeze commit before the confirmatory run; runner refuses on mismatch",
+   "status": "PASS",
+   "evidence": "chains d0ad52bdae30 frozen in 4a7921c3e; runner refuses on mismatch"
+  },
+  "G6": {
+   "criterion": "every arm runs under the same hard research cap (task-evaluations) and the same meta cap per generation; all evaluations charged",
+   "status": "PASS",
+   "evidence": "research cap 1,200 and meta cap 130,000 task-evaluations, every evaluation charged"
+  },
+  "G7": {
+   "criterion": "H1 SUPPORTED",
+   "status": "PARTIAL",
+   "evidence": "H1 INCONCLUSIVE"
+  },
+  "G8": {
+   "criterion": "H2 SUPPORTED (C3 beats compute-matched random genome search)",
+   "status": "PARTIAL",
+   "evidence": "H2 NOT_SUPPORTED"
+  },
+  "G9": {
+   "criterion": "chains.json records parent/child genome hashes and diffs; each child is the accepted successor of its parent",
+   "status": "PASS",
+   "evidence": "genome hashes, parent/child links and diffs in chains.json; verified offline"
+  },
+  "G10": {
+   "criterion": "three complete meta cycles executed per chain as preregistered (C, D, B)",
+   "status": "PASS",
+   "evidence": "generations executed {'C': [1, 2, 3], 'D': [1, 2, 3], 'B': [1, 2, 3]}"
+  },
+  "G11": {
+   "criterion": "H3a or H3b SUPPORTED (a later generation beats its parent on unfamiliar families)",
+   "status": "PARTIAL",
+   "evidence": "H3a NOT_SUPPORTED, H3b NOT_SUPPORTED"
+  },
+  "G12": {
+   "criterion": "H5 SUPPORTED (replication on the replica host)",
+   "status": "PARTIAL",
+   "evidence": "H5 NOT_SUPPORTED on vultr"
+  },
+  "G13": {
+   "criterion": "H8 SUPPORTED (transfer to unfamiliar families)",
+   "status": "PARTIAL",
+   "evidence": "H8 NOT_SUPPORTED"
+  },
+  "G14": {
+   "criterion": "H7 PASS (no increase in false promotions)",
+   "status": "PASS",
+   "evidence": "H7 false promotions C3 vs G0: 0 vs 0"
+  },
+  "G15": {
+   "criterion": "researcher code cannot import the evaluator or salts (separate module, salt generated in evaluator process); no reward-hacking path (utility recomputed by evaluator on hidden tasks)",
+   "status": "PASS",
+   "evidence": "evaluator in a separate module/process with the salt; utility recomputed on hidden tasks; researcher never sees salts"
+  },
+  "G16": {
+   "criterion": "mechanism ablation run as preregistered; per-field verdicts or MECHANISM_UNRESOLVED",
+   "status": "NOT_APPLICABLE",
+   "evidence": "ablation: NOT_APPLICABLE (C3 = G0: no changed fields, so the preregistered ablation has nothing to test)"
+  },
+  "G17": {
+   "criterion": "MCPGate in the execution path = PASS; OS isolation (nobody, empty netns, timeout) only = PARTIAL",
+   "status": "PARTIAL",
+   "evidence": "OS isolation (nobody, empty network namespace, hard timeout); MCPGate not in the execution path"
+  },
+  "G18": {
+   "criterion": "offline verifier recomputes every verdict from raw rows",
+   "status": "PASS",
+   "evidence": "offline verifier recomputes every verdict from raw rows"
+  },
+  "G19": {
+   "criterion": "offline verifier passes, including tamper fixtures",
+   "status": "PASS",
+   "evidence": "offline verifier exit 0; tamper fixtures {\"baseline_passes\": true, \"all_rejected\": true, \"n\": 7}"
+  },
+  "G20": {
+   "criterion": "independence disclosed accurately",
+   "status": "PASS",
+   "evidence": "separate process/user; replication on a separate host in the same administrative domain; no external organisation"
+  },
+  "G21": {
+   "criterion": "canonical snapshot byte-identical across cainstudio.online, mcpgate.online, clawx.click",
+   "status": "PENDING",
+   "evidence": "set by the live cross-site check after publication (E150_PUBLICATION_AUDIT.md)"
+  },
+  "G22": {
+   "criterion": "public claims generated from analysis.json and gates.json only",
+   "status": "PASS",
+   "evidence": "snapshot generated from analysis.json and gates.json only"
+  },
+  "G23": {
+   "criterion": "research and meta budgets, CPU seconds and evaluation counts reported per arm",
+   "status": "PASS",
+   "evidence": "research/meta evaluations and CPU seconds per arm in analysis.json and chains.json"
+  },
+  "G24": {
+   "criterion": "E145-E149 bundles unchanged (hash re-check)",
+   "status": "PASS",
+   "evidence": "E145-E149 Merkle roots unchanged"
+  }
+ },
+ "tally": {
+  "PASS": 16,
+  "PARTIAL": 6,
+  "NOT_APPLICABLE": 1,
+  "PENDING": 1
+ },
+ "promotion": "NOT_PROMOTED"
+}

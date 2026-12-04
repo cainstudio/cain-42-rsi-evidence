@@ -1,0 +1,58 @@
+{
+ "schema": "cain42.e378s.preregistration.v1",
+ "evolution": "E378-S",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T17:13:25Z",
+ "head_at_freeze": "493650e4562da4c9961f45d3c2edda904c04c5c6",
+ "title": "The Fallible Second Source and the Tie",
+ "question": "E376-N's DUAL_SOURCE used a clean second source and resolved a source tie as no change. How clean must the second source be, and does escalating a tie to a third source restore exactness?",
+ "design": {
+  "instances": "2 salts x 2 grammars x 6 worlds = 24; two drift cases = 48 episodes",
+  "policies": [
+   "SINGLE_A",
+   "B_ONLY",
+   "DUAL_NOCHANGE",
+   "DUAL_ESCALATE_CLEAN",
+   "DUAL_ESCALATE_FALL"
+  ],
+  "eps_b": [
+   0.0,
+   0.01,
+   0.05
+  ],
+  "uses": 60,
+  "second_at": 10,
+  "lease": 32,
+  "verdict_rule": "TIE_ESCALATION_SUPPORTED iff H1-H6 pass; H7 external review is BLOCKED"
+ },
+ "hypotheses": {
+  "H1_clean_second_source": "with a clean second source DUAL_NOCHANGE is exact with 0 false revocations in 24/24 primary episodes",
+  "H2_fallible_second_source": "at 5% second-source noise DUAL_NOCHANGE is not exact or has false revocations",
+  "H3_tie_escalation_clean": "escalating a tie to a clean third source is exact in at least 22/24 with 0 false revocations at every second-source rate",
+  "H4_escalation_cost": "escalation costs at most 1.5x the no-change labels",
+  "H5_fallible_escalation": "a 1% fallible third source is never worse than no-change",
+  "H6_replication": "H1-H5 hold on replication",
+  "H7_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e378s/run.py": "3e5abebb212638e47593be3c913b418e6fe215b9c98ea4ffe16995cf8ff2b3ae"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e358/run.py": "a492132e6fe699fb786430e1ae6eb45f672178c8fbd6f16f0e3478fd04820d2c",
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788",
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1"
+ },
+ "salt_commitment_sha256": {
+  "primary": "c4a3b1e981b46061305cda50fd63f3f3028924fdb8bbb0cbb00f8583d6665845",
+  "replication": "243802b84e1a74353efd2e2478118c9f0197d68fc6e604c75de4232df0d0098d"
+ },
+ "limits": [
+  "constructed exact-length DNF worlds; one-row drifts only",
+  "A has a 1% shared fault; B has independent per-read noise at 0/1/5%; C is clean or 1%",
+  "a tie is escalated only in the two escalation arms",
+  "the union lease is a fixed public order",
+  "labels are a design cost, not money or latency; one host; 0 model calls; $0 API",
+  "engine source withheld; the standalone verifier recomputes the arithmetic and hypotheses",
+  "external reviewer NOT OBTAINED; no third-party audit; not general intelligence"
+ ]
+}

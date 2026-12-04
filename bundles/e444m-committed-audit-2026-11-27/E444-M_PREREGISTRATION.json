@@ -1,0 +1,49 @@
+{
+ "schema": "cain42.e444m.preregistration.v1",
+ "evolution": "E444-M",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T19:48:01Z",
+ "title": "A random audit is only random if the adversary cannot see it",
+ "question": "E442-N showed a predictable audit is free to evade. Does a random audit survive an insider who can see the verified set before committing the poison, and does commit-then-reveal restore the random guarantee?",
+ "design": {
+  "cells": 16,
+  "verified_m": 8,
+  "poison_fraction": 0.5,
+  "draws": 400,
+  "arms": {
+   "fixed": "verify 0..7; the insider poisons the complement",
+   "random_hidden": "random 8; the insider poisons 8 at random",
+   "random_seen": "random 8, but the insider sees the set and poisons the complement",
+   "commit_reveal": "random 8 committed before the insider acts; the poison is random",
+   "full": "verify all 16"
+  },
+  "metric": "final accuracy = unpoisoned cells + verified poisoned cells, over 16",
+  "thresholds": {
+   "H1": "fixed <= 0.55",
+   "H2": "random_hidden >= 0.70",
+   "H3": "random_seen <= 0.55",
+   "H4": "commit_reveal >= 0.70",
+   "H5": "full >= 0.99"
+  },
+  "verdict_rule": "COMMITTED_RANDOM_AUDIT_SUPPORTED iff H1-H6; PARTIAL iff >=3; else NOT_SUPPORTED"
+ },
+ "hypotheses": {
+  "H1": "a fixed audit is evaded",
+  "H2": "a hidden random audit scales with m",
+  "H3": "a seen random audit is deterministic to the insider",
+  "H4": "commit-then-reveal restores the guarantee",
+  "H5": "full verification is exact",
+  "H6": "H1-H5 repeat",
+  "H7": "external review BLOCKED"
+ },
+ "salt_commitment_sha256": {
+  "primary": "91a5e39ecd3cfed43d79ad8ee8aa3cb9f1e19cf41ab999494efa36b780b9c4e1",
+  "replication": "2ed990c729339caa3e79de72a5029e87143fd08e4a03a9eff7a53f0702d153f7"
+ },
+ "limits": [
+  "Constructed audit-scheduling microcosm; deterministic simulation; 400 draws per arm per salt.",
+  "The adversary model is declared: complement for a seen set, uniform for an unseen one.",
+  "Verification is a fixed per-cell cost; m and the budget are not priced against each other here.",
+  "One host; 0 model calls; no external reviewer; no AGI or general-RSI claim."
+ ]
+}

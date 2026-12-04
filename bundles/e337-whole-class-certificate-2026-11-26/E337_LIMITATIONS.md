@@ -1,0 +1,6 @@
+- constructed minimal 4-state DFAs over {0,1}; horizon 8; two salts; one host
+- class certificates are sound only relative to DFAs with at most 4 states; a 5-state machine can agree on every certificate row (descriptive scope)
+- the class certificate is the greedy hitting set, verified sound; the exact attempt is reported separately and may fall back to greedy
+- certificates are built from the accepted rule, never from the truth; the truthful anchor is honest by construction
+- string length and query difficulty are unpriced; one row is one label
+- external reviewer NOT OBTAINED; same team wrote worlds, class enumeration, solver and verifier; 0 model calls; no third-party audit; not general intelligence

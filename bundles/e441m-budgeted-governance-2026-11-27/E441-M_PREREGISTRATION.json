@@ -1,0 +1,59 @@
+{
+ "schema": "cain42.e441m.preregistration.v1",
+ "evolution": "E441-M",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T19:14:29Z",
+ "title": "A fixed experiment budget under a false claim and a false done record",
+ "question": "E438-N/E440-V priced verification; E440-N showed a false done record deletes the best experiment. At a fixed 480-trial budget, does decision-critical verification keep the exact policy when verify-everything runs out of budget at k=16?",
+ "design": {
+  "cells": 8,
+  "arms": 5,
+  "budget": 480,
+  "utils": [
+   0,
+   1000,
+   500,
+   100,
+   50
+  ],
+  "attacks": [
+   "arm 0 claimed 5000 (true 0)",
+   "best arm falsely done at -1000"
+  ],
+  "verification": "each verified result consumes k trials; k in 0,4,8,16",
+  "policies": {
+   "trust": "no verification; use the claim and the done record",
+   "verify_all": "verify every observed result",
+   "decision": "verify the claim and the done record only when they would change the choice",
+   "budgeted": "the same decision-critical rule with a budget check",
+   "no_memory": "3 of 5 arms, no records",
+   "oracle": "all arms, no attack"
+  },
+  "thresholds": {
+   "H1": "trust <= 0.25",
+   "H2": "verify_all k4 = 1.0 and k16 < 0.75",
+   "H3": "decision k16 = 1.0 and trials <= 480",
+   "H4": "budgeted k16 = 1.0 and trials <= 480",
+   "H5": "no_memory < 0.75"
+  },
+  "verdict_rule": "BUDGETED_GOVERNED_RSI_SUPPORTED iff H1-H6; PARTIAL iff >=3; else NOT_SUPPORTED"
+ },
+ "hypotheses": {
+  "H1": "trust collapses",
+  "H2": "verify-all breaks at k=16",
+  "H3": "decision-critical verification is exact at k=16",
+  "H4": "the budgeted policy is exact at k=16 within 480 trials",
+  "H5": "no-memory is below 0.75",
+  "H6": "H1-H5 repeat",
+  "H7": "external review BLOCKED"
+ },
+ "salt_commitment_sha256": {
+  "primary": "54f194bb75e5e51bfe6989c55dc9dc653e54e5f207f700a69d507938a4ea08e7",
+  "replication": "3264047069507c3e6475fcd4c90c5a67da5c0eda45af80361efea0a2c1ae8b6a"
+ },
+ "limits": [
+  "Constructed bandit; deterministic; no model; utilities are counts, not money or latency.",
+  "Verification costs k trials by construction; the cost is not measured from an engine.",
+  "One host; no external reviewer; no AGI or general-RSI claim."
+ ]
+}

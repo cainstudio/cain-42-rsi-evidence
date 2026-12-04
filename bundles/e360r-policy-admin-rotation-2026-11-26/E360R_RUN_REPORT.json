@@ -1,0 +1,144 @@
+{
+ "schema": "cain42.e360r.run_report.v1",
+ "evolution": "E360-R",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-26T13:21:46Z",
+ "preregistration_sha256": "9c3718b2df4753643c378e0ddadc0a0eb2853c2b04da4c7b616d3fcdc9d1b789",
+ "verdict": "POLICY_ADMIN_ROTATED",
+ "hypotheses": {
+  "H1_baseline_accepted": {
+   "verdict": "SUPPORTED"
+  },
+  "H2_old_admin_refused": {
+   "verdict": "SUPPORTED",
+   "reason": "POLICY_ADMIN_ROTATED"
+  },
+  "H3_new_admin_accepted": {
+   "verdict": "SUPPORTED"
+  },
+  "H4_bad_rotations_refused": {
+   "verdict": "SUPPORTED",
+   "one_sig": "POLICY_ROTATION_INVALID BAD_SIGNATURE dave",
+   "wrong_signer": "POLICY_ROTATION_INVALID BAD_SIGNATURE dave",
+   "broken": "POLICY_ROTATION_INVALID BROKEN_CHAIN"
+  },
+  "H5_replay_refused": {
+   "verdict": "SUPPORTED",
+   "reason": "POLICY_ROTATION_INVALID BROKEN_CHAIN"
+  },
+  "H6_external_review": {
+   "verdict": "BLOCKED",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "results": {
+  "baseline": {
+   "ok": true,
+   "statement_hash": "7cd26414c31acb399718c6c1e08ace21cffa56087366501e67aee7707dcb9161",
+   "principal": "agent:e360r:base",
+   "revocation_epoch": 1795699306.5180154,
+   "not_after": 1795699366.5185912,
+   "approvers": [
+    "alice",
+    "bob"
+   ],
+   "reason": "SEC-ops",
+   "ticket": "CHG-360",
+   "prev_hash": "",
+   "entry_hash": "1b14177fabdf2231dce34a81dd8c38200da8d9eceaf81976054ab4bc6b54e72a",
+   "repeated_cycle": false,
+   "policy_hash": "ea8ef9c76944de33526bdd612fbc2960da46fe4674be32c08146a8b8205b0483",
+   "anchor_sequence": null,
+   "anchor_receipt_hash": "",
+   "anchor_receipt": null
+  },
+  "old_admin": {
+   "ok": false,
+   "reason": "POLICY_ADMIN_ROTATED"
+  },
+  "new_admin": {
+   "ok": true,
+   "statement_hash": "e0954e4f7294a258d2f373db8678c64930ced3f30b40694896876d124a49b0e6",
+   "principal": "agent:e360r:new",
+   "revocation_epoch": 1795699306.5241842,
+   "not_after": 1795699366.5243537,
+   "approvers": [
+    "alice",
+    "bob"
+   ],
+   "reason": "SEC-ops",
+   "ticket": "CHG-360",
+   "prev_hash": "1b14177fabdf2231dce34a81dd8c38200da8d9eceaf81976054ab4bc6b54e72a",
+   "entry_hash": "abb085a3b93932f08c01335c42ff282ea2f2171672405b64bcc68b015723d801",
+   "repeated_cycle": false,
+   "policy_hash": "016e565acb0d4c721f861c4eeb397b25c14eb0c3a27eb9ac54869caae88a732f",
+   "anchor_sequence": null,
+   "anchor_receipt_hash": "",
+   "anchor_receipt": null
+  },
+  "one_sig": {
+   "ok": false,
+   "reason": "POLICY_ROTATION_INVALID BAD_SIGNATURE dave"
+  },
+  "wrong_signer": {
+   "ok": false,
+   "reason": "POLICY_ROTATION_INVALID BAD_SIGNATURE dave"
+  },
+  "broken": {
+   "ok": false,
+   "reason": "POLICY_ROTATION_INVALID BROKEN_CHAIN"
+  },
+  "replay": {
+   "ok": false,
+   "reason": "POLICY_ROTATION_INVALID BROKEN_CHAIN"
+  }
+ },
+ "ledger": [
+  {
+   "statement_hash": "7cd26414c31acb399718c6c1e08ace21cffa56087366501e67aee7707dcb9161",
+   "principal": "agent:e360r:base",
+   "revocation_epoch": 1795699306.5180154,
+   "not_after": 1795699366.5185912,
+   "approvers": "[\"alice\", \"bob\"]",
+   "created_at": 1795699306.5193088,
+   "reason": "SEC-ops",
+   "ticket": "CHG-360",
+   "prev_hash": "",
+   "entry_hash": "1b14177fabdf2231dce34a81dd8c38200da8d9eceaf81976054ab4bc6b54e72a",
+   "policy_hash": "ea8ef9c76944de33526bdd612fbc2960da46fe4674be32c08146a8b8205b0483",
+   "anchor_sequence": null,
+   "anchor_receipt_hash": ""
+  },
+  {
+   "statement_hash": "e0954e4f7294a258d2f373db8678c64930ced3f30b40694896876d124a49b0e6",
+   "principal": "agent:e360r:new",
+   "revocation_epoch": 1795699306.5241842,
+   "not_after": 1795699366.5243537,
+   "approvers": "[\"alice\", \"bob\"]",
+   "created_at": 1795699306.5245364,
+   "reason": "SEC-ops",
+   "ticket": "CHG-360",
+   "prev_hash": "1b14177fabdf2231dce34a81dd8c38200da8d9eceaf81976054ab4bc6b54e72a",
+   "entry_hash": "abb085a3b93932f08c01335c42ff282ea2f2171672405b64bcc68b015723d801",
+   "policy_hash": "016e565acb0d4c721f861c4eeb397b25c14eb0c3a27eb9ac54869caae88a732f",
+   "anchor_sequence": null,
+   "anchor_receipt_hash": ""
+  }
+ ],
+ "ledger_chain_ok": true,
+ "limits": [
+  "Constructed policy/rotation fixtures; no constructed-world pipeline.",
+  "The rotation chain is a local JSON file; a real deployment needs a protected/anchored store.",
+  "Keys are study-generated Ed25519 keys; real identity/KMS is not solved.",
+  "The root admin is pinned by an environment variable; protecting that pin is operator work.",
+  "No live PBFT anchor in this study (E357-A/E358-C cover anchoring).",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit."
+ ],
+ "external_review": "NOT_OBTAINED",
+ "resources": {
+  "wall_s": 0.03,
+  "model_calls": 0,
+  "api_spend_usd": 0.0,
+  "hosts": 1
+ }
+}

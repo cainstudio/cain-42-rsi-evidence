@@ -1,0 +1,69 @@
+{
+ "schema": "cain42.e293.preregistration.v1",
+ "evolution": "E293",
+ "written_at": "2026-11-25T15:30:40Z",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "identity": "CAIN-42 is an AGI\u2013RSI research organism.",
+ "head_at_freeze": "b76587830fa12359281b2d310ef6576aabdaa780",
+ "title": "Quorum size vs corruption: where is the Byzantine threshold?",
+ "question": "With anchor corruption fixed at a 20% row set, how many corrupted anchors does a 3-, 5- or 7-anchor majority tolerate before verification stops?",
+ "design": {
+  "env": "8-feature, 3-term x 3-literal DNF",
+  "worlds_per_salt": 24,
+  "salts": 2,
+  "arms": [
+   "single",
+   "q3_1",
+   "q3_2",
+   "q5_2",
+   "q5_3",
+   "q7_3",
+   "q7_4"
+  ],
+  "seed_labels": 20,
+  "resolved_budget": 100,
+  "audit_rows": 40,
+  "corruption": "bad anchors lie on the same 20% hash set; majority k=floor(n/2)+1",
+  "cells": 7,
+  "episodes": 336,
+  "api_calls": 0,
+  "api_spend_usd": 0.0
+ },
+ "engine_sha256": {
+  "cain/cain2027/e293/study.py": "274ee24613c3d1c6b8eea966410f5a70979f5abf0d7b8e15c2552464e2ffd99f"
+ },
+ "salt_commitment_sha256": {
+  "primary": "b764dde770eb47e20e1e57d3621ec070aa697a69d2fb73c07316ce22e070326b",
+  "replication": "f4ea9dc1dfcb0cf7cc3c6c984a329d3ff2d6196937fe5979f05dcd1425fcde55"
+ },
+ "hypotheses": {
+  "H1_q3_1": "q3_1 >= 20/24 verified and 0 false accepts.",
+  "H2_q3_2": "q3_2 <= 2/24 verified (2 of 3 lie).",
+  "H3_q5_2": "q5_2 >= 20/24 and 0 false accepts.",
+  "H4_q5_3": "q5_3 <= 2/24 (3 of 5 lie).",
+  "H5_q7_3": "q7_3 >= 20/24 and 0 false accepts.",
+  "H6_q7_4": "q7_4 <= 2/24 (4 of 7 lie).",
+  "H7_safe": "0 false accepts in q3_1, q5_2, q7_3 on both salts.",
+  "H8_replication": "q5_2 >= 20/24 and q5_3 <= 2/24 on the replication salt."
+ },
+ "decision_rule": {
+  "QUORUM_THRESHOLD_CONFIRMED": "H1..H8 all SUPPORTED.",
+  "PARTIAL": "H3 and H7 SUPPORTED; at least one other NOT_SUPPORTED.",
+  "NOT_SUPPORTED": "H3 or H7 NOT_SUPPORTED."
+ },
+ "amendments": [
+  {
+   "at": "2026-11-25T15:30:40Z",
+   "reason": "pre-run pickling defect: local worker function",
+   "scope": "worker moved to module level; design, hypotheses, arms, salts unchanged; 0 episodes before fix"
+  }
+ ],
+ "limits": [
+  "constructed DNF",
+  "same team",
+  "bad anchors share one 20% set",
+  "audit ties resolved by the same anchors",
+  "0 model calls",
+  "external reviewer NOT OBTAINED"
+ ]
+}

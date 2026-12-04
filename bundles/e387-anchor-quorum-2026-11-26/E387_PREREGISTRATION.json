@@ -1,0 +1,92 @@
+{
+ "schema": "cain42.e387.preregistration.v1",
+ "evolution": "E387",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T19:02:39Z",
+ "head_at_freeze": "2d1bf6523b56a952fd5b4982db26a3c00ceb0d8e",
+ "title": "The Anchor's Own Quorum: One Anchor Is One Point of Trust",
+ "question": "E382/E385 showed a fork needs an independent, fresh anchor. Who anchors the anchor? A single anchor is one operator: one colluder signs the forked head. How many independent witnesses and how large a quorum are needed, and what does it cost?",
+ "motivation": "the anchor is a single point of trust; quantify the witness quorum boundary and the read cost.",
+ "design": {
+  "instances": "2 salts x 12 store seeds = 24 sealed; 8 development stores",
+  "records": 32,
+  "policies": [
+   [
+    "SINGLE",
+    1,
+    1
+   ],
+   [
+    "MAJ4",
+    4,
+    3
+   ],
+   [
+    "ALL4",
+    4,
+    4
+   ],
+   [
+    "MAJ7",
+    7,
+    4
+   ],
+   [
+    "BFT7",
+    7,
+    5
+   ],
+   [
+    "ALL7",
+    7,
+    7
+   ],
+   [
+    "MAJ10",
+    10,
+    6
+   ],
+   [
+    "BFT10",
+    10,
+    7
+   ],
+   [
+    "ALL10",
+    10,
+    10
+   ]
+  ],
+  "endpoint": "fooled by c colluders (c >= Q), honest false positive, cost Q",
+  "verdict_rule": "ANCHOR_QUORUM_LAW_SUPPORTED iff H1-H6 and H8 pass; H7 external review is BLOCKED"
+ },
+ "hypotheses": {
+  "H1_single_anchor_is_one_colluder": "a single anchor is fooled by one colluding operator in 12/12 primary instances",
+  "H2_quorum_boundary": "the reader is fooled exactly when the colluders reach Q, for every policy and feasible count, in 662/662 cases",
+  "H3_majority_tolerates_q_minus_one": "each majority quorum tolerates Q-1 colluders (MAJ4 2, MAJ7 3, MAJ10 5) in 12/12",
+  "H4_cost_is_the_quorum": "the read cost is Q signature checks in 12/12 (single 1, all n)",
+  "H5_honest_no_false_positive": "with no colluders no policy rejects the honest head in 12/12",
+  "H6_replication": "H1-H5 and H8 all hold on the 12 replication instances",
+  "H7_external_review": "external review is BLOCKED",
+  "H8_dev_selection": "development-only selection chooses MAJ4; on the sealed set it tolerates 2 colluders at the fewest signature checks in 12/12"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e387/run.py": "3de22ed89d8b0068730cf6bfc13b34de9847d905c6a39b448d42616f07556026"
+ },
+ "dependency_sha256": {},
+ "salt_commitment_sha256": {
+  "primary": "86af65415b6ff828276e07e4aaec0b003771f295bffa0218fd59e891e2aa1bb6",
+  "replication": "53949254769d44b1a6d42385dab6201f8ebd9313de5a26c44d9c7ef0908e9c32"
+ },
+ "limits": [
+  "constructed stores and witnesses on one host; signatures modelled, not fetched over the network",
+  "the witnesses are assumed independent; a quorum of one operator is a single anchor with extra steps",
+  "the reader knows the membership and checks distinct witness keys",
+  "colluders are counted, not modelled as an optimal adversary; honest witnesses never disagree",
+  "every value is exact; the boundary is a counting predicate",
+  "the cost is signature checks per read; network latency and money are unpriced",
+  "one host; 0 model calls; $0 API; 0 weights",
+  "engine source withheld; the standalone verifier rebuilds every chain and recomputes every boundary",
+  "external reviewer NOT OBTAINED; no third-party audit; not general intelligence"
+ ]
+}

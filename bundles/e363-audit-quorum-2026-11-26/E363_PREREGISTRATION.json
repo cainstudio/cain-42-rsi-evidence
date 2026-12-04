@@ -1,0 +1,56 @@
+{
+ "schema": "cain42.e363.preregistration.v1",
+ "evolution": "E363",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T13:52:30Z",
+ "head_at_freeze": "7ab3f9f0dada5da07e0734bb3eef283f79afdcfc",
+ "title": "The Audit's Own Quorum",
+ "question": "Every superorganism claim is accepted only after an independent audit. How much independence does the audit itself need? A colony is only as correct as the audit that accepts it.",
+ "scope": "collective correctness under Byzantine error at matched label cost, conditional on an independent audit quorum; it does not support general research superiority",
+ "design": {
+  "engine": "E281 exact-cover learner (pinned); CAP 16,000",
+  "worlds": 12,
+  "salts": 2,
+  "colonies": {
+   "p5_honest": 0,
+   "p5_m2": 2
+  },
+  "audits": {
+   "truth": "truthful reference",
+   "a1": "3-oracle, one independent liar",
+   "a2_indep": "3-oracle, two colluders on an independent mask",
+   "a2_shared": "3-oracle, two colluders repeating the colony's lie",
+   "single": "one liar"
+  },
+  "audit_rows": 20,
+  "verdict_rule": "AUDIT_QUORUM_SCOPE_SUPPORTED iff H1-H6 hold. H7 external review BLOCKED."
+ },
+ "hypotheses": {
+  "H1_truthful_audit_accepts_the_honest_colony": "truthful audit >=20/24 on the honest colony",
+  "H2_truthful_audit_accepts_the_working_colony": "truthful audit >=16/24 on 3-of-5 two colluders",
+  "H3_one_independent_liar_in_the_audit_is_outvoted": "3-oracle audit with one liar >=16/24",
+  "H4_two_colluders_break_the_audit": "3-oracle audit with two colluders <=12/24 and >=2 false accepts",
+  "H5_single_liar_audit_fails": "one-liar audit <=8/24",
+  "H6_replication": "replication repeats H1-H5 at 12-episode scale",
+  "H7_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e363/run.py": "f216d55752a7166f68e87b8ab13222a8a2cc34e95d809c19b64e6870e0328f95"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e281/covers.py": "d1806b16b7a3227fde9c45d84e848a695d875e15469499c3b94adf28d35e6820",
+  "cain/cain2027/e281/oracles.py": "7530f30c311ef70b1d1d1f75ee9fa3e842667b862e73d568d3616bd08b3ec1fb",
+  "cain/cain2027/e281/world.py": "028247f4df19a05e5e54feb6ebe99e27f8955a0180e6203c9704a0f14aa2b706"
+ },
+ "salt_commitment_sha256": {
+  "primary": "0d8a3de7ee6fc470798256339ff8af49fec653862c220953266464b9b7aa97e3",
+  "replication": "8344031f997ed8912c6c441da5876035565e7b5f085ecef473239761ff7da3fb"
+ },
+ "limits": [
+  "constructed worlds; deterministic lie masks, not models",
+  "the audit is the reference endpoint elsewhere; here its independence is varied",
+  "a shared-lie audit is a designed correlation",
+  "accepted_correct vs false_accept are both reported",
+  "one host; 0 model calls; external reviewer NOT OBTAINED"
+ ]
+}

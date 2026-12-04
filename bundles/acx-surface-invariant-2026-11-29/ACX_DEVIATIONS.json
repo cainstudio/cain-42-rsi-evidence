@@ -1,0 +1,26 @@
+{
+ "schema": "cain42.acx.deviations.v1",
+ "study": "ACX",
+ "deviations": [
+  {
+   "id": "D1",
+   "when": "before_v2_run",
+   "kind": "preregistration_error_corrected",
+   "detail": "v1 specified H2 as REORDER improving combo_a by >=15 points. combo_a also changes vocabulary, so REORDER alone (which does not canonicalise synonyms) could not isolate this component. v1 is preserved under artifacts/acx/v1 and is reported PARTIAL_OR_NEGATIVE. v2 re-specifies H2 on the order family, with fresh salts. No normaliser, arm, threshold, dataset split rule or scoring code changed.",
+   "v1_report": "artifacts/acx/v1/ACX_REPORT.json",
+   "v1_salts": "artifacts/acx/v1/ACX_SALTS.json"
+  },
+  {
+   "id": "D2",
+   "when": "before_v2_run",
+   "kind": "negative_kept",
+   "detail": "H8 (per-query-type second-generation policy) remains NOT_SUPPORTED in v1 and is not part of the promotion gate. It is retained as a negative result: the meta-policy overfits the development query-type distribution and loses 5.2 points on the held-out synonym family."
+  },
+  {
+   "id": "D3",
+   "when": "after_v2_run_before_reseal",
+   "kind": "evidence_export_only",
+   "detail": "ACX_ROWS.json gained a per-row salt field so the standalone verifier can recompute per-salt hypotheses from raw rows. No normaliser, arm, threshold, salt, score or verdict changed. The report's run.py code hash predates this export-only change; the sealed v2 report values are identical."
+  }
+ ]
+}

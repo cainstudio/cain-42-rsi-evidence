@@ -1,0 +1,36 @@
+{
+ "schema": "cain42.e286.analysis_correction.v1",
+ "evolution": "E286",
+ "defect": "The McNemar helper computed the one-sided p-value in the opposite direction (r120-only instead of r20-only).",
+ "before": {
+  "H2": {
+   "verdict": "NOT_SUPPORTED",
+   "r120_false": 0,
+   "r20_false": 12,
+   "mcnemar": {
+    "a_only": 0,
+    "b_only": 12,
+    "p_one_sided": 1.0
+   }
+  },
+  "verdict_before": "NOT_SUPPORTED"
+ },
+ "after": {
+  "H2": {
+   "verdict": "SUPPORTED",
+   "r120_false": 0,
+   "r20_false": 12,
+   "mcnemar": {
+    "r120_only_false": 0,
+    "r20_only_false": 12,
+    "n_discordant": 12,
+    "p_one_sided": 0.000244140625,
+    "direction": "P(X >= r20-only) under the null: r120 has fewer false accepts"
+   }
+  },
+  "verdict": "AUDIT_STRENGTH_SUPPORTED"
+ },
+ "raw_rows_changed": false,
+ "note": "No experimental result changed. r20 accepted 12 wrong rules; r120 accepted 0; there were no discordant pairs in the opposite direction.",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL"
+}

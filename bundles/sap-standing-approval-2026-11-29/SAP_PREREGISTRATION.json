@@ -1,0 +1,59 @@
+{
+ "schema": "cain42.sap.preregistration.v1",
+ "evolution": "SAP",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T22:38:03Z",
+ "head_at_freeze": "8dbc9d58d0425d34b95b4880c6809540d1ec2d83",
+ "title": "The standing approval: authority is a lease, not a permission",
+ "question": "A colony wants to promote RSI improvements without a human approval per promotion. What does a signed standing policy buy against trusting everything, against approving every item, against a captured challenger, and against a policy that is revoked mid-campaign?",
+ "design": {
+  "candidates": 40,
+  "real": 20,
+  "trials": 24,
+  "threshold": 0.06,
+  "revoke_slot": 36,
+  "worlds_per_salt": 12,
+  "salts": 2,
+  "arms": [
+   "TRUST",
+   "PER_ITEM",
+   "STANDING",
+   "STANDING_FRESH",
+   "STANDING_CHALLENGE",
+   "ORACLE"
+  ],
+  "endpoint": "finalized true promotions, finalized nulls, approvals spent",
+  "memory": "one append-only SQLite WAL per salt and arm; a policy, a challenge, a promotion and an audit record per world; Ed25519-signed and SHA-256 hash-chained; grants_authority=false; executable=false",
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_approval_theatre": "TRUST and PER_ITEM finalize at least 75% of the nulls (>=15 of 20 per world) on both salts",
+  "H2_fresh_evidence_halves_the_leak": "mandatory fresh confirmation at least halves the finalized nulls vs the 24-trial policy and keeps >=85% of its true promotions, both salts",
+  "H3_a_captured_challenger_buys_nothing": "when the challenger protects its own nulls and challenges only true promotions, final nulls are unchanged, true promotions fall, and audits are spent, both salts",
+  "H4_standing_approval_is_cheaper": "a standing policy spends at most 10% of the approvals per-item approval spends, both salts",
+  "H5_revocation_stops_promotion": "after the revocation slot the standing arms admit 0 promotions while TRUST still admits some, both salts",
+  "H6_integrity_and_no_authority": "every governed memory verifies, refuses replay and authority, and detects tampering",
+  "H7_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "STANDING_APPROVAL_SUPPORTED iff H1-H6 are SUPPORTED; H7 is BLOCKED",
+ "salts_commitment": {
+  "salt1": "c45a05865640632db73777460a77cf97d5c05e1ad45458a30357812b7dd59604",
+  "salt2": "496ad091084601f028f78d966b2990dc3eb59e431cdfe0d25f3e0bc8424fb556"
+ },
+ "engine_sha256": {
+  "cain/standing_approval/domain.py": "17ef277433ff5e39c156f274ca639eedc2ccd308da9bf9608ae241d87ef865b8",
+  "cain/standing_approval/campaign.py": "e5de8dacf53dc0e19be9713d00f662836a0dd1c6a07750358c46fcec77e3e976",
+  "cain/standing_approval/memory.py": "a9d2428e06b65c64149e8c3eeaca6318f3fbbe54432b997e154fc3592673b28f",
+  "cain/standing_approval/run.py": "29d2ba8ee4344fbaefb2920f5de4fecbfbad7fca6e19ef6f66b602d2a251aec6",
+  "cain/standing_approval/verify_sap_offline.py": "b0d3a5dcd11cce42d671e3a1055e0092b9313369179f629a47f072402afc4744"
+ },
+ "pilot_disclosure": "No pilot was run; the constants were fixed before the freeze. The sealed run uses two fresh committed salts.",
+ "limits": [
+  "Constructed 40-candidate microcosm; 20 genuine improvements, 20 nulls; 24 verified trials per candidate, then 24 fresh trials.",
+  "The 'human' in PER_ITEM approves every request; a human who rejects some is not modelled.",
+  "The challenger is a declared weak adversary that protects its own nulls and challenges only true promotions.",
+  "The fresh confirmation uses the same threshold as the standing policy; other thresholds and sample sizes are not swept.",
+  "Two salts x 12 worlds on one host; the examiner is a program, not an independent human reviewer.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

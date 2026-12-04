@@ -1,0 +1,53 @@
+{
+ "schema": "cain42.e351.preregistration.v1",
+ "evolution": "E351",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "designation": "E351. Post-incident operational assurance: a signed, fail-closed attestation of the live organism after the 2026-11-26 cluster/catch-up and governance-e2e defects. Own package, bundle, page and claim.",
+ "written_at": "2026-11-26T11:22:56Z",
+ "head_at_freeze": "2129feb5a1564b99f5fa604c5aace05c64dd6903",
+ "title": "Live Operational Assurance: the organism attests its own live state",
+ "question": "After the 2026-11-26 incident, can the organism publish a signed, fail-closed attestation that both PBFT clusters are in lockstep, the public governance path passes, continuous verification is green, and the hourly proof is fresh?",
+ "design": {
+  "samples": 3,
+  "interval_s": 10,
+  "clusters": [
+   "cain-mr-01",
+   "cain-mr-03"
+  ],
+  "checks": {
+   "cluster_mr01": "4/4 reachable, same height/state/view, health HEALTHY, no reasons",
+   "cluster_mr03": "4/4 reachable, same height/state/view, health HEALTHY, no reasons",
+   "governance": "public e2e exit 0, verdict PASS, proposer vote 409",
+   "continuous": "latest continuous-verification status ALL PASS, age <= 1 h",
+   "proof": "hourly proof agreement true, quorum >= 3, age <= 1 h"
+  },
+  "verdict_rule": "LIVE_ASSURANCE_ATTESTED iff H1-H6 hold: every check passes in every sample. A missing or unreadable source is a typed failure, never a pass. H7 external review is BLOCKED.",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_cluster_mr01": "cain-mr-01 is 4/4 in lockstep with HEALTHY health in every sample",
+  "H2_cluster_mr03": "cain-mr-03 is 4/4 in lockstep with HEALTHY health in every sample",
+  "H3_governance": "the public governance e2e passes in every sample",
+  "H4_continuous": "continuous verification is ALL PASS and fresh in every sample",
+  "H5_proof": "the hourly proof is fresh, agreeing and quorum-backed in every sample",
+  "H6_all_samples": "every sample is attested",
+  "H7_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e351/run.py": "653d87eb218dc8a0cfa5e8e3c9d23b8026cfcec7d22bb0cbd72eb5c996b2f6ee"
+ },
+ "dependency_sha256": {
+  "deploy/catalog/blizzard_public_e2e.py": "2f6142677fe6a7488cd318bd57a1b9012fcf94132384ca13dfc830370aae3f38",
+  "platform-gateway/frontend/continuous-verification.json": "95c85a7a527e4ed0639c93d1b37d72bada562c96c6d237165b674048f3394cee"
+ },
+ "limits": [
+  "live operational attestation, not a capability or intelligence result",
+  "both clusters are vendor-operated on hosts in one administrative domain; not an independent witness",
+  "the governance e2e uses accounts under /root/cain-audit-1004; it is a live public-path test, not a third-party audit",
+  "the hourly proof is the published operational proof, not a consensus safety proof of every past sequence",
+  "a 3-of-4 proof is accepted as SAFE (normal finality); full participation is reported, not required",
+  "three samples 10 s apart catch a transient, not a multi-hour soak",
+  "0 model calls; $0 API; one host; external reviewer NOT OBTAINED; no third-party audit",
+  "self-generated evidence key (integrity, not identity); not general intelligence"
+ ]
+}

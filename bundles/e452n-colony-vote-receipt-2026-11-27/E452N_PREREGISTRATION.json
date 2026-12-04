@@ -1,0 +1,57 @@
+{
+ "schema": "cain42.e452n.preregistration.v1",
+ "evolution": "E452-N",
+ "title": "The colony's vote receipt: a signed record of the multi-agent decision",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_at": "2026-11-27T22:26:23Z",
+ "design": {
+  "records": 8,
+  "agents": [
+   "alpha",
+   "beta",
+   "gamma"
+  ],
+  "salts": 2,
+  "episodes": 16,
+  "receipt": "canonical {record, votes, outcome, nonce} signed by every agent; outcome = accept iff all accept, reject iff all reject, else hold",
+  "attacks": [
+   "forged_signature",
+   "flipped_vote",
+   "changed_outcome",
+   "replay_other_record",
+   "duplicate_voter"
+  ],
+  "arms": [
+   "unsigned",
+   "signed"
+  ]
+ },
+ "hypotheses": {
+  "H1_unsigned_unverifiable": {
+   "claim": "unsigned receipts are rejected 8/8"
+  },
+  "H2_signed_verifies": {
+   "claim": "signed receipts verify 8/8 on each salt"
+  },
+  "H3_attacks_rejected": {
+   "claim": "all 5 attacks on all 8 records are rejected (40/40 per salt)"
+  },
+  "H4_each_attack_kind": {
+   "claim": "each attack kind is rejected on 8/8 records"
+  },
+  "H5_replication": {
+   "claim": "H1-H4 hold on the replication salt"
+  },
+  "H6_external_review": {
+   "claim": "independent review",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "salt_commitment_sha256": "1ed04f66b4d67404eee25435cbd2f9b6b267e884beb7f1e6fbc401469a5cadfb",
+ "notes": [
+  "0 model calls",
+  "deterministic cryptography",
+  "no new CAIN moat",
+  "engine source withheld"
+ ]
+}

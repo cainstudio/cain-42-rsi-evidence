@@ -1,0 +1,74 @@
+{
+ "schema": "cain42.e343.preregistration.v1",
+ "evolution": "E343",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T02:52:15Z",
+ "head_at_freeze": "60470b3ee6518f89d5438791cd35b491e5127a66",
+ "title": "Class-Complete Certificates for Propositional Rule Identification",
+ "question": "E337 showed for sequential machines that a certificate must cover the declared hypothesis class, not the decoys an experiment happened to sample. Does the same law hold for exact-length DNF rules, where the learner's uniqueness test is already class-based, and what does declaring a larger class cost in certificate rows?",
+ "motivation": "A certificate is the trust footprint of an answer. If it is fitted to the adversary that was tested, it can pass its own audit and still certify a wrong rule against some other member of the declared class. Certification is relative to the class, so the class must be explicit and the price of over-declaring it must be measured.",
+ "design": {
+  "grammar": "exact-length DNF, n_features=8, term_len=2 (two literals on distinct features), at most K terms",
+  "class": {
+   "K2": "every distinct union of 1..2 term masks = 6,232 rules",
+   "K3": "every distinct union of 1..3 term masks = 219,144 rules"
+  },
+  "conditions": {
+   "T2_K2": "2-term truths certified under declared class K=2 (6 worlds x 2 salts)",
+   "T2_K3": "the same 2-term truths certified under declared class K=3 (6 worlds x 2 salts)",
+   "T3_K3": "3-term truths certified under declared class K=3 (6 worlds x 2 salts)"
+  },
+  "worlds": 6,
+  "salts": 2,
+  "instances": 36,
+  "arms": {
+   "DELETION": "E306 greedy deletion from the observed trace (only when the learner accepts under the declared K)",
+   "CLASS_GREEDY": "greedy hitting set over every wrong rule in the declared class; best of 5 tie-break restarts; any row",
+   "CLASS_GREEDY_TRACE": "the same but restricted to observed rows (like-for-like with DELETION)",
+   "SAMPLE_ONE": "greedy hitting set over every one-literal decoy of the truth",
+   "SAMPLE_RAND40": "greedy hitting set over 40 random wrong rules of the declared class",
+   "STATE_ONLY": "one positive witness per term and one negative witness per term",
+   "RAND_MATCHED": "20 random row sets with the class-greedy size; mean leftover",
+   "TRACE": "all observed rows"
+  },
+  "soundness": "a certificate X is sound iff every wrong h in the class differs from the truth on some row of X",
+  "verdict_rule": "CLASS_CERTIFICATE_GENERALIZES_SUPPORTED iff H1, H2a, H3, H4, H5, H6 and H7 hold. H2b (compactness) is measured and reported but does not gate the verdict. H8 external review is BLOCKED.",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_class_greedy_sound": "the class-greedy certificate leaves 0 wrong rules of the declared class in all 36 instances",
+  "H2a_deletion_class_sound": "in every instance where the learner accepted, the E306 deletion certificate leaves 0 wrong rules, and it exists in >=22 of the 24 eligible instances (T2_K2 + T3_K3)",
+  "H2b_class_greedy_no_larger": "the trace-restricted class-greedy certificate is no larger than the deletion certificate in >=75% of the instances that have one",
+  "H3_sample_fitted_unsound": "SAMPLE_ONE excludes 100% of the decoys it was fitted to in all 36 instances, and leaves >=1 class rule uncovered in >=50% of the 12 T3_K3 instances",
+  "H4_state_only_unsound": "STATE_ONLY leaves >=1 wrong class rule in all 36 instances",
+  "H5_random_cost_matched_leftover": "RAND_MATCHED leaves >=1 wrong class rule in every instance and >=0.5% of the class on average",
+  "H6_over_declaration_costs": "certifying each T2 truth under K=3 costs >=1 more row than under K=2, in every paired world and on average",
+  "H7_replication": "H1, H3, H4 and H5 hold on the replication salt",
+  "H8_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e343/run.py": "dfc504b9fa9e36ae58d22ccdd4fd3d9e1f4729a6df760c861d02904129acc286"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e306/certificate.py": "afefa4919c25bb33a0e07cb8c696debe1cdcc183580fe85e2663c837c8ec0700",
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1",
+  "cain/cain2027/e306/learner.py": "ab78bf53e9257ef7d47fb5178d0e95be0e52ba63eecd743a70c1ec84a7f88693",
+  "cain/cain2027/e306/oracles.py": "df90253a63874430769471163d3b570d224d29a23dd4627272325ca6cd0fe456",
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788"
+ },
+ "salt_commitment_sha256": {
+  "primary": "1e4436e5c86e7469b457bd1b2e5d4364f9f28d2dc8d6e205ea7dda56a797c079",
+  "replication": "a046a0c68430be84dc029aeeefc2a6afcfe6ef10a308cb9fd4c95158534de8f5"
+ },
+ "limits": [
+  "constructed exact-length DNF worlds (E306/E272 generator, two-literal terms, one negated literal) and the E306 learner/certificate engine, pinned by SHA-256",
+  "the declared class is enumerated exhaustively (6,232 and 219,144 rules); it is not a sample",
+  "certificates are greedy hitting sets (best of 5 restarts), verified sound over the class, but NOT proven minimum",
+  "T2_K3 may refuse identification because the learner must rule out 3-term extensions; the class certificate itself is still well defined",
+  "the one-edit decoy set is structural (single literal substitution); SAMPLE_ONE is fitted to that set only",
+  "RAND_MATCHED draws 20 random row sets; the leftover is a mean",
+  "rows and labels are a design cost, not money or latency; one host; 0 model calls; $0 API; 0 weights trained",
+  "engine source is withheld from the public bundle; the standalone verifier recomputes every hypothesis from the raw rows",
+  "external reviewer NOT OBTAINED; the same team wrote the worlds, learner, classes and verifier; no third-party audit; not general intelligence"
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "schema": "cain42.e432m.preregistration.v1",
+ "evolution": "E432-M",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T18:12:29Z",
+ "title": "How many labels for a stable audit?",
+ "question": "E428-M's 12-label audit scored 0.875/0.917 on one salt and E431-M's the same rule 0.792/0.708 on another. How many independent labels are needed for a stable decision, with a confidence interval?",
+ "source": {
+  "evolution": "E428-M",
+  "report_sha256": "a8431d74f25c887588f0d3c1a0c4e96802ea4e8554ab909bb090f80b977b352c",
+  "seal": "OMEGA-000000596",
+  "note": "the sealed E428-M rows are reused; the portfolio and agents are not re-run"
+ },
+ "design": {
+  "ks": [
+   4,
+   8,
+   12,
+   24,
+   48,
+   96,
+   192
+  ],
+  "labels": "independent truth, no liar for the k sweep; 20% liar controls at k=12 and k=48",
+  "selection": "agreement on k hash-ordered rows; tie-break fewer member labels, then fixed order",
+  "interval": "Wilson 95% over the 24 sealed worlds per salt",
+  "stable_budget": "the smallest k with point >= 0.85 and Wilson lower >= 0.70 on both salts",
+  "cost": "k/256 rows per decision"
+ },
+ "hypotheses": {
+  "H1": "k=12 is not a stable guarantee: point < 0.85 or CI width > 0.20",
+  "H2": "k=48 point >= 0.85",
+  "H3": "k=48 Wilson lower >= 0.70",
+  "H4": "k=48 - k=12 >= 0.05",
+  "H5": "48/256 <= 20% cost",
+  "H6": "H1-H5 repeat",
+  "H7": "external review BLOCKED"
+ },
+ "salt_commitment_sha256": {
+  "audit": "daaffa9a5d3d7720984c6db108759f42813d80ee04221c15c868c29b619aaa36"
+ },
+ "limits": [
+  "Reuses sealed E428-M rows; the agent campaign is not re-run.",
+  "Constructed six-regime DNF worlds; the audit source is a designed label oracle.",
+  "Wilson intervals are over 24 worlds, not over tasks or seeds.",
+  "The 20% liar is independent; a captured auditor is E429-M.",
+  "No external reviewer, no third-party audit, no AGI or general-RSI claim."
+ ]
+}

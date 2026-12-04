@@ -1,0 +1,9 @@
+- Constructed exact-DNF worlds and the published E281 exact-cover learner; not an external benchmark.
+- The strategy space is small and designed; a mutation is a parameter change, not generated source.
+- Drift is a designed honest -> one-lier panel switch on a fixed development task set.
+- Four real OS processes on one host sharing one SQLite file (WAL); not multi-host or network.
+- Study-derived signing keys; real identity/KMS not solved; 0 model calls; $0 API.
+- The dev set is fixed across generations to make scores comparable; that choice is part of the design.
+- Sealed measurement uses two fresh worlds per agent-generation; not a third-party audit.
+- Same team wrote worlds, learner, memory and verifier; external reviewer NOT OBTAINED.
+- AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL. A bounded capability result, not general RSI.

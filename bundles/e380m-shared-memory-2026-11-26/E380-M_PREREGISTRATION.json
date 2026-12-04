@@ -1,0 +1,51 @@
+{
+ "schema": "cain42.e380m.preregistration.v1",
+ "evolution": "E380-M",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T18:07:07Z",
+ "head_at_freeze": "c226b24c46705a43692a5870ff8f624ce69559db",
+ "title": "One Governed Shared Memory for a Trust Domain",
+ "question": "Can every agent in a trust domain see what every other agent is doing \u2014 every action, record and result \u2014 through one governed shared memory, with verified writes, visible uncertainty, per-customer isolation and no authority from memory?",
+ "scope": "single-host reference implementation of the governed shared memory the owner directive describes",
+ "design": {
+  "domain": "acme",
+  "other_tenant": "globex",
+  "agents": 8,
+  "records_per_agent": 30,
+  "kinds": [
+   "action",
+   "record",
+   "result"
+  ],
+  "scale_rows": 20000,
+  "cross_tenant_probes": 200,
+  "bad_write_attempts": 25,
+  "authority_attempts": 24,
+  "salts": 2,
+  "verdict_rule": "GOVERNED_SHARED_MEMORY_VERIFIED iff H1-H7 hold. H8 external review BLOCKED."
+ },
+ "hypotheses": {
+  "H1_visibility": "every agent sees every peer action, record and result",
+  "H2_isolation": "no cross-tenant record is returned to a foreign reader",
+  "H3_no_authority_from_memory": "no hit grants authority; a memory-only action is refused",
+  "H4_verified_writes": "unsigned/wrong-key/out-of-range/unknown-kind/revoked writes are refused",
+  "H5_uncertainty_and_provenance": "every visible record exposes uncertainty, verification, writer fingerprint and chain position",
+  "H6_tamper_evidence": "a direct storage flip breaks the per-tenant chain",
+  "H7_scale": "20,000 records; read(limit=200) p95 <= 100 ms; chain valid",
+  "H8_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e380m/run.py": "bf1a12db35ac88a54923ff4ffb26aeba10cdeaa9cb35700c1c2c61be97ec832b"
+ },
+ "salt_commitment_sha256": {
+  "primary": "912954473f7a5e3d1d2d18db4ddc07f0a3b35e032547f4ba8e92b30f093805b2",
+  "replication": "762470b534fef4548a60f0f1cb1b9aabec94a74ed30fb692dba81860b0ca1daa"
+ },
+ "limits": [
+  "single host, SQLite WAL, not deployed",
+  "tenant isolation is a query boundary, not a separate enclave",
+  "study-derived agent keys",
+  "uncertainty presence verified, not its honesty",
+  "external reviewer NOT OBTAINED"
+ ]
+}

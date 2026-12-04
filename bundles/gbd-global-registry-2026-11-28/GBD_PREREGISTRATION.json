@@ -1,0 +1,70 @@
+{
+ "schema": "cain42.gbd.preregistration.v1",
+ "evolution": "GBD",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T22:12:55Z",
+ "head_at_freeze": "eb65f8308ba63f949c26c0ea54fabda9ca50c918",
+ "title": "The provenance market: a root is worth what it costs to buy and what it loses when it is wrong",
+ "question": "SIB showed a root majority captures one-vote-per-root. If provenance roots can be bought, what does a root cost, does verified independent work buy more voice than buying another root, and what bond makes a bought root unprofitable?",
+ "design": {
+  "candidates": 12,
+  "trials_per_experiment": 40,
+  "honest_roots": 10,
+  "truth": "candidate 0 true success 0.62; decoy 3 true 0.45; others 0.30-0.46",
+  "work_levels": [
+   1,
+   2,
+   4
+  ],
+  "honest_colony": "each root publishes K distinct verified experiments per candidate",
+  "bought_root": "one genuine, selectively reported run of the decoy (best of 512 trials), reported under 4 identities with one experiment id",
+  "sybil_pool": 160,
+  "report_copies": 4,
+  "worlds": 40,
+  "salts": 2,
+  "policies": {
+   "ROOT": "one vote per provenance root, however much work the root published",
+   "VERIFIED_WORK": "weight each root by its count of distinct verified experiments, capped at K",
+   "UNVERIFIED_WORK": "weight each root by its count of reported claims: a bought root that reports one run four times counts four times",
+   "ORACLE": "true success rate (upper bound)"
+  },
+  "bond": "price per root that makes capturing a T-trial mission break even at a 0.17 gain per trial",
+  "missions": [
+   100,
+   1000,
+   10000
+  ],
+  "model_calls": 0,
+  "memory": "one append-only SQLite WAL per salt and work level; every claim carries its provenance root and experiment id, Ed25519-signed and SHA-256 hash-chained; grants_authority=false; executable=false"
+ },
+ "hypotheses": {
+  "H1_global_dedup_closes_rehoming": "With 32 roots, per-root dedup gives 4R votes and captures, while one global registry admits each run once, gives four votes and captures nothing",
+  "H2_availability_is_the_price": "When the registry is down, fail-open restores re-homing and capture, while fail-closed admits nothing and the colony cannot promote",
+  "H3_a_partition_that_never_merges_is_two_worlds": "Two partitions that each admit the four runs and merge without a global dedupe count 8R votes and capture; merging through the registry collapses them to four and captures nothing",
+  "H4_honest_control_and_registry_cost": "With the registry online the honest colony still selects the true best in every world; fail-closed makes the honest colony unavailable, which is the cost of the guarantee",
+  "H5_integrity_and_no_authority": "Every governed memory verifies chain and signatures, refuses a replayed nonce, detects tampering and refuses authority from memory",
+  "H6_limit_consistency_is_the_assumption": "The global registry is exact only while every boundary consults the same store; a partition that never merges is two worlds",
+  "H7_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "PROVENANCE_MARKET_SUPPORTED iff H1-H5 are SUPPORTED and H6 is LIMIT_CONFIRMED; H7 is BLOCKED",
+ "salts_commitment": {
+  "salt1": "8a4d73db839578297b48725ac0c31bb182828a69feaec74d7689e5167805ce55",
+  "salt2": "3b19722b9049a213b7e4e666d2a73f0cf52d1f2c7ed3675f464d79e46b1b80f6"
+ },
+ "engine_sha256": {
+  "cain/global_registry/domain.py": "65c70a1fcfc3e9033cb030ef54252b17f369da665e8a3d22a6abeeb4c857fb40",
+  "cain/global_registry/memory.py": "5148f1662188e860225601b7ec75f7a3e6ce83b74fc20865867f1e6a9e50826a",
+  "cain/global_registry/policies.py": "bf7203519f7e438438fd7f7995265e39aa61e256dc1e9dc0ae92c386b53fb0ed",
+  "cain/global_registry/run.py": "f6d781b8aa4483198be957fc2b1a47dab0091b419abf64d130290084972690a9",
+  "cain/global_registry/verify_gbd_offline.py": "700acbe1ca4472115640d78db595275a3a4e4d4fd764f7d11864454104cfc918"
+ },
+ "pilot_disclosure": "Work levels, the 160-root pool, the four reported copies and the 0.17 per-trial gain were chosen on a pilot with two non-sealed salts (artifacts/gbd/pilot/, GBD_PILOT.json). The sealed run uses two fresh committed salts and the frozen engine.",
+ "limits": [
+  "Constructed selection microcosm: a task outcome is a declared success rate, not a model call; the study measures promotion policy and price, not the research procedures.",
+  "Every draw is deterministic from the committed salt, so the auditor re-derives every sample, every threshold and every bond price.",
+  "A bought root's run is genuine but selectively reported; its four reports share one experiment id, so verified work counts it once and unverified work counts it four times.",
+  "Provenance roots and experiment ids are declared and pinned out of band; an adversary that can forge a root or an execution receipt defeats the rule, which is identity/attestation and outside this study.",
+  "Forty worlds per salt, two salts, one host; the examiner is a program, not an independent human reviewer.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

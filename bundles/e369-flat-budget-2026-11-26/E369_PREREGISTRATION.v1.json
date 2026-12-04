@@ -1,0 +1,60 @@
+{
+ "schema": "cain42.e369.preregistration.v1",
+ "evolution": "E369",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T14:56:58Z",
+ "head_at_freeze": "74d6ffa832cf2603e71376dadb11365526796834",
+ "title": "The Cost Frontier Under a Timing Adversary: Flat Budgets Dominate",
+ "question": "E364 showed a fixed sweep cycle bounds a timing adversary at K = ceil(|R|/B) and named the open question: is cost the only lever, and can an adaptive budget (more rows after an alarm, fewer while quiet) beat a flat budget at the same long-run cost?",
+ "motivation": "E364's named next-plan item 2 (cost as the only lever) and its adaptive-sweep question.",
+ "design": {
+  "engine": "E306 worlds/grammar pinned; E364/E306 best-of-5 greedy certificate",
+  "instances": "2 committed salts x 2 conditions (T2_K2; T3_K3) x 6 worlds = 24 sealed; 8 development worlds",
+  "budget": 32,
+  "rows": 256,
+  "schedules": [
+   "FLAT",
+   "BURST_SAME_K",
+   "ADAPT_2X",
+   "RANDOM_K",
+   "FULL"
+  ],
+  "adversary": "timing: chooses the injection round and row with the realised schedule in view",
+  "endpoint": "rounds from injection to the next read (worst case over injection rounds and rows)",
+  "selection": "development-only: min mean bound among arms at <= 1.10x the nominal budget; tie -> min cost",
+  "verdict_rule": "FLAT_BUDGET_TIMING_LAW_SUPPORTED iff H1-H6 and H8 pass; H7 external review is BLOCKED"
+ },
+ "hypotheses": {
+  "H1_flat_bound_is_the_period": "FLAT's bound is exactly K0 = ceil(R/B) in 12/12 primary instances",
+  "H2_adaptive_doubles_the_bound": "ADAPT_2X's bound is at least 1.8x K0 in at least 11/12 primary instances",
+  "H3_adaptive_never_beats_flat_at_equal_cost": "ADAPT_2X's bound is at least the flat bound at its own measured average cost in 12/12 primary instances",
+  "H4_random_periods_are_worse": "RANDOM_K's realised bound is at least 1.5x K0 in at least 11/12 primary instances",
+  "H5_distribution_invariance": "BURST_SAME_K (same period K0, 0/2B rounds) has bound exactly K0 in 12/12 primary instances",
+  "H6_replication": "H1-H5 and H8 all hold on the 12 replication instances",
+  "H7_external_review": "external review is BLOCKED",
+  "H8_dev_selection": "development-only selection chooses FLAT; on the sealed set it matches or beats the adaptive/random bounds in 12/12 at <=1.10x their cost in 12/12 primary instances"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e369/run.py": "78dde3c9c2a02b480ccf3596318ac78bc99b37ccc38b004988f16d7caa735a88"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e364/run.py": "72ca234c4d2b3e04c72a281414a468204448fc486e769ebb5047ff10f19716ee",
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788",
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1"
+ },
+ "salt_commitment_sha256": {
+  "primary": "64976dd11c654af943386a1e33b67a4e940b919c635c2dea26bb9faa6a8c5d61",
+  "replication": "9ff6ecca4b37ea36c09a2fb8b6d62e14f42a280742bc357e25ff78838f2eb2e5"
+ },
+ "limits": [
+  "constructed exact-length DNF worlds; the certificate is the best-of-5 greedy hitting set",
+  "drift is a one-row out-of-class change; truth-preserving rewrites are not drift",
+  "the timing adversary chooses the injection round and row with the realised schedule in view",
+  "latency is measured in verification rounds; wall-clock latency, money and query rate are unpriced",
+  "the two-level policy is a fixed 2:1 duty; an alarm-driven policy is equivalent to the adversary, which waits for the slow phase",
+  "the dev-only selection is a bounded choice over four designed schedules, not compounding or general intelligence",
+  "one host; 0 model calls; $0 API; 0 weights trained",
+  "engine source withheld from the public bundle; the standalone verifier recomputes every gap, bound, hypothesis and verdict",
+  "external reviewer NOT OBTAINED; no third-party audit; not general intelligence"
+ ]
+}

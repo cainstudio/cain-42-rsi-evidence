@@ -1,0 +1,433 @@
+{
+ "schema": "cain42.e384f.run.v1",
+ "evolution": "E384-F",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-26T18:42:23Z",
+ "verdict": "DURABLE_FEDERATED_MEMORY_SUPPORTED",
+ "preregistration_sha256": "ec60337aa719b1189c385055f8ae237a31e86d53b6a97dfc395156b7b1255932",
+ "design": {
+  "domains": [
+   "A",
+   "B"
+  ],
+  "records": {
+   "A": 10,
+   "B": 6
+  },
+  "restarts": 3,
+  "grant": {
+   "kinds": [
+    "action",
+    "result"
+   ],
+   "mission": "m1"
+  },
+  "salts": [
+   "primary",
+   "replication"
+  ],
+  "clock": 1800000000
+ },
+ "runs": {
+  "primary": {
+   "checks": {
+    "persisted": true,
+    "chains": true,
+    "grant_persists": true,
+    "revoke_persists": true,
+    "replay_refused": true,
+    "cross_write_refused": true,
+    "forged": true,
+    "expired": true,
+    "wrong_grantee": true,
+    "tamper": true,
+    "restored": true,
+    "no_authority": true
+   },
+   "counts": {
+    "records": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "before": 10,
+    "after_restart": 10,
+    "after_revoke": 0
+   }
+  },
+  "replication": {
+   "checks": {
+    "persisted": true,
+    "chains": true,
+    "grant_persists": true,
+    "revoke_persists": true,
+    "replay_refused": true,
+    "cross_write_refused": true,
+    "forged": true,
+    "expired": true,
+    "wrong_grantee": true,
+    "tamper": true,
+    "restored": true,
+    "no_authority": true
+   },
+   "counts": {
+    "records": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "before": 10,
+    "after_restart": 10,
+    "after_revoke": 0
+   }
+  }
+ },
+ "checks": {
+  "persisted": true,
+  "chains": true,
+  "grant_persists": true,
+  "revoke_persists": true,
+  "replay_refused": true,
+  "cross_write_refused": true,
+  "forged": true,
+  "expired": true,
+  "wrong_grantee": true,
+  "tamper": true,
+  "restored": true,
+  "no_authority": true
+ },
+ "hypotheses": {
+  "H1_records_survive_restart": {
+   "verdict": "SUPPORTED",
+   "detail": "after 3 restarts: 16 records, both chains valid, sequence contiguous"
+  },
+  "H2_grant_survives_restart": {
+   "verdict": "SUPPORTED",
+   "detail": "the scoped A-to-B grant still exposes 10/10 A records after restart"
+  },
+  "H3_revocation_survives_restart": {
+   "verdict": "SUPPORTED",
+   "detail": "after revocation and a restart, B sees 0 A records"
+  },
+  "H4_replay_refused_after_restart": {
+   "verdict": "SUPPORTED",
+   "detail": "a nonce used before the restart is refused after it"
+  },
+  "H5_cross_write_refused": {
+   "verdict": "SUPPORTED",
+   "detail": "cross-domain writes are refused"
+  },
+  "H6_grant_failures_and_tamper": {
+   "verdict": "SUPPORTED",
+   "detail": "forged/expired/wrong-grantee grants expose 0; a direct flip is detected and the restore is clean"
+  },
+  "H7_no_authority": {
+   "verdict": "SUPPORTED",
+   "detail": "every hit is non-authorizing"
+  },
+  "H8_external_review": {
+   "verdict": "BLOCKED",
+   "detail": "external review NOT OBTAINED"
+  }
+ },
+ "finding": {
+  "law": "the federated boundary survives restart: records, grant, revocation and nonce protection are durable",
+  "counts": {
+   "records": [
+    16,
+    16,
+    16,
+    16
+   ],
+   "before": 10,
+   "after_restart": 10,
+   "after_revoke": 0
+  }
+ },
+ "resources": {
+  "model_calls": 0,
+  "api_spend_usd": 0.0,
+  "weights_trained": 0,
+  "host": "one host",
+  "engine_source": "withheld"
+ },
+ "ledger": {
+  "records": [
+   {
+    "domain": "A",
+    "seq": 0,
+    "kind": "action",
+    "mission": "m1",
+    "key": "a1:action:0",
+    "value": "v0",
+    "writer": "A1",
+    "nonce": "A-a1-0",
+    "ts": 1800000000,
+    "sig": "522f157a5139991192e199be91c7044e36ba6d086476ee99856b4dc3541169a72e35989192754641ad93d5f63a0cdcdd88c8f69bbb6bd027a88e0943402d9a0d",
+    "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+    "hash": "352344dd96d26a78825f2d3511c4b11dff05c44aef347526b0fbde585230f2dc"
+   },
+   {
+    "domain": "A",
+    "seq": 1,
+    "kind": "action",
+    "mission": "m1",
+    "key": "a2:action:0",
+    "value": "v0",
+    "writer": "A2",
+    "nonce": "A-a2-0",
+    "ts": 1800000000,
+    "sig": "22a13cc78225e6220dc45ac9b75b05ea7039e499a051d53ce1cd8d29ee00d0b153184e25434cf332fc517ebc117f2c68b365a3b07a2178f791131766432d4003",
+    "prev": "352344dd96d26a78825f2d3511c4b11dff05c44aef347526b0fbde585230f2dc",
+    "hash": "4b370a3493038f6c5bcafe0ad1f67ca696428bee03b1ed4f69c5d6db31873de9"
+   },
+   {
+    "domain": "A",
+    "seq": 2,
+    "kind": "action",
+    "mission": "m1",
+    "key": "a1:action:1",
+    "value": "v1",
+    "writer": "A1",
+    "nonce": "A-a1-1",
+    "ts": 1800000000,
+    "sig": "952f738f70551ee154ee0242ed4c1137afc22d89a421c5e665ad28566476563711dc88db31cd10b6c55c1cb6f7b7846972fb9c054e67580a6fa10c5c8e2ee400",
+    "prev": "4b370a3493038f6c5bcafe0ad1f67ca696428bee03b1ed4f69c5d6db31873de9",
+    "hash": "a259f00aa06750005cb072129efcc5b6b2754e3fc9b6dbf4bd587d07b7a81135"
+   },
+   {
+    "domain": "A",
+    "seq": 3,
+    "kind": "action",
+    "mission": "m1",
+    "key": "a2:action:1",
+    "value": "v1",
+    "writer": "A2",
+    "nonce": "A-a2-1",
+    "ts": 1800000000,
+    "sig": "6e6f1f3a1e2f114766f6c3fa760bc3bd11316a15ddd3aabf559b43346f99ce07e70472849f4f2e2f3fe54eed214d63598b2f92733b32065022e40c28affb4a06",
+    "prev": "a259f00aa06750005cb072129efcc5b6b2754e3fc9b6dbf4bd587d07b7a81135",
+    "hash": "1307e43e3312677458812b9693fdf84287c121202379c8564acd54460c9fd38c"
+   },
+   {
+    "domain": "A",
+    "seq": 4,
+    "kind": "action",
+    "mission": "m1",
+    "key": "a1:action:2",
+    "value": "v2",
+    "writer": "A1",
+    "nonce": "A-a1-2",
+    "ts": 1800000000,
+    "sig": "dd6904edbe65d18a3a233bf733ed28a7cbe83b95c55fe98b90aabb6fd94a057e0816dccdeee547d4cfeea680e0f5a1e63d8dc1bb057662cbd47dc73b01d8c705",
+    "prev": "1307e43e3312677458812b9693fdf84287c121202379c8564acd54460c9fd38c",
+    "hash": "6bad12dbd00652487888cd7727e3e9bd90ad5c1aebda7707938f184827cc4600"
+   },
+   {
+    "domain": "A",
+    "seq": 5,
+    "kind": "action",
+    "mission": "m1",
+    "key": "a2:action:2",
+    "value": "v2",
+    "writer": "A2",
+    "nonce": "A-a2-2",
+    "ts": 1800000000,
+    "sig": "fc087643b684ed8f1b987197fba644bafc3c68b3cc5a001c868860cbeff719303c7fca509bc4532e187b996e3d9d2596f546db2e1cee285bebfe324d4c3b5403",
+    "prev": "6bad12dbd00652487888cd7727e3e9bd90ad5c1aebda7707938f184827cc4600",
+    "hash": "452b8b7fc821dacde97788617c30e03395c3f17cbe4b33ed8b0667518368fb1e"
+   },
+   {
+    "domain": "A",
+    "seq": 6,
+    "kind": "result",
+    "mission": "m1",
+    "key": "a1:result:3",
+    "value": "v3",
+    "writer": "A1",
+    "nonce": "A-a1-3",
+    "ts": 1800000000,
+    "sig": "55e303bc0347813000d20379cd7ba0d16a6ef61316b29f8fbb42250d7535f5a22bbad60f7a21c83447170a209c7b37d8a087de5719e1d9649282d0ab41a85809",
+    "prev": "452b8b7fc821dacde97788617c30e03395c3f17cbe4b33ed8b0667518368fb1e",
+    "hash": "69d63c7029a0d237e2b6d63d02f9eff1c68bdcac789de867989c9670538e08d8"
+   },
+   {
+    "domain": "A",
+    "seq": 7,
+    "kind": "result",
+    "mission": "m1",
+    "key": "a2:result:3",
+    "value": "v3",
+    "writer": "A2",
+    "nonce": "A-a2-3",
+    "ts": 1800000000,
+    "sig": "dbd15fd0607a5bf9b2e2f26a486a270adaf64b5998c8b94624d3ca7823ec767106fa963b40cd52c0ea0b21fea75d022a7e10604304a4b07c0850720e8497d204",
+    "prev": "69d63c7029a0d237e2b6d63d02f9eff1c68bdcac789de867989c9670538e08d8",
+    "hash": "d102ca182ec512bfe64ee33efdeba626fe6f243ee6e9649e7480a599c474405a"
+   },
+   {
+    "domain": "A",
+    "seq": 8,
+    "kind": "result",
+    "mission": "m1",
+    "key": "a1:result:4",
+    "value": "v4",
+    "writer": "A1",
+    "nonce": "A-a1-4",
+    "ts": 1800000000,
+    "sig": "b59baf4567f8c7e28a52f52cdb98d8797f4ada4812d5887addfd2a5c0c0c2c2d19491475375a71596ddfe185b6ab5af0fa04f0b7a9b68da7b00413d409024003",
+    "prev": "d102ca182ec512bfe64ee33efdeba626fe6f243ee6e9649e7480a599c474405a",
+    "hash": "5c12b178b91914fbdc780022de349b2e9d39d9f057b1f79dfe0581afe3feed59"
+   },
+   {
+    "domain": "A",
+    "seq": 9,
+    "kind": "result",
+    "mission": "m1",
+    "key": "a2:result:4",
+    "value": "v4",
+    "writer": "A2",
+    "nonce": "A-a2-4",
+    "ts": 1800000000,
+    "sig": "dda07f9c7210b00ce118402f5c3d4bda170fe0cc98b5bc4f38eb5ff1757d77b7960f3572affe976aef62e4ef72219b68e9e79306a62ce76a28d06790d98cb307",
+    "prev": "5c12b178b91914fbdc780022de349b2e9d39d9f057b1f79dfe0581afe3feed59",
+    "hash": "d92ea6afa7694d5ef699ffe4dbed4777bd53ef31762629aefe956007a5fa01f4"
+   },
+   {
+    "domain": "B",
+    "seq": 0,
+    "kind": "action",
+    "mission": "m1",
+    "key": "b1:action:0",
+    "value": "v0",
+    "writer": "B1",
+    "nonce": "B-b1-0",
+    "ts": 1800000000,
+    "sig": "ce4265f69ac4dfc4a56b0165f87aeca078f2d82eda6d4530271be03b346719863c5e7f76dcce4cba018ea78622c4a1246d36a0efac08a22ddeb27cb633687604",
+    "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+    "hash": "15dd2cbe0ef594b9a92a3da0eb973359f5453c2492845d5f1454cf33a8a223a1"
+   },
+   {
+    "domain": "B",
+    "seq": 1,
+    "kind": "action",
+    "mission": "m1",
+    "key": "b2:action:0",
+    "value": "v0",
+    "writer": "B2",
+    "nonce": "B-b2-0",
+    "ts": 1800000000,
+    "sig": "b5dd50834c54a22229a5cea0f6e9ecbc8ea88efc83882a18ff672b7494797766375c3ca0f94649ecbff9e56fad753d49a94925499c8288e27c4660a0a6d87a01",
+    "prev": "15dd2cbe0ef594b9a92a3da0eb973359f5453c2492845d5f1454cf33a8a223a1",
+    "hash": "de91991d53c20535340c53cb6d5d9fe2c79318badfc680b6ad66a349fd4c216c"
+   },
+   {
+    "domain": "B",
+    "seq": 2,
+    "kind": "action",
+    "mission": "m1",
+    "key": "b1:action:1",
+    "value": "v1",
+    "writer": "B1",
+    "nonce": "B-b1-1",
+    "ts": 1800000000,
+    "sig": "85e56fd6c50d0917558c6305f4c893a6234880511c0e62ded307078924333a8a27de81c532f912790c15f30c70352f6202c5209fbcc23ae1f767f6e8073d850e",
+    "prev": "de91991d53c20535340c53cb6d5d9fe2c79318badfc680b6ad66a349fd4c216c",
+    "hash": "33a95b1553356d1c9601265b6059bd866daaa49c6af03440b638105400e8202e"
+   },
+   {
+    "domain": "B",
+    "seq": 3,
+    "kind": "action",
+    "mission": "m1",
+    "key": "b2:action:1",
+    "value": "v1",
+    "writer": "B2",
+    "nonce": "B-b2-1",
+    "ts": 1800000000,
+    "sig": "327a5d59009f392a161597fbe7db0a565da21a314e5490e8f4be48fae1084e6d4b605608faca2e5abe3abb4b794fa394812cf72684bdcf5d524617e0c615610f",
+    "prev": "33a95b1553356d1c9601265b6059bd866daaa49c6af03440b638105400e8202e",
+    "hash": "fb93b08ee6cce53b6dbe0d3d12df1fe64a28716c65fc480da33d714e81d2f248"
+   },
+   {
+    "domain": "B",
+    "seq": 4,
+    "kind": "result",
+    "mission": "m1",
+    "key": "b1:result:2",
+    "value": "v2",
+    "writer": "B1",
+    "nonce": "B-b1-2",
+    "ts": 1800000000,
+    "sig": "4db0c2389c906ceed0d7a12602dabf10c516e016fa185c117ee50ff047cb2797aaf90f710b983a0dabee3270fe57c82367ed3337ce74ed147603c6c912c0fa0c",
+    "prev": "fb93b08ee6cce53b6dbe0d3d12df1fe64a28716c65fc480da33d714e81d2f248",
+    "hash": "49cb0344baf573f99a1f0f567c9728b003dfa1bf8656683519bfbfd9a5ca1ebf"
+   },
+   {
+    "domain": "B",
+    "seq": 5,
+    "kind": "result",
+    "mission": "m1",
+    "key": "b2:result:2",
+    "value": "v2",
+    "writer": "B2",
+    "nonce": "B-b2-2",
+    "ts": 1800000000,
+    "sig": "800716188699e8b62670d75515d9b06b5495e3df31e91b50df40d9d4893264d5feea963d8217c04e76af6e40936586fb980a7d88d15d9070d25163a40e82cf0a",
+    "prev": "49cb0344baf573f99a1f0f567c9728b003dfa1bf8656683519bfbfd9a5ca1ebf",
+    "hash": "5e1b4cdb2c1d50e64b78ab888fae75f63d8b4c69763c753f2ee2cc9c8dc43ccb"
+   }
+  ],
+  "grants": [
+   {
+    "grantor": "A",
+    "grantee": "C",
+    "kinds": [
+     "action",
+     "result"
+    ],
+    "mission": "m1",
+    "issued": 1800000000,
+    "expires": 1800003600,
+    "nonce": "wrong-1",
+    "sig": "4b6688a356ebce9e138c825f897347f7fd197211fb1bd15443cffd0dade18d7ea719c832fa704eac7ed289476d7e3cc5f8212aab8e67bc9078041b6c043f3303",
+    "revoked": 0
+   }
+  ],
+  "nonces": [
+   "A-a1-0",
+   "A-a1-1",
+   "A-a1-2",
+   "A-a1-3",
+   "A-a1-4",
+   "A-a2-0",
+   "A-a2-1",
+   "A-a2-2",
+   "A-a2-3",
+   "A-a2-4",
+   "B-b1-0",
+   "B-b1-1",
+   "B-b1-2",
+   "B-b2-0",
+   "B-b2-1",
+   "B-b2-2"
+  ],
+  "pubs": {
+   "A": "35c520ab9a0ec061f2feec54c00516d08a1dfa010848576379a1060a90f921b1",
+   "B": "de3dcb17e3ebd5f460959134c265a289faf83dc737fb76ba3c94db31f2eb053d",
+   "A1": "8afaecf64d6404f06c848ad63b476ab6f483dffacf8b9f2025bfa1f7ffe3de5a",
+   "A2": "f1a168a4f6d01aaf04ab6af794b0c66859dab8c68f7d58b6da4203a528e4d6f9",
+   "B1": "4262dfd5645866a84f971420d65ad026f4b033fd7f2c0c64f9c29c99c543472d",
+   "B2": "a389488a4d16a460dd2ac97cd1b2820e0c0e02c860d8e7f746aa1271bb0d1788"
+  }
+ },
+ "limits": [
+  "constructed agents/records on one host; SQLite WAL synchronous=FULL",
+  "a grant is a read scope, not a trust transfer",
+  "tamper is detected on read, not prevented",
+  "two domains in one store, not a distributed multi-host guarantee",
+  "0 model calls; engine source withheld; external reviewer NOT OBTAINED"
+ ]
+}

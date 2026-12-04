@@ -1,0 +1,40 @@
+# E266 — Final report: canonical evidence index v2
+
+**AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL**
+
+Integration evolution, no new claim. Indexes **23** published evolutions (E239–E265): **74/130** hypotheses supported, **22/22** seals ALLOWED, **0** external reviewers.
+
+| Evolution | Owner | Verdict | Seal | Hypotheses |
+|---|---|---|---|---|
+| E239 | OpenCode | NOT_SUPPORTED | OMEGA-000000174 ALLOWED | 3/6 |
+| E240 | Antigravity | UNIFIED_GOVERNED_ORGANISM_PARTIAL | OMEGA-000000180 ALLOWED | 6/9 |
+| E241 | OpenCode | NOT_SUPPORTED | OMEGA-000000179 ALLOWED | 3/5 |
+| E242 | OpenCode | NOT_SUPPORTED | OMEGA-000000182 ALLOWED | 1/5 |
+| E243 | Antigravity | E243_BREAKTHROUGH_PARTIAL | OMEGA-000000184 ALLOWED | 7/9 |
+| E244 | OpenCode | NOT_SUPPORTED | OMEGA-000000185 ALLOWED | 0/5 |
+| E245 | Antigravity | E245_RECURSIVE_AST_BREAKTHROUGH_PARTIAL | OMEGA-000000188 ALLOWED | 6/8 |
+| E246 | OpenCode | NOT_SUPPORTED | OMEGA-000000187 ALLOWED | 1/5 |
+| E247 | OpenCode | NOT_SUPPORTED | OMEGA-000000189 ALLOWED | 3/5 |
+| E248 | Antigravity | E248_ROBUST_RECURSIVE_INTELLIGENCE_PARTIAL | OMEGA-000000200 ALLOWED | 6/8 |
+| E249 | OpenCode | NOT_SUPPORTED | OMEGA-000000192 ALLOWED | 2/5 |
+| E250 | OpenCode | NOT_SUPPORTED | OMEGA-000000198 ALLOWED | 2/5 |
+| E251 | OpenCode | NOT_SUPPORTED | OMEGA-000000201 ALLOWED | 1/5 |
+| E252 | Claude Code | PARTIAL | OMEGA-000000204 ALLOWED | 4/6 |
+| E253 | OpenCode | NOT_SUPPORTED | OMEGA-000000203 ALLOWED | 3/6 |
+| E255 | OpenCode | NOT_SUPPORTED | OMEGA-000000205 ALLOWED | 1/5 |
+| E256 | other | None | None None | 0/0 |
+| E258 | Antigravity | E258_ULTIMATE_RECURSIVE_INTELLIGENCE_BREAKTHROUGH | OMEGA-000000211 ALLOWED | 8/8 |
+| E259 | OpenCode | DNF_STRUCTURE_SUPPORTED | OMEGA-000000210 ALLOWED | 4/5 |
+| E261 | OpenCode | DNF_STRUCTURE_REPLICATED | OMEGA-000000212 ALLOWED | 4/5 |
+| E263 | OpenCode | HELD_OUT_STRUCTURE_SUPPORTED | OMEGA-000000213 ALLOWED | 4/5 |
+| E264 | OpenCode | NOT_SUPPORTED | OMEGA-000000215 ALLOWED | 3/5 |
+| E265 | OpenCode | NOT_SUPPORTED | OMEGA-000000216 ALLOWED | 2/5 |
+
+## Highlight
+- Positive chain: E259/E261/E263 — 24/24 structure on 2×2 and held-out negation.
+- Ceiling: E264/E265 — 3×3 grammar, beam 0.9632, 5/24 exact.
+- Hardening: E251 checkpoint/resume found and fixed two defects.
+- Reviewer: **NOT_OBTAINED / BLOCKED**.
+
+## Resources
+0 model calls, $0 API.

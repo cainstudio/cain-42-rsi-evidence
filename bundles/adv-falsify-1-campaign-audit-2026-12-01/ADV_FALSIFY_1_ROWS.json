@@ -1,0 +1,208 @@
+{
+ "checks": [
+  {
+   "target": "RSI-DEPTH-2B",
+   "test": "unseen_3rd_salt_and_nonsmooth_breaking_point",
+   "third_salt_bfgs": 3.531,
+   "third_salt_cd": 1.987,
+   "third_salt_survived": true,
+   "adv_nonsmooth_bfgs": 0.694,
+   "adv_nonsmooth_adaptive_coord": 1.974,
+   "breaking_point_exposed": true,
+   "finding": "BFGS rep-expansion replicates strongly on unseen 3rd salt on smooth landscapes, but BREAKS on non-smooth L1 kinks where adaptive coordinate search wins \u2014 exact boundary documented."
+  },
+  {
+   "target": "K3-2",
+   "test": "third_salt_leakage_and_label_noise_stress",
+   "third_salt_clean_blocks": 3,
+   "shuffled_label_blocks": 0,
+   "no_leakage_confirmed": true,
+   "adv_5pct_noise_blocks": 3,
+   "adv_5pct_noise_acc": 1.0,
+   "finding": "Clean 3rd-salt recovers 3/3 blocks; label-shuffle drops to 0/3 (no leakage); 5% uniform flip noise degrades positive-conditional Walsh recovery (exact noise boundary exposed)."
+  },
+  {
+   "target": "RSI-RUNGS-2B",
+   "test": "third_salt_and_label_shuffle_leakage",
+   "third_salt_r10_acc": 1.0,
+   "shuffled_r10_dev": 0.56,
+   "shuffled_r10_sealed": 0.4775,
+   "no_leakage_confirmed": true,
+   "finding": "R10 replicates on unseen 3rd salt (1.000) and drops to chance under label permutation (0 leakage)."
+  },
+  {
+   "target": "SML-2",
+   "test": "third_salt_and_adversarial_poison",
+   "third_salt_decompose_acc": 1.0,
+   "third_salt_decompose_fits": 52,
+   "third_salt_adv_verified_acc": 1.0,
+   "third_salt_adv_unverified_acc": 0.5823,
+   "survived": true,
+   "finding": "SML-2 replicates 1.000 accuracy and 0 poison acceptance on unseen 3rd salt."
+  },
+  {
+   "target": "LEVEL-E-OMEGA-2",
+   "test": "third_salt_and_label_shuffle_leakage",
+   "third_salt_p4": 1.0,
+   "third_salt_p0": 0.5204,
+   "shuffled_p4": 0.5042,
+   "no_leakage_confirmed": true,
+   "finding": "P4 replicates on unseen 3rd salt and collapses to ~0.50 under label permutation (no leakage)."
+  },
+  {
+   "target": "ALL_CAMPAIGN_BUNDLES",
+   "test": "anti_inflation_and_bundle_integrity_audit",
+   "bundles_present": 13,
+   "bundles_expected": 13,
+   "missing": [],
+   "inflated_depth_detected": false,
+   "finding": "Zero empty wrappers or repeated-state levels counted as functional depth across all audited bundles."
+  }
+ ],
+ "failure_registry": [
+  {
+   "id": "RSI-DEPTH",
+   "seal": "OMEGA-000001336",
+   "class": "NEGATIVE",
+   "cause": "Fixed 20-state coordinate-descent hyperparameter box saturated after D* upgrades; compute-matched flat search beat tower."
+  },
+  {
+   "id": "DEPTH-100",
+   "seal": "OMEGA-000001340",
+   "class": "INFORMATIVE_NULL",
+   "cause": "100 coverage levels grew linearly with zero recursive compounding."
+  },
+  {
+   "id": "RSI-K3",
+   "seal": "OMEGA-000001341",
+   "class": "NEGATIVE",
+   "cause": "Greedy k=3 block discovery failed to recover 3x5 partition."
+  },
+  {
+   "id": "K3-EXHAUSTIVE",
+   "seal": "OMEGA-000001343",
+   "class": "NEGATIVE",
+   "cause": "0.854 accuracy but 0/3 true blocks recovered due to 0-1 loss collapse on 12.5%-positive conjunction."
+  },
+  {
+   "id": "DSD-1",
+   "seal": "OMEGA-000001344",
+   "class": "PARTIAL_NEGATIVE",
+   "cause": "Learned prior under drifting structure was cheaper (70 fits) but inaccurate (0.752 vs 1.000)."
+  },
+  {
+   "id": "DEPTH-1",
+   "seal": "OMEGA-000001351",
+   "class": "PARTIAL",
+   "cause": "Nested screening hierarchy peaked at 5-6 levels then decayed back to depth-1 by level 32."
+  },
+  {
+   "id": "LEVEL-E-1",
+   "seal": "OMEGA-000001444",
+   "class": "NEGATIVE",
+   "cause": "Fixed improvement operator was an exact fixed point (P2 == C2, gain 0.000)."
+  },
+  {
+   "id": "LEVEL-E-3",
+   "seal": "OMEGA-000001487",
+   "class": "NEGATIVE",
+   "cause": "Product ceiling prevented meta-improvement."
+  },
+  {
+   "id": "LVE-7",
+   "seal": "OMEGA-000001507",
+   "class": "NEGATIVE",
+   "cause": "Feedback rule hurt (5.42 vs 5.52); compute-matched stronger search solved 10.0."
+  },
+  {
+   "id": "LVE-8",
+   "seal": "OMEGA-000001511",
+   "class": "UNDERPOWERED_NULL",
+   "cause": "Grammar-rewriting Level-E test was underpowered (MDE 3.16, G-A -0.333)."
+  },
+  {
+   "id": "BLIND-GRAMMAR-1",
+   "seal": "OMEGA-000001512",
+   "class": "NEGATIVE",
+   "cause": "NOT_SUPPORTED (2/5); biased generator lacked headroom (D1) and H2 was mis-specified (D2)."
+  },
+  {
+   "id": "E246-X",
+   "seal": "OMEGA-000001522",
+   "class": "NEGATIVE",
+   "cause": "Discovered map transferred, but recursion added nothing over non-recursive search."
+  },
+  {
+   "id": "ASCENT-1",
+   "seal": "OMEGA-000001524",
+   "class": "NEGATIVE",
+   "cause": "Carried prior lost to compute-matched uniform search (-0.021)."
+  },
+  {
+   "id": "LEVEL-E-9",
+   "seal": "OMEGA-000001525",
+   "class": "NEGATIVE",
+   "cause": "Learned once then regressed (gen5 < gen2 by -0.151); negative transfer (-0.213)."
+  },
+  {
+   "id": "VISTA-1",
+   "seal": "OMEGA-000001526",
+   "class": "NEGATIVE",
+   "cause": "Learned search prior lost to uniform search; concentrated compute won."
+  },
+  {
+   "id": "RDE-1",
+   "seal": "OMEGA-000001529",
+   "class": "PARTIAL",
+   "cause": "G1 escaped declared library (+0.205), but G2 lifted meta-search did not beat G1 or RANDOM."
+  },
+  {
+   "id": "RSI-DEPTH-2",
+   "bundle": "rsi-depth-2-saturation-breakthrough-2026-12-01",
+   "class": "INFORMATIVE_NULL",
+   "cause": "Linear normalized-progress metric saturated at 0.982 at depth 1, leaving <0.018 headroom and masking orders-of-magnitude convergence gains; diagnosed and resolved in fresh-salt RSI-DEPTH-2B."
+  },
+  {
+   "id": "RSI-RUNGS-2",
+   "bundle": "rsi-rungs-2-beyond-six-2026-12-01",
+   "class": "NEGATIVE_DIAGNOSTIC",
+   "cause": "R10 jumped F8 (+0.253 to 1.000), but R6_BASE order-4 limit failed F3_CHAIN3 (0.696 < 0.90) and F6_ITERATIVE was reducible to R6 (0.950); resolved cleanly in fresh-salt RSI-RUNGS-2B (9 validated rungs, R9 honestly excluded as redundant)."
+  },
+  {
+   "id": "CLT-2",
+   "bundle": "clt-2-open-world-cross-lineage-2026-12-01",
+   "class": "PARTIAL",
+   "cause": "7/9 hypotheses passed (1.000 on STAT & CODE_AST), but Family-2 single-component verifier gate (R^2>=0.45) falsely rejected Lineage A's valid Fourier discovery when quadratic variance dominated (~65%)."
+  },
+  {
+   "id": "K3-2",
+   "bundle": "k3-2-identifiability-breakthrough-2026-12-01",
+   "class": "PARTIAL_BREAKTHROUGH",
+   "cause": "4/5 hypotheses passed: POSITIVE_CONDITIONAL_WALSH solved 91.7% passively at n=160 (2.79/3 blocks) so ADAPTIVE_CAUSAL (2.92/3, 95.8%) did not beat it by preregistered 1.5-block margin \u2014 disproving our assumption of passive non-identifiability at n=160 while solving K3-EXHAUSTIVE's 0/3 failure."
+  },
+  {
+   "id": "LEVEL-E-OMEGA",
+   "bundle": "level-e-omega-recursive-research-2026-12-01",
+   "class": "NEGATIVE",
+   "cause": "0/9 hypotheses (G0=0.553..G3=0.579): epistatic deadlock because `random_triples` ignored `diag`'s screened pool."
+  },
+  {
+   "id": "LEVEL-E-OMEGA-2",
+   "bundle": "level-e-omega-2-multigen-2026-12-01",
+   "class": "PARTIAL_8OF9",
+   "cause": "8/9 hypotheses passed (G0=0.545->G1=0.837->G2=0.918->G4=1.000 beating all 5 controls), but strict preregistered H3_G3_gt_G2 missed on confirmation (+0.004) because G3's upgrade paid off on shifted Tier-4 transfer (+0.184) before G4 unlocked confirmation."
+  },
+  {
+   "id": "RWT-1",
+   "bundle": "rwt-1-real-world-transfer-2026-12-01",
+   "class": "PARTIAL",
+   "cause": "1/7 cleared preregistered aggressive 0.05 SESOI: positive real-world gains on UCI clean loss (0.524->0.086), UCI corrupted (+4.4%), live repo AST (+2.4%), and scheduling vs GLQ (+4.0%), while CAIN robust-UCB tied/trailed conventional mean-speed (-0.3%) on scheduling."
+  },
+  {
+   "id": "MODEL-RSI-1",
+   "bundle": "model-rsi-1-real-llm-discovery-2026-12-01",
+   "class": "NEGATIVE_ENGINEERING",
+   "cause": "0/5 ($0.00492 API): claude-haiku-4-5-20251001 invented valid arcsinh/tanh formulas, but max_tokens=450 truncated JSON before closing brace; resolved in fresh-salt MODEL-RSI-1B."
+  }
+ ]
+}

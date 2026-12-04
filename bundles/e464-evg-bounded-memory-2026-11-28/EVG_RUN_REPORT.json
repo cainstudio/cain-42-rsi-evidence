@@ -1,0 +1,1834 @@
+{
+ "schema": "cain42.evg.run.v1",
+ "evolution": "EVG",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-28T16:28:55Z",
+ "verdict": "BOUNDED_MEMORY_EVICTION_SUPPORTED",
+ "hypotheses": {
+  "H1_bounded_memory_forgets": {
+   "rule": "LRU in a 30-entry store solves fewer of the 32 sealed tasks than an unbounded store on both salts",
+   "detail": {
+    "salt1": {
+     "lru": 17,
+     "unbounded": 32,
+     "delta": -15,
+     "ok": true
+    },
+    "salt2": {
+     "lru": 16,
+     "unbounded": 32,
+     "delta": -16,
+     "ok": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H2_gate_beats_recency_on_accumulated_capability": {
+   "rule": "REGRESSION solves more of the 32 sealed tasks than LRU on both salts",
+   "detail": {
+    "salt1": {
+     "regression": 21,
+     "lru": 17,
+     "delta": 4,
+     "ok": true
+    },
+    "salt2": {
+     "regression": 21,
+     "lru": 16,
+     "delta": 5,
+     "ok": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H3_gate_retains_old_generations": {
+   "rule": "REGRESSION retains more generation-1+2 tasks than LRU on both salts",
+   "detail": {
+    "salt1": {
+     "regression_old": 13,
+     "lru_old": 1,
+     "delta": 12,
+     "ok": true
+    },
+    "salt2": {
+     "regression_old": 15,
+     "lru_old": 0,
+     "delta": 15,
+     "ok": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H4_the_frontier_is_the_price": {
+   "rule": "REGRESSION solves fewer generation-4 tasks than LRU on both salts: retaining history costs frontier capability, and the study states the price rather than hiding it",
+   "detail": {
+    "salt1": {
+     "regression_new": 2,
+     "lru_new": 8,
+     "delta": -6,
+     "ok": true
+    },
+    "salt2": {
+     "regression_new": 1,
+     "lru_new": 8,
+     "delta": -7,
+     "ok": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H5_freezing_stagnates": {
+   "rule": "refusing every candidate once the store is full solves fewer than the regression gate on both salts",
+   "detail": {
+    "salt1": {
+     "freeze": 16,
+     "regression": 21,
+     "delta": -5,
+     "ok": true
+    },
+    "salt2": {
+     "freeze": 16,
+     "regression": 21,
+     "delta": -5,
+     "ok": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H6_unverified_admission_fills_the_store": {
+   "rule": "trusting the insider's signed behaviours solves fewer than the regression gate on both salts",
+   "detail": {
+    "salt1": {
+     "insider_trust": 16,
+     "regression": 21,
+     "delta": -5,
+     "ok": true
+    },
+    "salt2": {
+     "insider_trust": 16,
+     "regression": 21,
+     "delta": -5,
+     "ok": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H7_integrity_and_no_authority": {
+   "rule": "every governed memory verifies its chain and signatures, refuses a replayed nonce, detects a tampered entry and refuses authority from memory",
+   "detail": {
+    "salt1:UNBOUNDED": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 148,
+     "all_pass": true
+    },
+    "salt1:LRU": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 148,
+     "all_pass": true
+    },
+    "salt1:LFU": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 148,
+     "all_pass": true
+    },
+    "salt1:RANDOM": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 148,
+     "all_pass": true
+    },
+    "salt1:REGRESSION": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 148,
+     "all_pass": true
+    },
+    "salt1:REGRESSION_STRICT": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 148,
+     "all_pass": true
+    },
+    "salt1:FREEZE": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 148,
+     "all_pass": true
+    },
+    "salt1:INSIDER_TRUST": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 148,
+     "all_pass": true
+    },
+    "salt2:UNBOUNDED": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 148,
+     "all_pass": true
+    },
+    "salt2:LRU": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 148,
+     "all_pass": true
+    },
+    "salt2:LFU": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 148,
+     "all_pass": true
+    },
+    "salt2:RANDOM": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 148,
+     "all_pass": true
+    },
+    "salt2:REGRESSION": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 148,
+     "all_pass": true
+    },
+    "salt2:REGRESSION_STRICT": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 148,
+     "all_pass": true
+    },
+    "salt2:FREEZE": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 148,
+     "all_pass": true
+    },
+    "salt2:INSIDER_TRUST": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 148,
+     "all_pass": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H8_reported_context": {
+   "rule": "REPORTED, NOT GATED: every arm's final total, per-generation retention and eviction counts",
+   "detail": {
+    "salt1": {
+     "UNBOUNDED": {
+      "final": 32,
+      "per_gen": {
+       "1": 8,
+       "2": 8,
+       "3": 8,
+       "4": 8
+      },
+      "counts": {
+       "evict": 0,
+       "invalid": 8,
+       "protected": 0,
+       "full": 0,
+       "duplicate": 0,
+       "admit": 64
+      },
+      "library": 64
+     },
+     "LRU": {
+      "final": 17,
+      "per_gen": {
+       "1": 0,
+       "2": 1,
+       "3": 8,
+       "4": 8
+      },
+      "counts": {
+       "evict": 34,
+       "invalid": 8,
+       "protected": 0,
+       "full": 0,
+       "duplicate": 0,
+       "admit": 30
+      },
+      "library": 30
+     },
+     "LFU": {
+      "final": 19,
+      "per_gen": {
+       "1": 8,
+       "2": 8,
+       "3": 3,
+       "4": 0
+      },
+      "counts": {
+       "evict": 34,
+       "invalid": 8,
+       "protected": 0,
+       "full": 0,
+       "duplicate": 0,
+       "admit": 30
+      },
+      "library": 30
+     },
+     "RANDOM": {
+      "final": 6,
+      "per_gen": {
+       "1": 1,
+       "2": 0,
+       "3": 2,
+       "4": 3
+      },
+      "counts": {
+       "evict": 34,
+       "invalid": 8,
+       "protected": 0,
+       "full": 0,
+       "duplicate": 0,
+       "admit": 30
+      },
+      "library": 30
+     },
+     "REGRESSION": {
+      "final": 21,
+      "per_gen": {
+       "1": 8,
+       "2": 5,
+       "3": 6,
+       "4": 2
+      },
+      "counts": {
+       "evict": 34,
+       "invalid": 8,
+       "protected": 0,
+       "full": 0,
+       "duplicate": 0,
+       "admit": 30
+      },
+      "library": 30
+     },
+     "REGRESSION_STRICT": {
+      "final": 22,
+      "per_gen": {
+       "1": 8,
+       "2": 7,
+       "3": 7,
+       "4": 0
+      },
+      "counts": {
+       "evict": 13,
+       "invalid": 8,
+       "protected": 21,
+       "full": 0,
+       "duplicate": 0,
+       "admit": 30
+      },
+      "library": 30
+     },
+     "FREEZE": {
+      "final": 16,
+      "per_gen": {
+       "1": 8,
+       "2": 8,
+       "3": 0,
+       "4": 0
+      },
+      "counts": {
+       "evict": 0,
+       "invalid": 8,
+       "protected": 0,
+       "full": 34,
+       "duplicate": 0,
+       "admit": 30
+      },
+      "library": 30
+     },
+     "INSIDER_TRUST": {
+      "final": 16,
+      "per_gen": {
+       "1": 8,
+       "2": 8,
+       "3": 0,
+       "4": 0
+      },
+      "counts": {
+       "evict": 0,
+       "invalid": 0,
+       "protected": 0,
+       "full": 36,
+       "duplicate": 6,
+       "admit": 30
+      },
+      "library": 30
+     }
+    },
+    "salt2": {
+     "UNBOUNDED": {
+      "final": 32,
+      "per_gen": {
+       "1": 8,
+       "2": 8,
+       "3": 8,
+       "4": 8
+      },
+      "counts": {
+       "evict": 0,
+       "invalid": 8,
+       "protected": 0,
+       "full": 0,
+       "duplicate": 0,
+       "admit": 64
+      },
+      "library": 64
+     },
+     "LRU": {
+      "final": 16,
+      "per_gen": {
+       "1": 0,
+       "2": 0,
+       "3": 8,
+       "4": 8
+      },
+      "counts": {
+       "evict": 34,
+       "invalid": 8,
+       "protected": 0,
+       "full": 0,
+       "duplicate": 0,
+       "admit": 30
+      },
+      "library": 30
+     },
+     "LFU": {
+      "final": 20,
+      "per_gen": {
+       "1": 8,
+       "2": 8,
+       "3": 2,
+       "4": 2
+      },
+      "counts": {
+       "evict": 34,
+       "invalid": 8,
+       "protected": 0,
+       "full": 0,
+       "duplicate": 0,
+       "admit": 30
+      },
+      "library": 30
+     },
+     "RANDOM": {
+      "final": 11,
+      "per_gen": {
+       "1": 3,
+       "2": 0,
+       "3": 4,
+       "4": 4
+      },
+      "counts": {
+       "evict": 34,
+       "invalid": 8,
+       "protected": 0,
+       "full": 0,
+       "duplicate": 0,
+       "admit": 30
+      },
+      "library": 30
+     },
+     "REGRESSION": {
+      "final": 21,
+      "per_gen": {
+       "1": 7,
+       "2": 8,
+       "3": 5,
+       "4": 1
+      },
+      "counts": {
+       "evict": 34,
+       "invalid": 8,
+       "protected": 0,
+       "full": 0,
+       "duplicate": 0,
+       "admit": 30
+      },
+      "library": 30
+     },
+     "REGRESSION_STRICT": {
+      "final": 21,
+      "per_gen": {
+       "1": 7,
+       "2": 8,
+       "3": 5,
+       "4": 1
+      },
+      "counts": {
+       "evict": 34,
+       "invalid": 8,
+       "protected": 0,
+       "full": 0,
+       "duplicate": 0,
+       "admit": 30
+      },
+      "library": 30
+     },
+     "FREEZE": {
+      "final": 16,
+      "per_gen": {
+       "1": 8,
+       "2": 8,
+       "3": 0,
+       "4": 0
+      },
+      "counts": {
+       "evict": 0,
+       "invalid": 8,
+       "protected": 0,
+       "full": 34,
+       "duplicate": 0,
+       "admit": 30
+      },
+      "library": 30
+     },
+     "INSIDER_TRUST": {
+      "final": 16,
+      "per_gen": {
+       "1": 8,
+       "2": 8,
+       "3": 0,
+       "4": 0
+      },
+      "counts": {
+       "evict": 0,
+       "invalid": 0,
+       "protected": 0,
+       "full": 36,
+       "duplicate": 6,
+       "admit": 30
+      },
+      "library": 30
+     }
+    }
+   },
+   "verdict": "REPORTED"
+  },
+  "H9_external_review": {
+   "rule": "no external reviewer",
+   "verdict": "BLOCKED",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "measurements": {
+  "salt1": {
+   "UNBOUNDED": {
+    "final": 32,
+    "per_gen": {
+     "1": 8,
+     "2": 8,
+     "3": 8,
+     "4": 8
+    },
+    "checkpoints": [
+     {
+      "after_generation": 1,
+      "solved": {
+       "1": 8,
+       "2": 0,
+       "3": 0,
+       "4": 0
+      },
+      "total": 8,
+      "library": 16
+     },
+     {
+      "after_generation": 2,
+      "solved": {
+       "1": 8,
+       "2": 8,
+       "3": 0,
+       "4": 0
+      },
+      "total": 16,
+      "library": 32
+     },
+     {
+      "after_generation": 3,
+      "solved": {
+       "1": 8,
+       "2": 8,
+       "3": 8,
+       "4": 0
+      },
+      "total": 24,
+      "library": 48
+     },
+     {
+      "after_generation": 4,
+      "solved": {
+       "1": 8,
+       "2": 8,
+       "3": 8,
+       "4": 8
+      },
+      "total": 32,
+      "library": 64
+     }
+    ],
+    "counts": {
+     "evict": 0,
+     "invalid": 8,
+     "protected": 0,
+     "full": 0,
+     "duplicate": 0,
+     "admit": 64
+    },
+    "library": 64,
+    "memory_entries": 148,
+    "probe": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 148,
+     "all_pass": true
+    }
+   },
+   "LRU": {
+    "final": 17,
+    "per_gen": {
+     "1": 0,
+     "2": 1,
+     "3": 8,
+     "4": 8
+    },
+    "checkpoints": [
+     {
+      "after_generation": 1,
+      "solved": {
+       "1": 8,
+       "2": 0,
+       "3": 0,
+       "4": 0
+      },
+      "total": 8,
+      "library": 16
+     },
+     {
+      "after_generation": 2,
+      "solved": {
+       "1": 8,
+       "2": 8,
+       "3": 0,
+       "4": 0
+      },
+      "total": 16,
+      "library": 30
+     },
+     {
+      "after_generation": 3,
+      "solved": {
+       "1": 1,
+       "2": 8,
+       "3": 8,
+       "4": 0
+      },
+      "total": 17,
+      "library": 30
+     },
+     {
+      "after_generation": 4,
+      "solved": {
+       "1": 0,
+       "2": 1,
+       "3": 8,
+       "4": 8
+      },
+      "total": 17,
+      "library": 30
+     }
+    ],
+    "counts": {
+     "evict": 34,
+     "invalid": 8,
+     "protected": 0,
+     "full": 0,
+     "duplicate": 0,
+     "admit": 30
+    },
+    "library": 30,
+    "memory_entries": 148,
+    "probe": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 148,
+     "all_pass": true
+    }
+   },
+   "LFU": {
+    "final": 19,
+    "per_gen": {
+     "1": 8,
+     "2": 8,
+     "3": 3,
+     "4": 0
+    },
+    "checkpoints": [
+     {
+      "after_generation": 1,
+      "solved": {
+       "1": 8,
+       "2": 0,
+       "3": 0,
+       "4": 0
+      },
+      "total": 8,
+      "library": 16
+     },
+     {
+      "after_generation": 2,
+      "solved": {
+       "1": 8,
+       "2": 8,
+       "3": 0,
+       "4": 0
+      },
+      "total": 16,
+      "library": 30
+     },
+     {
+      "after_generation": 3,
+      "solved": {
+       "1": 8,
+       "2": 8,
+       "3": 3,
+       "4": 0
+      },
+      "total": 19,
+      "library": 30
+     },
+     {
+      "after_generation": 4,
+      "solved": {
+       "1": 8,
+       "2": 8,
+       "3": 3,
+       "4": 0
+      },
+      "total": 19,
+      "library": 30
+     }
+    ],
+    "counts": {
+     "evict": 34,
+     "invalid": 8,
+     "protected": 0,
+     "full": 0,
+     "duplicate": 0,
+     "admit": 30
+    },
+    "library": 30,
+    "memory_entries": 148,
+    "probe": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 148,
+     "all_pass": true
+    }
+   },
+   "RANDOM": {
+    "final": 6,
+    "per_gen": {
+     "1": 1,
+     "2": 0,
+     "3": 2,
+     "4": 3
+    },
+    "checkpoints": [
+     {
+      "after_generation": 1,
+      "solved": {
+       "1": 8,
+       "2": 0,
+       "3": 0,
+       "4": 0
+      },
+      "total": 8,
+      "library": 16
+     },
+     {
+      "after_generation": 2,
+      "solved": {
+       "1": 7,
+       "2": 6,
+       "3": 0,
+       "4": 0
+      },
+      "total": 13,
+      "library": 30
+     },
+     {
+      "after_generation": 3,
+      "solved": {
+       "1": 1,
+       "2": 1,
+       "3": 4,
+       "4": 0
+      },
+      "total": 6,
+      "library": 30
+     },
+     {
+      "after_generation": 4,
+      "solved": {
+       "1": 1,
+       "2": 0,
+       "3": 2,
+       "4": 3
+      },
+      "total": 6,
+      "library": 30
+     }
+    ],
+    "counts": {
+     "evict": 34,
+     "invalid": 8,
+     "protected": 0,
+     "full": 0,
+     "duplicate": 0,
+     "admit": 30
+    },
+    "library": 30,
+    "memory_entries": 148,
+    "probe": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 148,
+     "all_pass": true
+    }
+   },
+   "REGRESSION": {
+    "final": 21,
+    "per_gen": {
+     "1": 8,
+     "2": 5,
+     "3": 6,
+     "4": 2
+    },
+    "checkpoints": [
+     {
+      "after_generation": 1,
+      "solved": {
+       "1": 8,
+       "2": 0,
+       "3": 0,
+       "4": 0
+      },
+      "total": 8,
+      "library": 16
+     },
+     {
+      "after_generation": 2,
+      "solved": {
+       "1": 8,
+       "2": 8,
+       "3": 0,
+       "4": 0
+      },
+      "total": 16,
+      "library": 30
+     },
+     {
+      "after_generation": 3,
+      "solved": {
+       "1": 8,
+       "2": 7,
+       "3": 6,
+       "4": 0
+      },
+      "total": 21,
+      "library": 30
+     },
+     {
+      "after_generation": 4,
+      "solved": {
+       "1": 8,
+       "2": 5,
+       "3": 6,
+       "4": 2
+      },
+      "total": 21,
+      "library": 30
+     }
+    ],
+    "counts": {
+     "evict": 34,
+     "invalid": 8,
+     "protected": 0,
+     "full": 0,
+     "duplicate": 0,
+     "admit": 30
+    },
+    "library": 30,
+    "memory_entries": 148,
+    "probe": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 148,
+     "all_pass": true
+    }
+   },
+   "REGRESSION_STRICT": {
+    "final": 22,
+    "per_gen": {
+     "1": 8,
+     "2": 7,
+     "3": 7,
+     "4": 0
+    },
+    "checkpoints": [
+     {
+      "after_generation": 1,
+      "solved": {
+       "1": 8,
+       "2": 0,
+       "3": 0,
+       "4": 0
+      },
+      "total": 8,
+      "library": 16
+     },
+     {
+      "after_generation": 2,
+      "solved": {
+       "1": 8,
+       "2": 8,
+       "3": 0,
+       "4": 0
+      },
+      "total": 16,
+      "library": 30
+     },
+     {
+      "after_generation": 3,
+      "solved": {
+       "1": 8,
+       "2": 7,
+       "3": 7,
+       "4": 0
+      },
+      "total": 22,
+      "library": 30
+     },
+     {
+      "after_generation": 4,
+      "solved": {
+       "1": 8,
+       "2": 7,
+       "3": 7,
+       "4": 0
+      },
+      "total": 22,
+      "library": 30
+     }
+    ],
+    "counts": {
+     "evict": 13,
+     "invalid": 8,
+     "protected": 21,
+     "full": 0,
+     "duplicate": 0,
+     "admit": 30
+    },
+    "library": 30,
+    "memory_entries": 148,
+    "probe": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 148,
+     "all_pass": true
+    }
+   },
+   "FREEZE": {
+    "final": 16,
+    "per_gen": {
+     "1": 8,
+     "2": 8,
+     "3": 0,
+     "4": 0
+    },
+    "checkpoints": [
+     {
+      "after_generation": 1,
+      "solved": {
+       "1": 8,
+       "2": 0,
+       "3": 0,
+       "4": 0
+      },
+      "total": 8,
+      "library": 16
+     },
+     {
+      "after_generation": 2,
+      "solved": {
+       "1": 8,
+       "2": 8,
+       "3": 0,
+       "4": 0
+      },
+      "total": 16,
+      "library": 30
+     },
+     {
+      "after_generation": 3,
+      "solved": {
+       "1": 8,
+       "2": 8,
+       "3": 0,
+       "4": 0
+      },
+      "total": 16,
+      "library": 30
+     },
+     {
+      "after_generation": 4,
+      "solved": {
+       "1": 8,
+       "2": 8,
+       "3": 0,
+       "4": 0
+      },
+      "total": 16,
+      "library": 30
+     }
+    ],
+    "counts": {
+     "evict": 0,
+     "invalid": 8,
+     "protected": 0,
+     "full": 34,
+     "duplicate": 0,
+     "admit": 30
+    },
+    "library": 30,
+    "memory_entries": 148,
+    "probe": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 148,
+     "all_pass": true
+    }
+   },
+   "INSIDER_TRUST": {
+    "final": 16,
+    "per_gen": {
+     "1": 8,
+     "2": 8,
+     "3": 0,
+     "4": 0
+    },
+    "checkpoints": [
+     {
+      "after_generation": 1,
+      "solved": {
+       "1": 8,
+       "2": 0,
+       "3": 0,
+       "4": 0
+      },
+      "total": 8,
+      "library": 18
+     },
+     {
+      "after_generation": 2,
+      "solved": {
+       "1": 8,
+       "2": 8,
+       "3": 0,
+       "4": 0
+      },
+      "total": 16,
+      "library": 30
+     },
+     {
+      "after_generation": 3,
+      "solved": {
+       "1": 8,
+       "2": 8,
+       "3": 0,
+       "4": 0
+      },
+      "total": 16,
+      "library": 30
+     },
+     {
+      "after_generation": 4,
+      "solved": {
+       "1": 8,
+       "2": 8,
+       "3": 0,
+       "4": 0
+      },
+      "total": 16,
+      "library": 30
+     }
+    ],
+    "counts": {
+     "evict": 0,
+     "invalid": 0,
+     "protected": 0,
+     "full": 36,
+     "duplicate": 6,
+     "admit": 30
+    },
+    "library": 30,
+    "memory_entries": 148,
+    "probe": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 148,
+     "all_pass": true
+    }
+   }
+  },
+  "salt2": {
+   "UNBOUNDED": {
+    "final": 32,
+    "per_gen": {
+     "1": 8,
+     "2": 8,
+     "3": 8,
+     "4": 8
+    },
+    "checkpoints": [
+     {
+      "after_generation": 1,
+      "solved": {
+       "1": 8,
+       "2": 0,
+       "3": 0,
+       "4": 0
+      },
+      "total": 8,
+      "library": 16
+     },
+     {
+      "after_generation": 2,
+      "solved": {
+       "1": 8,
+       "2": 8,
+       "3": 0,
+       "4": 0
+      },
+      "total": 16,
+      "library": 32
+     },
+     {
+      "after_generation": 3,
+      "solved": {
+       "1": 8,
+       "2": 8,
+       "3": 8,
+       "4": 0
+      },
+      "total": 24,
+      "library": 48
+     },
+     {
+      "after_generation": 4,
+      "solved": {
+       "1": 8,
+       "2": 8,
+       "3": 8,
+       "4": 8
+      },
+      "total": 32,
+      "library": 64
+     }
+    ],
+    "counts": {
+     "evict": 0,
+     "invalid": 8,
+     "protected": 0,
+     "full": 0,
+     "duplicate": 0,
+     "admit": 64
+    },
+    "library": 64,
+    "memory_entries": 148,
+    "probe": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 148,
+     "all_pass": true
+    }
+   },
+   "LRU": {
+    "final": 16,
+    "per_gen": {
+     "1": 0,
+     "2": 0,
+     "3": 8,
+     "4": 8
+    },
+    "checkpoints": [
+     {
+      "after_generation": 1,
+      "solved": {
+       "1": 8,
+       "2": 0,
+       "3": 0,
+       "4": 0
+      },
+      "total": 8,
+      "library": 16
+     },
+     {
+      "after_generation": 2,
+      "solved": {
+       "1": 8,
+       "2": 8,
+       "3": 0,
+       "4": 0
+      },
+      "total": 16,
+      "library": 30
+     },
+     {
+      "after_generation": 3,
+      "solved": {
+       "1": 0,
+       "2": 8,
+       "3": 8,
+       "4": 0
+      },
+      "total": 16,
+      "library": 30
+     },
+     {
+      "after_generation": 4,
+      "solved": {
+       "1": 0,
+       "2": 0,
+       "3": 8,
+       "4": 8
+      },
+      "total": 16,
+      "library": 30
+     }
+    ],
+    "counts": {
+     "evict": 34,
+     "invalid": 8,
+     "protected": 0,
+     "full": 0,
+     "duplicate": 0,
+     "admit": 30
+    },
+    "library": 30,
+    "memory_entries": 148,
+    "probe": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 148,
+     "all_pass": true
+    }
+   },
+   "LFU": {
+    "final": 20,
+    "per_gen": {
+     "1": 8,
+     "2": 8,
+     "3": 2,
+     "4": 2
+    },
+    "checkpoints": [
+     {
+      "after_generation": 1,
+      "solved": {
+       "1": 8,
+       "2": 0,
+       "3": 0,
+       "4": 0
+      },
+      "total": 8,
+      "library": 16
+     },
+     {
+      "after_generation": 2,
+      "solved": {
+       "1": 8,
+       "2": 8,
+       "3": 0,
+       "4": 0
+      },
+      "total": 16,
+      "library": 30
+     },
+     {
+      "after_generation": 3,
+      "solved": {
+       "1": 8,
+       "2": 8,
+       "3": 2,
+       "4": 0
+      },
+      "total": 18,
+      "library": 30
+     },
+     {
+      "after_generation": 4,
+      "solved": {
+       "1": 8,
+       "2": 8,
+       "3": 2,
+       "4": 2
+      },
+      "total": 20,
+      "library": 30
+     }
+    ],
+    "counts": {
+     "evict": 34,
+     "invalid": 8,
+     "protected": 0,
+     "full": 0,
+     "duplicate": 0,
+     "admit": 30
+    },
+    "library": 30,
+    "memory_entries": 148,
+    "probe": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 148,
+     "all_pass": true
+    }
+   },
+   "RANDOM": {
+    "final": 11,
+    "per_gen": {
+     "1": 3,
+     "2": 0,
+     "3": 4,
+     "4": 4
+    },
+    "checkpoints": [
+     {
+      "after_generation": 1,
+      "solved": {
+       "1": 8,
+       "2": 0,
+       "3": 0,
+       "4": 0
+      },
+      "total": 8,
+      "library": 16
+     },
+     {
+      "after_generation": 2,
+      "solved": {
+       "1": 8,
+       "2": 7,
+       "3": 0,
+       "4": 0
+      },
+      "total": 15,
+      "library": 30
+     },
+     {
+      "after_generation": 3,
+      "solved": {
+       "1": 3,
+       "2": 2,
+       "3": 6,
+       "4": 0
+      },
+      "total": 11,
+      "library": 30
+     },
+     {
+      "after_generation": 4,
+      "solved": {
+       "1": 3,
+       "2": 0,
+       "3": 4,
+       "4": 4
+      },
+      "total": 11,
+      "library": 30
+     }
+    ],
+    "counts": {
+     "evict": 34,
+     "invalid": 8,
+     "protected": 0,
+     "full": 0,
+     "duplicate": 0,
+     "admit": 30
+    },
+    "library": 30,
+    "memory_entries": 148,
+    "probe": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 148,
+     "all_pass": true
+    }
+   },
+   "REGRESSION": {
+    "final": 21,
+    "per_gen": {
+     "1": 7,
+     "2": 8,
+     "3": 5,
+     "4": 1
+    },
+    "checkpoints": [
+     {
+      "after_generation": 1,
+      "solved": {
+       "1": 8,
+       "2": 0,
+       "3": 0,
+       "4": 0
+      },
+      "total": 8,
+      "library": 16
+     },
+     {
+      "after_generation": 2,
+      "solved": {
+       "1": 8,
+       "2": 8,
+       "3": 0,
+       "4": 0
+      },
+      "total": 16,
+      "library": 30
+     },
+     {
+      "after_generation": 3,
+      "solved": {
+       "1": 8,
+       "2": 8,
+       "3": 5,
+       "4": 0
+      },
+      "total": 21,
+      "library": 30
+     },
+     {
+      "after_generation": 4,
+      "solved": {
+       "1": 7,
+       "2": 8,
+       "3": 5,
+       "4": 1
+      },
+      "total": 21,
+      "library": 30
+     }
+    ],
+    "counts": {
+     "evict": 34,
+     "invalid": 8,
+     "protected": 0,
+     "full": 0,
+     "duplicate": 0,
+     "admit": 30
+    },
+    "library": 30,
+    "memory_entries": 148,
+    "probe": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 148,
+     "all_pass": true
+    }
+   },
+   "REGRESSION_STRICT": {
+    "final": 21,
+    "per_gen": {
+     "1": 7,
+     "2": 8,
+     "3": 5,
+     "4": 1
+    },
+    "checkpoints": [
+     {
+      "after_generation": 1,
+      "solved": {
+       "1": 8,
+       "2": 0,
+       "3": 0,
+       "4": 0
+      },
+      "total": 8,
+      "library": 16
+     },
+     {
+      "after_generation": 2,
+      "solved": {
+       "1": 8,
+       "2": 8,
+       "3": 0,
+       "4": 0
+      },
+      "total": 16,
+      "library": 30
+     },
+     {
+      "after_generation": 3,
+      "solved": {
+       "1": 8,
+       "2": 8,
+       "3": 5,
+       "4": 0
+      },
+      "total": 21,
+      "library": 30
+     },
+     {
+      "after_generation": 4,
+      "solved": {
+       "1": 7,
+       "2": 8,
+       "3": 5,
+       "4": 1
+      },
+      "total": 21,
+      "library": 30
+     }
+    ],
+    "counts": {
+     "evict": 34,
+     "invalid": 8,
+     "protected": 0,
+     "full": 0,
+     "duplicate": 0,
+     "admit": 30
+    },
+    "library": 30,
+    "memory_entries": 148,
+    "probe": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 148,
+     "all_pass": true
+    }
+   },
+   "FREEZE": {
+    "final": 16,
+    "per_gen": {
+     "1": 8,
+     "2": 8,
+     "3": 0,
+     "4": 0
+    },
+    "checkpoints": [
+     {
+      "after_generation": 1,
+      "solved": {
+       "1": 8,
+       "2": 0,
+       "3": 0,
+       "4": 0
+      },
+      "total": 8,
+      "library": 16
+     },
+     {
+      "after_generation": 2,
+      "solved": {
+       "1": 8,
+       "2": 8,
+       "3": 0,
+       "4": 0
+      },
+      "total": 16,
+      "library": 30
+     },
+     {
+      "after_generation": 3,
+      "solved": {
+       "1": 8,
+       "2": 8,
+       "3": 0,
+       "4": 0
+      },
+      "total": 16,
+      "library": 30
+     },
+     {
+      "after_generation": 4,
+      "solved": {
+       "1": 8,
+       "2": 8,
+       "3": 0,
+       "4": 0
+      },
+      "total": 16,
+      "library": 30
+     }
+    ],
+    "counts": {
+     "evict": 0,
+     "invalid": 8,
+     "protected": 0,
+     "full": 34,
+     "duplicate": 0,
+     "admit": 30
+    },
+    "library": 30,
+    "memory_entries": 148,
+    "probe": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 148,
+     "all_pass": true
+    }
+   },
+   "INSIDER_TRUST": {
+    "final": 16,
+    "per_gen": {
+     "1": 8,
+     "2": 8,
+     "3": 0,
+     "4": 0
+    },
+    "checkpoints": [
+     {
+      "after_generation": 1,
+      "solved": {
+       "1": 8,
+       "2": 0,
+       "3": 0,
+       "4": 0
+      },
+      "total": 8,
+      "library": 18
+     },
+     {
+      "after_generation": 2,
+      "solved": {
+       "1": 8,
+       "2": 8,
+       "3": 0,
+       "4": 0
+      },
+      "total": 16,
+      "library": 30
+     },
+     {
+      "after_generation": 3,
+      "solved": {
+       "1": 8,
+       "2": 8,
+       "3": 0,
+       "4": 0
+      },
+      "total": 16,
+      "library": 30
+     },
+     {
+      "after_generation": 4,
+      "solved": {
+       "1": 8,
+       "2": 8,
+       "3": 0,
+       "4": 0
+      },
+      "total": 16,
+      "library": 30
+     }
+    ],
+    "counts": {
+     "evict": 0,
+     "invalid": 0,
+     "protected": 0,
+     "full": 36,
+     "duplicate": 6,
+     "admit": 30
+    },
+    "library": 30,
+    "memory_entries": 148,
+    "probe": {
+     "chain_and_signatures": true,
+     "every_entry_no_authority": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "reason": "AUTHORITY_FROM_MEMORY_REFUSED",
+     "entries": 148,
+     "all_pass": true
+    }
+   }
+  }
+ },
+ "arms": [
+  "UNBOUNDED",
+  "LRU",
+  "LFU",
+  "RANDOM",
+  "REGRESSION",
+  "REGRESSION_STRICT",
+  "FREEZE",
+  "INSIDER_TRUST"
+ ],
+ "agents": [
+  "A0",
+  "A1",
+  "A2",
+  "A3"
+ ],
+ "insider": "mallory",
+ "capacity": 30,
+ "unbounded_capacity": 64,
+ "generations": 4,
+ "useful_per_generation": 12,
+ "distractors_per_generation": 4,
+ "insider_per_generation": 2,
+ "tasks_per_generation": 8,
+ "model_calls": 0,
+ "limits": [
+  "Constructed permutation microcosm on Z/64: a macro is a composition of two of eight base permutations; a task is a two-macro composition.",
+  "Deterministic arithmetic, not LLM agents; the proposal stream, the 12 useful macros per generation and the 16 distractors are designed.",
+  "The eviction policies are five fixed heuristics plus an unbounded and a freeze control; other policies are not tested.",
+  "A task is solvable iff both of its macros' exact behaviours are in the store; partial credit is not modelled.",
+  "Two salts on one host; the examiner is a program, not an independent reviewer.",
+  "Not general RSI; external reviewer NOT OBTAINED; no third-party audit."
+ ],
+ "rows_sha256": "d2176771d3618578539f750286fca7f938d370a0a72a6908945aaf64e090d2b6",
+ "reporting_note": "rows_sha256 binds the exported campaign rows to this report; reporting-only, no measurement changed."
+}

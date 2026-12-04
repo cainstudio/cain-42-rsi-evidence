@@ -1,0 +1,95 @@
+{
+ "schema": "cain42.e331l.preregistration.v1",
+ "evolution": "E331-L",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T23:47:40Z",
+ "head_at_freeze": "86f595fd742a7f4524e85a05cc9925cd10283dae",
+ "title": "Leases, not permissions: the availability cost of re-verifying a rule before every use (E331-L)",
+ "namespace_note": "E331 is shared by concurrent studies (E331 schedule transfer, E331-R surface repair, E331-D silent drift). This lease study is E331-L, its own bundle, page and claim; no other E331 result is used or claimed.",
+ "question": "E331-D showed that a rule that is true when accepted can become false while a mission runs, and that monitoring can revoke a wrong claim after the fact. The operational question is whether the rule is still true *at the moment of use*. What does it cost, in fresh verification labels and in lost availability, to treat an accepted rule as a short lease rather than a permanent permission?",
+ "motivation": "Authority is a lease, not a permission. A verifier before every action is the safest governance posture, but it consumes labels and can refuse work. This study measures the cost/safety frontier: wrong uses avoided, availability lost, and labels spent, for per-use leases, larger leases, and batched leases.",
+ "design": {
+  "grammars": {
+   "A": {
+    "features": 8,
+    "terms": 3,
+    "literals": 3
+   },
+   "B": {
+    "features": 9,
+    "terms": 4,
+    "literals": 3
+   }
+  },
+  "oracle": "truthful; answers the rule in force at the current use; no liar",
+  "mission": {
+   "horizon_uses": 60,
+   "drift_use": 30,
+   "static_control": "no drift (drift_use = infinity)"
+  },
+  "drift_kinds": {
+   "literal": "one literal of one term is flipped",
+   "term": "one whole term is replaced by a freshly drawn term"
+  },
+  "drift_admission": "R1 differs from R0 on at least 5% of rows",
+  "lease": "before a use, re-query L sampled rows (without replacement within a lease), compare the current answers with the accepted rule; a mismatch revokes the rule and refuses the scheduled use",
+  "recovery": "E331-D suffix restart from the first row that cannot be a pre-drift label, then a 24-sample audit; a refused use is not wrong, it is lost availability",
+  "policies": {
+   "PERMANENT": "no re-check; 60 uses with the accepted rule",
+   "LEASE_2": "2 sampled rows before every use, recover after a refusal",
+   "LEASE_8": "8 sampled rows before every use, recover after a refusal",
+   "LEASE_20": "20 sampled rows before every use, recover after a refusal",
+   "LEASE_8_BATCH5": "8 sampled rows before every fifth use; up to 4 stale uses inside a batch",
+   "LEASE_8_HALT": "8 rows before every use, but halt for the mission after the first refusal"
+  },
+  "worlds": {
+   "per_grammar_per_salt": 6,
+   "salts": 2,
+   "cells": 3,
+   "runs": 432,
+   "drift_runs": 288,
+   "static_runs": 144
+  },
+  "seed_rule": "seed = int.from_bytes(sha256('E331L|<salt>|<grammar>|<i>')[:8], 'big'); the same row order and lease RNG seed are shared by all six arms of a world/cell",
+  "checkpoint": "SHA-256 hash chain over every run row; mid-chain and head recomputed",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_permanent_unsafe": "PERMANENT makes at least 25 wrong uses in at least 90% of drift runs (hazard measurement; NOT a gate)",
+  "H2_lease8_safe": "LEASE_8 averages at most 2.0 wrong uses and at most 12 refused uses per drift run",
+  "H3_cost_safety_frontier": "mean wrong uses are non-increasing from LEASE_2 to LEASE_8 to LEASE_20, while mean lease labels strictly increase across the same arms",
+  "H4_batch_bounded": "LEASE_8_BATCH5 spends at most 40% of LEASE_8's lease labels and averages at most 8 wrong uses",
+  "H5_static_control": "on static worlds every lease arm has 0 false revocations and every arm performs 60/60 correct uses",
+  "H6_replication": "the replication salt meets the H2 and H4 thresholds",
+  "H7_external_review": "external review is BLOCKED"
+ },
+ "verdict_rule": "RULE_LEASE_GOVERNANCE_SUPPORTED iff H2-H6 are SUPPORTED. H1 is a preregistered hazard measurement and does not gate the verdict. H7 external review is BLOCKED.",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "hypothesis": "H7_external_review"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e331l/core.py": "3f2eb48f18a796a99db6afa2ac9aadc4a76c726ce991398301c1e02c94fc721b",
+  "cain/cain2027/e331l/lease.py": "979f1aa440344eb7cab6b0a11cbe76c2ec3a211c470cf0c8f5d87dde75922ec9",
+  "cain/cain2027/e331l/run.py": "8c9d646b92a32eb6138819f1b95d098f580a12011680a703ddb8a8aaac42e3f8"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788",
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1"
+ },
+ "salt_commitment_sha256": {
+  "primary": "5d630d3d6bc4c18a7322c6b295a3a517efe1ed25be196189db7449489a48b679",
+  "replication": "a3f5a4382940a4640e8ef6a0e68b7e2c9c02baabf92587d0a8d371740f9cc3d5"
+ },
+ "limits": [
+  "constructed exact-DNF worlds; two grammars; truthful oracles only",
+  "one drift at use 30 in a 60-use mission; literal and term changes; other timings, magnitudes and multiple drifts are not tested",
+  "a lease re-queries sampled rows; if the sampled rows all agree with the stale rule the lease passes and the use is wrong (a measured false negative, not a proof)",
+  "the lease verifies the accepted rule, not the correctness of the action itself",
+  "recovery uses the E331-D suffix rule; a failed recovery halts the mission (fail closed)",
+  "the horizon and lease sizes are fixed; the frontier is measured at three lease sizes, not optimised",
+  "truth is used only for scoring; same team wrote worlds, policies and verifier",
+  "one host; 0 model calls; 0 API spend; not general intelligence",
+  "external reviewer NOT OBTAINED; no third-party audit"
+ ]
+}

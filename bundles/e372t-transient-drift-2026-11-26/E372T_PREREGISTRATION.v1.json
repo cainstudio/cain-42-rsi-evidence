@@ -1,0 +1,64 @@
+{
+ "schema": "cain42.e372t.preregistration.v1",
+ "evolution": "E372-T",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T15:53:38Z",
+ "head_at_freeze": "77a8aa0fd771cda2341d01bd394ce401157ceb7f",
+ "title": "The Transient Drift: Sampling the World Is Not Gating the Action",
+ "question": "E358/E364/E369 bound a drift that persists. What if the adversary changes one shared dependency row only for a window of uses and reverts it before the sweep reads it again? Can any sampling schedule catch a transient drift, and what is the cheapest check that does?",
+ "motivation": "the persistence assumption under every detection bound in the line; the boundary-check doctrine (gate the action, not the world).",
+ "design": {
+  "engine": "E306 worlds/grammar pinned; E364/E306 best-of-5 greedy certificate",
+  "instances": "2 committed salts x 2 conditions (T2_K2; T3_K3) x 6 worlds = 24 sealed; 8 development worlds",
+  "mission": "60 uses, all depending on one adversarially chosen shared row d",
+  "windows": {
+   "W1": 1,
+   "W5": 5,
+   "W30": 30,
+   "PERSISTENT": "from start to the end"
+  },
+  "arms": [
+   "SWEEP_TIMED",
+   "SWEEP_BLIND",
+   "SECRET_SWEEP",
+   "LEASE32",
+   "TARGETED",
+   "FULL"
+  ],
+  "endpoint": "wrong uses before the first detection inside the window; caught within the window; rows read per use",
+  "verdict_rule": "BOUNDARY_CHECK_DOMINATES iff H1-H6 and H8 pass; H7 external review is BLOCKED"
+ },
+ "hypotheses": {
+  "H1_timed_sweep_is_blind": "a public sweep misses a 1-use and a 5-use transient completely (0 caught, wrong = w) in 12/12 primary instances each",
+  "H2_persistent_is_the_control": "a persistent drift is still caught within K-1 uses in 12/12 primary instances",
+  "H3_secret_sweep_matches_sampling": "a secret per-cycle sweep's catch rate is within 0.10 of 1-(1-1/K)^w for w=1 and w=5 in at least 11/12 primary instances each",
+  "H4_lease_matches_sampling": "a 32-row per-use lease's catch rate is within 0.10 of 1-(1-32/R)^w for w=1 and w=5 in at least 11/12 primary instances each",
+  "H5_boundary_check_is_exact": "reading the dependency row catches every window with 1 row/use and 0 wrong uses in 96/96 cases; the full check has 0 wrong in 96/96",
+  "H6_replication": "H1-H5 and H8 all hold on the 12 replication instances",
+  "H7_external_review": "external review is BLOCKED",
+  "H8_dev_selection": "development-only selection chooses TARGETED; on the sealed set it has the minimum W1 wrong uses among arms within the 15% cost cap in 12/12"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e372t/run.py": "5e6c0d9d6209fe1d5643e862a272b0a74b1e15fbc957a2097e6f7a10f71d18d5"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e364/run.py": "72ca234c4d2b3e04c72a281414a468204448fc486e769ebb5047ff10f19716ee",
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788",
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1"
+ },
+ "salt_commitment_sha256": {
+  "primary": "59dfac0bef7f4cc93a5932cb35ed8fe4e69697703f48853c492e01b42f39ef0f",
+  "replication": "9ecf40e463fa7c93f007ca67a9bdae6e451a2d50a538d10446117fd3d0709b95"
+ },
+ "limits": [
+  "constructed exact-length DNF worlds; the certificate is the best-of-5 greedy hitting set",
+  "one shared dependency row per mission; per-action distinct dependencies are not modelled",
+  "the wrong-use count is an observability count, not a classifier re-run",
+  "the timed adversary knows a public schedule; the secret arms average over 100 schedules and blind placements",
+  "latency is measured in uses; wall-clock latency, money and query rate are unpriced",
+  "the dev-only selection is a bounded choice over six designed policies, not compounding or general intelligence",
+  "one host; 0 model calls; $0 API; 0 weights trained",
+  "engine source withheld from the public bundle; the standalone verifier recomputes every value, hypothesis and verdict",
+  "external reviewer NOT OBTAINED; no third-party audit; not general intelligence"
+ ]
+}

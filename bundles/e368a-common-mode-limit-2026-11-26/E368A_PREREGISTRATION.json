@@ -1,0 +1,63 @@
+{
+ "schema": "cain42.e368a.preregistration.v1",
+ "evolution": "E368-A",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T14:51:58Z",
+ "head_at_freeze": "74d6ffa832cf2603e71376dadb11365526796834",
+ "title": "The Common-Mode Limit: stacked quorums do not buy independence",
+ "question": "E366 showed correlated honest error breaks one colony; E367 showed the repair anchor must itself have an independent majority. What happens when one shared fault flips the data oracles, the anchor oracles and the audit at once?",
+ "scope": "governed collective correctness under Byzantine error at matched label cost; it does not support general research superiority (E155/E79/E157 negative)",
+ "design": {
+  "engine": "E363-A exact-cover learner (pinned) + a 2-of-3 anchor with one independent liar",
+  "data_panels": {
+   "p3_m2_ad": [
+    3,
+    2
+   ],
+   "p5_m3_ad": [
+    5,
+    3
+   ]
+  },
+  "modes": {
+   "INDEP": 0,
+   "COMMON_2": 2,
+   "COMMON_5": 5,
+   "COMMON_10": 10
+  },
+  "worlds": 12,
+  "salts": 2,
+  "audit_rows": 80,
+  "attribution_samples": 12,
+  "fault": "one hash-selected common mask flips every data and anchor oracle on k% of rows",
+  "verdict_rule": "COMMON_MODE_LIMIT_CONFIRMED iff H1-H6 hold. H7 external review BLOCKED."
+ },
+ "hypotheses": {
+  "H1_independent_baseline_repairs": "INDEP repairs >=18/24 with 0 false accepts in both lost-quorum panels",
+  "H2_small_common_fault_hurts": "COMMON_2 repairs <=12/24 in both lost-quorum panels",
+  "H3_common_fault_defeats": "COMMON_5 repairs <=4/24 in both lost-quorum panels",
+  "H4_larger_fault_stays_defeated": "COMMON_10 repairs <=2/24 in both lost-quorum panels",
+  "H5_attribution_is_not_the_problem": "under COMMON_5 attribution identifies the data colluders in >=18/24 yet repair fails <=4/24",
+  "H6_replication": "the replication salt repeats H1 and H3 at >=9/12 or <=2/12",
+  "H7_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e368a/run.py": "7028098be5eb59dea622769fa3bc91d3ecc63c4f18ac1922762f9750fb65e813",
+  "cain/cain2027/e363a/run.py": "1abf8a4a0910c3fe70ee84a542a78e434f0738ba9d1cd34d38322478b2bbb6cf",
+  "cain/cain2027/e281/covers.py": "d1806b16b7a3227fde9c45d84e848a695d875e15469499c3b94adf28d35e6820",
+  "cain/cain2027/e281/world.py": "028247f4df19a05e5e54feb6ebe99e27f8955a0180e6203c9704a0f14aa2b706"
+ },
+ "salt_commitment_sha256": {
+  "primary": "8ec8fb5c3a422b15b0f3aaa66d0191ad52979e8a07a08b5365a2dde4ad2c3051",
+  "replication": "9aeeac6ca1638b2d72541353664293288d98b923beeb94876cedf8e82caaa98a"
+ },
+ "limits": [
+  "constructed exact-DNF worlds; the data coalition is a deterministic designed policy, not a model",
+  "one hash-selected common mask flips both 0->1 and 1->0; it is not a general correlated-noise model",
+  "the anchor is a 2-of-3 panel with one independent liar; other anchor sizes are E367's result",
+  "the 80-row audit and attribution sample are uniform; no optimal adversary is claimed",
+  "rows are a design cost, not money or latency; one host; 0 model calls",
+  "the superorganism claim is scoped to governed collective correctness under Byzantine error",
+  "engine source is withheld; external reviewer NOT OBTAINED"
+ ]
+}

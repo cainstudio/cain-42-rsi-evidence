@@ -1,0 +1,38 @@
+{
+ "schema": "cain42.e371.preregistration.v1",
+ "evolution": "E371",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T15:16:21Z",
+ "head_at_freeze": "d59285419c4e3b1b23be6b847b6319551b709dac",
+ "title": "The Superorganism Lab: In-Browser Verification of the Sealed Doctrine",
+ "question": "Can a public page verify the sealed E370 doctrine with the visitor's own WebCrypto and illustrate the quorum arithmetic, without loading CAIN code or making a new claim?",
+ "design": {
+  "assets": [
+   "platform-gateway/frontend/superorganism-lab.html",
+   "platform-gateway/frontend/superorganism-lab.js",
+   "clawx-site/e370-snapshot.json",
+   "clawx-site/evidence/e370-superorganism-doctrine-v2-2026-11-26/E370_MANIFEST.json"
+  ],
+  "verifier": "scripts/evolution371/verify_lab.mjs (Node WebCrypto, no CAIN imports)",
+  "verdict_rule": "LAB_VERIFIED iff assets exist, the WebCrypto check passes, the page binds the sealed bundle and its values match the snapshot"
+ },
+ "hypotheses": {
+  "H1_assets_present": "assets exist",
+  "H2_webcrypto_verifies": "signature and hash verify",
+  "H3_page_binds_the_sealed_bundle": "page references the signed manifest and report",
+  "H4_values_match_the_snapshot": "22/24, 2/24, 0/24 shown",
+  "H5_external_review": "BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e371/run.py": "74ad0473a0d2c60bdf779244c516af850e92ad8285f3e2c6424c46a961fbb6a4",
+  "scripts/evolution371/verify_lab.mjs": "e3f8b3c38bc196446ea3a3eb3e5117d6338450edc6d34d034548a57f7ac7c79b"
+ },
+ "salt_commitment_sha256": {},
+ "limits": [
+  "engineering verification",
+  "page is an illustration, not a re-run",
+  "record-level WebCrypto",
+  "no external reviewer",
+  "0 model calls"
+ ]
+}

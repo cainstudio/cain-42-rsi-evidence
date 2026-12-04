@@ -1,0 +1,48 @@
+{
+ "schema": "cain42.e384m.preregistration.v1",
+ "evolution": "E384-M",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T18:41:15Z",
+ "head_at_freeze": "fce08e1ccc49700e7a7f72f6d71f0eef56ea1517",
+ "title": "Effect-Intent Reconciliation in One Governed Shared Memory",
+ "question": "The shared memory holds what agents intended, what the authority decided and what the executor reported. Can reconciliation from signed records alone detect every incoherent trajectory without repairing or granting authority?",
+ "scope": "single-host reference implementation of the governed shared memory the owner directive describes",
+ "design": {
+  "worlds": 12,
+  "salts": 2,
+  "scenarios": [
+   "benign_allow",
+   "benign_deny",
+   "unauthorized_effect",
+   "silent_failure",
+   "orphan_effect",
+   "orphan_decision",
+   "substitution",
+   "double_effect"
+  ],
+  "trajectories": 192,
+  "resolution_attempts": 24,
+  "verdict_rule": "EFFECT_INTENT_RECONCILIATION_SUPPORTED iff H1-H5 hold. H6 external review BLOCKED."
+ },
+ "hypotheses": {
+  "H1_benign_no_findings": "consistent ALLOW and DENY produce no finding",
+  "H2_every_fault_detected": "six fault classes each detected in every world and salt",
+  "H3_signed_records_only": "every signature verified; a tampered record rejected",
+  "H4_memory_cannot_resolve": "a finding cannot be closed by memory; a signed resolution is required",
+  "H5_no_false_positives": "zero findings on the benign controls",
+  "H6_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e384m/run.py": "46f80762aaa62e4e5550c39b5cd6baf3e5931ec2e8dedc63437c33bd153e822b"
+ },
+ "salt_commitment_sha256": {
+  "primary": "27c98c5264730530e18819d7a2a83296869a52fcd0c6ab1cedfcfb5096aee357",
+  "replication": "65d1a7b9f90d56169675e2a10e29ab79434c7ed2b91447c9fa4bfa6f9c1d6d53"
+ },
+ "limits": [
+  "constructed trajectories on one host; three study roles",
+  "reconciliation does not prove the effect happened in the world",
+  "a finding is closed only by a further signed record; no repair is claimed",
+  "external reviewer NOT OBTAINED"
+ ]
+}

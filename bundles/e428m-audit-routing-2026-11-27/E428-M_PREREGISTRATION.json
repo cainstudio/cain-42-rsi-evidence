@@ -1,0 +1,52 @@
+{
+ "schema": "cain42.e428m.preregistration.v1",
+ "evolution": "E428-M",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T17:01:39Z",
+ "title": "A small outside audit turns a portfolio into a decision",
+ "question": "E424-M's portfolio covered 0.917 of six-regime held-out worlds, but its observable router stayed at 0.458 because one odd oracle is ambiguous. Does a small independent label audit recover the portfolio's coverage without truth?",
+ "source": {
+  "evolution": "E424-M",
+  "report": "artifacts/e424m/E424-M_RUN_REPORT.json",
+  "report_sha256": "8f5a9587558f2eff45c2a9848e50089b5162257767ea008dbfbd977796b88502",
+  "seal": "OMEGA-000000594",
+  "note": "the sealed E424-M portfolio rows are reused; the agents are not re-run"
+ },
+ "audit_rule": {
+  "rows": [
+   4,
+   12
+  ],
+  "selection": "uniform without replacement, hash-sorted by (salt, world, row)",
+  "labels": "independent truth with a pre-committed 20% flip rate for the _byz policies",
+  "score": "agreement on the audit rows; tie-break fewer member labels, then fixed portfolio order",
+  "policy": "pick the best-scoring member; its stored sealed correctness is the endpoint"
+ },
+ "arms": [
+  "no_audit (the E424-M router)",
+  "audit_4",
+  "audit_12",
+  "audit_4_byz (20% lying auditor)",
+  "audit_12_byz",
+  "oracle (any member correct)"
+ ],
+ "hypotheses": {
+  "H1": "audit_12 >= 0.80",
+  "H2": "audit_12 - no_audit >= 0.20",
+  "H3": "audit_4 - no_audit >= 0.10",
+  "H4": "audit_12_byz - no_audit >= 0.10",
+  "H5": "12 labels <= 5% of a 256-row scan",
+  "H6": "H1-H5 repeat",
+  "H7": "external review BLOCKED"
+ },
+ "salt_commitment_sha256": {
+  "audit": "3e16d9165ae04492753054c3732dc5fa3018d7c16af57c6b845f12dbfeaa9f67"
+ },
+ "limits": [
+  "Reuses sealed E424-M rows; the agent campaign is not re-run.",
+  "Constructed six-regime DNF worlds; the audit source is a designed label oracle, not a deployable service.",
+  "The 20% flip is independent and memoryless; a coherent or correlated auditor is not tested.",
+  "A 12-label audit is a design cost, not money or latency.",
+  "No external reviewer, no third-party audit, no AGI or general-RSI claim."
+ ]
+}

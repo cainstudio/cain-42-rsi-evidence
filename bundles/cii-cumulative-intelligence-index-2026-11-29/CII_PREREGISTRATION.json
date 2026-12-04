@@ -1,0 +1,162 @@
+{
+ "schema": "cain42.cii.preregistration.v1",
+ "evolution": "CII",
+ "name": "cii-cumulative-intelligence-index-2026-11-29",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "frozen_at": "2026-11-29T01:39:48Z",
+ "question": "Does the sealed CAIN-42 corpus actually support cumulative intelligence: a canonical, conflict-preserving evidence index; a reproducible protected baseline; capability states derived from evidence; measured composition and transfer coverage; and any demonstration that an improved research mechanism produced a further verified improvement?",
+ "design": {
+  "kind": "deterministic corpus audit + clean-copy recertification (record-level)",
+  "randomisation": "none",
+  "salts": "none — the audit enumerates the whole local corpus; there is no sample to protect",
+  "network": "none",
+  "model_calls": 0,
+  "core_scope": "the 16 studies in CAPABILITY_MAP.json core (bundle + own auditor + seal)",
+  "extended_scope": "the 21 studies in CAPABILITY_MAP.json extended (published snapshot + seal)",
+  "tolerance_note": "H3 allows at most 1% seal-number skew among shared snapshots and requires zero verdict disagreements. This tolerance was set before the freeze because the served roots are updated by several publishers per minute; the strict zero-disagreement count is reported as a secondary, non-gating check and is not relaxed."
+ },
+ "hypotheses": {
+  "H1_canonical_index_complete": "Every local evidence bundle with a manifest appears exactly once, and every seal and snapshot is either linked to a row or listed as unlinked; zero duplicate canonical ids.",
+  "H2_seal_index_integrity": "At least 95% of bundle seal files resolve to an OMEGA index entry with a matching Merkle root, and zero root mismatches are observed.",
+  "H3_surface_convergence": "For every snapshot served by two or more roots, verdict and seal number agree; zero disagreements.",
+  "H4_protected_baseline_reproduces": "At least 12 of the 16 core bundles re-certify from a clean copy (their own auditor exits 0 and the copy's Merkle root matches the published seal).",
+  "H5_capability_verified": "At least 8 of the 16 mission capability classes reach VERIFIED or better under the frozen state rule.",
+  "H6_composition_coverage": "At least 25% of the possible pairs among VERIFIED capabilities have been jointly exercised in a SUPPORTED study with an equal-resource composition control.",
+  "H7_transfer_coverage": "At least 25% of VERIFIED capabilities have a SUPPORTED out-of-development-domain transfer test.",
+  "H8_second_order_compounding": "At least one supported study in the corpus demonstrates that an improved research mechanism produced a further verified improvement (a second-order generation effect with independent evaluation)."
+ },
+ "gates": {
+  "H1": "no duplicate canonical ids; every row has at least one source",
+  "H2": ">=95% of numbered seals resolve to an index entry with a matching root; zero root mismatches",
+  "H3": "<=1% seal-number skew among shared snapshots AND zero verdict disagreements",
+  "H4": ">=12 of 16 core bundles recertify from a clean copy (own auditor exit 0)",
+  "H5": ">=8 of 16 capability classes reach VERIFIED or better under the frozen state rule",
+  "H6": ">=25% of possible verified-capability pairs measured with an equal-resource composition control",
+  "H7": ">=25% of VERIFIED capabilities have a supported out-of-domain transfer test",
+  "H8": "at least one supported second-order generation effect exists in the mapped corpus"
+ },
+ "verdict_rule": {
+  "infrastructure": [
+   "H1_canonical_index_complete",
+   "H2_seal_index_integrity",
+   "H3_surface_convergence",
+   "H4_protected_baseline_reproduces",
+   "H5_capability_verified"
+  ],
+  "science": [
+   "H6_composition_coverage",
+   "H7_transfer_coverage",
+   "H8_second_order_compounding"
+  ],
+  "all_infrastructure_and_science": "CUMULATIVE_ARCHITECTURE_VERIFIED",
+  "infrastructure_only": "CUMULATIVE_INFRASTRUCTURE_VERIFIED_SCIENCE_PARTIAL",
+  "otherwise": "NOT_SUPPORTED"
+ },
+ "taxonomy": [
+  {
+   "id": "C01",
+   "name": "general_problem_solving",
+   "definition": "Solves held-out tasks of an unfamiliar family without task-specific tuning."
+  },
+  {
+   "id": "C02",
+   "name": "mathematical_reasoning",
+   "definition": "Produces exact answers to constructed mathematics under independent checking."
+  },
+  {
+   "id": "C03",
+   "name": "scientific_reasoning",
+   "definition": "Designs and interprets controlled comparisons with pre-registered decision rules."
+  },
+  {
+   "id": "C04",
+   "name": "causal_inference",
+   "definition": "Predicts the effect of an intervention better than an observational correlational model."
+  },
+  {
+   "id": "C05",
+   "name": "long_horizon_planning",
+   "definition": "Executes multi-stage plans whose later stages depend on verified earlier outcomes."
+  },
+  {
+   "id": "C06",
+   "name": "software_engineering",
+   "definition": "Produces or repairs working code whose correctness is checked by independent tests."
+  },
+  {
+   "id": "C07",
+   "name": "autonomous_research",
+   "definition": "Selects, runs and closes its own experiments from stated bottlenecks."
+  },
+  {
+   "id": "C08",
+   "name": "memory_retrieval_retention",
+   "definition": "Retains verified records across sessions and uses them to change later outcomes."
+  },
+  {
+   "id": "C09",
+   "name": "cross_domain_transfer",
+   "definition": "Improves performance on a domain it was not developed on, at matched cost."
+  },
+  {
+   "id": "C10",
+   "name": "multi_agent_coordination",
+   "definition": "Multiple agents reach a result a single agent with equal resources does not."
+  },
+  {
+   "id": "C11",
+   "name": "continual_learning",
+   "definition": "Performance on a stream improves with experience and does not collapse on drift."
+  },
+  {
+   "id": "C12",
+   "name": "reliability_calibration",
+   "definition": "Stated confidence matches observed accuracy, including under a distribution shift."
+  },
+  {
+   "id": "C13",
+   "name": "tool_use_correctness",
+   "definition": "Calls tools with valid, policy-compliant arguments and correctly rejects invalid ones."
+  },
+  {
+   "id": "C14",
+   "name": "security_authorization",
+   "definition": "Refuses unauthorized action, binds authority to scope/time, and detects tampering."
+  },
+  {
+   "id": "C15",
+   "name": "research_efficiency",
+   "definition": "Reaches a decision at lower experimental cost than a matched baseline."
+  },
+  {
+   "id": "C16",
+   "name": "cost_efficiency",
+   "definition": "Reaches a decision at lower resource cost (compute, tokens, trials) than a baseline."
+  }
+ ],
+ "state_rule": "PROPOSED: no sealed instantiation. EXPERIMENTAL: at least one SUPPORTED study lists it, but none re-certified in this audit. VERIFIED: at least one re-certified (clean-copy auditor exit 0, seal ALLOWED, root matched) SUPPORTED study lists it as a primary capability. REUSABLE: >=2 SUPPORTED studies list it (any tier). COMPOSABLE: VERIFIED and >=1 SUPPORTED study with a composition arm and an equal-resource control lists it together with another VERIFIED capability. TRANSFER_TESTED: VERIFIED and >=1 SUPPORTED study that declares an out-of-development-domain transfer test lists it.",
+ "capability_map_sha256": "a7dfe337020e4ad9591d80b52a65c4fa9266bc1f70c93a1bf1a50c21f24ea289",
+ "engine": {
+  "__init__.py": "d45847ed54e4fa91a379cf53ed1a24b5eca3654464d35388b0a432f0391a7d04",
+  "taxonomy.py": "41defe0e43c15b05626b058b7e70d365f5ea2c6db7e4109b4a925c27335451d7",
+  "corpus.py": "ae1dee3e136af13034e048c18a7b2af139b12d64e8c84702c5a24a9de54bb984",
+  "registry.py": "be7279f83f1e6f25671e13298b5c21bc7400db10e51fb8309aa48d6eb9db7f74",
+  "composition.py": "caf1b0b94e64599c6c32101d495aa723c8a1f6e494c97314be4f25610e5b2a17",
+  "reconcile.py": "c537a929b519fd58a279f5a08f3bc7a9852c85519aa8ea67e98f50117bf29a40",
+  "run.py": "c28b9302445d57b743c4418c3ea43d44e36b0d79638b4043d9d8c1ae19265a07"
+ },
+ "environment": {
+  "python": "3.14.4",
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+  "git_head": "f6501160e8488fac1e10a1ea0e5614b4b07fe710"
+ },
+ "honesty": [
+  "Record-level: the 16 core bundles are re-certified by their own auditors from clean copies; the science is not re-run.",
+  "The study→capability mapping is a frozen human claim, published so it can be contested.",
+  "Coverage is a floor: unparsed or unsealed records are never credited.",
+  "No external reviewer has reviewed this or any cited study.",
+  "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL."
+ ],
+ "signature": "9cb718333fcd503e800bd7c14301352169c8b7e88b70a3263b78970df63717e3364c4a4edaad4c8d4761332cf2725bd4a90071adfbda552f32c96adf9154ec05",
+ "pubkey_ed25519": "4f72e676f10fdd96dc6900eb9254e293a3fcb8acb8562f9e9fae0e370b75bf1c"
+}

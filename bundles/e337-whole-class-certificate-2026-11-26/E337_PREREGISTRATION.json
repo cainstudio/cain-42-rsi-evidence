@@ -1,0 +1,57 @@
+{
+ "schema": "cain42.e337.preregistration.v1",
+ "evolution": "E337",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_requested_at": "2026-11-26T00:58:58Z",
+ "title": "Whole-class certificates for sequential identification",
+ "question": "E333's transition-closed certificate is canonical (~22 rows) but was never measured against the whole hypothesis class. How large is a certificate that rules out every wrong <=4-state language, and does a certificate fitted to the adversary sample a learner actually saw remain sound?",
+ "theory": "X is sound for R over C iff every h in C with h != R differs from R on some x in X. The class certificate is a hitting set of {D(h)}. State separation is sufficient, not necessary.",
+ "design": {
+  "worlds": "2 salts x 6 minimal 4-state DFAs = 12 worlds",
+  "runs": "honest + coherent one-edit decoy A + coherent one-edit decoy B",
+  "rows": "all strings of length <= 8 (511 rows); the run asserts the class is fully separated",
+  "class": "all minimal accessible complete DFAs over {0,1} with <=4 states (exhaustive; 57,068 languages)",
+  "arms": [
+   "TABLE",
+   "STATE_ONLY",
+   "CLOSED",
+   "TRACE",
+   "RAND",
+   "GREEDY",
+   "EXACT",
+   "SAMPLE_ONE",
+   "SAMPLE_RAND"
+  ],
+  "class_certificate": "greedy hitting set over every wrong language in the class",
+  "exact_attempt": "ILP on inclusion-minimal difference sets with an 8 s dominance cap and a 15 s ILP; greedy fallback; descriptive only",
+  "sample_arms": "greedy hitting sets over the one-edit decoys and over 40 random minimal DFAs per size 3..6",
+  "decoy_audit": "each arm rebuilt from the accepted decoy and audited by the truth",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_class_certificate_sound": "GREEDY misses 0 wrong class languages in all 12 worlds, accepts 0 wrong coherent decoys, and rejects both decoys in all 12",
+  "H2_class_certificate_compact": "mean GREEDY <= 0.5 x mean CLOSED and strictly smaller in >= 10/12 worlds",
+  "H3_sample_fitted_unsound": "SAMPLE_ONE leaves >= 1 wrong class language uncovered in >= 10/12 worlds and > 0 languages in total",
+  "H4_tractable": "GREEDY certificate build median <= 5 s and max <= 20 s per world",
+  "H5_replication": "H1-H4 hold on the independent replication salt",
+  "H6_external_review": "BLOCKED (not obtained)"
+ },
+ "exact_attempt_status": "DESCRIPTIVE, not gated: the ILP may fail to close in the time box; a fallback is never called proven",
+ "salt_commitment_sha256": {
+  "primary": "3cef7d68e815bdf9058446764588990b61d5a2432b7a45fd211d8b7bb8f34594",
+  "replication": "a198137ead707575f3faa5c119ce77af94bfd84ff8b34490acc52ca51a3637bf"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e337/classspace.py": "1c52357d2c9bbf632450349b82e920270623bb270b499e226550e5dc89a11fd7",
+  "cain/cain2027/e337/certmin.py": "3966ad67b7e7ea14e70fe0ffc51fdaae035a70124e0b7c07875f6b9079767f6f",
+  "cain/cain2027/e337/run.py": "0e02f0a348684f9cd2c86edfc032ba75605e4d9aaa6084a8b4d04044e7e515c9"
+ },
+ "honesty": [
+  "constructed 4-state DFAs; horizon 8; one host; 0 model calls",
+  "class soundness is relative to <=4-state machines only",
+  "the class certificate is greedy, verified sound; exact optimality is not claimed",
+  "the truthful anchor is honest by construction",
+  "external reviewer NOT OBTAINED; no third-party audit; not general intelligence"
+ ],
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL"
+}

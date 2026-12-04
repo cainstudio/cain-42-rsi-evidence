@@ -1,0 +1,40 @@
+{
+ "schema": "cain42.e402r.preregistration.v1",
+ "evolution": "E402-R",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T20:16:27Z",
+ "head_at_freeze": "a323beda171f547f1fe620e230ffa47bbfb0834e",
+ "title": "Cross-Host Epoch Rotation: verify an old epoch on the remote host after the root moves on",
+ "question": "Can two epochs be written to two hosts, with chained notarized epoch roots, and can the remote host alone prove epoch 1 after epoch 2 exists, while tampering or truncation is rejected?",
+ "design": {
+  "kind": "two-host epoch study",
+  "hosts": "local + 45.76.169.191",
+  "epochs": "2 epochs x 4 signed entries = 8",
+  "root": "Merkle per epoch; header commits prev_root; signed and notarized",
+  "verify": "fetch only the remote log; verify entries, 8 proofs, the root chain and the receipts"
+ },
+ "hypotheses": {
+  "H1_remote_only": "remote copy alone verifies (8 sigs, chain, 8 proofs)",
+  "H2_epoch_chain": "2 headers chain by prev_root; each signed and NOTARIZED",
+  "H3_old_epoch_after_rotation": "epoch-1 proof still valid after epoch 2",
+  "H4_wrong_epoch_rejected": "epoch-1 proof against epoch-2 root is rejected",
+  "H5_tamper_rejected": "a tampered entry and a truncated remote copy are rejected",
+  "H6_auditor": "clean export passes and a tampered one is rejected",
+  "H7_external_review": "no external reviewer (BLOCKED)"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e402r/run.py": "9b548919b88f7d1c367f5d16a33e24df9faa9dbdff81542fdc776af726df8635"
+ },
+ "dependency_sha256": {
+  "scripts/cain42_bft/verify_qaas_receipt.py": "609e1d41656a32eb0e873714c9975662bb070ff47ecf0dd5c810502577e9884f",
+  "scripts/cain42_bft/verify_pbft_qc_bundle.py": "1d90370f3ab7270d95b4c104f2dda318ea9b21fe062c99da9b58d78da9234132",
+  "scripts/cain42_bft/message_fabric.py": "f6fc721958f6fbb9ce5fdab90a9c1b6153ded8ca124316c2dafaa20b5101922e",
+  "platform-gateway/routers/quorum_qaas.py": "2d6df195ec7eb8a7c91f0eef3766443d45ac01eb99bf6df601c598a7a3a6fdb5"
+ },
+ "limits": [
+  "Two hosts in one administrative domain; four in-process PBFT engines; study epoch key.",
+  "SSH append with no distributed transaction.",
+  "Membership in the epoch root and chain, not truth.",
+  "0 model calls; external reviewer NOT OBTAINED."
+ ]
+}

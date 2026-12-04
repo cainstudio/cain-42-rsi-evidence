@@ -1,0 +1,381 @@
+{
+ "schema": "cain42.acx.capability_registry.v1",
+ "chain": [
+  {
+   "kind": "add",
+   "capability_id": "acx.surface_invariant_causal_reading",
+   "body_sha256": "dedf004166d996490015f2f520d21913794b1f4f3f13ec72589fd90001bbcb81",
+   "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+   "hash": "988a6041d2cba96f4755a52d540d3b4d73e0e1201cd46d069dc7b6621cd68cb4"
+  },
+  {
+   "kind": "promote",
+   "capability_id": "acx.surface_invariant_causal_reading",
+   "body_sha256": "6cb729f58ad9549c3e2fa0130d8115cbb8e042950203de799d06abb33f20cf78",
+   "prev": "988a6041d2cba96f4755a52d540d3b4d73e0e1201cd46d069dc7b6621cd68cb4",
+   "hash": "04248d866adb61d207a75ad51fb99b4f4c7722f73459249c41861ffd8cd41eb1"
+  },
+  {
+   "kind": "promote",
+   "capability_id": "acx.surface_invariant_causal_reading",
+   "body_sha256": "47042fb2a98a13c5267303bb6b1f21ad7d37c75e43516cb6938ecb68688fccd6",
+   "prev": "04248d866adb61d207a75ad51fb99b4f4c7722f73459249c41861ffd8cd41eb1",
+   "hash": "c4db2ee61d65b7eddf47285c64b190e8f16a77763f63dc3bb301375921e3cf56"
+  },
+  {
+   "kind": "promote",
+   "capability_id": "acx.surface_invariant_causal_reading",
+   "body_sha256": "f38d67c0371581d0e0bb7ef6ab3c256c6be6350349a12503ecb5cf4bea8ec690",
+   "prev": "c4db2ee61d65b7eddf47285c64b190e8f16a77763f63dc3bb301375921e3cf56",
+   "hash": "f4d516f021689da5e0c9dac23494f16258b9e714897ae8fcab75928f2561e9a6"
+  }
+ ],
+ "head": "f4d516f021689da5e0c9dac23494f16258b9e714897ae8fcab75928f2561e9a6",
+ "records": {
+  "acx.surface_invariant_causal_reading": {
+   "capability_id": "acx.surface_invariant_causal_reading",
+   "description": "Recover canonical causal-probability structure from meaning-preserving surface paraphrases before symbolic reasoning.",
+   "operational_definition": "Map two synonym families and percent words to canonical form; reorder probability facts by condition signature; leave the E161 causal solver unchanged.",
+   "inputs": [
+    "background DAG text",
+    "given_info probability facts",
+    "question"
+   ],
+   "outputs": [
+    "canonical given_info",
+    "canonical question",
+    "answer yes/no"
+   ],
+   "preconditions": [
+    "facts state probabilities as percentages",
+    "zero to three conditions per fact",
+    "the underlying solver handles the query type"
+   ],
+   "dependencies": [
+    "cain.cain2027.e161.causal_dag_v3.solve_cladder_dag_v3"
+   ],
+   "tested_domains": [
+    "CLADDER v1",
+    "two held-out synonym families",
+    "shuffled facts",
+    "percent words"
+   ],
+   "limitations": [
+    "does not improve causal reasoning itself",
+    "nine-fact multi-mediator questions are left untouched",
+    "surface map is finite and hand-specified",
+    "no external reviewer"
+   ],
+   "confidence": 0.82,
+   "benchmark_results": {
+    "hypotheses": {
+     "H1_base_surface_fragility": {
+      "claim": "the unchanged solver loses at least 10 points on combo_a vs original",
+      "primary": {
+       "original": 0.897059,
+       "combo_a": 0.587745,
+       "drop_points": 30.93
+      },
+      "replication": {
+       "original": 0.891489,
+       "combo_a": 0.587234
+      },
+      "verdict": "SUPPORTED"
+     },
+     "H2_reorder_gain": {
+      "claim": "REORDER improves the order family by at least 15 points over BASE on both salts",
+      "primary": {
+       "base": 0.668137,
+       "reorder": 0.872059,
+       "gain": 0.203922
+      },
+      "replication": {
+       "base": 0.674468,
+       "reorder": 0.874113
+      },
+      "verdict": "SUPPORTED"
+     },
+     "H3_full_recovery": {
+      "claim": "FULL recovers at least 90% of the BASE original accuracy on combo_a and unseen_b",
+      "primary": {
+       "base_original": 0.897059,
+       "full_combo": 0.873529,
+       "full_unseen": 0.880882,
+       "ratio_combo": 0.9738
+      },
+      "replication": {
+       "base_original": 0.891489,
+       "full_combo": 0.87695,
+       "full_unseen": 0.870567
+      },
+      "verdict": "SUPPORTED"
+     },
+     "H4_retention": {
+      "claim": "FULL original accuracy is within 2 points of BASE original on both salts",
+      "primary": {
+       "base": 0.897059,
+       "full": 0.897059,
+       "delta": 0.0
+      },
+      "replication": {
+       "base": 0.891489,
+       "full": 0.884397
+      },
+      "verdict": "SUPPORTED"
+     },
+     "H5_composition": {
+      "claim": "FULL beats the best single operator on combo_a by at least 3 points",
+      "primary": {
+       "full": 0.873529,
+       "best_single": 0.656373,
+       "gain": 0.217156
+      },
+      "replication": {
+       "full": 0.87695,
+       "best_single": 0.662057
+      },
+      "verdict": "SUPPORTED"
+     },
+     "H6_unseen_transfer": {
+      "claim": "FULL on unseen_b is within 5 points of FULL on combo_a and within 10 points of BASE original",
+      "primary": {
+       "combo": 0.873529,
+       "unseen": 0.880882,
+       "drop": -0.007353
+      },
+      "replication": {
+       "combo": 0.87695,
+       "unseen": 0.870567
+      },
+      "verdict": "SUPPORTED"
+     },
+     "H7_learned_policy": {
+      "claim": "the development-selected global policy is within 2 points of FULL on unseen_b",
+      "primary": {
+       "learned": 0.880882,
+       "full": 0.880882,
+       "delta": 0.0
+      },
+      "selected_ops": [
+       "percent",
+       "reorder",
+       "synonym"
+      ],
+      "verdict": "SUPPORTED"
+     },
+     "H8_meta_policy": {
+      "claim": "the per-query-type acquisition policy (generation 2) beats the global policy (generation 1) on unseen_b by at least 1 point",
+      "primary": {
+       "global": 0.880882,
+       "meta": 0.828922,
+       "gain": -0.05196
+      },
+      "replication": {
+       "global": 0.870567,
+       "meta": 0.820567
+      },
+      "verdict": "NOT_SUPPORTED"
+     },
+     "H9_replication": {
+      "claim": "the H1-H6 directions hold on the replication salt",
+      "verdict": "SUPPORTED"
+     },
+     "H10_no_answer_leak": {
+      "claim": "normalisation and policy selection receive no answer, groundtruth, estimand or reasoning field",
+      "verdict": "SUPPORTED",
+      "evidence": "rows_for() copies only background, given_info, question, query_type, rung; answer is read in _eval_policy only"
+     }
+    },
+    "rows_scored": 233280,
+    "wall_seconds": 700.42,
+    "git_head": "f6501160e8488fac1e10a1ea0e5614b4b07fe710",
+    "learned": {
+     "per_family": {
+      "original": 0.897059,
+      "order": 0.872059,
+      "percent": 0.897059,
+      "synonym_a": 0.897059,
+      "combo_a": 0.873529,
+      "unseen_b": 0.880882
+     },
+     "per_query_type": {
+      "ate": {
+       "original": 0.873188,
+       "order": 0.822464,
+       "percent": 0.873188,
+       "synonym_a": 0.873188,
+       "combo_a": 0.822464,
+       "unseen_b": 0.82971
+      },
+      "backadj": {
+       "original": 1.0,
+       "order": 1.0,
+       "percent": 1.0,
+       "synonym_a": 1.0,
+       "combo_a": 1.0,
+       "unseen_b": 1.0
+      },
+      "collider_bias": {
+       "original": 0.854167,
+       "order": 0.854167,
+       "percent": 0.854167,
+       "synonym_a": 0.854167,
+       "combo_a": 0.854167,
+       "unseen_b": 0.854167
+      },
+      "correlation": {
+       "original": 0.963768,
+       "order": 0.927536,
+       "percent": 0.963768,
+       "synonym_a": 0.963768,
+       "combo_a": 0.931159,
+       "unseen_b": 0.945652
+      },
+      "det-counterfactual": {
+       "original": 0.753623,
+       "order": 0.753623,
+       "percent": 0.753623,
+       "synonym_a": 0.753623,
+       "combo_a": 0.757246,
+       "unseen_b": 0.757246
+      },
+      "ett": {
+       "original": 0.793651,
+       "order": 0.829365,
+       "percent": 0.793651,
+       "synonym_a": 0.793651,
+       "combo_a": 0.84127,
+       "unseen_b": 0.845238
+      },
+      "exp_away": {
+       "original": 0.979167,
+       "order": 0.916667,
+       "percent": 0.979167,
+       "synonym_a": 0.979167,
+       "combo_a": 0.916667,
+       "unseen_b": 0.875
+      },
+      "marginal": {
+       "original": 0.984568,
+       "order": 0.962963,
+       "percent": 0.984568,
+       "synonym_a": 0.984568,
+       "combo_a": 0.966049,
+       "unseen_b": 0.981481
+      },
+      "nde": {
+       "original": 0.95,
+       "order": 0.616667,
+       "percent": 0.95,
+       "synonym_a": 0.95,
+       "combo_a": 0.666667,
+       "unseen_b": 0.7
+      },
+      "nie": {
+       "original": 0.814103,
+       "order": 0.775641,
+       "percent": 0.814103,
+       "synonym_a": 0.814103,
+       "combo_a": 0.737179,
+       "unseen_b": 0.75641
+      }
+     },
+     "rung": {
+      "1": {
+       "original": 0.975309,
+       "order": 0.944444,
+       "percent": 0.975309,
+       "synonym_a": 0.975309,
+       "combo_a": 0.947531,
+       "unseen_b": 0.958333
+      },
+      "2": {
+       "original": 0.935185,
+       "order": 0.91358,
+       "percent": 0.935185,
+       "synonym_a": 0.935185,
+       "combo_a": 0.91358,
+       "unseen_b": 0.916667
+      },
+      "3": {
+       "original": 0.795699,
+       "order": 0.772849,
+       "percent": 0.795699,
+       "synonym_a": 0.795699,
+       "combo_a": 0.774194,
+       "unseen_b": 0.782258
+      }
+     }
+    }
+   },
+   "transfer_results": {
+    "unseen_b": 0.880882
+   },
+   "cost": {
+    "rows_scored": 233280,
+    "wall_seconds": 700.42,
+    "model_calls": 0
+   },
+   "failure_history": [
+    "early reorderer changed original order and lost 1.15 points",
+    "generic sort hurt marginal/correlation/exp_away",
+    "nine-fact questions cannot be reordered safely"
+   ],
+   "reproducible_tests": [
+    "tests/test_acx.py"
+   ],
+   "source_lineage": {
+    "git_head": "f6501160e8488fac1e10a1ea0e5614b4b07fe710",
+    "files": [
+     "cain/acx/normalizer.py",
+     "cain/acx/run.py"
+    ]
+   },
+   "promotion_status": "TRANSFER-TESTED",
+   "state_history": [
+    {
+     "from": "PROPOSED",
+     "to": "VERIFIED",
+     "reason": "primary and replication gates passed",
+     "evidence": {
+      "gates": {
+       "H2_reorder_gain": true,
+       "H3_full_recovery": true,
+       "H4_retention": true,
+       "H6_transfer": true
+      }
+     },
+     "at": "2026-11-29T02:13:20Z"
+    },
+    {
+     "from": "VERIFIED",
+     "to": "COMPOSABLE",
+     "reason": "operator composition ablation passed",
+     "evidence": {
+      "gates": {
+       "H2_reorder_gain": true,
+       "H3_full_recovery": true,
+       "H4_retention": true,
+       "H6_transfer": true
+      }
+     },
+     "at": "2026-11-29T02:13:20Z"
+    },
+    {
+     "from": "COMPOSABLE",
+     "to": "TRANSFER-TESTED",
+     "reason": "held-out synonym family passed",
+     "evidence": {
+      "gates": {
+       "H2_reorder_gain": true,
+       "H3_full_recovery": true,
+       "H4_retention": true,
+       "H6_transfer": true
+      }
+     },
+     "at": "2026-11-29T02:13:20Z"
+    }
+   ]
+  }
+ }
+}

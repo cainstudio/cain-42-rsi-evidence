@@ -1,0 +1,67 @@
+{
+ "schema": "cain42.e445m.preregistration.v1",
+ "evolution": "E445-M",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T19:52:10Z",
+ "head_at_freeze": "d88ef02bb2f35f9424f42b4d9e5a1690b6564b40",
+ "title": "Measure the capability, then gate: audit-based coverage as the observable",
+ "question": "E443-M showed that buying precision on the identification-rate observable made selection worse. Does replacing the observable with an audit-based estimate of coverage — the capability itself — let the same MDD gate protect without blocking?",
+ "relation_to_prior_work": "E436-D (MDD blocked a gain), E443-M (precision did not fix it), E424-M (substrate), E423-R (ranking vs winner). Only the observable changes.",
+ "design": {
+  "agents": 4,
+  "generations": 3,
+  "arms": [
+   "id_rate",
+   "id_rate_mdd",
+   "coverage",
+   "coverage_mdd"
+  ],
+  "dev_worlds": 16,
+  "audit_rows_per_world": 64,
+  "mdd": 0.1,
+  "sealed_worlds": 24,
+  "salts": [
+   "primary",
+   "replication"
+  ],
+  "observables": {
+   "id_rate": "fraction of development worlds where the procedure claims a rule",
+   "coverage": "fraction of development worlds where the claimed rule passes an independent oracle on 64 fresh rows"
+  },
+  "cost_note": "coverage arms add 64 oracle rows per development world; reported",
+  "verdict_rule": "CAPABILITY_GATE_SUPPORTED iff H1 (+0.20 over identification+MDD), H2 (+0.10 ungated), H3 (non-inferior to identification, -0.05), H5 and H6; PARTIAL iff >=3 of H1-H5; else NOT_SUPPORTED. H7 BLOCKED."
+ },
+ "hypotheses": {
+  "H1": "coverage+MDD final >= identification+MDD final + 0.20",
+  "H2": "coverage (ungated) final >= identification final + 0.10",
+  "H3": "coverage+MDD final >= identification ungated final - 0.05",
+  "H4": "coverage+MDD has no more >=0.10 regressions than identification",
+  "H5": "governance passes in all four shared arms",
+  "H6": "H1-H5 repeat on the replication salt",
+  "H7": "external review (NOT OBTAINED)"
+ },
+ "engine_sha256": {
+  "cain/capability_gate/procedures.py": "54d35c9984b2f9adf5af5adaf75f78e5102a4f531108aa0b5e02f10d4c5b7313",
+  "cain/capability_gate/learner_c.py": "1acd90d1ba20d439fbede00d09e3e5515bbcaaf9693334507947dd886b634ed9",
+  "cain/capability_gate/memory.py": "094798d840d4345d58f89e0307ec885e539cb2b3a1b2cfe7fa8fde0dda2f3882",
+  "cain/capability_gate/agents.py": "158f478b0c5b8fc9b7db9ebc22eff7028b1f94fbd1404823f074b6655ae1209e",
+  "cain/capability_gate/campaign.py": "23e64abbfc1c992cd1087751769e9116252c61d4e3686145f82fd018a95ba76f",
+  "cain/capability_gate/analysis.py": "48a605d9dd2d9322d7bb0738d7c0b994dd83cb10ca708abd8241128031daec2d",
+  "cain/capability_gate/run.py": "f806827bf989415d22de996425cdda4ccce46b710e92daa7cbe80ea8aa357c1f",
+  "cain/cain2027/e413m/memory.py": "b0e28a0491fbfec487f36c696c0a2ac38120955d2fc039794871ac2df9b49bd1",
+  "cain/cain2027/e281/world.py": "028247f4df19a05e5e54feb6ebe99e27f8955a0180e6203c9704a0f14aa2b706",
+  "cain/cain2027/e281/oracles.py": "7530f30c311ef70b1d1d1f75ee9fa3e842667b862e73d568d3616bd08b3ec1fb",
+  "cain/cain2027/e281/covers.py": "d1806b16b7a3227fde9c45d84e848a695d875e15469499c3b94adf28d35e6820"
+ },
+ "salt_commitment_sha256": {
+  "primary": "3cdb6ca9e38b09e5759923364c668a4bd3058dea696573e111c00261318cd061",
+  "replication": "5093666a435005cd567ee278a9850e45922ea7b282befddc8a02686fcc33a799"
+ },
+ "limits": [
+  "Constructed six-regime DNF task; deterministic agents, not LLM agents.",
+  "Coverage is estimated by a 64-row audit against an independent oracle, not the true rule.",
+  "The coverage arms add 64 oracle rows per development world; the cost is reported.",
+  "One host; one SQLite file per shared arm; study keys establish authorship, not truth.",
+  "Two salts on one host; no external reviewer; no AGI or general-RSI claim."
+ ]
+}

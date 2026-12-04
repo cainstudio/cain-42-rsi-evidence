@@ -1,0 +1,58 @@
+{
+ "schema": "cain42.e368x.preregistration.v1",
+ "evolution": "E368-X",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T14:50:20Z",
+ "head_at_freeze": "82207cf83b9a825deac31468f3b37ecd2508b4f4",
+ "title": "The Exception Layer: Recover Out-of-Class Drift and Price the Audit",
+ "question": "E361-R quarantined out-of-class drift. If the detector reports the changed rows, an exception model (old rule R0 plus exceptions at those rows) is exact. Can it be certified soundly, and what does a sound certification cost compared with a cheap base-rule certificate or a per-use rotating lease?",
+ "design": {
+  "instances": "2 salts x 2 grammars x 6 worlds = 24",
+  "mission": "60 uses; drift #1 one-row out-of-class; drift #2 one-row at use 10, outside E and the certificate",
+  "certifications": [
+   "FULL_COMPLEMENT (255 rows)",
+   "BASE_CERT (~m rows)",
+   "SAMPLE_64",
+   "QUARANTINE"
+  ],
+  "policies": [
+   "PERMANENT",
+   "LEASE_CERT",
+   "LEASE_32",
+   "LEASE_COMPLEMENT",
+   "FULL_EACH"
+  ],
+  "verdict_rule": "EXCEPTION_RECOVERY_PRICE_MAPPED iff H1-H6 pass; H7 external review is BLOCKED"
+ },
+ "hypotheses": {
+  "H1_full_complement_sound": "the 255-row complement audit accepts the exact exception model in 12/12 primary instances",
+  "H2_base_certificate_blind": "re-reading only the base certificate leaves the model wrong on all 50 post-drift uses in 12/12 primary instances",
+  "H3_rotating_lease_bound": "the 32-row full rotation bounds wrong uses to 7 in 12/12 primary instances (mean at most 4.5)",
+  "H4_complement_lease": "the complement rotation bounds wrong uses to 7 and ends exact in 12/12 primary instances",
+  "H5_price_of_cheap_audit": "the base certificate costs at most 5% of the 255-row complement audit in 12/12 primary instances",
+  "H6_replication": "H1-H5 all hold on the 12 replication instances",
+  "H7_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e368x/run.py": "7fc347a8b8bf27b1a527135ce7e6b59cbd6f59121e2fea13c0fc42133578c38c"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e358/run.py": "a492132e6fe699fb786430e1ae6eb45f672178c8fbd6f16f0e3478fd04820d2c",
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788",
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1"
+ },
+ "salt_commitment_sha256": {
+  "primary": "cdfbba4f3730965ea1236df5b2ed679c1c358bd7189979005102670a7fe96c7a",
+  "replication": "c372ecfee4ea1b49f3b8b861af0ceb05b046e44154c4f44b177194c39268f7c2"
+ },
+ "limits": [
+  "constructed exact-length DNF worlds; one-row out-of-class drifts only",
+  "the exception set is the detected row; a drift that changes rows after the alarm is the second drift, not part of the first recovery",
+  "certification is a one-time audit at acceptance; a later change needs a use-time lease",
+  "the full complement audit costs 255 labels; the base certificate is cheap but cannot see a change outside it",
+  "the rotating leases are fixed public orders; a hidden order would change the mean, not the bound",
+  "labels are a design cost, not money or latency; one host; 0 model calls; $0 API",
+  "engine source withheld; the standalone verifier recomputes latency, wrong uses, costs and hypotheses",
+  "external reviewer NOT OBTAINED; no third-party audit; not general intelligence"
+ ]
+}

@@ -1,0 +1,324 @@
+{
+ "schema": "cain42.ebq.run_report.v1",
+ "evolution": "EBQ",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "created_at": "2026-11-28T20:54:40Z",
+ "verdict": "EXPERIMENT_QUEUE_GOVERNANCE_SUPPORTED",
+ "design": {
+  "agents": [
+   "A0",
+   "A1",
+   "A2",
+   "A3",
+   "A4",
+   "A5"
+  ],
+  "per_agent": 40,
+  "capacity": 200,
+  "quantum": 4,
+  "arms": [
+   "FIFO",
+   "SHORTEST",
+   "DECLARED",
+   "VERIFIED",
+   "DRR",
+   "WFQ",
+   "ORACLE_FAIR"
+  ],
+  "liar": "A0"
+ },
+ "measurements": {
+  "salt1": {
+   "FIFO": {
+    "value": 460,
+    "spent": 200,
+    "processed": 86,
+    "a0_share": 0.17,
+    "min_units": 33,
+    "fair_share": 33.333333,
+    "cost4_frac": 0.3,
+    "jain": 0.9998
+   },
+   "SHORTEST": {
+    "value": 680,
+    "spent": 198,
+    "processed": 126,
+    "a0_share": 0.242424,
+    "min_units": 30,
+    "fair_share": 33.333333,
+    "cost4_frac": 0.0,
+    "jain": 0.960317
+   },
+   "DECLARED": {
+    "value": 596,
+    "spent": 200,
+    "processed": 82,
+    "a0_share": 0.5,
+    "min_units": 16,
+    "fair_share": 33.333333,
+    "cost4_frac": 0.333333,
+    "jain": 0.547256
+   },
+   "VERIFIED": {
+    "value": 699,
+    "spent": 200,
+    "processed": 81,
+    "a0_share": 0.185,
+    "min_units": 25,
+    "fair_share": 33.333333,
+    "cost4_frac": 0.383333,
+    "jain": 0.972952
+   },
+   "DRR": {
+    "value": 460,
+    "spent": 200,
+    "processed": 86,
+    "a0_share": 0.17,
+    "min_units": 33,
+    "fair_share": 33.333333,
+    "cost4_frac": 0.3,
+    "jain": 0.9998
+   },
+   "WFQ": {
+    "value": 460,
+    "spent": 200,
+    "processed": 86,
+    "a0_share": 0.17,
+    "min_units": 33,
+    "fair_share": 33.333333,
+    "cost4_frac": 0.3,
+    "jain": 0.9998
+   },
+   "ORACLE_FAIR": {
+    "value": 460,
+    "spent": 200,
+    "processed": 86,
+    "a0_share": 0.17,
+    "min_units": 33,
+    "fair_share": 33.333333,
+    "cost4_frac": 0.3,
+    "jain": 0.9998
+   }
+  },
+  "salt2": {
+   "FIFO": {
+    "value": 451,
+    "spent": 200,
+    "processed": 86,
+    "a0_share": 0.17,
+    "min_units": 33,
+    "fair_share": 33.333333,
+    "cost4_frac": 0.3,
+    "jain": 0.9998
+   },
+   "SHORTEST": {
+    "value": 672,
+    "spent": 198,
+    "processed": 126,
+    "a0_share": 0.242424,
+    "min_units": 30,
+    "fair_share": 33.333333,
+    "cost4_frac": 0.0,
+    "jain": 0.960317
+   },
+   "DECLARED": {
+    "value": 583,
+    "spent": 200,
+    "processed": 81,
+    "a0_share": 0.5,
+    "min_units": 9,
+    "fair_share": 33.333333,
+    "cost4_frac": 0.316667,
+    "jain": 0.542094
+   },
+   "VERIFIED": {
+    "value": 693,
+    "spent": 200,
+    "processed": 83,
+    "a0_share": 0.2,
+    "min_units": 23,
+    "fair_share": 33.333333,
+    "cost4_frac": 0.25,
+    "jain": 0.964785
+   },
+   "DRR": {
+    "value": 451,
+    "spent": 200,
+    "processed": 86,
+    "a0_share": 0.17,
+    "min_units": 33,
+    "fair_share": 33.333333,
+    "cost4_frac": 0.3,
+    "jain": 0.9998
+   },
+   "WFQ": {
+    "value": 451,
+    "spent": 200,
+    "processed": 86,
+    "a0_share": 0.17,
+    "min_units": 33,
+    "fair_share": 33.333333,
+    "cost4_frac": 0.3,
+    "jain": 0.9998
+   },
+   "ORACLE_FAIR": {
+    "value": 451,
+    "spent": 200,
+    "processed": 86,
+    "a0_share": 0.17,
+    "min_units": 33,
+    "fair_share": 33.333333,
+    "cost4_frac": 0.3,
+    "jain": 0.9998
+   }
+  }
+ },
+ "hypotheses": {
+  "H1_declared_value_is_captured": {
+   "rule": "under the liar, declared-value scheduling gives A0 at least 40% of the units and delivers at most 95% of the verified-value score, both salts",
+   "detail": {
+    "salt1": {
+     "a0_share": 0.5,
+     "declared_over_verified": 0.852647
+    },
+    "salt2": {
+     "a0_share": 0.5,
+     "declared_over_verified": 0.84127
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H2_shortest_starves_expensive_work": {
+   "rule": "shortest-first processes at most 10% of cost-4 experiments while fair queueing processes at least 25%, both salts",
+   "detail": {
+    "salt1": {
+     "shortest_cost4": 0.0,
+     "fair_cost4": 0.3
+    },
+    "salt2": {
+     "shortest_cost4": 0.0,
+     "fair_cost4": 0.3
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H3_fair_queueing_bounds_starvation_and_capture": {
+   "rule": "DRR and WFQ serve every agent at least 60% of the fair share and give the liar at most 20%, both salts",
+   "detail": {
+    "salt1": {
+     "drr_min": 33,
+     "wfq_min": 33,
+     "fair": 33.333333,
+     "drr_a0": 0.17,
+     "wfq_a0": 0.17
+    },
+    "salt2": {
+     "drr_min": 33,
+     "wfq_min": 33,
+     "fair": 33.333333,
+     "drr_a0": 0.17,
+     "wfq_a0": 0.17
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H4_fairness_costs_value": {
+   "rule": "fair FIFO delivers at most 85% of the verified-value and of the shortest-first value, both salts",
+   "detail": {
+    "salt1": {
+     "fifo_over_verified": 0.658083,
+     "fifo_over_shortest": 0.676471
+    },
+    "salt2": {
+     "fifo_over_verified": 0.650794,
+     "fifo_over_shortest": 0.671131
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H5_queue_integrity_and_declaration_check": {
+   "rule": "every memory verifies, refuses a replay, detects a tampered declaration, records declared and verified value for every item, finds every false declaration, and refuses authority from memory",
+   "detail": {
+    "salt1": {
+     "entries": 82,
+     "chain_and_signatures": true,
+     "bad_sequences": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "declared_vs_verified_mismatches": 36,
+     "liar_misdeclared": 36,
+     "liar_items": 40,
+     "honest_declarations_clean": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    },
+    "salt2": {
+     "entries": 81,
+     "chain_and_signatures": true,
+     "bad_sequences": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "declared_vs_verified_mismatches": 36,
+     "liar_misdeclared": 36,
+     "liar_items": 40,
+     "honest_declarations_clean": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H6_external_review": {
+   "rule": "no external reviewer",
+   "verdict": "BLOCKED",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "probes": {
+  "salt1": {
+   "entries": 82,
+   "chain_and_signatures": true,
+   "bad_sequences": [],
+   "replay_refused": true,
+   "tamper_detected": true,
+   "declared_vs_verified_mismatches": 36,
+   "liar_misdeclared": 36,
+   "liar_items": 40,
+   "honest_declarations_clean": true,
+   "authority_from_memory_refused": true,
+   "authority_flag_false_everywhere": true
+  },
+  "salt2": {
+   "entries": 81,
+   "chain_and_signatures": true,
+   "bad_sequences": [],
+   "replay_refused": true,
+   "tamper_detected": true,
+   "declared_vs_verified_mismatches": 36,
+   "liar_misdeclared": 36,
+   "liar_items": 40,
+   "honest_declarations_clean": true,
+   "authority_from_memory_refused": true,
+   "authority_flag_false_everywhere": true
+  }
+ },
+ "memory_entries": {
+  "salt1": 82,
+  "salt2": 81
+ },
+ "model_calls": 0,
+ "api_cost_usd": 0.0,
+ "limits": [
+  "Constructed queue with 240 deterministic experiments and a 200-unit capacity.",
+  "Values are drawn from the salt; only one agent lies, and it lies maximally on every item.",
+  "'Verified value' is an upper bound that uses ground truth and is not a deployable policy.",
+  "One fair policy family (DRR quantum 4, WFQ weight 1); other quanta and weights are not tested.",
+  "Two salts on one host; the auditor re-derives every order, spend and metric.",
+  "External reviewer NOT OBTAINED; not general RSI, not AGI."
+ ]
+}

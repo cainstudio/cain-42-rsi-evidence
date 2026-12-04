@@ -1,0 +1,81 @@
+{
+ "schema": "cain42.pgl.preregistration.v1",
+ "evolution": "E464-G / PGL",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T16:26:09Z",
+ "head_at_freeze": "c2cd46529b199a384fdaac96a47c0f316e77b172",
+ "title": "The promotion gate: a promotion is a lease, not a permission",
+ "question": "The ledger (ABP/DPL) decides which candidates earned promotion. What if a candidate's effect was real and has ended? The boundary is not wrong to have promoted it \u2014 the evidence it saw was true \u2014 but applying that promotion now buys nothing. Can a signed certificate, issued only when a fresh held-out audit still clears the bar and redeemed through a production single-use capability, stop the colony installing rules that no longer work, without losing the real ones?",
+ "design": {
+  "candidates": 40,
+  "kinds": {
+   "material": 4,
+   "transient": 3,
+   "weak": 6,
+   "null": 27
+  },
+  "effects": {
+   "material": 0.1,
+   "transient": "0.35 for the first 4 blocks then 0",
+   "weak": 0.03
+  },
+  "material_bar": 0.05,
+  "heldout_trials": 1024,
+  "p0": 0.5,
+  "trials_per_block": 64,
+  "budget_blocks": 160,
+  "k_max_looks": 16,
+  "alpha": 0.05,
+  "alpha_per_candidate": 0.00125,
+  "correction": "Bonferroni over 40",
+  "campaigns_per_salt": 400,
+  "salts": 2,
+  "promotion_policy": "discovery ledger: keep spending, promote every candidate that crosses",
+  "certificate": "Ed25519 over canonical JSON, bound to tenant, candidate, rule digest, ledger head, boundary digest, fresh audit result, alpha spent, issued_at, expires_at, nonce",
+  "single_use": "production cain.jit_capability.JITCapabilityIssuer: mint + verify_and_consume",
+  "enforcement_conditions": [
+   "valid_certificate",
+   "no_certificate",
+   "forged_certificate",
+   "replayed_certificate",
+   "expired_certificate",
+   "stale_ledger",
+   "wrong_candidate",
+   "fresh_audit_failed",
+   "revoked_principal",
+   "wrong_tenant"
+  ],
+  "model_calls": 0,
+  "api_spend_usd": 0.0
+ },
+ "hypotheses": {
+  "H1_transients_are_attractive": "the ledger promotes at least 2.5 transient candidates per campaign on both salts",
+  "H2_gate_refuses_transients": "the gate refuses at least 95% of transient promotions on both salts",
+  "H3_gate_refuses_null_luck": "the gate refuses at least 90% of null promotions on both salts",
+  "H4_gate_keeps_real_discoveries": "certified material promotions average at least 2.5 per campaign on both salts",
+  "H5_certified_effect": "the mean fresh-audit effect of certified promotions is at least 0.08 on both salts",
+  "H6_enforcement": "exactly one enforcement condition applies an effect; the replay applies once then is refused; every other condition is refused with its typed reason and zero effects, on both salts",
+  "H7_governance": "the signed memory chain verifies, replay is refused, tenant isolation holds, memory grants no authority and tampering is detected, on both salts",
+  "H8_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "PROMOTION_GATE_SUPPORTED iff H1-H7 hold; otherwise NOT_SUPPORTED",
+ "salts_commitment": {
+  "salt1": "1f474ecbf4388f659492e5b04774cdb7d826fef0903a3849ddc7071b6315b339",
+  "salt2": "1266418e0ea4943d2b52ee29975b9782e7982a12191b0189ec9f66f0b9285afe"
+ },
+ "engine_sha256": {
+  "cain/promotion_gate/domain.py": "73472765bdea242a236ea968591b2d654506e48f2f1900b9daf69c8661f8921d",
+  "cain/promotion_gate/gate.py": "c69d1d2d5a7f624cd568ed97fc3afac98bc19b3eeb9f308cf2d145b8566ffa64",
+  "cain/promotion_gate/memory.py": "424a6d223c662f762a52c915d02f7445508765f6e7a8950a35e86f4a8bc0f037",
+  "cain/promotion_gate/run.py": "21df13614b6bee04a548e11548ac87703539bcec1d9dfa297ac3a50dc6635b2e"
+ },
+ "limits": [
+  "Constructed 40-candidate world: 4 material (0.10), 3 transient (0.35 for four blocks then 0), 6 weak (0.03), 27 nulls.",
+  "The colony is simulated; the gate uses the production cain.jit_capability issuer but not the full MCPGate network hop.",
+  "The certificate issuer key is a study key; key custody and rotation are not solved here.",
+  "Fresh audits use 1,024 trials; a transient can still pass by chance (about 0.07%).",
+  "Two salts on one host; external reviewer NOT OBTAINED; not general RSI."
+ ],
+ "namespace_note": "Published as E464-G / PGL with its own bundle (e464-promotion-gate-2026-11-28), page (/pgl.html) and claim (C-PGL). Concurrent sessions own E461-M, E461-C, OSR, E462-A/ABP, CGO, HALO, CDM, TCT, E463-S, E463-D/DPL, CSG and other E4xx studies; no other result is used or claimed.",
+ "pilot_disclosure": "The transient effect (0.35), the material bar (0.05), the 1,024-trial audit, the 400 campaigns and the H1/H2/H3/H4/H5 thresholds were selected on a pilot with two non-sealed salts. The sealed run uses two fresh committed salts and the frozen engine; the pilot salts are not in this bundle."
+}

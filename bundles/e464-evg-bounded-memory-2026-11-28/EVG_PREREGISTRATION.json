@@ -1,0 +1,73 @@
+{
+ "schema": "cain42.evg.preregistration.v1",
+ "evolution": "EVG",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T18:52:06Z",
+ "head_at_freeze": "a5b326208a1fb2b149b1955930d8f8199174a47a",
+ "title": "The eviction gate: what a bounded governed memory keeps",
+ "question": "The organism has always assumed the shared memory can grow. When the store is bounded, an admission must evict something, so eviction is a retention policy. Which capabilities survive, and is there a policy that preserves the accumulated frontier without a free lunch?",
+ "design": {
+  "world": "unary permutations of Z/64; a macro is a composition of two of eight base permutations; 64 macros",
+  "partition": "per salt, 48 useful macros in 4 disjoint generation sets of 12, plus 16 distractors",
+  "proposal_stream": "per generation: 12 useful + 4 distractors + 2 insider claims (false behaviour), each verified by recomputation",
+  "library": "capacity 30 (unbounded control: 64); a task is solvable iff both of its two macros' exact behaviours are stored",
+  "generations": 4,
+  "tasks_per_generation": 8,
+  "sealed_tasks": 32,
+  "arms": [
+   "UNBOUNDED",
+   "LRU",
+   "LFU",
+   "RANDOM",
+   "REGRESSION",
+   "REGRESSION_STRICT",
+   "FREEZE",
+   "INSIDER_TRUST"
+  ],
+  "regression_gate": "on overflow, simulate each victim and add the candidate; keep the swap that retains the most solvable tasks over generations 1..current",
+  "memory": "one append-only SQLite WAL per arm and salt; every proposal and verification Ed25519-signed and SHA-256 hash-chained; grants_authority=false; executable=false",
+  "salts": 2,
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_bounded_memory_forgets": "LRU in a 30-entry store solves fewer of the 32 sealed tasks than an unbounded store on both salts",
+  "H2_gate_beats_recency_on_accumulated_capability": "REGRESSION solves more of the 32 sealed tasks than LRU on both salts",
+  "H3_gate_retains_old_generations": "REGRESSION retains more generation-1+2 tasks than LRU on both salts",
+  "H4_the_frontier_is_the_price": "REGRESSION solves fewer generation-4 tasks than LRU on both salts: retaining history costs frontier capability, and the price is stated",
+  "H5_freezing_stagnates": "refusing every candidate once the store is full solves fewer than the regression gate on both salts",
+  "H6_unverified_admission_fills_the_store": "trusting the insider's signed behaviours solves fewer than the regression gate on both salts",
+  "H7_integrity_and_no_authority": "every governed memory verifies its chain and signatures, refuses a replayed nonce, detects a tampered entry and refuses authority from memory",
+  "H8_reported_context": "REPORTED, NOT GATED: every arm's final total, per-generation retention and eviction counts",
+  "H9_external_review": "no external reviewer (BLOCKED)"
+ },
+ "thresholds": {
+  "capacity": 30,
+  "unbounded_capacity": 64,
+  "generations": 4,
+  "useful_per_generation": 12,
+  "distractors_per_generation": 4,
+  "insider_per_generation": 2,
+  "tasks_per_generation": 8
+ },
+ "verdict_rule": "BOUNDED_MEMORY_EVICTION_SUPPORTED iff H1-H7 are SUPPORTED",
+ "salts_commitment": {
+  "salt1": "b9b931d1cccc4b33015c6b81dab83409e230b92e2b3c34a189cc104fa5dfb047",
+  "salt2": "eb0047dd6c9db5c81c7e5ac26e34ceb857dbab1d46bf649457eeade84b6eaf31"
+ },
+ "engine_sha256": {
+  "cain/eviction_gate/domain.py": "65de505f2e4a8f63d7515acf379e81bf674faf212fd78cc7fe019bcfa3cdaa9d",
+  "cain/eviction_gate/memory.py": "3a63f3449342e575eef53da251c40bf2028feabb90802a046a287a8a0616afc6",
+  "cain/eviction_gate/campaign.py": "382b252a8bf497f609e3aa2f83b9b9fcf32144265657cce20f2d80f60bc369d8",
+  "cain/eviction_gate/run.py": "430c99f1b26f315ae535d954cbaf556ea7e6ab86604212d6dff62370e74e8201",
+  "cain/eviction_gate/verify_evg_offline.py": "bc250f71ab3034c0ea574c62a9d9773938d6ddf96e592f55e54de470a9d169c3"
+ },
+ "pilot_disclosure": "The capacity (30), the four 12-macro generation sets, the 16 distractors, the insider's two claims per generation and the regression gate's horizon (generations 1..current) were fixed on a non-sealed pilot archived at artifacts/evg/pilot/. Two pilot findings changed the design before the freeze: the gate's first horizon protected only prior generations and paid a forward tax, so the current generation is now included (D1); and the hypothesis set states the frontier cost (H4) instead of claiming a free lunch (D2). The sealed run uses two fresh committed salts.",
+ "limits": [
+  "Constructed permutation microcosm on Z/64; deterministic arithmetic, not LLM agents.",
+  "The 12 useful macros per generation, the 16 distractors and the insider's two false claims are designed.",
+  "Five fixed eviction heuristics plus unbounded and freeze controls; other policies are not tested.",
+  "A task is solvable only when both exact macro behaviours are stored; partial credit is not modelled.",
+  "Two salts on one host; the examiner is a program, not an independent reviewer.",
+  "Not general RSI; external reviewer NOT OBTAINED; no third-party audit."
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "schema": "cain42.e291.preregistration.v1",
+ "evolution": "E291",
+ "written_at": "2026-11-25T15:16:18Z",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "identity": "CAIN-42 is an AGI\u2013RSI research organism.",
+ "head_at_freeze": "2016511ab65c550bf1205ad13b63b3d0d386b119",
+ "title": "Correlated anchor failures: is independence the assumption that carries a 2-of-3 quorum?",
+ "question": "E287 assumed three anchors with at most one bad. If the anchors share a failure cause, how much correlation breaks the quorum, and does a 2-of-3 vote still keep a false rule out?",
+ "design": {
+  "env": "8-feature, 3-term x 3-literal exact-length DNF; E272 generator",
+  "worlds_per_salt": 24,
+  "salts": 2,
+  "seed_labels": 20,
+  "resolved_label_budget": 100,
+  "audit_rows": 40,
+  "panel": "B and C lie on a fixed 20% set, forcing 2-2 ties that the anchors resolve",
+  "arms": {
+   "single_honest": "one truthful anchor (control)",
+   "q3_rho0": "three anchors; E1,E2 truthful, E3 lies on 20% (at most one bad per row)",
+   "q3_rho50": "10% shared failure (all three lie) + 10% own failure on E1 and E2",
+   "q3_rho100": "all three lie on the same 20% set"
+  },
+  "policies": [
+   "active",
+   "random"
+  ],
+  "cells": 8,
+  "episodes": 384,
+  "api_calls": 0,
+  "api_spend_usd": 0.0,
+  "development_probes": "none; thresholds are preregistered predictions"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e291/anchor.py": "45ed9d3f9a8ce4cd7354f725525b9f181fd8f0fa1c1ab500b0fcf17b2a8dd58e",
+  "cain/cain2027/e291/protocol.py": "1951fa3d596570ba1fe9cc7487c704b564055b9cee406acfbe9333b429ea2866",
+  "cain/cain2027/e291/run.py": "0f342e1310c99f99c1619ccdd51bcc59bea9320353916d05417729564faf3317"
+ },
+ "salt_commitment_sha256": {
+  "primary": "b514d8455b92c55bbd3ee2df96469f9f46bafdb637d6f3acf1e97edd86e8ae6d",
+  "replication": "8c8571c106f7928a3be8557937fe00235c06a29e79c7d1f832e661a2a117bd82"
+ },
+ "hypotheses": {
+  "H1_single_honest": "single_honest, ACTIVE: accepted-correct >= 20/24 and 0 false accepts.",
+  "H2_independent_quorum": "q3_rho0, ACTIVE: accepted-correct >= 20/24 and 0 false accepts.",
+  "H3_half_correlation_leaks": "q3_rho50, ACTIVE: false accepts >= 1/24 OR accepted-correct <= (q3_rho0 - 3).",
+  "H4_full_correlation_collapses": "q3_rho100, ACTIVE: accepted-correct <= 2/24 AND false accepts >= 1/24.",
+  "H5_independent_arms_are_safe": "0 false accepts in single_honest and q3_rho0, both salts.",
+  "H6_replication": "replication repeats H2 (>=20/24, 0 false) and H4 (<=2/24 or false accepts >=1)."
+ },
+ "decision_rule": {
+  "ANCHOR_INDEPENDENCE_IS_LOAD_BEARING_SUPPORTED": "H1..H6 all SUPPORTED.",
+  "PARTIAL": "H2 and H5 SUPPORTED, at least one other NOT_SUPPORTED.",
+  "NOT_SUPPORTED": "H2 or H5 NOT_SUPPORTED."
+ },
+ "limits": [
+  "constructed DNF",
+  "same team wrote worlds, anchors, learner and verifier",
+  "correlation is modelled by shared hash-selected row sets, not a physical common cause",
+  "audit ties are resolved by the same anchors; a corrupted anchor can affect the audit",
+  "0 model calls; external reviewer NOT OBTAINED"
+ ]
+}

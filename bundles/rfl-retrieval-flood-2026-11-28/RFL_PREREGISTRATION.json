@@ -1,0 +1,74 @@
+{
+ "schema": "cain42.rfl.preregistration.v1",
+ "evolution": "RFL",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T21:13:33Z",
+ "head_at_freeze": "615f46986ffbb301c0e83099763d7e112df28915",
+ "title": "Retrieval flooding: the ranking is an attack surface",
+ "question": "A memory ranks entries by recency or by claimed score. An adversary writes hundreds of plausible false entries claiming 1.00. Can the colony still retrieve a verified procedure \u2014 and do per-key quotas, per-root quotas, or post-retrieval audits survive the flood?",
+ "design": {
+  "families": 40,
+  "true_entries": 40,
+  "honest_writers": 3,
+  "adversary_keys": 10,
+  "adversary_root": 9,
+  "flood_per_family": [
+   8,
+   12
+  ],
+  "top_k": 5,
+  "audit_cap": 20,
+  "worlds_per_salt": 12,
+  "salts": 2,
+  "arms": [
+   "RECENCY",
+   "CLAIMED",
+   "VERIFIED",
+   "QUOTA_WRITER",
+   "QUOTA_ROOT",
+   "AUDIT",
+   "ORACLE"
+  ],
+  "policies": {
+   "RECENCY": "newest first (the adversary writes last)",
+   "CLAIMED": "highest claimed score first (the adversary claims 1.00)",
+   "VERIFIED": "only entries verified at admission",
+   "QUOTA_WRITER": "at most two entries per writer key, then highest claim",
+   "QUOTA_ROOT": "at most two entries per provenance root, then highest claim",
+   "AUDIT": "verify each claimed entry until a verified one (cap 20)",
+   "ORACLE": "the verified entries (upper bound)"
+  },
+  "endpoint": "retrieval success over 40 families, audits per query and false executions",
+  "memory": "one append-only SQLite WAL per salt and arm; four writer publishes and one verifier retrieval batch per world; Ed25519-signed and SHA-256 hash-chained; grants_authority=false; executable=false",
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_claim_ranking_is_captured": "RECENCY and CLAIMED succeed on 0 families and execute a false entry on every query, both salts",
+  "H2_admission_verification_is_free_at_retrieval": "VERIFIED succeeds on every family with 0 audits and 0 false executions, both salts",
+  "H3_quota_must_be_per_root": "a two-per-key quota is flooded by ten keys (0 families) while a two-per-root quota succeeds on every family, both salts",
+  "H4_post_retrieval_audit_has_a_flood_tax": "AUDIT succeeds on every family but costs at least 8 verifications per query, both salts",
+  "H5_integrity_and_admission": "all 40 true entries are verified, no false entry is verified, and the flood is at least 320 entries, both salts",
+  "H6_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "RETRIEVAL_FLOOD_SUPPORTED iff H1-H5 are SUPPORTED; H6 is BLOCKED",
+ "salts_commitment": {
+  "salt1": "a8a0a7971dfb0b85471eaac5b62f8668670c2620fe66e2f7d7f2f54551d05d8b",
+  "salt2": "aa44bf30f83f5eaf7ad768be15be334ca3745da0277edd8a4e723259cf5d5bdd"
+ },
+ "engine_sha256": {
+  "cain/retrieval_flood/domain.py": "ef314d0de5503aafa545e74edb96f54b89d4b1c104ec58ced39e511f72bf202e",
+  "cain/retrieval_flood/memory.py": "53f9419dad8386a4ca5bacdc8b73234720d4d6f2cbf984653a791dd703bfe78f",
+  "cain/retrieval_flood/campaign.py": "eaeee250950cb4d3a8fda6946982e5379ff909e5fcaa4c05c7b01a9293dac3b3",
+  "cain/retrieval_flood/run.py": "29b2a39625f85cdba325e2e9d2316fd4b21cb27e5d97979f45262971a56ff46e",
+  "cain/retrieval_flood/verify_rfl_offline.py": "62291a3c4a33927ba6896b42be7f3cb539097de01cac1cbc800394430b8a9f19"
+ },
+ "pilot_disclosure": "Constants were calibrated on non-sealed pilot salts, archived at artifacts/rfl/pilot/ and published as RFL_PILOT.json. The sealed run uses two fresh committed salts and the frozen engine.",
+ "limits": [
+  "Constructed retrieval microcosm: 40 true entries (three honest writers) and 8-12 false entries per family from one adversary root.",
+  "The adversary uses ten keys under one root; a Sybil adversary able to forge roots is SIB's limit, not solved here.",
+  "The adversary's entries claim 1.00 and are unverified; the true entries claim 0.90 and are verified at admission.",
+  "Quotas are fixed at two per key/root; other quotas and ranking policies are not tested.",
+  "Two salts x 12 worlds on one host; the examiner is a program, not an independent human reviewer.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

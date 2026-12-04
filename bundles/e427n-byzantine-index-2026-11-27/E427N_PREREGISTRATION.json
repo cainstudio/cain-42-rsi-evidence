@@ -1,0 +1,59 @@
+{
+ "schema": "cain42.e427n.preregistration.v1",
+ "evolution": "E427-N",
+ "title": "Byzantine retrieval: union, not majority, restores completeness",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_at": "2026-11-27T16:32:19Z",
+ "design": {
+  "tasks_per_salt": 32,
+  "salts": 2,
+  "bucket": 16,
+  "records": 256,
+  "arms": [
+   "honest",
+   "trust1",
+   "majority3",
+   "union3",
+   "full_scan"
+  ],
+  "conditions": [
+   "honest",
+   "omit1",
+   "omit2",
+   "inject2"
+  ],
+  "episodes": 1280,
+  "replicas": 3,
+  "lie": "a liar omits the correct record from its bucket; inject adds decoys that fail the filter",
+  "policies": "trust one replica; majority membership (>=2); union of the three buckets; full scan",
+  "honest_arm": "served by a dedicated truthful replica so a lying condition cannot corrupt the baseline"
+ },
+ "hypotheses": {
+  "H1_trust_fails": {
+   "claim": "trust1 solves <=10% under omit1"
+  },
+  "H2_majority_minority": {
+   "claim": "majority3 solves >=90% with one liar and <=10% with two"
+  },
+  "H3_union_completeness": {
+   "claim": "union3 solves >=90% with two liars"
+  },
+  "H4_union_cost": {
+   "claim": "union3 examines <=64 candidates under omit2, below full_scan"
+  },
+  "H5_clean_and_replication": {
+   "claim": "all arms solve >=90% in the honest condition and the H1-H4 directions hold on the replication salt"
+  },
+  "H6_external_review": {
+   "claim": "independent review",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "salt_commitment_sha256": "6b526674afb4c2d0cf53d5e7262f6a682061b48ebc2e4c0a06306759b7a0294b",
+ "notes": [
+  "0 model calls",
+  "deterministic retrieval microcosm",
+  "no new CAIN moat",
+  "engine source withheld"
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "schema": "cain42.e333.preregistration.v1",
+ "evolution": "E333",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T23:48:34Z",
+ "head_at_freeze": "afcbcd56c0908d5d7d23e3044ac22a2db4638043",
+ "title": "Which ingredient makes a sequential certificate sound? (E333)",
+ "question": "E332's observation-table certificate is sound but not minimal. Can a canonical learner-side certificate be smaller and still sound \u2014 and does soundness come from separating the states, or from pinning the transitions?",
+ "motivation": "The textbook characterizing set (access strings x distinguishing suffixes) is the obvious minimal certificate. If it is unsound, the missing ingredient is transition closure, and the practical rule is that a certificate must cover the hypothesis class, not merely distinguish the states.",
+ "namespace_note": "E332 is the immediate predecessor; E331/E331R/E331T/E331D belong to concurrent sessions.",
+ "design": {
+  "worlds": "2 salts x 2 sizes (4,5) x 6 = 24 worlds",
+  "runs_per_world": "honest, coherent decoy A (deepest one-edit), coherent decoy B (a different one-edit) = 72 runs",
+  "certificates": {
+   "TABLE": "the E332 observation table from the run",
+   "STATE_ONLY": "access strings x distinguishing suffixes",
+   "CLOSED": "STATE_ONLY + access.a.w for a in {0,1}",
+   "ONEROW": "the single shortest table row that contradicts the truth, fitted on A",
+   "TRACE": "every queried row",
+   "RAND": "|CLOSED| random queried rows"
+  },
+  "coverage": "the CLOSED certificate of the truthful run against all one-edit decoys and 40 seeded random minimal DFAs per size 3..6",
+  "horizon": 12,
+  "seed_rule": "seed = int.from_bytes(sha256('e332|<salt>|n<n>|<index>')[:8], 'big'); adversary seed from 'e333-adv|<salt>|<world>'",
+  "checkpoint": "SHA-256 hash chain over every run row; mid and head recomputed",
+  "pilot_disclosure": "a pilot on a discarded salt confirmed the plumbing only; no sealed salt was generated before this freeze",
+  "external": "NOT_OBTAINED"
+ },
+ "theory": "If a certificate contains an access string per state, a shortest suffix separating every state pair, and every access.a.w row, then any DFA with at most n states that agrees with the truth on the certificate is isomorphic to the truth. The state-only set omits the transition rows, so the argument fails.",
+ "hypotheses": {
+  "H1_table_sound": "TABLE has 0 false accepts and rejects every decoy run",
+  "H2_closed_sound": "CLOSED has 0 false accepts and rejects every decoy run, and the truthful CLOSED certificate rejects 100% of all one-edit decoys and 100% of random minimal DFAs with at most n states",
+  "H3_closed_smaller": "mean CLOSED rows < mean TABLE rows",
+  "H4_state_only_unsound": "STATE_ONLY accepts at least one coherent wrong rule",
+  "H5_onerow_overfits": "the A-fitted one-row certificate rejects 100% of the A runs and less than 100% of the held-out B runs",
+  "H6_cost_order": "mean CLOSED < mean TABLE < mean TRACE",
+  "H7_replication": "the replication salt repeats H1-H6",
+  "H8_external_review": "external review is BLOCKED"
+ },
+ "verdict_rule": "TRANSITION_CLOSURE_CERTIFICATE_SUPPORTED iff H1-H7; H8 external review is BLOCKED.",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "hypothesis": "H8_external_review"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e333/certificates.py": "d3c54e1d66b9c37447f97222635886cb95c8e08328648cffd4c992643e0611d9",
+  "cain/cain2027/e333/run.py": "c2e373be9efe8246d7f0599c114c4cc417a34036178109302795a0f6114e7f57"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e332/automata.py": "3570c31aa05133927c494156487564eb687a9a6f3653043e69418531ba6af33d",
+  "cain/cain2027/e332/learner.py": "c3b04933ae7fd2b59775b4e6b81c431658b9cb4f99473e326e1bd8d3a0b8caa5"
+ },
+ "salt_commitment_sha256": {
+  "primary": "e63037659881efaa84960103393ba4fed444dd2558d9405d5b384a9f2c7a58d5",
+  "replication": "5931badfd86ca64a71944024254c4257eae798c0cbd7b588cf792c491db62c18"
+ },
+ "limits": [
+  "constructed minimal DFAs over {0,1} with 4-5 states; horizon 12; two salts; one host",
+  "coverage is measured over all one-edit decoys and seeded random minimal DFAs of 3..6 states, not over every DFA",
+  "the closed-certificate soundness argument holds for DFAs with at most n states; >n behaviour is descriptive",
+  "the one-row certificate is fitted to a designed one-edit decoy, not an optimal adversary",
+  "the truthful anchor is honest by construction; a conditional argument, not a deployment claim",
+  "external reviewer NOT OBTAINED; same team wrote worlds, learner, certificates and verifier",
+  "0 model calls, 0 API spend, no weights changed; no third-party audit; not general intelligence"
+ ]
+}

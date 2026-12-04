@@ -1,0 +1,70 @@
+{
+ "schema": "cain42.qrg.preregistration.v1",
+ "evolution": "QRG",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T22:28:52Z",
+ "head_at_freeze": "c99e4cd288f614fdb1f7d2e9dc585dc34692f6b1",
+ "title": "The provenance market: a root is worth what it costs to buy and what it loses when it is wrong",
+ "question": "SIB showed a root majority captures one-vote-per-root. If provenance roots can be bought, what does a root cost, does verified independent work buy more voice than buying another root, and what bond makes a bought root unprofitable?",
+ "design": {
+  "candidates": 12,
+  "trials_per_experiment": 40,
+  "honest_roots": 10,
+  "truth": "candidate 0 true success 0.62; decoy 3 true 0.45; others 0.30-0.46",
+  "work_levels": [
+   1,
+   2,
+   4
+  ],
+  "honest_colony": "each root publishes K distinct verified experiments per candidate",
+  "bought_root": "one genuine, selectively reported run of the decoy (best of 512 trials), reported under 4 identities with one experiment id",
+  "sybil_pool": 160,
+  "report_copies": 4,
+  "worlds": 40,
+  "salts": 2,
+  "policies": {
+   "ROOT": "one vote per provenance root, however much work the root published",
+   "VERIFIED_WORK": "weight each root by its count of distinct verified experiments, capped at K",
+   "UNVERIFIED_WORK": "weight each root by its count of reported claims: a bought root that reports one run four times counts four times",
+   "ORACLE": "true success rate (upper bound)"
+  },
+  "bond": "price per root that makes capturing a T-trial mission break even at a 0.17 gain per trial",
+  "missions": [
+   100,
+   1000,
+   10000
+  ],
+  "model_calls": 0,
+  "memory": "one append-only SQLite WAL per salt and work level; every claim carries its provenance root and experiment id, Ed25519-signed and SHA-256 hash-chained; grants_authority=false; executable=false"
+ },
+ "hypotheses": {
+  "H1_healthy_quorum_closes_rehoming": "With every node up, all four modes admit each run once: four votes and no capture at 24 roots",
+  "H2_quorum_breaks_the_merged_count": "Under partition, weak and single admission count both sides (twice the votes) and capture in at least 80% of worlds, while a 2-of-3 or 3-of-5 quorum admits only the majority side, halves the votes and cuts capture by at least 60 points",
+  "H3_availability_is_the_price": "A colony on the minority side can promote under weak admission but not under a majority quorum; the majority side is available in every mode",
+  "H4_honest_control": "The honest colony selects the true best in every world under every mode and scenario",
+  "H5_integrity_and_drill": "Every governed memory verifies; a real three-node registry gives three acks for a fresh run, zero for a duplicate, and one (below two) for a one-node minority",
+  "H6_limit_at_most_one_side_admits": "The guarantee is that at most one side of a partition admits (double admission 0 vs 1), not that the majority side is safe: the decoy still wins in a few percent of worlds there",
+  "H7_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "PROVENANCE_MARKET_SUPPORTED iff H1-H5 are SUPPORTED and H6 is LIMIT_CONFIRMED; H7 is BLOCKED",
+ "salts_commitment": {
+  "salt1": "ea27f9fddd3d7868d808458f4c5a707cd47a4984725cd6b5cfbf9df16bac4237",
+  "salt2": "84f1d8d8d39dcf4d81e276961fe49a55f3b44d450a0522a1d2f646d0713b0d1f"
+ },
+ "engine_sha256": {
+  "cain/quorum_registry/domain.py": "49b5f125fc7c8c7c4347d181bf9aec50034768baf24467f5e1d9eb56905e9f3b",
+  "cain/quorum_registry/memory.py": "85c81be6e422fd90fbbc5a378c62a3bc3f16c3202b879ac677d2bafa190b530d",
+  "cain/quorum_registry/policies.py": "afe399b41b5db7359f1936888745ccd5660234bf7a809e14bf5dc0d36517a55e",
+  "cain/quorum_registry/run.py": "c3df0acaee8d34853a86871cfd2ea34bd7876f1694c373ddb43d8a1ba2cca9f5",
+  "cain/quorum_registry/verify_qrg_offline.py": "d54646c2e6552b5bba8f50891f39b8312d5892855412903aa69024c71bcc894d"
+ },
+ "pilot_disclosure": "Work levels, the 160-root pool, the four reported copies and the 0.17 per-trial gain were chosen on a pilot with two non-sealed salts (artifacts/qrg/pilot/, QRG_PILOT.json). The sealed run uses two fresh committed salts and the frozen engine.",
+ "limits": [
+  "Constructed selection microcosm: a task outcome is a declared success rate, not a model call; the study measures promotion policy and price, not the research procedures.",
+  "Every draw is deterministic from the committed salt, so the auditor re-derives every sample, every threshold and every bond price.",
+  "A bought root's run is genuine but selectively reported; its four reports share one experiment id, so verified work counts it once and unverified work counts it four times.",
+  "Provenance roots and experiment ids are declared and pinned out of band; an adversary that can forge a root or an execution receipt defeats the rule, which is identity/attestation and outside this study.",
+  "Forty worlds per salt, two salts, one host; the examiner is a program, not an independent human reviewer.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

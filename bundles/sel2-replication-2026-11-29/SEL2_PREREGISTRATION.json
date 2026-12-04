@@ -1,0 +1,41 @@
+{
+ "schema": "cain42.sel2.prereg.v1",
+ "frozen_at": "2026-11-29T12:01:11Z",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "question": "Confirmatory replication of SEL-1 with fresh salts: is selection headroom small, and does library growth harm?",
+ "relation": "SEL-1 (OMEGA-000000901) reported oracle headroom +0.0169/+0.0161 and growth +0.052..+0.075 over the two-mechanism control. SEL-2 re-runs the identical protocol on two fresh committed salts before any result exists.",
+ "design": {
+  "library": [
+   "STUMP",
+   "TREE2",
+   "X2"
+  ],
+  "fit": 80,
+  "selection": 160,
+  "test": 200,
+  "policies": [
+   "FIRST40",
+   "ALL160",
+   "MARGIN",
+   "PAIRED",
+   "FIXED_TREE2",
+   "FIXED_X2",
+   "RANDOM",
+   "ORACLE"
+  ],
+  "environments": "36 per salt (12 two-group XOR, 12 three-group XOR, 12 shallow)",
+  "note": "same code and thresholds as SEL-1; only the salts are new"
+ },
+ "hypotheses": {
+  "R1_little_headroom": "ORACLE minus the best real policy is <= 0.03 on both salts (SEL-1 measured ~0.017).",
+  "R2_no_harm": "Every real policy is at least FIXED_TREE2 - 0.02 on depth-3 environments on both salts.",
+  "R3_margin_not_worse": "MARGIN is at least FIRST40 - 0.01 and at least ALL160 - 0.02 on both salts.",
+  "R4_deterministic": "Recomputing every environment reproduces every row exactly on both salts."
+ },
+ "verdict_rule": "REPLICATION_CONFIRMED iff R1-R4 SUPPORTED on both salts",
+ "pilot_disclosure": "None. Thresholds are SEL-1's; fresh salts.",
+ "salt_commitments": [
+  "7f8870342bd430e42f243e6c9050772203db8b5edc44d5d5f20d5704edca3f7f",
+  "247dfd8f951d73f4cbd66bd2232123f10af7d3011a88845dd3b5121ea7349900"
+ ]
+}

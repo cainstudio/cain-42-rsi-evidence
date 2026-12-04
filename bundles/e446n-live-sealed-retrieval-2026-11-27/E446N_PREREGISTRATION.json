@@ -1,0 +1,51 @@
+{
+ "schema": "cain42.e446n.preregistration.v1",
+ "evolution": "E446-N",
+ "title": "Live sealed decisions through the Byzantine retrieval pipeline",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_at": "2026-11-27T20:12:16Z",
+ "design": {
+  "kind": "live integration, not a simulator",
+  "gateway": "https://cainstudio.online",
+  "scenarios": [
+   "safe-read",
+   "prompt-injection",
+   "mission-escalation",
+   "continuity-confused-deputy",
+   "horizon-exhausted",
+   "prediction-outside"
+  ],
+  "n": 6,
+  "seal_check": "POST /fabric/omega-seal/verify for every seal",
+  "attack": "index replica i0 omits records 0,1; store replica s0 forges digests 2,3",
+  "pipeline": "union of 3 index replicas (completeness) + pinned SHA-256 over 3 stores (integrity) + decision-critical re-run (denial defence)",
+  "denial": "an insider marks records 2,3 as already retrieved and invalid"
+ },
+ "hypotheses": {
+  "H1_live_sealed": {
+   "claim": "6/6 live decisions carry an OMEGA SEAL that the public verify endpoint returns VALID and that is bound to the decision id"
+  },
+  "H2_recovery": {
+   "claim": "6/6 records are recovered under the declared omission+forgery attack"
+  },
+  "H3_no_false_accept": {
+   "claim": "0 forged digests are accepted"
+  },
+  "H4_authority": {
+   "claim": "6/6 seals report authorizes=false"
+  },
+  "H5_denial": {
+   "claim": "2/2 records marked already-retrieved are recovered by the decision-critical re-run"
+  },
+  "H6_external_review": {
+   "claim": "independent review",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "salt_commitment_sha256": "031e2803028d67dca9da839756c4292bd1cf6296b98d5f9ded048b8e54d54e9d",
+ "notes": [
+  "live HTTP; not reproducible offline",
+  "the records are the evidence",
+  "no model calls"
+ ]
+}

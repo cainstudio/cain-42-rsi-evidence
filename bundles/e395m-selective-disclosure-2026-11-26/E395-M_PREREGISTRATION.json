@@ -1,0 +1,49 @@
+{
+ "schema": "cain42.e395m.preregistration.v1",
+ "evolution": "E395-M",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T19:08:09Z",
+ "head_at_freeze": "fcd0d22fbbc4c8b2fc54890efe30fd2325ec4f00",
+ "title": "Field-Level Selective Disclosure in a Governed Shared Memory",
+ "question": "Every agent can see every action, but a trust domain also needs scoped reads. Can a governed memory serve only the fields a reader's scope allows, with proofs that let the reader recompute the signed record root?",
+ "scope": "single-host reference implementation of the governed shared memory the owner directive describes",
+ "design": {
+  "records": 60,
+  "fields": [
+   "record_id",
+   "status",
+   "amount",
+   "payload",
+   "timestamp"
+  ],
+  "scopes": {
+   "FULL": "all",
+   "ANALYST": "no payload",
+   "AUDITOR": "status+timestamp",
+   "NONE": "none"
+  },
+  "views": 240,
+  "verdict_rule": "FIELD_LEVEL_DISCLOSURE_SUPPORTED iff H1-H5 hold. H6 external review BLOCKED."
+ },
+ "hypotheses": {
+  "H1_full_scope_verifies": "every FULL view carries all fields and verifies",
+  "H2_scoped_reads_no_leak": "restricted scopes serve only permitted fields; no hidden field or value",
+  "H3_visible_fields_recompute_root": "visible fields + proofs recompute the signed root",
+  "H4_forged_field_rejected": "a changed visible field fails verification",
+  "H5_hidden_value_absent": "a hidden payload value is absent from the served view",
+  "H6_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e395m/run.py": "81b81ab31d7fb14b3fbc38b4d3bb2dfc944d82f774ccd7bc4f45960eaf5a7ffc"
+ },
+ "salt_commitment_sha256": {
+  "primary": "94f3ca243dd6b930975e5d0c5e253764de2dc9a81ddba0e9d4e40b31e593a748",
+  "replication": "8db2a0cd524a79fc00044f8c1b1239cad7354d31888a245e268e7766285c9d7f"
+ },
+ "limits": [
+  "constructed records, five fields, four fixed scopes",
+  "the proof covers visible fields; hidden values are not proven",
+  "scope enforcement is a server-side field filter; clients must verify",
+  "external reviewer NOT OBTAINED"
+ ]
+}

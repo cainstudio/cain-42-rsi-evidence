@@ -1,0 +1,42 @@
+{
+ "schema": "cain42.e362b.preregistration.v1",
+ "evolution": "E362-B",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T13:43:43Z",
+ "head_at_freeze": "a6dbf4b3e85f380ee3568e716a284298b75fe545",
+ "title": "Batched Anchoring: one Byzantine notarization covers a batch, every entry keeps a proof",
+ "question": "E357-A anchors every lift with one live PBFT call. Can a batch of ledger entries be covered by a single Merkle root anchored once in the live quorum, with a per-entry inclusion proof that verifies offline against the anchored root and the receipt?",
+ "motivation": "A per-action anchor is a synchronous authorization gate but costs one consensus round per action. Batching turns the anchor into a periodic commitment: one round covers N entries, and each entry stays independently verifiable because its Merkle inclusion proof binds it to the anchored root.",
+ "design": {
+  "kind": "live batching study",
+  "merkle": "leaf = sha256('leaf|' + entry_hash); node = sha256('node|' + left + right); odd promote",
+  "batches": "8 ledger entries in two batches of 4",
+  "accept_rule": "a batch is usable only if the live quorum returns NOTARIZED for its root and the receipt verifies offline",
+  "verdict_rule": "BATCHED_ANCHOR_PROOFS iff two live anchors each return NOTARIZED and verify offline; all eight per-entry inclusion proofs recompute to their anchored root; a tampered entry fails its proof; an unreachable anchor fails closed and records nothing; the anchor-call reduction over per-entry anchoring is at least 4x. H6 external review is BLOCKED.",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_batched_anchors": "two live anchors each return NOTARIZED and verify offline",
+  "H2_inclusion_proofs": "all eight per-entry inclusion proofs verify against their anchored root",
+  "H3_tamper_rejected": "a tampered entry fails its inclusion proof",
+  "H4_anchor_down_writes_nothing": "an unreachable anchor fails closed and records nothing",
+  "H5_anchor_call_reduction": "two anchors cover eight entries (4x fewer than per-entry anchoring)",
+  "H6_external_review": "an external reviewer has not reviewed this study (BLOCKED)"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e362b/run.py": "1b89da23b1934c0efa3ac5fc6b2dc110de4ea4f11dbae25a9665d4ed142e0e17"
+ },
+ "dependency_sha256": {
+  "cain/jit_capability.py": "75a6cf5d15a680e2e7845b707d36e9842389840ca7cdf59a1e251c4a3cb40e94",
+  "scripts/cain42_bft/verify_qaas_receipt.py": "609e1d41656a32eb0e873714c9975662bb070ff47ecf0dd5c810502577e9884f",
+  "scripts/cain42_bft/verify_pbft_qc_bundle.py": "1d90370f3ab7270d95b4c104f2dda318ea9b21fe062c99da9b58d78da9234132"
+ },
+ "limits": [
+  "Live study: the QaaS cluster was reachable at run time; receipts and proofs verify offline.",
+  "The batching coordinator is study-side; the issuer still anchors per entry when the gate is enabled.",
+  "A batch is anchored after its entries are written; the per-entry proof makes each entry verifiable, but the synchronous accept gate of E357-A is not combined with batching here.",
+  "The cluster is cain-mr-03, quarantined for customer anchoring; a study anchor, not a customer safety claim.",
+  "One host; 0 model calls; external reviewer NOT OBTAINED; no third-party audit."
+ ],
+ "signature_note": "self-generated Ed25519 (integrity, not identity)"
+}

@@ -1,0 +1,71 @@
+{
+ "schema": "cain42.e376m.preregistration.v1",
+ "evolution": "E376-M",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T17:06:52Z",
+ "head_at_freeze": "832ccf082305e8d8eef53e921f7ce0fa7ff30786",
+ "title": "The Minimax Row Allocation: Uniform Coverage Is Optimal When the Adversary Chooses the Row",
+ "question": "E375 showed the exact boundary check costs the action's fan-in k. When that is too expensive, how should a fixed budget s < k be allocated over the used set U? Is uniform coverage optimal against an adversary that chooses the row, and when does prioritising some rows win?",
+ "motivation": "E375's named next step: the used-set fan-in and the cost of the exact check; allocation under a fixed budget.",
+ "design": {
+  "engine": "E306 worlds/grammar pinned; E364/E306 best-of-5 greedy certificate",
+  "instances": "2 salts x 2 conditions (T2_K2; T3_K3) x 6 worlds = 24 sealed; 8 development worlds",
+  "k_values": [
+   64,
+   128
+  ],
+  "budget": 32,
+  "uses": 60,
+  "windows": [
+   "W1",
+   "W5",
+   "PERSISTENT"
+  ],
+  "arms": [
+   "UNIFORM",
+   "SKEW",
+   "RANDOM",
+   "FULL"
+  ],
+  "adversaries": [
+   "UNRESTRICTED",
+   "TOP_ONLY"
+  ],
+  "skew": "the top k/8 rows every use, the rest every ceil((k-k/8)/(32-k/8)) uses",
+  "endpoint": "worst-case latency (uses) and wrong uses for a drift starting just after the row's read",
+  "verdict_rule": "MINIMAX_ROW_ALLOCATION_SUPPORTED iff H1-H6 and H8 pass; H7 external review is BLOCKED"
+ },
+ "hypotheses": {
+  "H1_uniform_bound": "the uniform rotation's persistent latency is exactly ceil(k/32) = 2 (k=64) and 4 (k=128) under an unrestricted adversary in 12/12 primary instances",
+  "H2_skew_is_exploitable": "a k/8-prioritised skew has a neglected-row latency of 3 (k=64) and 7 (k=128), above uniform, under an unrestricted adversary in 12/12 primary instances",
+  "H3_skew_wins_when_restricted": "under a top-only adversary the skew detects in 1 use while uniform takes ceil(k/32) in 12/12 primary instances",
+  "H4_random_has_no_bound": "the random allocation's realised persistent latency is at least 2x uniform in at least 11/12 primary instances",
+  "H5_cost_equal": "uniform, skew and random all cost 32 rows/use and FULL costs 256 in 12/12 primary instances",
+  "H6_replication": "H1-H5 and H8 all hold on the 12 replication instances",
+  "H7_external_review": "external review is BLOCKED",
+  "H8_dev_selection": "development-only selection chooses UNIFORM; on the sealed set it has the minimum unrestricted persistent latency within the 32-row budget in 12/12"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e376m/run.py": "eac72d53b4f707f8b51ad2664876bea2fc06bde3d4e5f9b2d78893225e312f95"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e364/run.py": "72ca234c4d2b3e04c72a281414a468204448fc486e769ebb5047ff10f19716ee",
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788",
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1"
+ },
+ "salt_commitment_sha256": {
+  "primary": "61846ed03feedf9c43c32bb7c63967508561769644ed86d5135bc5d4af38f8fc",
+  "replication": "4e03efd3eb364503034b04e359dea6189814de75e60a868c78fbfbb11e57c504"
+ },
+ "limits": [
+  "constructed exact-length DNF worlds; greedy certificate",
+  "one fixed used set of k rows; a per-use varying set is not modelled",
+  "the timing adversary chooses the row and the injection use; the schedule is public",
+  "the random arm's realised worst is measured over 200 schedules and reported with a 5th percentile",
+  "latency in uses, not wall-clock",
+  "bounded dev-only selection over four allocations, not compounding or general intelligence",
+  "one host; 0 model calls; $0 API; 0 weights",
+  "engine source withheld; the standalone verifier recomputes every value",
+  "external reviewer NOT OBTAINED; no third-party audit; not general intelligence"
+ ]
+}

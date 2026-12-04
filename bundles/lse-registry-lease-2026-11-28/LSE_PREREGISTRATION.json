@@ -1,0 +1,71 @@
+{
+ "schema": "cain42.lse.preregistration.v1",
+ "evolution": "LSE",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T22:49:24Z",
+ "head_at_freeze": "6d85558c1d5aa9a6afc5f274af0f4e0c379c0f4f",
+ "title": "The provenance market: a root is worth what it costs to buy and what it loses when it is wrong",
+ "question": "SIB showed a root majority captures one-vote-per-root. If provenance roots can be bought, what does a root cost, does verified independent work buy more voice than buying another root, and what bond makes a bought root unprofitable?",
+ "design": {
+  "candidates": 12,
+  "trials_per_experiment": 40,
+  "honest_roots": 10,
+  "truth": "candidate 0 true success 0.62; decoy 3 true 0.45; others 0.30-0.46",
+  "work_levels": [
+   1,
+   2,
+   4
+  ],
+  "honest_colony": "each root publishes K distinct verified experiments per candidate",
+  "bought_root": "one genuine, selectively reported run of the decoy (best of 512 trials), reported under 4 identities with one experiment id",
+  "sybil_pool": 160,
+  "report_copies": 4,
+  "worlds": 40,
+  "salts": 2,
+  "policies": {
+   "ROOT": "one vote per provenance root, however much work the root published",
+   "VERIFIED_WORK": "weight each root by its count of distinct verified experiments, capped at K",
+   "UNVERIFIED_WORK": "weight each root by its count of reported claims: a bought root that reports one run four times counts four times",
+   "ORACLE": "true success rate (upper bound)"
+  },
+  "bond": "price per root that makes capturing a T-trial mission break even at a 0.17 gain per trial",
+  "missions": [
+   100,
+   1000,
+   10000
+  ],
+  "model_calls": 0,
+  "memory": "one append-only SQLite WAL per salt and work level; every claim carries its provenance root and experiment id, Ed25519-signed and SHA-256 hash-chained; grants_authority=false; executable=false"
+ },
+ "hypotheses": {
+  "H1_lease_closes_split_brain": "Quorum and lease admit only the majority side (48 votes, at most 10% capture), the stale lease counts both sides (96 votes) and captures, and a heal dedupe collapses the duplicates (4 votes, 0%)",
+  "H2_staleness_is_measured": "The lease admits nothing after expiry while the stale lease admits 12 roots times four runs; the difference is the staleness a lease removes",
+  "H3_the_bug_looks_available": "A colony on the minority side is unavailable under quorum and lease after expiry, but the stale lease reports it live: availability is not safety",
+  "H4_healing_must_reconcile": "A heal dedupe discards the stale side's 48 run assignments and collapses the count to four; the lease has nothing to discard",
+  "H5_honest_control": "The honest colony selects the true best in every world under every regime",
+  "H6_integrity_and_no_authority": "Every governed memory verifies chain and signatures, refuses a replayed nonce, detects tampering and refuses authority from memory",
+  "H7_limit_a_lease_cannot_make_the_minority_live": "The guarantee is bounded staleness plus a reconciliation, not availability: the minority stays down and its work is discarded or never admitted",
+  "H8_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "PROVENANCE_MARKET_SUPPORTED iff H1-H5 are SUPPORTED and H6 is LIMIT_CONFIRMED; H7 is BLOCKED",
+ "salts_commitment": {
+  "salt1": "8e23d76de369a041ed4a985e75d8251075fe0f24e35f2a95410341463e3f2af4",
+  "salt2": "b1bd122896c293f01a66342779b1d7f68b21698a2cfd753a87cb9e8f7e49550d"
+ },
+ "engine_sha256": {
+  "cain/registry_lease/domain.py": "a179f633dd775cfcebc918620644b89efbfa0167b8012bab56ff57b3aba77395",
+  "cain/registry_lease/memory.py": "37f180f68c8bc05005925572e1d039fb16b004b10239b1e5826cb6fd7290e520",
+  "cain/registry_lease/policies.py": "c72162f648e845b8a39331167ec84da63a6b8ff7f56f167ec2fb7a5f67989d0c",
+  "cain/registry_lease/run.py": "8a8ebc534aeaf1b8187467f830effcc82761a4e8985f002a06d9bfaa9470fbbb",
+  "cain/registry_lease/verify_lse_offline.py": "0a8831e54813d7a47d80debb9f8ba34bc92de22bf5e697e645530128e9eacd7c"
+ },
+ "pilot_disclosure": "Work levels, the 160-root pool, the four reported copies and the 0.17 per-trial gain were chosen on a pilot with two non-sealed salts (artifacts/lse/pilot/, LSE_PILOT.json). The sealed run uses two fresh committed salts and the frozen engine.",
+ "limits": [
+  "Constructed selection microcosm: a task outcome is a declared success rate, not a model call; the study measures promotion policy and price, not the research procedures.",
+  "Every draw is deterministic from the committed salt, so the auditor re-derives every sample, every threshold and every bond price.",
+  "A bought root's run is genuine but selectively reported; its four reports share one experiment id, so verified work counts it once and unverified work counts it four times.",
+  "Provenance roots and experiment ids are declared and pinned out of band; an adversary that can forge a root or an execution receipt defeats the rule, which is identity/attestation and outside this study.",
+  "Forty worlds per salt, two salts, one host; the examiner is a program, not an independent human reviewer.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

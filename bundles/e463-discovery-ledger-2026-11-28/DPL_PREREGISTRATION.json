@@ -1,0 +1,79 @@
+{
+ "schema": "cain42.dpl.preregistration.v1",
+ "evolution": "E463-D / DPL",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T15:14:30Z",
+ "head_at_freeze": "3a50f943c8aba5e98f979db3ce78af22796abebe",
+ "title": "The discovery ledger: stop promoting one winner; promote every candidate that earns it",
+ "question": "Forty agents share one governed memory over forty candidates: four material improvements (+0.10 per trial), six weak (+0.03), thirty nulls. A calibrated boundary stops the colony promoting noise, but ABP's policy stops at the *first* crossing and abandons the rest of the budget. If the same boundary, the same budget and the same family-wise guarantee are kept, does a colony that keeps spending and promotes every candidate that earns its own evidence find more real improvements than a colony that promotes one winner?",
+ "design": {
+  "candidates": 40,
+  "material": 4,
+  "weak": 6,
+  "null": 30,
+  "effects": {
+   "material": 0.1,
+   "weak": 0.03,
+   "null": 0.0
+  },
+  "material_bar": 0.06,
+  "p0": 0.5,
+  "trials_per_block": 64,
+  "budget_blocks_per_campaign": 160,
+  "k_max_looks": 16,
+  "alpha": 0.05,
+  "alpha_per_candidate": 0.00125,
+  "correction": "Bonferroni over 40 candidates",
+  "boundary": "Pocock-shaped constant, integer cutoffs solved by exact binomial DP",
+  "campaigns_per_salt": 900,
+  "salts": 2,
+  "heldout_trials": 1024,
+  "agents": [
+   "atlas",
+   "borealis",
+   "cetus",
+   "draco"
+  ],
+  "shard": 10,
+  "arms": [
+   "oracle",
+   "first",
+   "all",
+   "pilot"
+  ],
+  "pilot_policy": "one block on all forty, keep the top eight by z, spend the rest on them",
+  "model_calls": 0,
+  "api_spend_usd": 0.0
+ },
+ "hypotheses": {
+  "H1_single_winner_wastes_budget": "the stop-at-first arm uses at most 65% of the 160-block budget on both salts",
+  "H2_discovery_engine_finds_more": "the continue-and-promote arm finds at least 1.8x the material improvements of the stop-at-first arm on both salts",
+  "H3_error_still_controlled": "the continue-and-promote arm's null promotion rate stays at or below 6% on both salts",
+  "H4_multiple_per_campaign": "the continue-and-promote arm finds at least two material improvements in at least 90% of campaigns, on both salts",
+  "H5_near_oracle": "the continue-and-promote arm reaches at least 75% of the oracle's material count on both salts",
+  "H6_refinement_adds_nothing": "the pilot-and-concentrate arm's material count is no more than 0.10 above the continue arm's, on both salts",
+  "H7_heldout_effect": "the mean held-out effect of continue-arm promotions is at least 0.05 on both salts",
+  "H8_governance": "the signed memory chain verifies, replay is refused, tenant isolation holds, memory grants no authority, tampering is detected and the audit campaign promotes at least two material candidates, on both salts",
+  "H9_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "DISCOVERY_LEDGER_SUPPORTED iff H1-H8 hold; otherwise NOT_SUPPORTED",
+ "salts_commitment": {
+  "salt1": "8cbdab11a45398642769ce96f80145524d7d19f293b7aa1c3e2625d0f0ddf1cc",
+  "salt2": "3ca9a137fe36f3ce6016f6bbada14b28c25bf0000407ed3169878aec95ad0770"
+ },
+ "engine_sha256": {
+  "cain/discovery_ledger/domain.py": "e09aae2d24a5b7c41160443cd90a8448ddc659681907f39cd83f8a09a1731815",
+  "cain/discovery_ledger/memory.py": "133df46899316b4dc5878782ef6d276b3d90ff58d567ec3ce2df76649023dee0",
+  "cain/discovery_ledger/run.py": "581575da5b5f285714f91f7aafbaebb6e8072494b0b58427f16f41535d027ebb"
+ },
+ "limits": [
+  "Constructed 40-candidate world: four material (0.10), six weak (0.03), thirty nulls; deterministic draws from the committed salt.",
+  "The colony is simulated; it is not an LLM or a live MCPGate deployment.",
+  "The boundary is Bonferroni over 40 at an exact Pocock shape, so it is conservative.",
+  "Held-out effects use 1,024 fresh trials per promoted candidate and measure the promoted rule only.",
+  "The pilot policy is one fixed design (one block, top eight); other refinements are not tested.",
+  "Two salts on one host; external reviewer NOT OBTAINED; not general RSI."
+ ],
+ "namespace_note": "Published as E463-D / DPL with its own bundle (e463-discovery-ledger-2026-11-28), page (/dpl.html) and claim (C-DPL). Concurrent sessions own E461-M, E461-C, OSR, E462-A/ABP, CGO and other E4xx studies; no other result is used or claimed.",
+ "pilot_disclosure": "The effect sizes, the 160-block budget, the 900 campaigns, the H2 1.8x ratio, the H3 6% gate and the H6 zero-advantage form were selected on a pilot with two non-sealed salts. The sealed run uses two fresh committed salts and the frozen engine; the pilot salts are not in this bundle."
+}

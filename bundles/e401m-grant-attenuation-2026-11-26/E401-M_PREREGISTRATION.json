@@ -1,0 +1,49 @@
+{
+ "schema": "cain42.e401m.preregistration.v1",
+ "evolution": "E401-M",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T20:15:52Z",
+ "head_at_freeze": "a323beda171f547f1fe620e230ffa47bbfb0834e",
+ "title": "Grant Attenuation: A Delegate Cannot Hold More Than Its Parent",
+ "question": "Scope and freshness are bound to a reader. Can a grant be delegated without amplification \u2014 fields narrowing, expiry not growing, the parent link binding, and revocation of the root invalidating every descendant?",
+ "scope": "single-host reference implementation of the governed shared memory the owner directive describes",
+ "design": {
+  "chains": 60,
+  "cases": [
+   "VALID_1HOP",
+   "EXTRA_FIELD",
+   "LONGER_EXPIRY",
+   "VALID_2HOPS",
+   "REVOKED_ROOT",
+   "FORGED_PARENT"
+  ],
+  "fields": [
+   "record_id",
+   "status",
+   "amount",
+   "timestamp"
+  ],
+  "verdict_rule": "GRANT_ATTENUATION_SUPPORTED iff H1-H5 hold. H6 external review BLOCKED."
+ },
+ "hypotheses": {
+  "H1_valid_delegation_accepted": "one-hop subset with shorter expiry accepted",
+  "H2_field_amplification_refused": "a delegate adding a field is refused",
+  "H3_expiry_amplification_refused": "a delegate outliving its parent is refused",
+  "H4_chain_attenuates": "a two-hop narrowing chain is accepted",
+  "H5_revocation_cascades": "root revocation invalidates descendants; a forged parent is refused",
+  "H6_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e401m/run.py": "28276a66094e0786ee12f78683cb898185a6db76975d8ea6c288f230f77456a5"
+ },
+ "salt_commitment_sha256": {
+  "primary": "32ec56c438053212c5638be35b099338372e93274ac376a3ae5007b657f080a6",
+  "replication": "ab1e78a41393da51c0a4ef4a6a84cb393e52ed8c2888cf7176bb1f7ce44e03b3"
+ },
+ "limits": [
+  "constructed grants on one host",
+  "attenuation checked on the chain; enforcement is E397-M",
+  "revocation is a root flag; real propagation is needed",
+  "external reviewer NOT OBTAINED"
+ ]
+}

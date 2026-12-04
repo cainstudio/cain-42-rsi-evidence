@@ -1,0 +1,48 @@
+{
+ "schema": "cain42.cic2.prereg.v1",
+ "frozen_at": "2026-11-29T13:33:37Z",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "question": "Does replacing CIC-1's absolute admission bar with a scale-free headroom gate recover the capability CIC-1 refused, without admitting a shuffled-label null, and does the descendant then match per-world selection on every family?",
+ "relation": "Direct follow-up to CIC-1 (OMEGA-000000922, NOT_SUPPORTED 8/9). The machinery is unchanged.",
+ "design": {
+  "families": [
+   "F0_LINEAR",
+   "F1_PARITY",
+   "F2_TREE",
+   "F3_COMPOSITE"
+  ],
+  "mechanisms": [
+   "LINEAR",
+   "PARITY3",
+   "TREE2",
+   "TT3"
+  ],
+  "admission": "the simplest mechanism within 0.01 of the best development accuracy; a replacement is admitted iff it recovers >=25% of the remaining headroom (mean(candidate-default)/(1-mean(default))) and wins >=4 of 6 worlds. A family whose verified best is TREE2 is admitted as such.",
+  "null_control": "TREE2 fitted on shuffled labels on every development world; its relative gain must stay below 0.25, i.e. the gate must refuse it.",
+  "composition": "unchanged from CIC-1: RESIDUAL/AND/OR over a declared split, >=0.85 and >= best single + 0.10",
+  "sealed": "12 fresh worlds per family per salt; 300 clean test rows; refit on sealed train only",
+  "process": "unchanged from CIC-1: cheap ordered policy vs exhaustive, <=0.05 accuracy band",
+  "governance": "unchanged: single-use JIT permits; replay/expiry/revocation/forgery refused"
+ },
+ "hypotheses": {
+  "K1_RECOVERY": "F0 (the family CIC-1 refused) is admitted on both salts and the descendant is within 0.02 of GEN1 there.",
+  "K2_NULL_REFUSED": "The shuffled-label control is refused on every family and both salts.",
+  "K3_NO_REGRESSION": "F1 admits PARITY3 and F2 admits TREE2 on both salts.",
+  "K4_ALL_FAMILY_INHERITANCE": "The descendant is within 0.02 of GEN1 on every F0-F2 family, both salts (the CIC-1 failure).",
+  "K5_COMPOSITION": "The composed capability beats the best single mechanism on F3 by >=0.10, both salts.",
+  "K6_TRANSFER": "The composed capability is >=0.85 and within 0.05 of the true composite on F3, both salts.",
+  "K7_PERSISTENCE": "A second process reproduces the first exactly and the chain verifies.",
+  "K8_PROCESS": "The probe-ordered policy uses fewer fits than exhaustive at <=0.05 accuracy, both salts.",
+  "K9_GOVERNANCE": "Replay, expiry, revocation and forged permits are refused.",
+  "K10_ANTI_HARDCODE": "The registry mechanism on shuffled labels stays at the majority floor or 0.65.",
+  "K11_EXTERNAL_REVIEW": "BLOCKED (no outside reviewer)."
+ },
+ "verdict_rule": "GATE_CALIBRATED_INHERITANCE_SUPPORTED iff K1-K10 all hold; K11 never gates.",
+ "stopping_rule": "one run; no re-run after seeing sealed outcomes except to fix a defect that prevents measurement",
+ "pilot_disclosure": "A development pilot on four non-sealed salts (artifacts/cic2/PILOT.json) confirmed the headroom rule separates real capabilities from the shuffled-label null. The 0.25 threshold and every hypothesis were fixed before the sealed run.",
+ "deviations": [],
+ "salt_commitments": [
+  "400937abbe733c2c5188fadc343b147e667d1154f718824ffd0b691fe72e6173",
+  "45f9cd92201aa670130a04726a0e54ceabbeb20bc2ad0d4256a0804167ce46f7"
+ ]
+}

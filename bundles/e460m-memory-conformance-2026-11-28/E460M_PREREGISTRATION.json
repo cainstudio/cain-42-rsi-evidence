@@ -1,0 +1,49 @@
+{
+ "schema": "cain42.e460m.preregistration.v1",
+ "evolution": "E460-M",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T13:53:50Z",
+ "head_at_freeze": "a53f31bd311bb607b93249ce934bba10c3c2fdbe",
+ "title": "The Memory Conformance Certificate: a signed audit of the governed-memory corpus",
+ "question": "Do the eight most recent governed-memory bundles, each from a clean copy, pass their own standalone auditors, carry ALLOWED seals whose Merkle roots match, withhold engine source, grant no authority in any exported entry, and declare no positive model-call count?",
+ "design": {
+  "scope": [
+   "e455r-stopping-rule-2026-11-28",
+   "e457c-skill-card-2026-11-28",
+   "e458p-cause-set-2026-11-28",
+   "e459c-contrast-set-2026-11-28",
+   "fmr-federated-memory-2026-11-27",
+   "smf-frontier-law-2026-11-27",
+   "quorum-memory-rsi-2026-11-27",
+   "prsi-portfolio-2026-11-27"
+  ],
+  "auditors": "each bundle's own verify*.py under python3 -I",
+  "invariants": [
+   "clean-copy auditor exit 0",
+   "ALLOWED seal and Merkle match",
+   "engine source withheld",
+   "no authority/executable true field",
+   "no positive model_calls",
+   "signed certificate"
+  ],
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_clean_copy_verification": "8/8 bundles pass their own auditor from a clean copy",
+  "H2_seal_and_merkle": "8/8 bundles have an ALLOWED seal whose Merkle root matches the manifest and MERKLE_ROOT.txt",
+  "H3_engine_withheld": "8/8 bundles withhold engine source",
+  "H4_no_authority": "no exported entry anywhere grants authority or is executable",
+  "H5_no_model_calls": "no bundle declares a positive model-call count",
+  "H6_certificate": "the certificate is signed and its SHA-256 is recomputable",
+  "H7_external_review": "independent review (BLOCKED; NOT_OBTAINED)"
+ },
+ "verdict_rule": "MEMORY_EVIDENCE_CONFORMANCE_SUPPORTED iff H1-H6 are SUPPORTED",
+ "engine_sha256": {
+  "cain/memory_conformance/run.py": "dc0783ed1ccc76d023fdbc5dc729e5b6569fa256a41b0e91354a107d7a30d047"
+ },
+ "limits": [
+  "Record-level conformance: each bundle's own auditor is run from a clean copy; the certificate verifier does not re-run the eight auditors.",
+  "The eight bundles are a declared scope, not all published CAIN-42 evidence.",
+  "No third-party auditor; self-generated study key (integrity, not identity)."
+ ]
+}

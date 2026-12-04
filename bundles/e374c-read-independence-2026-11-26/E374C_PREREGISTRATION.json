@@ -1,0 +1,53 @@
+{
+ "schema": "cain42.e374c.preregistration.v1",
+ "evolution": "E374-C",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T16:36:09Z",
+ "head_at_freeze": "ec1c5d09491d0e757fdc76cfe57b869038612a4e",
+ "title": "Read Independence: a majority of reads is not a quorum if the reads share the fault",
+ "question": "E372-N showed three reads beat one under independent noise. What if the three reads share the same 5% fault, and can a second independent source repair a source-specific fault without repairing a world fault?",
+ "design": {
+  "instances": "2 salts x 2 grammars x 6 worlds = 24; two drift cases = 48 episodes",
+  "policies": [
+   "INDEP_R3",
+   "SINGLE_SHARED",
+   "SHARED_R3",
+   "DUAL_SOURCE",
+   "DUAL_WORLD"
+  ],
+  "uses": 60,
+  "second_at": 10,
+  "lease": 32,
+  "verdict_rule": "READ_INDEPENDENCE_REQUIRED iff H1-H6 pass; H7 external review is BLOCKED"
+ },
+ "hypotheses": {
+  "H1_independent_reads_work": "INDEP_R3 is exact with 0 false revocations in 24/24 primary episodes",
+  "H2_shared_read_fault_breaks_majority": "SHARED_R3 is exact and clean in at most 6/24 primary episodes",
+  "H3_second_source_repairs_source_fault": "DUAL_SOURCE is exact with 0 false revocations in at least 22/24 primary episodes",
+  "H4_world_fault_defeats_both_sources": "DUAL_WORLD fails to end exact in at least 22/24 primary episodes",
+  "H5_second_source_cost": "the second source costs at most twice the three-read majority",
+  "H6_replication": "H1-H4 hold on replication",
+  "H7_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e374c/run.py": "ab817572f9cffb941833aa7bd72286573d4b7f89eb6ddb988f2f368be0afc062"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e358/run.py": "a492132e6fe699fb786430e1ae6eb45f672178c8fbd6f16f0e3478fd04820d2c",
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788",
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1"
+ },
+ "salt_commitment_sha256": {
+  "primary": "26ba1ce2f39016a1eddb1ade311aa06a6615e5f6c5fe990cde38a9dc4b18238b",
+  "replication": "6bd9468d976c808a5e9c74aa6289a7e54683046d403398511c4f43ab1fbcf217"
+ },
+ "limits": [
+  "constructed exact-length DNF worlds; one-row drifts only",
+  "the shared fault is one 5% channel; correlated multi-channel models are not tested",
+  "the second source is clean by design in DUAL_SOURCE (a study control, not a free lunch)",
+  "the union lease is a fixed public order; tie = no change",
+  "labels are a design cost, not money or latency; one host; 0 model calls; $0 API",
+  "engine source withheld; the standalone verifier recomputes the arithmetic and hypotheses",
+  "external reviewer NOT OBTAINED; no third-party audit; not general intelligence"
+ ]
+}

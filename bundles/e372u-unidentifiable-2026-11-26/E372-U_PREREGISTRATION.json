@@ -1,0 +1,47 @@
+{
+ "schema": "cain42.e372u.preregistration.v1",
+ "evolution": "E372-U",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T15:54:33Z",
+ "head_at_freeze": "77a8aa0fd771cda2341d01bd394ce401157ceb7f",
+ "designation": "E372-U: the E372 identifier belongs to a concurrent study; this is the unidentifiability study.",
+ "title": "The Unidentifiability of Common-Mode Error",
+ "question": "Is a common-mode channel detectable from labels alone?",
+ "scope": "collective correctness under Byzantine error, conditional on independence at every layer",
+ "design": {
+  "worlds": 12,
+  "salts": 2,
+  "oracles": 5,
+  "construction": "3 honest share ch=R xor R*, 2 truth-tellers; majority label = R*",
+  "learner": "E281 exact-cover, CAP 16,000",
+  "budget": 100,
+  "audit_rows": 80,
+  "verdict_rule": "COMMON_MODE_UNIDENTIFIABLE_SUPPORTED iff H1-H5 hold"
+ },
+ "hypotheses": {
+  "H1_claim_is_the_alternative": "claim == R* in >=8/12 primary",
+  "H2_claim_is_never_the_truth": "claim == R in 0/12",
+  "H3_truth_audit_rejects": "truthful audit rejects in >=8/12",
+  "H4_claims_are_consistent": "every claim is a consistent unique cover",
+  "H5_replication": "replication repeats H1-H3",
+  "H6_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e372u/run.py": "6c251ecb6be3aa21835661cc1047f280ba3dfc9b4e584871ec1cfde91bc430ad"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e281/covers.py": "d1806b16b7a3227fde9c45d84e848a695d875e15469499c3b94adf28d35e6820",
+  "cain/cain2027/e281/world.py": "028247f4df19a05e5e54feb6ebe99e27f8955a0180e6203c9704a0f14aa2b706",
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788"
+ },
+ "salt_commitment_sha256": {
+  "primary": "f6a11bdac281c8063ee11529d3147ea44477e948764c36921d6411246154ffd6",
+  "replication": "cbef49b3e02fd18c6e9e51e1ffa8afb5a633988f1dec53be1fd6e5931d56420d"
+ },
+ "limits": [
+  "constructed worlds; R* is a one-literal alternative",
+  "the shared channel is by construction",
+  "a coherent claim is the finding",
+  "one host; 0 model calls; external reviewer NOT OBTAINED"
+ ]
+}

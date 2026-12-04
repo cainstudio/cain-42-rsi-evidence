@@ -1,0 +1,39 @@
+{
+ "schema": "cain42.e394m.preregistration.v1",
+ "evolution": "E394-M",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T18:54:14Z",
+ "head_at_freeze": "569b2b2758230bc956cf0f7f4d916efbf1a7cb8c",
+ "title": "Verifiable Compaction and True Erasure in a Governed Shared Memory",
+ "question": "E392-M named the open limit: true byte-level erasure needs compaction and is not claimed. Can a governed memory compact a certified prefix, actually erase its payloads, and let an auditor reprove the prefix root while the retained suffix still chains from the certified tail?",
+ "scope": "single-host reference implementation of the governed shared memory the owner directive describes",
+ "design": {
+  "tenant": "acme",
+  "records": 200,
+  "compacted": 100,
+  "verdict_rule": "VERIFIABLE_COMPACTION_SUPPORTED iff H1-H6 hold. H7 external review BLOCKED."
+ },
+ "hypotheses": {
+  "H1_suffix_still_chains": "retained suffix verifies and links to the certified tail",
+  "H2_auditor_recomputes_prefix": "auditor reproduces the signed prefix root from pre-deletion hashes",
+  "H3_true_erasure": "erased payload markers absent from db+WAL after VACUUM; retained markers remain",
+  "H4_no_retained_loss": "exactly the retained records remain and all verify",
+  "H5_tamper_detected": "an altered prefix root fails the auditor recomputation",
+  "H6_size_reduced": "the database file is smaller after compaction",
+  "H7_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e394m/run.py": "b23130391952526d6f484dd727b20a2e80000312c9a2cd0a1a83e49a9d953699"
+ },
+ "salt_commitment_sha256": {
+  "primary": "90a33049839ce26fd58ba30ee26375891136914ba42805cda495c94087809922",
+  "replication": "5ae9dff6e5d3e8456a97ac8eee3865eb60c3341d659835470c79f5f2133a812c"
+ },
+ "limits": [
+  "single host, SQLite VACUUM, not deployed",
+  "auditor needs pre-deletion prefix hashes",
+  "backups/page cache/replicas not covered",
+  "the certificate proves existence, not truth",
+  "external reviewer NOT OBTAINED"
+ ]
+}

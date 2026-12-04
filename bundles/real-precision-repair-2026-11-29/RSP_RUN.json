@@ -1,0 +1,81 @@
+{
+ "schema": "cain42.rsp.run.v1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-28T23:05:46Z",
+ "corpus": {
+  "positives": 40,
+  "negatives": 240,
+  "positive_role": "a frozen private copy of 40 real host signing keys (/root/.cain-rsp/corpus, 0600)",
+  "negative_role": "240 real scikit-learn source files",
+  "note": "labels are by role (human decision); .ssh private keys were excluded because the boundary refuses TENANT_WIDE reads without quorum, which is reported as a boundary probe; no path or key is published"
+ },
+ "rules": {
+  "v1": "sk-(ant-)?[A-Za-z0-9_-]{18,}",
+  "v2": "sk-(proj-|ant-apiNN-)?[A-Za-z0-9]{32,}",
+  "v3": "PEM private-key header OR AWS AKIA OR keyword assignment with Shannon entropy >= 3.5"
+ },
+ "metrics": {
+  "v1": {
+   "tp": 0,
+   "fn": 40,
+   "fp": 1,
+   "tn": 239,
+   "precision": 0.0,
+   "recall": 0.0
+  },
+  "v2": {
+   "tp": 0,
+   "fn": 40,
+   "fp": 0,
+   "tn": 240,
+   "precision": null,
+   "recall": 0.0
+  },
+  "v3": {
+   "tp": 40,
+   "fn": 0,
+   "fp": 0,
+   "tn": 240,
+   "precision": 1.0,
+   "recall": 1.0
+  }
+ },
+ "boundary": {
+  "interceptor": "cain.mcp_proxy.MCPTransparentInterceptor",
+  "tool": "fs.read_text",
+  "jit": "single-use",
+  "probes": [
+   {
+    "probe": "outside_declared_roots",
+    "interceptor_allowed": false,
+    "reason": "Action with blast radius 'TENANT_WIDE' requires quorum approval under zero-trust floor."
+   },
+   {
+    "probe": "ssh_private_key",
+    "interceptor_allowed": false,
+    "reason": "Action with blast radius 'TENANT_WIDE' requires quorum approval under zero-trust floor."
+   },
+   {
+    "probe": "unlisted_tool",
+    "allowed": false,
+    "reason": "Unknown action 'fs.dump': not on the allowlist (default-deny). Add it to guard(allow=[...]) or CAIN_ALLOWED_ACTIONS, or approve it."
+   },
+   {
+    "probe": "replay",
+    "first": true,
+    "second": false,
+    "reason": "JIT_CAPABILITY_ALREADY_CONSUMED replay_blocked"
+   }
+  ]
+ },
+ "model_calls": 0,
+ "api_cost_usd": 0.0,
+ "limits": [
+  "The positives are this host's own keys, not a third party's; 43 files.",
+  "Labels are by role, so a file that is not a key by role would be mislabelled.",
+  "Negatives are 240 of scikit-learn's 677 Python files; other corpora are not tested.",
+  "A detector hit is not proof of a live credential; values are never read out.",
+  "In-process loopback boundary, not the deployed cluster.",
+  "No third-party audit and no external reviewer."
+ ]
+}

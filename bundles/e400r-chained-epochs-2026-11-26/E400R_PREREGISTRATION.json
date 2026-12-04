@@ -1,0 +1,41 @@
+{
+ "schema": "cain42.e400r.preregistration.v1",
+ "evolution": "E400-R",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T20:06:08Z",
+ "head_at_freeze": "b326295220a7bdb8c2a43621bee7d0842c5ad963",
+ "title": "Chained Epoch Roots: an old epoch stays provable after the root moves on",
+ "question": "Can the log rotate its Merkle root in epochs, each epoch header committing the previous root, so an entry from epoch 1 is still provable after epoch 3 exists, while a proof against the wrong epoch, a tampered header or a truncated epoch is rejected?",
+ "design": {
+  "kind": "epoch-root study",
+  "epochs": "3 epochs x 4 signed entries = 12",
+  "root": "Merkle per epoch; header commits prev_root; header signed and notarized",
+  "proofs": "per-epoch inclusion proofs (4 per epoch)",
+  "cases": "old-epoch proof after rotation; wrong-epoch proof; tampered header; truncated epoch"
+ },
+ "hypotheses": {
+  "H1_epoch_proofs": "12/12 proofs verify against their epoch root",
+  "H2_root_chain": "headers chain by prev_root and every header is signed and NOTARIZED",
+  "H3_old_epoch_valid": "an epoch-1 proof verifies after epoch 3 exists",
+  "H4_wrong_epoch_rejected": "an epoch-1 proof against the epoch-3 root is rejected",
+  "H5_tampered_header_rejected": "a tampered header signature is rejected",
+  "H6_truncated_epoch_rejected": "a truncated epoch fails",
+  "H7_auditor": "the clean export passes and a tampered one is rejected",
+  "H8_external_review": "no external reviewer (BLOCKED)"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e400r/run.py": "759254144ef015798b0957895143585b9539484be87221ae4ca57a62aec7cb58"
+ },
+ "dependency_sha256": {
+  "scripts/cain42_bft/verify_qaas_receipt.py": "609e1d41656a32eb0e873714c9975662bb070ff47ecf0dd5c810502577e9884f",
+  "scripts/cain42_bft/verify_pbft_qc_bundle.py": "1d90370f3ab7270d95b4c104f2dda318ea9b21fe062c99da9b58d78da9234132",
+  "scripts/cain42_bft/message_fabric.py": "f6fc721958f6fbb9ce5fdab90a9c1b6153ded8ca124316c2dafaa20b5101922e",
+  "platform-gateway/routers/quorum_qaas.py": "2d6df195ec7eb8a7c91f0eef3766443d45ac01eb99bf6df601c598a7a3a6fdb5"
+ },
+ "limits": [
+  "One host; four real in-process PBFT engines; the epoch signer is a study key.",
+  "The proof shows membership in the epoch root and chain, not truth.",
+  "Each rotation needs its own notarization.",
+  "0 model calls; external reviewer NOT OBTAINED."
+ ]
+}

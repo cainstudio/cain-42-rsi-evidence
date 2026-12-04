@@ -1,0 +1,72 @@
+{
+ "schema": "cain42.e284.preregistration.v1",
+ "evolution": "E284",
+ "written_at": "2026-11-25T14:42:53Z",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "identity": "CAIN-42 is an AGI–RSI research organism.",
+ "head_at_freeze": "c9ea13316074ec1d565b38bcbd259cbb4353ea36",
+ "title": "Cross-panel Byzantine-oracle identification with an independent audit",
+ "question": "E281 showed 2-of-3 cannot outvote two colluders. Can a second panel plus an audit oracle outside both panels recover when one panel is fully colluded, and still fail closed when both are?",
+ "salt_commitment_sha256": {
+  "primary": "ffd5138a2641ef770c59a648e10b4adf83cc39088c3b542c78ee1e59097da48f",
+  "replication": "6f614c6718fdf58298a2a93ec3fa01532360295c59cab4ab0d7f3b57ed83a279"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e284/cross.py": "40205bb78ca4860b032f3e4f4702df07e0b37f35bdd17d4c5bc339db1d081962",
+  "cain/cain2027/e284/run.py": "526e4db815ed65370051e00eb96c7e0f60412ef1bb5e6b4511cbb6bf633345c5",
+  "cain/cain2027/e284/prereg.py": "ae8e92337b762484fc4ab7b475d4355e0befc724d0db152156612d7f8861e1ec",
+  "cain/cain2027/e281/learner.py": "a881e8e845fc752f4f0229bfdaad5bcee43fc24d40eed013764213cf347ba772",
+  "cain/cain2027/e281/oracles.py": "7530f30c311ef70b1d1d1f75ee9fa3e842667b862e73d568d3616bd08b3ec1fb",
+  "cain/cain2027/e281/covers.py": "d1806b16b7a3227fde9c45d84e848a695d875e15469499c3b94adf28d35e6820",
+  "cain/cain2027/e281/world.py": "028247f4df19a05e5e54feb6ebe99e27f8955a0180e6203c9704a0f14aa2b706"
+ },
+ "design": {
+  "worlds": 24,
+  "salts": 2,
+  "features": 8,
+  "terms": 3,
+  "term_len": 3,
+  "configs": [
+   "honest_honest",
+   "one_random_honest",
+   "two_colluding_honest",
+   "two_colluding_two",
+   "one_targeted_honest"
+  ],
+  "arms": [
+   "single_A",
+   "majority_A",
+   "cross_no_audit",
+   "cross_audit"
+  ],
+  "policies": [
+   "active",
+   "random"
+  ],
+  "audit_rows": 40,
+  "model_calls": 0,
+  "api_spend_usd": 0.0
+ },
+ "hypotheses": {
+  "H1_one_colluded_panel_recovered": "two_colluding_honest cross_audit active correct >=18/24; majority_A <=6/24.",
+  "H2_both_colluded_fail_closed": "two_colluding_two cross_audit active false accepts ==0 and correct <=6/24.",
+  "H3_honest_baseline": "honest_honest cross_audit active correct >=20/24.",
+  "H4_one_liar_recovered": "one_random_honest cross_audit active correct >=18/24.",
+  "H5_no_false_accept": "0 false accepts across all configs, arms, policies and salts (independent audit E).",
+  "H6_cost": "cross_audit active mean labels <= 2.5x majority_A active mean labels in two_colluding_honest.",
+  "H7_replication": "H1 and H4 hold on the replication salt.",
+  "H8_external_review": "External reviewer obtained and accepted."
+ },
+ "decision_rule": {
+  "CROSS_PANEL_AUDIT_SUPPORTED": "H1-H7 all SUPPORTED.",
+  "PARTIAL": "H1 and H5 supported, but another H fails.",
+  "NOT_SUPPORTED": "H1 or H5 fails."
+ },
+ "limits": [
+  "constructed exact-length DNF; same team wrote worlds, panels and verifier",
+  "one random liar is not an optimal adversary; targeted liar covers boundary rows only",
+  "oracle E is honest by construction; a real deployment needs an outside verifier",
+  "no model calls, no weights trained; no external reviewer",
+  "the cross-panel learner reads two panels, so it is not label-cheap by construction"
+ ]
+}

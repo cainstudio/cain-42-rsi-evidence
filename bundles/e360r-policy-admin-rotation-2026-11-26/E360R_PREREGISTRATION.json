@@ -1,0 +1,50 @@
+{
+ "schema": "cain42.e360r.preregistration.v1",
+ "evolution": "E360-R",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "designation": "E360-R. A policy-admin rotation study with its own package, bundle, page and claim.",
+ "written_at": "2026-11-26T13:21:42Z",
+ "head_at_freeze": "60a7496a63bd3e01f5d25e3ce3de8cf24036804f",
+ "title": "Two-Person Policy-Admin Rotation",
+ "question": "A policy admin key cannot be forever. Can a pinned root admin be rotated to a new admin by a statement signed by BOTH keys, with the issuer refusing policies signed by a rotated-out admin, one-signature rotations, wrong-signer rotations, broken chains and replays?",
+ "motivation": "Key lifecycle is a governance requirement: the budget setter must be replaceable, and a retired key must not retain budget authority.",
+ "design": {
+  "root_admin": "carol",
+  "new_admin": "dave",
+  "policies": {
+   "p1": "signed by alice, bob, carol",
+   "p2": "signed by alice, bob, dave"
+  },
+  "scenarios": {
+   "baseline": "no chain, p1",
+   "old_admin": "good chain, p1",
+   "new_admin": "good chain, p2",
+   "one_sig": "one-signature rotation, p2",
+   "wrong_signer": "carol+mallory signatures but new=dave, p2",
+   "broken": "carol->dave then carol->mallory, p2",
+   "replay": "the carol->dave link twice, p2"
+  },
+  "verdict_rule": "POLICY_ADMIN_ROTATED iff baseline p1 is accepted; with the good chain p1 is refused POLICY_ADMIN_ROTATED and p2 is accepted; one-signature, wrong-signer, broken-chain and replay rotations are all refused POLICY_ROTATION_INVALID; the two accepted lifts are policy-bound v2 ledger entries in a valid chain. H6 external review is BLOCKED.",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_baseline_accepted": "with no rotation chain the root-admin policy is accepted",
+  "H2_old_admin_refused": "after a valid rotation a policy signed by the old admin is refused POLICY_ADMIN_ROTATED",
+  "H3_new_admin_accepted": "a policy signed by the new admin is accepted after the rotation",
+  "H4_bad_rotations_refused": "one-signature, wrong-signer and broken-chain rotations are refused POLICY_ROTATION_INVALID",
+  "H5_replay_refused": "applying the same rotation link twice is refused POLICY_ROTATION_INVALID BROKEN_CHAIN",
+  "H6_external_review": "an external reviewer has not reviewed this study (BLOCKED)"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e360r/run.py": "3f437c14e45193f0f75810b7ed12b4648beea65a515f23831873be80fa67c4df"
+ },
+ "dependency_sha256": {
+  "cain/jit_capability.py": "75a6cf5d15a680e2e7845b707d36e9842389840ca7cdf59a1e251c4a3cb40e94"
+ },
+ "approvers_commitment_sha256": "2c8eabbffb06efd3fe5b05ce95ac6e5163ed05b353427a3af478e8944f985351",
+ "safety": {
+  "model_calls": 0,
+  "api_spend_usd": 0.0,
+  "weights_changed": 0
+ }
+}

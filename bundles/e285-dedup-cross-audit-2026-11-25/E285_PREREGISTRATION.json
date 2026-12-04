@@ -1,0 +1,70 @@
+{
+ "schema": "cain42.e285.preregistration.v1",
+ "evolution": "E285",
+ "written_at": "2026-11-25T14:51:58Z",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "identity": "CAIN-42 is an AGI–RSI research organism.",
+ "head_at_freeze": "324ad5bc4303ec5603f5816a431c38646b87b13d",
+ "title": "Deduplicated cross-panel audit: pay once per distinct claim",
+ "question": "E284 accepted the mechanism but missed its 2.5x cost gate because it audited both panel claims (80 rows) even when one panel had no claim or the claims were identical. Does auditing each distinct claim once preserve the safety and recovery result while cutting the label cost?",
+ "salt_commitment_sha256": {
+  "primary": "a1dddc43227f556f1651b8b23318935d772aae01c4fe9d706fa5a255a62079d1",
+  "replication": "4c0fd8200382910d559108f878cd6a01a8e0302cf4d354fb0372b344b0fadc2b"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e285/cross2.py": "558d9cd103c92f443fcaf2a3043be542a487192d0a1133cc4d0e0db89d3bf4ff",
+  "cain/cain2027/e285/run.py": "4d808c202780a94a71e370699c4268d687b7eb20a3105e4bbca966a7eef4b291",
+  "cain/cain2027/e285/prereg.py": "9f66d057b5bce2d561e6f54476160205bf900e4914bd04130808a4cf201ff6ef",
+  "cain/cain2027/e284/cross.py": "40205bb78ca4860b032f3e4f4702df07e0b37f35bdd17d4c5bc339db1d081962",
+  "cain/cain2027/e281/learner.py": "a881e8e845fc752f4f0229bfdaad5bcee43fc24d40eed013764213cf347ba772",
+  "cain/cain2027/e281/oracles.py": "7530f30c311ef70b1d1d1f75ee9fa3e842667b862e73d568d3616bd08b3ec1fb",
+  "cain/cain2027/e281/covers.py": "d1806b16b7a3227fde9c45d84e848a695d875e15469499c3b94adf28d35e6820",
+  "cain/cain2027/e281/world.py": "028247f4df19a05e5e54feb6ebe99e27f8955a0180e6203c9704a0f14aa2b706"
+ },
+ "design": {
+  "worlds": 24,
+  "salts": 2,
+  "configs": [
+   "honest_honest",
+   "one_random_honest",
+   "two_colluding_honest",
+   "two_colluding_two",
+   "one_targeted_honest"
+  ],
+  "arms": [
+   "single_A",
+   "majority_A",
+   "audit_both",
+   "dedup_audit"
+  ],
+  "policies": [
+   "active",
+   "random"
+  ],
+  "audit_rows": 40,
+  "model_calls": 0,
+  "api_spend_usd": 0.0
+ },
+ "hypotheses": {
+  "H1_one_colluded_panel_recovered": "two_colluding_honest dedup_audit active correct >=18/24; majority_A <=6/24.",
+  "H2_both_colluded_fail_closed": "two_colluding_two dedup_audit active false ==0 and correct <=6/24.",
+  "H3_no_false_accept": "0 false accepts in dedup_audit across all configs, policies and salts.",
+  "H4_cost": "dedup_audit active mean labels <= 2.5x majority_A in two_colluding_honest.",
+  "H5_honest_baseline": "honest_honest dedup_audit active correct >=20/24.",
+  "H6_replication": "two_colluding_honest dedup_audit replication correct >=18/24.",
+  "H7_dedup_saves": "dedup_audit uses >=20% fewer labels than audit_both in two_colluding_honest active.",
+  "H8_external_review": "External reviewer obtained and accepted."
+ },
+ "decision_rule": {
+  "DEDUP_CROSS_AUDIT_SUPPORTED": "H1-H7 all SUPPORTED.",
+  "PARTIAL": "H1 and H3 supported but another H fails.",
+  "NOT_SUPPORTED": "H1 or H3 fails."
+ },
+ "limits": [
+  "constructed DNF; same team wrote worlds and verifier",
+  "hash-selected colluders; oracle E honest by construction",
+  "cost is label count, not wall-clock or money",
+  "no external reviewer; no third-party audit",
+  "does not rerun E284 worlds; fresh salts"
+ ]
+}

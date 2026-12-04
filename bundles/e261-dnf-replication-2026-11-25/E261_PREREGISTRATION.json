@@ -1,0 +1,40 @@
+{
+ "schema": "cain42.e261.preregistration.v1",
+ "evolution": "E261",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T12:26:51Z",
+ "head_at_freeze": "96724292c32f3c86ec900b48565d146d815a1231",
+ "question": "Does the E259 2-term DNF structure result replicate on a fresh salt, fresh development worlds and fresh sealed worlds, with the same controls?",
+ "design": {
+  "env": "E247 DNF rule learning, 240 train/120 test, 6 binary features; fresh-salt replication of E259",
+  "dev": 16,
+  "sealed": 24,
+  "rules": "1830 rules: 1 term (60) + 2-term OR (1770); terms are conjunctions of 2 literals on distinct features",
+  "selection": "fit/validation split of train (every 4th row held out); val chooses the rule",
+  "arms": "val-rule, G0 best 2-feature table, train-rule, random rule",
+  "checkpoint": "1830 val scores + hash chain; resume recomputes",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_replicated_structure_gt_table": "val-rule beats G0 table on fresh worlds",
+  "H2_exact": "val-rule solves 24/24 sealed worlds exactly",
+  "H3_gt_random": "val-rule beats random rule",
+  "H4_checkpoint_resume": "checkpoint/resume verifies"
+ },
+ "verdict_rule": "DNF_STRUCTURE_REPLICATED iff H1,H2,H3,H4",
+ "external_review": {
+  "status": "NOT_OBTAINED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e261/rules.py": "20f28254fea35bbf75d4d58df8f7d705b405150d1d43f65a0e9b5629053cfad3",
+  "cain/cain2027/e261/run.py": "ebb05dce56d009b2938fc64a9533fb15263800d436a6b27042bcce151c9b11be",
+  "cain/cain2027/e261/prereg.py": "44142a0c2ebb1ea0700602e1d863ca7946a486ef22178f9dfce73a1ab5781192"
+ },
+ "salt_commitment_sha256": "c4a03113d30a40afb751e54a9f1fa78219cacba98bfde24a1a6c07da880cd267",
+ "limits": [
+  "constructed DNF; 16 dev + 24 sealed worlds",
+  "2-literal terms only; no negated literals beyond feature values",
+  "external reviewer NOT OBTAINED",
+  "same team; no third-party audit"
+ ]
+}

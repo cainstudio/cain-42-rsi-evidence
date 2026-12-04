@@ -1,0 +1,73 @@
+{
+ "schema": "cain42.e323.preregistration.v1",
+ "evolution": "E323",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T20:49:08Z",
+ "head_at_freeze": "6f63e7b8cc2f19b4da3a51d9e2bdb1bb2e709b9e",
+ "title": "Surface integrity attestation: is every current claim actually published?",
+ "question": "Does every claim in the current E3xx evidence line have its page, snapshot, top block, seal and claim agree on all public surfaces, with the top stack ordered newest-first under the pinned mark, a consistent signed index and catalog, no served implementation source, and re-verifiable bundles?",
+ "scope": "claims C-E3xx in clawx-site/rsi-claims.json; legacy E1xx/E2xx claims are out of scope",
+ "namespace": "E322 was claimed concurrently by another session's pinning study; this attestation was moved to E323 before any result was published. The E322 package and artifacts are not modified.",
+ "deviations": [
+  {
+   "id": "D1",
+   "what": "the first attestation run was discarded: its seal predicate compared the seal label to the word ALLOWED",
+   "why": "an audit bug, not a surface defect",
+   "fix": "the predicate now compares claim seal to snapshot seal and requires the index verdict ALLOWED; the design is unchanged; no surface was modified",
+   "results_retained": false
+  }
+ ],
+ "design": {
+  "surfaces": [
+   "cainstudio.online",
+   "mcpgate.online",
+   "clawx.click",
+   "Hugging Face Space"
+  ],
+  "checks": [
+   "completeness",
+   "seal parity",
+   "top order",
+   "index/catalog",
+   "IP guard",
+   "newest six bundle verifiers",
+   "six injected defects"
+  ],
+  "injected_defects": [
+   "drop_page",
+   "drop_block",
+   "drop_under_mark",
+   "bad_seal",
+   "swap_order",
+   "wrong_snapshot_seal"
+  ],
+  "verifier_sample": 6,
+  "model_calls": 0,
+  "api_spend_usd": 0.0
+ },
+ "hypotheses": {
+  "H1_completeness": "every E3xx claim has its page on all 3 sites and the HF Space, its snapshot, and a top block on all 4 homepages under the pinned mark",
+  "H2_seal_parity": "claim seal == snapshot seal and the seal index verdict is ALLOWED for every claim",
+  "H3_top_order": "the E3xx blocks are ordered newest-first on every homepage",
+  "H4_index_catalog": "the signed index is byte-identical on cainstudio and mcpgate and the catalog pins all signed files",
+  "H5_ip_guard": "no implementation source is served",
+  "H6_bundle_reverify": "the newest six E3xx bundles pass their own verifier from a clean copy",
+  "H7_injected_defects": "each of six injected defects makes its predicate fail"
+ },
+ "verdict_rule": "SURFACE_INTEGRITY_ATTESTED iff H1-H7; H8 external review is BLOCKED.",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "hypothesis": "H8_external_review"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e323/attest.py": "8c58e3cf837710a02bfac3371424b30e315a463f53bc436e7e00510b189acf3c",
+  "cain/cain2027/e323/prereg.py": "8a8e0c36cb17b65acaff27a4698436d186aa73c8b36fa1bc57b3313863953273"
+ },
+ "limits": [
+  "scope is the current E3xx claim line; legacy claims are not audited",
+  "record-level: the attestation is a signed measurement at generated_at, not a live re-fetch",
+  "the newest six bundles are sampled for re-verification, not all of them",
+  "index/catalog/IP flags are attested booleans; the offline verifier re-checks their arithmetic and the injected defects",
+  "no third-party audit; external reviewer NOT OBTAINED; no model calls"
+ ]
+}

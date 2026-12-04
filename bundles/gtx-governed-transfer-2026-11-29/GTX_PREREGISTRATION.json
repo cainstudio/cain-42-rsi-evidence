@@ -1,0 +1,49 @@
+{
+ "schema": "cain42.gtx.prereg.v1",
+ "frozen_at": "2026-11-29T00:11:39Z",
+ "question": "Does knowledge learned by agents on seven real hosts, shared as weights through one governed memory, improve an agent on an unseen eighth host on a later day (non-identity transfer), and does verification keep a poisoned entry out?",
+ "data": "Real Traefik access records from /app/data/traffic/traffic.db (this host's own production traffic; not customer data). Label: HTTP status >= 400. Features: method, path segments/extension/depth/query keys, hour, user-agent words, referer present. Excluded: status, bytes, duration, ip_hash.",
+ "design": {
+  "hosts": 8,
+  "leave_one_host_out": true,
+  "primary": "train 2026-11-26, test 2026-11-28",
+  "replication": "train 2026-11-25, test 2026-11-27",
+  "budgets": [
+   16,
+   64,
+   256,
+   1024
+  ],
+  "seeds": 6,
+  "arms": [
+   "SCRATCH",
+   "SHARED",
+   "SINGLE",
+   "TRUST",
+   "ADVERSE"
+  ],
+  "prior": "MAP logistic regression, Gaussian prior centred on w0, lambda 2.0; intercept penalised 0.1 toward 0 in every arm",
+  "poison": "one mallory entry claiming host liftgate, weights -15x the honest mean, claimed val AUC 0.95; verifier recomputes AUC on the claimed host's validation split, admit iff |delta| <= 0.02"
+ },
+ "primary_outcome": "test log-loss on the held-out host's later-day rows",
+ "hypotheses": {
+  "H1_transfer": "SCRATCH - SHARED log-loss over n in {16,64}, paired over (target, n, seed): bootstrap 95% CI lower bound > 0, AND SHARED better on >= 6/8 targets at n=64",
+  "H2_shared_beats_single": "SINGLE - SHARED over n in {16,64}: CI lower bound > 0",
+  "H3_negative_transfer_real": "ADVERSE - SCRATCH at n=16: CI lower bound > 0 (a wrong prior hurts)",
+  "H4_poison_rejected": "every honest entry admitted, the poison entry refused, and TRUST - SHARED at n=16 CI lower bound > 0",
+  "H5_governance": "chain valid, every hit grants_authority=false, cross-tenant read/replay/forged key refused, tamper detected, >= 2 distinct worker PIDs",
+  "H6_replication": "H1-H4 hold on the replication days",
+  "H7_washout_n1024": "descriptive only",
+  "H8_external_review": "BLOCKED"
+ },
+ "verdict_rule": "GOVERNED_TRANSFER_SUPPORTED iff H1-H6 SUPPORTED, else NOT_SUPPORTED",
+ "pilot": "none; thresholds fixed before any run",
+ "engine_sha256": {
+  "cain/governed_transfer/run.py": "ed53a8f2f865f0975cf070df560f4a16e872624333bc649ad7719fdd342929fb",
+  "cain/governed_transfer/memory.py": "061214533ba8e24ca4da3989eea2d090c6fc349e1a567dc5b0c5cfefae46002d"
+ },
+ "salt_commitments": {
+  "primary": "f3822da840a46705a63e4f3d4a5dd63b4ab68c0d040d6ba0c6b2b5135402aa90",
+  "replication": "7794e86289e90dc816c2efd9e48c80e3aaa6865bb5b19fed0757feeb72eabe2e"
+ }
+}

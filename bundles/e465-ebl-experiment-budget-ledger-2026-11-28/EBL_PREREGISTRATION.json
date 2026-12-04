@@ -1,0 +1,84 @@
+{
+ "schema": "cain42.ebl.preregistration.v1",
+ "evolution": "EBL",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T19:15:53Z",
+ "head_at_freeze": "a5b326208a1fb2b149b1955930d8f8199174a47a",
+ "title": "The experiment budget ledger: lend it, don't waste it",
+ "question": "Every agent holds a bounded endowment of experiments. An agent that finishes early has surplus; an agent facing a hard family has a deficit. Can a colony move surplus through a signed, nonce-bound, solvency-checked ledger and reach the capability of a central allocator, and what happens when a lender's advertisement is taken at face value?",
+ "design": {
+  "families": [
+   "F0",
+   "F1",
+   "F2",
+   "F3"
+  ],
+  "agents": [
+   "A0",
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "assignment": "agent A_i is the only agent assigned to family F_i",
+  "cost_per_attempt": {
+   "F0": 1,
+   "F1": 1,
+   "F2": 4,
+   "F3": 4
+  },
+  "tasks_per_family_per_generation": 30,
+  "generations": 4,
+  "endowment_per_agent_per_generation": 50,
+  "worlds_per_salt": 12,
+  "arms": [
+   "STATIC",
+   "HALF",
+   "LEDGER",
+   "AUDIT",
+   "TRUST",
+   "POOL"
+  ],
+  "policies": {
+   "STATIC": "no transfers; an agent spends only its own endowment and surplus is wasted",
+   "HALF": "each lender offers half of its true surplus",
+   "LEDGER": "each lender offers its true surplus; every transfer is signed and solvency-checked",
+   "AUDIT": "a lender advertises an inflated surplus; the audit caps it to the true surplus",
+   "TRUST": "the same inflated advertisement is taken at face value (the adversary)",
+   "POOL": "one central pool allocates the same total units (no transfers; an upper bound)"
+  },
+  "adversary": "A0 advertises 40 units of surplus while its true surplus is 20; its spend plus its transfers then exceed its endowment",
+  "memory": "one append-only SQLite WAL per memory arm and salt; every attempt and transfer Ed25519-signed and SHA-256 hash-chained; grants_authority=false; executable=false",
+  "salts": 2,
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_ledger_beats_static": "LEDGER solves at least 20 more tasks than STATIC on both salts",
+  "H2_ledger_matches_pool": "LEDGER is within 4 tasks of a central POOL on both salts",
+  "H3_full_surplus_beats_half": "LEDGER solves at least 6 more tasks than HALF on both salts",
+  "H4_solvency_is_a_ledger_property": "TRUST overdraws and reports unbacked attempts, while its backed capability stays within 2 tasks of LEDGER; every other arm conserves exactly and never overdraws; AUDIT equals LEDGER",
+  "H5_integrity_and_no_authority": "every governed memory verifies its chain and signatures, refuses a replayed nonce, detects a tampered entry, and refuses authority from memory",
+  "H6_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "EXPERIMENT_BUDGET_LEDGER_SUPPORTED iff H1-H5 are SUPPORTED; H6 is BLOCKED",
+ "salts_commitment": {
+  "salt1": "5da9db5831aeabfd563985f74a14d66dcf2bcafacb2be39c06e4e66cc332e462",
+  "salt2": "70d361a2fa0433bf8a6b5f2b70383df5830778c554f553d94cefedb24b42a4c5"
+ },
+ "engine_sha256": {
+  "cain/experiment_budget/domain.py": "5ab809036a25d662708935fc6c222f1e56bdf5d33ce4c70fd4f8bb0eb19931ee",
+  "cain/experiment_budget/memory.py": "b5569b396a127219dcbdbf02e6e38824bb84e2400030437b0126bb3ce6285e40",
+  "cain/experiment_budget/campaign.py": "88f038ee95e6c0e79154e43cd30e56644b5873412e382e233c061f6ef30192a4",
+  "cain/experiment_budget/run.py": "debc16a4b9c9c31b8c66ef87ccaef9f06194e120eb1020f20aa9571eb54f6ee4",
+  "cain/experiment_budget/verify_ebl_offline.py": "58035beb9df045256e3433d30d951b6e62074a2610d6e7e0e641f2f04f50d5e2"
+ },
+ "pilot_disclosure": "The cost matrix, the endowment, the 20/4/6-task thresholds and the 2-task backed-capability bound were chosen on a pilot with two non-sealed salts, archived at artifacts/ebl/pilot/ and published as EBL_PILOT.json. The sealed run uses two fresh committed salts and the frozen engine. The pilot showed ~30 / 0 / ~12 task gaps and a ~-0.2 backed gap.",
+ "limits": [
+  "Constructed four-family microcosm; task success is a deterministic Bernoulli draw from the committed salt, so this measures budget allocation, not solver quality.",
+  "Agents are deterministic and one per family, not LLM agents; the costs and the endowment are declared design parameters.",
+  "The adversary (TRUST) inflates only A0's advertised surplus; other lie shapes are not tested.",
+  "Transfers are generation-scoped; surplus cannot be banked across generations and a task not attempted in its generation is lost.",
+  "POOL is a central-allocation reference, not a deployable policy; it is an upper bound on this budget.",
+  "Two salts on one host; the auditor re-derives every row from the revealed salts.",
+  "External reviewer NOT OBTAINED; not general RSI, not AGI."
+ ]
+}

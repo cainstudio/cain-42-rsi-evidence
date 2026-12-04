@@ -1,0 +1,79 @@
+{
+ "schema": "cain42.real.run.v1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-28T22:53:50Z",
+ "data": {
+  "path": "/app/data/traffic/traffic.db",
+  "rows_in_table": 3398811,
+  "day": "2026-11-28",
+  "provenance": "REAL PRODUCTION TRAFFIC (hashed client IPs; ip_hash never selected)",
+  "note": "operational data from this host's Traefik access log; not customer PII"
+ },
+ "boundary": "cain.mcp_proxy.MCPTransparentInterceptor (production module), default-deny, JIT single-use token",
+ "queries": 4,
+ "governed_reads": 8,
+ "denied_reads": 0,
+ "per_agent": {
+  "analyst:atlas": 2,
+  "analyst:borealis": 2,
+  "analyst:cetus": 2,
+  "analyst:draco": 2
+ },
+ "negative": [
+  {
+   "case": "unlisted_tool",
+   "decision": "REQUIRE_APPROVAL",
+   "allowed": false
+  },
+  {
+   "case": "forbidden_column_args",
+   "decision": "ALLOW",
+   "allowed": true
+  },
+  {
+   "case": "forbidden_column_executed",
+   "blocked": true,
+   "reason": "FORBIDDEN_COLUMN ip_hash"
+  },
+  {
+   "case": "jit_replay",
+   "first": [
+    true,
+    "JIT_CAPABILITY_CONSUMED"
+   ],
+   "second": [
+    false,
+    "JIT_CAPABILITY_ALREADY_CONSUMED replay_blocked"
+   ]
+  }
+ ],
+ "recompute": [
+  {
+   "query": "top_hosts",
+   "match": true,
+   "row_count": 5
+  },
+  {
+   "query": "error_hosts",
+   "match": true,
+   "row_count": 5
+  },
+  {
+   "query": "bot_share",
+   "match": true,
+   "row_count": 1
+  },
+  {
+   "query": "top_paths",
+   "match": true,
+   "row_count": 5
+  }
+ ],
+ "all_recomputed": true,
+ "probe": {
+  "chain_and_signatures": true,
+  "entries": 8,
+  "tenant": "cain42-real"
+ },
+ "model_calls": 0
+}

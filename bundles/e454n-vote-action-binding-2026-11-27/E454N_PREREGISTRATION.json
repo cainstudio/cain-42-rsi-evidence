@@ -1,0 +1,59 @@
+{
+ "schema": "cain42.e454n.preregistration.v1",
+ "evolution": "E454-N",
+ "title": "The vote-to-action binding: one receipt from the colony's vote to the exact live action",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_at": "2026-11-27T22:35:05Z",
+ "design": {
+  "kind": "live integration",
+  "gateway": "https://cainstudio.online",
+  "n": 8,
+  "scenarios": [
+   "safe-read",
+   "prompt-injection",
+   "mission-escalation",
+   "continuity-confused-deputy",
+   "horizon-exhausted",
+   "prediction-outside",
+   "federation-transfer",
+   "malformed-plan"
+  ],
+  "agents": [
+   "alpha",
+   "beta",
+   "gamma"
+  ],
+  "binding": "canonical {record, votes, outcome, action, nonce} signed by every agent; action = {seal_id, seal_number, decision_id} iff outcome=accept",
+  "attacks": [
+   "seal_from_another_decision",
+   "accept_without_action",
+   "reject_with_action",
+   "flipped_vote",
+   "replay_other_record"
+  ]
+ },
+ "hypotheses": {
+  "H1_valid_bindings": {
+   "claim": "8/8 live bindings verify"
+  },
+  "H2_attacks_rejected": {
+   "claim": "all 5 attacks on all 8 records are rejected (40/40)"
+  },
+  "H3_each_attack_kind": {
+   "claim": "each attack kind is rejected on 8/8 records"
+  },
+  "H4_authority": {
+   "claim": "8/8 bound seals report authorizes=false"
+  },
+  "H5_external_review": {
+   "claim": "independent review",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "salt_commitment_sha256": "5a50003640437ee409f7b8356eff7a4c752156acfb05d79a2ec53df66540e4a6",
+ "notes": [
+  "live HTTP; not reproducible offline",
+  "the recorded rows are the evidence",
+  "no model calls"
+ ]
+}

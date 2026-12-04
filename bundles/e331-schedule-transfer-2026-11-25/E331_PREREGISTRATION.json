@@ -1,0 +1,99 @@
+{
+ "schema": "cain42.e331.preregistration.v1",
+ "evolution": "E331",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T23:24:49Z",
+ "head_at_freeze": "26882b2a3a2464b3dbacd75f4a6c657da97f6704",
+ "title": "Does the audit schedule transfer? Cross-world transfer of the minimax audit policy",
+ "question": "E324 solved the minimax audit distribution for one world. A verifier cannot hold a different schedule for every rule it will ever check, so it reuses a schedule learned on the worlds it has seen. Does that schedule transfer to a fresh world, does pooling source worlds help, and why does it fail?",
+ "motivation": "E324 showed the optimal audit is a real lever on average. E331 asks the deployment question that E324's per-world LP leaves open. A schedule is a distribution over certificate indices; applying it to a new world is the natural transfer. If transfer fails, the practical rule is to re-solve per world or fall back to uniform, and the fragility should be predictable from the policy's concentration.",
+ "design": {
+  "grammars": {
+   "A": {
+    "features": 8,
+    "terms": 3,
+    "literals": 3
+   },
+   "B": {
+    "features": 9,
+    "terms": 4,
+    "literals": 3
+   }
+  },
+  "identification_panels": {
+   "honest3": "no liar",
+   "two_decoy3": "two coherent one-literal decoy colluders"
+  },
+  "certificates": {
+   "per_world": 4,
+   "how": "re-run the pinned E306 identification with different query orders"
+  },
+  "k": 4,
+  "captured_only": "a target and its sources are captured families (the identification was wrong), where an auditor lie is meaningful",
+  "groups": "same salt, grammar and identification panel; leave-one-out sources; at least two sources",
+  "arms": {
+   "ORACLE": "the target's own E324 minimax schedule (uses the target; upper bound, not deployable)",
+   "UNIFORM": "1/k over certificates",
+   "MEAN": "mean over source schedules of the target one-lie denial",
+   "POOL_ROBUST": "minimax over the union of the source coverage rows (hedged across sources)",
+   "POOL_AVG": "the mean source schedule",
+   "NEAREST": "the source whose normalised column-coverage signature is closest to the target's",
+   "SHRINK50": "the mean source schedule shrunk halfway to uniform"
+  },
+  "oracle_lp": "min t s.t. A p - t 1 <= 0, sum p = 1, p >= 0; primal and dual stored (published E324 solver)",
+  "pool_lp": "the same LP with the union of the source coverage rows; primal and dual stored",
+  "worlds": {
+   "per_grammar_per_salt": 6,
+   "salts": 2,
+   "rows": 48
+  },
+  "seed_rule": "seed = int.from_bytes(sha256('e331|<salt>|<grammar>|<index>')[:8], 'big'); certificate i uses '<salt>|c<i>'",
+  "checkpoint": "SHA-256 hash chain over every run row; mid-chain and head recomputed",
+  "external": "NOT_OBTAINED",
+  "threshold_calibration": "thresholds were set after inspecting E324's PUBLISHED row sets (a prior study, not E331's data); E331 uses fresh salts and fresh worlds. The calibration is disclosed and E331's sealed result stands or falls on the preregistered thresholds."
+ },
+ "hypotheses": {
+  "H1_transfer_loses_to_oracle": "mean(MEAN - ORACLE) >= 0.05 and ORACLE < MEAN on >= 80% of targets",
+  "H2_transfer_loses_to_uniform": "mean(MEAN - UNIFORM) >= 0.02 and MEAN > UNIFORM on >= 80% of targets",
+  "H3_robust_pooling_helps": "mean(POOL_ROBUST - MEAN) <= -0.05 and POOL_ROBUST < MEAN on >= 50% of targets",
+  "H4_robust_still_loses_to_uniform": "mean(POOL_ROBUST - UNIFORM) > 0.02",
+  "H5_concentration_predicts_fragility": "Spearman(concentration of the source policy, gap) >= 0.30 and |mean(NEAREST - MEAN)| <= 0.02",
+  "H6_shrinkage_insufficient": "mean(SHRINK50 - UNIFORM) >= 0.02",
+  "H7_replication": "on the replication salt: mean(MEAN - ORACLE) >= 0.05, mean(MEAN - UNIFORM) >= 0.02, mean(POOL_ROBUST - UNIFORM) > 0.02 and mean(SHRINK50 - UNIFORM) >= 0.02",
+  "H8_external_review": "external review is BLOCKED"
+ },
+ "verdict_rule": "TRANSFER_FRAGILITY_CONFIRMED iff H1-H7 are SUPPORTED; H8 external review is BLOCKED. A denial is a refusal and is never counted as an accept.",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "hypothesis": "H8_external_review"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e331/transfer.py": "b455002eb4a5dc6c538b465ed6980d98f67e882eeaf7dc95529b84b9741fbbf7",
+  "cain/cain2027/e331/run.py": "c9d25b8fef455fc83a600bfcccf2bdb6eeaa43239c62ad1e1d894dec7f6bf220"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788",
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1",
+  "cain/cain2027/e306/oracles.py": "df90253a63874430769471163d3b570d224d29a23dd4627272325ca6cd0fe456",
+  "cain/cain2027/e306/learner.py": "ab78bf53e9257ef7d47fb5178d0e95be0e52ba63eecd743a70c1ec84a7f88693",
+  "cain/cain2027/e306/certificate.py": "afefa4919c25bb33a0e07cb8c696debe1cdcc183580fe85e2663c837c8ec0700",
+  "cain/cain2027/e317/run.py": "6ba0a7aad39514e318b2a530f86b9a2f984a20317ef8116401a65140e9a4f930",
+  "cain/cain2027/e317/family.py": "98eadab579675a6bef0c374a97b73b5416a2c72cc0e3446010330d96f366f2d6"
+ },
+ "salt_commitment_sha256": {
+  "primary": "d4c3c4d535fe9f2217a9d1c55b32c9e40a57954b76f5fbad9039b57dca4814d7",
+  "replication": "efd8d1111737c2d3fbde4a8cedf0bcbe19b2a58c74990c188dfe05afa462cc81"
+ },
+ "limits": [
+  "constructed exact-length DNF worlds; two grammars; E306 identification/certificate and E317 certificate generator pinned by SHA-256",
+  "captured families only; sources are matched on salt, grammar and panel, so cross-panel and cross-grammar transfer are not tested",
+  "transfer is by certificate index (query order); no canonical cross-world certificate ordering exists, and a deployment would need one",
+  "the ORACLE uses the target's coverage matrix (an upper bound, not a deployable policy)",
+  "the pooled robust LP is conservative: it hedges against every row any source world exposed",
+  "the schedule is a distribution over certificates; a real verifier must be able to randomise accordingly",
+  "thresholds were calibrated on E324's published row sets (disclosed); E331's worlds and salts are fresh",
+  "48 rows, one host, 0 model calls, $0 API; truth is used only to select captured families and to score",
+  "external reviewer NOT OBTAINED; same team wrote worlds, certificates, schedules and verifier",
+  "no third-party audit; self-generated evidence key (integrity, not identity); not general intelligence"
+ ]
+}

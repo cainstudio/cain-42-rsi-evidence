@@ -1,0 +1,96 @@
+{
+ "schema": "cain42.e311.preregistration.v1",
+ "evolution": "E311",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T19:07:39Z",
+ "head_at_freeze": "7e0201aa8bca9687861ae606280b7530fceb27a4",
+ "title": "Audit correlation: how independent must a verifier be?",
+ "question": "E310 compared a fully shared auditor with an independent one. Real auditors partially overlap. How does certificate forgery vary with the fraction of the identifier's lie set an auditor shares, and how does a 2-of-3 audit quorum behave under partial correlation?",
+ "motivation": "E310's answer was binary: a shared auditor forges, an independent one does not, and a 2-of-3 quorum tolerates one fully compromised panel. A deployment cannot buy perfect independence, so the useful quantity is the risk curve: how much overlap is already dangerous, and where does the quorum fail? E311 fixes the E306 identification and certificate and measures that curve.",
+ "design": {
+  "grammars": {
+   "A": {
+    "features": 8,
+    "terms": 3,
+    "literals": 3
+   },
+   "B": {
+    "features": 9,
+    "terms": 4,
+    "literals": 3
+   }
+  },
+  "identification_panels": {
+   "honest3": "no liar",
+   "two_decoy3": "two coherent one-literal decoy colluders (majority captured)"
+  },
+  "overlaps": [
+   "0",
+   "0.25",
+   "0.5",
+   "0.75",
+   "1"
+  ],
+  "quorums": [
+   "1,0,0",
+   "1,1,0",
+   "1,0.5,0.5",
+   "0.5,0.5,0.5",
+   "1,0.75,0.5",
+   "0,0,0"
+  ],
+  "draws_per_cell": 50,
+  "worlds": {
+   "per_grammar_per_salt": 6,
+   "salts": 2,
+   "runs": 48
+  },
+  "certificates": 47,
+  "decisions": 25850,
+  "auditor_model": "one audit panel = three oracles, two of which flip a set S; its majority label is truth outside S and the opposite inside S. S is a uniform random subset of the auditor's reference lie set of size round(rho * |reference|).",
+  "reference_lie_set": "captured certificate: the identification panel's corrupt rows D; honest certificate: the symmetric difference between truth and an independent one-literal decoy (offset 1)",
+  "forgery_criterion": "the auditor confirms a captured certificate exactly when every certificate row in D is also in S; otherwise the truth becomes consistent and the certificate is refused. Each draw is also checked with the full E306 verifier.",
+  "seed_rule": "rng seed = int.from_bytes(sha256('e311|<salt>|<grammar>|<p1>|<world>|<cell>|<j>|<draw>')[:8], 'big')",
+  "checkpoint": "SHA-256 hash chain over every run row; mid-chain and head recomputed",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_forgery_monotone_in_overlap": "the single-auditor forgery rate is non-decreasing across overlap 0, 0.25, 0.5, 0.75, 1 and strictly higher at 1 than at 0",
+  "H2_endpoints": "single-auditor forgery is 0 at overlap 0 and 100% at overlap 1",
+  "H3_partial_overlap_is_dangerous": "single-auditor forgery at 50% overlap is > 0",
+  "H4_quorum_boundary": "a 2-of-3 audit quorum forges 0% with one fully compromised panel (1,0,0) and 100% with two (1,1,0)",
+  "H5_partial_quorum": "descriptive: the forgery rates for (1,0.5,0.5), (0.5,0.5,0.5), (1,0.75,0.5) and (0,0,0) are reported, not gated",
+  "H6_liveness_cost": "on honest certificates a single auditor accepts the true rule 100% at overlap 0 and 0% at overlap 1",
+  "H7_replication": "the replication salt meets H1, H2 and H4"
+ },
+ "verdict_rule": "AUDIT_CORRELATION_SUPPORTED iff H1-H4, H6 and H7; H8 external review is BLOCKED. A refusal is safe and is never counted as an accept.",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "hypothesis": "H8_external_review"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e311/correlation.py": "e327f9403d734341675441245fb3fd6b421417446eb2124fa06539a679e70b3f",
+  "cain/cain2027/e311/run.py": "ae36a670e6ebe1feb609bfd385c529cc80182f99e094e467ee660c5faa8a8838"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788",
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1",
+  "cain/cain2027/e306/oracles.py": "df90253a63874430769471163d3b570d224d29a23dd4627272325ca6cd0fe456",
+  "cain/cain2027/e306/learner.py": "ab78bf53e9257ef7d47fb5178d0e95be0e52ba63eecd743a70c1ec84a7f88693",
+  "cain/cain2027/e306/certificate.py": "afefa4919c25bb33a0e07cb8c696debe1cdcc183580fe85e2663c837c8ec0700"
+ },
+ "salt_commitment_sha256": {
+  "primary": "94d5206bf6a5fab1b51d4b56d8aebd3e224dc512b8fb0cefb9797a95278c8d6f",
+  "replication": "2703ff2790f7cef1554192673b28cc381b6965155ae4fc3036d0e7953fdffe33"
+ },
+ "limits": [
+  "constructed exact-length DNF worlds; two grammars; E306 identification and certificate engines pinned by SHA-256",
+  "the auditor's lie set is a uniform random subset of a reference set; a strategic adversary that chooses the subset to cover the certificate is the E310 targeted case (rho effectively 1 on the certificate) and is not sampled here",
+  "the 2-of-3 audit quorum assumes at most one fully compromised panel; a correlated majority is the (1,1,0) cell and is reported as a failure",
+  "overlap is measured as a fraction of the reference lie set, not as a correlation coefficient",
+  "50 draws per certificate per cell; 47 certificates; 25,850 decisions; one host; 0 model calls",
+  "truth is used only for scoring and to build the modelled auditors' reference lie sets",
+  "external reviewer NOT OBTAINED; same team wrote worlds, auditors, learner and verifier",
+  "no third-party audit; no model call; no API spend; not general intelligence"
+ ]
+}

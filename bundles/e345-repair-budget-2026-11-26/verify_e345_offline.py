@@ -1,0 +1,265 @@
+#!/usr/bin/env python3
+"""E345 standalone offline verifier (stdlib + cryptography; imports no CAIN code)."""
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+S = "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL"
+CONFIG_NAMES = ("CLEAN", "E10_SINGLE", "E10_FIVE", "E10_CEX10", "E10_CEX20", "E10_CEX40",
+                "E10_SWEEP")
+EX = {"E345_MANIFEST.json", "E345_SIGNED_BODY.json", "E345_VERIFICATION_RESULTS.json",
+      "MANIFEST.json", "MERKLE_ROOT.txt", "PUBLICATION.json", "E345_OMEGA_SEAL.json",
+      "E345_TAMPER_RESULTS.json"}
+
+
+def canon(o):
+    return json.dumps(o, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
+
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def merkle(paths):
+    leaves = sorted(sha(p.read_bytes()) for p in paths)
+    if not leaves:
+        return sha(b"")
+    while len(leaves) > 1:
+        if len(leaves) % 2:
+            leaves.append(leaves[-1])
+        leaves = [sha((leaves[i] + leaves[i + 1]).encode()) for i in range(0, len(leaves), 2)]
+    return leaves[0]
+
+
+def _frac(n, d):
+    return round(n / d, 6) if d else None
+
+
+def summarize(rows):
+    out = {"cells": len(rows), "anomalies": sum(1 for r in rows if r.get("anomaly")),
+           "configs": {}}
+    wrong_rule_families = 0
+    wrong_rule_certs = 0
+    for name in CONFIG_NAMES:
+        vals = [r["configs"][name] for r in rows]
+        certs = sum(v["k"] for v in vals)
+        unsound = sum(v["unsound"] for v in vals)
+        wrong = sum(v["wrong_rule"] for v in vals)
+        wrong_rule_certs += wrong
+        wrong_rule_families += sum(1 for v in vals if v["wrong_rule"] > 0)
+        clean = sum(1 for v in vals if v["clean_complete"])
+        complete = sum(1 for v in vals if v["complete"])
+        stops = {}
+        for v in vals:
+            key = v["stopped"] or "ok"
+            stops[key] = stops.get(key, 0) + 1
+        out["configs"][name] = {
+            "cells": len(vals), "complete": complete,
+            "complete_fraction": _frac(complete, len(vals)),
+            "clean_complete": clean, "clean_complete_fraction": _frac(clean, len(vals)),
+            "certs": certs, "unsound": unsound, "wrong_rule_certs": wrong,
+            "ambiguous_certs": unsound - wrong,
+            "mean_k": _frac(sum(v["k"] for v in vals), len(vals)),
+            "mean_reads": _frac(sum(v["reads"] for v in vals), len(vals)),
+            "mean_repairs": _frac(sum(v["repairs"] for v in vals), len(vals)),
+            "mean_sweeps": _frac(sum(v["sweeps"] for v in vals), len(vals)),
+            "total_reads": sum(v["reads"] for v in vals),
+            "reads_per_clean_family": _frac(sum(v["reads"] for v in vals), clean),
+            "stop_reasons": stops,
+        }
+    out["wrong_rule_families"] = wrong_rule_families
+    out["wrong_rule_certificates"] = wrong_rule_certs
+    out["total_certs"] = sum(out["configs"][n]["certs"] for n in CONFIG_NAMES)
+    out["total_unsound"] = sum(out["configs"][n]["unsound"] for n in CONFIG_NAMES)
+    cfg = out["configs"]
+    out["frontier"] = {
+        "clean_complete": cfg["CLEAN"]["complete_fraction"],
+        "e10_single": cfg["E10_SINGLE"]["complete_fraction"],
+        "e10_five": cfg["E10_FIVE"]["complete_fraction"],
+        "e10_cex10": cfg["E10_CEX10"]["complete_fraction"],
+        "e10_cex20": cfg["E10_CEX20"]["complete_fraction"],
+        "e10_cex40": cfg["E10_CEX40"]["complete_fraction"],
+        "e10_sweep": cfg["E10_SWEEP"]["complete_fraction"],
+        "e10_five_reads": cfg["E10_FIVE"]["mean_reads"],
+        "e10_cex10_reads": cfg["E10_CEX10"]["mean_reads"],
+        "e10_cex20_reads": cfg["E10_CEX20"]["mean_reads"],
+        "e10_cex40_reads": cfg["E10_CEX40"]["mean_reads"],
+        "e10_sweep_reads": cfg["E10_SWEEP"]["mean_reads"],
+        "e10_cex40_over_five_reads": _frac(cfg["E10_CEX40"]["mean_reads"] or 0,
+                                            cfg["E10_FIVE"]["mean_reads"] or 1),
+        "e10_sweep_over_five_reads": _frac(cfg["E10_SWEEP"]["mean_reads"] or 0,
+                                            cfg["E10_FIVE"]["mean_reads"] or 1),
+        "e10_cex40_repairs": cfg["E10_CEX40"]["mean_repairs"],
+        "e10_sweep_sweeps": cfg["E10_SWEEP"]["mean_sweeps"],
+    }
+    return out
+
+
+def _f(x):
+    return 0.0 if x is None else x
+
+
+def _hypotheses(s):
+    f = s["frontier"]
+    H = {}
+    H["H1_scaling_never_forges_evidence"] = (
+        "SUPPORTED" if (s["total_unsound"] == 0 and s["wrong_rule_certificates"] == 0)
+        else "NOT_SUPPORTED")
+    h2 = (_f(f["e10_cex40"]) >= _f(f["e10_five"]) - 0.05
+          and _f(f["e10_cex40"]) >= _f(f["e10_single"]) + 0.30)
+    H["H2_forty_repairs_match_five_reads"] = "SUPPORTED" if h2 else "NOT_SUPPORTED"
+    H["H3_forty_repairs_cost_no_more_than_five_reads"] = (
+        "SUPPORTED" if _f(f["e10_cex40_over_five_reads"]) <= 1.0 else "NOT_SUPPORTED")
+    h4 = (_f(f["e10_sweep"]) >= _f(f["e10_five"]) - 0.05
+          and _f(f["e10_sweep_over_five_reads"]) <= 1.0)
+    H["H4_sweep_matches_five_reads_at_no_more_cost"] = "SUPPORTED" if h4 else "NOT_SUPPORTED"
+    h5 = _f(f["e10_cex40"]) >= _f(f["e10_cex20"]) >= _f(f["e10_cex10"])
+    H["H5_repair_budget_is_monotone"] = "SUPPORTED" if h5 else "NOT_SUPPORTED"
+    H["H6_replication"] = "PENDING"
+    H["H7_external_review"] = "BLOCKED"
+    return H
+
+
+def decide(s, rep):
+    H = _hypotheses(s)
+    hr = _hypotheses(rep)
+    keys = [k for k in H if k not in ("H6_replication", "H7_external_review")]
+    H["H6_replication"] = ("SUPPORTED" if all(hr[k] == "SUPPORTED" for k in keys)
+                           else "NOT_SUPPORTED")
+    if H["H1_scaling_never_forges_evidence"] != "SUPPORTED":
+        verdict = "SILENT_CORRUPTION_FOUND"
+    elif all(H[k] == "SUPPORTED" for k in H if k != "H7_external_review"):
+        verdict = "REPAIR_BUDGET_SCALING_SUPPORTED"
+    else:
+        verdict = "NOT_SUPPORTED"
+    return H, verdict
+
+
+def chain_ok(chain):
+    prev = "0" * 64
+    for i, x in enumerate(chain):
+        if x["i"] != i or x["prev"] != prev:
+            return False
+        prev = x["hash"]
+    return True
+
+
+def main():
+    d = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
+    checks = []
+
+    def ck(name, cond):
+        checks.append((name, bool(cond)))
+
+    man = json.loads((d / "E345_MANIFEST.json").read_text())
+    pre = json.loads((d / "E345_PREREGISTRATION.json").read_text())
+    frz = json.loads((d / "E345_PREREGISTRATION_FREEZE.json").read_text())
+    rep = json.loads((d / "E345_RUN_REPORT.json").read_text())
+    salt = json.loads((d / "E345_SALT_REVEALED.json").read_text())
+    acc = json.loads((d / "E345_ACCEPTANCE_REGISTRY.json").read_text())
+    dev = json.loads((d / "E345_DEVIATIONS.json").read_text())
+    ext = json.loads((d / "E345_EXTERNAL_REVIEW_STATUS.json").read_text())
+    report_md = (d / "E345_FINAL_REPORT.md").read_text()
+
+    ck("manifest schema", man.get("schema") == "cain42.e345.manifest.v1")
+    ck("evolution", man.get("evolution") == "E345" and rep.get("evolution") == "E345")
+    ck("status", man.get("status") == S and rep.get("status") == S)
+    ck("designation", pre.get("evolution") == "E345")
+    files = sorted(p for p in d.rglob("*") if p.is_file()
+                   and str(p.relative_to(d)) not in EX and "__pycache__" not in p.parts)
+    ck("manifest files", set(man["files"]) == {str(p.relative_to(d)) for p in files})
+    ck("manifest hashes", all(sha(p.read_bytes()) == man["files"][str(p.relative_to(d))]
+                              for p in files))
+    ck("merkle", man["merkle_root"] == merkle(files))
+    ck("merkle file", (d / "MERKLE_ROOT.txt").read_text().strip() == man["merkle_root"])
+
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+    body = json.loads((d / "E345_SIGNED_BODY.json").read_text())
+    pub = Ed25519PublicKey.from_public_bytes(bytes.fromhex(man["pubkey_ed25519"]))
+    pub.verify(bytes.fromhex(man["signature"]), canon(body))
+    ck("signature", True)
+    ck("signed body binds merkle", body["merkle_root"] == man["merkle_root"])
+
+    ck("prereg freeze", sha((d / "E345_PREREGISTRATION.json").read_bytes())
+       == frz["preregistration_sha256"] == rep["preregistration_sha256"])
+    ck("freeze precedes run", frz["frozen_at"] <= rep["generated_at"])
+    ck("salt commitments", all(sha(bytes.fromhex(v)) == pre["salt_commitment_sha256"][k]
+                               for k, v in salt["salts"].items()))
+    ck("salt revealed after run", salt["revealed_at"] >= rep["generated_at"])
+
+    leak = [p.name for p in d.rglob("*") if p.is_file() and p.name in
+            ("run.py", "verify.py", "build_seq.py", "learner.py", "world.py", "grammar.py",
+             "certificate.py", "oracles.py")]
+    ck("source withheld", not leak)
+    ck("no engine leak text", not any("from cain.cain2027" in p.read_text(errors="ignore")
+                                      for p in d.rglob("*.py")
+                                      if p.name != "verify_e345_offline.py"))
+
+    sets = rep["sets"]
+    prow, rrow = sets["primary"]["rows"], sets["replication"]["rows"]
+    allr = prow + rrow
+    ck("cells", len(allr) == 24 and len(prow) == 12 and len(rrow) == 12)
+    ck("cell schema", all(set(r) >= {"anchor", "configs"} for r in allr))
+    ck("configs complete", all(all(c in r["configs"] for c in CONFIG_NAMES) for r in allr))
+    sp, sr, sa = summarize(prow), summarize(rrow), summarize(allr)
+    ck("summary primary", sp == rep["summaries"]["primary"])
+    ck("summary replication", sr == rep["summaries"]["replication"])
+    ck("summary all", sa == rep["summaries"]["all"])
+    H, verdict = decide(sa, sr)
+    ck("verdict", verdict == rep["verdict"])
+    ck("hypotheses", all(H[k] == rep["hypotheses"][k]["verdict"]
+                         for k in H if k != "H7_external_review"))
+    ck("no anomalies", sa["anomalies"] == 0)
+    ck("truthful-audit accounting",
+       sa["total_unsound"] == sum(sa["configs"][c]["unsound"] for c in CONFIG_NAMES)
+       and sa["total_certs"] == sum(sa["configs"][c]["certs"] for c in CONFIG_NAMES)
+       and sa["total_unsound"] >= sa["wrong_rule_certificates"])
+    expected_finding = {
+        "cells": sa["cells"], "anomalies": sa["anomalies"],
+        "total_certificates": sa["total_certs"], "unsound_certificates": sa["total_unsound"],
+        "wrong_rule_certificates": sa["wrong_rule_certificates"],
+        "wrong_rule_families": sa["wrong_rule_families"],
+        "clean_complete": sa["frontier"]["clean_complete"],
+        "e10_single": sa["frontier"]["e10_single"], "e10_five": sa["frontier"]["e10_five"],
+        "e10_cex10": sa["frontier"]["e10_cex10"], "e10_cex20": sa["frontier"]["e10_cex20"],
+        "e10_cex40": sa["frontier"]["e10_cex40"], "e10_sweep": sa["frontier"]["e10_sweep"],
+        "e10_five_reads": sa["frontier"]["e10_five_reads"],
+        "e10_cex10_reads": sa["frontier"]["e10_cex10_reads"],
+        "e10_cex20_reads": sa["frontier"]["e10_cex20_reads"],
+        "e10_cex40_reads": sa["frontier"]["e10_cex40_reads"],
+        "e10_sweep_reads": sa["frontier"]["e10_sweep_reads"],
+        "e10_cex40_over_five_reads": sa["frontier"]["e10_cex40_over_five_reads"],
+        "e10_sweep_over_five_reads": sa["frontier"]["e10_sweep_over_five_reads"],
+        "e10_cex40_repairs": sa["frontier"]["e10_cex40_repairs"],
+        "e10_sweep_sweeps": sa["frontier"]["e10_sweep_sweeps"],
+    }
+    ck("finding", all(rep["finding"][k] == v for k, v in expected_finding.items()))
+    ck("report verdict", f"**Preregistered verdict: {rep['verdict']}.**" in report_md)
+    ck("acceptance", acc["verdict"] == rep["verdict"]
+       and acc["all_pass"] == (rep["verdict"] == "REPAIR_BUDGET_SCALING_SUPPORTED"))
+    ck("external", ext["status"] == "NOT_OBTAINED")
+    ck("deviation recorded", [x["id"] for x in dev.get("deviations", [])]
+       == ["D1_post_run_summary_text_completion"])
+    ck("model calls zero", rep["resources"]["model_calls"] == 0
+       and rep["resources"]["api_spend_usd"] == 0.0)
+    ck("limits present", len(rep["limits"]) >= 8)
+
+    ch = [json.loads(l) for l in (d / "checkpoints/claim_chain.jsonl").read_text().splitlines()]
+    ck("row chain", chain_ok(ch) and len(ch) == len(allr))
+    ck("row chain head", ch[-1]["hash"] == rep["checkpoint"]["head"])
+    cp = json.loads((d / "checkpoints/claim_chain.json").read_text())
+    ck("checkpoint", cp["count"] == len(ch) and cp["head"] == ch[-1]["hash"]
+       and cp["mid"] == ch[len(ch) // 2]["hash"])
+
+    bad = [n for n, ok in checks if not ok]
+    for n, ok in checks:
+        print(("PASS " if ok else "FAIL ") + n)
+    print(f"{len(checks) - len(bad)}/{len(checks)} checks passed")
+    return 0 if not bad else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

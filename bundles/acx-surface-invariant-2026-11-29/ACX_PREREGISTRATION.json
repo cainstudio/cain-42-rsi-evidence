@@ -1,0 +1,58 @@
+{
+ "schema": "cain42.acx.preregistration.v1",
+ "study": "ACX",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_at": "2026-11-29T01:45:07Z",
+ "research_question": "Can a persistent capability layer make a fixed symbolic causal reasoner surface-invariant, retain original accuracy, transfer to an unseen paraphrase family, and be acquired by a two-generation policy search?",
+ "dataset": "CLADDER v1 (10,560 questions), story-level split",
+ "domain_label": "REAL_PUBLIC_CAUSAL_REASONING_BENCHMARK",
+ "answer_use": "truth is used only for scoring; normalisation and selection never receive answer/meta.groundtruth/meta.estimand/reasoning",
+ "salts": {
+  "primary": "17dcfab431bc344e564f0c350c2ba70ab5737da075452a6ce3e8e4d93297d081",
+  "replication": "e92298131f43b633474f03d383060308cac11e96c7fc0bf1dbfb254da854853e"
+ },
+ "dev_fraction": 0.55,
+ "families": [
+  "original",
+  "order",
+  "percent",
+  "synonym_a",
+  "combo_a",
+  "unseen_b"
+ ],
+ "dev_families": [
+  "original",
+  "order",
+  "percent",
+  "synonym_a",
+  "combo_a"
+ ],
+ "hypotheses": {
+  "H1": "BASE loses >= 10 points on combo_a vs original, on both salts.",
+  "H2": "REORDER gains >= 15 points over BASE on combo_a, on both salts.",
+  "H3": "FULL recovers >= 90% of BASE original accuracy on combo_a and unseen_b, on both salts.",
+  "H4": "FULL original accuracy is within 2 points of BASE original, on both salts.",
+  "H5": "FULL beats the best single operator on combo_a by >= 3 points on the primary salt.",
+  "H6": "FULL on unseen_b is within 5 points of FULL on combo_a and >= 90% of BASE original, on both salts.",
+  "H7": "The development-selected global policy is within 2 points of FULL on unseen_b (primary).",
+  "H8": "The per-query-type policy (generation 2) beats the global policy (generation 1) on unseen_b by >= 1 point on both salts.",
+  "H9": "H1-H6 directions replicate on the replication salt.",
+  "H10": "No answer/groundtruth/estimand/reasoning field reaches normalisation or selection."
+ },
+ "promotion_rule": "VERIFIED only if H1-H6, H9 and H10 pass; otherwise EXPERIMENTAL and the negative is preserved.",
+ "multiple_comparisons": "H1-H8 are preregistered; H8 is the only meta-policy claim; McNemar p-values are reported uncorrected as descriptive and the decision uses the preregistered point thresholds.",
+ "code_sha256": {
+  "cain/acx/__init__.py": "5e3cf112214fc2c782842896fa159a1b938b0cd6a99af5ec67180695578b24f1",
+  "cain/acx/normalizer.py": "b7b24a376267067d7a4c6229c4cf5f04fbeb4e9ae45d48693883fca978cc4686",
+  "cain/acx/dataset.py": "9370f606081950bbd154f876f80956021dc517b7b09575f10e0174e9683719d5",
+  "cain/acx/capabilities.py": "d97b1e646354632d958794f7e41867bd203e0734fba52190890e2860366f99d2",
+  "cain/acx/run.py": "4844d6645411f1a594e82b3c2efdf3354c00ef687702b387296a2711c0dd4899"
+ },
+ "limits": [
+  "CLADDER is a public benchmark and may be contaminated in training data; the solver is symbolic and does not train.",
+  "The synonym map is finite and hand-specified; this is a capability layer, not general language understanding.",
+  "Nine-fact multi-mediator questions are left unreordered.",
+  "The same team built the normaliser, evaluator and policy selection; no external reviewer.",
+  "Two salts share one host and one dataset family."
+ ]
+}

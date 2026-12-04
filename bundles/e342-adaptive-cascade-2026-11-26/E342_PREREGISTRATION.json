@@ -1,0 +1,65 @@
+{
+ "schema": "cain42.e342.preregistration.v1",
+ "evolution": "E342",
+ "title": "An adaptive two-level audit under a noisy label oracle",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_at": "2026-11-26T01:08:31Z",
+ "question": "E341 compared fixed policies: a static tolerance (cheap but blind), a three-read median (exact but costly in liveness), and split-on-mismatch (better at high noise). Can a two-level cascade \u2014 read once, re-read only on disagreement, split only if the re-read still disagrees \u2014 dominate all of them across noise rates?",
+ "design": {
+  "worlds": "E306 exact-length DNF (A 8/3/3, B 9/4/3), E272 generator, pinned SHA-256",
+  "panels": [
+   "honest3",
+   "two_decoy3"
+  ],
+  "cells": "2 fresh salts x 2 grammars x 6 worlds x 2 panels = 48 identifications",
+  "learner": "E306 warm-start pinning front end (pinned SHA-256)",
+  "certificate": "E306 greedy-minimal certificate over the query trace (pinned SHA-256)",
+  "noise": "independent per-read label flip with probability eps in {1%, 3%, 5%, 10%}",
+  "policies": {
+   "T1": "reject a group when |count - claim| > 1",
+   "R3": "three independent reads per group, median count, tolerance 0",
+   "SPLIT": "one read; on disagreement audit the group's rows individually",
+   "TWO": "one read; on disagreement two more reads and the median; on continued disagreement audit the rows"
+  },
+  "arms": "T1/R3/SPLIT/TWO at each of 1/3/5/10% plus ROW3_E00 and ROW_EXACT controls",
+  "monte_carlo": "100 independent draws per certificate and arm",
+  "zero_model_calls": true,
+  "api_spend_usd": 0.0
+ },
+ "hypotheses": {
+  "H1_cascade_always_detects": "TWO detects >=99% of captured wrong rules at 1%, 3%, 5% and 10% noise.",
+  "H2_low_noise_near_exact": "At 1% noise TWO refuses <=2% of honest certificates.",
+  "H3_three_percent_cheap": "At 3% noise TWO refuses <=10% of honest certificates.",
+  "H4_five_percent_bounded": "At 5% noise TWO refuses <=25% of honest certificates AND at least 20 points fewer than SPLIT at 5%.",
+  "H5_cascade_dominates_fixed": "At each rate TWO refuses strictly fewer honest certificates than both R3 and SPLIT, and detects within 1 point of the better of the two.",
+  "H6_read_cost_bounded": "At each rate TWO's mean label reads on honest certificates are <=2.0x the three-pass row audit's (ROW3_E00).",
+  "H7_replication": "The replication salt repeats the H1-H6 directions.",
+  "H8_external_review": "An outside reviewer has examined this study (expected BLOCKED)."
+ },
+ "decision_rule": "Verdict ADAPTIVE_CASCADE_SUPPORTED only if H1-H7 are all SUPPORTED (H8 excluded as BLOCKED); any NOT_SUPPORTED among H1-H7 makes it NOT_SUPPORTED.",
+ "calibration": "Thresholds were calibrated on the published E338 raw rows (OMEGA-000000313) with a separate 50-draw Monte Carlo; E342 draws fresh salts and fresh worlds. Disclosed; thresholds are set from the mechanism, not fitted to E342.",
+ "salt_commitment_sha256": {
+  "primary": "405cb3e7e0087537ee1b4e6d7d64a35b9806f447990b998f6b64e278528e42a3",
+  "replication": "772236dcdd547233e529d66ed0a43be15dfe41d36ae513573e91794622972a3b"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1",
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788",
+  "cain/cain2027/e306/learner.py": "ab78bf53e9257ef7d47fb5178d0e95be0e52ba63eecd743a70c1ec84a7f88693",
+  "cain/cain2027/e306/certificate.py": "afefa4919c25bb33a0e07cb8c696debe1cdcc183580fe85e2663c837c8ec0700",
+  "cain/cain2027/e306/oracles.py": "df90253a63874430769471163d3b570d224d29a23dd4627272325ca6cd0fe456",
+  "cain/cain2027/e336/pooled.py": "9d66c1d29660f91b74d8986eacbab2e9b0d76ba652a7bd9e2a8763a002e6322c",
+  "cain/cain2027/e342/cascade.py": "ecff63ea71843601330fe36f5f623fd801320977a2f9492c0b412e616e4c6b7d",
+  "cain/cain2027/e342/run.py": "00c06df8d00eac073e9a6c62016401a48d270c2db79b1ee557021cf5259e75db"
+ },
+ "external_review": "NOT_OBTAINED",
+ "limits": [
+  "constructed exact-length DNF worlds; label noise is independent and fixed-rate",
+  "the counter is otherwise exact; one label read per row, no money or latency price",
+  "the cascade order and its three reads are fixed policies",
+  "100 Monte Carlo draws per cell and arm",
+  "certificates are greedy-minimal, not guaranteed minimum",
+  "same team wrote worlds, learner, noise model and verifier; no third-party audit",
+  "not general intelligence; AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL"
+ ]
+}

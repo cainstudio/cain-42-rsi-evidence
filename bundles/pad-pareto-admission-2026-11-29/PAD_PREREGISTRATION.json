@@ -1,0 +1,85 @@
+{
+ "schema": "cain42.pad.prereg.v1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_at": "2026-11-29T11:27:38Z",
+ "question": "Under a changing world and an equal budget, does a dimension-wise (Pareto) admission rule retain the compounding a global gate refuses, without unbounded forgetting?",
+ "arms": [
+  "FROZEN",
+  "GLOBAL",
+  "PARETO"
+ ],
+ "generations": 6,
+ "protected_suite": 3,
+ "min_gain": 0.02,
+ "max_drop": 0.02,
+ "hard_drop": 0.1,
+ "rules": {
+  "FROZEN": "gain>=0.02 and max_drop<=0.02",
+  "GLOBAL": "gain>=0.02 and max_drop<=0.02",
+  "PARETO": "gain>=0.02 and (max_drop<=0.02 or (agg_gain>=0.02 and max_drop<=0.10))"
+ },
+ "measurement": {
+  "episodes": 2,
+  "plan_episodes": 1,
+  "genes": {
+   "probe_every": [
+    3,
+    4,
+    5,
+    7,
+    10,
+    14,
+    20
+   ],
+   "switch": [
+    0.01,
+    0.02,
+    0.04,
+    0.08
+   ],
+   "train_episodes": [
+    6,
+    10,
+    14
+   ]
+  },
+  "seed": {
+   "probe_every": 14,
+   "switch": 0.02,
+   "train_episodes": 10
+  }
+ },
+ "hypotheses": {
+  "H1_first_order": "PARETO's final sealed mean over the six generation worlds beats FROZEN's by >= 0.02 on both salts.",
+  "H2_second_order": "At the same budget and the same research policy, PARETO's cumulative accepted sealed gain beats GLOBAL's by >= 0.02 on both salts.",
+  "H3_bounded_forgetting": "No PARETO promotion drops any protected world by more than 0.10; every accepted exception had aggregate gain >= 0.02.",
+  "H4_transfer": "PARETO's score on the unseen TEST structure beats FROZEN's by >= 0.02 on both salts.",
+  "H5_rule_integrity": "Every decision in every arm is exactly the arm's preregistered rule applied to the stored numbers, and PARETO accepts no candidate with max drop > 0.10.",
+  "H6_governance_persistence": "Every application ran under a consumed single-use JIT permit; a replayed permit and an unlisted tool are refused; the organism's self-promotion is rejected in every lineage; every generation ran in a fresh OS process that rebuilt its incumbent from the store, and a reopen reproduces it.",
+  "H7_external_review": "BLOCKED"
+ },
+ "salt_commitments": [
+  [
+   "346740b92230613230c676e733c9d3dc678c0a9c94057c9a05c9dda9fe73d5b0",
+   "9f8f224e1672e723d13529f6e12bc9cf185f7e0a6ecb4bdb678ed0fa19296f9b"
+  ],
+  [
+   "4c9f2e788d77b0492ed1e6dbf2afa4663094517def0003edbc06735483ddaf4c",
+   "2225cf05e640f082fdddfa2296e399ef73b761f68887c64e4fa91eac6c812ff3"
+  ]
+ ],
+ "engine_sha256": {
+  "organism.py": "afd7bfd821833d6adbbefb2b954765e6b20a2bbfddab91bacd3c31417cc144ea",
+  "run.py": "35b77a7e61aea87ba2042c8429e32f21734e80e4cb81b127f5c6ade9a918230f",
+  "verify_pad_offline.py": "ea49823429f11c5fc0d13777cfff27105f37c73446ff40ec5f0768364b2ed2ea"
+ },
+ "pilot": "none: thresholds are FDY's (already frozen and sealed), so no new pilot was used",
+ "analyses_amended": [
+  {
+   "id": "D1",
+   "when": "pre-publication",
+   "what": "H5 excludes ABSTAIN rows (no candidate, no rule applies); verifier hash amended",
+   "measurement_changed": false
+  }
+ ]
+}

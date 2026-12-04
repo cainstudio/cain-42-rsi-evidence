@@ -1,0 +1,97 @@
+{
+ "schema": "cain42.e333.preregistration.v1",
+ "evolution": "E333",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T23:44:43Z",
+ "head_at_freeze": "d7e0750ce344fbbc4d4f26c9c0404df8701d695a",
+ "title": "The audit budget: minimax one-lie denial under a verification-cost constraint",
+ "question": "Auditing a certificate costs the verifier its number of rows. E324's minimax schedule ignores that cost, and E331-T showed a transferred schedule is fragile and recommended re-solving per world. If the expected number of rows audited is capped, what is the best worst-case one-lie denial \u2014 and how much of the unconstrained optimum is available at the naive uniform schedule's cost?",
+ "motivation": "Verification is not free. A schedule is practical only if the verifier can pay for the rows it audits. E333 adds the expected-cost constraint to the E324 LP, prices the frontier, and asks whether an exact re-solve at the uniform schedule's cost is a free improvement.",
+ "design": {
+  "grammars": {
+   "A": {
+    "features": 8,
+    "terms": 3,
+    "literals": 3
+   },
+   "B": {
+    "features": 9,
+    "terms": 4,
+    "literals": 3
+   }
+  },
+  "identification_panels": {
+   "honest3": "no liar",
+   "two_decoy3": "two coherent one-literal decoy colluders"
+  },
+  "certificates": {
+   "per_world": 4,
+   "how": "re-run the pinned E306 identification with different query orders"
+  },
+  "k": 4,
+  "captured_only": "captured families only (a lie is meaningful when the identification was wrong)",
+  "cost": "auditing certificate i costs |X_i| rows (the certificate's size)",
+  "primal": "min t s.t. A p - t 1 <= 0, sum p = 1, c^T p <= B, p >= 0",
+  "dual": "max nu - mu B s.t. sum_r w_r = 1, A^T w + mu c >= nu 1, w >= 0, mu >= 0",
+  "budget_grid": "sorted unique {min cost, (min+max)/2, uniform cost, max cost} per family",
+  "arms": {
+   "UNIFORM": "p = 1/4; expected cost = mean certificate size",
+   "FREE": "the unconstrained E324 oracle (grid at B = max cost)",
+   "MATCH": "the cost-constrained optimum at B = the uniform schedule's expected cost",
+   "CHEAPEST": "always audit the smallest certificate (a concentrated policy)",
+   "GRID": "the optimum at every budget in the grid (monotonicity and the frontier)"
+  },
+  "worlds": {
+   "per_grammar_per_salt": 6,
+   "salts": 2,
+   "rows": 48
+  },
+  "seed_rule": "seed = int.from_bytes(sha256('e333|<salt>|<grammar>|<index>')[:8], 'big'); certificate i uses '<salt>|c<i>'",
+  "checkpoint": "SHA-256 hash chain over every run row; mid-chain and head recomputed",
+  "external": "NOT_OBTAINED",
+  "threshold_calibration": "thresholds were set after inspecting E324's PUBLISHED row sets (a prior study, not E333's data); E333 uses fresh salts and fresh worlds. The calibration is disclosed."
+ },
+ "hypotheses": {
+  "H1_cost_is_a_real_constraint": "|cost(FREE) - cost(UNIFORM)| / cost(UNIFORM) >= 0.05 in >= 25% of captured families",
+  "H2_equal_cost_gain": "mean(UNIFORM - MATCH) >= 0.02 and MATCH < UNIFORM in >= 20% of captured families",
+  "H3_budget_monotone": "denial is non-increasing over the budget grid in every family and strictly improves from min to max cost in >= 60%",
+  "H4_cheapest_concentration_fails": "mean(CHEAPEST - MATCH) >= 0.05",
+  "H5_affordable_optimum": "MATCH is within 0.01 of FREE in >= 70% of captured families",
+  "H6_replication": "on the replication salt: H2 mean gain >= 0.02, H3 monotone and strict span >= 60%, H4 >= 0.05, H5 >= 70%",
+  "H7_external_review": "external review is BLOCKED"
+ },
+ "verdict_rule": "COST_CONSTRAINED_AUDIT_SUPPORTED iff H1-H6 are SUPPORTED; H7 external review is BLOCKED. A denial is a refusal and is never counted as an accept.",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "hypothesis": "H7_external_review"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e333/budget.py": "dd2ef8beeb7d910b494ead28521c7055dcba6ea34b0c3251cc0e71c16a6b8f82",
+  "cain/cain2027/e333/run.py": "d0f398b2d21bb9eb81b66a46c45f19788803ea392f11708315753b2ddb30cc6c"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788",
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1",
+  "cain/cain2027/e306/oracles.py": "df90253a63874430769471163d3b570d224d29a23dd4627272325ca6cd0fe456",
+  "cain/cain2027/e306/learner.py": "ab78bf53e9257ef7d47fb5178d0e95be0e52ba63eecd743a70c1ec84a7f88693",
+  "cain/cain2027/e306/certificate.py": "afefa4919c25bb33a0e07cb8c696debe1cdcc183580fe85e2663c837c8ec0700",
+  "cain/cain2027/e317/run.py": "6ba0a7aad39514e318b2a530f86b9a2f984a20317ef8116401a65140e9a4f930",
+  "cain/cain2027/e317/family.py": "98eadab579675a6bef0c374a97b73b5416a2c72cc0e3446010330d96f366f2d6"
+ },
+ "salt_commitment_sha256": {
+  "primary": "e63037659881efaa84960103393ba4fed444dd2558d9405d5b384a9f2c7a58d5",
+  "replication": "5931badfd86ca64a71944024254c4257eae798c0cbd7b588cf792c491db62c18"
+ },
+ "limits": [
+  "constructed exact-length DNF worlds; two grammars; E306 identification/certificate and E317 certificate generator pinned by SHA-256",
+  "captured families only; k = 4 certificates per world from one learner",
+  "cost is the certificate's row count; row-audit latency, money, rate limits and correlated row costs are not priced",
+  "the budget is an expectation: a randomised schedule is assumed implementable and the realised cost may vary around it",
+  "the attacker is modelled as a single lie row; multi-row and adaptive attackers are not priced",
+  "the free oracle (B = max cost) is the E324 schedule, computed here with the cost-constrained solver",
+  "thresholds were calibrated on E324's published rows (disclosed); E333's salts and worlds are fresh",
+  "48 rows, one host, 0 model calls, $0 API; truth is used only to select captured families and to score",
+  "external reviewer NOT OBTAINED; same team wrote worlds, certificates, LP and verifier",
+  "no third-party audit; self-generated evidence key (integrity, not identity); not general intelligence"
+ ]
+}

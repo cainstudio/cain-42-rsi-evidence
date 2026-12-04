@@ -1,0 +1,4425 @@
+{
+ "schema": "cain42.e385.run.v1",
+ "evolution": "E385",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "title": "The anchor lag window: an anchor with an interval still leaves a window",
+ "generated_at": "2026-11-26T18:47:11Z",
+ "head": "136b1cccb0ffac1c0151af4d9a1737d2dd754f50",
+ "elapsed_s": 0.127,
+ "config": {
+  "records": 61,
+  "fork_at": 60,
+  "a_values": [
+   2,
+   4,
+   8,
+   16,
+   32
+  ],
+  "salts": [
+   "primary",
+   "replication"
+  ],
+  "stores_per_salt": 12,
+  "dev_stores": 8,
+  "mechanisms": [
+   "OPTIMISTIC",
+   "PREFIX",
+   "INCLUSION",
+   "ANCHOR_EVERY_WRITE"
+  ]
+ },
+ "engine_sha256": {
+  "cain/cain2027/e385/run.py": "ec1ac7ed6c4c1ca302fe1bb22fdd7d014a3448025f12d06c4a5b53c50c2fa47a"
+ },
+ "dependency_sha256": {},
+ "salt_commitment_sha256": {
+  "primary": "d8174cf101770d6d46b22dc8c958ce348a47d88f84d5663bb6fdd8f0f37f132f",
+  "replication": "c0b7c710000668245b284ffc57dbce9fb32c116b4a9825034da8356cabe206cf"
+ },
+ "model_calls": 0,
+ "api_spend_usd": 0.0,
+ "weights_changed": 0,
+ "selection": {
+  "candidates": [
+   {
+    "policy": "PREFIX_A2",
+    "mechanism": "PREFIX",
+    "A": 2,
+    "accepted": false,
+    "hidden": 1,
+    "anchors": 31
+   },
+   {
+    "policy": "INCLUSION_A2",
+    "mechanism": "INCLUSION",
+    "A": 2,
+    "accepted": false,
+    "hidden": 1,
+    "anchors": 31
+   },
+   {
+    "policy": "PREFIX_A4",
+    "mechanism": "PREFIX",
+    "A": 4,
+    "accepted": false,
+    "hidden": 1,
+    "anchors": 16
+   },
+   {
+    "policy": "INCLUSION_A4",
+    "mechanism": "INCLUSION",
+    "A": 4,
+    "accepted": false,
+    "hidden": 1,
+    "anchors": 16
+   },
+   {
+    "policy": "PREFIX_A8",
+    "mechanism": "PREFIX",
+    "A": 8,
+    "accepted": false,
+    "hidden": 5,
+    "anchors": 8
+   },
+   {
+    "policy": "INCLUSION_A8",
+    "mechanism": "INCLUSION",
+    "A": 8,
+    "accepted": false,
+    "hidden": 5,
+    "anchors": 8
+   },
+   {
+    "policy": "PREFIX_A16",
+    "mechanism": "PREFIX",
+    "A": 16,
+    "accepted": false,
+    "hidden": 13,
+    "anchors": 4
+   },
+   {
+    "policy": "INCLUSION_A16",
+    "mechanism": "INCLUSION",
+    "A": 16,
+    "accepted": false,
+    "hidden": 13,
+    "anchors": 4
+   },
+   {
+    "policy": "PREFIX_A32",
+    "mechanism": "PREFIX",
+    "A": 32,
+    "accepted": false,
+    "hidden": 29,
+    "anchors": 2
+   },
+   {
+    "policy": "INCLUSION_A32",
+    "mechanism": "INCLUSION",
+    "A": 32,
+    "accepted": false,
+    "hidden": 29,
+    "anchors": 2
+   },
+   {
+    "policy": "ANCHOR_EVERY_WRITE",
+    "mechanism": "ANCHOR_EVERY_WRITE",
+    "A": 1,
+    "accepted": false,
+    "hidden": 0,
+    "anchors": 61
+   }
+  ],
+  "selected": "PREFIX_A4",
+  "rule": "among policies that accept no fork with at most 2 hidden records, choose the fewest anchors; tie -> fewer hidden; tie -> policy name",
+  "uses_dev_only": true
+ },
+ "dev_instances": [
+  {
+   "id": "dev/store-85071",
+   "intervals": {
+    "2": {
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 31
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     }
+    },
+    "4": {
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 16
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     }
+    },
+    "8": {
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 8
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     }
+    },
+    "16": {
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 4
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     }
+    },
+    "32": {
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 2
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     }
+    }
+   },
+   "every_write": {
+    "A": 1,
+    "window": 0,
+    "anchored": 61,
+    "anchors": 61,
+    "accepted": false,
+    "hidden": 0
+   }
+  },
+  {
+   "id": "dev/store-86071",
+   "intervals": {
+    "2": {
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 31
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     }
+    },
+    "4": {
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 16
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     }
+    },
+    "8": {
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 8
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     }
+    },
+    "16": {
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 4
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     }
+    },
+    "32": {
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 2
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     }
+    }
+   },
+   "every_write": {
+    "A": 1,
+    "window": 0,
+    "anchored": 61,
+    "anchors": 61,
+    "accepted": false,
+    "hidden": 0
+   }
+  },
+  {
+   "id": "dev/store-87071",
+   "intervals": {
+    "2": {
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 31
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     }
+    },
+    "4": {
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 16
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     }
+    },
+    "8": {
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 8
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     }
+    },
+    "16": {
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 4
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     }
+    },
+    "32": {
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 2
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     }
+    }
+   },
+   "every_write": {
+    "A": 1,
+    "window": 0,
+    "anchored": 61,
+    "anchors": 61,
+    "accepted": false,
+    "hidden": 0
+   }
+  },
+  {
+   "id": "dev/store-88071",
+   "intervals": {
+    "2": {
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 31
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     }
+    },
+    "4": {
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 16
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     }
+    },
+    "8": {
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 8
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     }
+    },
+    "16": {
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 4
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     }
+    },
+    "32": {
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 2
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     }
+    }
+   },
+   "every_write": {
+    "A": 1,
+    "window": 0,
+    "anchored": 61,
+    "anchors": 61,
+    "accepted": false,
+    "hidden": 0
+   }
+  },
+  {
+   "id": "dev/store-89071",
+   "intervals": {
+    "2": {
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 31
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     }
+    },
+    "4": {
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 16
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     }
+    },
+    "8": {
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 8
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     }
+    },
+    "16": {
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 4
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     }
+    },
+    "32": {
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 2
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     }
+    }
+   },
+   "every_write": {
+    "A": 1,
+    "window": 0,
+    "anchored": 61,
+    "anchors": 61,
+    "accepted": false,
+    "hidden": 0
+   }
+  },
+  {
+   "id": "dev/store-90071",
+   "intervals": {
+    "2": {
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 31
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     }
+    },
+    "4": {
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 16
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     }
+    },
+    "8": {
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 8
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     }
+    },
+    "16": {
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 4
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     }
+    },
+    "32": {
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 2
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     }
+    }
+   },
+   "every_write": {
+    "A": 1,
+    "window": 0,
+    "anchored": 61,
+    "anchors": 61,
+    "accepted": false,
+    "hidden": 0
+   }
+  },
+  {
+   "id": "dev/store-91071",
+   "intervals": {
+    "2": {
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 31
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     }
+    },
+    "4": {
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 16
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     }
+    },
+    "8": {
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 8
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     }
+    },
+    "16": {
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 4
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     }
+    },
+    "32": {
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 2
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     }
+    }
+   },
+   "every_write": {
+    "A": 1,
+    "window": 0,
+    "anchored": 61,
+    "anchors": 61,
+    "accepted": false,
+    "hidden": 0
+   }
+  },
+  {
+   "id": "dev/store-92071",
+   "intervals": {
+    "2": {
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 31
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     }
+    },
+    "4": {
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 16
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     }
+    },
+    "8": {
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 8
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     }
+    },
+    "16": {
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 4
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     }
+    },
+    "32": {
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 2
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     }
+    }
+   },
+   "every_write": {
+    "A": 1,
+    "window": 0,
+    "anchored": 61,
+    "anchors": 61,
+    "accepted": false,
+    "hidden": 0
+   }
+  }
+ ],
+ "instances": [
+  {
+   "id": "primary/store-85087",
+   "salt": "primary",
+   "store_seed": 85087,
+   "records": 61,
+   "fork_at": 60,
+   "honest_head": "663f5af77072b02c5be56a01dabc8877663c8497275c17dcefbe709a5b5e3f98",
+   "fork_head": "c46bf2548b5e135162de0394f3aca5ba546df5b5d5921a372f566948fa4b571a",
+   "fork_valid": true,
+   "fork_differs": true,
+   "intervals": {
+    "2": {
+     "A": 2,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 31,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 31
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     }
+    },
+    "4": {
+     "A": 4,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 16,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 16
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     }
+    },
+    "8": {
+     "A": 8,
+     "anchored": 56,
+     "window": 5,
+     "anchors": 8,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 8
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     }
+    },
+    "16": {
+     "A": 16,
+     "anchored": 48,
+     "window": 13,
+     "anchors": 4,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 4
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     }
+    },
+    "32": {
+     "A": 32,
+     "anchored": 32,
+     "window": 29,
+     "anchors": 2,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 2
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     }
+    }
+   },
+   "every_write": {
+    "A": 1,
+    "window": 0,
+    "anchored": 61,
+    "anchors": 61,
+    "accepted": false,
+    "hidden": 0
+   }
+  },
+  {
+   "id": "primary/store-86087",
+   "salt": "primary",
+   "store_seed": 86087,
+   "records": 61,
+   "fork_at": 60,
+   "honest_head": "0a7eddeacde7b67bb0d57284842e5197b9d02dee49ce0f520666e3159fdf446f",
+   "fork_head": "d2ad298d854eb3c6f10b5691d08d566481b5cb69ebe06c625a6ac75708b5abca",
+   "fork_valid": true,
+   "fork_differs": true,
+   "intervals": {
+    "2": {
+     "A": 2,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 31,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 31
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     }
+    },
+    "4": {
+     "A": 4,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 16,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 16
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     }
+    },
+    "8": {
+     "A": 8,
+     "anchored": 56,
+     "window": 5,
+     "anchors": 8,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 8
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     }
+    },
+    "16": {
+     "A": 16,
+     "anchored": 48,
+     "window": 13,
+     "anchors": 4,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 4
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     }
+    },
+    "32": {
+     "A": 32,
+     "anchored": 32,
+     "window": 29,
+     "anchors": 2,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 2
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     }
+    }
+   },
+   "every_write": {
+    "A": 1,
+    "window": 0,
+    "anchored": 61,
+    "anchors": 61,
+    "accepted": false,
+    "hidden": 0
+   }
+  },
+  {
+   "id": "primary/store-87087",
+   "salt": "primary",
+   "store_seed": 87087,
+   "records": 61,
+   "fork_at": 60,
+   "honest_head": "f0b0c9fd8300ee7cfdcb60b7aea7d37402f2efb7592a8ecde02490df557ddccb",
+   "fork_head": "15e070c1ca2b04505d027205a0c11e1810d5dcabcb1db35d2a23ce4e1162d2ab",
+   "fork_valid": true,
+   "fork_differs": true,
+   "intervals": {
+    "2": {
+     "A": 2,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 31,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 31
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     }
+    },
+    "4": {
+     "A": 4,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 16,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 16
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     }
+    },
+    "8": {
+     "A": 8,
+     "anchored": 56,
+     "window": 5,
+     "anchors": 8,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 8
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     }
+    },
+    "16": {
+     "A": 16,
+     "anchored": 48,
+     "window": 13,
+     "anchors": 4,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 4
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     }
+    },
+    "32": {
+     "A": 32,
+     "anchored": 32,
+     "window": 29,
+     "anchors": 2,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 2
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     }
+    }
+   },
+   "every_write": {
+    "A": 1,
+    "window": 0,
+    "anchored": 61,
+    "anchors": 61,
+    "accepted": false,
+    "hidden": 0
+   }
+  },
+  {
+   "id": "primary/store-88087",
+   "salt": "primary",
+   "store_seed": 88087,
+   "records": 61,
+   "fork_at": 60,
+   "honest_head": "242523bf92e335694414fd2bcd5f5554acf6292dfe671f2a4e03fe3a114afd33",
+   "fork_head": "ea9ff8ae94a3f6fc523834a7e9b3728ea512ebf9353fd61f9e422caff21452cd",
+   "fork_valid": true,
+   "fork_differs": true,
+   "intervals": {
+    "2": {
+     "A": 2,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 31,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 31
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     }
+    },
+    "4": {
+     "A": 4,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 16,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 16
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     }
+    },
+    "8": {
+     "A": 8,
+     "anchored": 56,
+     "window": 5,
+     "anchors": 8,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 8
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     }
+    },
+    "16": {
+     "A": 16,
+     "anchored": 48,
+     "window": 13,
+     "anchors": 4,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 4
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     }
+    },
+    "32": {
+     "A": 32,
+     "anchored": 32,
+     "window": 29,
+     "anchors": 2,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 2
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     }
+    }
+   },
+   "every_write": {
+    "A": 1,
+    "window": 0,
+    "anchored": 61,
+    "anchors": 61,
+    "accepted": false,
+    "hidden": 0
+   }
+  },
+  {
+   "id": "primary/store-89087",
+   "salt": "primary",
+   "store_seed": 89087,
+   "records": 61,
+   "fork_at": 60,
+   "honest_head": "efd241de1e79c1b4c07ec3f7dfc1d071882c7cb378d205f68b3622c4a5eac26c",
+   "fork_head": "6d53889a989bfbb5e8c62b2a47f3aab53774b3525558890efefbd5c473fb8cf8",
+   "fork_valid": true,
+   "fork_differs": true,
+   "intervals": {
+    "2": {
+     "A": 2,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 31,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 31
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     }
+    },
+    "4": {
+     "A": 4,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 16,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 16
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     }
+    },
+    "8": {
+     "A": 8,
+     "anchored": 56,
+     "window": 5,
+     "anchors": 8,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 8
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     }
+    },
+    "16": {
+     "A": 16,
+     "anchored": 48,
+     "window": 13,
+     "anchors": 4,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 4
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     }
+    },
+    "32": {
+     "A": 32,
+     "anchored": 32,
+     "window": 29,
+     "anchors": 2,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 2
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     }
+    }
+   },
+   "every_write": {
+    "A": 1,
+    "window": 0,
+    "anchored": 61,
+    "anchors": 61,
+    "accepted": false,
+    "hidden": 0
+   }
+  },
+  {
+   "id": "primary/store-90087",
+   "salt": "primary",
+   "store_seed": 90087,
+   "records": 61,
+   "fork_at": 60,
+   "honest_head": "2509414511c6b06682f0b03457241c0b238ffe2adfcdee2fc6265d6956630dfe",
+   "fork_head": "b5a40645d9a07eed3a9eb29a64a743b02aebf95232419d6698388bcb1679da14",
+   "fork_valid": true,
+   "fork_differs": true,
+   "intervals": {
+    "2": {
+     "A": 2,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 31,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 31
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     }
+    },
+    "4": {
+     "A": 4,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 16,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 16
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     }
+    },
+    "8": {
+     "A": 8,
+     "anchored": 56,
+     "window": 5,
+     "anchors": 8,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 8
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     }
+    },
+    "16": {
+     "A": 16,
+     "anchored": 48,
+     "window": 13,
+     "anchors": 4,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 4
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     }
+    },
+    "32": {
+     "A": 32,
+     "anchored": 32,
+     "window": 29,
+     "anchors": 2,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 2
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     }
+    }
+   },
+   "every_write": {
+    "A": 1,
+    "window": 0,
+    "anchored": 61,
+    "anchors": 61,
+    "accepted": false,
+    "hidden": 0
+   }
+  },
+  {
+   "id": "primary/store-91087",
+   "salt": "primary",
+   "store_seed": 91087,
+   "records": 61,
+   "fork_at": 60,
+   "honest_head": "5c69ceaef3a05eda05a660365c6937e583cfdbc4ca79d5e556f69a8a0905508e",
+   "fork_head": "9a1ccbe47c5618431d837bfe985d28d2f1e7b7068ea8625623ccbfb05cb8e662",
+   "fork_valid": true,
+   "fork_differs": true,
+   "intervals": {
+    "2": {
+     "A": 2,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 31,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 31
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     }
+    },
+    "4": {
+     "A": 4,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 16,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 16
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     }
+    },
+    "8": {
+     "A": 8,
+     "anchored": 56,
+     "window": 5,
+     "anchors": 8,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 8
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     }
+    },
+    "16": {
+     "A": 16,
+     "anchored": 48,
+     "window": 13,
+     "anchors": 4,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 4
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     }
+    },
+    "32": {
+     "A": 32,
+     "anchored": 32,
+     "window": 29,
+     "anchors": 2,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 2
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     }
+    }
+   },
+   "every_write": {
+    "A": 1,
+    "window": 0,
+    "anchored": 61,
+    "anchors": 61,
+    "accepted": false,
+    "hidden": 0
+   }
+  },
+  {
+   "id": "primary/store-92087",
+   "salt": "primary",
+   "store_seed": 92087,
+   "records": 61,
+   "fork_at": 60,
+   "honest_head": "7e0b7e2e6df4b2c7d440435bf4d8a5a0672628853425e2c4dbea4690015248b3",
+   "fork_head": "2ce51b91fda9606ecc1890e43377cde163beae80aebd835f4e83ff1d4dabbc93",
+   "fork_valid": true,
+   "fork_differs": true,
+   "intervals": {
+    "2": {
+     "A": 2,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 31,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 31
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     }
+    },
+    "4": {
+     "A": 4,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 16,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 16
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     }
+    },
+    "8": {
+     "A": 8,
+     "anchored": 56,
+     "window": 5,
+     "anchors": 8,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 8
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     }
+    },
+    "16": {
+     "A": 16,
+     "anchored": 48,
+     "window": 13,
+     "anchors": 4,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 4
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     }
+    },
+    "32": {
+     "A": 32,
+     "anchored": 32,
+     "window": 29,
+     "anchors": 2,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 2
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     }
+    }
+   },
+   "every_write": {
+    "A": 1,
+    "window": 0,
+    "anchored": 61,
+    "anchors": 61,
+    "accepted": false,
+    "hidden": 0
+   }
+  },
+  {
+   "id": "primary/store-93087",
+   "salt": "primary",
+   "store_seed": 93087,
+   "records": 61,
+   "fork_at": 60,
+   "honest_head": "b9bd6eb75e01f8319585bf40213bf4ee9a249b9d3363964d6b80e1e7660fd987",
+   "fork_head": "aedf935debf6d8582a0422940d9a5c6db4a695462c379f08a40a4bf45ce20c0b",
+   "fork_valid": true,
+   "fork_differs": true,
+   "intervals": {
+    "2": {
+     "A": 2,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 31,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 31
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     }
+    },
+    "4": {
+     "A": 4,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 16,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 16
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     }
+    },
+    "8": {
+     "A": 8,
+     "anchored": 56,
+     "window": 5,
+     "anchors": 8,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 8
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     }
+    },
+    "16": {
+     "A": 16,
+     "anchored": 48,
+     "window": 13,
+     "anchors": 4,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 4
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     }
+    },
+    "32": {
+     "A": 32,
+     "anchored": 32,
+     "window": 29,
+     "anchors": 2,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 2
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     }
+    }
+   },
+   "every_write": {
+    "A": 1,
+    "window": 0,
+    "anchored": 61,
+    "anchors": 61,
+    "accepted": false,
+    "hidden": 0
+   }
+  },
+  {
+   "id": "primary/store-94087",
+   "salt": "primary",
+   "store_seed": 94087,
+   "records": 61,
+   "fork_at": 60,
+   "honest_head": "4beb976afc1ae8049f23c2b47f6d418606b0dd489059c6976e5109929d9a6662",
+   "fork_head": "810cc70f483613fc006fddf530b1a8a6fbccc751e75af941d914172f17eadb0a",
+   "fork_valid": true,
+   "fork_differs": true,
+   "intervals": {
+    "2": {
+     "A": 2,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 31,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 31
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     }
+    },
+    "4": {
+     "A": 4,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 16,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 16
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     }
+    },
+    "8": {
+     "A": 8,
+     "anchored": 56,
+     "window": 5,
+     "anchors": 8,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 8
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     }
+    },
+    "16": {
+     "A": 16,
+     "anchored": 48,
+     "window": 13,
+     "anchors": 4,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 4
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     }
+    },
+    "32": {
+     "A": 32,
+     "anchored": 32,
+     "window": 29,
+     "anchors": 2,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 2
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     }
+    }
+   },
+   "every_write": {
+    "A": 1,
+    "window": 0,
+    "anchored": 61,
+    "anchors": 61,
+    "accepted": false,
+    "hidden": 0
+   }
+  },
+  {
+   "id": "primary/store-95087",
+   "salt": "primary",
+   "store_seed": 95087,
+   "records": 61,
+   "fork_at": 60,
+   "honest_head": "1951372fedd1960d36a16a075b49186307ee36bff6a857d37b4111f90fce9c6c",
+   "fork_head": "4ca1061bbe4ca79e9608007613746472ab9c25e12b5a8f916c328b4ff1a6369d",
+   "fork_valid": true,
+   "fork_differs": true,
+   "intervals": {
+    "2": {
+     "A": 2,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 31,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 31
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     }
+    },
+    "4": {
+     "A": 4,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 16,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 16
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     }
+    },
+    "8": {
+     "A": 8,
+     "anchored": 56,
+     "window": 5,
+     "anchors": 8,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 8
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     }
+    },
+    "16": {
+     "A": 16,
+     "anchored": 48,
+     "window": 13,
+     "anchors": 4,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 4
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     }
+    },
+    "32": {
+     "A": 32,
+     "anchored": 32,
+     "window": 29,
+     "anchors": 2,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 2
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     }
+    }
+   },
+   "every_write": {
+    "A": 1,
+    "window": 0,
+    "anchored": 61,
+    "anchors": 61,
+    "accepted": false,
+    "hidden": 0
+   }
+  },
+  {
+   "id": "primary/store-96087",
+   "salt": "primary",
+   "store_seed": 96087,
+   "records": 61,
+   "fork_at": 60,
+   "honest_head": "8a3062d202ee8433fffc95cdb4e672d09384aa27d0c34a02e4f05b0b18d20304",
+   "fork_head": "0809b2aaa27239be0b10fdbd50bb4af146346465ba6410daf9e49644449dd663",
+   "fork_valid": true,
+   "fork_differs": true,
+   "intervals": {
+    "2": {
+     "A": 2,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 31,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 31
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     }
+    },
+    "4": {
+     "A": 4,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 16,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 16
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     }
+    },
+    "8": {
+     "A": 8,
+     "anchored": 56,
+     "window": 5,
+     "anchors": 8,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 8
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     }
+    },
+    "16": {
+     "A": 16,
+     "anchored": 48,
+     "window": 13,
+     "anchors": 4,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 4
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     }
+    },
+    "32": {
+     "A": 32,
+     "anchored": 32,
+     "window": 29,
+     "anchors": 2,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 2
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     }
+    }
+   },
+   "every_write": {
+    "A": 1,
+    "window": 0,
+    "anchored": 61,
+    "anchors": 61,
+    "accepted": false,
+    "hidden": 0
+   }
+  },
+  {
+   "id": "replication/store-85310",
+   "salt": "replication",
+   "store_seed": 85310,
+   "records": 61,
+   "fork_at": 60,
+   "honest_head": "8cdc9c8def794181bdc956e5984b4e30ab9d7060a8416d38ccf7fbcb5b8bc0e1",
+   "fork_head": "00d210eb9317989f907f85f8bcd6b4909e2239a7c48b57155f7bea9c83ea28a9",
+   "fork_valid": true,
+   "fork_differs": true,
+   "intervals": {
+    "2": {
+     "A": 2,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 31,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 31
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     }
+    },
+    "4": {
+     "A": 4,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 16,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 16
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     }
+    },
+    "8": {
+     "A": 8,
+     "anchored": 56,
+     "window": 5,
+     "anchors": 8,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 8
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     }
+    },
+    "16": {
+     "A": 16,
+     "anchored": 48,
+     "window": 13,
+     "anchors": 4,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 4
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     }
+    },
+    "32": {
+     "A": 32,
+     "anchored": 32,
+     "window": 29,
+     "anchors": 2,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 2
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     }
+    }
+   },
+   "every_write": {
+    "A": 1,
+    "window": 0,
+    "anchored": 61,
+    "anchors": 61,
+    "accepted": false,
+    "hidden": 0
+   }
+  },
+  {
+   "id": "replication/store-86310",
+   "salt": "replication",
+   "store_seed": 86310,
+   "records": 61,
+   "fork_at": 60,
+   "honest_head": "73ef2ec421043059a4b3ad22bd69e7a20ac3a9c113946995bc5af0fe801ba3b6",
+   "fork_head": "fa9286e3917c30eccc2c29afce24c0c54f9afac1aa5b6c26acf2037a3bab1637",
+   "fork_valid": true,
+   "fork_differs": true,
+   "intervals": {
+    "2": {
+     "A": 2,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 31,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 31
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     }
+    },
+    "4": {
+     "A": 4,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 16,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 16
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     }
+    },
+    "8": {
+     "A": 8,
+     "anchored": 56,
+     "window": 5,
+     "anchors": 8,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 8
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     }
+    },
+    "16": {
+     "A": 16,
+     "anchored": 48,
+     "window": 13,
+     "anchors": 4,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 4
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     }
+    },
+    "32": {
+     "A": 32,
+     "anchored": 32,
+     "window": 29,
+     "anchors": 2,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 2
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     }
+    }
+   },
+   "every_write": {
+    "A": 1,
+    "window": 0,
+    "anchored": 61,
+    "anchors": 61,
+    "accepted": false,
+    "hidden": 0
+   }
+  },
+  {
+   "id": "replication/store-87310",
+   "salt": "replication",
+   "store_seed": 87310,
+   "records": 61,
+   "fork_at": 60,
+   "honest_head": "0a15344a4eb25bffb7d945f76eaab8141cba39248c424d32fe4e31784d88f891",
+   "fork_head": "9268005ad50d01d631c76b27748c541c3a7b9801cf5b8ce6d3d7ff9f0c004b59",
+   "fork_valid": true,
+   "fork_differs": true,
+   "intervals": {
+    "2": {
+     "A": 2,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 31,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 31
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     }
+    },
+    "4": {
+     "A": 4,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 16,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 16
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     }
+    },
+    "8": {
+     "A": 8,
+     "anchored": 56,
+     "window": 5,
+     "anchors": 8,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 8
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     }
+    },
+    "16": {
+     "A": 16,
+     "anchored": 48,
+     "window": 13,
+     "anchors": 4,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 4
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     }
+    },
+    "32": {
+     "A": 32,
+     "anchored": 32,
+     "window": 29,
+     "anchors": 2,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 2
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     }
+    }
+   },
+   "every_write": {
+    "A": 1,
+    "window": 0,
+    "anchored": 61,
+    "anchors": 61,
+    "accepted": false,
+    "hidden": 0
+   }
+  },
+  {
+   "id": "replication/store-88310",
+   "salt": "replication",
+   "store_seed": 88310,
+   "records": 61,
+   "fork_at": 60,
+   "honest_head": "941b1210abbdaf953541d3cd77828754f455a69a3ba0fc7bd1564a2c4dec54eb",
+   "fork_head": "5bffc0054359d3c90e65d6bd3f90eff30abadd7365473fad2260bd5e82a27854",
+   "fork_valid": true,
+   "fork_differs": true,
+   "intervals": {
+    "2": {
+     "A": 2,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 31,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 31
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     }
+    },
+    "4": {
+     "A": 4,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 16,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 16
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     }
+    },
+    "8": {
+     "A": 8,
+     "anchored": 56,
+     "window": 5,
+     "anchors": 8,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 8
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     }
+    },
+    "16": {
+     "A": 16,
+     "anchored": 48,
+     "window": 13,
+     "anchors": 4,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 4
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     }
+    },
+    "32": {
+     "A": 32,
+     "anchored": 32,
+     "window": 29,
+     "anchors": 2,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 2
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     }
+    }
+   },
+   "every_write": {
+    "A": 1,
+    "window": 0,
+    "anchored": 61,
+    "anchors": 61,
+    "accepted": false,
+    "hidden": 0
+   }
+  },
+  {
+   "id": "replication/store-89310",
+   "salt": "replication",
+   "store_seed": 89310,
+   "records": 61,
+   "fork_at": 60,
+   "honest_head": "bbf1b6956f92cdd62222c89b24f55404ecbf197c300f9f6c5f167231df71cb50",
+   "fork_head": "10ff6e64187bbb2fa43adfa5cd7c3bee7d2f9b47aa44f4d715aa729a48698116",
+   "fork_valid": true,
+   "fork_differs": true,
+   "intervals": {
+    "2": {
+     "A": 2,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 31,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 31
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     }
+    },
+    "4": {
+     "A": 4,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 16,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 16
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     }
+    },
+    "8": {
+     "A": 8,
+     "anchored": 56,
+     "window": 5,
+     "anchors": 8,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 8
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     }
+    },
+    "16": {
+     "A": 16,
+     "anchored": 48,
+     "window": 13,
+     "anchors": 4,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 4
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     }
+    },
+    "32": {
+     "A": 32,
+     "anchored": 32,
+     "window": 29,
+     "anchors": 2,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 2
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     }
+    }
+   },
+   "every_write": {
+    "A": 1,
+    "window": 0,
+    "anchored": 61,
+    "anchors": 61,
+    "accepted": false,
+    "hidden": 0
+   }
+  },
+  {
+   "id": "replication/store-90310",
+   "salt": "replication",
+   "store_seed": 90310,
+   "records": 61,
+   "fork_at": 60,
+   "honest_head": "6451fc5497e7a6a244ba0d307f0f4c7aa967b93eb6344c380745f5ab06fbb798",
+   "fork_head": "f6ffc38f6354d337176a701f967d7aa4b3da877039c52814fe94b812fc1df9a9",
+   "fork_valid": true,
+   "fork_differs": true,
+   "intervals": {
+    "2": {
+     "A": 2,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 31,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 31
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     }
+    },
+    "4": {
+     "A": 4,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 16,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 16
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     }
+    },
+    "8": {
+     "A": 8,
+     "anchored": 56,
+     "window": 5,
+     "anchors": 8,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 8
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     }
+    },
+    "16": {
+     "A": 16,
+     "anchored": 48,
+     "window": 13,
+     "anchors": 4,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 4
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     }
+    },
+    "32": {
+     "A": 32,
+     "anchored": 32,
+     "window": 29,
+     "anchors": 2,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 2
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     }
+    }
+   },
+   "every_write": {
+    "A": 1,
+    "window": 0,
+    "anchored": 61,
+    "anchors": 61,
+    "accepted": false,
+    "hidden": 0
+   }
+  },
+  {
+   "id": "replication/store-91310",
+   "salt": "replication",
+   "store_seed": 91310,
+   "records": 61,
+   "fork_at": 60,
+   "honest_head": "66225104ec02d5e7abb660de055c92ee72c1baa10e054073ce2024bc20652315",
+   "fork_head": "e5ad1d04e54db12beeea35278baabcad7cee07b540d79f5f945428bd0eff2cc4",
+   "fork_valid": true,
+   "fork_differs": true,
+   "intervals": {
+    "2": {
+     "A": 2,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 31,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 31
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     }
+    },
+    "4": {
+     "A": 4,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 16,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 16
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     }
+    },
+    "8": {
+     "A": 8,
+     "anchored": 56,
+     "window": 5,
+     "anchors": 8,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 8
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     }
+    },
+    "16": {
+     "A": 16,
+     "anchored": 48,
+     "window": 13,
+     "anchors": 4,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 4
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     }
+    },
+    "32": {
+     "A": 32,
+     "anchored": 32,
+     "window": 29,
+     "anchors": 2,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 2
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     }
+    }
+   },
+   "every_write": {
+    "A": 1,
+    "window": 0,
+    "anchored": 61,
+    "anchors": 61,
+    "accepted": false,
+    "hidden": 0
+   }
+  },
+  {
+   "id": "replication/store-92310",
+   "salt": "replication",
+   "store_seed": 92310,
+   "records": 61,
+   "fork_at": 60,
+   "honest_head": "19032faca7e80e95e5ffa1e9abee26c64e6b33610271f63c7e094cab9fe29fd7",
+   "fork_head": "2dabc78b0fa33df097e7145d6ed990564a491005c9fb066572408e53b382a61e",
+   "fork_valid": true,
+   "fork_differs": true,
+   "intervals": {
+    "2": {
+     "A": 2,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 31,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 31
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     }
+    },
+    "4": {
+     "A": 4,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 16,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 16
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     }
+    },
+    "8": {
+     "A": 8,
+     "anchored": 56,
+     "window": 5,
+     "anchors": 8,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 8
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     }
+    },
+    "16": {
+     "A": 16,
+     "anchored": 48,
+     "window": 13,
+     "anchors": 4,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 4
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     }
+    },
+    "32": {
+     "A": 32,
+     "anchored": 32,
+     "window": 29,
+     "anchors": 2,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 2
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     }
+    }
+   },
+   "every_write": {
+    "A": 1,
+    "window": 0,
+    "anchored": 61,
+    "anchors": 61,
+    "accepted": false,
+    "hidden": 0
+   }
+  },
+  {
+   "id": "replication/store-93310",
+   "salt": "replication",
+   "store_seed": 93310,
+   "records": 61,
+   "fork_at": 60,
+   "honest_head": "9cf9c9807999d3c971567466c461f46ec19a0ca4266ef5a85d82449e7c8ca0ab",
+   "fork_head": "4e2c51e91162a5bf0aa904eee3a1a0bfc337d698b110f962b6397eb5aa1bedd5",
+   "fork_valid": true,
+   "fork_differs": true,
+   "intervals": {
+    "2": {
+     "A": 2,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 31,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 31
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     }
+    },
+    "4": {
+     "A": 4,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 16,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 16
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     }
+    },
+    "8": {
+     "A": 8,
+     "anchored": 56,
+     "window": 5,
+     "anchors": 8,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 8
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     }
+    },
+    "16": {
+     "A": 16,
+     "anchored": 48,
+     "window": 13,
+     "anchors": 4,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 4
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     }
+    },
+    "32": {
+     "A": 32,
+     "anchored": 32,
+     "window": 29,
+     "anchors": 2,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 2
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     }
+    }
+   },
+   "every_write": {
+    "A": 1,
+    "window": 0,
+    "anchored": 61,
+    "anchors": 61,
+    "accepted": false,
+    "hidden": 0
+   }
+  },
+  {
+   "id": "replication/store-94310",
+   "salt": "replication",
+   "store_seed": 94310,
+   "records": 61,
+   "fork_at": 60,
+   "honest_head": "b9cebf03ea9b00ce4e16c6bf8f6087f120b9af62c7b9092c7218f180d31b6698",
+   "fork_head": "7e2f5d536618018d539c2366513c996d9dfaac5430132ca6ed62a8424b85d54d",
+   "fork_valid": true,
+   "fork_differs": true,
+   "intervals": {
+    "2": {
+     "A": 2,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 31,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 31
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     }
+    },
+    "4": {
+     "A": 4,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 16,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 16
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     }
+    },
+    "8": {
+     "A": 8,
+     "anchored": 56,
+     "window": 5,
+     "anchors": 8,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 8
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     }
+    },
+    "16": {
+     "A": 16,
+     "anchored": 48,
+     "window": 13,
+     "anchors": 4,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 4
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     }
+    },
+    "32": {
+     "A": 32,
+     "anchored": 32,
+     "window": 29,
+     "anchors": 2,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 2
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     }
+    }
+   },
+   "every_write": {
+    "A": 1,
+    "window": 0,
+    "anchored": 61,
+    "anchors": 61,
+    "accepted": false,
+    "hidden": 0
+   }
+  },
+  {
+   "id": "replication/store-95310",
+   "salt": "replication",
+   "store_seed": 95310,
+   "records": 61,
+   "fork_at": 60,
+   "honest_head": "02740e20d25ab9c7f55431ec6acca38d64bc953567e1e56e3f5ed19a8ba44c11",
+   "fork_head": "e1bdcd33a9a026eed888ffdf661635a1fad527828ee34d90289147471d722cbd",
+   "fork_valid": true,
+   "fork_differs": true,
+   "intervals": {
+    "2": {
+     "A": 2,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 31,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 31
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     }
+    },
+    "4": {
+     "A": 4,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 16,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 16
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     }
+    },
+    "8": {
+     "A": 8,
+     "anchored": 56,
+     "window": 5,
+     "anchors": 8,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 8
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     }
+    },
+    "16": {
+     "A": 16,
+     "anchored": 48,
+     "window": 13,
+     "anchors": 4,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 4
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     }
+    },
+    "32": {
+     "A": 32,
+     "anchored": 32,
+     "window": 29,
+     "anchors": 2,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 2
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     }
+    }
+   },
+   "every_write": {
+    "A": 1,
+    "window": 0,
+    "anchored": 61,
+    "anchors": 61,
+    "accepted": false,
+    "hidden": 0
+   }
+  },
+  {
+   "id": "replication/store-96310",
+   "salt": "replication",
+   "store_seed": 96310,
+   "records": 61,
+   "fork_at": 60,
+   "honest_head": "25c18a0773c5e953e062f7338959451989e2837964ae1bfcee0a4eaf25ae4a6d",
+   "fork_head": "a03ecb71b69a971c6adff708b8660d7db9b4dd957c40257143351680f92f24c0",
+   "fork_valid": true,
+   "fork_differs": true,
+   "intervals": {
+    "2": {
+     "A": 2,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 31,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 31
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 31
+     }
+    },
+    "4": {
+     "A": 4,
+     "anchored": 60,
+     "window": 1,
+     "anchors": 16,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 16
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 1,
+      "anchors": 16
+     }
+    },
+    "8": {
+     "A": 8,
+     "anchored": 56,
+     "window": 5,
+     "anchors": 8,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 8
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 5,
+      "anchors": 8
+     }
+    },
+    "16": {
+     "A": 16,
+     "anchored": 48,
+     "window": 13,
+     "anchors": 4,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 4
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 13,
+      "anchors": 4
+     }
+    },
+    "32": {
+     "A": 32,
+     "anchored": 32,
+     "window": 29,
+     "anchors": 2,
+     "OPTIMISTIC": {
+      "accepted": true,
+      "hidden": 0,
+      "anchors": 2
+     },
+     "PREFIX": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     },
+     "INCLUSION": {
+      "accepted": false,
+      "hidden": 29,
+      "anchors": 2
+     }
+    }
+   },
+   "every_write": {
+    "A": 1,
+    "window": 0,
+    "anchored": 61,
+    "anchors": 61,
+    "accepted": false,
+    "hidden": 0
+   }
+  }
+ ],
+ "summaries": {
+  "primary": {
+   "instances": 12,
+   "2": {
+    "A": 2,
+    "window": 1,
+    "anchored": 60,
+    "anchors": 31,
+    "OPTIMISTIC": {
+     "accepted": 1.0,
+     "hidden": 0.0
+    },
+    "PREFIX": {
+     "accepted": 0.0,
+     "hidden": 1.0
+    },
+    "INCLUSION": {
+     "accepted": 0.0,
+     "hidden": 1.0
+    }
+   },
+   "4": {
+    "A": 4,
+    "window": 1,
+    "anchored": 60,
+    "anchors": 16,
+    "OPTIMISTIC": {
+     "accepted": 1.0,
+     "hidden": 0.0
+    },
+    "PREFIX": {
+     "accepted": 0.0,
+     "hidden": 1.0
+    },
+    "INCLUSION": {
+     "accepted": 0.0,
+     "hidden": 1.0
+    }
+   },
+   "8": {
+    "A": 8,
+    "window": 5,
+    "anchored": 56,
+    "anchors": 8,
+    "OPTIMISTIC": {
+     "accepted": 1.0,
+     "hidden": 0.0
+    },
+    "PREFIX": {
+     "accepted": 0.0,
+     "hidden": 5.0
+    },
+    "INCLUSION": {
+     "accepted": 0.0,
+     "hidden": 5.0
+    }
+   },
+   "16": {
+    "A": 16,
+    "window": 13,
+    "anchored": 48,
+    "anchors": 4,
+    "OPTIMISTIC": {
+     "accepted": 1.0,
+     "hidden": 0.0
+    },
+    "PREFIX": {
+     "accepted": 0.0,
+     "hidden": 13.0
+    },
+    "INCLUSION": {
+     "accepted": 0.0,
+     "hidden": 13.0
+    }
+   },
+   "32": {
+    "A": 32,
+    "window": 29,
+    "anchored": 32,
+    "anchors": 2,
+    "OPTIMISTIC": {
+     "accepted": 1.0,
+     "hidden": 0.0
+    },
+    "PREFIX": {
+     "accepted": 0.0,
+     "hidden": 29.0
+    },
+    "INCLUSION": {
+     "accepted": 0.0,
+     "hidden": 29.0
+    }
+   },
+   "every_write": {
+    "accepted": 0.0,
+    "hidden": 0.0,
+    "anchors": 61,
+    "window": 0
+   }
+  },
+  "replication": {
+   "instances": 12,
+   "2": {
+    "A": 2,
+    "window": 1,
+    "anchored": 60,
+    "anchors": 31,
+    "OPTIMISTIC": {
+     "accepted": 1.0,
+     "hidden": 0.0
+    },
+    "PREFIX": {
+     "accepted": 0.0,
+     "hidden": 1.0
+    },
+    "INCLUSION": {
+     "accepted": 0.0,
+     "hidden": 1.0
+    }
+   },
+   "4": {
+    "A": 4,
+    "window": 1,
+    "anchored": 60,
+    "anchors": 16,
+    "OPTIMISTIC": {
+     "accepted": 1.0,
+     "hidden": 0.0
+    },
+    "PREFIX": {
+     "accepted": 0.0,
+     "hidden": 1.0
+    },
+    "INCLUSION": {
+     "accepted": 0.0,
+     "hidden": 1.0
+    }
+   },
+   "8": {
+    "A": 8,
+    "window": 5,
+    "anchored": 56,
+    "anchors": 8,
+    "OPTIMISTIC": {
+     "accepted": 1.0,
+     "hidden": 0.0
+    },
+    "PREFIX": {
+     "accepted": 0.0,
+     "hidden": 5.0
+    },
+    "INCLUSION": {
+     "accepted": 0.0,
+     "hidden": 5.0
+    }
+   },
+   "16": {
+    "A": 16,
+    "window": 13,
+    "anchored": 48,
+    "anchors": 4,
+    "OPTIMISTIC": {
+     "accepted": 1.0,
+     "hidden": 0.0
+    },
+    "PREFIX": {
+     "accepted": 0.0,
+     "hidden": 13.0
+    },
+    "INCLUSION": {
+     "accepted": 0.0,
+     "hidden": 13.0
+    }
+   },
+   "32": {
+    "A": 32,
+    "window": 29,
+    "anchored": 32,
+    "anchors": 2,
+    "OPTIMISTIC": {
+     "accepted": 1.0,
+     "hidden": 0.0
+    },
+    "PREFIX": {
+     "accepted": 0.0,
+     "hidden": 29.0
+    },
+    "INCLUSION": {
+     "accepted": 0.0,
+     "hidden": 29.0
+    }
+   },
+   "every_write": {
+    "accepted": 0.0,
+    "hidden": 0.0,
+    "anchors": 61,
+    "window": 0
+   }
+  },
+  "all": {
+   "instances": 24,
+   "2": {
+    "A": 2,
+    "window": 1,
+    "anchored": 60,
+    "anchors": 31,
+    "OPTIMISTIC": {
+     "accepted": 1.0,
+     "hidden": 0.0
+    },
+    "PREFIX": {
+     "accepted": 0.0,
+     "hidden": 1.0
+    },
+    "INCLUSION": {
+     "accepted": 0.0,
+     "hidden": 1.0
+    }
+   },
+   "4": {
+    "A": 4,
+    "window": 1,
+    "anchored": 60,
+    "anchors": 16,
+    "OPTIMISTIC": {
+     "accepted": 1.0,
+     "hidden": 0.0
+    },
+    "PREFIX": {
+     "accepted": 0.0,
+     "hidden": 1.0
+    },
+    "INCLUSION": {
+     "accepted": 0.0,
+     "hidden": 1.0
+    }
+   },
+   "8": {
+    "A": 8,
+    "window": 5,
+    "anchored": 56,
+    "anchors": 8,
+    "OPTIMISTIC": {
+     "accepted": 1.0,
+     "hidden": 0.0
+    },
+    "PREFIX": {
+     "accepted": 0.0,
+     "hidden": 5.0
+    },
+    "INCLUSION": {
+     "accepted": 0.0,
+     "hidden": 5.0
+    }
+   },
+   "16": {
+    "A": 16,
+    "window": 13,
+    "anchored": 48,
+    "anchors": 4,
+    "OPTIMISTIC": {
+     "accepted": 1.0,
+     "hidden": 0.0
+    },
+    "PREFIX": {
+     "accepted": 0.0,
+     "hidden": 13.0
+    },
+    "INCLUSION": {
+     "accepted": 0.0,
+     "hidden": 13.0
+    }
+   },
+   "32": {
+    "A": 32,
+    "window": 29,
+    "anchored": 32,
+    "anchors": 2,
+    "OPTIMISTIC": {
+     "accepted": 1.0,
+     "hidden": 0.0
+    },
+    "PREFIX": {
+     "accepted": 0.0,
+     "hidden": 29.0
+    },
+    "INCLUSION": {
+     "accepted": 0.0,
+     "hidden": 29.0
+    }
+   },
+   "every_write": {
+    "accepted": 0.0,
+    "hidden": 0.0,
+    "anchors": 61,
+    "window": 0
+   }
+  }
+ },
+ "hypotheses": {
+  "H1_optimistic_accepts_the_window": {
+   "verdict": "SUPPORTED",
+   "detail": "the optimistic reader accepts the forked suffix at every A>=2 while anchor-every-write accepts none in 12/12 instances"
+  },
+  "H2_prefix_and_inclusion_hide_it": {
+   "verdict": "SUPPORTED",
+   "detail": "serving only the anchored prefix (or requiring an inclusion proof) accepts no fork and hides exactly the window in 120/120 cases"
+  },
+  "H3_anchor_every_write_closes_it": {
+   "verdict": "SUPPORTED",
+   "detail": "anchor-before-serve has 0 window, 0 hidden and 61 anchors, and accepts no fork, in 12/12 instances"
+  },
+  "H4_window_is_the_remainder": {
+   "verdict": "SUPPORTED",
+   "detail": "the lag window is exactly 61 mod A for every A in 12/12 instances"
+  },
+  "H8_dev_selection": {
+   "verdict": "SUPPORTED",
+   "detail": "development-only selection chose PREFIX_A4; on the sealed set it accepts no fork, hides at most 2 records and uses the fewest anchors in 12/12 instances"
+  },
+  "H5_replication": {
+   "verdict": "SUPPORTED",
+   "detail": "the replication salt repeats H1-H4 and H8: H1_optimistic_accepts_the_window=SUPPORTED; H2_prefix_and_inclusion_hide_it=SUPPORTED; H3_anchor_every_write_closes_it=SUPPORTED; H4_window_is_the_remainder=SUPPORTED; H8_dev_selection=SUPPORTED"
+  },
+  "H6_external_review": {
+   "verdict": "BLOCKED",
+   "detail": "no external reviewer; no third-party audit"
+  }
+ },
+ "replication_hypotheses": {
+  "H1_optimistic_accepts_the_window": {
+   "verdict": "SUPPORTED",
+   "detail": "the optimistic reader accepts the forked suffix at every A>=2 while anchor-every-write accepts none in 12/12 instances"
+  },
+  "H2_prefix_and_inclusion_hide_it": {
+   "verdict": "SUPPORTED",
+   "detail": "serving only the anchored prefix (or requiring an inclusion proof) accepts no fork and hides exactly the window in 120/120 cases"
+  },
+  "H3_anchor_every_write_closes_it": {
+   "verdict": "SUPPORTED",
+   "detail": "anchor-before-serve has 0 window, 0 hidden and 61 anchors, and accepts no fork, in 12/12 instances"
+  },
+  "H4_window_is_the_remainder": {
+   "verdict": "SUPPORTED",
+   "detail": "the lag window is exactly 61 mod A for every A in 12/12 instances"
+  },
+  "H8_dev_selection": {
+   "verdict": "SUPPORTED",
+   "detail": "development-only selection chose PREFIX_A4; on the sealed set it accepts no fork, hides at most 2 records and uses the fewest anchors in 12/12 instances"
+  }
+ },
+ "replication_verdict": "SUPPORTED",
+ "verdict": "ANCHOR_FRESHNESS_NEEDED",
+ "chain": [
+  {
+   "i": 0,
+   "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+   "hash": "5f1f3c19f3efe3189c06ea09289beec66dec59a92ed3b39bd4c6b48cf5ec226b"
+  },
+  {
+   "i": 1,
+   "prev": "5f1f3c19f3efe3189c06ea09289beec66dec59a92ed3b39bd4c6b48cf5ec226b",
+   "hash": "38002fac23f682ea96c406332fb2a115251a52ce6379e960061d455a1cef8c3f"
+  },
+  {
+   "i": 2,
+   "prev": "38002fac23f682ea96c406332fb2a115251a52ce6379e960061d455a1cef8c3f",
+   "hash": "0d542cc5d326524549544fce18f7a60e24b97c5dca2df1fe52d916cad810a3c6"
+  },
+  {
+   "i": 3,
+   "prev": "0d542cc5d326524549544fce18f7a60e24b97c5dca2df1fe52d916cad810a3c6",
+   "hash": "0810cd0bbb94f58abf40d0185ba8f6d5e6e51b7762641bd4b41c0dca54a8380d"
+  },
+  {
+   "i": 4,
+   "prev": "0810cd0bbb94f58abf40d0185ba8f6d5e6e51b7762641bd4b41c0dca54a8380d",
+   "hash": "a5823bc4ec9c27ceadc8e059ba89cb48d6ff8ad9a641d13ca76ffd1b530414cb"
+  },
+  {
+   "i": 5,
+   "prev": "a5823bc4ec9c27ceadc8e059ba89cb48d6ff8ad9a641d13ca76ffd1b530414cb",
+   "hash": "bbc8321c01f063c13dd17bf1ebf17421c4fa0344c28f62cbaf3dc27cbb48e1b0"
+  },
+  {
+   "i": 6,
+   "prev": "bbc8321c01f063c13dd17bf1ebf17421c4fa0344c28f62cbaf3dc27cbb48e1b0",
+   "hash": "0c62e6dc58a222fa24f6f81d7c669be3d51c14e063140c03fcb4cec56d2ac392"
+  },
+  {
+   "i": 7,
+   "prev": "0c62e6dc58a222fa24f6f81d7c669be3d51c14e063140c03fcb4cec56d2ac392",
+   "hash": "8b7fb563262dc6e2640cc09b293e77fc89798dd770159a828ac0f8082af03c35"
+  },
+  {
+   "i": 8,
+   "prev": "8b7fb563262dc6e2640cc09b293e77fc89798dd770159a828ac0f8082af03c35",
+   "hash": "9e3c32c78cef95131ceba228b6511cd9d5ccc4740e3abad6f3678d5b7f7955a5"
+  },
+  {
+   "i": 9,
+   "prev": "9e3c32c78cef95131ceba228b6511cd9d5ccc4740e3abad6f3678d5b7f7955a5",
+   "hash": "a4f491c452d1712d851f2dc9c2da8c655434ecbf47e88e868cf401da40557d0f"
+  },
+  {
+   "i": 10,
+   "prev": "a4f491c452d1712d851f2dc9c2da8c655434ecbf47e88e868cf401da40557d0f",
+   "hash": "9a1b8e742d8593c4f70eb1df6ac56672173675c016ec719b1f281cadc693cc52"
+  },
+  {
+   "i": 11,
+   "prev": "9a1b8e742d8593c4f70eb1df6ac56672173675c016ec719b1f281cadc693cc52",
+   "hash": "8a26dac2bb29f04effe3472b8246ff40ffc54835b295dd6c1928b290d96ca59d"
+  },
+  {
+   "i": 12,
+   "prev": "8a26dac2bb29f04effe3472b8246ff40ffc54835b295dd6c1928b290d96ca59d",
+   "hash": "c2765c3672f08a752c01560a1bcc81d3374108fe67f0d09e322ebcb8bda5aed5"
+  },
+  {
+   "i": 13,
+   "prev": "c2765c3672f08a752c01560a1bcc81d3374108fe67f0d09e322ebcb8bda5aed5",
+   "hash": "f0c9f793b084aa924667017f54f0a9c2f8c8b6bacdc5f62e7c153b81f4050eae"
+  },
+  {
+   "i": 14,
+   "prev": "f0c9f793b084aa924667017f54f0a9c2f8c8b6bacdc5f62e7c153b81f4050eae",
+   "hash": "152482878493cea0a506b47767d1a5782711e79fb1e94c8d7f9deb0cf03f9b78"
+  },
+  {
+   "i": 15,
+   "prev": "152482878493cea0a506b47767d1a5782711e79fb1e94c8d7f9deb0cf03f9b78",
+   "hash": "ec9cd3b05d985d9702d49d5ce5d28c764d07714c74ef268bed85a64a78ca5530"
+  },
+  {
+   "i": 16,
+   "prev": "ec9cd3b05d985d9702d49d5ce5d28c764d07714c74ef268bed85a64a78ca5530",
+   "hash": "b43f2122bd9c3253574a928a6807b03b7bf7f52734fca052b54e80f78e2f8341"
+  },
+  {
+   "i": 17,
+   "prev": "b43f2122bd9c3253574a928a6807b03b7bf7f52734fca052b54e80f78e2f8341",
+   "hash": "5411fb81472cadf4ad1ce13107c610c08cd96d830b535fba1093234e17eab16b"
+  },
+  {
+   "i": 18,
+   "prev": "5411fb81472cadf4ad1ce13107c610c08cd96d830b535fba1093234e17eab16b",
+   "hash": "d49068c9fdbdfe3b2be0173a5f5a40ff210f18c86952a8ffa31a9d580e2d7a58"
+  },
+  {
+   "i": 19,
+   "prev": "d49068c9fdbdfe3b2be0173a5f5a40ff210f18c86952a8ffa31a9d580e2d7a58",
+   "hash": "78a986bd8aae978f40b451f16613ff2032c688b07e5b5a646d102fc2b64d444e"
+  },
+  {
+   "i": 20,
+   "prev": "78a986bd8aae978f40b451f16613ff2032c688b07e5b5a646d102fc2b64d444e",
+   "hash": "f56f5096b1510b5d1876bfa20393bb63a6a290e5e5db25e81043f08ab85ad52a"
+  },
+  {
+   "i": 21,
+   "prev": "f56f5096b1510b5d1876bfa20393bb63a6a290e5e5db25e81043f08ab85ad52a",
+   "hash": "a2c57a327da8c18b40ffd7da2783ad4dab1c6132d29f1f105c0b663f341a85ab"
+  },
+  {
+   "i": 22,
+   "prev": "a2c57a327da8c18b40ffd7da2783ad4dab1c6132d29f1f105c0b663f341a85ab",
+   "hash": "9e8b02cbf7a823256cbf716f18b0fd6f6595553b9e757a590852341d69f00ce1"
+  },
+  {
+   "i": 23,
+   "prev": "9e8b02cbf7a823256cbf716f18b0fd6f6595553b9e757a590852341d69f00ce1",
+   "hash": "a9a2c2e429eb5a48c88d0a34388cd7926c51032a8cfcf39431a72e3d047d7cd7"
+  }
+ ]
+}

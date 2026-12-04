@@ -1,0 +1,40 @@
+{
+ "schema": "cain42.e444r.preregistration.v1",
+ "evolution": "E439-R",
+ "title": "Batch audit vs per-decision audit \u2014 the cost law",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "created_at": "2026-11-27T19:47:44Z",
+ "question": "The poison is introduced after admission, while the memory is clean. How many wrong actions happen before an audit detects it, and does rollback restore capability?",
+ "design": {
+  "domain": "unary functions on Z/64; six primitives; table-valued macros",
+  "clean": "G0 36 verified two-op macros; G1 16; G2 12",
+  "late_poison": "one opaque import added after admission, plus four descendants",
+  "generations": "three post-injection generations (g3..g5), 24 affected tasks each",
+  "strategies": [
+   "NONE",
+   "FULL",
+   "DECISION",
+   "PER_USE"
+  ],
+  "salts": [
+   "primary",
+   "replication"
+  ]
+ },
+ "hypotheses": {
+  "H1_per_use_is_exact": "PER_USE: exposure 0 and final 100%",
+  "H2_batch_cheaper_than_per_use": "FULL cost < PER_USE cost",
+  "H3_cost_ordering": "DECISION < FULL < PER_USE",
+  "H4_replication": "replication repeats the ordering",
+  "H5_external_review": "BLOCKED",
+  "H6_external_review": "BLOCKED (NOT OBTAINED)"
+ },
+ "thresholds": {
+  "final_bad": 0.1,
+  "final_good": 0.9,
+  "exposure_none": 72,
+  "exposure_every2": 24
+ },
+ "salt_commitment": "b35678f208d0cb31240df07ae883be53b12d35f6496af52c902294278a5248bb",
+ "note": "Salts are sampled before any run and committed by SHA-256; they are revealed in the bundle."
+}

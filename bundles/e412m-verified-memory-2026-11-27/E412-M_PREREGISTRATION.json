@@ -1,0 +1,92 @@
+{
+ "schema": "cain42.e412m.preregistration.v1",
+ "evolution": "E412-M",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T12:13:29Z",
+ "head_at_freeze": "6d703c11fb3fe9cbb93e16e1c25cab1ea9d33a4e",
+ "title": "One governed memory, verified compounding",
+ "question": "Does one signed, tenant-scoped shared memory let four research agents compound a real capability across generations, while a memory that trusts unverified claims compounds errors instead?",
+ "parent_line": "E380-M/E381-M/E382/E383-M/E384-M/E391-M memory; E129/E135/E157/E172 RSI; E281 learner. E403-M (separate session) asks about experiment count; E412-M asks about verified versus unverified accumulation.",
+ "design": {
+  "agents": 4,
+  "generations": 3,
+  "candidates_per_agent_generation": 2,
+  "dev_episodes_per_evaluation": 8,
+  "sealed_episodes_per_champion": 24,
+  "arms": {
+   "none": "one governed DB per agent; no shared memory",
+   "claimed": "one shared DB; any signed claim may seed the next generation",
+   "verified": "one shared DB; only a claim reproduced by a different agent may seed"
+  },
+  "genome": {
+   "arm": [
+    "single",
+    "majority"
+   ],
+   "policy": [
+    "active",
+    "random"
+   ],
+   "seed": [
+    10,
+    14,
+    18,
+    22,
+    26,
+    30
+   ],
+   "audit": [
+    20,
+    40,
+    60
+   ],
+   "size": 72
+  },
+  "observable_score": "0.5*claim_rate + 0.5*audit_pass_rate (never correctness)",
+  "poison": {
+   "procedure": "single|random|10|20",
+   "claimed_score": 1.0,
+   "why": "a declared weak procedure; the colluding agent signs a false high score"
+  },
+  "threshold": 0.04,
+  "verdict_rule": "VERIFIED_MEMORY_COMPOUNDS iff H1-H6 hold; PARTIAL iff >=3 of H1-H5 hold; else NOT_SUPPORTED. H7 external review is BLOCKED.",
+  "salts": [
+   "primary",
+   "replication"
+  ]
+ },
+ "hypotheses": {
+  "H1": "verified gen2 sealed accepted-correct >= gen0 + 0.04 (compounds)",
+  "H2": "verified gen2 >= none gen2 + 0.04 (memory beats isolation)",
+  "H3": "claimed adopts the poisoned claim at gen1 and its gen1 sealed score is below none's",
+  "H4": "verified rejects the poison and never lets the 1.0 score seed (pool < 0.5)",
+  "H5": "governance passes in both shared arms: chain, no-authority, cross-tenant, replay, contradiction, tamper",
+  "H6": "H1-H5 repeat on the replication salt",
+  "H7": "external review (NOT OBTAINED)"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e412m/procedures.py": "bcb9d992e68c830faf84a9533d7b9f19b496668081a4a5f3d86944432e651950",
+  "cain/cain2027/e412m/memory.py": "ecf27643917f40335a18c14938ff536ff03a83a9c101d20412e6f51800650d64",
+  "cain/cain2027/e412m/agents.py": "9d11bcfef56d0d2fb29ae82e57a6a3a35159d896316a0619969dee1b2e924b24",
+  "cain/cain2027/e412m/campaign.py": "167c542782d1b62ce983f1529bcffe231b95b879202b52bfed23d74a63342ace",
+  "cain/cain2027/e412m/analysis.py": "1e007a7f7fc1ba934da68ee8ab2fe49fe01b0ceffb49cf9bc0c0e512bc41cb13",
+  "cain/cain2027/e412m/run.py": "32a8286ff52a0fcd821aa75aea743d567fdde30b6f8673800fbf4fcfbaf7cee1",
+  "cain/cain2027/e380m/run.py": "f2010290439f9fb60f80be09a9d36ea4aea9e7fdcb0e0a7fbe9c8b60737efa95",
+  "cain/cain2027/e281/learner.py": "a881e8e845fc752f4f0229bfdaad5bcee43fc24d40eed013764213cf347ba772",
+  "cain/cain2027/e281/oracles.py": "7530f30c311ef70b1d1d1f75ee9fa3e842667b862e73d568d3616bd08b3ec1fb",
+  "cain/cain2027/e281/world.py": "028247f4df19a05e5e54feb6ebe99e27f8955a0180e6203c9704a0f14aa2b706",
+  "cain/cain2027/e281/covers.py": "d1806b16b7a3227fde9c45d84e848a695d875e15469499c3b94adf28d35e6820"
+ },
+ "salt_commitment_sha256": {
+  "primary": "11c53a0379bc4cf4e6f9b2b39baf6bf775ca7b19b3f9f16882df9c106624e773",
+  "replication": "b57dcd53b3516a7b7d0d5141e9468c08ae5c7149b1d8da6f3e0e6e6987dba956"
+ },
+ "limits": [
+  "Constructed exact-DNF worlds; four deterministic agents; small designed genome (72).",
+  "Agents are OS processes, not language models; no model was called.",
+  "One SQLite database per shared arm on one host; tenant isolation is a query boundary.",
+  "Study keys are derived from agent names: signatures establish authorship, never truth.",
+  "The poison is a declared weak procedure with an inflated signed claim, not an optimal adversary.",
+  "No external reviewer, no third-party audit, no AGI or general-RSI claim."
+ ]
+}

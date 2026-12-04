@@ -1,0 +1,93 @@
+{
+ "schema": "cain42.e327q.preregistration.v1",
+ "evolution": "E327-Q",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T21:20:04Z",
+ "head_at_freeze": "f33b84df24ddcdfac58d8f6c8cd1439a614ba7ef",
+ "title": "The price of implementability: quantized audit schedules (E327-Q)",
+ "question": "E324's minimax audit distribution can be fractional. A verifier needs an implementable schedule: choose certificate i with probability n_i / M. How much does quantization cost, and what is the smallest denominator that is close to the fractional optimum?",
+ "motivation": "A fractional audit policy is a mathematical object, not a deployment. A periodic round-robin with denominator M implements any rational distribution. This study restricts the optimal p to multiples of 1/M for M = 2, 4, 8, 16, 32, prices the gap to the LP optimum, and finds the smallest M within 0.02.",
+ "namespace_note": "The E327 identifier was claimed concurrently by another session's live-surface verification study before this study froze. This is the E327-Q designation (the project's suffix convention, as with E265-X); no E327 result is used or claimed.",
+ "design": {
+  "grammars": {
+   "A": {
+    "features": 8,
+    "terms": 3,
+    "literals": 3
+   },
+   "B": {
+    "features": 9,
+    "terms": 4,
+    "literals": 3
+   }
+  },
+  "identification_panels": {
+   "honest3": "no liar",
+   "two_decoy3": "two coherent one-literal decoy colluders"
+  },
+  "certificates": {
+   "per_world": 4,
+   "how": "pinned E317 generator on fresh salts"
+  },
+  "k": 4,
+  "grid": [
+   2,
+   4,
+   8,
+   16,
+   32
+  ],
+  "quantization": "enumerate all k-tuples of non-negative integers summing to M; p = n/M; t = max_r sum_i A[r][i] p_i",
+  "fractional": "the E324 primal LP value t* (scipy HiGHS)",
+  "worlds": {
+   "per_grammar_per_salt": 6,
+   "salts": 2,
+   "runs": 48
+  },
+  "seed_rule": "seed = int.from_bytes(sha256('e327q|<salt>|<grammar>|<index>')[:8], 'big'); certificate i uses '<salt>|c<i>'",
+  "checkpoint": "SHA-256 hash chain over every run row; mid-chain and head recomputed",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_M16_within_0_01": "at M=16 the gap to the fractional optimum is at most 0.01 in at least 90% of captured families",
+  "H2_M4_within_0_05": "at M=4 the gap is at most 0.05 in at least 75%",
+  "H3_M2_coarse_costs": "at M=2 the gap exceeds 0.05 in at least 50%",
+  "H4_monotone_in_M": "the quantized value is non-increasing as M doubles, for every family",
+  "H5_cheap_implementation": "the smallest M within 0.02 of the fractional optimum is at most 8 in at least 75%",
+  "H6_replication": "the replication salt meets H1 and H5",
+  "H7_external_review": "external review is BLOCKED"
+ },
+ "verdict_rule": "QUANTIZED_AUDIT_SUPPORTED iff H1-H6; H7 external review is BLOCKED.",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "hypothesis": "H7_external_review"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e327q/quantize.py": "678b4c1e43e11ef8cbfdf3305be4f9da28ac952d4153a660a1d96d8b89bf995e",
+  "cain/cain2027/e327q/run.py": "536e6c5136a60d5173bfbb395bbd5abecbe8b04727fa8d7ff5b9b3d196a179ce"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788",
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1",
+  "cain/cain2027/e306/oracles.py": "df90253a63874430769471163d3b570d224d29a23dd4627272325ca6cd0fe456",
+  "cain/cain2027/e306/learner.py": "ab78bf53e9257ef7d47fb5178d0e95be0e52ba63eecd743a70c1ec84a7f88693",
+  "cain/cain2027/e306/certificate.py": "afefa4919c25bb33a0e07cb8c696debe1cdcc183580fe85e2663c837c8ec0700",
+  "cain/cain2027/e317/run.py": "6ba0a7aad39514e318b2a530f86b9a2f984a20317ef8116401a65140e9a4f930",
+  "cain/cain2027/e324/fractional.py": "9ebe982a7de92962a1ef92c0dc674e0b23adca77dd38390b274ca04d01e1568a"
+ },
+ "salt_commitment_sha256": {
+  "primary": "f3e782d048bd672fcc551157bbe15ec0eaa3752ecec070262272a9f8bdb43dec",
+  "replication": "7ea3b8ba967b66b4e6a41fa3fa4dc8f23651a045697c19507c7782df9efd4ac2"
+ },
+ "limits": [
+  "constructed exact-length DNF worlds; two grammars; E306/E317/E324 engines pinned by SHA-256",
+  "quantization is over certificates, not rows; a periodic schedule is assumed to be implementable without error",
+  "the grid is fixed at 2/4/8/16/32; intermediate denominators are not tested",
+  "the attacker is assumed to know the scheduled distribution, as in E324",
+  "the price is measured against the LP optimum on the stored row sets; no label or latency cost is added",
+  "48 runs, k=4; one host; 0 model calls",
+  "truth is used only for scoring",
+  "external reviewer NOT OBTAINED; same team wrote worlds, certificates, quantizer and verifier",
+  "no third-party audit; no model call; no API spend; not general intelligence"
+ ]
+}

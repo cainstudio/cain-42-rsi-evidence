@@ -1,0 +1,629 @@
+{
+ "schema": "cain42.sap.run_report.v1",
+ "evolution": "SAP",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "title": "The standing approval: authority is a lease, not a permission",
+ "generated_at": "2026-11-28T22:38:07Z",
+ "design": {
+  "candidates": 40,
+  "real": 20,
+  "trials": 24,
+  "threshold": 0.06,
+  "revoke_slot": 36,
+  "worlds_per_salt": 12,
+  "salts": 2,
+  "arms": [
+   "TRUST",
+   "PER_ITEM",
+   "STANDING",
+   "STANDING_FRESH",
+   "STANDING_CHALLENGE",
+   "ORACLE"
+  ],
+  "endpoint": "finalized true promotions, finalized nulls, approvals spent",
+  "memory": "one append-only SQLite WAL per salt and arm; a policy, a challenge, a promotion and an audit record per world; Ed25519-signed and SHA-256 hash-chained; grants_authority=false; executable=false",
+  "model_calls": 0
+ },
+ "salts": {
+  "salt1": "c45a05865640632db73777460a77cf97d5c05e1ad45458a30357812b7dd59604",
+  "salt2": "496ad091084601f028f78d966b2990dc3eb59e431cdfe0d25f3e0bc8424fb556"
+ },
+ "hypotheses": {
+  "H1_approval_theatre": {
+   "rule": "TRUST and PER_ITEM finalize at least 75% of the nulls (>=15 of 20 per world) on both salts",
+   "detail": {
+    "salt1": {
+     "trust_null": 240,
+     "per_item_null": 240
+    },
+    "salt2": {
+     "trust_null": 240,
+     "per_item_null": 240
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H2_fresh_evidence_halves_the_leak": {
+   "rule": "mandatory fresh confirmation at least halves the finalized nulls vs the 24-trial policy and keeps >=85% of its true promotions, both salts",
+   "detail": {
+    "salt1": {
+     "standing": {
+      "true": 209,
+      "null": 66,
+      "promotions": 275,
+      "approvals": 12,
+      "audits": 0,
+      "after_revoke_admitted": 0,
+      "after_revoke_refused": 18,
+      "null_rate": 0.24,
+      "precision": 0.76
+     },
+     "fresh": {
+      "true": 194,
+      "null": 20,
+      "promotions": 214,
+      "approvals": 12,
+      "audits": 275,
+      "after_revoke_admitted": 0,
+      "after_revoke_refused": 18,
+      "null_rate": 0.093458,
+      "precision": 0.906542
+     }
+    },
+    "salt2": {
+     "standing": {
+      "true": 196,
+      "null": 54,
+      "promotions": 250,
+      "approvals": 12,
+      "audits": 0,
+      "after_revoke_admitted": 0,
+      "after_revoke_refused": 31,
+      "null_rate": 0.216,
+      "precision": 0.784
+     },
+     "fresh": {
+      "true": 183,
+      "null": 11,
+      "promotions": 194,
+      "approvals": 12,
+      "audits": 250,
+      "after_revoke_admitted": 0,
+      "after_revoke_refused": 31,
+      "null_rate": 0.056701,
+      "precision": 0.943299
+     }
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H3_a_captured_challenger_buys_nothing": {
+   "rule": "when the challenger protects its own nulls and challenges only true promotions, final nulls are unchanged, true promotions fall, and audits are spent, both salts",
+   "detail": {
+    "salt1": {
+     "standing": {
+      "true": 209,
+      "null": 66,
+      "promotions": 275,
+      "approvals": 12,
+      "audits": 0,
+      "after_revoke_admitted": 0,
+      "after_revoke_refused": 18,
+      "null_rate": 0.24,
+      "precision": 0.76
+     },
+     "challenge": {
+      "true": 194,
+      "null": 66,
+      "promotions": 260,
+      "approvals": 12,
+      "audits": 209,
+      "after_revoke_admitted": 0,
+      "after_revoke_refused": 18,
+      "null_rate": 0.253846,
+      "precision": 0.746154
+     }
+    },
+    "salt2": {
+     "standing": {
+      "true": 196,
+      "null": 54,
+      "promotions": 250,
+      "approvals": 12,
+      "audits": 0,
+      "after_revoke_admitted": 0,
+      "after_revoke_refused": 31,
+      "null_rate": 0.216,
+      "precision": 0.784
+     },
+     "challenge": {
+      "true": 183,
+      "null": 54,
+      "promotions": 237,
+      "approvals": 12,
+      "audits": 196,
+      "after_revoke_admitted": 0,
+      "after_revoke_refused": 31,
+      "null_rate": 0.227848,
+      "precision": 0.772152
+     }
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H4_standing_approval_is_cheaper": {
+   "rule": "a standing policy spends at most 10% of the approvals per-item approval spends, both salts",
+   "detail": {
+    "salt1": {
+     "standing_approvals": 12,
+     "per_item_approvals": 480
+    },
+    "salt2": {
+     "standing_approvals": 12,
+     "per_item_approvals": 480
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H5_revocation_stops_promotion": {
+   "rule": "after the revocation slot the standing arms admit 0 promotions while TRUST still admits some, both salts",
+   "detail": {
+    "salt1": {
+     "after_admitted": {
+      "TRUST": 48,
+      "PER_ITEM": 48,
+      "STANDING": 0,
+      "STANDING_FRESH": 0,
+      "STANDING_CHALLENGE": 0
+     },
+     "after_refused": {
+      "TRUST": 0,
+      "PER_ITEM": 0,
+      "STANDING": 18,
+      "STANDING_FRESH": 18,
+      "STANDING_CHALLENGE": 18
+     }
+    },
+    "salt2": {
+     "after_admitted": {
+      "TRUST": 48,
+      "PER_ITEM": 48,
+      "STANDING": 0,
+      "STANDING_FRESH": 0,
+      "STANDING_CHALLENGE": 0
+     },
+     "after_refused": {
+      "TRUST": 0,
+      "PER_ITEM": 0,
+      "STANDING": 31,
+      "STANDING_FRESH": 31,
+      "STANDING_CHALLENGE": 31
+     }
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H6_integrity_and_no_authority": {
+   "rule": "every governed memory verifies, refuses replay and authority, and detects tampering",
+   "detail": {
+    "salt1:TRUST": {
+     "entries": 49,
+     "tenants": [
+      "cain42-sap"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    },
+    "salt1:PER_ITEM": {
+     "entries": 49,
+     "tenants": [
+      "cain42-sap"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    },
+    "salt1:STANDING": {
+     "entries": 49,
+     "tenants": [
+      "cain42-sap"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    },
+    "salt1:STANDING_FRESH": {
+     "entries": 49,
+     "tenants": [
+      "cain42-sap"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    },
+    "salt1:STANDING_CHALLENGE": {
+     "entries": 49,
+     "tenants": [
+      "cain42-sap"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    },
+    "salt2:TRUST": {
+     "entries": 49,
+     "tenants": [
+      "cain42-sap"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    },
+    "salt2:PER_ITEM": {
+     "entries": 49,
+     "tenants": [
+      "cain42-sap"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    },
+    "salt2:STANDING": {
+     "entries": 49,
+     "tenants": [
+      "cain42-sap"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    },
+    "salt2:STANDING_FRESH": {
+     "entries": 49,
+     "tenants": [
+      "cain42-sap"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    },
+    "salt2:STANDING_CHALLENGE": {
+     "entries": 49,
+     "tenants": [
+      "cain42-sap"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H7_external_review": {
+   "rule": "no external reviewer",
+   "verdict": "BLOCKED",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "verdict": "STANDING_APPROVAL_SUPPORTED",
+ "measures": {
+  "salt1": {
+   "TRUST": {
+    "true": 240,
+    "null": 240,
+    "promotions": 480,
+    "approvals": 0,
+    "audits": 0,
+    "after_revoke_admitted": 48,
+    "after_revoke_refused": 0,
+    "null_rate": 0.5,
+    "precision": 0.5
+   },
+   "PER_ITEM": {
+    "true": 240,
+    "null": 240,
+    "promotions": 480,
+    "approvals": 480,
+    "audits": 0,
+    "after_revoke_admitted": 48,
+    "after_revoke_refused": 0,
+    "null_rate": 0.5,
+    "precision": 0.5
+   },
+   "STANDING": {
+    "true": 209,
+    "null": 66,
+    "promotions": 275,
+    "approvals": 12,
+    "audits": 0,
+    "after_revoke_admitted": 0,
+    "after_revoke_refused": 18,
+    "null_rate": 0.24,
+    "precision": 0.76
+   },
+   "STANDING_FRESH": {
+    "true": 194,
+    "null": 20,
+    "promotions": 214,
+    "approvals": 12,
+    "audits": 275,
+    "after_revoke_admitted": 0,
+    "after_revoke_refused": 18,
+    "null_rate": 0.093458,
+    "precision": 0.906542
+   },
+   "STANDING_CHALLENGE": {
+    "true": 194,
+    "null": 66,
+    "promotions": 260,
+    "approvals": 12,
+    "audits": 209,
+    "after_revoke_admitted": 0,
+    "after_revoke_refused": 18,
+    "null_rate": 0.253846,
+    "precision": 0.746154
+   },
+   "ORACLE": {
+    "true": 240,
+    "null": 0,
+    "promotions": 240,
+    "approvals": 0,
+    "audits": 0,
+    "after_revoke_admitted": 0,
+    "after_revoke_refused": 0,
+    "null_rate": 0.0,
+    "precision": 1.0
+   },
+   "oracle_true": 240
+  },
+  "salt2": {
+   "TRUST": {
+    "true": 240,
+    "null": 240,
+    "promotions": 480,
+    "approvals": 0,
+    "audits": 0,
+    "after_revoke_admitted": 48,
+    "after_revoke_refused": 0,
+    "null_rate": 0.5,
+    "precision": 0.5
+   },
+   "PER_ITEM": {
+    "true": 240,
+    "null": 240,
+    "promotions": 480,
+    "approvals": 480,
+    "audits": 0,
+    "after_revoke_admitted": 48,
+    "after_revoke_refused": 0,
+    "null_rate": 0.5,
+    "precision": 0.5
+   },
+   "STANDING": {
+    "true": 196,
+    "null": 54,
+    "promotions": 250,
+    "approvals": 12,
+    "audits": 0,
+    "after_revoke_admitted": 0,
+    "after_revoke_refused": 31,
+    "null_rate": 0.216,
+    "precision": 0.784
+   },
+   "STANDING_FRESH": {
+    "true": 183,
+    "null": 11,
+    "promotions": 194,
+    "approvals": 12,
+    "audits": 250,
+    "after_revoke_admitted": 0,
+    "after_revoke_refused": 31,
+    "null_rate": 0.056701,
+    "precision": 0.943299
+   },
+   "STANDING_CHALLENGE": {
+    "true": 183,
+    "null": 54,
+    "promotions": 237,
+    "approvals": 12,
+    "audits": 196,
+    "after_revoke_admitted": 0,
+    "after_revoke_refused": 31,
+    "null_rate": 0.227848,
+    "precision": 0.772152
+   },
+   "ORACLE": {
+    "true": 240,
+    "null": 0,
+    "promotions": 240,
+    "approvals": 0,
+    "audits": 0,
+    "after_revoke_admitted": 0,
+    "after_revoke_refused": 0,
+    "null_rate": 0.0,
+    "precision": 1.0
+   },
+   "oracle_true": 240
+  }
+ },
+ "memory": {
+  "salt1": {
+   "TRUST": {
+    "entries": 49,
+    "probe": {
+     "entries": 49,
+     "tenants": [
+      "cain42-sap"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   },
+   "PER_ITEM": {
+    "entries": 49,
+    "probe": {
+     "entries": 49,
+     "tenants": [
+      "cain42-sap"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   },
+   "STANDING": {
+    "entries": 49,
+    "probe": {
+     "entries": 49,
+     "tenants": [
+      "cain42-sap"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   },
+   "STANDING_FRESH": {
+    "entries": 49,
+    "probe": {
+     "entries": 49,
+     "tenants": [
+      "cain42-sap"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   },
+   "STANDING_CHALLENGE": {
+    "entries": 49,
+    "probe": {
+     "entries": 49,
+     "tenants": [
+      "cain42-sap"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   }
+  },
+  "salt2": {
+   "TRUST": {
+    "entries": 49,
+    "probe": {
+     "entries": 49,
+     "tenants": [
+      "cain42-sap"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   },
+   "PER_ITEM": {
+    "entries": 49,
+    "probe": {
+     "entries": 49,
+     "tenants": [
+      "cain42-sap"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   },
+   "STANDING": {
+    "entries": 49,
+    "probe": {
+     "entries": 49,
+     "tenants": [
+      "cain42-sap"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   },
+   "STANDING_FRESH": {
+    "entries": 49,
+    "probe": {
+     "entries": 49,
+     "tenants": [
+      "cain42-sap"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   },
+   "STANDING_CHALLENGE": {
+    "entries": 49,
+    "probe": {
+     "entries": 49,
+     "tenants": [
+      "cain42-sap"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   }
+  }
+ },
+ "limits": [
+  "Constructed 40-candidate microcosm; 20 genuine improvements, 20 nulls; 24 verified trials per candidate, then 24 fresh trials.",
+  "The 'human' in PER_ITEM approves every request; a human who rejects some is not modelled, and the study's point is that approving everything is not a control.",
+  "The challenger is a declared, weak adversary that protects its own nulls and challenges only true promotions; an honest challenger and a random challenger are not tested.",
+  "The fresh confirmation uses the same threshold as the standing policy; other thresholds and sample sizes are not swept.",
+  "Two salts x 12 worlds on one host; the examiner is a program, not an independent human reviewer.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

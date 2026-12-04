@@ -1,0 +1,55 @@
+{
+ "schema": "cain42.e368.preregistration.v1",
+ "evolution": "E368",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T14:48:26Z",
+ "head_at_freeze": "fad825e50920765484f921877d5ff6a2c1a03a65",
+ "title": "Correlated Audit Error: Independence at Every Layer",
+ "question": "Every superorganism claim is accepted only after an independent audit. How much independence does the audit itself need? A colony is only as correct as the audit that accepts it.",
+ "scope": "collective correctness under Byzantine error at matched label cost, conditional on an independent audit quorum; it does not support general research superiority",
+ "design": {
+  "engine": "E281 exact-cover learner (pinned); CAP 16,000",
+  "worlds": 12,
+  "salts": 2,
+  "colonies": {
+   "p5_honest": 0,
+   "p5_m2": 2
+  },
+  "audits": {
+   "truth": "truthful reference",
+   "corr5": "3-oracle, two honest share a 5% channel",
+   "corr10": "3-oracle, two honest share a 10% channel",
+   "single": "one liar"
+  },
+  "audit_rows": 20,
+  "verdict_rule": "CORRELATED_AUDIT_LIVENESS_SUPPORTED iff H1-H6 hold. H7 external review BLOCKED."
+ },
+ "hypotheses": {
+  "H1_truthful_audit_works": "truthful audit >=20/24 and <=1 false accept",
+  "H2_correlated_5pct_denies": "5% shared honest channel in the audit <=10/24 accepted",
+  "H3_correlated_10pct_collapses": "10% shared honest channel <=5/24 accepted",
+  "H4_failure_is_denial_not_forgery": "<=2 false accepts in both correlated audits",
+  "H5_single_liar_audit_fails": "one-liar audit <=8/24",
+  "H6_replication": "replication repeats H1-H3 at 12-episode scale",
+  "H7_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e368/run.py": "fe6c82a09d6d4323ea1bc8e663803da29e982902ddab813f8760b6dea1faa348"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e281/covers.py": "d1806b16b7a3227fde9c45d84e848a695d875e15469499c3b94adf28d35e6820",
+  "cain/cain2027/e281/oracles.py": "7530f30c311ef70b1d1d1f75ee9fa3e842667b862e73d568d3616bd08b3ec1fb",
+  "cain/cain2027/e281/world.py": "028247f4df19a05e5e54feb6ebe99e27f8955a0180e6203c9704a0f14aa2b706"
+ },
+ "salt_commitment_sha256": {
+  "primary": "1ee4a5c5c33887555b42b6d9987669e1fe38a716293ee32736e15a36767ef1c8",
+  "replication": "dff06dba806f2e5cb2884937f7feccb5eaf1e832fd8f71800e9c2c05285bfe7b"
+ },
+ "limits": [
+  "constructed worlds; deterministic lie masks, not models",
+  "the audit is the reference endpoint elsewhere; here its independence is varied",
+  "a shared-lie audit is a designed correlation",
+  "accepted_correct vs false_accept are both reported",
+  "one host; 0 model calls; external reviewer NOT OBTAINED"
+ ]
+}

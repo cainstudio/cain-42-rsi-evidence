@@ -1,0 +1,70 @@
+{
+ "schema": "cain42.esr.preregistration.v1",
+ "evolution": "ESR",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T19:52:18Z",
+ "head_at_freeze": "503a1c42efbe0e9ff5c634c12482ba18e01dd962",
+ "title": "The escrow lifecycle: rotation is not accumulation, and confirmation is finite",
+ "question": "Across twelve generations of one governed memory, does a fresh exam fix selection? Does accumulating evidence? What happens when the finite escrow used for confirmation is exhausted: stop, or reuse it as if it were fresh?",
+ "design": {
+  "domain": "eleven boolean features, 2048 rows, 3-term DNF truth drawn from the committed salt",
+  "candidates": "40 rules, each built around its own two-feature support subcube: 2-10% flips inside, 22-44% outside",
+  "partition": "12 selection blocks of 36 rows, 8 confirmation sets of 80 rows, the rest untouched; fixed before any candidate exists",
+  "worlds": "2 salts x 12 independent worlds",
+  "generations": 12,
+  "budget": "1,440 row-evaluations per active generation: 40x36 single exam, or 40x30 selection + 3x80 confirmation",
+  "arms": [
+   "REUSE",
+   "ROTATE",
+   "ACCUMULATE",
+   "CONFIRM",
+   "CONFIRM_REUSE",
+   "CONFIRM_STOP",
+   "ORACLE"
+  ],
+  "policies": {
+   "REUSE": "one 36-row exam reused every generation; promote the max",
+   "ROTATE": "a fresh 36-row exam every generation; promote the max on that exam",
+   "ACCUMULATE": "a fresh 36-row exam every generation; promote the max of the running mean per candidate",
+   "CONFIRM": "top 3 on 30 rows, confirm on a fresh 80-row escrow set; 8 honest generations",
+   "CONFIRM_REUSE": "CONFIRM for 8 generations, then the used escrow set becomes the working exam",
+   "CONFIRM_STOP": "CONFIRM for 8 generations, then carry the last confirmed rule and make no claim",
+   "ORACLE": "best exact accuracy (upper bound)"
+  },
+  "endpoint": "exact accuracy of the carried/promoted rule on all 2048 rows",
+  "memory": "one append-only SQLite WAL per salt and arm across all worlds and generations; four agent claims and one verifier promotion per generation, Ed25519-signed and SHA-256 hash-chained; grants_authority=false; executable=false",
+  "salts": 2,
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_a_single_exam_stays_biased": "REUSE and ROTATE both overclaim by >=0.08 at generation 11, both salts",
+  "H2_accumulation_fixes_selection": "ACCUMULATE overclaims by <=0.05 at generation 11 and beats ROTATE by >=0.06, both salts",
+  "H3_fresh_confirmation_is_honest": "CONFIRM overclaims by <=0.06 in every generation 0-7, both salts",
+  "H4_reusing_exhausted_escrow_rebiases": "after the escrow is exhausted, CONFIRM_REUSE overclaims by >=0.08 and by >=0.04 more than its honest generations, both salts",
+  "H5_stopping_beats_reusing": "CONFIRM_STOP stays honest (<=0.06) after exhaustion and its carried rule's true accuracy is within 0.02 of CONFIRM_REUSE's at generation 11, both salts",
+  "H6_integrity_escrow_and_no_authority": "every governed memory verifies its chain and signatures, refuses a replayed nonce, detects a tampered entry and refuses authority from memory",
+  "H7_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "ESCROW_LIFECYCLE_SUPPORTED iff H1-H6 are SUPPORTED; H7 is BLOCKED",
+ "salts_commitment": {
+  "salt1": "ced6fa9cd54aa2deac39b093ec66534c716941e89b14f092f97c726500e1b2e3",
+  "salt2": "a2ec16a4d0b8a1186a380c5076c151b1c9a5224882afb16715c1d5f265acf9ab"
+ },
+ "engine_sha256": {
+  "cain/escrow_lifecycle/domain.py": "9d1d24821992914bd6fd7c8cf6e5c448e78ed69435c9cde07ecfe963678533ca",
+  "cain/escrow_lifecycle/memory.py": "52a3498df7f5887652b00fc3526eaa14cefd980c10b7420d031066db2600d76d",
+  "cain/escrow_lifecycle/campaign.py": "56fc1c7d0119bdd025ac597c7bd6c7c0c40891bd5ca5a58db0b6e2286cbe7ca4",
+  "cain/escrow_lifecycle/run.py": "829165247fc3fe0317b6669a66c5cd74fbe0aa7434812cb9ab415e9e10c97166",
+  "cain/escrow_lifecycle/verify_esr_offline.py": "bbd2dced0386812c98d73c655f97b5f4892a7cbbb362db38f23e7b02ceb4a80f"
+ },
+ "pilot_disclosure": "Thresholds and the 30/3/80 schedule were calibrated on non-sealed pilot salts, archived at artifacts/esr/pilot/ and published as ESR_PILOT.json. The sealed run uses two fresh committed salts and the frozen engine.",
+ "limits": [
+  "Constructed microcosm: forty 3-term DNF candidates over eleven boolean features; the endpoint is exact accuracy on all 2048 rows.",
+  "Agents only see the rows they query; the study simulates query access, not a live oracle.",
+  "Candidate support regions and inside/outside flip rates are designed, not discovered.",
+  "The escrow is eight fixed 80-row sets; other escrow sizes and schedules are not tested.",
+  "The confirmation schedule is one fixed 30/3/80 per generation; accumulation is a plain running mean.",
+  "Two salts x 12 worlds on one host; the examiner is a program, not an independent human reviewer.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

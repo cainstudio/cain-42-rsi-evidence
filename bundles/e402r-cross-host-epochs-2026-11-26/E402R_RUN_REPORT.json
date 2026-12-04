@@ -1,0 +1,112 @@
+{
+ "schema": "cain42.e402r.run_report.v1",
+ "evolution": "E402-R",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-26T20:16:47Z",
+ "verdict": "CROSS_HOST_EPOCH_ROTATION_SUPPORTED",
+ "hypotheses": {
+  "H1_remote_only": {
+   "verdict": "SUPPORTED",
+   "entries": 8,
+   "sigs": 8,
+   "chain": true,
+   "proofs": 8
+  },
+  "H2_epoch_chain": {
+   "verdict": "SUPPORTED",
+   "ok": true,
+   "roots": [
+    "b18e75326241",
+    "77cb35b16951"
+   ]
+  },
+  "H3_old_epoch_after_rotation": {
+   "verdict": "SUPPORTED"
+  },
+  "H4_wrong_epoch_rejected": {
+   "verdict": "SUPPORTED"
+  },
+  "H5_tamper_rejected": {
+   "verdict": "SUPPORTED"
+  },
+  "H6_auditor": {
+   "verdict": "SUPPORTED",
+   "clean": [
+    0,
+    [
+     "12/12 checks passed"
+    ]
+   ],
+   "tampered": [
+    1,
+    [
+     "10/12 checks passed"
+    ]
+   ]
+  },
+  "H7_external_review": {
+   "verdict": "BLOCKED",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "measurements": {
+  "replication": {
+   "remote_lines": 8,
+   "identical": true
+  },
+  "remote_only": {
+   "entries": 8,
+   "sigs": 8,
+   "chain": true,
+   "proofs": 8
+  },
+  "epoch_chain": {
+   "ok": true,
+   "roots": [
+    "b18e75326241",
+    "77cb35b16951"
+   ]
+  },
+  "old_epoch": {
+   "valid_after_rotation": true
+  },
+  "wrong_epoch": {
+   "rejected": true
+  },
+  "tamper": {
+   "rejected": true
+  },
+  "truncation": {
+   "rejected": true
+  },
+  "audit": {
+   "clean": [
+    0,
+    [
+     "12/12 checks passed"
+    ]
+   ],
+   "tampered": [
+    1,
+    [
+     "10/12 checks passed"
+    ]
+   ]
+  }
+ },
+ "limits": [
+  "Two hosts in one administrative domain; four real in-process PBFT engines; the epoch signer is a study key.",
+  "The log is appended over SSH with no distributed transaction.",
+  "The proof shows membership in the epoch root and chain, not truth.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit."
+ ],
+ "external_review": "NOT_OBTAINED",
+ "resources": {
+  "model_calls": 0,
+  "api_spend_usd": 0.0,
+  "hosts": 2,
+  "engines": 4,
+  "epochs": 2,
+  "entries": 8
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "schema": "cain42.e363l.preregistration.v1",
+ "evolution": "E363-L",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T13:51:13Z",
+ "head_at_freeze": "494b24c543942b6bf88fcdfb8b5618db26c98d0c",
+ "title": "Recovery Is a Lease: Re-verify a Recovered Rule Before Every Use",
+ "question": "E361-R recovers a rule after a drift alarm. The world can drift again. Is the recovered rule a permission or a lease? Can a rotating check before each use bound the number of wrong uses after a second one-row drift, and does a random check have no such bound?",
+ "motivation": "E361-R's next-plan item: a recovery is a lease, not a permission; E358's rotation is the natural check.",
+ "design": {
+  "instances": "2 salts x 2 grammars x 6 worlds = 24",
+  "missions": "60 uses; drift #1 one-row out-of-class (recovered as R0 with an exception); drift #2 one-row at use 10",
+  "policies": [
+   "PERMANENT",
+   "SAMPLE_32",
+   "ROTATE_32",
+   "LEASE_8",
+   "FULL"
+  ],
+  "endpoint": "wrong uses after drift #2; detection use; labels per use; final exactness",
+  "verdict_rule": "RECOVERY_LEASE_SUPPORTED iff H1-H6 pass; H7 external review is BLOCKED"
+ },
+ "hypotheses": {
+  "H1_permanent_always_wrong": "PERMANENT is wrong on all 50 uses after the second drift in 12/12 primary instances",
+  "H2_sample_lease_wrong": "a 32-row random lease has at least one wrong use in at least 6/12 primary instances",
+  "H3_rotating_lease_bound": "a 32-row rotating lease has at most 7 wrong uses in 12/12 primary instances (mean at most 4.5)",
+  "H4_rotating_lease_cost": "32 rows per use is at most 15% of a full check in 12/12 primary instances",
+  "H5_rerecovery_exact": "after re-recovery the model is exact and no further use is wrong in 12/12 primary instances",
+  "H6_replication": "H1-H5 all hold on the 12 replication instances",
+  "H7_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e363l/run.py": "a986252891f5100b99d947c32aca2f8ae7a3e26889093c90498b50858232d70f"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e358/run.py": "a492132e6fe699fb786430e1ae6eb45f672178c8fbd6f16f0e3478fd04820d2c",
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788",
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1"
+ },
+ "salt_commitment_sha256": {
+  "primary": "203d6d932556d61a91b493c4b3554535bba1e18d442a70dfc38c7a87c928fe62",
+  "replication": "ed85673c05b518359dfb96ea6c9e13a999529f8e734e8de826a3d33baff9f5cc"
+ },
+ "limits": [
+  "constructed exact-length DNF worlds; one-row out-of-class drifts only",
+  "the first recovery trusts the detected row set (E361-R); a drift that changes rows after the alarm is the second drift, not part of the first recovery",
+  "uses apply the rule to the whole 256-row input space; a use is wrong on any mismatch",
+  "the rotating lease is a fixed public order; a hidden order would change the mean, not the bound",
+  "labels are a design cost, not money or latency; one host; 0 model calls; $0 API",
+  "engine source withheld; the standalone verifier recomputes rotation latency, wrong uses and hypotheses",
+  "external reviewer NOT OBTAINED; no third-party audit; not general intelligence"
+ ]
+}

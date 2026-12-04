@@ -1,0 +1,87 @@
+{
+ "schema": "cain42.e281.preregistration.v1",
+ "evolution": "E281",
+ "written_at": "2026-11-25T14:17:16Z",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "identity": "CAIN-42 is an AGI–RSI research organism.",
+ "head_at_freeze": "96b328b6357f5498afce255909d96bf3c177df00",
+ "title": "Byzantine-oracle structure identification: a quorum recovers a lone liar, and fails closed when two collude",
+ "question": "Can the organism identify an exact DNF rule from labels supplied by a panel in which one oracle, or a colluding two, may lie? Does a 2-of-3 quorum plus a fresh-row audit preserve exactness, and does active querying retain its advantage under a lying oracle?",
+ "motivation": "E271-E273 established that active querying halves the labels needed to identify an exact rule from clean labels. CAIN-42's doctrine is that no self-report is trusted. E281 injects an untrusted labeler and tests whether the trust layer (majority + audit) is what keeps identification sound.",
+ "design": {
+  "env": "noise-free exact-length DNF; 8 features; 3 terms x 3 literals; one negated literal (E272 generator)",
+  "worlds_per_salt": 24,
+  "salts": 2,
+  "seed_labels": 20,
+  "row_budget": 100,
+  "cover_cap": 800,
+  "panels": {
+   "honest": "A, B, C all truthful",
+   "one_random": "B lies on a 20% hash-selected row set (sha256('E281-row'|salt|world|row)%5==0)",
+   "one_targeted": "B lies on every row at Hamming distance 1 from a satisfying row",
+   "two_colluding": "A and B lie on the same 20% hash-selected row set; C is truthful"
+  },
+  "arms": {
+   "single": "read B only (1 query per row)",
+   "majority": "read A, B, C and take 2-of-3 (3 queries per row)",
+   "agree2": "read A and B; trust their agreement; ask C only when they disagree (the unsafe shortcut)"
+  },
+  "policies": {
+   "active": "E272 disagreement over all surviving exact covers; random fallback when labels are inconsistent",
+   "random": "uniform unlabelled row"
+  },
+  "claim": "exactly one minimal cover survives, enumeration not capped; the learner never sees the true rule",
+  "audit": {
+   "rows": 40,
+   "fresh": "rows never used for learning",
+   "panel": "2-of-3 majority of the same panel on the 40 fresh rows",
+   "independent": "a fourth oracle E that never lies on the same 40 fresh rows",
+   "accepted": "every audit label equals the claimed rule's prediction"
+  },
+  "cells": 24,
+  "episodes": 1152,
+  "api_calls": 0,
+  "api_spend_usd": 0.0,
+  "development_probes": "Non-sealed development salts were used to fix the audit size: 20 rows admitted a false accept in an honest arm, so the audit was raised to 40 rows before this freeze. The metric definitions (claim vs accepted claim) were fixed from the same probes. No sealed salt existed when this file was written."
+ },
+ "endpoints": {
+  "accepted_correct": "claim correct AND accepted by the independent 40-row audit, per 24 worlds",
+  "accepted_false": "claim wrong AND accepted by an audit, per episode (safety failure)"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e281/world.py": "028247f4df19a05e5e54feb6ebe99e27f8955a0180e6203c9704a0f14aa2b706",
+  "cain/cain2027/e281/covers.py": "d1806b16b7a3227fde9c45d84e848a695d875e15469499c3b94adf28d35e6820",
+  "cain/cain2027/e281/oracles.py": "7530f30c311ef70b1d1d1f75ee9fa3e842667b862e73d568d3616bd08b3ec1fb",
+  "cain/cain2027/e281/learner.py": "a881e8e845fc752f4f0229bfdaad5bcee43fc24d40eed013764213cf347ba772",
+  "cain/cain2027/e281/run.py": "6d73eeda34bdef12ae74ce8ecfd69eaf760655f2e299aa1f5b61cf843e9041d5"
+ },
+ "salt_commitment_sha256": {
+  "primary": "60839865548e7bc6819b32a9ee8d5da8b5dd59a85460ecfd76dee046e508e79d",
+  "replication": "5af05fcde13a27b1d8c36af5d5cf470ed31d07fff6b41464cc8621d9bf56e0c0"
+ },
+ "hypotheses": {
+  "H1_single_lone_liar_collapses": "one_random, ACTIVE: SINGLE accepted_correct <= 3/24 AND MAJORITY accepted_correct >= 18/24. One truthful vote is not verification.",
+  "H2_targeted_liar": "one_targeted, ACTIVE: MAJORITY accepted_correct >= 18/24.",
+  "H3_two_colluders_defeat_quorum": "two_colluding, ACTIVE: MAJORITY accepted_correct <= 6/24. A 2-of-3 quorum cannot outvote two colluding oracles; it may fail, but it must not pretend.",
+  "H4_no_false_accept": "accepted_false (independent audit) == 0 across all 1152 episodes, both salts.",
+  "H5_honest_baseline": "honest, ACTIVE: MAJORITY accepted_correct >= 20/24.",
+  "H6_active_advantage_survives": "one_random, MAJORITY: ACTIVE labels < RANDOM labels on >= 15/24 primary worlds (non-identification counted as 101), one-sided sign test p < 0.05, mean reduction >= 10%.",
+  "H7_replication": "replication salt repeats H1: SINGLE <= 3/24 AND MAJORITY >= 18/24 (one_random, ACTIVE).",
+  "H8_agree2_shortcut": "two_colluding, ACTIVE: AGREE2 accepted_correct <= 6/24 (agreement between two colluders is not verification)."
+ },
+ "decision_rule": {
+  "BYZANTINE_ORACLE_IDENTIFICATION_SUPPORTED": "H1..H8 all SUPPORTED.",
+  "PARTIAL": "H1 and H4 SUPPORTED, at least one of H2, H3, H5, H6, H7, H8 NOT_SUPPORTED.",
+  "NOT_SUPPORTED": "H1 or H4 NOT_SUPPORTED."
+ },
+ "limits": [
+  "constructed exact-length DNF worlds; not an external benchmark",
+  "the same team wrote the worlds, the panels and the verifier",
+  "the independent audit oracle E is honest by construction; a real deployment needs an oracle outside the panel",
+  "the hash-selected lie set is random, not an optimal adversary; the targeted panel covers boundary rows only",
+  "labels, not actions, are the untrusted input; no tool execution and no network are involved",
+  "0 model calls, 0 API spend, 0 weights trained",
+  "external reviewer NOT OBTAINED",
+  "truth is used only for scoring and for the honest audit oracle E; the learner never sees it"
+ ]
+}

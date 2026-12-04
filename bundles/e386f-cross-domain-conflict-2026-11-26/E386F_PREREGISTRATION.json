@@ -1,0 +1,55 @@
+{
+ "schema": "cain42.e386f.preregistration.v1",
+ "evolution": "E386-F",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T18:54:39Z",
+ "head_at_freeze": "41d6e37f376a7d95b6249a2c37f9d9c38649fe24",
+ "title": "Cross-Domain Conflict and Audit",
+ "question": "When two trust domains disagree about the same fact, does the shared memory show both and audit the conflict first, without authority?",
+ "scope": "a constructed reference study of conflict visibility and a fixed audit budget; not a distributed service",
+ "design": {
+  "domains": [
+   "A",
+   "B"
+  ],
+  "facts": 10,
+  "conflicts": [
+   0,
+   1,
+   2
+  ],
+  "budget": 3,
+  "policies": [
+   "BLIND_MERGE",
+   "SHOW_BOTH",
+   "AUDIT_CONFLICT",
+   "AUDIT_RANDOM"
+  ],
+  "salts": 2,
+  "clock": 1800000000
+ },
+ "hypotheses": {
+  "H1_no_silent_overwrite": "both domains' claims are visible for all 10 facts (20/20)",
+  "H2_conflicts_detected": "the 3 conflicting facts are marked",
+  "H3_conflict_first_audit": "a budget-3 conflict-first audit resolves 3/3",
+  "H4_blind_merge_hides": "a latest-wins merge hides all 3 conflicts",
+  "H5_random_budget_is_not_enough": "a random budget-3 audit misses at least one conflict in both salts",
+  "H6_no_authority": "memory-only authority is refused",
+  "H7_replication": "both salts repeat every check",
+  "H8_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e386f/run.py": "b1434db85261886e1ec3bf196c4faef089c58e779a4db376840f4d51b6f5cdf4"
+ },
+ "salt_commitment_sha256": {
+  "primary": "784be9df9a20037cc882e417cddc5bf173da8885c3787541988909564d43b19c",
+  "replication": "c158f01bde20a47ea49c8871c10336d098056e8224cf6f88cdf2d84405d393c9"
+ },
+ "limits": [
+  "constructed facts/agents on one host",
+  "the audit is a truthful reference, not a deployment oracle",
+  "the blind merge is latest-wins",
+  "no external reviewer",
+  "0 model calls; engine source withheld"
+ ]
+}

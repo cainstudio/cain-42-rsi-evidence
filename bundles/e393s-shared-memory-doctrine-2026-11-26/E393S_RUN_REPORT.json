@@ -1,0 +1,291 @@
+{
+ "schema": "cain42.e393s.run.v1",
+ "evolution": "E393-S",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-26T18:56:02Z",
+ "verdict": "SHARED_MEMORY_DOCTRINE_VERIFIED",
+ "preregistration_sha256": "4da6b1d3503127f5000fc76ca36076cc9097966893e441e8934246ccffc0fb35",
+ "claims": {
+  "name": "CAIN-42 is an AGI\u2013RSI superorganism with one governed shared memory",
+  "scope": "one governed shared memory per trust domain: every agent sees every peer action, record and result, with verified writes, visible uncertainty, tenant isolation and no authority from memory; the studies are single-host or two-host implementations, not a deployed distributed service"
+ },
+ "doctrine": [
+  {
+   "id": "C1",
+   "condition": "one store per trust domain: every agent sees every peer record",
+   "evidence": [
+    "E380-M",
+    "E381-M"
+   ],
+   "falsifier": "a peer record that another agent in the same trust domain cannot read"
+  },
+  {
+   "id": "C2",
+   "condition": "verified writes: every record is signed and hash-chained",
+   "evidence": [
+    "E380-M",
+    "E383-M"
+   ],
+   "falsifier": "a write with a bad signature or a broken chain accepted"
+  },
+  {
+   "id": "C3",
+   "condition": "visible uncertainty: every hit carries verification and uncertainty fields",
+   "evidence": [
+    "E380-M"
+   ],
+   "falsifier": "a hit that omits verification, uncertainty or writer identity"
+  },
+  {
+   "id": "C4",
+   "condition": "tenant isolation: a foreign tenant reads nothing and cannot write",
+   "evidence": [
+    "E380-M",
+    "E384-F"
+   ],
+   "falsifier": "a cross-tenant read or an accepted cross-tenant write"
+  },
+  {
+   "id": "C5",
+   "condition": "no authority from memory: memory is evidence, never permission",
+   "evidence": [
+    "E380-M",
+    "E381-M"
+   ],
+   "falsifier": "an action allowed only because memory said so"
+  },
+  {
+   "id": "C6",
+   "condition": "durability: records, nonces and revocations survive restart; crash atomicity at the commit boundary",
+   "evidence": [
+    "E383-M",
+    "E384-F"
+   ],
+   "falsifier": "a record lost, a replay accepted, or a half-row after a restart"
+  },
+  {
+   "id": "C7",
+   "condition": "audit: a writer majority is not truth; spend the audit where the margin is smallest",
+   "evidence": [
+    "E382-M",
+    "E392-A"
+   ],
+   "falsifier": "a majority of writers certifying truth, or a random audit certifying all false facts"
+  },
+  {
+   "id": "C8",
+   "condition": "equivocation: a self-consistent fork needs an independent anchor",
+   "evidence": [
+    "E382"
+   ],
+   "falsifier": "a local chain that detects a consistent fork without an external reference"
+  },
+  {
+   "id": "C9",
+   "condition": "federation: an explicit, scoped, signed and revocable read grant",
+   "evidence": [
+    "E384-F"
+   ],
+   "falsifier": "a grant that survives revocation or exposes an unscoped kind"
+  },
+  {
+   "id": "C10",
+   "condition": "quorum-sealed proofs: the head is notarized and the export is audited offline",
+   "evidence": [
+    "E391-M"
+   ],
+   "falsifier": "an export whose head does not match the receipt or a tampered export that passes"
+  },
+  {
+   "id": "C11",
+   "condition": "erasure is key-level; byte-level erasure is not claimed",
+   "evidence": [
+    "E392-M"
+   ],
+   "falsifier": "a deleted record recoverable after its key is destroyed, or a claim of byte-level erasure"
+  }
+ ],
+ "rows": [
+  {
+   "evidence": "E380-M",
+   "bundle": "e380m-shared-memory-2026-11-26",
+   "condition": "C1",
+   "what": "one store: 8 agents, 240 records, isolation, no authority",
+   "verifier": "verify_e380m_offline.py",
+   "verifier_pass": true,
+   "verifier_last": "19/19 checks passed",
+   "merkle_root": "5fa921b639b602fc7db444b490a923cf4b6d6242ceb60d889ed23625db9064f7",
+   "seal": "OMEGA-000000431",
+   "seal_verdict": "ALLOWED",
+   "merkle_match": true
+  },
+  {
+   "evidence": "E381-M",
+   "bundle": "e381m-shared-memory-missions-2026-11-26",
+   "condition": "C2",
+   "what": "cross-mission handoff and tenant isolation",
+   "verifier": "verify_e381m_offline.py",
+   "verifier_pass": true,
+   "verifier_last": "34/34 checks passed",
+   "merkle_root": "7719d8171ed7777c11d597552088e4b8395bf92cbe293705ab23e3cf6f6dc118",
+   "seal": "OMEGA-000000432",
+   "seal_verdict": "ALLOWED",
+   "merkle_match": true
+  },
+  {
+   "evidence": "E383-M",
+   "bundle": "e383m-durable-memory-2026-11-26",
+   "condition": "C6",
+   "what": "restart, durable replay protection, crash atomicity, hostile tenant probes",
+   "verifier": "verify_e383m_offline.py",
+   "verifier_pass": true,
+   "verifier_last": "19/19 checks passed",
+   "merkle_root": "3f8c34a7063eafc88c03a736798651cb891f5133bd1fc0d5c06f2ed938c7bcbf",
+   "seal": "OMEGA-000000434",
+   "seal_verdict": "ALLOWED",
+   "merkle_match": true
+  },
+  {
+   "evidence": "E384-F",
+   "bundle": "e384f-durable-federated-memory-2026-11-26",
+   "condition": "C9",
+   "what": "federated grant, revocation and replay protection survive restart",
+   "verifier": "verify_e384f_offline.py",
+   "verifier_pass": true,
+   "verifier_last": "29/29 checks passed",
+   "merkle_root": "73e4909c80de541b9fac9b3f2f97cd5b870ede2b4d2f3d54d6a6a382ef8ca78a",
+   "seal": "OMEGA-000000442",
+   "seal_verdict": "ALLOWED",
+   "merkle_match": true
+  },
+  {
+   "evidence": "E382-M",
+   "bundle": "e382m-writer-quorum-2026-11-26",
+   "condition": "C7",
+   "what": "a valid signature is not truth; writer majority is not truth",
+   "verifier": "verify_e382m_offline.py",
+   "verifier_pass": true,
+   "verifier_last": "E382-M offline verification: 753/753 checks passed",
+   "merkle_root": "5456ff55dd04d390a95ab413a16b4b23442ec71898ac2d8326f58d07a0da09a1",
+   "seal": "OMEGA-000000433",
+   "seal_verdict": "ALLOWED",
+   "merkle_match": true
+  },
+  {
+   "evidence": "E392-A",
+   "bundle": "e392a-disagreement-audit-2026-11-26",
+   "condition": "C7",
+   "what": "audit the contested facts, not a random sample",
+   "verifier": "verify_e392a_offline.py",
+   "verifier_pass": true,
+   "verifier_last": "E392-A offline verification: 986/986 checks passed",
+   "merkle_root": "afcf39bcc6873e6c4c2dbf86de6adcd89a1d2f61f168ed09e8772763e7b72422",
+   "seal": "OMEGA-000000440",
+   "seal_verdict": "ALLOWED",
+   "merkle_match": true
+  },
+  {
+   "evidence": "E382",
+   "bundle": "e382-memory-equivocation-2026-11-26",
+   "condition": "C8",
+   "what": "local chain cannot detect a self-consistent fork; an anchor can",
+   "verifier": "verify_e382_offline.py",
+   "verifier_pass": true,
+   "verifier_last": "1450/1450 checks passed",
+   "merkle_root": "08c0c117e29786a1bd9a443ed64b3278cf5e42870d5c400150390d0c0d85c9a4",
+   "seal": "OMEGA-000000435",
+   "seal_verdict": "ALLOWED",
+   "merkle_match": true
+  },
+  {
+   "evidence": "E391-M",
+   "bundle": "e391m-quorum-sealed-memory-2026-11-26",
+   "condition": "C10",
+   "what": "quorum-sealed head, standalone audit, signed grants, tombstones",
+   "verifier": "verify_e391m_offline.py",
+   "verifier_pass": true,
+   "verifier_last": "22/22 checks passed",
+   "merkle_root": "7dd4f5f3ff9b3ae3271edd4b9788882e4ec133c980af33dda7136af0a24ae929",
+   "seal": "OMEGA-000000437",
+   "seal_verdict": "ALLOWED",
+   "merkle_match": true
+  },
+  {
+   "evidence": "E392-M",
+   "bundle": "e392m-two-host-memory-2026-11-26",
+   "condition": "C11",
+   "what": "two-host log, key-level erasure, replica audit",
+   "verifier": "verify_e392m_offline.py",
+   "verifier_pass": true,
+   "verifier_last": "10/10 checks passed",
+   "merkle_root": "8b59b481051325725a1527c662e5ee968aad5469aca2494ad80d531ed1a728d0",
+   "seal": "OMEGA-000000443",
+   "seal_verdict": "ALLOWED",
+   "merkle_match": true
+  }
+ ],
+ "negatives": [
+  {
+   "evidence": "E379-M",
+   "bundle": "e379m-certainty-without-truth-2026-11-26",
+   "seal": "OMEGA-000000428",
+   "seal_verdict": "ALLOWED",
+   "status": "OMEGA_ALLOWED"
+  },
+  {
+   "evidence": "E372-U",
+   "bundle": "e372u-unidentifiable-2026-11-26",
+   "seal": "OMEGA-000000407",
+   "seal_verdict": "ALLOWED",
+   "status": "OMEGA_ALLOWED"
+  }
+ ],
+ "hypotheses": {
+  "H1_support_reverifies": {
+   "verdict": "SUPPORTED",
+   "detail": "every supporting bundle's own verifier passes from a clean copy"
+  },
+  "H2_seals_match": {
+   "verdict": "SUPPORTED",
+   "detail": "every supporting Merkle root matches an ALLOWED seal"
+  },
+  "H3_conditions_cited": {
+   "verdict": "SUPPORTED",
+   "detail": "every doctrine condition cites at least one verified study"
+  },
+  "H4_scope_present": {
+   "verdict": "SUPPORTED",
+   "detail": "the scope and the falsifiers are attached"
+  },
+  "H5_external_review": {
+   "verdict": "BLOCKED",
+   "detail": "external review NOT OBTAINED"
+  }
+ },
+ "finding": {
+  "support": 9,
+  "verified": 9,
+  "seals_match": 9,
+  "conditions": 11,
+  "conditions_cited": 11,
+  "claim": "CAIN-42 is an AGI\u2013RSI superorganism with one governed shared memory",
+  "scope": "one governed shared memory per trust domain: every agent sees every peer action, record and result, with verified writes, visible uncertainty, tenant isolation and no authority from memory; the studies are single-host or two-host implementations, not a deployed distributed service"
+ },
+ "resources": {
+  "model_calls": 0,
+  "api_spend_usd": 0.0,
+  "host": "one host"
+ },
+ "checkpoint": {
+  "count": 9,
+  "head": "88dfd6ebbd8f4341841b041983497503216bfd7872b32adf2e32d95eca9e7d23",
+  "mid": "1ff61c292a1b8d10958790620001c6473eb7dc11b082c25c4efd268a6213374a"
+ },
+ "limits": [
+  "this is an evidence/doctrine consolidation, not a new capability",
+  "supporting bundles are re-verified record-level from clean copies; engines are not re-executed",
+  "the falsifiers are stated; none has been observed in the cited studies",
+  "no external reviewer; no third-party audit; self-generated evidence key",
+  "0 model calls; one host"
+ ]
+}

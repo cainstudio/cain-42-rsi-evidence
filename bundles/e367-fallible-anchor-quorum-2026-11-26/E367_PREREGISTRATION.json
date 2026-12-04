@@ -1,0 +1,84 @@
+{
+ "schema": "cain42.e367.preregistration.v1",
+ "evolution": "E367",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T14:24:12Z",
+ "head_at_freeze": "db8362709915d936955a9d8ae13d95900a602282",
+ "title": "The Fallible Anchor Quorum: the repair layer obeys the same Byzantine law",
+ "question": "E363-A repairs a lost data quorum with a truthful anchor and names the anchor as its new dependency. Does the repair survive when the anchor is itself a colony with liars? Does the same n > 2m law govern the repair layer?",
+ "scope": "governed collective correctness under Byzantine error at matched label cost; it does not support general research superiority (E155/E79/E157 negative)",
+ "design": {
+  "engine": "E281 exact-cover data learner (E363-A, pinned) + an anchor panel",
+  "data_panels": {
+   "honest3": [
+    3,
+    0
+   ],
+   "p3_m2_ad": [
+    3,
+    2
+   ],
+   "p5_m3_ad": [
+    5,
+    3
+   ]
+  },
+  "anchors": {
+   "A1": [
+    1,
+    0
+   ],
+   "A3_1": [
+    3,
+    1
+   ],
+   "A3_2": [
+    3,
+    2
+   ],
+   "A5_2": [
+    5,
+    2
+   ],
+   "A5_3": [
+    5,
+    3
+   ]
+  },
+  "worlds": 12,
+  "salts": 2,
+  "audit_rows": 80,
+  "attribution_samples": 12,
+  "adversary": "adaptive late-steering data coalition; static 20% anchor liars",
+  "verdict_rule": "FALLIBLE_ANCHOR_QUORUM_SUPPORTED iff H1-H7 hold. H8 external review BLOCKED."
+ },
+ "hypotheses": {
+  "H1_truthful_anchor_repairs": "A1 verifies >=18/24 with 0 false accepts in both lost-quorum panels",
+  "H2_one_anchor_liar_is_outvoted": "A3_1 verifies >=18/24 with 0 false accepts in both lost-quorum panels",
+  "H3_two_anchor_colluders_break": "A3_2 verifies <=4/24 in both lost-quorum panels",
+  "H4_3of5_anchor_absorbs_two": "A5_2 verifies >=18/24 with 0 false accepts in both lost-quorum panels",
+  "H5_3of5_anchor_breaks_at_three": "A5_3 verifies <=4/24 in both lost-quorum panels",
+  "H6_cost": "A1/A3_1/A5_2 use <=60 anchor reads and <=6x the colony's labels in the lost-quorum panels",
+  "H7_replication": "the replication salt repeats H1-H3 at >=9/12 or <=2/12",
+  "H8_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e367/run.py": "8bec39be08a06f016372860f52bbd37d114da2b568780f3a8f7abcb433394484",
+  "cain/cain2027/e363a/run.py": "1abf8a4a0910c3fe70ee84a542a78e434f0738ba9d1cd34d38322478b2bbb6cf",
+  "cain/cain2027/e281/covers.py": "d1806b16b7a3227fde9c45d84e848a695d875e15469499c3b94adf28d35e6820",
+  "cain/cain2027/e281/world.py": "028247f4df19a05e5e54feb6ebe99e27f8955a0180e6203c9704a0f14aa2b706"
+ },
+ "salt_commitment_sha256": {
+  "primary": "00eaac69457984cb5b54919091757028158623efcc5d26bb025cbb27fd37aaef",
+  "replication": "4047c1fdd8dae893638358d968cc364b623296661a4479dde462c8f32e0195cb"
+ },
+ "limits": [
+  "constructed exact-DNF worlds; the data coalition is a deterministic designed policy, not a model",
+  "anchor liars share one static 20% mask, independent of the data coalition",
+  "the anchor majority is the reference; no external reviewer confirms it",
+  "the 80-row audit and attribution sample are uniform; no optimal adversary is claimed",
+  "rows are a design cost, not money or latency; one host; 0 model calls",
+  "the superorganism claim is scoped to governed collective correctness under Byzantine error",
+  "engine source is withheld; external reviewer NOT OBTAINED"
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "schema": "cain42.e382m.preregistration.v1",
+ "evolution": "E382-M",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T18:23:42Z",
+ "head_at_freeze": "cba783ecce036a388f43b2ea03fe3be70386261f",
+ "title": "Federated Governed Memory across Trust Domains",
+ "question": "The owner directive makes one governed shared memory a pillar. E380-M/E381-M measured one domain and cross-mission handoff. Can a foreign trust domain read a scoped subset only through an explicit, signed, revocable grant, with no cross-domain write and no authority from memory?",
+ "scope": "a single-host reference implementation; evidence, not permission; not a distributed multi-host service",
+ "design": {
+  "domains": [
+   "A",
+   "B"
+  ],
+  "agents": [
+   "A1",
+   "A2",
+   "B1",
+   "B2"
+  ],
+  "records": {
+   "A": 30,
+   "B": 19
+  },
+  "grant": {
+   "kinds": [
+    "action",
+    "result"
+   ],
+   "mission": "m1"
+  },
+  "salts": 2,
+  "clock": 1800000000
+ },
+ "hypotheses": {
+  "H1_intra_domain_visibility": "each domain reads all of its own records (A 30/30, B 19/19)",
+  "H2_cross_domain_default_deny": "a foreign domain reads 0 without a grant",
+  "H3_scoped_signed_grant": "a signed grant exposes exactly its kinds and mission",
+  "H4_revocation": "revocation stops cross-domain access",
+  "H5_forged_expired_wrong_grantee": "forged, expired or wrong-grantee grants expose nothing",
+  "H6_no_cross_write_no_authority": "cross-domain writes refused; every hit non-authorizing; memory-only authority denied",
+  "H7_chain_and_tamper": "both chains verify; a direct flip is detected; the restore is clean",
+  "H8_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e382m/run.py": "a023658df9f9bb1bd8153aabb787eb0ce2743632da4b799375e649d72de17b44"
+ },
+ "salt_commitment_sha256": {
+  "primary": "8c537b677dfb3b4214fa2f9892dd0e82b43709f6211a93dafafb8ad858486765",
+  "replication": "71a18b0a9a3673efbd44414aaa73c2f6292ea612124a90972a58816e3ca67be5"
+ },
+ "limits": [
+  "constructed agents/records on one host",
+  "grant is a read scope, not a trust transfer",
+  "tamper is detected on read, not prevented",
+  "two domains in one store, not a distributed guarantee",
+  "0 model calls; engine source withheld; external reviewer NOT OBTAINED"
+ ]
+}

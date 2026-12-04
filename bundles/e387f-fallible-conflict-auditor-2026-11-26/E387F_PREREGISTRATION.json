@@ -1,0 +1,54 @@
+{
+ "schema": "cain42.e387f.preregistration.v1",
+ "evolution": "E387-F",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T19:09:50Z",
+ "head_at_freeze": "0b043a4eba5d60e8299c1d350dc83197347671f5",
+ "title": "The Fallible Conflict Auditor",
+ "question": "When a conflict auditor shares one domain's lie, does a 2-of-3 audit majority protect the resolution, and does a captured majority invert it?",
+ "scope": "a constructed study of conflict resolution under a biased auditor; not a deployment oracle",
+ "design": {
+  "domains": [
+   "A",
+   "B"
+  ],
+  "facts": 10,
+  "conflicts": [
+   0,
+   1,
+   2
+  ],
+  "policies": [
+   "TRUTH",
+   "B",
+   "MAJ3",
+   "B3"
+  ],
+  "salts": 2,
+  "clock": 1800000000
+ },
+ "hypotheses": {
+  "H1_truthful_audit": "TRUTH resolves 3/3 correctly, 0 wrong",
+  "H2_biased_audit_inverts": "B_BIASED resolves 0/3 correctly and 3/3 wrongly",
+  "H3_two_of_three_absorbs": "MAJ3 (truth,truth,B) resolves 3/3 correctly, 0 wrong",
+  "H4_three_biased_inverts": "B3 (B,B,B) resolves 0/3 correctly and 3/3 wrongly",
+  "H5_conflict_selection": "every policy selects the same 3 contested facts",
+  "H6_no_authority": "a conflict resolution is evidence, never permission",
+  "H7_replication": "both salts repeat every check",
+  "H8_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e387f/run.py": "b3b622ad706299fe8e46a1fee627f110f6429da0b35ca5199cefaf3003ef8a37"
+ },
+ "salt_commitment_sha256": {
+  "primary": "3bdd944b00915d4d984cc14a6114241f4aea6296eadb72e26c3a0f7ac17072b7",
+  "replication": "c44d79dc90f4a9a571b839cd72fe36f0b887692962c5ee40e666b4bf25cd7db2"
+ },
+ "limits": [
+  "constructed facts/claims on one host",
+  "truth audit is a reference, not a deployment oracle",
+  "bias is a shared value on the contested facts",
+  "no external reviewer",
+  "0 model calls; engine source withheld"
+ ]
+}

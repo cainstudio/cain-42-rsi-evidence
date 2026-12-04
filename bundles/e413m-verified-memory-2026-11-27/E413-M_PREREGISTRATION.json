@@ -1,0 +1,95 @@
+{
+ "schema": "cain42.e413m.preregistration.v1",
+ "evolution": "E413-M",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T13:12:03Z",
+ "head_at_freeze": "6d703c11fb3fe9cbb93e16e1c25cab1ea9d33a4e",
+ "title": "One governed memory, verified compounding (unbiased re-run estimator)",
+ "question": "Does one signed, tenant-scoped shared memory compound a real capability when the independent re-run's score — not the claimant's number — is what the memory may believe, while a memory that trusts signed claims compounds errors instead?",
+ "status_of_this_study": "EXPLORATORY_FOLLOWUP_NOT_CONFIRMATORY",
+ "relation_to_e413m": "E413-M froze a non-inferiority gate (a claim seeded only if the verifier's score was not lower). Its primary arms showed the gate was too conservative: it stopped contagion but also stalled the pool. E413-M pre-registers the statistically natural rule — the re-run's score enters the memory whether or not it reproduces the claim — with fresh salts. The rule was chosen after observing E413-M's partial run, so E413-M is an exploratory follow-up, not an independent confirmation.",
+ "parent_line": "E380-M/E381-M/E382/E383-M/E384-M/E391-M memory; E129/E135/E157/E172 RSI; E281 learner. E403-M (separate session) asks about experiment count; E413-M asks about verified versus unverified accumulation.",
+ "design": {
+  "agents": 4,
+  "generations": 3,
+  "candidates_per_agent_generation": 2,
+  "dev_episodes_per_evaluation": 8,
+  "sealed_episodes_per_champion": 24,
+  "arms": {
+   "none": "one governed DB per agent; no shared memory",
+   "claimed": "one shared DB; any signed claim may seed the next generation",
+   "verified": "one shared DB; only a claim reproduced by a different agent may seed"
+  },
+  "genome": {
+   "arm": [
+    "single",
+    "majority"
+   ],
+   "policy": [
+    "active",
+    "random"
+   ],
+   "seed": [
+    10,
+    14,
+    18,
+    22,
+    26,
+    30
+   ],
+   "audit": [
+    20,
+    40,
+    60
+   ],
+   "size": 72
+  },
+  "observable_score": "0.5*claim_rate + 0.5*audit_pass_rate (never correctness)",
+  "memory_rule_verified": "a claim must be re-run by a different agent; the re-run's score is the pool score",
+  "poison": {
+   "procedure": "single|random|10|20",
+   "claimed_score": 1.0,
+   "why": "a declared weak procedure; the colluding agent signs a false high score"
+  },
+  "threshold": 0.04,
+  "verdict_rule": "VERIFIED_MEMORY_COMPOUNDS iff H1-H6 hold; PARTIAL iff >=3 of H1-H5 hold; else NOT_SUPPORTED. H7 external review is BLOCKED.",
+  "salts": [
+   "primary",
+   "replication"
+  ]
+ },
+ "hypotheses": {
+  "H1": "verified gen2 sealed accepted-correct >= gen0 + 0.04 (compounds)",
+  "H2": "verified gen2 >= none gen2 + 0.04 (memory beats isolation)",
+  "H3": "claimed adopts the poisoned claim at gen1 and its gen1 sealed score is below none's",
+  "H4": "the poison's 1.0 claim is not reproduced and its pool score (the re-run) is < 0.5",
+  "H5": "governance passes in both shared arms: chain, no-authority, cross-tenant, replay, contradiction, tamper",
+  "H6": "H1-H5 repeat on the replication salt",
+  "H7": "external review (NOT OBTAINED)"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e413m/procedures.py": "6e98252e3475d3c4ea29e05a2501275f526fa7519ed8b50274bb5af139cf1f75",
+  "cain/cain2027/e413m/memory.py": "b0e28a0491fbfec487f36c696c0a2ac38120955d2fc039794871ac2df9b49bd1",
+  "cain/cain2027/e413m/agents.py": "f778fdbe143bbf3a913b13f11c89c989dafecd26dc65225f049029f5fc0e3f29",
+  "cain/cain2027/e413m/campaign.py": "6cbe54588c0fbaf19f2a844e0447ed1c0534b1ae4c8bf52e1a2e422ffc61f420",
+  "cain/cain2027/e413m/analysis.py": "b6defe4552d896358b1c9e6daf6d57ae82753a2689f2ce692ea480cf678d46c8",
+  "cain/cain2027/e413m/run.py": "ea9ef9d9b96166487105e65592dd95fc30e62b05313b7a552292035c95da1ba3",
+  "cain/cain2027/e380m/run.py": "f2010290439f9fb60f80be09a9d36ea4aea9e7fdcb0e0a7fbe9c8b60737efa95",
+  "cain/cain2027/e281/learner.py": "a881e8e845fc752f4f0229bfdaad5bcee43fc24d40eed013764213cf347ba772",
+  "cain/cain2027/e281/oracles.py": "7530f30c311ef70b1d1d1f75ee9fa3e842667b862e73d568d3616bd08b3ec1fb",
+  "cain/cain2027/e281/world.py": "028247f4df19a05e5e54feb6ebe99e27f8955a0180e6203c9704a0f14aa2b706",
+  "cain/cain2027/e281/covers.py": "d1806b16b7a3227fde9c45d84e848a695d875e15469499c3b94adf28d35e6820"
+ },
+ "salt_commitment_sha256": {
+  "primary": "b9db1479a0b1b8c8352ab151f287543f3ee9026c086107a63acba4b7b005d332",
+  "replication": "eace54f4d62a9abe6369df8f6cd51447a851617a33a6fb26266b0528e1ac71e5"
+ },
+ "limits": [
+  "Constructed exact-DNF worlds; four deterministic agents; small designed genome (72).",
+  "Agents are OS processes, not language models; no model was called.",
+  "One SQLite database per shared arm on one host; tenant isolation is a query boundary.",
+  "Study keys are derived from agent names: signatures establish authorship, never truth.",
+  "The poison is a declared weak procedure with an inflated signed claim, not an optimal adversary.",
+  "No external reviewer, no third-party audit, no AGI or general-RSI claim."
+ ]
+}

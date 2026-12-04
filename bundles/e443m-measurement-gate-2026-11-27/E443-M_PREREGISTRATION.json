@@ -1,0 +1,65 @@
+{
+ "schema": "cain42.e443m.preregistration.v1",
+ "evolution": "E443-M",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T19:21:39Z",
+ "head_at_freeze": "b06558d328a33073be21dd7e728644cd52167c7b",
+ "title": "Buy the measurement, then gate: does a stronger observable fix the MDD?",
+ "question": "E436-D showed a pre-specified minimum detectable difference blocked a real portfolio gain because the observable signal was weak. Does buying a stronger estimate of the SAME observable (24 development worlds instead of 8) let the gate protect without blocking?",
+ "relation_to_prior_work": "Direct follow-up to E436-D (MDD blocked the gain) on the E424-M six-regime substrate. The observable is unchanged; only its precision is bought. The cost is reported.",
+ "design": {
+  "agents": 4,
+  "generations": 3,
+  "arms": [
+   "portfolio",
+   "portfolio_mdd",
+   "portfolio_strong",
+   "portfolio_mdd_strong"
+  ],
+  "dev_worlds_weak": 8,
+  "dev_worlds_strong": 24,
+  "mdd": 0.1,
+  "sealed_worlds": 24,
+  "salts": [
+   "primary",
+   "replication"
+  ],
+  "cost_note": "strong arms spend 3x the development episodes; reported, not equalised",
+  "observable": "identification rate on the arm's development worlds",
+  "endpoint": "coverage of 24 held-out six-regime worlds",
+  "verdict_rule": "MEASUREMENT_FIXES_GATE iff H1 (+0.10 over weak+MDD), H2 (non-inferior to the ungated weak portfolio, -0.05) and H5, and H6; PARTIAL iff >=3 of H1-H5; else NOT_SUPPORTED. H7 external review BLOCKED."
+ },
+ "hypotheses": {
+  "H1": "strong+MDD final >= weak+MDD final + 0.10",
+  "H2": "strong+MDD final >= ungated weak portfolio final - 0.05",
+  "H3": "strong ungated portfolio final >= weak ungated portfolio final",
+  "H4": "strong+MDD has no more >=0.10 regressions than the weak portfolio",
+  "H5": "governance passes in all four shared arms",
+  "H6": "H1-H5 repeat on the replication salt",
+  "H7": "external review (NOT OBTAINED)"
+ },
+ "engine_sha256": {
+  "cain/measure_gate/procedures.py": "51e2e6f9b5c8cccab2024c643a329af1265ea3de7dbef3820e34c647486262a3",
+  "cain/measure_gate/learner_c.py": "1acd90d1ba20d439fbede00d09e3e5515bbcaaf9693334507947dd886b634ed9",
+  "cain/measure_gate/memory.py": "3dce9acc7d23ecadf6e6b85fa8fda7761cb82a266f638aa8f4e6c4d00f646688",
+  "cain/measure_gate/agents.py": "97ee8eac372e9634b73461e41339771f598637b691540813f129e6f3582b4c99",
+  "cain/measure_gate/campaign.py": "9902fa317185f4af25b0db3277161162bb43a895d877b7a40cc4e4b9d717aa28",
+  "cain/measure_gate/analysis.py": "88680f1de8ecd781eef867af02a4482a36b66cb20b8e964632dc4e725fa263cb",
+  "cain/measure_gate/run.py": "216a95a3a59f5274d516bb29f7344b9bf34f7bb410837b20e325db7d5cd6045e",
+  "cain/cain2027/e413m/memory.py": "b0e28a0491fbfec487f36c696c0a2ac38120955d2fc039794871ac2df9b49bd1",
+  "cain/cain2027/e281/world.py": "028247f4df19a05e5e54feb6ebe99e27f8955a0180e6203c9704a0f14aa2b706",
+  "cain/cain2027/e281/oracles.py": "7530f30c311ef70b1d1d1f75ee9fa3e842667b862e73d568d3616bd08b3ec1fb",
+  "cain/cain2027/e281/covers.py": "d1806b16b7a3227fde9c45d84e848a695d875e15469499c3b94adf28d35e6820"
+ },
+ "salt_commitment_sha256": {
+  "primary": "553afaf98214b64c431b6ccf3cb29a3dd1615b94b20f989b419618f68420877a",
+  "replication": "c17fa75ac8c922877ed7cdeb881ee6309660b5c247c2b258e74bfff53f57483d"
+ },
+ "limits": [
+  "Constructed six-regime DNF task; deterministic agents, not LLM agents.",
+  "The observable is identification rate, not coverage; this study tests whether more measurement of that quantity helps. It does not fix a misaligned observable by itself.",
+  "The strong arms cost 3x the development episodes; that cost is reported, not equalised.",
+  "One host; one SQLite file per shared arm; study keys establish authorship, not truth.",
+  "Two salts on one host; no external reviewer; no AGI or general-RSI claim."
+ ]
+}

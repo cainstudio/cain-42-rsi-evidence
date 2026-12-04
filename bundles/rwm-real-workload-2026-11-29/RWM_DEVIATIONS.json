@@ -1,0 +1,29 @@
+{
+ "schema": "cain42.rwm.deviations.v1",
+ "deviations": [
+  {
+   "id": "D0",
+   "phase": "design",
+   "kind": "NO_CUSTOMER_DATA",
+   "text": "No customer data was available or used. The workload is this host's own live production traffic; the bundle and the page say so."
+  },
+  {
+   "id": "D1",
+   "phase": "pre-publication",
+   "kind": "REAL_LEAK_FOUND",
+   "text": "The first real run stored the Host header verbatim, and some requests carry a raw IP in Host (e.g. our own server address). The run's own PII gate caught it; the redactor now reduces Host to a known class (cainstudio.online / mcpgate.online / clawx.click / ip / other) and the run was repeated."
+  },
+  {
+   "id": "D2",
+   "phase": "pre-publication",
+   "kind": "REPLAY_ORDER",
+   "text": "The replay test ran after the resumer was revoked, so the refusal reason was revocation rather than single use. The replay now runs before revocation and the reason is JIT_CAPABILITY_ALREADY_CONSUMED."
+  },
+  {
+   "id": "D3",
+   "phase": "pre-publication",
+   "kind": "RUN_SCOPED_JIT_DB",
+   "text": "A repeated run reused the durable JIT nonce/revocation store and the principals were still revoked; the run now clears its run-scoped issuer store at start."
+  }
+ ]
+}

@@ -1,0 +1,378 @@
+{
+ "schema": "cain42.e439d.run.v1",
+ "evolution": "E439-D",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-27T19:03:11Z",
+ "verdict": "GOVERNED_COLLECTIVE_CORRECTNESS_DOCKET_VERIFIED",
+ "hypotheses": {
+  "H1": {
+   "verdict": "SUPPORTED",
+   "detail": "16/16 seals ALLOWED"
+  },
+  "H2": {
+   "verdict": "SUPPORTED",
+   "detail": "16/16 Merkle roots match the sealed index"
+  },
+  "H3": {
+   "verdict": "SUPPORTED",
+   "detail": "8 conditions, all cited by at least one sealed bundle"
+  },
+  "H4": {
+   "verdict": "SUPPORTED",
+   "detail": "4 negatives preserved and bound to a sealed bundle"
+  },
+  "H5": {
+   "verdict": "SUPPORTED",
+   "detail": "every condition carries a stated falsifier"
+  },
+  "H6": {
+   "verdict": "BLOCKED",
+   "detail": "external review NOT OBTAINED"
+  }
+ },
+ "conditions": [
+  {
+   "id": "C1",
+   "name": "Strict honest quorum",
+   "statement": "n > 2m, per layer",
+   "evidence": [
+    "e356-superorganism-name-2026-11-26",
+    "e360-quorum-law-live-2026-11-26",
+    "e362-targeted-quorum-2026-11-26"
+   ],
+   "measured": "2-of-3 survives 1 liar (22/24), fails at 2 (0/24); 3-of-5 survives 2 (22/24), fails at 3 (0/24); 4-of-7 survives 3 (20/24); targeted liars obey the same law.",
+   "falsifier": "a 2-of-3 colony correct with two colluders, or a 3-of-5 colony correct with three."
+  },
+  {
+   "id": "C2",
+   "name": "Independence within each layer",
+   "statement": "a quorum of correlated voters is one voter",
+   "evidence": [
+    "e366-independence-2026-11-26",
+    "e367-fallible-anchor-quorum-2026-11-26",
+    "e368-correlated-audit-2026-11-26",
+    "e368a-common-mode-limit-2026-11-26",
+    "e429m-auditor-independence-2026-11-27",
+    "e431m-auditor-diversity-2026-11-27"
+   ],
+   "measured": "5% shared honest error: 2/24; 10%: 0/24. A common-mode fault defeats every voter; a repair anchor must itself be a quorum. A captured auditor collapses the audit to 0.042/0.333.",
+   "falsifier": "a colony correct when a shared channel corrupts every honest voter."
+  },
+  {
+   "id": "C3",
+   "name": "An independent audit majority",
+   "statement": "the audit needs its own quorum",
+   "evidence": [
+    "e363-audit-quorum-2026-11-26",
+    "e368-correlated-audit-2026-11-26",
+    "e429m-auditor-independence-2026-11-27"
+   ],
+   "measured": "truth 23/24; one audit liar 21/24; two colluding auditors deny the true claim (0/24) but do not forge it; correlated audit error is a liveness failure.",
+   "falsifier": "a two-colluder audit that forges a false claim."
+  },
+  {
+   "id": "C4",
+   "name": "Keep the set",
+   "statement": "a single winner is a sample artefact",
+   "evidence": [
+    "e424m-portfolio-promotion-2026-11-27"
+   ],
+   "measured": "portfolio coverage 0.625 -> 0.917 on six Byzantine regimes; one winner 0.500; router 0.458.",
+   "falsifier": "a single winner matching the portfolio's coverage on the six regimes."
+  },
+  {
+   "id": "C5",
+   "name": "Audit the set into a decision",
+   "statement": "small, independent, adequately sampled; report the lower bound",
+   "evidence": [
+    "e428m-audit-routing-2026-11-27",
+    "e431m-auditor-diversity-2026-11-27",
+    "e432m-audit-budget-2026-11-27"
+   ],
+   "measured": "k=12 is unstable (95% CI 0.69-0.96 on one salt; 0.792/0.708 on another); k=24 reaches 0.917; k=48 lower bound 0.74 and a 20% liar 0.875 at 18.75% cost.",
+   "falsifier": "a k=12 point estimate that stays above 0.85 with a narrow interval across salts."
+  },
+  {
+   "id": "C6",
+   "name": "Own the question set",
+   "statement": "a quorum protects the answers, not the questions",
+   "evidence": [
+    "e434m-question-selection-2026-11-27"
+   ],
+   "measured": "adversary-controlled rows 0.083/0.000; colony-controlled 0.875/0.958; audit+recovery 0.833/0.875; two row portfolios 1.000/0.958.",
+   "falsifier": "adversary-controlled questions still yielding the truth."
+  },
+  {
+   "id": "C7",
+   "name": "Bind the question to the answer",
+   "statement": "all oracles can agree on a substituted question",
+   "evidence": [
+    "e436m-answer-binding-2026-11-27",
+    "e437m-signed-binding-2026-11-27"
+   ],
+   "measured": "E436-M: all-oracle substitution 0.333/0.375, one substituted oracle 0.417/0.375, re-ask 0.292. E437-M: signed (qid,row,label) binding fails closed with zero false accepts; independent retry restores 0.833/1.000; label lies 0.875/0.958; forged 0.792/0.917.",
+   "falsifier": "a substituted answer accepted after a valid binding check."
+  },
+  {
+   "id": "C8",
+   "name": "Keep an independent source for liveness",
+   "statement": "a binding detects, but it cannot answer",
+   "evidence": [
+    "e437m-signed-binding-2026-11-27",
+    "e428m-audit-routing-2026-11-27"
+   ],
+   "measured": "binding-only fails closed (0.000 accepted) while rejecting every substituted claim; binding + independent retry restores 0.833/1.000.",
+   "falsifier": "a binding-only colony that remains live without any independent source."
+  }
+ ],
+ "negatives": [
+  {
+   "study": "E368-A",
+   "finding": "a common-mode fault defeats every voter; independent 17/20 vs COMMON_5 0/24.",
+   "bundle": "e368a-common-mode-limit-2026-11-26"
+  },
+  {
+   "study": "E429-M",
+   "finding": "a captured auditor collapses the audit to 0.042/0.333, worse than no audit.",
+   "bundle": "e429m-auditor-independence-2026-11-27"
+  },
+  {
+   "study": "E431-M",
+   "finding": "a second auditor does not stabilize a 12-label audit; the same rule scored 0.875/0.917 and 0.792/0.708 on different salts.",
+   "bundle": "e431m-auditor-diversity-2026-11-27"
+  },
+  {
+   "study": "E436-M",
+   "finding": "the quorum cannot see a substituted question; all-oracle substitution 0.333/0.375.",
+   "bundle": "e436m-answer-binding-2026-11-27"
+  }
+ ],
+ "bundles": [
+  {
+   "bundle": "e356-superorganism-name-2026-11-26",
+   "conditions": [
+    "C1"
+   ],
+   "seal": "OMEGA-000000370",
+   "seal_number": 370,
+   "verdict": "ALLOWED",
+   "merkle_root": "15b8a1797ffdc6a2dbbeb3fc7c59f910dbfa47b200f6f191d567f6d8bd450911",
+   "bundle_merkle": "15b8a1797ffdc6a2dbbeb3fc7c59f910dbfa47b200f6f191d567f6d8bd450911",
+   "merkle_match": true,
+   "exists": true
+  },
+  {
+   "bundle": "e360-quorum-law-live-2026-11-26",
+   "conditions": [
+    "C1"
+   ],
+   "seal": "OMEGA-000000380",
+   "seal_number": 380,
+   "verdict": "ALLOWED",
+   "merkle_root": "ec633f001bd0362cbbff0d6025045de3d190da1b7e984ce8c15da6a032909e36",
+   "bundle_merkle": "ec633f001bd0362cbbff0d6025045de3d190da1b7e984ce8c15da6a032909e36",
+   "merkle_match": true,
+   "exists": true
+  },
+  {
+   "bundle": "e362-targeted-quorum-2026-11-26",
+   "conditions": [
+    "C1"
+   ],
+   "seal": "OMEGA-000000383",
+   "seal_number": 383,
+   "verdict": "ALLOWED",
+   "merkle_root": "abb5d56518238f32ccfe40903488b14abd71965a1246bbb6643e8e4f91e37865",
+   "bundle_merkle": "abb5d56518238f32ccfe40903488b14abd71965a1246bbb6643e8e4f91e37865",
+   "merkle_match": true,
+   "exists": true
+  },
+  {
+   "bundle": "e363-audit-quorum-2026-11-26",
+   "conditions": [
+    "C3"
+   ],
+   "seal": "OMEGA-000000387",
+   "seal_number": 387,
+   "verdict": "ALLOWED",
+   "merkle_root": "6bd58f193ddc1ee24124674069af8a1224175dc2aa1f31ee496c1374e9da8536",
+   "bundle_merkle": "6bd58f193ddc1ee24124674069af8a1224175dc2aa1f31ee496c1374e9da8536",
+   "merkle_match": true,
+   "exists": true
+  },
+  {
+   "bundle": "e366-independence-2026-11-26",
+   "conditions": [
+    "C2"
+   ],
+   "seal": "OMEGA-000000391",
+   "seal_number": 391,
+   "verdict": "ALLOWED",
+   "merkle_root": "28be4c9cd7aa1ca946b4e2173d17c460fb084ffe34c7a1cabc23fbe5ecd8f4d5",
+   "bundle_merkle": "28be4c9cd7aa1ca946b4e2173d17c460fb084ffe34c7a1cabc23fbe5ecd8f4d5",
+   "merkle_match": true,
+   "exists": true
+  },
+  {
+   "bundle": "e367-fallible-anchor-quorum-2026-11-26",
+   "conditions": [
+    "C2"
+   ],
+   "seal": "OMEGA-000000392",
+   "seal_number": 392,
+   "verdict": "ALLOWED",
+   "merkle_root": "356fdc88dfec3bc6710384fef7519eab9dc4e561b3ea8e7ce7ef649f8bc29dcb",
+   "bundle_merkle": "356fdc88dfec3bc6710384fef7519eab9dc4e561b3ea8e7ce7ef649f8bc29dcb",
+   "merkle_match": true,
+   "exists": true
+  },
+  {
+   "bundle": "e368-correlated-audit-2026-11-26",
+   "conditions": [
+    "C2",
+    "C3"
+   ],
+   "seal": "OMEGA-000000394",
+   "seal_number": 394,
+   "verdict": "ALLOWED",
+   "merkle_root": "1309de78f92492867b4d69b3912c94209e7b41f6e9858889f915d9b829981fda",
+   "bundle_merkle": "1309de78f92492867b4d69b3912c94209e7b41f6e9858889f915d9b829981fda",
+   "merkle_match": true,
+   "exists": true
+  },
+  {
+   "bundle": "e368a-common-mode-limit-2026-11-26",
+   "conditions": [
+    "C2"
+   ],
+   "seal": "OMEGA-000000396",
+   "seal_number": 396,
+   "verdict": "ALLOWED",
+   "merkle_root": "42b038e5e1ce364c444c588b36386d39eb77ca1dd0404a22c6f1cb9fd9580796",
+   "bundle_merkle": "42b038e5e1ce364c444c588b36386d39eb77ca1dd0404a22c6f1cb9fd9580796",
+   "merkle_match": true,
+   "exists": true
+  },
+  {
+   "bundle": "e424m-portfolio-promotion-2026-11-27",
+   "conditions": [
+    "C4"
+   ],
+   "seal": "OMEGA-000000594",
+   "seal_number": 594,
+   "verdict": "ALLOWED",
+   "merkle_root": "941cb8c68ae625f8cc80ae66ae606a4470169c851fbb93cc8e18e402563e9aec",
+   "bundle_merkle": "941cb8c68ae625f8cc80ae66ae606a4470169c851fbb93cc8e18e402563e9aec",
+   "merkle_match": true,
+   "exists": true
+  },
+  {
+   "bundle": "e428m-audit-routing-2026-11-27",
+   "conditions": [
+    "C5"
+   ],
+   "seal": "OMEGA-000000596",
+   "seal_number": 596,
+   "verdict": "ALLOWED",
+   "merkle_root": "00ef46ebe182384c3d888a52e6780c8a5fe671c561eda33dabb0d0ffd0e17488",
+   "bundle_merkle": "00ef46ebe182384c3d888a52e6780c8a5fe671c561eda33dabb0d0ffd0e17488",
+   "merkle_match": true,
+   "exists": true
+  },
+  {
+   "bundle": "e429m-auditor-independence-2026-11-27",
+   "conditions": [
+    "C2",
+    "C3"
+   ],
+   "seal": "OMEGA-000000602",
+   "seal_number": 602,
+   "verdict": "ALLOWED",
+   "merkle_root": "b45e5d53153625da8bd962bd1d267e0f8e3d05980b68d7362477ee8648e8834f",
+   "bundle_merkle": "b45e5d53153625da8bd962bd1d267e0f8e3d05980b68d7362477ee8648e8834f",
+   "merkle_match": true,
+   "exists": true
+  },
+  {
+   "bundle": "e431m-auditor-diversity-2026-11-27",
+   "conditions": [
+    "C2",
+    "C5"
+   ],
+   "seal": "OMEGA-000000605",
+   "seal_number": 605,
+   "verdict": "ALLOWED",
+   "merkle_root": "f59fe29c3b8b656ee624bb7edb5f66c3b0663371e8e4b27fb7157a86fe6d4cb6",
+   "bundle_merkle": "f59fe29c3b8b656ee624bb7edb5f66c3b0663371e8e4b27fb7157a86fe6d4cb6",
+   "merkle_match": true,
+   "exists": true
+  },
+  {
+   "bundle": "e432m-audit-budget-2026-11-27",
+   "conditions": [
+    "C5"
+   ],
+   "seal": "OMEGA-000000608",
+   "seal_number": 608,
+   "verdict": "ALLOWED",
+   "merkle_root": "97d0309afaf312b2e3a9ba552ddd9bf2b62b9c7a6589a19cba8c711ca1fd10b0",
+   "bundle_merkle": "97d0309afaf312b2e3a9ba552ddd9bf2b62b9c7a6589a19cba8c711ca1fd10b0",
+   "merkle_match": true,
+   "exists": true
+  },
+  {
+   "bundle": "e434m-question-selection-2026-11-27",
+   "conditions": [
+    "C6"
+   ],
+   "seal": "OMEGA-000000611",
+   "seal_number": 611,
+   "verdict": "ALLOWED",
+   "merkle_root": "6f64b3ba62b2acfd400f26dedb5b0a51e93e691d2de85d02e24f5dedbdf251f8",
+   "bundle_merkle": "6f64b3ba62b2acfd400f26dedb5b0a51e93e691d2de85d02e24f5dedbdf251f8",
+   "merkle_match": true,
+   "exists": true
+  },
+  {
+   "bundle": "e436m-answer-binding-2026-11-27",
+   "conditions": [
+    "C7"
+   ],
+   "seal": "OMEGA-000000614",
+   "seal_number": 614,
+   "verdict": "ALLOWED",
+   "merkle_root": "15249b3407d741f2c29ff5b99e4e8874d565ad3a3dc4fa417f9e9e5cd3dc632b",
+   "bundle_merkle": "15249b3407d741f2c29ff5b99e4e8874d565ad3a3dc4fa417f9e9e5cd3dc632b",
+   "merkle_match": true,
+   "exists": true
+  },
+  {
+   "bundle": "e437m-signed-binding-2026-11-27",
+   "conditions": [
+    "C7",
+    "C8"
+   ],
+   "seal": "OMEGA-000000618",
+   "seal_number": 618,
+   "verdict": "ALLOWED",
+   "merkle_root": "ee05e922534f061d88886a7d9a77941d3ed6f126d4fe9cfa6b4483453a40b822",
+   "bundle_merkle": "ee05e922534f061d88886a7d9a77941d3ed6f126d4fe9cfa6b4483453a40b822",
+   "merkle_match": true,
+   "exists": true
+  }
+ ],
+ "source_index_sha256": "9d97da3ed88b3ababbbc0be4eca14135cc6a7d3e2c8feebeaefd25c12663fd72",
+ "design": {
+  "bundles": 16,
+  "conditions": 8,
+  "negatives": 4,
+  "model_calls": 0,
+  "api_spend_usd": 0.0
+ },
+ "limits": [
+  "Record-level synthesis; the supporting studies are not re-executed.",
+  "Seals certify re-verification at sealing time, not third-party identity.",
+  "Constructed tasks; deterministic agents; one host; no external reviewer.",
+  "A docket is not a new capability result and not an AGI claim."
+ ]
+}

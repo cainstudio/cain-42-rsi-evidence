@@ -1,0 +1,40 @@
+{
+ "schema": "cain42.e441r.preregistration.v1",
+ "evolution": "E439-R",
+ "title": "The audit is a sample \u2014 semantic verification vs spot checks",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "created_at": "2026-11-27T19:14:26Z",
+ "question": "A late poison is present. Which audit finds it: a hash check, a random spot check, a full re-derivation, or only the decision-critical entries?",
+ "design": {
+  "domain": "unary functions on Z/64; six primitives; table-valued macros",
+  "clean": "G0 36 verified two-op macros; G1 16; G2 12",
+  "late_poison": "one opaque import added after admission, plus four descendants",
+  "generations": "three post-injection generations (g3..g5), 24 affected tasks each",
+  "strategies": [
+   "NONE",
+   "HASH",
+   "SPOT1",
+   "FULL",
+   "DECISION"
+  ],
+  "salts": [
+   "primary",
+   "replication"
+  ]
+ },
+ "hypotheses": {
+  "H1_hash_is_not_semantic": "HASH: never detects a coherent false table; final <= 10%, false usable >= 1",
+  "H2_full_audit_is_exact": "FULL: detects at the injection generation, exposure 0, final 100%",
+  "H3_spot_check_is_a_sample": "SPOT1: at least one salt never detects it, exposure > 0 on both",
+  "H4_decision_audit_is_cheap_and_exact": "DECISION: exposure 0, final 100%, cost < half of FULL",
+  "H5_replication": "replication repeats H1-H4 directions",
+  "H6_external_review": "BLOCKED (NOT OBTAINED)"
+ },
+ "thresholds": {
+  "final_bad": 0.1,
+  "final_good": 0.9,
+  "cost_half": 0.5
+ },
+ "salt_commitment": "2ef80ab9c83f4351fcf5fda211986e1f987928f128bcd21a2e140276bbe199d2",
+ "note": "Salts are sampled before any run and committed by SHA-256; they are revealed in the bundle."
+}

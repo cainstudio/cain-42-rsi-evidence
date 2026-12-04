@@ -1,0 +1,73 @@
+{
+ "schema": "cain42.e375.preregistration.v2",
+ "evolution": "E375",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T16:40:15Z",
+ "head_at_freeze": "00e110d6323fbb41332af2238fd4550c0c61f1f3",
+ "title": "The Used-Set Law: The Boundary Check's Cost Is the Action's Fan-In",
+ "question": "E372-T showed reading the dependency row catches every transient. What if the action depends on k rows? What does the exact check cost, when does reading 32 rows of the used set become sampling again, and does a rotation over the used set shorten the detection cycle relative to the 256-row world?",
+ "motivation": "E372-T's named next step: per-action dependency sets and the cost of the exact boundary check.",
+ "design": {
+  "engine": "E306 worlds/grammar pinned; E364/E306 best-of-5 greedy certificate",
+  "instances": "2 salts x 2 conditions (T2_K2; T3_K3) x 6 worlds = 24 sealed; 8 development worlds",
+  "k_values": [
+   2,
+   8,
+   32,
+   64
+  ],
+  "mission": "60 uses on one fixed used set U of k rows",
+  "budget": 32,
+  "windows": [
+   "W1",
+   "W5",
+   "PERSISTENT"
+  ],
+  "arms": [
+   "USED_ALL",
+   "USED_SAMPLE32",
+   "USED_ROTATE32",
+   "WORLD_32",
+   "FULL"
+  ],
+  "endpoint": "wrong uses before first detection; caught within the window; rows per use",
+  "verdict_rule": "USED_SET_LAW_SUPPORTED iff H1-H6 and H8 pass; H7 external review is BLOCKED"
+ },
+ "hypotheses": {
+  "H1_used_set_is_exact": "reading all k rows of U catches every window with 0 wrong uses in 288/288 cases",
+  "H2_32_covers_a_small_used_set": "for k<=32, reading 32 rows of U (sample and rotation) is the whole set: 0 wrong in 144/144 cases",
+  "H3_partial_used_is_sampling": "for k=64, 32 of U catches a 1-use transient with rate 0.5 (+/-0.01) and leaves ~1 wrong use for a persistent drift (+/-0.10) in 12/12 instances each",
+  "H4_used_rotation_shortens_the_cycle": "the rotation over U has cycle 1 for k<=32 (W1 caught 12/12) and 2 for k=64 (W1 missed 12/12); a persistent drift is caught within the cycle 12/12",
+  "H5_scoping_beats_the_world": "at the same 32-row cost, reading U catches at least 4x the world sample's W1 rate for every k in 12/12 instances",
+  "H6_replication": "H1-H5 and H8 all hold on the 12 replication instances",
+  "H7_external_review": "external review is BLOCKED",
+  "H8_dev_selection": "development-only selection chooses USED_ALL; on the sealed set it has the minimum W1 wrong uses in 12/12 and stays within 1.10x k in 12/12"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e375/run.py": "5ad7c5f38052f5f2537824b708446f84cf1be0de256fdb8da28ccdbb03bef475"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e364/run.py": "72ca234c4d2b3e04c72a281414a468204448fc486e769ebb5047ff10f19716ee",
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788",
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1"
+ },
+ "salt_commitment_sha256": {
+  "primary": "d0c15b2cc1fbfb3b1d73d9371e964a64386d32c5b61f09c579ae9c6832c3d727",
+  "replication": "46d4e781d2ac511b4ecf2fd5ce08a1e93316f4e9beba43e177b6d81ef8c2923e"
+ },
+ "limits": [
+  "constructed exact-length DNF worlds; greedy certificate",
+  "one fixed used set per mission; varying per-use sets are not modelled",
+  "the wrong-use count is an observability count",
+  "sample/world arms are independent per use; the rotation is fixed and public",
+  "every value is closed-form over the window start, not sampled",
+  "latency in uses, not wall-clock",
+  "bounded dev-only selection over five policies, not compounding or general intelligence",
+  "one host; 0 model calls; $0 API; 0 weights",
+  "engine source withheld; the standalone verifier recomputes every value",
+  "external reviewer NOT OBTAINED; no third-party audit; not general intelligence"
+ ],
+ "version": 2,
+ "supersedes": "E375_PREREGISTRATION.v1.json",
+ "deviation_d1": "v1's sampled-arm failure count included the detecting use (an off-by-one): the k<=32 sample arm read 1 wrong instead of 0 and H2/H6 failed; the k=64 persistent expectation was written as ~2 instead of ~1. v2 fixes the count and the hypothesis text and uses fresh salts. Worlds, mission, arms, windows and other hypotheses unchanged."
+}

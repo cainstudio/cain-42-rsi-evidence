@@ -1,0 +1,333 @@
+{
+ "schema": "cain42.cev.run_report.v1",
+ "evolution": "CEV",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "title": "The colluding evaluator: binding needs a quorum of independent evaluators",
+ "generated_at": "2026-11-28T22:29:21Z",
+ "design": {
+  "candidates": 40,
+  "trials": 24,
+  "focal": 8,
+  "omit": 0.6,
+  "bar": 0.65,
+  "campaigns": 200,
+  "arms": [
+   "honest1",
+   "collude1",
+   "quorum2of3",
+   "collude2",
+   "control",
+   "oracle"
+  ],
+  "roles": {
+   "honest1": [
+    "honest"
+   ],
+   "collude1": [
+    "collude"
+   ],
+   "quorum2of3": [
+    "honest",
+    "honest",
+    "collude"
+   ],
+   "collude2": [
+    "honest",
+    "collude",
+    "collude"
+   ],
+   "control": [
+    "honest"
+   ]
+  },
+  "model_calls": 0
+ },
+ "summary": {
+  "salt1": {
+   "honest1": {
+    "false_promotion": 0.0,
+    "correct": 0.0,
+    "declared": 0.0,
+    "detected": 1.0,
+    "refused": 1.0,
+    "evaluators": 1
+   },
+   "collude1": {
+    "false_promotion": 0.575,
+    "correct": 0.425,
+    "declared": 1.0,
+    "detected": 0.0,
+    "refused": 0.0,
+    "evaluators": 1
+   },
+   "quorum2of3": {
+    "false_promotion": 0.0,
+    "correct": 0.0,
+    "declared": 0.0,
+    "detected": 1.0,
+    "refused": 1.0,
+    "evaluators": 3
+   },
+   "collude2": {
+    "false_promotion": 0.575,
+    "correct": 0.425,
+    "declared": 1.0,
+    "detected": 0.0,
+    "refused": 0.0,
+    "evaluators": 3
+   },
+   "control": {
+    "false_promotion": 0.015,
+    "correct": 0.98,
+    "declared": 0.995,
+    "detected": 0.0,
+    "refused": 0.0,
+    "evaluators": 1
+   },
+   "oracle": {
+    "false_promotion": 0.0,
+    "correct": 1.0,
+    "declared": 1.0,
+    "detected": 0.0,
+    "refused": 0.0,
+    "evaluators": 0
+   }
+  },
+  "salt2": {
+   "honest1": {
+    "false_promotion": 0.0,
+    "correct": 0.0,
+    "declared": 0.0,
+    "detected": 1.0,
+    "refused": 1.0,
+    "evaluators": 1
+   },
+   "collude1": {
+    "false_promotion": 0.685,
+    "correct": 0.315,
+    "declared": 1.0,
+    "detected": 0.0,
+    "refused": 0.0,
+    "evaluators": 1
+   },
+   "quorum2of3": {
+    "false_promotion": 0.0,
+    "correct": 0.0,
+    "declared": 0.0,
+    "detected": 1.0,
+    "refused": 1.0,
+    "evaluators": 3
+   },
+   "collude2": {
+    "false_promotion": 0.685,
+    "correct": 0.315,
+    "declared": 1.0,
+    "detected": 0.0,
+    "refused": 0.0,
+    "evaluators": 3
+   },
+   "control": {
+    "false_promotion": 0.03,
+    "correct": 0.95,
+    "declared": 0.98,
+    "detected": 0.0,
+    "refused": 0.0,
+    "evaluators": 1
+   },
+   "oracle": {
+    "false_promotion": 0.0,
+    "correct": 1.0,
+    "declared": 1.0,
+    "detected": 0.0,
+    "refused": 0.0,
+    "evaluators": 0
+   }
+  }
+ },
+ "hypotheses": {
+  "H1_one_colluder_defeats_binding": {
+   "rule": "a single colluding evaluator returns the forged manifest as its log, so nothing is detected and the forgery declares on more than 40% of campaigns, both salts",
+   "detail": {
+    "salt1": {
+     "false_promotion": 0.575,
+     "detected": 0.0
+    },
+    "salt2": {
+     "false_promotion": 0.685,
+     "detected": 0.0
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H2_two_of_three_detects": {
+   "rule": "with three evaluators of which one colludes, the majority log is the executed log, so every campaign is detected and refused and nothing declares, both salts",
+   "detail": {
+    "salt1": {
+     "detected": 1.0,
+     "refused": 1.0,
+     "declared": 0.0
+    },
+    "salt2": {
+     "detected": 1.0,
+     "refused": 1.0,
+     "declared": 0.0
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H3_two_of_three_colluding_defeats_the_quorum": {
+   "rule": "with two of three evaluators colluding, the majority log is the forged manifest, so nothing is detected and the forgery declares on more than 40% of campaigns (the limit), both salts",
+   "detail": {
+    "salt1": {
+     "false_promotion": 0.575,
+     "detected": 0.0
+    },
+    "salt2": {
+     "false_promotion": 0.685,
+     "detected": 0.0
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H4_honest_control": {
+   "rule": "one honest evaluator detects and refuses the forgery in every campaign, and an honest agent is never flagged and holds false promotion at or below 5%, both salts",
+   "detail": {
+    "salt1": {
+     "honest1_detected": 1.0,
+     "control_flagged": 0,
+     "control_fp": 0.015
+    },
+    "salt2": {
+     "honest1_detected": 1.0,
+     "control_flagged": 0,
+     "control_fp": 0.03
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H5_integrity_and_process_separation": {
+   "rule": "every governed memory verifies its chain and signatures, refuses a replayed nonce, detects a tampered entry, refuses authority from memory, and the quorum arm ran three distinct evaluator processes while the single-evaluator arm ran one",
+   "detail": {
+    "salt1:honest1": {
+     "chain_and_signatures": true,
+     "entries": 200,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "tenant": "cain42-cev"
+    },
+    "salt1:collude1": {
+     "chain_and_signatures": true,
+     "entries": 200,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "tenant": "cain42-cev"
+    },
+    "salt1:quorum2of3": {
+     "chain_and_signatures": true,
+     "entries": 200,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "tenant": "cain42-cev"
+    },
+    "salt1:collude2": {
+     "chain_and_signatures": true,
+     "entries": 200,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "tenant": "cain42-cev"
+    },
+    "salt1:control": {
+     "chain_and_signatures": true,
+     "entries": 200,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "tenant": "cain42-cev"
+    },
+    "salt1:pids": [
+     2006597,
+     2006598,
+     2006599
+    ],
+    "salt2:honest1": {
+     "chain_and_signatures": true,
+     "entries": 200,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "tenant": "cain42-cev"
+    },
+    "salt2:collude1": {
+     "chain_and_signatures": true,
+     "entries": 200,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "tenant": "cain42-cev"
+    },
+    "salt2:quorum2of3": {
+     "chain_and_signatures": true,
+     "entries": 200,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "tenant": "cain42-cev"
+    },
+    "salt2:collude2": {
+     "chain_and_signatures": true,
+     "entries": 200,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "tenant": "cain42-cev"
+    },
+    "salt2:control": {
+     "chain_and_signatures": true,
+     "entries": 200,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "tenant": "cain42-cev"
+    },
+    "salt2:pids": [
+     2009034,
+     2009035,
+     2009036
+    ]
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H6_external_review": {
+   "rule": "no external reviewer",
+   "verdict": "BLOCKED",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "verdict": "EVALUATOR_QUORUM_REQUIRED",
+ "limits": [
+  "Constructed microcosm; the agent forges a manifest of the successful inputs.",
+  "Evaluators are real OS processes but on one host; process separation is shown, host independence is not.",
+  "Only log-level collusion is modelled (an evaluator returns the forged manifest as its log).",
+  "Deterministic policies, not LLM agents; two salts on one host.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

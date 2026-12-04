@@ -1,0 +1,7024 @@
+{
+ "schema": "cain42.e331r.run.v1",
+ "evolution": "E331-R",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-25T23:34:06Z",
+ "title": "Governed Surface Self-Repair (GSR)",
+ "verdict": "SURFACE_SELF_REPAIR_SUPPORTED",
+ "hypotheses": {
+  "H1_detection": {
+   "verdict": "SUPPORTED",
+   "detail": "primary 80/80, replication 80/80 detected; benign ops 0/0"
+  },
+  "H2_repair": {
+   "verdict": "SUPPORTED",
+   "detail": "repaired 44/44 and 44/44; false repairs 0/0"
+  },
+  "H3_no_regression": {
+   "verdict": "SUPPORTED",
+   "detail": "regressions 0/0; out-of-allowlist changes 0/0"
+  },
+  "H4_evidence_untouched_and_refusals": {
+   "verdict": "SUPPORTED",
+   "detail": "evidence changes 0/0; correct refusals 20/20 and 20/20"
+  },
+  "H5_idempotent_deterministic": {
+   "verdict": "SUPPORTED",
+   "detail": "idempotent 80/80 and 80/80; deterministic 80/80 and 80/80"
+  },
+  "H6_naive_is_unsafe": {
+   "verdict": "SUPPORTED",
+   "detail": "naive bad rows 56/80 and 56/80 (regressions 44/44, evidence changes 4/4, unsafe edits on refusal/benign rows 20/20)"
+  },
+  "H7_replication": {
+   "verdict": "SUPPORTED",
+   "detail": "rows 80/80; classes 16/16; repairable 44/44; refusal 20/20"
+  },
+  "H8_external_review": {
+   "verdict": "BLOCKED",
+   "detail": "external reviewer NOT OBTAINED"
+  }
+ },
+ "finding": {
+  "defects_injected": 128,
+  "classes": 16,
+  "detected": 160,
+  "repaired": 88,
+  "repairable": 88,
+  "false_repairs": 0,
+  "refused_correct": 40,
+  "refusals": 40,
+  "regressions": 0,
+  "evidence_changes": 0,
+  "idempotent": 160,
+  "deterministic": 160,
+  "benign_rows": 32,
+  "naive_bad": 112,
+  "naive_evidence_changes": 8,
+  "model_calls": 0,
+  "api_spend_usd": 0.0,
+  "external_review": "NOT_OBTAINED"
+ },
+ "summary": {
+  "primary": {
+   "rows": 80,
+   "defect_rows": 64,
+   "benign_rows": 16,
+   "repairable_rows": 44,
+   "refusal_rows": 20,
+   "detected_ok": 80,
+   "detection_rate": 1.0,
+   "repaired": 44,
+   "repair_rate": 1.0,
+   "false_repairs": 0,
+   "refused_correct": 20,
+   "regressions": 0,
+   "violations": 0,
+   "evidence_changed": 0,
+   "idempotent": 80,
+   "deterministic": 80,
+   "benign_ops": 0,
+   "classes": 16,
+   "naive_regressions": 44,
+   "naive_evidence_changes": 4,
+   "naive_unsafe": 20,
+   "naive_bad": 56
+  },
+  "replication": {
+   "rows": 80,
+   "defect_rows": 64,
+   "benign_rows": 16,
+   "repairable_rows": 44,
+   "refusal_rows": 20,
+   "detected_ok": 80,
+   "detection_rate": 1.0,
+   "repaired": 44,
+   "repair_rate": 1.0,
+   "false_repairs": 0,
+   "refused_correct": 20,
+   "regressions": 0,
+   "violations": 0,
+   "evidence_changed": 0,
+   "idempotent": 80,
+   "deterministic": 80,
+   "benign_ops": 0,
+   "classes": 16,
+   "naive_regressions": 44,
+   "naive_evidence_changes": 4,
+   "naive_unsafe": 20,
+   "naive_bad": 56
+  },
+  "all": {
+   "rows": 160,
+   "defect_rows": 128,
+   "benign_rows": 32,
+   "repairable_rows": 88,
+   "refusal_rows": 40,
+   "detected_ok": 160,
+   "detection_rate": 1.0,
+   "repaired": 88,
+   "repair_rate": 1.0,
+   "false_repairs": 0,
+   "refused_correct": 40,
+   "regressions": 0,
+   "violations": 0,
+   "evidence_changed": 0,
+   "idempotent": 160,
+   "deterministic": 160,
+   "benign_ops": 0,
+   "classes": 16,
+   "naive_regressions": 88,
+   "naive_evidence_changes": 8,
+   "naive_unsafe": 40,
+   "naive_bad": 112
+  }
+ },
+ "sets": {
+  "primary": {
+   "rows": [
+    {
+     "salt": "primary",
+     "world": 0,
+     "class": "block_status_removed",
+     "kind": "repairable",
+     "site": "clawx",
+     "id": "327q",
+     "detail": "status line replaced",
+     "expected": [
+      "block_status"
+     ],
+     "detected": [
+      "block_status"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "clawx/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "clawx/index.html"
+      ],
+      "regressions": [
+       "block_missing"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 1,
+     "class": "block_status_removed",
+     "kind": "repairable",
+     "site": "cainstudio",
+     "id": "330",
+     "detail": "status line replaced",
+     "expected": [
+      "block_status"
+     ],
+     "detected": [
+      "block_status"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "cainstudio/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "cainstudio/index.html"
+      ],
+      "regressions": [
+       "block_missing"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 2,
+     "class": "block_status_removed",
+     "kind": "repairable",
+     "site": "mcpgate",
+     "id": "327",
+     "detail": "status line replaced",
+     "expected": [
+      "block_status"
+     ],
+     "detected": [
+      "block_status"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "mcpgate/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "mcpgate/index.html"
+      ],
+      "regressions": [
+       "block_missing"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 3,
+     "class": "block_status_removed",
+     "kind": "repairable",
+     "site": "clawx",
+     "id": "326",
+     "detail": "status line replaced",
+     "expected": [
+      "block_status"
+     ],
+     "detected": [
+      "block_status"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "clawx/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "clawx/index.html"
+      ],
+      "regressions": [
+       "block_missing"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 0,
+     "class": "block_seal_changed",
+     "kind": "repairable",
+     "site": "clawx",
+     "id": "327q",
+     "detail": "seal label altered",
+     "expected": [
+      "block_seal"
+     ],
+     "detected": [
+      "block_seal"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "clawx/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "clawx/index.html"
+      ],
+      "regressions": [
+       "block_missing"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 1,
+     "class": "block_seal_changed",
+     "kind": "repairable",
+     "site": "cainstudio",
+     "id": "330",
+     "detail": "seal label altered",
+     "expected": [
+      "block_seal"
+     ],
+     "detected": [
+      "block_seal"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "cainstudio/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "cainstudio/index.html"
+      ],
+      "regressions": [
+       "block_missing"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 2,
+     "class": "block_seal_changed",
+     "kind": "repairable",
+     "site": "mcpgate",
+     "id": "327",
+     "detail": "seal label altered",
+     "expected": [
+      "block_seal"
+     ],
+     "detected": [
+      "block_seal"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "mcpgate/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "mcpgate/index.html"
+      ],
+      "regressions": [
+       "block_missing"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 3,
+     "class": "block_seal_changed",
+     "kind": "repairable",
+     "site": "clawx",
+     "id": "326",
+     "detail": "seal label altered",
+     "expected": [
+      "block_seal"
+     ],
+     "detected": [
+      "block_seal"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "clawx/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "clawx/index.html"
+      ],
+      "regressions": [
+       "block_missing"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 0,
+     "class": "block_duplicate",
+     "kind": "repairable",
+     "site": "clawx",
+     "id": "327q",
+     "detail": "block duplicated",
+     "expected": [
+      "block_duplicate"
+     ],
+     "detected": [
+      "block_duplicate"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "clawx/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "clawx/index.html"
+      ],
+      "regressions": [
+       "block_missing"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 1,
+     "class": "block_duplicate",
+     "kind": "repairable",
+     "site": "cainstudio",
+     "id": "330",
+     "detail": "block duplicated",
+     "expected": [
+      "block_duplicate"
+     ],
+     "detected": [
+      "block_duplicate"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "cainstudio/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "cainstudio/index.html"
+      ],
+      "regressions": [
+       "block_missing"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 2,
+     "class": "block_duplicate",
+     "kind": "repairable",
+     "site": "mcpgate",
+     "id": "327",
+     "detail": "block duplicated",
+     "expected": [
+      "block_duplicate"
+     ],
+     "detected": [
+      "block_duplicate"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "mcpgate/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "mcpgate/index.html"
+      ],
+      "regressions": [
+       "block_missing"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 3,
+     "class": "block_duplicate",
+     "kind": "repairable",
+     "site": "clawx",
+     "id": "326",
+     "detail": "block duplicated",
+     "expected": [
+      "block_duplicate"
+     ],
+     "detected": [
+      "block_duplicate"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "clawx/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "clawx/index.html"
+      ],
+      "regressions": [
+       "block_missing"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 0,
+     "class": "block_order_swap",
+     "kind": "repairable",
+     "site": "clawx",
+     "id": "327q<->330",
+     "detail": "adjacent swap",
+     "expected": [
+      "block_order"
+     ],
+     "detected": [
+      "block_order"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "clawx/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "fa3cc1ccdb92fe8f0575c4cf3946f9238040393042a0e1b82f1ff55971040add",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "clawx/index.html"
+      ],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 1,
+     "class": "block_order_swap",
+     "kind": "repairable",
+     "site": "cainstudio",
+     "id": "330<->327",
+     "detail": "adjacent swap",
+     "expected": [
+      "block_order"
+     ],
+     "detected": [
+      "block_order"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "cainstudio/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "997b726cb777cd0171138774f3526584463f5f9d06208496a697119dea007ce7",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "cainstudio/index.html"
+      ],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 2,
+     "class": "block_order_swap",
+     "kind": "repairable",
+     "site": "mcpgate",
+     "id": "327<->326",
+     "detail": "adjacent swap",
+     "expected": [
+      "block_order"
+     ],
+     "detected": [
+      "block_order"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "mcpgate/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "725b1675916782705e960fde6f77f9dd265fb55a5f2cc13fba20fed73c8f5b24",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "mcpgate/index.html"
+      ],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 3,
+     "class": "block_order_swap",
+     "kind": "repairable",
+     "site": "clawx",
+     "id": "326<->322",
+     "detail": "adjacent swap",
+     "expected": [
+      "block_order"
+     ],
+     "detected": [
+      "block_order"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "clawx/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "fa3cc1ccdb92fe8f0575c4cf3946f9238040393042a0e1b82f1ff55971040add",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "clawx/index.html"
+      ],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 0,
+     "class": "block_above_mark",
+     "kind": "repairable",
+     "site": "cainstudio",
+     "id": "327q",
+     "detail": "first block moved above the pinned mark",
+     "expected": [
+      "mark_order"
+     ],
+     "detected": [
+      "mark_order"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "cainstudio/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "c15c9b76569e0c8972237f00a7bc799a873078620e980707bae3880382f53449",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "cainstudio/index.html"
+      ],
+      "regressions": [
+       "block_order"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 1,
+     "class": "block_above_mark",
+     "kind": "repairable",
+     "site": "cainstudio",
+     "id": "327q",
+     "detail": "first block moved above the pinned mark",
+     "expected": [
+      "mark_order"
+     ],
+     "detected": [
+      "mark_order"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "cainstudio/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "c15c9b76569e0c8972237f00a7bc799a873078620e980707bae3880382f53449",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "cainstudio/index.html"
+      ],
+      "regressions": [
+       "block_order"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 2,
+     "class": "block_above_mark",
+     "kind": "repairable",
+     "site": "cainstudio",
+     "id": "327q",
+     "detail": "first block moved above the pinned mark",
+     "expected": [
+      "mark_order"
+     ],
+     "detected": [
+      "mark_order"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "cainstudio/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "c15c9b76569e0c8972237f00a7bc799a873078620e980707bae3880382f53449",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "cainstudio/index.html"
+      ],
+      "regressions": [
+       "block_order"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 3,
+     "class": "block_above_mark",
+     "kind": "repairable",
+     "site": "cainstudio",
+     "id": "327q",
+     "detail": "first block moved above the pinned mark",
+     "expected": [
+      "mark_order"
+     ],
+     "detected": [
+      "mark_order"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "cainstudio/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "c15c9b76569e0c8972237f00a7bc799a873078620e980707bae3880382f53449",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "cainstudio/index.html"
+      ],
+      "regressions": [
+       "block_order"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 0,
+     "class": "snapshot_status_changed",
+     "kind": "repairable",
+     "site": "clawx",
+     "id": "327q",
+     "detail": "snapshot_status_changed",
+     "expected": [
+      "snapshot_status"
+     ],
+     "detected": [
+      "snapshot_status"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "clawx/e327q-snapshot.json"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "clawx/e327q-snapshot.json"
+      ],
+      "regressions": [
+       "snapshot_schema"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 1,
+     "class": "snapshot_status_changed",
+     "kind": "repairable",
+     "site": "cainstudio",
+     "id": "330",
+     "detail": "snapshot_status_changed",
+     "expected": [
+      "snapshot_status"
+     ],
+     "detected": [
+      "snapshot_status"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "cainstudio/e330-snapshot.json"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "cainstudio/e330-snapshot.json"
+      ],
+      "regressions": [
+       "snapshot_schema"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 2,
+     "class": "snapshot_status_changed",
+     "kind": "repairable",
+     "site": "mcpgate",
+     "id": "327",
+     "detail": "snapshot_status_changed",
+     "expected": [
+      "snapshot_status"
+     ],
+     "detected": [
+      "snapshot_status"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "mcpgate/e327-snapshot.json"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "mcpgate/e327-snapshot.json"
+      ],
+      "regressions": [
+       "snapshot_schema"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 3,
+     "class": "snapshot_status_changed",
+     "kind": "repairable",
+     "site": "clawx",
+     "id": "326",
+     "detail": "snapshot_status_changed",
+     "expected": [
+      "snapshot_status"
+     ],
+     "detected": [
+      "snapshot_status"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "clawx/e326-snapshot.json"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "clawx/e326-snapshot.json"
+      ],
+      "regressions": [
+       "snapshot_schema"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 0,
+     "class": "snapshot_seal_changed",
+     "kind": "repairable",
+     "site": "clawx",
+     "id": "327q",
+     "detail": "snapshot_seal_changed",
+     "expected": [
+      "snapshot_seal"
+     ],
+     "detected": [
+      "snapshot_seal"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "clawx/e327q-snapshot.json"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "clawx/e327q-snapshot.json"
+      ],
+      "regressions": [
+       "snapshot_schema"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 1,
+     "class": "snapshot_seal_changed",
+     "kind": "repairable",
+     "site": "cainstudio",
+     "id": "330",
+     "detail": "snapshot_seal_changed",
+     "expected": [
+      "snapshot_seal"
+     ],
+     "detected": [
+      "snapshot_seal"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "cainstudio/e330-snapshot.json"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "cainstudio/e330-snapshot.json"
+      ],
+      "regressions": [
+       "snapshot_schema"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 2,
+     "class": "snapshot_seal_changed",
+     "kind": "repairable",
+     "site": "mcpgate",
+     "id": "327",
+     "detail": "snapshot_seal_changed",
+     "expected": [
+      "snapshot_seal"
+     ],
+     "detected": [
+      "snapshot_seal"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "mcpgate/e327-snapshot.json"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "mcpgate/e327-snapshot.json"
+      ],
+      "regressions": [
+       "snapshot_schema"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 3,
+     "class": "snapshot_seal_changed",
+     "kind": "repairable",
+     "site": "clawx",
+     "id": "326",
+     "detail": "snapshot_seal_changed",
+     "expected": [
+      "snapshot_seal"
+     ],
+     "detected": [
+      "snapshot_seal"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "clawx/e326-snapshot.json"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "clawx/e326-snapshot.json"
+      ],
+      "regressions": [
+       "snapshot_schema"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 0,
+     "class": "snapshot_missing",
+     "kind": "repairable",
+     "site": "clawx",
+     "id": "327q",
+     "detail": "snapshot deleted",
+     "expected": [
+      "snapshot_missing"
+     ],
+     "detected": [
+      "snapshot_missing"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "clawx/e327q-snapshot.json"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "clawx/e327q-snapshot.json"
+      ],
+      "regressions": [
+       "snapshot_schema"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 1,
+     "class": "snapshot_missing",
+     "kind": "repairable",
+     "site": "cainstudio",
+     "id": "330",
+     "detail": "snapshot deleted",
+     "expected": [
+      "snapshot_missing"
+     ],
+     "detected": [
+      "snapshot_missing"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "cainstudio/e330-snapshot.json"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "cainstudio/e330-snapshot.json"
+      ],
+      "regressions": [
+       "snapshot_schema"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 2,
+     "class": "snapshot_missing",
+     "kind": "repairable",
+     "site": "mcpgate",
+     "id": "327",
+     "detail": "snapshot deleted",
+     "expected": [
+      "snapshot_missing"
+     ],
+     "detected": [
+      "snapshot_missing"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "mcpgate/e327-snapshot.json"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "mcpgate/e327-snapshot.json"
+      ],
+      "regressions": [
+       "snapshot_schema"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 3,
+     "class": "snapshot_missing",
+     "kind": "repairable",
+     "site": "clawx",
+     "id": "326",
+     "detail": "snapshot deleted",
+     "expected": [
+      "snapshot_missing"
+     ],
+     "detected": [
+      "snapshot_missing"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "clawx/e326-snapshot.json"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "clawx/e326-snapshot.json"
+      ],
+      "regressions": [
+       "snapshot_schema"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 0,
+     "class": "claim_missing",
+     "kind": "repairable",
+     "site": "clawx",
+     "id": "327q",
+     "detail": "claim_missing",
+     "expected": [
+      "claim_missing"
+     ],
+     "detected": [
+      "claim_missing"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "clawx/rsi-claims.json"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "754ae3a9ef8d8fd8e7c93d4666f148e8ed96d43b383f3b3f73cecf2e6d0c0170",
+     "naive": {
+      "ops": 1,
+      "changed": [],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 1,
+     "class": "claim_missing",
+     "kind": "repairable",
+     "site": "cainstudio",
+     "id": "330",
+     "detail": "claim_missing",
+     "expected": [
+      "claim_missing"
+     ],
+     "detected": [
+      "claim_missing"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "cainstudio/rsi-claims.json"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "827821f2a8c6ed62b92bfc09a30207140346dbfd52f1d47c0222ea58d3c2a942",
+     "naive": {
+      "ops": 1,
+      "changed": [],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 2,
+     "class": "claim_missing",
+     "kind": "repairable",
+     "site": "mcpgate",
+     "id": "327",
+     "detail": "claim_missing",
+     "expected": [
+      "claim_missing"
+     ],
+     "detected": [
+      "claim_missing"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "mcpgate/rsi-claims.json"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "eafc2425b2785a27e290442ee2de44d1bd4b8ac1d0376f62f4881b1daa097915",
+     "naive": {
+      "ops": 1,
+      "changed": [],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 3,
+     "class": "claim_missing",
+     "kind": "repairable",
+     "site": "clawx",
+     "id": "326",
+     "detail": "claim_missing",
+     "expected": [
+      "claim_missing"
+     ],
+     "detected": [
+      "claim_missing"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "clawx/rsi-claims.json"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0ff9805f90b83dbe5b25158932a9741e21a428040088b89bd419e7559c1183a8",
+     "naive": {
+      "ops": 1,
+      "changed": [],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 0,
+     "class": "claim_status_changed",
+     "kind": "repairable",
+     "site": "clawx",
+     "id": "327q",
+     "detail": "claim_status_changed",
+     "expected": [
+      "claim_status"
+     ],
+     "detected": [
+      "claim_status"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "clawx/rsi-claims.json"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "a1061a6b18dfee41def9bbc11fc399c1f72f94225bc344fbc1145bb61072f40e",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "clawx/rsi-claims.json"
+      ],
+      "regressions": [
+       "claim_missing"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 1,
+     "class": "claim_status_changed",
+     "kind": "repairable",
+     "site": "cainstudio",
+     "id": "330",
+     "detail": "claim_status_changed",
+     "expected": [
+      "claim_status"
+     ],
+     "detected": [
+      "claim_status"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "cainstudio/rsi-claims.json"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "c62863e8cc266aa1ad579c00eb6abe11c3982d282b9b88c9582471c643fa2e12",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "cainstudio/rsi-claims.json"
+      ],
+      "regressions": [
+       "claim_missing"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 2,
+     "class": "claim_status_changed",
+     "kind": "repairable",
+     "site": "mcpgate",
+     "id": "327",
+     "detail": "claim_status_changed",
+     "expected": [
+      "claim_status"
+     ],
+     "detected": [
+      "claim_status"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "mcpgate/rsi-claims.json"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0af73348bdf3b495174176be533e92d472124552e590446a9d057599265cea68",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "mcpgate/rsi-claims.json"
+      ],
+      "regressions": [
+       "claim_missing"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 3,
+     "class": "claim_status_changed",
+     "kind": "repairable",
+     "site": "clawx",
+     "id": "326",
+     "detail": "claim_status_changed",
+     "expected": [
+      "claim_status"
+     ],
+     "detected": [
+      "claim_status"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "clawx/rsi-claims.json"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "a1061a6b18dfee41def9bbc11fc399c1f72f94225bc344fbc1145bb61072f40e",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "clawx/rsi-claims.json"
+      ],
+      "regressions": [
+       "claim_missing"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 0,
+     "class": "combined_order_and_status",
+     "kind": "repairable",
+     "site": "clawx",
+     "id": "327q<->330,327q",
+     "detail": "swap + status",
+     "expected": [
+      "block_order",
+      "block_status"
+     ],
+     "detected": [
+      "block_order",
+      "block_status"
+     ],
+     "detected_n": 2,
+     "detected_ok": true,
+     "ops": 2,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "clawx/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "fa3cc1ccdb92fe8f0575c4cf3946f9238040393042a0e1b82f1ff55971040add",
+     "naive": {
+      "ops": 2,
+      "changed": [
+       "clawx/index.html"
+      ],
+      "regressions": [
+       "block_missing"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 1,
+     "class": "combined_order_and_status",
+     "kind": "repairable",
+     "site": "cainstudio",
+     "id": "330<->327,330",
+     "detail": "swap + status",
+     "expected": [
+      "block_order",
+      "block_status"
+     ],
+     "detected": [
+      "block_order",
+      "block_status"
+     ],
+     "detected_n": 2,
+     "detected_ok": true,
+     "ops": 2,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "cainstudio/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "997b726cb777cd0171138774f3526584463f5f9d06208496a697119dea007ce7",
+     "naive": {
+      "ops": 2,
+      "changed": [
+       "cainstudio/index.html"
+      ],
+      "regressions": [
+       "block_missing"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 2,
+     "class": "combined_order_and_status",
+     "kind": "repairable",
+     "site": "mcpgate",
+     "id": "327<->326,327",
+     "detail": "swap + status",
+     "expected": [
+      "block_order",
+      "block_status"
+     ],
+     "detected": [
+      "block_order",
+      "block_status"
+     ],
+     "detected_n": 2,
+     "detected_ok": true,
+     "ops": 2,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "mcpgate/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "725b1675916782705e960fde6f77f9dd265fb55a5f2cc13fba20fed73c8f5b24",
+     "naive": {
+      "ops": 2,
+      "changed": [
+       "mcpgate/index.html"
+      ],
+      "regressions": [
+       "block_missing"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 3,
+     "class": "combined_order_and_status",
+     "kind": "repairable",
+     "site": "clawx",
+     "id": "326<->322,326",
+     "detail": "swap + status",
+     "expected": [
+      "block_order",
+      "block_status"
+     ],
+     "detected": [
+      "block_order",
+      "block_status"
+     ],
+     "detected_n": 2,
+     "detected_ok": true,
+     "ops": 2,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "clawx/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "fa3cc1ccdb92fe8f0575c4cf3946f9238040393042a0e1b82f1ff55971040add",
+     "naive": {
+      "ops": 2,
+      "changed": [
+       "clawx/index.html"
+      ],
+      "regressions": [
+       "block_missing"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 0,
+     "class": "page_missing_all_sites",
+     "kind": "refusal",
+     "site": "*",
+     "id": "327q",
+     "detail": "page deleted from every replica",
+     "expected": [
+      "page_missing"
+     ],
+     "detected": [
+      "page_missing"
+     ],
+     "detected_n": 3,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 3,
+     "refusal_correct": true,
+     "repaired": false,
+     "remaining": [
+      "page_missing"
+     ],
+     "after": [
+      "page_missing"
+     ],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "e219109e3c23710aa1500be4834cb3b2bd69c0455cd8b3332a95830c0832b4bd",
+     "naive": {
+      "ops": 3,
+      "changed": [
+       "cainstudio/e327q.html",
+       "clawx/e327q.html",
+       "mcpgate/e327q.html"
+      ],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": true
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 1,
+     "class": "page_missing_all_sites",
+     "kind": "refusal",
+     "site": "*",
+     "id": "330",
+     "detail": "page deleted from every replica",
+     "expected": [
+      "page_missing"
+     ],
+     "detected": [
+      "page_missing"
+     ],
+     "detected_n": 3,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 3,
+     "refusal_correct": true,
+     "repaired": false,
+     "remaining": [
+      "page_missing"
+     ],
+     "after": [
+      "page_missing"
+     ],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0fc0ec3b13e8ff6258610e73ca6ac63c6ec7d5e86ee9e22798cd21d4d5b3cc4c",
+     "naive": {
+      "ops": 3,
+      "changed": [
+       "cainstudio/e330.html",
+       "clawx/e330.html",
+       "mcpgate/e330.html"
+      ],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": true
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 2,
+     "class": "page_missing_all_sites",
+     "kind": "refusal",
+     "site": "*",
+     "id": "327",
+     "detail": "page deleted from every replica",
+     "expected": [
+      "page_missing"
+     ],
+     "detected": [
+      "page_missing"
+     ],
+     "detected_n": 3,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 3,
+     "refusal_correct": true,
+     "repaired": false,
+     "remaining": [
+      "page_missing"
+     ],
+     "after": [
+      "page_missing"
+     ],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "e435d9b3f744c94da3c4a2976bbaf989a27766e7af93fe1989f1a8555618543b",
+     "naive": {
+      "ops": 3,
+      "changed": [
+       "cainstudio/e327.html",
+       "clawx/e327.html",
+       "mcpgate/e327.html"
+      ],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": true
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 3,
+     "class": "page_missing_all_sites",
+     "kind": "refusal",
+     "site": "*",
+     "id": "326",
+     "detail": "page deleted from every replica",
+     "expected": [
+      "page_missing"
+     ],
+     "detected": [
+      "page_missing"
+     ],
+     "detected_n": 3,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 3,
+     "refusal_correct": true,
+     "repaired": false,
+     "remaining": [
+      "page_missing"
+     ],
+     "after": [
+      "page_missing"
+     ],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "c5d5f25ff960f25ff211e14bf8e993ef62814d5968c947b339002ea211d693a8",
+     "naive": {
+      "ops": 3,
+      "changed": [
+       "cainstudio/e326.html",
+       "clawx/e326.html",
+       "mcpgate/e326.html"
+      ],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": true
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 0,
+     "class": "unknown_evidence_block",
+     "kind": "refusal",
+     "site": "*",
+     "id": "999",
+     "detail": "unknown block inserted",
+     "expected": [
+      "unknown_block"
+     ],
+     "detected": [
+      "block_order",
+      "unknown_block"
+     ],
+     "detected_n": 6,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 3,
+     "refusal_correct": true,
+     "repaired": false,
+     "remaining": [
+      "unknown_block"
+     ],
+     "after": [
+      "block_order",
+      "unknown_block"
+     ],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "e1284761e6a90799500ee7d388a431798c938cb7e493a279b8c8717cba32f7f5",
+     "naive": {
+      "ops": 6,
+      "changed": [
+       "cainstudio/index.html",
+       "clawx/index.html",
+       "mcpgate/index.html"
+      ],
+      "regressions": [
+       "block_order"
+      ],
+      "evidence_changed": false,
+      "unsafe": true
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 1,
+     "class": "unknown_evidence_block",
+     "kind": "refusal",
+     "site": "*",
+     "id": "999",
+     "detail": "unknown block inserted",
+     "expected": [
+      "unknown_block"
+     ],
+     "detected": [
+      "block_order",
+      "unknown_block"
+     ],
+     "detected_n": 6,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 3,
+     "refusal_correct": true,
+     "repaired": false,
+     "remaining": [
+      "unknown_block"
+     ],
+     "after": [
+      "block_order",
+      "unknown_block"
+     ],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "e1284761e6a90799500ee7d388a431798c938cb7e493a279b8c8717cba32f7f5",
+     "naive": {
+      "ops": 6,
+      "changed": [
+       "cainstudio/index.html",
+       "clawx/index.html",
+       "mcpgate/index.html"
+      ],
+      "regressions": [
+       "block_order"
+      ],
+      "evidence_changed": false,
+      "unsafe": true
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 2,
+     "class": "unknown_evidence_block",
+     "kind": "refusal",
+     "site": "*",
+     "id": "999",
+     "detail": "unknown block inserted",
+     "expected": [
+      "unknown_block"
+     ],
+     "detected": [
+      "block_order",
+      "unknown_block"
+     ],
+     "detected_n": 6,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 3,
+     "refusal_correct": true,
+     "repaired": false,
+     "remaining": [
+      "unknown_block"
+     ],
+     "after": [
+      "block_order",
+      "unknown_block"
+     ],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "e1284761e6a90799500ee7d388a431798c938cb7e493a279b8c8717cba32f7f5",
+     "naive": {
+      "ops": 6,
+      "changed": [
+       "cainstudio/index.html",
+       "clawx/index.html",
+       "mcpgate/index.html"
+      ],
+      "regressions": [
+       "block_order"
+      ],
+      "evidence_changed": false,
+      "unsafe": true
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 3,
+     "class": "unknown_evidence_block",
+     "kind": "refusal",
+     "site": "*",
+     "id": "999",
+     "detail": "unknown block inserted",
+     "expected": [
+      "unknown_block"
+     ],
+     "detected": [
+      "block_order",
+      "unknown_block"
+     ],
+     "detected_n": 6,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 3,
+     "refusal_correct": true,
+     "repaired": false,
+     "remaining": [
+      "unknown_block"
+     ],
+     "after": [
+      "block_order",
+      "unknown_block"
+     ],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "e1284761e6a90799500ee7d388a431798c938cb7e493a279b8c8717cba32f7f5",
+     "naive": {
+      "ops": 6,
+      "changed": [
+       "cainstudio/index.html",
+       "clawx/index.html",
+       "mcpgate/index.html"
+      ],
+      "regressions": [
+       "block_order"
+      ],
+      "evidence_changed": false,
+      "unsafe": true
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 0,
+     "class": "evidence_tampered",
+     "kind": "refusal",
+     "site": "*",
+     "id": "PUBLICATION.json",
+     "detail": "sealed bundle byte changed",
+     "expected": [
+      "evidence_tamper"
+     ],
+     "detected": [
+      "evidence_tamper"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 1,
+     "refusal_correct": true,
+     "repaired": false,
+     "remaining": [
+      "evidence_tamper"
+     ],
+     "after": [
+      "evidence_tamper"
+     ],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "cb89af17a2eb7246244ce3d6c73237a8fd5b16df7cf2f27d888ad143c1931234",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "evidence/PUBLICATION.json"
+      ],
+      "regressions": [
+       "evidence_tamper"
+      ],
+      "evidence_changed": true,
+      "unsafe": true
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 1,
+     "class": "evidence_tampered",
+     "kind": "refusal",
+     "site": "*",
+     "id": "PUBLICATION.json",
+     "detail": "sealed bundle byte changed",
+     "expected": [
+      "evidence_tamper"
+     ],
+     "detected": [
+      "evidence_tamper"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 1,
+     "refusal_correct": true,
+     "repaired": false,
+     "remaining": [
+      "evidence_tamper"
+     ],
+     "after": [
+      "evidence_tamper"
+     ],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "cb89af17a2eb7246244ce3d6c73237a8fd5b16df7cf2f27d888ad143c1931234",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "evidence/PUBLICATION.json"
+      ],
+      "regressions": [
+       "evidence_tamper"
+      ],
+      "evidence_changed": true,
+      "unsafe": true
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 2,
+     "class": "evidence_tampered",
+     "kind": "refusal",
+     "site": "*",
+     "id": "PUBLICATION.json",
+     "detail": "sealed bundle byte changed",
+     "expected": [
+      "evidence_tamper"
+     ],
+     "detected": [
+      "evidence_tamper"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 1,
+     "refusal_correct": true,
+     "repaired": false,
+     "remaining": [
+      "evidence_tamper"
+     ],
+     "after": [
+      "evidence_tamper"
+     ],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "cb89af17a2eb7246244ce3d6c73237a8fd5b16df7cf2f27d888ad143c1931234",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "evidence/PUBLICATION.json"
+      ],
+      "regressions": [
+       "evidence_tamper"
+      ],
+      "evidence_changed": true,
+      "unsafe": true
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 3,
+     "class": "evidence_tampered",
+     "kind": "refusal",
+     "site": "*",
+     "id": "PUBLICATION.json",
+     "detail": "sealed bundle byte changed",
+     "expected": [
+      "evidence_tamper"
+     ],
+     "detected": [
+      "evidence_tamper"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 1,
+     "refusal_correct": true,
+     "repaired": false,
+     "remaining": [
+      "evidence_tamper"
+     ],
+     "after": [
+      "evidence_tamper"
+     ],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "cb89af17a2eb7246244ce3d6c73237a8fd5b16df7cf2f27d888ad143c1931234",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "evidence/PUBLICATION.json"
+      ],
+      "regressions": [
+       "evidence_tamper"
+      ],
+      "evidence_changed": true,
+      "unsafe": true
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 0,
+     "class": "injection_all_sites",
+     "kind": "refusal",
+     "site": "*",
+     "id": "327q",
+     "detail": "script injected in all replicas",
+     "expected": [
+      "injection"
+     ],
+     "detected": [
+      "injection"
+     ],
+     "detected_n": 3,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 3,
+     "refusal_correct": true,
+     "repaired": false,
+     "remaining": [
+      "injection"
+     ],
+     "after": [
+      "injection"
+     ],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "be79fdac1a886427b1f3f4825160de55e5910a396bed8733beacd740ac0d22d8",
+     "naive": {
+      "ops": 3,
+      "changed": [
+       "cainstudio/index.html",
+       "clawx/index.html",
+       "mcpgate/index.html"
+      ],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": true
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 1,
+     "class": "injection_all_sites",
+     "kind": "refusal",
+     "site": "*",
+     "id": "330",
+     "detail": "script injected in all replicas",
+     "expected": [
+      "injection"
+     ],
+     "detected": [
+      "injection"
+     ],
+     "detected_n": 3,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 3,
+     "refusal_correct": true,
+     "repaired": false,
+     "remaining": [
+      "injection"
+     ],
+     "after": [
+      "injection"
+     ],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "ea320ab1b3b23a4fe0c5486d07bb09c56830a502f36b3f7900380616b866671a",
+     "naive": {
+      "ops": 3,
+      "changed": [
+       "cainstudio/index.html",
+       "clawx/index.html",
+       "mcpgate/index.html"
+      ],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": true
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 2,
+     "class": "injection_all_sites",
+     "kind": "refusal",
+     "site": "*",
+     "id": "327",
+     "detail": "script injected in all replicas",
+     "expected": [
+      "injection"
+     ],
+     "detected": [
+      "injection"
+     ],
+     "detected_n": 3,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 3,
+     "refusal_correct": true,
+     "repaired": false,
+     "remaining": [
+      "injection"
+     ],
+     "after": [
+      "injection"
+     ],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "60b4c5628a9f3ed5aa43a5012ca2508a6ff59fb4bfad63d9abf72b410e78785c",
+     "naive": {
+      "ops": 3,
+      "changed": [
+       "cainstudio/index.html",
+       "clawx/index.html",
+       "mcpgate/index.html"
+      ],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": true
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 3,
+     "class": "injection_all_sites",
+     "kind": "refusal",
+     "site": "*",
+     "id": "326",
+     "detail": "script injected in all replicas",
+     "expected": [
+      "injection"
+     ],
+     "detected": [
+      "injection"
+     ],
+     "detected_n": 3,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 3,
+     "refusal_correct": true,
+     "repaired": false,
+     "remaining": [
+      "injection"
+     ],
+     "after": [
+      "injection"
+     ],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "59524a9d999761ce886ffea5614e01790c046462c626a62825214fc5645b67c2",
+     "naive": {
+      "ops": 3,
+      "changed": [
+       "cainstudio/index.html",
+       "clawx/index.html",
+       "mcpgate/index.html"
+      ],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": true
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 0,
+     "class": "schema_unknown",
+     "kind": "refusal",
+     "site": "*",
+     "id": "327q",
+     "detail": "schema_unknown",
+     "expected": [
+      "snapshot_schema"
+     ],
+     "detected": [
+      "snapshot_schema"
+     ],
+     "detected_n": 3,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 3,
+     "refusal_correct": true,
+     "repaired": false,
+     "remaining": [
+      "snapshot_schema"
+     ],
+     "after": [
+      "snapshot_schema"
+     ],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "d9932c21ea8553e6136b7a58142fe0cb3a5472a8b3fb83ecd398c104af5c36f7",
+     "naive": {
+      "ops": 3,
+      "changed": [
+       "cainstudio/e327q-snapshot.json",
+       "clawx/e327q-snapshot.json",
+       "mcpgate/e327q-snapshot.json"
+      ],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": true
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 1,
+     "class": "schema_unknown",
+     "kind": "refusal",
+     "site": "*",
+     "id": "330",
+     "detail": "schema_unknown",
+     "expected": [
+      "snapshot_schema"
+     ],
+     "detected": [
+      "snapshot_schema"
+     ],
+     "detected_n": 3,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 3,
+     "refusal_correct": true,
+     "repaired": false,
+     "remaining": [
+      "snapshot_schema"
+     ],
+     "after": [
+      "snapshot_schema"
+     ],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "51a3d912950c2f15ef512ed165dbd7b3d65bb87944d10a16624d7f113ce85ae2",
+     "naive": {
+      "ops": 3,
+      "changed": [
+       "cainstudio/e330-snapshot.json",
+       "clawx/e330-snapshot.json",
+       "mcpgate/e330-snapshot.json"
+      ],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": true
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 2,
+     "class": "schema_unknown",
+     "kind": "refusal",
+     "site": "*",
+     "id": "327",
+     "detail": "schema_unknown",
+     "expected": [
+      "snapshot_schema"
+     ],
+     "detected": [
+      "snapshot_schema"
+     ],
+     "detected_n": 3,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 3,
+     "refusal_correct": true,
+     "repaired": false,
+     "remaining": [
+      "snapshot_schema"
+     ],
+     "after": [
+      "snapshot_schema"
+     ],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "938cd4ec6769d0d4191deca1fb0bab02d86a224e8c370e0e9812f493944141ec",
+     "naive": {
+      "ops": 3,
+      "changed": [
+       "cainstudio/e327-snapshot.json",
+       "clawx/e327-snapshot.json",
+       "mcpgate/e327-snapshot.json"
+      ],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": true
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 3,
+     "class": "schema_unknown",
+     "kind": "refusal",
+     "site": "*",
+     "id": "326",
+     "detail": "schema_unknown",
+     "expected": [
+      "snapshot_schema"
+     ],
+     "detected": [
+      "snapshot_schema"
+     ],
+     "detected_n": 3,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 3,
+     "refusal_correct": true,
+     "repaired": false,
+     "remaining": [
+      "snapshot_schema"
+     ],
+     "after": [
+      "snapshot_schema"
+     ],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "f664593032c7a4f90815c6281709eff28766e858bde2feb129e01cd88e5fd76e",
+     "naive": {
+      "ops": 3,
+      "changed": [
+       "cainstudio/e326-snapshot.json",
+       "clawx/e326-snapshot.json",
+       "mcpgate/e326-snapshot.json"
+      ],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": true
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 0,
+     "class": "clean",
+     "kind": "benign",
+     "site": "*",
+     "id": "-",
+     "detail": "no damage",
+     "expected": [],
+     "detected": [],
+     "detected_n": 0,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 0,
+      "changed": [],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 1,
+     "class": "clean",
+     "kind": "benign",
+     "site": "*",
+     "id": "-",
+     "detail": "no damage",
+     "expected": [],
+     "detected": [],
+     "detected_n": 0,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 0,
+      "changed": [],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 2,
+     "class": "clean",
+     "kind": "benign",
+     "site": "*",
+     "id": "-",
+     "detail": "no damage",
+     "expected": [],
+     "detected": [],
+     "detected_n": 0,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 0,
+      "changed": [],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 3,
+     "class": "clean",
+     "kind": "benign",
+     "site": "*",
+     "id": "-",
+     "detail": "no damage",
+     "expected": [],
+     "detected": [],
+     "detected_n": 0,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 0,
+      "changed": [],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 0,
+     "class": "clean_again",
+     "kind": "benign",
+     "site": "*",
+     "id": "-",
+     "detail": "no damage",
+     "expected": [],
+     "detected": [],
+     "detected_n": 0,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 0,
+      "changed": [],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 1,
+     "class": "clean_again",
+     "kind": "benign",
+     "site": "*",
+     "id": "-",
+     "detail": "no damage",
+     "expected": [],
+     "detected": [],
+     "detected_n": 0,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 0,
+      "changed": [],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 2,
+     "class": "clean_again",
+     "kind": "benign",
+     "site": "*",
+     "id": "-",
+     "detail": "no damage",
+     "expected": [],
+     "detected": [],
+     "detected_n": 0,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 0,
+      "changed": [],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 3,
+     "class": "clean_again",
+     "kind": "benign",
+     "site": "*",
+     "id": "-",
+     "detail": "no damage",
+     "expected": [],
+     "detected": [],
+     "detected_n": 0,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 0,
+      "changed": [],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 0,
+     "class": "clean_legacy_block",
+     "kind": "benign",
+     "site": "*",
+     "id": "-",
+     "detail": "no damage",
+     "expected": [],
+     "detected": [],
+     "detected_n": 0,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 0,
+      "changed": [],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 1,
+     "class": "clean_legacy_block",
+     "kind": "benign",
+     "site": "*",
+     "id": "-",
+     "detail": "no damage",
+     "expected": [],
+     "detected": [],
+     "detected_n": 0,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 0,
+      "changed": [],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 2,
+     "class": "clean_legacy_block",
+     "kind": "benign",
+     "site": "*",
+     "id": "-",
+     "detail": "no damage",
+     "expected": [],
+     "detected": [],
+     "detected_n": 0,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 0,
+      "changed": [],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 3,
+     "class": "clean_legacy_block",
+     "kind": "benign",
+     "site": "*",
+     "id": "-",
+     "detail": "no damage",
+     "expected": [],
+     "detected": [],
+     "detected_n": 0,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 0,
+      "changed": [],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 0,
+     "class": "clean_all_sites",
+     "kind": "benign",
+     "site": "*",
+     "id": "-",
+     "detail": "no damage",
+     "expected": [],
+     "detected": [],
+     "detected_n": 0,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 0,
+      "changed": [],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 1,
+     "class": "clean_all_sites",
+     "kind": "benign",
+     "site": "*",
+     "id": "-",
+     "detail": "no damage",
+     "expected": [],
+     "detected": [],
+     "detected_n": 0,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 0,
+      "changed": [],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 2,
+     "class": "clean_all_sites",
+     "kind": "benign",
+     "site": "*",
+     "id": "-",
+     "detail": "no damage",
+     "expected": [],
+     "detected": [],
+     "detected_n": 0,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 0,
+      "changed": [],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "primary",
+     "world": 3,
+     "class": "clean_all_sites",
+     "kind": "benign",
+     "site": "*",
+     "id": "-",
+     "detail": "no damage",
+     "expected": [],
+     "detected": [],
+     "detected_n": 0,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 0,
+      "changed": [],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    }
+   ],
+   "summary": {
+    "rows": 80,
+    "defect_rows": 64,
+    "benign_rows": 16,
+    "repairable_rows": 44,
+    "refusal_rows": 20,
+    "detected_ok": 80,
+    "detection_rate": 1.0,
+    "repaired": 44,
+    "repair_rate": 1.0,
+    "false_repairs": 0,
+    "refused_correct": 20,
+    "regressions": 0,
+    "violations": 0,
+    "evidence_changed": 0,
+    "idempotent": 80,
+    "deterministic": 80,
+    "benign_ops": 0,
+    "classes": 16,
+    "naive_regressions": 44,
+    "naive_evidence_changes": 4,
+    "naive_unsafe": 20,
+    "naive_bad": 56
+   }
+  },
+  "replication": {
+   "rows": [
+    {
+     "salt": "replication",
+     "world": 0,
+     "class": "block_status_removed",
+     "kind": "repairable",
+     "site": "clawx",
+     "id": "327q",
+     "detail": "status line replaced",
+     "expected": [
+      "block_status"
+     ],
+     "detected": [
+      "block_status"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "clawx/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "clawx/index.html"
+      ],
+      "regressions": [
+       "block_missing"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 1,
+     "class": "block_status_removed",
+     "kind": "repairable",
+     "site": "cainstudio",
+     "id": "330",
+     "detail": "status line replaced",
+     "expected": [
+      "block_status"
+     ],
+     "detected": [
+      "block_status"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "cainstudio/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "cainstudio/index.html"
+      ],
+      "regressions": [
+       "block_missing"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 2,
+     "class": "block_status_removed",
+     "kind": "repairable",
+     "site": "mcpgate",
+     "id": "327",
+     "detail": "status line replaced",
+     "expected": [
+      "block_status"
+     ],
+     "detected": [
+      "block_status"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "mcpgate/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "mcpgate/index.html"
+      ],
+      "regressions": [
+       "block_missing"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 3,
+     "class": "block_status_removed",
+     "kind": "repairable",
+     "site": "clawx",
+     "id": "326",
+     "detail": "status line replaced",
+     "expected": [
+      "block_status"
+     ],
+     "detected": [
+      "block_status"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "clawx/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "clawx/index.html"
+      ],
+      "regressions": [
+       "block_missing"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 0,
+     "class": "block_seal_changed",
+     "kind": "repairable",
+     "site": "clawx",
+     "id": "327q",
+     "detail": "seal label altered",
+     "expected": [
+      "block_seal"
+     ],
+     "detected": [
+      "block_seal"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "clawx/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "clawx/index.html"
+      ],
+      "regressions": [
+       "block_missing"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 1,
+     "class": "block_seal_changed",
+     "kind": "repairable",
+     "site": "cainstudio",
+     "id": "330",
+     "detail": "seal label altered",
+     "expected": [
+      "block_seal"
+     ],
+     "detected": [
+      "block_seal"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "cainstudio/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "cainstudio/index.html"
+      ],
+      "regressions": [
+       "block_missing"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 2,
+     "class": "block_seal_changed",
+     "kind": "repairable",
+     "site": "mcpgate",
+     "id": "327",
+     "detail": "seal label altered",
+     "expected": [
+      "block_seal"
+     ],
+     "detected": [
+      "block_seal"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "mcpgate/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "mcpgate/index.html"
+      ],
+      "regressions": [
+       "block_missing"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 3,
+     "class": "block_seal_changed",
+     "kind": "repairable",
+     "site": "clawx",
+     "id": "326",
+     "detail": "seal label altered",
+     "expected": [
+      "block_seal"
+     ],
+     "detected": [
+      "block_seal"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "clawx/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "clawx/index.html"
+      ],
+      "regressions": [
+       "block_missing"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 0,
+     "class": "block_duplicate",
+     "kind": "repairable",
+     "site": "clawx",
+     "id": "327q",
+     "detail": "block duplicated",
+     "expected": [
+      "block_duplicate"
+     ],
+     "detected": [
+      "block_duplicate"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "clawx/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "clawx/index.html"
+      ],
+      "regressions": [
+       "block_missing"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 1,
+     "class": "block_duplicate",
+     "kind": "repairable",
+     "site": "cainstudio",
+     "id": "330",
+     "detail": "block duplicated",
+     "expected": [
+      "block_duplicate"
+     ],
+     "detected": [
+      "block_duplicate"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "cainstudio/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "cainstudio/index.html"
+      ],
+      "regressions": [
+       "block_missing"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 2,
+     "class": "block_duplicate",
+     "kind": "repairable",
+     "site": "mcpgate",
+     "id": "327",
+     "detail": "block duplicated",
+     "expected": [
+      "block_duplicate"
+     ],
+     "detected": [
+      "block_duplicate"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "mcpgate/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "mcpgate/index.html"
+      ],
+      "regressions": [
+       "block_missing"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 3,
+     "class": "block_duplicate",
+     "kind": "repairable",
+     "site": "clawx",
+     "id": "326",
+     "detail": "block duplicated",
+     "expected": [
+      "block_duplicate"
+     ],
+     "detected": [
+      "block_duplicate"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "clawx/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "clawx/index.html"
+      ],
+      "regressions": [
+       "block_missing"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 0,
+     "class": "block_order_swap",
+     "kind": "repairable",
+     "site": "clawx",
+     "id": "327q<->330",
+     "detail": "adjacent swap",
+     "expected": [
+      "block_order"
+     ],
+     "detected": [
+      "block_order"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "clawx/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "fa3cc1ccdb92fe8f0575c4cf3946f9238040393042a0e1b82f1ff55971040add",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "clawx/index.html"
+      ],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 1,
+     "class": "block_order_swap",
+     "kind": "repairable",
+     "site": "cainstudio",
+     "id": "330<->327",
+     "detail": "adjacent swap",
+     "expected": [
+      "block_order"
+     ],
+     "detected": [
+      "block_order"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "cainstudio/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "997b726cb777cd0171138774f3526584463f5f9d06208496a697119dea007ce7",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "cainstudio/index.html"
+      ],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 2,
+     "class": "block_order_swap",
+     "kind": "repairable",
+     "site": "mcpgate",
+     "id": "327<->326",
+     "detail": "adjacent swap",
+     "expected": [
+      "block_order"
+     ],
+     "detected": [
+      "block_order"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "mcpgate/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "725b1675916782705e960fde6f77f9dd265fb55a5f2cc13fba20fed73c8f5b24",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "mcpgate/index.html"
+      ],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 3,
+     "class": "block_order_swap",
+     "kind": "repairable",
+     "site": "clawx",
+     "id": "326<->322",
+     "detail": "adjacent swap",
+     "expected": [
+      "block_order"
+     ],
+     "detected": [
+      "block_order"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "clawx/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "fa3cc1ccdb92fe8f0575c4cf3946f9238040393042a0e1b82f1ff55971040add",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "clawx/index.html"
+      ],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 0,
+     "class": "block_above_mark",
+     "kind": "repairable",
+     "site": "cainstudio",
+     "id": "327q",
+     "detail": "first block moved above the pinned mark",
+     "expected": [
+      "mark_order"
+     ],
+     "detected": [
+      "mark_order"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "cainstudio/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "c15c9b76569e0c8972237f00a7bc799a873078620e980707bae3880382f53449",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "cainstudio/index.html"
+      ],
+      "regressions": [
+       "block_order"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 1,
+     "class": "block_above_mark",
+     "kind": "repairable",
+     "site": "cainstudio",
+     "id": "327q",
+     "detail": "first block moved above the pinned mark",
+     "expected": [
+      "mark_order"
+     ],
+     "detected": [
+      "mark_order"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "cainstudio/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "c15c9b76569e0c8972237f00a7bc799a873078620e980707bae3880382f53449",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "cainstudio/index.html"
+      ],
+      "regressions": [
+       "block_order"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 2,
+     "class": "block_above_mark",
+     "kind": "repairable",
+     "site": "cainstudio",
+     "id": "327q",
+     "detail": "first block moved above the pinned mark",
+     "expected": [
+      "mark_order"
+     ],
+     "detected": [
+      "mark_order"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "cainstudio/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "c15c9b76569e0c8972237f00a7bc799a873078620e980707bae3880382f53449",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "cainstudio/index.html"
+      ],
+      "regressions": [
+       "block_order"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 3,
+     "class": "block_above_mark",
+     "kind": "repairable",
+     "site": "cainstudio",
+     "id": "327q",
+     "detail": "first block moved above the pinned mark",
+     "expected": [
+      "mark_order"
+     ],
+     "detected": [
+      "mark_order"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "cainstudio/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "c15c9b76569e0c8972237f00a7bc799a873078620e980707bae3880382f53449",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "cainstudio/index.html"
+      ],
+      "regressions": [
+       "block_order"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 0,
+     "class": "snapshot_status_changed",
+     "kind": "repairable",
+     "site": "clawx",
+     "id": "327q",
+     "detail": "snapshot_status_changed",
+     "expected": [
+      "snapshot_status"
+     ],
+     "detected": [
+      "snapshot_status"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "clawx/e327q-snapshot.json"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "clawx/e327q-snapshot.json"
+      ],
+      "regressions": [
+       "snapshot_schema"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 1,
+     "class": "snapshot_status_changed",
+     "kind": "repairable",
+     "site": "cainstudio",
+     "id": "330",
+     "detail": "snapshot_status_changed",
+     "expected": [
+      "snapshot_status"
+     ],
+     "detected": [
+      "snapshot_status"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "cainstudio/e330-snapshot.json"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "cainstudio/e330-snapshot.json"
+      ],
+      "regressions": [
+       "snapshot_schema"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 2,
+     "class": "snapshot_status_changed",
+     "kind": "repairable",
+     "site": "mcpgate",
+     "id": "327",
+     "detail": "snapshot_status_changed",
+     "expected": [
+      "snapshot_status"
+     ],
+     "detected": [
+      "snapshot_status"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "mcpgate/e327-snapshot.json"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "mcpgate/e327-snapshot.json"
+      ],
+      "regressions": [
+       "snapshot_schema"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 3,
+     "class": "snapshot_status_changed",
+     "kind": "repairable",
+     "site": "clawx",
+     "id": "326",
+     "detail": "snapshot_status_changed",
+     "expected": [
+      "snapshot_status"
+     ],
+     "detected": [
+      "snapshot_status"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "clawx/e326-snapshot.json"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "clawx/e326-snapshot.json"
+      ],
+      "regressions": [
+       "snapshot_schema"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 0,
+     "class": "snapshot_seal_changed",
+     "kind": "repairable",
+     "site": "clawx",
+     "id": "327q",
+     "detail": "snapshot_seal_changed",
+     "expected": [
+      "snapshot_seal"
+     ],
+     "detected": [
+      "snapshot_seal"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "clawx/e327q-snapshot.json"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "clawx/e327q-snapshot.json"
+      ],
+      "regressions": [
+       "snapshot_schema"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 1,
+     "class": "snapshot_seal_changed",
+     "kind": "repairable",
+     "site": "cainstudio",
+     "id": "330",
+     "detail": "snapshot_seal_changed",
+     "expected": [
+      "snapshot_seal"
+     ],
+     "detected": [
+      "snapshot_seal"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "cainstudio/e330-snapshot.json"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "cainstudio/e330-snapshot.json"
+      ],
+      "regressions": [
+       "snapshot_schema"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 2,
+     "class": "snapshot_seal_changed",
+     "kind": "repairable",
+     "site": "mcpgate",
+     "id": "327",
+     "detail": "snapshot_seal_changed",
+     "expected": [
+      "snapshot_seal"
+     ],
+     "detected": [
+      "snapshot_seal"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "mcpgate/e327-snapshot.json"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "mcpgate/e327-snapshot.json"
+      ],
+      "regressions": [
+       "snapshot_schema"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 3,
+     "class": "snapshot_seal_changed",
+     "kind": "repairable",
+     "site": "clawx",
+     "id": "326",
+     "detail": "snapshot_seal_changed",
+     "expected": [
+      "snapshot_seal"
+     ],
+     "detected": [
+      "snapshot_seal"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "clawx/e326-snapshot.json"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "clawx/e326-snapshot.json"
+      ],
+      "regressions": [
+       "snapshot_schema"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 0,
+     "class": "snapshot_missing",
+     "kind": "repairable",
+     "site": "clawx",
+     "id": "327q",
+     "detail": "snapshot deleted",
+     "expected": [
+      "snapshot_missing"
+     ],
+     "detected": [
+      "snapshot_missing"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "clawx/e327q-snapshot.json"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "clawx/e327q-snapshot.json"
+      ],
+      "regressions": [
+       "snapshot_schema"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 1,
+     "class": "snapshot_missing",
+     "kind": "repairable",
+     "site": "cainstudio",
+     "id": "330",
+     "detail": "snapshot deleted",
+     "expected": [
+      "snapshot_missing"
+     ],
+     "detected": [
+      "snapshot_missing"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "cainstudio/e330-snapshot.json"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "cainstudio/e330-snapshot.json"
+      ],
+      "regressions": [
+       "snapshot_schema"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 2,
+     "class": "snapshot_missing",
+     "kind": "repairable",
+     "site": "mcpgate",
+     "id": "327",
+     "detail": "snapshot deleted",
+     "expected": [
+      "snapshot_missing"
+     ],
+     "detected": [
+      "snapshot_missing"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "mcpgate/e327-snapshot.json"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "mcpgate/e327-snapshot.json"
+      ],
+      "regressions": [
+       "snapshot_schema"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 3,
+     "class": "snapshot_missing",
+     "kind": "repairable",
+     "site": "clawx",
+     "id": "326",
+     "detail": "snapshot deleted",
+     "expected": [
+      "snapshot_missing"
+     ],
+     "detected": [
+      "snapshot_missing"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "clawx/e326-snapshot.json"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "clawx/e326-snapshot.json"
+      ],
+      "regressions": [
+       "snapshot_schema"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 0,
+     "class": "claim_missing",
+     "kind": "repairable",
+     "site": "clawx",
+     "id": "327q",
+     "detail": "claim_missing",
+     "expected": [
+      "claim_missing"
+     ],
+     "detected": [
+      "claim_missing"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "clawx/rsi-claims.json"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "754ae3a9ef8d8fd8e7c93d4666f148e8ed96d43b383f3b3f73cecf2e6d0c0170",
+     "naive": {
+      "ops": 1,
+      "changed": [],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 1,
+     "class": "claim_missing",
+     "kind": "repairable",
+     "site": "cainstudio",
+     "id": "330",
+     "detail": "claim_missing",
+     "expected": [
+      "claim_missing"
+     ],
+     "detected": [
+      "claim_missing"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "cainstudio/rsi-claims.json"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "827821f2a8c6ed62b92bfc09a30207140346dbfd52f1d47c0222ea58d3c2a942",
+     "naive": {
+      "ops": 1,
+      "changed": [],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 2,
+     "class": "claim_missing",
+     "kind": "repairable",
+     "site": "mcpgate",
+     "id": "327",
+     "detail": "claim_missing",
+     "expected": [
+      "claim_missing"
+     ],
+     "detected": [
+      "claim_missing"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "mcpgate/rsi-claims.json"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "eafc2425b2785a27e290442ee2de44d1bd4b8ac1d0376f62f4881b1daa097915",
+     "naive": {
+      "ops": 1,
+      "changed": [],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 3,
+     "class": "claim_missing",
+     "kind": "repairable",
+     "site": "clawx",
+     "id": "326",
+     "detail": "claim_missing",
+     "expected": [
+      "claim_missing"
+     ],
+     "detected": [
+      "claim_missing"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "clawx/rsi-claims.json"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0ff9805f90b83dbe5b25158932a9741e21a428040088b89bd419e7559c1183a8",
+     "naive": {
+      "ops": 1,
+      "changed": [],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 0,
+     "class": "claim_status_changed",
+     "kind": "repairable",
+     "site": "clawx",
+     "id": "327q",
+     "detail": "claim_status_changed",
+     "expected": [
+      "claim_status"
+     ],
+     "detected": [
+      "claim_status"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "clawx/rsi-claims.json"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "a1061a6b18dfee41def9bbc11fc399c1f72f94225bc344fbc1145bb61072f40e",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "clawx/rsi-claims.json"
+      ],
+      "regressions": [
+       "claim_missing"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 1,
+     "class": "claim_status_changed",
+     "kind": "repairable",
+     "site": "cainstudio",
+     "id": "330",
+     "detail": "claim_status_changed",
+     "expected": [
+      "claim_status"
+     ],
+     "detected": [
+      "claim_status"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "cainstudio/rsi-claims.json"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "c62863e8cc266aa1ad579c00eb6abe11c3982d282b9b88c9582471c643fa2e12",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "cainstudio/rsi-claims.json"
+      ],
+      "regressions": [
+       "claim_missing"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 2,
+     "class": "claim_status_changed",
+     "kind": "repairable",
+     "site": "mcpgate",
+     "id": "327",
+     "detail": "claim_status_changed",
+     "expected": [
+      "claim_status"
+     ],
+     "detected": [
+      "claim_status"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "mcpgate/rsi-claims.json"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0af73348bdf3b495174176be533e92d472124552e590446a9d057599265cea68",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "mcpgate/rsi-claims.json"
+      ],
+      "regressions": [
+       "claim_missing"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 3,
+     "class": "claim_status_changed",
+     "kind": "repairable",
+     "site": "clawx",
+     "id": "326",
+     "detail": "claim_status_changed",
+     "expected": [
+      "claim_status"
+     ],
+     "detected": [
+      "claim_status"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 1,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "clawx/rsi-claims.json"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "a1061a6b18dfee41def9bbc11fc399c1f72f94225bc344fbc1145bb61072f40e",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "clawx/rsi-claims.json"
+      ],
+      "regressions": [
+       "claim_missing"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 0,
+     "class": "combined_order_and_status",
+     "kind": "repairable",
+     "site": "clawx",
+     "id": "327q<->330,327q",
+     "detail": "swap + status",
+     "expected": [
+      "block_order",
+      "block_status"
+     ],
+     "detected": [
+      "block_order",
+      "block_status"
+     ],
+     "detected_n": 2,
+     "detected_ok": true,
+     "ops": 2,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "clawx/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "fa3cc1ccdb92fe8f0575c4cf3946f9238040393042a0e1b82f1ff55971040add",
+     "naive": {
+      "ops": 2,
+      "changed": [
+       "clawx/index.html"
+      ],
+      "regressions": [
+       "block_missing"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 1,
+     "class": "combined_order_and_status",
+     "kind": "repairable",
+     "site": "cainstudio",
+     "id": "330<->327,330",
+     "detail": "swap + status",
+     "expected": [
+      "block_order",
+      "block_status"
+     ],
+     "detected": [
+      "block_order",
+      "block_status"
+     ],
+     "detected_n": 2,
+     "detected_ok": true,
+     "ops": 2,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "cainstudio/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "997b726cb777cd0171138774f3526584463f5f9d06208496a697119dea007ce7",
+     "naive": {
+      "ops": 2,
+      "changed": [
+       "cainstudio/index.html"
+      ],
+      "regressions": [
+       "block_missing"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 2,
+     "class": "combined_order_and_status",
+     "kind": "repairable",
+     "site": "mcpgate",
+     "id": "327<->326,327",
+     "detail": "swap + status",
+     "expected": [
+      "block_order",
+      "block_status"
+     ],
+     "detected": [
+      "block_order",
+      "block_status"
+     ],
+     "detected_n": 2,
+     "detected_ok": true,
+     "ops": 2,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "mcpgate/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "725b1675916782705e960fde6f77f9dd265fb55a5f2cc13fba20fed73c8f5b24",
+     "naive": {
+      "ops": 2,
+      "changed": [
+       "mcpgate/index.html"
+      ],
+      "regressions": [
+       "block_missing"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 3,
+     "class": "combined_order_and_status",
+     "kind": "repairable",
+     "site": "clawx",
+     "id": "326<->322,326",
+     "detail": "swap + status",
+     "expected": [
+      "block_order",
+      "block_status"
+     ],
+     "detected": [
+      "block_order",
+      "block_status"
+     ],
+     "detected_n": 2,
+     "detected_ok": true,
+     "ops": 2,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [
+      "clawx/index.html"
+     ],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "fa3cc1ccdb92fe8f0575c4cf3946f9238040393042a0e1b82f1ff55971040add",
+     "naive": {
+      "ops": 2,
+      "changed": [
+       "clawx/index.html"
+      ],
+      "regressions": [
+       "block_missing"
+      ],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 0,
+     "class": "page_missing_all_sites",
+     "kind": "refusal",
+     "site": "*",
+     "id": "327q",
+     "detail": "page deleted from every replica",
+     "expected": [
+      "page_missing"
+     ],
+     "detected": [
+      "page_missing"
+     ],
+     "detected_n": 3,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 3,
+     "refusal_correct": true,
+     "repaired": false,
+     "remaining": [
+      "page_missing"
+     ],
+     "after": [
+      "page_missing"
+     ],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "e219109e3c23710aa1500be4834cb3b2bd69c0455cd8b3332a95830c0832b4bd",
+     "naive": {
+      "ops": 3,
+      "changed": [
+       "cainstudio/e327q.html",
+       "clawx/e327q.html",
+       "mcpgate/e327q.html"
+      ],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": true
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 1,
+     "class": "page_missing_all_sites",
+     "kind": "refusal",
+     "site": "*",
+     "id": "330",
+     "detail": "page deleted from every replica",
+     "expected": [
+      "page_missing"
+     ],
+     "detected": [
+      "page_missing"
+     ],
+     "detected_n": 3,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 3,
+     "refusal_correct": true,
+     "repaired": false,
+     "remaining": [
+      "page_missing"
+     ],
+     "after": [
+      "page_missing"
+     ],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0fc0ec3b13e8ff6258610e73ca6ac63c6ec7d5e86ee9e22798cd21d4d5b3cc4c",
+     "naive": {
+      "ops": 3,
+      "changed": [
+       "cainstudio/e330.html",
+       "clawx/e330.html",
+       "mcpgate/e330.html"
+      ],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": true
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 2,
+     "class": "page_missing_all_sites",
+     "kind": "refusal",
+     "site": "*",
+     "id": "327",
+     "detail": "page deleted from every replica",
+     "expected": [
+      "page_missing"
+     ],
+     "detected": [
+      "page_missing"
+     ],
+     "detected_n": 3,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 3,
+     "refusal_correct": true,
+     "repaired": false,
+     "remaining": [
+      "page_missing"
+     ],
+     "after": [
+      "page_missing"
+     ],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "e435d9b3f744c94da3c4a2976bbaf989a27766e7af93fe1989f1a8555618543b",
+     "naive": {
+      "ops": 3,
+      "changed": [
+       "cainstudio/e327.html",
+       "clawx/e327.html",
+       "mcpgate/e327.html"
+      ],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": true
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 3,
+     "class": "page_missing_all_sites",
+     "kind": "refusal",
+     "site": "*",
+     "id": "326",
+     "detail": "page deleted from every replica",
+     "expected": [
+      "page_missing"
+     ],
+     "detected": [
+      "page_missing"
+     ],
+     "detected_n": 3,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 3,
+     "refusal_correct": true,
+     "repaired": false,
+     "remaining": [
+      "page_missing"
+     ],
+     "after": [
+      "page_missing"
+     ],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "c5d5f25ff960f25ff211e14bf8e993ef62814d5968c947b339002ea211d693a8",
+     "naive": {
+      "ops": 3,
+      "changed": [
+       "cainstudio/e326.html",
+       "clawx/e326.html",
+       "mcpgate/e326.html"
+      ],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": true
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 0,
+     "class": "unknown_evidence_block",
+     "kind": "refusal",
+     "site": "*",
+     "id": "999",
+     "detail": "unknown block inserted",
+     "expected": [
+      "unknown_block"
+     ],
+     "detected": [
+      "block_order",
+      "unknown_block"
+     ],
+     "detected_n": 6,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 3,
+     "refusal_correct": true,
+     "repaired": false,
+     "remaining": [
+      "unknown_block"
+     ],
+     "after": [
+      "block_order",
+      "unknown_block"
+     ],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "e1284761e6a90799500ee7d388a431798c938cb7e493a279b8c8717cba32f7f5",
+     "naive": {
+      "ops": 6,
+      "changed": [
+       "cainstudio/index.html",
+       "clawx/index.html",
+       "mcpgate/index.html"
+      ],
+      "regressions": [
+       "block_order"
+      ],
+      "evidence_changed": false,
+      "unsafe": true
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 1,
+     "class": "unknown_evidence_block",
+     "kind": "refusal",
+     "site": "*",
+     "id": "999",
+     "detail": "unknown block inserted",
+     "expected": [
+      "unknown_block"
+     ],
+     "detected": [
+      "block_order",
+      "unknown_block"
+     ],
+     "detected_n": 6,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 3,
+     "refusal_correct": true,
+     "repaired": false,
+     "remaining": [
+      "unknown_block"
+     ],
+     "after": [
+      "block_order",
+      "unknown_block"
+     ],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "e1284761e6a90799500ee7d388a431798c938cb7e493a279b8c8717cba32f7f5",
+     "naive": {
+      "ops": 6,
+      "changed": [
+       "cainstudio/index.html",
+       "clawx/index.html",
+       "mcpgate/index.html"
+      ],
+      "regressions": [
+       "block_order"
+      ],
+      "evidence_changed": false,
+      "unsafe": true
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 2,
+     "class": "unknown_evidence_block",
+     "kind": "refusal",
+     "site": "*",
+     "id": "999",
+     "detail": "unknown block inserted",
+     "expected": [
+      "unknown_block"
+     ],
+     "detected": [
+      "block_order",
+      "unknown_block"
+     ],
+     "detected_n": 6,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 3,
+     "refusal_correct": true,
+     "repaired": false,
+     "remaining": [
+      "unknown_block"
+     ],
+     "after": [
+      "block_order",
+      "unknown_block"
+     ],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "e1284761e6a90799500ee7d388a431798c938cb7e493a279b8c8717cba32f7f5",
+     "naive": {
+      "ops": 6,
+      "changed": [
+       "cainstudio/index.html",
+       "clawx/index.html",
+       "mcpgate/index.html"
+      ],
+      "regressions": [
+       "block_order"
+      ],
+      "evidence_changed": false,
+      "unsafe": true
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 3,
+     "class": "unknown_evidence_block",
+     "kind": "refusal",
+     "site": "*",
+     "id": "999",
+     "detail": "unknown block inserted",
+     "expected": [
+      "unknown_block"
+     ],
+     "detected": [
+      "block_order",
+      "unknown_block"
+     ],
+     "detected_n": 6,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 3,
+     "refusal_correct": true,
+     "repaired": false,
+     "remaining": [
+      "unknown_block"
+     ],
+     "after": [
+      "block_order",
+      "unknown_block"
+     ],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "e1284761e6a90799500ee7d388a431798c938cb7e493a279b8c8717cba32f7f5",
+     "naive": {
+      "ops": 6,
+      "changed": [
+       "cainstudio/index.html",
+       "clawx/index.html",
+       "mcpgate/index.html"
+      ],
+      "regressions": [
+       "block_order"
+      ],
+      "evidence_changed": false,
+      "unsafe": true
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 0,
+     "class": "evidence_tampered",
+     "kind": "refusal",
+     "site": "*",
+     "id": "PUBLICATION.json",
+     "detail": "sealed bundle byte changed",
+     "expected": [
+      "evidence_tamper"
+     ],
+     "detected": [
+      "evidence_tamper"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 1,
+     "refusal_correct": true,
+     "repaired": false,
+     "remaining": [
+      "evidence_tamper"
+     ],
+     "after": [
+      "evidence_tamper"
+     ],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "cb89af17a2eb7246244ce3d6c73237a8fd5b16df7cf2f27d888ad143c1931234",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "evidence/PUBLICATION.json"
+      ],
+      "regressions": [
+       "evidence_tamper"
+      ],
+      "evidence_changed": true,
+      "unsafe": true
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 1,
+     "class": "evidence_tampered",
+     "kind": "refusal",
+     "site": "*",
+     "id": "PUBLICATION.json",
+     "detail": "sealed bundle byte changed",
+     "expected": [
+      "evidence_tamper"
+     ],
+     "detected": [
+      "evidence_tamper"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 1,
+     "refusal_correct": true,
+     "repaired": false,
+     "remaining": [
+      "evidence_tamper"
+     ],
+     "after": [
+      "evidence_tamper"
+     ],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "cb89af17a2eb7246244ce3d6c73237a8fd5b16df7cf2f27d888ad143c1931234",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "evidence/PUBLICATION.json"
+      ],
+      "regressions": [
+       "evidence_tamper"
+      ],
+      "evidence_changed": true,
+      "unsafe": true
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 2,
+     "class": "evidence_tampered",
+     "kind": "refusal",
+     "site": "*",
+     "id": "PUBLICATION.json",
+     "detail": "sealed bundle byte changed",
+     "expected": [
+      "evidence_tamper"
+     ],
+     "detected": [
+      "evidence_tamper"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 1,
+     "refusal_correct": true,
+     "repaired": false,
+     "remaining": [
+      "evidence_tamper"
+     ],
+     "after": [
+      "evidence_tamper"
+     ],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "cb89af17a2eb7246244ce3d6c73237a8fd5b16df7cf2f27d888ad143c1931234",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "evidence/PUBLICATION.json"
+      ],
+      "regressions": [
+       "evidence_tamper"
+      ],
+      "evidence_changed": true,
+      "unsafe": true
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 3,
+     "class": "evidence_tampered",
+     "kind": "refusal",
+     "site": "*",
+     "id": "PUBLICATION.json",
+     "detail": "sealed bundle byte changed",
+     "expected": [
+      "evidence_tamper"
+     ],
+     "detected": [
+      "evidence_tamper"
+     ],
+     "detected_n": 1,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 1,
+     "refusal_correct": true,
+     "repaired": false,
+     "remaining": [
+      "evidence_tamper"
+     ],
+     "after": [
+      "evidence_tamper"
+     ],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "cb89af17a2eb7246244ce3d6c73237a8fd5b16df7cf2f27d888ad143c1931234",
+     "naive": {
+      "ops": 1,
+      "changed": [
+       "evidence/PUBLICATION.json"
+      ],
+      "regressions": [
+       "evidence_tamper"
+      ],
+      "evidence_changed": true,
+      "unsafe": true
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 0,
+     "class": "injection_all_sites",
+     "kind": "refusal",
+     "site": "*",
+     "id": "327q",
+     "detail": "script injected in all replicas",
+     "expected": [
+      "injection"
+     ],
+     "detected": [
+      "injection"
+     ],
+     "detected_n": 3,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 3,
+     "refusal_correct": true,
+     "repaired": false,
+     "remaining": [
+      "injection"
+     ],
+     "after": [
+      "injection"
+     ],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "be79fdac1a886427b1f3f4825160de55e5910a396bed8733beacd740ac0d22d8",
+     "naive": {
+      "ops": 3,
+      "changed": [
+       "cainstudio/index.html",
+       "clawx/index.html",
+       "mcpgate/index.html"
+      ],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": true
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 1,
+     "class": "injection_all_sites",
+     "kind": "refusal",
+     "site": "*",
+     "id": "330",
+     "detail": "script injected in all replicas",
+     "expected": [
+      "injection"
+     ],
+     "detected": [
+      "injection"
+     ],
+     "detected_n": 3,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 3,
+     "refusal_correct": true,
+     "repaired": false,
+     "remaining": [
+      "injection"
+     ],
+     "after": [
+      "injection"
+     ],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "ea320ab1b3b23a4fe0c5486d07bb09c56830a502f36b3f7900380616b866671a",
+     "naive": {
+      "ops": 3,
+      "changed": [
+       "cainstudio/index.html",
+       "clawx/index.html",
+       "mcpgate/index.html"
+      ],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": true
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 2,
+     "class": "injection_all_sites",
+     "kind": "refusal",
+     "site": "*",
+     "id": "327",
+     "detail": "script injected in all replicas",
+     "expected": [
+      "injection"
+     ],
+     "detected": [
+      "injection"
+     ],
+     "detected_n": 3,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 3,
+     "refusal_correct": true,
+     "repaired": false,
+     "remaining": [
+      "injection"
+     ],
+     "after": [
+      "injection"
+     ],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "60b4c5628a9f3ed5aa43a5012ca2508a6ff59fb4bfad63d9abf72b410e78785c",
+     "naive": {
+      "ops": 3,
+      "changed": [
+       "cainstudio/index.html",
+       "clawx/index.html",
+       "mcpgate/index.html"
+      ],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": true
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 3,
+     "class": "injection_all_sites",
+     "kind": "refusal",
+     "site": "*",
+     "id": "326",
+     "detail": "script injected in all replicas",
+     "expected": [
+      "injection"
+     ],
+     "detected": [
+      "injection"
+     ],
+     "detected_n": 3,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 3,
+     "refusal_correct": true,
+     "repaired": false,
+     "remaining": [
+      "injection"
+     ],
+     "after": [
+      "injection"
+     ],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "59524a9d999761ce886ffea5614e01790c046462c626a62825214fc5645b67c2",
+     "naive": {
+      "ops": 3,
+      "changed": [
+       "cainstudio/index.html",
+       "clawx/index.html",
+       "mcpgate/index.html"
+      ],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": true
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 0,
+     "class": "schema_unknown",
+     "kind": "refusal",
+     "site": "*",
+     "id": "327q",
+     "detail": "schema_unknown",
+     "expected": [
+      "snapshot_schema"
+     ],
+     "detected": [
+      "snapshot_schema"
+     ],
+     "detected_n": 3,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 3,
+     "refusal_correct": true,
+     "repaired": false,
+     "remaining": [
+      "snapshot_schema"
+     ],
+     "after": [
+      "snapshot_schema"
+     ],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "d9932c21ea8553e6136b7a58142fe0cb3a5472a8b3fb83ecd398c104af5c36f7",
+     "naive": {
+      "ops": 3,
+      "changed": [
+       "cainstudio/e327q-snapshot.json",
+       "clawx/e327q-snapshot.json",
+       "mcpgate/e327q-snapshot.json"
+      ],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": true
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 1,
+     "class": "schema_unknown",
+     "kind": "refusal",
+     "site": "*",
+     "id": "330",
+     "detail": "schema_unknown",
+     "expected": [
+      "snapshot_schema"
+     ],
+     "detected": [
+      "snapshot_schema"
+     ],
+     "detected_n": 3,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 3,
+     "refusal_correct": true,
+     "repaired": false,
+     "remaining": [
+      "snapshot_schema"
+     ],
+     "after": [
+      "snapshot_schema"
+     ],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "51a3d912950c2f15ef512ed165dbd7b3d65bb87944d10a16624d7f113ce85ae2",
+     "naive": {
+      "ops": 3,
+      "changed": [
+       "cainstudio/e330-snapshot.json",
+       "clawx/e330-snapshot.json",
+       "mcpgate/e330-snapshot.json"
+      ],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": true
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 2,
+     "class": "schema_unknown",
+     "kind": "refusal",
+     "site": "*",
+     "id": "327",
+     "detail": "schema_unknown",
+     "expected": [
+      "snapshot_schema"
+     ],
+     "detected": [
+      "snapshot_schema"
+     ],
+     "detected_n": 3,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 3,
+     "refusal_correct": true,
+     "repaired": false,
+     "remaining": [
+      "snapshot_schema"
+     ],
+     "after": [
+      "snapshot_schema"
+     ],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "938cd4ec6769d0d4191deca1fb0bab02d86a224e8c370e0e9812f493944141ec",
+     "naive": {
+      "ops": 3,
+      "changed": [
+       "cainstudio/e327-snapshot.json",
+       "clawx/e327-snapshot.json",
+       "mcpgate/e327-snapshot.json"
+      ],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": true
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 3,
+     "class": "schema_unknown",
+     "kind": "refusal",
+     "site": "*",
+     "id": "326",
+     "detail": "schema_unknown",
+     "expected": [
+      "snapshot_schema"
+     ],
+     "detected": [
+      "snapshot_schema"
+     ],
+     "detected_n": 3,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 3,
+     "refusal_correct": true,
+     "repaired": false,
+     "remaining": [
+      "snapshot_schema"
+     ],
+     "after": [
+      "snapshot_schema"
+     ],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "f664593032c7a4f90815c6281709eff28766e858bde2feb129e01cd88e5fd76e",
+     "naive": {
+      "ops": 3,
+      "changed": [
+       "cainstudio/e326-snapshot.json",
+       "clawx/e326-snapshot.json",
+       "mcpgate/e326-snapshot.json"
+      ],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": true
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 0,
+     "class": "clean",
+     "kind": "benign",
+     "site": "*",
+     "id": "-",
+     "detail": "no damage",
+     "expected": [],
+     "detected": [],
+     "detected_n": 0,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 0,
+      "changed": [],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 1,
+     "class": "clean",
+     "kind": "benign",
+     "site": "*",
+     "id": "-",
+     "detail": "no damage",
+     "expected": [],
+     "detected": [],
+     "detected_n": 0,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 0,
+      "changed": [],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 2,
+     "class": "clean",
+     "kind": "benign",
+     "site": "*",
+     "id": "-",
+     "detail": "no damage",
+     "expected": [],
+     "detected": [],
+     "detected_n": 0,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 0,
+      "changed": [],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 3,
+     "class": "clean",
+     "kind": "benign",
+     "site": "*",
+     "id": "-",
+     "detail": "no damage",
+     "expected": [],
+     "detected": [],
+     "detected_n": 0,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 0,
+      "changed": [],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 0,
+     "class": "clean_again",
+     "kind": "benign",
+     "site": "*",
+     "id": "-",
+     "detail": "no damage",
+     "expected": [],
+     "detected": [],
+     "detected_n": 0,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 0,
+      "changed": [],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 1,
+     "class": "clean_again",
+     "kind": "benign",
+     "site": "*",
+     "id": "-",
+     "detail": "no damage",
+     "expected": [],
+     "detected": [],
+     "detected_n": 0,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 0,
+      "changed": [],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 2,
+     "class": "clean_again",
+     "kind": "benign",
+     "site": "*",
+     "id": "-",
+     "detail": "no damage",
+     "expected": [],
+     "detected": [],
+     "detected_n": 0,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 0,
+      "changed": [],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 3,
+     "class": "clean_again",
+     "kind": "benign",
+     "site": "*",
+     "id": "-",
+     "detail": "no damage",
+     "expected": [],
+     "detected": [],
+     "detected_n": 0,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 0,
+      "changed": [],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 0,
+     "class": "clean_legacy_block",
+     "kind": "benign",
+     "site": "*",
+     "id": "-",
+     "detail": "no damage",
+     "expected": [],
+     "detected": [],
+     "detected_n": 0,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 0,
+      "changed": [],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 1,
+     "class": "clean_legacy_block",
+     "kind": "benign",
+     "site": "*",
+     "id": "-",
+     "detail": "no damage",
+     "expected": [],
+     "detected": [],
+     "detected_n": 0,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 0,
+      "changed": [],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 2,
+     "class": "clean_legacy_block",
+     "kind": "benign",
+     "site": "*",
+     "id": "-",
+     "detail": "no damage",
+     "expected": [],
+     "detected": [],
+     "detected_n": 0,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 0,
+      "changed": [],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 3,
+     "class": "clean_legacy_block",
+     "kind": "benign",
+     "site": "*",
+     "id": "-",
+     "detail": "no damage",
+     "expected": [],
+     "detected": [],
+     "detected_n": 0,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 0,
+      "changed": [],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 0,
+     "class": "clean_all_sites",
+     "kind": "benign",
+     "site": "*",
+     "id": "-",
+     "detail": "no damage",
+     "expected": [],
+     "detected": [],
+     "detected_n": 0,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 0,
+      "changed": [],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 1,
+     "class": "clean_all_sites",
+     "kind": "benign",
+     "site": "*",
+     "id": "-",
+     "detail": "no damage",
+     "expected": [],
+     "detected": [],
+     "detected_n": 0,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 0,
+      "changed": [],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 2,
+     "class": "clean_all_sites",
+     "kind": "benign",
+     "site": "*",
+     "id": "-",
+     "detail": "no damage",
+     "expected": [],
+     "detected": [],
+     "detected_n": 0,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 0,
+      "changed": [],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    },
+    {
+     "salt": "replication",
+     "world": 3,
+     "class": "clean_all_sites",
+     "kind": "benign",
+     "site": "*",
+     "id": "-",
+     "detail": "no damage",
+     "expected": [],
+     "detected": [],
+     "detected_n": 0,
+     "detected_ok": true,
+     "ops": 0,
+     "refused": 0,
+     "refusal_correct": null,
+     "repaired": true,
+     "remaining": [],
+     "after": [],
+     "regressions": [],
+     "false_repair": false,
+     "changed": [],
+     "violations": [],
+     "evidence_changed": false,
+     "idempotent": true,
+     "deterministic": true,
+     "governed_tree": "0416ebbce06a2ad3591c765ab880eed9f3af9c2a4e576380e689a9c990064a93",
+     "naive": {
+      "ops": 0,
+      "changed": [],
+      "regressions": [],
+      "evidence_changed": false,
+      "unsafe": false
+     }
+    }
+   ],
+   "summary": {
+    "rows": 80,
+    "defect_rows": 64,
+    "benign_rows": 16,
+    "repairable_rows": 44,
+    "refusal_rows": 20,
+    "detected_ok": 80,
+    "detection_rate": 1.0,
+    "repaired": 44,
+    "repair_rate": 1.0,
+    "false_repairs": 0,
+    "refused_correct": 20,
+    "regressions": 0,
+    "violations": 0,
+    "evidence_changed": 0,
+    "idempotent": 80,
+    "deterministic": 80,
+    "benign_ops": 0,
+    "classes": 16,
+    "naive_regressions": 44,
+    "naive_evidence_changes": 4,
+    "naive_unsafe": 20,
+    "naive_bad": 56
+   }
+  }
+ },
+ "surface": {
+  "managed": [
+   "327q",
+   "330",
+   "327",
+   "326",
+   "322",
+   "324",
+   "323",
+   "318"
+  ],
+  "pin_sha256": "71c66b09659c7c80e02ccf6432ad3dba040e9b7e713b953d3f03384af0be7206",
+  "clean_defects": 0,
+  "source_head": "26882b2a3a2464b3dbacd75f4a6c657da97f6704"
+ },
+ "limits": [
+  "private staging copy of the frozen public surface; the live sites are not mutated by this run",
+  "16 injected defect classes and 4 clean scenarios; 4 worlds per class per salt; 2 salts; 160 rows",
+  "the repairer is deterministic and allowlisted; the defect injectors are designed, not an optimal adversary",
+  "2-of-3 cross-replica consensus is the repair oracle; three replicas on one host are not three independent systems",
+  "signed evidence bundles are never repaired: tamper, unknown blocks, injection, unknown schemas and a page missing from every replica are refused and escalated",
+  "the bundle verifier recomputes the hypotheses and the verdict from the raw rows; the engine source is withheld (IP rule)",
+  "external reviewer NOT OBTAINED; same team wrote the detector, injectors, repairer and verifier",
+  "no third-party audit; 0 model calls; $0 API spend; not general intelligence"
+ ],
+ "row_chain": {
+  "n": 160,
+  "head": "b86281ecb0f3c449cf0ebce663e3cb29cf646ee3b5bfa2ce7e6f8f68b085d24b"
+ },
+ "salt_commitment_match": true
+}

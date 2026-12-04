@@ -1,0 +1,68 @@
+{
+ "schema": "cain42.e348.preregistration.v1",
+ "evolution": "E348",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T04:17:03Z",
+ "head_at_freeze": "46cadaae9fb3a0aafe12d3df92c4bade492bbea5",
+ "title": "The Robustness Ceiling of Class Certificates",
+ "question": "A minimum class certificate is exact against truthful reads. How robust is it to a single corrupted read? For each wrong rule the certificate has a margin (the number of its differing rows inside the certificate); a per-row-noise auditor detects it with probability 1-(1-eps)^margin. What is the minimum margin of the minimum certificate, what does it cost to raise it, and is there a ceiling no certificate can exceed?",
+ "motivation": "Minimum and robust are different objectives. If the minimum certificate has margin 1, its hardest decoy is caught with probability eps. Raising the margin costs rows, and the class itself bounds how far the margin can go. Pricing that curve tells an operator what a certificate is worth under a noisy verifier.",
+ "design": {
+  "grammar": "exact-length DNF, n_features=8, term_len=2, at most K terms",
+  "class": {
+   "K2": "every distinct non-empty union of 1..2 term masks = 6,232 rules",
+   "K3": "every distinct non-empty union of 1..3 term masks = 219,144 rules"
+  },
+  "conditions": {
+   "T2_K2": "2-term truths, declared class K=2 (6 worlds x 2 salts)",
+   "T3_K3": "3-term truths, declared class K=3 (6 worlds x 2 salts)"
+  },
+  "worlds": 6,
+  "salts": 2,
+  "instances": 24,
+  "margin": "m(h) = |D(h) cap X| for a wrong rule h and certificate X; D(h) = rows where h differs from the truth",
+  "ceiling": "min over wrong h of |D(h)|: no certificate can have a larger minimum margin",
+  "arms": {
+   "MIN": "best-of-5 greedy class certificate (the E343 arm)",
+   "AUG2": "greedy row augmentation raising the minimum margin to 2",
+   "AUG4": "the same to 4",
+   "AUG8": "the same to 8",
+   "AUGCEIL": "the same to the class ceiling (row cap 230)",
+   "RAND2": "MIN plus as many random rows as AUG2 used (structure control)"
+  },
+  "detection": "1-(1-eps)^m evaluated at eps in {1%, 5%, 10%}",
+  "verdict_rule": "ROBUSTNESS_CEILING_LAW_SUPPORTED iff H1-H6 hold. H7 external review is BLOCKED. The mean/max row costs and detection curves are reported descriptively.",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_minimum_is_fragile": "the minimum certificate has smallest margin 1 in >=20/24 instances",
+  "H2_margin_two_is_cheap": "raising the smallest margin to 2 succeeds and costs <=12 extra rows in every instance",
+  "H3_margin_four_is_moderate": "raising the smallest margin to 4 succeeds and costs <=30 extra rows in every instance",
+  "H4_class_ceiling_caps_detection": "the class ceiling is <45 in every instance, so no certificate can reach 90% hardest-decoy detection at 5% row noise",
+  "H5_structure_beats_random": "adding the same number of random rows leaves the smallest margin at 1 in >=20/24 instances",
+  "H6_replication": "H1-H5 hold on the replication salt",
+  "H7_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e348/run.py": "62a05de59e31b70e4b8e74e515bd3556891b8c3925f4c68b87713f1b8f2c03b5"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788",
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1"
+ },
+ "salt_commitment_sha256": {
+  "primary": "c1459b39bbc192ac70047e195aebd9e45ff0edbc5e5937d71e207b8c01b3dbd9",
+  "replication": "6b871eee0b068772c76114af5650cec8b86ea1ac8dd1ad306b8039435a803d2d"
+ },
+ "limits": [
+  "constructed exact-length DNF worlds (E306/E272 generator, two-literal terms, one negated literal)",
+  "the declared class is enumerated exhaustively (6,232 and 219,144 rules), not sampled",
+  "the minimum certificate is the best-of-5 greedy hitting set; E346 showed it is close to the exact optimum but this run does not re-solve the ILP",
+  "detection is modelled as independent per-row read noise; correlated or adversarial read errors are not tested",
+  "augmentation is greedy (one row per step), not claimed minimum-cost",
+  "the class ceiling is a property of the declared class and the truth",
+  "rows and reads are a design cost, not money or latency; one host; 0 model calls; $0 API; 0 weights",
+  "engine source is withheld from the public bundle; the standalone verifier recomputes summaries and the verdict from the raw rows (record-level)",
+  "external reviewer NOT OBTAINED; the same team wrote the worlds, class, augmentation and verifier; no third-party audit; not general intelligence"
+ ]
+}

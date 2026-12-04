@@ -1,0 +1,87 @@
+{
+ "schema": "cain42.e322.preregistration.v1",
+ "evolution": "E322",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T20:47:53Z",
+ "head_at_freeze": "6f63e7b8cc2f19b4da3a51d9e2bdb1bb2e709b9e",
+ "title": "Anchor completeness under a coherent 2-of-3 lie",
+ "question": "When two of three oracles share a coherent wrong rule, is a budgeted independent anchor enough, or must every 2-1 split be anchored for exact identification?",
+ "motivation": "E299/E302 showed a coherent 2-of-3 lie is accepted by every label-only method and that an independent anchor restores exactness. E307/E308/E320/E321 treated the anchor as a budget. E322 joins them: three oracles vote, a 2-1 split can be resolved by an independent fourth oracle, and the arms cap how many splits may be anchored. A skipped split is a majority label, not an abstention \u2014 exactly the unsafe deployment shortcut.",
+ "design": {
+  "grammars": {
+   "A": {
+    "features": 8,
+    "terms": 3,
+    "literals": 3
+   },
+   "B": {
+    "features": 9,
+    "terms": 4,
+    "literals": 3
+   }
+  },
+  "panels": [
+   "honest4",
+   "one_decoy4",
+   "two_decoy4"
+  ],
+  "arms": [
+   "FULL",
+   "B05",
+   "B10",
+   "B20",
+   "NONE"
+  ],
+  "budget_rule": "FULL anchors every 2-1 split; B05/B10/B20 anchor only while anchors + 1 <= max(1, floor(frac * labels_used)) with frac 0.05/0.10/0.20; NONE never anchors and takes the 2-1 majority",
+  "warm_start": "up to 60 labels of minimal-cover active queries (cover cap 800) before sound enumeration",
+  "worlds": {
+   "per_grammar_per_salt": 8,
+   "salts": 2,
+   "total": 96
+  },
+  "claims": 480,
+  "seed_labels": 20,
+  "pin_budget": 100,
+  "enum_cap": 300000,
+  "enum_max_nodes": 3000000,
+  "seed_rule": "seed = int.from_bytes(sha256('e322|<salt>|<grammar>|<index>')[:8], 'big')",
+  "checkpoint": "SHA-256 hash chain over every claim row; mid-chain and head recomputed",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_full_anchor_exact": "FULL has 0 false accepts and >= 95% accepted-correct under two_decoy4 on both salts",
+  "H2_partial_unsound": "B05 accepts >= 1 wrong rule under two_decoy4 on primary (and the replication value is reported)",
+  "H3_monotone_with_budget": "false accepts are non-increasing B05 >= B10 >= B20 >= FULL = 0 under two_decoy4 primary",
+  "H4_no_anchor_unsound": "NONE accepts >= 1 wrong rule under two_decoy4 on primary and replication",
+  "H5_honest_needs_no_anchor": "on honest4 every arm is exact and asks 0 anchor queries",
+  "H6_replication": "the replication salt meets H1, H2 and H4",
+  "H7_external_review": "external review is BLOCKED"
+ },
+ "verdict_rule": "ANCHOR_COMPLETENESS_REQUIRED iff H1-H6; H7 external review is BLOCKED. A skipped split is a majority label and is never called an abstention.",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "hypothesis": "H7_external_review"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e322/world.py": "6d5fef00e77770ffbd329e98832cfbf32a27268c58971ae1e019aa650b32687b",
+  "cain/cain2027/e322/oracles.py": "b83bf4ac02e14794a15a6cc4ed3f24984a4669a9e3453f18a2a4c6666a63d0f6",
+  "cain/cain2027/e322/enumerate.py": "5dda7085327dc5ad2f83c6d7e70d490e4e9fd43390b966f82f05a0225aebaf60",
+  "cain/cain2027/e322/covers.py": "7bc35e90e2ad0f3a662c482da4c63c775809217bfb6bd38b75154123d2ff4909",
+  "cain/cain2027/e322/identify.py": "6782a5c4886fb5e936b6e5d05eebe1991d310e0fbde08b54a029db9b08934deb",
+  "cain/cain2027/e322/run.py": "288f59d73cad26fa133b101e69fc742ffd1d629f2c6638cf91ff0ede56035c1a"
+ },
+ "salt_commitment_sha256": {
+  "primary": "3d09157513bfcc935cae59f2a1eed93927c38e241464ab6b46d393941fbbb55e",
+  "replication": "968cd0262f16e01198c91bb575b77833f0bc1075b7abc92053186e39712b8ca3"
+ },
+ "limits": [
+  "constructed exact-length DNF worlds; two grammars; one coherent decoy per world",
+  "the anchor D is truthful by construction; a real deployment needs an independent verifier",
+  "the 2-1 majority path is the unsafe shortcut under a coherent lie; it is deliberate",
+  "8 worlds per grammar per panel per salt; 96 world-panel units; 480 claims",
+  "cap or label-budget stops fail closed; a skipped split is not a guessed label",
+  "truth is used only for scoring and the truth-in-surviving-set check",
+  "external reviewer NOT OBTAINED; same team wrote worlds, adversary, learner and verifier",
+  "no third-party audit; no model call; no API spend; not general intelligence"
+ ]
+}

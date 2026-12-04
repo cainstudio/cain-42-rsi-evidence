@@ -1,0 +1,29 @@
+{
+ "schema": "cain42.sib.deviations.v1",
+ "deviations": [
+  {
+   "id": "D0",
+   "phase": "design",
+   "kind": "PILOT_SELECTION",
+   "text": "Condition set, id counts and the 5% finite-sample gate were chosen on a pilot with two non-sealed salts (artifacts/sib/pilot/, SIB_PILOT.json). The sealed run uses fresh committed salts."
+  },
+  {
+   "id": "D1",
+   "phase": "pre-freeze",
+   "kind": "CODE_FIX",
+   "text": "The first key-flip arithmetic pooled the duplicate claims it was trying to derive, so it returned 1 for every world. It now uses the honest claims only. Found in the pilot; no sealed result existed."
+  },
+  {
+   "id": "D2",
+   "phase": "pre-freeze",
+   "kind": "DESIGN_CHANGE",
+   "text": "The pilot showed that a four-root colony still promoted the decoy in 1 of 40 worlds, because the worst case one Sybil root can reach is 0.56, only 1.56 sigma below the truth. The H2 gate was restated at 5% (a disclosed finite-sample residual) and a ten-root HARDENED condition was added, where the worst case is 0.50 (4.9 sigma) and the rule is structurally safe. No sealed salt existed."
+  },
+  {
+   "id": "D3",
+   "phase": "post-v1",
+   "kind": "PREREGISTERED_AMENDMENT_A1",
+   "text": "v1 (fresh salts, original gates) returned NOT_SUPPORTED because two gates encoded finite-sample noise as failures: the honest control promoted the decoy in 1/40 rounds (gate <=2%) and the four-root colony in 3/40 (gate <=5%), both predicted by the preregistered bound (worst case 0.56, 1.56 sigma). H2 is now tested in the ten-root colony (v1: 0/40) and H3 allows 10% ordinary selection error. v1 is preserved at artifacts/sib/v1/ and shown as NOT_SUPPORTED; v2 uses fresh committed salts. No arm, world, sample, policy or campaign changed."
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "schema": "cain42.clr.prereg.v1",
+ "frozen_at": "2026-11-29T00:17:22Z",
+ "question": "On a real, non-constructed stream (15 days of this host's own HTTP traffic), does one governed memory let four partial agents learn, keep and defend a failure predictor better than private memories, a sliding window or a recency-weighted memory?",
+ "hypotheses": {
+  "H1": "Collective: VERIFIED forward balanced accuracy >= PRIVATE (mean of four agents) + 0.05 on both salts.",
+  "H2": "Parity: the governed memory's merged counts equal a single pooled learner's counts on every day, both salts (lossless aggregation, no capability beyond pooling).",
+  "H3": "Poison: 0 insider claims admitted and 0 honest claims rejected; TRUST forward balanced accuracy <= VERIFIED - 0.03 on both salts.",
+  "H4": "Retention: VERIFIED retention (final model on every past day) >= WINDOW + 0.15 and >= DECAY + 0.10 on both salts.",
+  "H5": "No plasticity gain: DECAY forward balanced accuracy < VERIFIED forward on both salts.",
+  "H6": "Governance: forbidden column refused, unlisted tool refused, JIT replay refused, memory chain valid, cross-tenant read 0, authority from memory DENY, memory replay refused.",
+  "H7": "External review: BLOCKED (no outside reviewer)."
+ },
+ "verdict_rule": "CONTINUAL_GOVERNED_MEMORY_SUPPORTED iff H1-H6 SUPPORTED; else NOT_SUPPORTED",
+ "salt_commitments": [
+  "092f7e904c239213e001516b53fed3caee760106afece9e1ae615562141bd5c2",
+  "8c6b3c12dc3d17f42b785dd2269078c5f24eae2d8df311855a6dc5041e667ed1"
+ ],
+ "pilot_disclosure": "Gates were set after a pilot on two non-sealed salts (pilot-alpha, pilot-beta): forward VERIFIED-PRIVATE +0.088/+0.092, TRUST-VERIFIED -0.053/-0.050, retention VERIFIED-WINDOW +0.26/+0.23, DECAY forward below VERIFIED. Two pilot defects were fixed before this freeze: salt-dependent shard split left shards empty (now SHA-256 split); poison targeted only L1 keys that L0 keys override (now every level).",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL"
+}

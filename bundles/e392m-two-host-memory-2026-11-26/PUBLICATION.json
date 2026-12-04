@@ -1,0 +1,28 @@
+{
+ "schema": "cain42.e392m.publication.v1",
+ "evolution": "E392-M",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "published_at": "2026-11-26T18:48:47Z",
+ "verdict": "TWO_HOST_ENCRYPTED_MEMORY_SUPPORTED",
+ "merkle_root": "8b59b481051325725a1527c662e5ee968aad5469aca2494ad80d531ed1a728d0",
+ "seal": "OMEGA-000000443",
+ "seal_verdict": "ALLOWED",
+ "surfaces": {
+  "cainstudio": "https://cainstudio.online/e392m.html",
+  "mcpgate": "https://mcpgate.online/e392m.html",
+  "clawx": "https://clawx.click/e392m.html",
+  "huggingface": "https://huggingface.co/spaces/vicentenoriega/CAIN-42"
+ },
+ "verifier": "verify_e392m_offline.py",
+ "verifier_checks": "10/10",
+ "tamper": "8/8 rejected",
+ "external_review": "NOT_OBTAINED",
+ "limits": [
+  "Two hosts in the same administrative domain (local + 45.76.169.191); the quorum is four real in-process PBFT engines, not the WAN cluster.",
+  "The log is a JSONL file appended over SSH; a write is accepted only if both appends succeed, but there is no distributed transaction across the two files.",
+  "Erasure is at the key level: the per-record data key is destroyed and the ciphertext is not scrubbed from the log. True byte-level erasure needs key rotation and compaction and is not claimed.",
+  "The key store is a JSON file on both hosts; a host that kept a copy of the key could still decrypt. Key custody is not solved.",
+  "The auditor proves integrity and quorum binding, not the truth of a record.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit."
+ ]
+}

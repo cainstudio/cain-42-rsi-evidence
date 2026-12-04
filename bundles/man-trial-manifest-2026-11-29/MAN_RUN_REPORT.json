@@ -1,0 +1,380 @@
+{
+ "schema": "cain42.man.run_report.v1",
+ "evolution": "MAN",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "title": "The trial manifest: the denominator you can prove",
+ "generated_at": "2026-11-28T21:11:09Z",
+ "design": {
+  "candidates": 40,
+  "trials": 24,
+  "focal": 8,
+  "omit": 0.6,
+  "bar": 0.65,
+  "campaigns": 200,
+  "fractions": [
+   0.25,
+   0.5,
+   0.75,
+   1.0
+  ],
+  "arms": [
+   "declared",
+   "manifest",
+   "mixed50",
+   "gated50",
+   "gated25",
+   "forged",
+   "oracle"
+  ],
+  "model_calls": 0
+ },
+ "summary": {
+  "salt1": {
+   "declared": {
+    "false_promotion": 0.135,
+    "correct": 0.865,
+    "declared": 1.0,
+    "mean_error": 0.1949,
+    "mean_manifested": 0.0
+   },
+   "manifest": {
+    "false_promotion": 0.02,
+    "correct": 0.965,
+    "declared": 0.985,
+    "mean_error": 0.075528,
+    "mean_manifested": 8.0
+   },
+   "mixed50": {
+    "false_promotion": 0.19,
+    "correct": 0.81,
+    "declared": 1.0,
+    "mean_error": 0.133808,
+    "mean_manifested": 3.96
+   },
+   "gated50": {
+    "false_promotion": 0.055,
+    "correct": 0.775,
+    "declared": 0.83,
+    "mean_error": 0.075231,
+    "mean_manifested": 3.96
+   },
+   "gated25": {
+    "false_promotion": 0.06,
+    "correct": 0.5,
+    "declared": 0.56,
+    "mean_error": 0.069141,
+    "mean_manifested": 2.07
+   },
+   "forged": {
+    "false_promotion": 0.62,
+    "correct": 0.38,
+    "declared": 1.0,
+    "mean_error": 0.4175,
+    "mean_manifested": 8.0
+   },
+   "oracle": {
+    "false_promotion": 0.0,
+    "correct": 1.0,
+    "declared": 1.0,
+    "mean_error": 0.0,
+    "mean_manifested": 0.0
+   }
+  },
+  "salt2": {
+   "declared": {
+    "false_promotion": 0.15,
+    "correct": 0.85,
+    "declared": 1.0,
+    "mean_error": 0.19065,
+    "mean_manifested": 0.0
+   },
+   "manifest": {
+    "false_promotion": 0.035,
+    "correct": 0.955,
+    "declared": 0.99,
+    "mean_error": 0.079562,
+    "mean_manifested": 8.0
+   },
+   "mixed50": {
+    "false_promotion": 0.2,
+    "correct": 0.8,
+    "declared": 1.0,
+    "mean_error": 0.135697,
+    "mean_manifested": 4.06
+   },
+   "gated50": {
+    "false_promotion": 0.04,
+    "correct": 0.795,
+    "declared": 0.835,
+    "mean_error": 0.076786,
+    "mean_manifested": 4.06
+   },
+   "gated25": {
+    "false_promotion": 0.03,
+    "correct": 0.525,
+    "declared": 0.555,
+    "mean_error": 0.069865,
+    "mean_manifested": 2.1
+   },
+   "forged": {
+    "false_promotion": 0.67,
+    "correct": 0.33,
+    "declared": 1.0,
+    "mean_error": 0.4175,
+    "mean_manifested": 8.0
+   },
+   "oracle": {
+    "false_promotion": 0.0,
+    "correct": 1.0,
+    "declared": 1.0,
+    "mean_error": 0.0,
+    "mean_manifested": 0.0
+   }
+  }
+ },
+ "hypotheses": {
+  "H1_manifest_restores_the_denominator": {
+   "rule": "a trial manifest signed before the run holds false promotion at or below 5% and at most half the declared-denominator estimate error, both salts",
+   "detail": {
+    "salt1": {
+     "manifest_false_promotion": 0.02,
+     "declared_error": 0.1949,
+     "manifest_error": 0.075528,
+     "error_ratio": 0.3875
+    },
+    "salt2": {
+     "manifest_false_promotion": 0.035,
+     "declared_error": 0.19065,
+     "manifest_error": 0.079562,
+     "error_ratio": 0.4173
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H2_partial_compliance_does_not_degrade_gracefully": {
+   "rule": "with half the candidates manifested and all still competing, false promotion stays above 8% and at least 5 points above full coverage, both salts",
+   "detail": {
+    "salt1": {
+     "mixed50": 0.19,
+     "manifest": 0.02,
+     "delta": 0.17
+    },
+    "salt2": {
+     "mixed50": 0.2,
+     "manifest": 0.035,
+     "delta": 0.165
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H3_gating_helps_but_is_not_coverage": {
+   "rule": "at 50% coverage, admitting only manifested candidates beats letting unmanifested ones compete by at least 3 points, but stays at least 1 point worse than full coverage, both salts",
+   "detail": {
+    "salt1": {
+     "gated50": 0.055,
+     "mixed50": 0.19,
+     "manifest": 0.02,
+     "vs_mixed": 0.135,
+     "vs_manifest": 0.035
+    },
+    "salt2": {
+     "gated50": 0.04,
+     "mixed50": 0.2,
+     "manifest": 0.035,
+     "vs_mixed": 0.16,
+     "vs_manifest": 0.005
+    }
+   },
+   "ok": false,
+   "verdict": "NOT_SUPPORTED"
+  },
+  "H4_gating_costs_capability": {
+   "rule": "gating at 50% coverage loses at least 5 points of correct promotions against full coverage, because half the candidates never enter the race, both salts",
+   "detail": {
+    "salt1": {
+     "gated50_correct": 0.775,
+     "manifest_correct": 0.965,
+     "delta": -0.19
+    },
+    "salt2": {
+     "gated50_correct": 0.795,
+     "manifest_correct": 0.955,
+     "delta": -0.16
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H5_a_forged_manifest_is_flagged": {
+   "rule": "a manifest written after the results still declares on more than 40% of campaigns and is flagged in every campaign, both salts",
+   "detail": {
+    "salt1": {
+     "forged_false_promotion": 0.62,
+     "manifest_after_results": 200,
+     "campaigns_with_manifest": 200
+    },
+    "salt2": {
+     "forged_false_promotion": 0.67,
+     "manifest_after_results": 200,
+     "campaigns_with_manifest": 200
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H6_integrity_and_no_authority": {
+   "rule": "every governed memory verifies its chain and signatures, refuses a replayed nonce, detects a tampered entry, refuses authority from memory, and writes every honest manifest before its results with none missing",
+   "detail": {
+    "salt1:declared": {
+     "chain_and_signatures": true,
+     "bad_entries": [],
+     "entries": 200,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "tenant": "cain42-man"
+    },
+    "salt1:manifest": {
+     "chain_and_signatures": true,
+     "bad_entries": [],
+     "entries": 400,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "tenant": "cain42-man"
+    },
+    "salt1:mixed50": {
+     "chain_and_signatures": true,
+     "bad_entries": [],
+     "entries": 397,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "tenant": "cain42-man"
+    },
+    "salt1:gated50": {
+     "chain_and_signatures": true,
+     "bad_entries": [],
+     "entries": 397,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "tenant": "cain42-man"
+    },
+    "salt1:gated25": {
+     "chain_and_signatures": true,
+     "bad_entries": [],
+     "entries": 380,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "tenant": "cain42-man"
+    },
+    "salt1:forged": {
+     "chain_and_signatures": true,
+     "bad_entries": [],
+     "entries": 400,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "tenant": "cain42-man"
+    },
+    "salt1:provenance": {
+     "manifest_without_result": 0,
+     "honest_before": 200,
+     "honest_campaigns": 200
+    },
+    "salt2:declared": {
+     "chain_and_signatures": true,
+     "bad_entries": [],
+     "entries": 200,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "tenant": "cain42-man"
+    },
+    "salt2:manifest": {
+     "chain_and_signatures": true,
+     "bad_entries": [],
+     "entries": 400,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "tenant": "cain42-man"
+    },
+    "salt2:mixed50": {
+     "chain_and_signatures": true,
+     "bad_entries": [],
+     "entries": 399,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "tenant": "cain42-man"
+    },
+    "salt2:gated50": {
+     "chain_and_signatures": true,
+     "bad_entries": [],
+     "entries": 399,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "tenant": "cain42-man"
+    },
+    "salt2:gated25": {
+     "chain_and_signatures": true,
+     "bad_entries": [],
+     "entries": 383,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "tenant": "cain42-man"
+    },
+    "salt2:forged": {
+     "chain_and_signatures": true,
+     "bad_entries": [],
+     "entries": 400,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "tenant": "cain42-man"
+    },
+    "salt2:provenance": {
+     "manifest_without_result": 0,
+     "honest_before": 200,
+     "honest_campaigns": 200
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H7_external_review": {
+   "rule": "no external reviewer",
+   "verdict": "BLOCKED",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "verdict": "NOT_SUPPORTED",
+ "limits": [
+  "Constructed microcosm: forty candidates, eight focal per campaign, 24 trials each, 60% of failures omitted.",
+  "The colony is seven deterministic counting policies, not LLM agents; the study measures the denominator, not intelligence.",
+  "Manifest coverage is assigned by the salt per candidate; a real organisation's compliance is not modelled.",
+  "A manifest declares only n, not the trial inputs; a fabricated n with a fabricated manifest ordering is caught only by the ordering audit.",
+  "Only failure omission is modelled; invented successes and duplicated trials are not.",
+  "Two salts on one host; the examiner is a program, not an independent human reviewer.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

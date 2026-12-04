@@ -1,0 +1,60 @@
+{
+ "schema": "cain42.e376n.preregistration.v1",
+ "evolution": "E376-N",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T16:58:23Z",
+ "head_at_freeze": "d068c1975370616aa76a4c060392f59a2392dde1",
+ "title": "The Noise Tolerance Curve of the Exception Lease",
+ "question": "E372-N (independent noise) and E374-C (shared read fault) each tested one or two noise levels. Sweep 0.1%, 0.5%, 1%, 2% and 5% on the same union lease: where does each response stop being exact over 60 uses?",
+ "design": {
+  "instances": "2 salts x 2 grammars x 6 worlds = 24; two drift cases = 48 episodes",
+  "policies": [
+   "SINGLE",
+   "R3",
+   "SEL",
+   "DUAL_SOURCE",
+   "TOL1"
+  ],
+  "eps": [
+   0.001,
+   0.005,
+   0.01,
+   0.02,
+   0.05
+  ],
+  "uses": 60,
+  "second_at": 10,
+  "lease": 32,
+  "verdict_rule": "NOISE_TOLERANCE_CURVE_MAPPED iff H1-H6 pass; H7 external review is BLOCKED"
+ },
+ "hypotheses": {
+  "H1_low_noise_exact": "at 0.1% R3, SEL and DUAL_SOURCE are exact with at most 2 false revocations in 24/24 primary episodes",
+  "H2_r3_curve": "R3 is exact in at least 92% of primary episodes at 1% and at most half at 5%",
+  "H3_sel_ge_r3": "SEL is at least as exact as R3 at every noise rate and strictly better at 5%",
+  "H4_dual_clean": "the clean second source is exact at every noise rate up to 5%",
+  "H5_tolerance_blind": "TOL1 is never exact and is wrong on at least 50 uses at every noise rate",
+  "H6_replication": "H1-H5 hold on replication",
+  "H7_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e376n/run.py": "7de7af9caf3467c627865e77c06fb1c9ac39053deebdab5d428241aeec54d4be"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e358/run.py": "a492132e6fe699fb786430e1ae6eb45f672178c8fbd6f16f0e3478fd04820d2c",
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788",
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1"
+ },
+ "salt_commitment_sha256": {
+  "primary": "3103e3ef5b8b1ab9e1bee8ed34a9f78feb9318ee06b891d4450f397e920d3522",
+  "replication": "302b1b64f9bbea7844a925bb1bc02bd4a9dc1ba0199214c38be322f42a682863"
+ },
+ "limits": [
+  "constructed exact-length DNF worlds; one-row drifts only",
+  "independent per-read noise; correlated noise is E340-E349 and E374-C",
+  "the second source is clean by design in DUAL_SOURCE (a study control)",
+  "the union lease is a fixed public order; TOL1 is a negative control",
+  "labels are a design cost, not money or latency; one host; 0 model calls; $0 API",
+  "engine source withheld; the standalone verifier recomputes the curve and hypotheses",
+  "external reviewer NOT OBTAINED; no third-party audit; not general intelligence"
+ ]
+}

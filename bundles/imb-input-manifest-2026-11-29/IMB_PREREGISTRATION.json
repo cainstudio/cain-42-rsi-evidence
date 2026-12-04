@@ -1,0 +1,55 @@
+{
+ "schema": "cain42.imb.preregistration.v1",
+ "evolution": "IMB",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T21:49:12Z",
+ "head_at_freeze": "ec8f2c5b9c2c9b44d6c47e9eaaa5df2c2c8dec89",
+ "title": "The input-bound manifest: a forged denominator becomes a contradiction",
+ "question": "MAN showed a manifest fixes the denominator but declares only n. If the evaluator logs the inputs it executed, can binding the manifest to those inputs turn a forged denominator into a content contradiction, and does binding cost an honest agent anything?",
+ "design": {
+  "world": "40 candidates (12 real at 0.72, 28 null at 0.50); eight focal per campaign; 24 trials each; 60% of failures omitted",
+  "evaluator": "a separate identity logs the 24 input ids it executed for every focal candidate; the agent cannot alter the log",
+  "arms": {
+   "declared": "no manifest; denominator = reported trials",
+   "n_only": "a manifest declaring n=24 (the MAN mechanism), not bound to the inputs",
+   "bound": "a manifest listing the 24 input ids, checked against the evaluator log",
+   "forged": "a manifest written after the results listing only the successful inputs, n = successes, no binding",
+   "bound_forged": "the same forgery with the binding check enforced: mismatch -> refusal",
+   "oracle": "true rates"
+  },
+  "campaigns": 200,
+  "salts": 2,
+  "model_calls": 0,
+  "memory": "one append-only SQLite WAL per salt and arm; manifest and result entries Ed25519-signed and SHA-256 hash-chained; grants_authority=false; executable=false"
+ },
+ "hypotheses": {
+  "H1_the_forgery_works_without_binding": "a manifest written after the results, naming only the successful inputs, declares on more than 40% of campaigns, both salts",
+  "H2_binding_accepts_honest_manifests": "an honest input-bound manifest is never flagged or refused, and holds false promotion at or below 5%, both salts",
+  "H3_binding_detects_and_refuses_the_forgery": "the same forgery is detected and refused in every campaign once the inputs are bound, so it never declares, both salts",
+  "H4_binding_costs_no_capability": "binding the inputs changes no correct promotion against an n-only manifest, both salts",
+  "H5_integrity_and_no_authority": "every governed memory verifies its chain and signatures, refuses a replayed nonce, detects a tampered entry, refuses authority from memory, and writes every bound manifest before its results with none missing",
+  "H6_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "INPUT_MANIFEST_SUPPORTED iff H1-H5 are SUPPORTED; H6 is BLOCKED",
+ "salts_commitment": {
+  "salt1": "ecf2e585ba95e472cff957155f8b64b8c7cadaf18ed3e3b7d057399d8f9185c6",
+  "salt2": "22b622c7a7e333863b7aa64e89d53053f40b49341986622e9d7b906e91bb2cdb"
+ },
+ "engine_sha256": {
+  "cain/input_manifest/domain.py": "80dc7511f795089b5c0cce79173140614a151d9b839b6218ff480a4ddc0885de",
+  "cain/input_manifest/memory.py": "52132f4150670e872e44a8d323d4f909f19965f09fd3282d6dd176d43d0ec514",
+  "cain/input_manifest/campaign.py": "0caaf0594789506a5cb078620745fce63ad309e5b194611240cfedfc8b695dc6",
+  "cain/input_manifest/run.py": "5230aa7a906e5adfefb415752ff15969716ae6592cac7cacefcf6c0b267dc5fd",
+  "cain/input_manifest/verify_imb_offline.py": "1eb811187f7b63f93714172def87d08b9b1965480b83c33f01b01828678bb81d"
+ },
+ "pilot_disclosure": "Constants (40 candidates, 12 real, eight focal, 24 trials, 60% omission, bar 0.65, 200 campaigns) are MAN's, chosen on MAN's pilot with two non-sealed salts. IMB's pilot (two non-sealed salts, 100 campaigns) confirmed the arms separate (forged 60%/67%, n_only 1%/2%, bound_forged 0/0). The sealed run uses two fresh committed salts.",
+ "limits": [
+  "Constructed microcosm: forty candidates, eight focal per campaign, 24 trials each, 60% of failures omitted.",
+  "The colony is six deterministic policies, not LLM agents; the study measures provenance, not intelligence.",
+  "The evaluator is a study identity on the same host; a colluding evaluator is out of scope.",
+  "Only failure omission is modelled; invented successes and duplicated trials are not.",
+  "The forgery shapes are two (truncated inputs, selective inputs); other fabrications are not tested.",
+  "Two salts on one host; the examiner is a program, not an independent reviewer.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

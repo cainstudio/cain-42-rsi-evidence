@@ -1,0 +1,41 @@
+{
+ "schema": "cain42.e397r.preregistration.v1",
+ "evolution": "E397-R",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T19:27:32Z",
+ "head_at_freeze": "253dcf1e0057bb839207a2ad48fee58b078d07e5",
+ "title": "Per-Replica Inclusion Proofs against a Quorum-Committed Root",
+ "question": "Can each replica serve a per-entry Merkle inclusion proof against a root notarized in the quorum, so a client verifies one replica alone, and tampering or a missing entry is rejected?",
+ "design": {
+  "kind": "in-process replicated proof study",
+  "replicas": "4 replicas, 4 signed hash-chained entries each",
+  "root": "Merkle over the 4 entry hashes, notarized once",
+  "proofs": "16 inclusion proofs (4 per replica)",
+  "tamper": "a changed entry hash fails its proof",
+  "missing": "a dropped entry removes its proof"
+ },
+ "hypotheses": {
+  "H1_per_replica_proofs": "16/16 inclusion proofs verify",
+  "H2_quorum_committed_root": "the root is NOTARIZED and equals the receipt digest",
+  "H3_single_replica_verifies": "one replica alone verifies against the root",
+  "H4_tamper_rejected": "a changed entry fails its proof",
+  "H5_missing_entry_rejected": "a missing entry removes its proof",
+  "H6_auditor": "the clean export passes and a tampered replica is rejected",
+  "H7_external_review": "no external reviewer (BLOCKED)"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e397r/run.py": "de2e997d42264c3484a852d27988f3d51d00a6641150a98d2eebbe12dccdfa8c"
+ },
+ "dependency_sha256": {
+  "scripts/cain42_bft/verify_qaas_receipt.py": "609e1d41656a32eb0e873714c9975662bb070ff47ecf0dd5c810502577e9884f",
+  "scripts/cain42_bft/verify_pbft_qc_bundle.py": "1d90370f3ab7270d95b4c104f2dda318ea9b21fe062c99da9b58d78da9234132",
+  "scripts/cain42_bft/message_fabric.py": "f6fc721958f6fbb9ce5fdab90a9c1b6153ded8ca124316c2dafaa20b5101922e",
+  "platform-gateway/routers/quorum_qaas.py": "2d6df195ec7eb8a7c91f0eef3766443d45ac01eb99bf6df601c598a7a3a6fdb5"
+ },
+ "limits": [
+  "Four in-process replicas and four real in-process PBFT engines; not multi-host.",
+  "The proof shows membership in the committed root, not truth.",
+  "The root must be refreshed when the replica changes.",
+  "0 model calls; external reviewer NOT OBTAINED."
+ ]
+}

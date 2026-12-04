@@ -1,0 +1,63 @@
+{
+ "schema": "cain42.e442n.preregistration.v1",
+ "evolution": "E442-N",
+ "title": "Audit scheduling under an adaptive insider: a predictable audit is free to evade",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_at": "2026-11-27T19:15:26Z",
+ "design": {
+  "cells": 16,
+  "arms": [
+   "deterministic",
+   "random"
+  ],
+  "m_grid": [
+   0,
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16
+  ],
+  "p_grid": [
+   0.5,
+   1.0
+  ],
+  "draws": 400,
+  "salts": 2,
+  "episodes": 72,
+  "adversary": "poisons a fraction p of cells; against a deterministic defender it targets the unverified cells first",
+  "defender": "verifies m cells (re-runs the inherited record); a poisoned cell is recovered iff verified",
+  "predicted": "deterministic 1-min(p*16,16-m)/16; random 1-p*(1-m/16)"
+ },
+ "hypotheses": {
+  "H1_deterministic_flat": {
+   "claim": "at p=0.5 deterministic accuracy is 0.50 for every m<=8"
+  },
+  "H2_random_rises": {
+   "claim": "at p=0.5 random accuracy is monotone and >=0.70 at m=8"
+  },
+  "H3_randomisation_wins": {
+   "claim": "random minus deterministic at m=8,p=0.5 >= 0.20"
+  },
+  "H4_all_poisoned_equal": {
+   "claim": "at p=1.0 deterministic and random agree within 0.02 and equal m/16 (within 0.02)"
+  },
+  "H5_replication": {
+   "claim": "H1-H4 hold on the replication salt"
+  },
+  "H6_external_review": {
+   "claim": "independent review",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "salt_commitment_sha256": "c8803699e527b78a794b4b81a365ec9ca8ff1d8784696507399da63f32aea467",
+ "notes": [
+  "0 model calls",
+  "deterministic simulation",
+  "no new CAIN moat",
+  "engine source withheld"
+ ]
+}

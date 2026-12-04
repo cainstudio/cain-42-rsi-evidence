@@ -1,0 +1,204 @@
+{
+  "schema": "cain42.rwt1.report.v1",
+  "study": "RWT-1",
+  "title": "RWT-1: Transferring validated CAIN-42 discovery mechanisms to real UCI datasets, live repository Python AST triage, and cluster job scheduling",
+  "generated_at": "2026-12-01T14:57:53Z",
+  "elapsed_s": 31.44,
+  "verdict": "PARTIAL",
+  "model_calls": 0,
+  "api_usd": 0.0,
+  "summary": {
+    "UCI_SCIENTIFIC": {
+      "n_evals": 40,
+      "loss_cd": 0.5237,
+      "loss_gd": 0.0865,
+      "loss_cain_bfgs": 0.0862,
+      "acc_clean_bfgs": 0.9906,
+      "acc_corrupted_conv": 0.9241,
+      "acc_corrupted_mal2": 0.9685
+    },
+    "REAL_CODE_REPO_AST": {
+      "n_evals": 12,
+      "acc_loc_heuristic": 0.9296,
+      "acc_lineage_A_solo": 0.9336,
+      "acc_lineage_B_solo": 0.9266,
+      "acc_clt2_composed": 0.9534
+    },
+    "CLUSTER_SCHEDULING": {
+      "n_traces": 32,
+      "sla_round_robin": 0.6544,
+      "sla_greedy_least_queue": 0.938,
+      "sla_conv_mean_speed": 0.9811,
+      "sla_cain_robust_ucb": 0.9781
+    }
+  },
+  "hypotheses": {
+    "H1_UCI_BFGS_LOWER_LOSS_THAN_CD": {
+      "n": 40,
+      "mean_a": -0.08617,
+      "mean_b": -0.523745,
+      "mean_diff": 0.437575,
+      "sd": 0.073985,
+      "se": 0.011698,
+      "t": 37.4056,
+      "p_one_sided": 0.0,
+      "ci95": [
+        0.414647,
+        0.460502
+      ],
+      "mde80": 0.032773,
+      "cohen_d": 5.9143,
+      "wins": 40,
+      "losses": 0,
+      "ties": 0,
+      "sesoi": 0.05,
+      "supported": true,
+      "p_holm": 0.0,
+      "supported_holm": true
+    },
+    "H2_UCI_BFGS_LOWER_LOSS_THAN_GD": {
+      "n": 40,
+      "mean_a": -0.08617,
+      "mean_b": -0.086473,
+      "mean_diff": 0.000302,
+      "sd": 0.003042,
+      "se": 0.000481,
+      "t": 0.629,
+      "p_one_sided": 0.26468847620761504,
+      "ci95": [
+        -0.00064,
+        0.001245
+      ],
+      "mde80": 0.001347,
+      "cohen_d": 0.0994,
+      "wins": 16,
+      "losses": 24,
+      "ties": 0,
+      "sesoi": 0.02,
+      "supported": false,
+      "p_holm": 0.5293769524152301,
+      "supported_holm": false
+    },
+    "H3_UCI_CORRUPTED_MAL2_gt_CONV": {
+      "n": 40,
+      "mean_a": 0.968502,
+      "mean_b": 0.924115,
+      "mean_diff": 0.044387,
+      "sd": 0.033955,
+      "se": 0.005369,
+      "t": 8.2677,
+      "p_one_sided": 0.0,
+      "ci95": [
+        0.033865,
+        0.05491
+      ],
+      "mde80": 0.015041,
+      "cohen_d": 1.3072,
+      "wins": 35,
+      "losses": 2,
+      "ties": 3,
+      "sesoi": 0.05,
+      "supported": false,
+      "p_holm": 0.0,
+      "supported_holm": false
+    },
+    "H4_REAL_CODE_CLT2_gt_LOC_HEUR": {
+      "n": 12,
+      "mean_a": 0.953392,
+      "mean_b": 0.929592,
+      "mean_diff": 0.0238,
+      "sd": 0.018986,
+      "se": 0.005481,
+      "t": 4.3425,
+      "p_one_sided": 7.044127641853137e-06,
+      "ci95": [
+        0.013058,
+        0.034542
+      ],
+      "mde80": 0.015355,
+      "cohen_d": 1.2536,
+      "wins": 10,
+      "losses": 1,
+      "ties": 1,
+      "sesoi": 0.05,
+      "supported": false,
+      "p_holm": 2.1132382925559412e-05,
+      "supported_holm": false
+    },
+    "H5_REAL_CODE_CLT2_gt_LINEAGE_A": {
+      "n": 12,
+      "mean_a": 0.953392,
+      "mean_b": 0.933558,
+      "mean_diff": 0.019833,
+      "sd": 0.014648,
+      "se": 0.004228,
+      "t": 4.6904,
+      "p_one_sided": 1.363252328134834e-06,
+      "ci95": [
+        0.011546,
+        0.028121
+      ],
+      "mde80": 0.011846,
+      "cohen_d": 1.354,
+      "wins": 9,
+      "losses": 0,
+      "ties": 3,
+      "sesoi": 0.02,
+      "supported": false,
+      "p_holm": 5.453009312539336e-06,
+      "supported_holm": false
+    },
+    "H6_SCHED_CAIN_gt_LEAST_QUEUE": {
+      "n": 32,
+      "mean_a": 0.978122,
+      "mean_b": 0.937984,
+      "mean_diff": 0.040138,
+      "sd": 0.01846,
+      "se": 0.003263,
+      "t": 12.2996,
+      "p_one_sided": 0.0,
+      "ci95": [
+        0.033742,
+        0.046533
+      ],
+      "mde80": 0.009142,
+      "cohen_d": 2.1743,
+      "wins": 31,
+      "losses": 1,
+      "ties": 0,
+      "sesoi": 0.05,
+      "supported": false,
+      "p_holm": 0.0,
+      "supported_holm": false
+    },
+    "H7_SCHED_CAIN_gt_CONV_MEAN": {
+      "n": 32,
+      "mean_a": 0.978122,
+      "mean_b": 0.981053,
+      "mean_diff": -0.002931,
+      "sd": 0.006559,
+      "se": 0.001159,
+      "t": -2.5282,
+      "p_one_sided": 0.9942671760895394,
+      "ci95": [
+        -0.005204,
+        -0.000659
+      ],
+      "mde80": 0.003248,
+      "cohen_d": -0.4469,
+      "wins": 7,
+      "losses": 17,
+      "ties": 8,
+      "sesoi": 0.02,
+      "supported": false,
+      "p_holm": 0.9942671760895394,
+      "supported_holm": false
+    }
+  },
+  "hypotheses_supported": 1,
+  "hypotheses_total": 7,
+  "rows_sha256": "8eed0994cad443c072914bb9b39731849e3bd62b7db074a2af5942d88afef336",
+  "prereg_sha256": "f6454f7dcddbdb706150232b30bdfcd74295dad5a0e6cf333968866e3f705baa",
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+  "entity": "FIRME AI CORPORATION"
+}

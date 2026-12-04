@@ -1,0 +1,27 @@
+{
+ "schema": "cain42.e396r.publication.v1",
+ "evolution": "E396-R",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "published_at": "2026-11-26T19:16:17Z",
+ "verdict": "REPLICATED_APPLY_CUSTODIAN_SUPPORTED",
+ "merkle_root": "8a9e81cf7954043e7e58653e9b17b9fec24d8e7f92faadd175fc3664af55e959",
+ "seal": "OMEGA-000000454",
+ "seal_verdict": "ALLOWED",
+ "surfaces": {
+  "cainstudio": "https://cainstudio.online/e396r.html",
+  "mcpgate": "https://mcpgate.online/e396r.html",
+  "clawx": "https://clawx.click/e396r.html",
+  "huggingface": "https://huggingface.co/spaces/vicentenoriega/CAIN-42"
+ },
+ "verifier": "verify_e396r_offline.py",
+ "verifier_checks": "11/11",
+ "tamper": "6/6 rejected",
+ "external_review": "NOT_OBTAINED",
+ "limits": [
+  "Four real in-process PBFT engines; four replica apply logs in one process, not a distributed state machine across hosts.",
+  "The custodian is a software Ed25519/AES key service, not an HSM; its key is in process memory.",
+  "Destruction removes the wrapped key; the ciphertext remains in the replica logs (key-level erasure).",
+  "The auditor verifies signatures, chains, quorum receipts and the custodian log, not the truth of a record.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit."
+ ]
+}

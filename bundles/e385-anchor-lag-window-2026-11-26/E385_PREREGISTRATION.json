@@ -1,0 +1,56 @@
+{
+ "schema": "cain42.e385.preregistration.v1",
+ "evolution": "E385",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T18:47:06Z",
+ "head_at_freeze": "136b1cccb0ffac1c0151af4d9a1737d2dd754f50",
+ "title": "The Anchor Lag Window: An Anchor With an Interval Still Leaves a Window",
+ "question": "E382 showed a self-consistent fork needs an independent anchor. An anchor records the head every A writes; what does a fork inside the unanchored suffix get away with, and what closes it?",
+ "motivation": "E382's anchor is not a stream; E385 quantifies the lag window and the freshness cost of closing it.",
+ "design": {
+  "instances": "2 salts x 12 store seeds = 24 sealed; 8 development stores",
+  "records": 61,
+  "fork_at": 60,
+  "a_values": [
+   2,
+   4,
+   8,
+   16,
+   32
+  ],
+  "policies": [
+   "OPTIMISTIC_A",
+   "PREFIX_A",
+   "INCLUSION_A",
+   "ANCHOR_EVERY_WRITE"
+  ],
+  "endpoint": "forks accepted, records hidden (freshness cost), anchors used",
+  "verdict_rule": "ANCHOR_FRESHNESS_NEEDED iff H1-H5 and H8 pass; H6 external review is BLOCKED"
+ },
+ "hypotheses": {
+  "H1_optimistic_accepts_the_window": "the optimistic reader accepts the forked suffix at every A>=2 while anchor-every-write accepts none in 12/12",
+  "H2_prefix_and_inclusion_hide_it": "serving only the anchored prefix or requiring an inclusion proof accepts no fork and hides exactly the window in 120/120 cases",
+  "H3_anchor_every_write_closes_it": "anchor-before-serve has 0 window, 0 hidden and 61 anchors, and accepts no fork, in 12/12",
+  "H4_window_is_the_remainder": "the lag window is exactly 61 mod A for every A in 12/12",
+  "H5_replication": "H1-H4 and H8 all hold on the 12 replication instances",
+  "H6_external_review": "external review is BLOCKED",
+  "H8_dev_selection": "development-only selection chooses PREFIX_A4; on the sealed set it accepts no fork, hides at most 2 records and uses the fewest anchors in 12/12"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e385/run.py": "ec1ac7ed6c4c1ca302fe1bb22fdd7d014a3448025f12d06c4a5b53c50c2fa47a"
+ },
+ "dependency_sha256": {},
+ "salt_commitment_sha256": {
+  "primary": "d8174cf101770d6d46b22dc8c958ce348a47d88f84d5663bb6fdd8f0f37f132f",
+  "replication": "c0b7c710000668245b284ffc57dbce9fb32c116b4a9825034da8356cabe206cf"
+ },
+ "limits": [
+  "single-host in-process store; the fork is a re-hashed tail with valid colluding signatures",
+  "the anchor is an independent honest head at the interval boundary; a deployment needs the PBFT/QaaS anchor or an external log",
+  "freshness cost = records hidden by the prefix/inclusion policy; anchor-every-write costs one anchor per record",
+  "network latency and money are unpriced; every value is exact",
+  "one host; 0 model calls; $0 API; 0 weights",
+  "engine source withheld; the standalone verifier rebuilds every chain and recomputes every value",
+  "external reviewer NOT OBTAINED; no third-party audit; not general intelligence"
+ ]
+}

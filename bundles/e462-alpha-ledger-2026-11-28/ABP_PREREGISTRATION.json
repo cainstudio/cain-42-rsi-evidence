@@ -1,0 +1,77 @@
+{
+ "schema": "cain42.abp.preregistration.v1",
+ "evolution": "E462-A / ABP",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T14:46:23Z",
+ "head_at_freeze": "3bdeda5bca23e29d7d3ad925baefd70e0f4ae2b7",
+ "title": "The governed alpha ledger: a colony of agents may test, but only a calibrated ledger may promote",
+ "question": "Forty agents share one governed memory and test forty candidate improvements, exactly one of which is genuine (a +0.07 per-trial effect). If the colony promotes the largest sample mean it promotes a null about half the time. Can the memory carry an alpha ledger \u2014 an exact group-sequential boundary, adaptive allocation of one fixed experiment budget, and evidence that accumulates across generations instead of refreshing \u2014 so that the colony promotes the real improvement more often AND promotes noise far less often?",
+ "design": {
+  "candidates": 40,
+  "genuine": 1,
+  "delta": 0.07,
+  "p0": 0.5,
+  "trials_per_block": 64,
+  "budget_blocks_per_campaign": 160,
+  "k_max_looks": 16,
+  "alpha": 0.05,
+  "alpha_per_candidate": 0.00125,
+  "correction": "Bonferroni over 40 candidates",
+  "boundary": "Pocock-shaped constant in the z scale, integer cutoffs solved by exact binomial DP",
+  "generations": 3,
+  "blocks_per_generation": 4,
+  "heldout_trials": 1024,
+  "campaigns_per_salt": 600,
+  "salts": 2,
+  "agents": [
+   "atlas",
+   "borealis",
+   "cetus",
+   "draco"
+  ],
+  "shard": 10,
+  "part1_arms": [
+   "oracle",
+   "ungoverned",
+   "fixed_bonf",
+   "seq_halving",
+   "peek"
+  ],
+  "part2_arms": [
+   "oracle",
+   "refresh_5",
+   "ledger"
+  ],
+  "model_calls": 0,
+  "api_spend_usd": 0.0
+ },
+ "hypotheses": {
+  "H1_ungoverned_promotes_noise": "the ungoverned best-mean arm promotes a null in >= 30% of campaigns on both salts",
+  "H2_fixed_boundary_controls_error": "the fixed-sample Bonferroni arm's false promotion rate is <= 6% on both salts",
+  "H3_adaptive_allocation_wins": "sequential halving keeps the false promotion rate <= 6% and beats the uniform corrected arm's power by >= 15 points on both salts",
+  "H4_optional_stopping_inflates": "peeking at a fixed-sample boundary four times raises the false promotion rate to >= 1.5x nominal (7.5%) and >= 2x the valid sequential arm on both salts",
+  "H5_ledger_beats_refresh": "the accumulated-evidence ledger keeps the campaign false promotion rate <= 6% and at least halves the refresh arm's rate on both salts",
+  "H6_heldout_effect": "governed promotions have a mean held-out effect >= 0.05 and a false promotion rate <= 0.25x the ungoverned arm's on both salts",
+  "H7_governance": "the signed memory chain verifies, replay is refused, tenant isolation holds, memory grants no authority and tampering is detected, on both salts",
+  "H8_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "GOVERNED_ALPHA_LEDGER_SUPPORTED iff H1-H7 hold; otherwise NOT_SUPPORTED",
+ "salts_commitment": {
+  "salt1": "2a8695a86da3fd3cd401418219aac0fd4c4c05dd65b95bd7aa52db17b51f168c",
+  "salt2": "b21f132324c6875dda35d57a872420cb5daf2f50f8896f3d9dbb67566c332f38"
+ },
+ "engine_sha256": {
+  "cain/alpha_ledger/domain.py": "7d99dd115b26bb0ec28c66171d5744f2509f0a40dd3668cc49db201000731eb0",
+  "cain/alpha_ledger/memory.py": "a00537b9ff98862ff03c83523c80b800c2ee3b6bcf65a558540c46af2eccc99e",
+  "cain/alpha_ledger/run.py": "43158a4307400a8156b40984027e5d2154e5e7e1ec71cea2c4beaeeee3b57b99"
+ },
+ "limits": [
+  "Constructed 40-candidate world with exactly one genuine improvement; deterministic draws from the committed salt.",
+  "The colony is simulated; it is not an LLM or a live MCPGate deployment.",
+  "The boundary is Bonferroni over 40 candidates, so it is conservative; a step-down or e-value procedure would be sharper.",
+  "Held-out effects use 1,024 fresh trials per promoted candidate; they measure the promoted rule, not a business outcome.",
+  "Two salts on one host; external reviewer NOT OBTAINED; not general RSI."
+ ],
+ "namespace_note": "Two concurrent sessions published E461-M (seal 777) and E461-C (seal 778) while this study was frozen. This study publishes as E462-A / ABP with its own bundle, page and claim; no E461 result is used or claimed. The committed salts and the design are unchanged.",
+ "pilot_disclosure": "Design constants (delta 0.07, 40 candidates, 160 blocks, K_MAX 16, 600 campaigns, the H4 1.5x-nominal form and the H6 error-ratio form) were selected on a pilot with two non-sealed salts. The sealed run uses two fresh committed salts and the frozen engine; the pilot salts are not in this bundle."
+}

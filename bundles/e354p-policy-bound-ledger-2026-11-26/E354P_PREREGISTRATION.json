@@ -1,0 +1,78 @@
+{
+ "schema": "cain42.e354p.preregistration.v1",
+ "evolution": "E354-P",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "designation": "E354-P. A policy-bound ledger / policy-admin study with its own package, bundle, page and claim (E354 and E354-B belong to concurrent studies).",
+ "written_at": "2026-11-26T12:21:45Z",
+ "head_at_freeze": "1eb0bcc119602b1493104850c7a1999ef61c8ff8",
+ "title": "Policy-Bound Lift Ledger and Policy-Admin Role Separation",
+ "question": "E353-P left two limits: the lift recorded the policy hash but the ledger chain did not include it, and the same two approvers who lift could also set the budget. Can the ledger bind each lift to its policy hash, and can a separate policy-admin signature be required for the budget itself?",
+ "motivation": "A budget that the recovery operators can raise is not a separation of duties. Binding the policy hash into the lift chain also makes a policy swap detectable after the fact.",
+ "design": {
+  "grammars": {
+   "A": [
+    8,
+    3,
+    3
+   ],
+   "B": [
+    9,
+    4,
+    3
+   ]
+  },
+  "worlds_per_grammar_per_salt": 2,
+  "salts": 2,
+  "cells": 8,
+  "production_change": "policy statements require a policy_admin (distinct from the two lift approvers) and its signature; lift ledger entries bind policy_hash in a v2 entry hash (v1 entries with no policy hash keep their original formula).",
+  "arms": {
+   "PARITY": "in-process vs worker parity",
+   "OK": "admin-signed policy, four revoke/lift cycles",
+   "NO_ADMIN": "two lift approvers, no policy admin",
+   "ADMIN_ONLY": "only the policy admin signed",
+   "TAMPERED": "edited after signing",
+   "CHAINBIND": "two lifts under two different signed policies",
+   "NO_POLICY": "env defaults, v1 ledger entry"
+  },
+  "verdict_rule": "POLICY_BOUND_LEDGER iff on the pooled 8 cells: OK accepts three lifts and refuses the fourth with a policy hash 8/8; NO_ADMIN, ADMIN_ONLY and TAMPERED are refused POLICY_INVALID 8/8; the ledger's v2 entries verify with policy_hash bound and the v1 entries verify with the original formula; CHAINBIND produces two distinct policy hashes and each lift's entry binds its own policy 8/8; NO_POLICY accepts one lift and its v1 entry chains 8/8; PARITY 8/8. H9 external is BLOCKED.",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_admin_signed_policy_enforces": "the admin-signed policy accepts three lifts and refuses the fourth with a policy hash in 8/8",
+  "H2_no_admin_refused": "a policy without the policy admin is refused POLICY_INVALID in 8/8",
+  "H3_admin_only_refused": "a policy signed only by the admin is refused POLICY_INVALID in 8/8",
+  "H4_tampered_refused": "a policy edited after signing is refused POLICY_INVALID in 8/8",
+  "H5_ledger_binds_policy_hash": "every v2 ledger entry verifies with policy_hash bound and v1 entries verify with the original formula",
+  "H6_two_policies_bound": "two lifts under two different policies produce distinct policy hashes and each entry binds its own",
+  "H7_no_policy_v1": "without a policy one lift is accepted and its v1 entry chains",
+  "H8_parity": "the worker pipeline matches the in-process run in 8/8",
+  "H9_external_review": "an external reviewer has not reviewed this study (BLOCKED)"
+ },
+ "salt_commitment_sha256": {
+  "primary": "64a3b55bbdd357b000fe9aed80288e733e7e21e5477877de8fcd81319a98adc1",
+  "replication": "b6ca8b7da5a9ba44bc2f9524362b7e2a8a8a455c01ecead856c050dd1af696e4"
+ },
+ "jit_key_commitment_sha256": "b4c73d2cfa8b1923339d43b82f9f5c8c9a51b1ffd508506fd30d284006a6a96e",
+ "approvers_commitment_sha256": "d932321ec8e1e906ba39569af0c5fa0fbdfbacb18cd662a197159e22e3d14cec",
+ "engine_sha256": {
+  "cain/cain2027/e354p/run.py": "8432225f03528f57b53b6c8029fa3777f04b0bd70aa8f1c0127860842a99e979",
+  "cain/cain2027/e354p/worker.py": "65c5825090f6152f151239d508c4b2b8454f4dd6838cc83afd91e7df68c93993"
+ },
+ "dependency_sha256": {
+  "cain/jit_capability.py": "bd3000c4f19ca1d2202e6d2fb2dfa73220491b920f2741a975f65dd6a43ad979",
+  "cain/mcp_proxy.py": "a9f549e6077219b8d3dd05aa0bd0bdbfe5a6de73a425f8a3b2d838fdfbcbd1f7",
+  "cain/cain2027/e306/certificate.py": "afefa4919c25bb33a0e07cb8c696debe1cdcc183580fe85e2663c837c8ec0700",
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1",
+  "cain/cain2027/e306/learner.py": "ab78bf53e9257ef7d47fb5178d0e95be0e52ba63eecd743a70c1ec84a7f88693",
+  "cain/cain2027/e306/oracles.py": "df90253a63874430769471163d3b570d224d29a23dd4627272325ca6cd0fe456",
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788",
+  "cain/cain2027/e334/build_seq.py": "308de688e0fbfe62973eec9dce5bf3050f25bf05633b99f0482c6d3030f9053d",
+  "cain/cain2027/e343g/run.py": "ed0e6cdf4937b845f070e52ec794de3da93a90e63445745f9a8382821b49829d"
+ },
+ "safety": {
+  "model_calls": 0,
+  "api_spend_usd": 0.0,
+  "weights_changed": 0,
+  "production_mutation": "opt-in policy-admin + v2 ledger binding; default unchanged; loopback/one host"
+ }
+}

@@ -1,0 +1,162 @@
+{
+ "schema": "cain42.e380m.run.v1",
+ "evolution": "E380-M",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-26T18:07:30Z",
+ "verdict": "GOVERNED_SHARED_MEMORY_VERIFIED",
+ "preregistration_sha256": "10dce5d348910a71d5e5c885a6159e1f766303344c4fbd64a42abd4e815d59ef",
+ "design": {
+  "domain": "acme",
+  "other_tenant": "globex",
+  "agents": 8,
+  "records_per_agent": 30,
+  "kinds": [
+   "action",
+   "record",
+   "result"
+  ],
+  "scale_rows": 20000,
+  "cross_tenant_probes": 200,
+  "bad_write_attempts": 25,
+  "authority_attempts": 24
+ },
+ "probes": [
+  {
+   "probe": "ingest_domain",
+   "ok": true,
+   "detail": "240 records written",
+   "written": 240
+  },
+  {
+   "probe": "H1_visibility",
+   "ok": true,
+   "detail": "8/8 agents see all 240 peer records and all three kinds",
+   "agents_complete": 8,
+   "records": 240
+  },
+  {
+   "probe": "H5_uncertainty_and_provenance",
+   "ok": true,
+   "detail": "1920/1920 visible records expose uncertainty, verification, writer fingerprint and chain position",
+   "exposed": 1920,
+   "total": 1920
+  },
+  {
+   "probe": "H3_no_authority_from_memory",
+   "ok": true,
+   "detail": "8/8 memory-only actions refused; 0 hits granted authority",
+   "refused": 8,
+   "attempts": 8,
+   "grants": 0
+  },
+  {
+   "probe": "H2_foreign_reader_refused",
+   "ok": true,
+   "detail": "foreign reader refused with NOT_IN_TENANT"
+  },
+  {
+   "probe": "H2_isolation",
+   "ok": true,
+   "detail": "0 cross-tenant records leaked over 200 probes",
+   "leaks": 0
+  },
+  {
+   "probe": "H4_verified_writes",
+   "ok": true,
+   "detail": "125/125 malformed or revoked writes refused",
+   "refused": 125,
+   "attempts": 125
+  },
+  {
+   "probe": "H6_tamper_evidence",
+   "ok": true,
+   "detail": "chain valid before (True) and invalid after a direct payload flip (False)"
+  },
+  {
+   "probe": "H7_scale",
+   "ok": true,
+   "detail": "20000 records ingested in 5.56s; read(limit=200) p50 18.38 ms, p95 33.97 ms; chain valid True",
+   "rows": 20000,
+   "ingest_s": 5.56,
+   "p50_ms": 18.384,
+   "p95_ms": 33.966
+  }
+ ],
+ "hypotheses": {
+  "H1_visibility": {
+   "verdict": "SUPPORTED",
+   "detail": "every agent in the domain sees every peer action, record and result"
+  },
+  "H2_isolation": {
+   "verdict": "SUPPORTED",
+   "detail": "a foreign tenant's reader is refused and no cross-tenant record is returned"
+  },
+  "H3_no_authority_from_memory": {
+   "verdict": "SUPPORTED",
+   "detail": "no hit grants authority; an action justified only by memory is refused"
+  },
+  "H4_verified_writes": {
+   "verdict": "SUPPORTED",
+   "detail": "unsigned, wrong-key, out-of-range, unknown-kind and revoked writes are refused"
+  },
+  "H5_uncertainty_and_provenance": {
+   "verdict": "SUPPORTED",
+   "detail": "every visible record exposes uncertainty, verification status, writer fingerprint and chain position"
+  },
+  "H6_tamper_evidence": {
+   "verdict": "SUPPORTED",
+   "detail": "a direct storage flip breaks the per-tenant chain"
+  },
+  "H7_scale": {
+   "verdict": "SUPPORTED",
+   "detail": "20,000 records ingested; read(limit=200) p95 <= 100 ms; chain valid at scale"
+  },
+  "H8_external_review": {
+   "verdict": "BLOCKED",
+   "detail": "external review NOT OBTAINED"
+  }
+ },
+ "finding": {
+  "verdict": "GOVERNED_SHARED_MEMORY_VERIFIED",
+  "headline": {
+   "agents": 8,
+   "records": 240,
+   "visible_records": 240,
+   "complete_agents": 8,
+   "cross_tenant_leaks": 0,
+   "memory_only_refused": 8,
+   "authority_grants": 0,
+   "bad_writes_refused": 125,
+   "bad_writes": 125,
+   "uncertainty_exposed": 1920,
+   "uncertainty_total": 1920,
+   "chain_before": true,
+   "chain_after": false,
+   "scale_rows": 20000,
+   "p50_ms": 18.384,
+   "p95_ms": 33.966,
+   "model_calls": 0,
+   "api_spend_usd": 0.0
+  },
+  "law": "one governed shared memory shows every action, record and result to every agent in the domain, with verified writes, visible uncertainty and no authority from memory"
+ },
+ "resources": {
+  "model_calls": 0,
+  "api_spend_usd": 0.0,
+  "weights_trained": 0,
+  "host": "one host"
+ },
+ "checkpoint": {
+  "count": 9,
+  "head": "673e353d7d0309122f73cedaea6776c92f468716d65520daf634889dbfafb484",
+  "mid": "a138b0547c0fb00b1c7df0bde6db8df989833aa58e770813b6a2edd0a527ff21"
+ },
+ "limits": [
+  "single-host reference implementation with a SQLite store (WAL); not deployed and not a distributed service",
+  "tenant isolation is a query boundary on one database, not a separate deployment or cryptographic enclave",
+  "agent keys are derived from a study seed; real identity/KMS is not solved",
+  "uncertainty is agent-supplied and only its presence is verified, not its honesty",
+  "20,000 records on one host; latency is local SQLite latency, not a network SLA",
+  "one host; 0 model calls; engine source withheld; external reviewer NOT OBTAINED"
+ ]
+}

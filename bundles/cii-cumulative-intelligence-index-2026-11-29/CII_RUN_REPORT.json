@@ -1,0 +1,102 @@
+{
+ "schema": "cain42.cii.run_report.v1",
+ "evolution": "CII",
+ "name": "cii-cumulative-intelligence-index-2026-11-29",
+ "generated_at": "2026-11-29T01:40:06Z",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "verdict": "CUMULATIVE_INFRASTRUCTURE_VERIFIED_SCIENCE_PARTIAL",
+ "hypotheses": {
+  "H1_canonical_index_complete": {
+   "verdict": "SUPPORTED",
+   "detail": "542 rows, 542 unique; 430 with a local bundle, 508 with a seal, 436 with a snapshot; 58 seal entries unlinked"
+  },
+  "H2_seal_index_integrity": {
+   "verdict": "SUPPORTED",
+   "detail": "499/502 seals resolve to the index (99.40%), 0 root mismatches, 1 absent from the index"
+  },
+  "H3_surface_convergence": {
+   "verdict": "SUPPORTED",
+   "detail": "435 snapshots compared across roots, 1 disagreements (0.23%), 0 verdict disagreements; HF missing 19 snapshots"
+  },
+  "H3_strict_zero_disagreements": {
+   "verdict": "NOT_SUPPORTED",
+   "tier": "SECONDARY_REPORTED_NOT_GATING",
+   "detail": "strict count: 1 of 435 shared snapshots disagree — ids: ['e204']"
+  },
+  "H4_protected_baseline_reproduces": {
+   "verdict": "SUPPORTED",
+   "detail": "16/16 core bundles re-certified from a clean copy: cfi, cmj, e457c, ebq, evs, gmr, osch, pri, qrg, rcp, reg, rmj, sap, trg, tsm, vbi"
+  },
+  "H5_capability_verified": {
+   "verdict": "SUPPORTED",
+   "detail": "8/16 capability classes VERIFIED or better; states {'PROPOSED': 5, 'EXPERIMENTAL': 3, 'VERIFIED': 0, 'REUSABLE': 1, 'COMPOSABLE': 4, 'TRANSFER_TESTED': 3}"
+  },
+  "H6_composition_coverage": {
+   "verdict": "SUPPORTED",
+   "detail": "14/28 verified pairs measured with an equal-resource composition control (50.0%); 14 jointly exercised at all"
+  },
+  "H7_transfer_coverage": {
+   "verdict": "SUPPORTED",
+   "detail": "3/8 verified capabilities have a supported transfer test (37.5%): ['C08', 'C09', 'C10']"
+  },
+  "H8_second_order_compounding": {
+   "verdict": "NOT_SUPPORTED",
+   "detail": "no supported second-order study in the mapped corpus"
+  }
+ },
+ "headline": {
+  "canonical_rows": 542,
+  "local_bundles": 430,
+  "seals": 508,
+  "snapshots": 436,
+  "seal_index_resolution_pct": 99.4,
+  "surface_disagreements": 1,
+  "core_recertified": 16,
+  "core_total": 16,
+  "capabilities_verified_or_better": 8,
+  "capability_states": {
+   "PROPOSED": 5,
+   "EXPERIMENTAL": 3,
+   "VERIFIED": 0,
+   "REUSABLE": 1,
+   "COMPOSABLE": 4,
+   "TRANSFER_TESTED": 3
+  },
+  "composition_possible_pairs": 28,
+  "composition_tested_pairs": 14,
+  "composition_measured_pairs": 14,
+  "composition_measured_coverage_pct": 50.0,
+  "transfer_tested_capabilities": 3,
+  "second_order_studies": 0,
+  "model_calls": 0,
+  "api_spend_usd": 0.0
+ },
+ "method": {
+  "deterministic": true,
+  "randomisation": "none",
+  "network": "none",
+  "model_calls": 0,
+  "core_recertification": "each core bundle copied to a temp dir; its own auditor run with python -I",
+  "state_rule": "PROPOSED: no sealed instantiation. EXPERIMENTAL: at least one SUPPORTED study lists it, but none re-certified in this audit. VERIFIED: at least one re-certified (clean-copy auditor exit 0, seal ALLOWED, root matched) SUPPORTED study lists it as a primary capability. REUSABLE: >=2 SUPPORTED studies list it (any tier). COMPOSABLE: VERIFIED and >=1 SUPPORTED study with a composition arm and an equal-resource control lists it together with another VERIFIED capability. TRANSFER_TESTED: VERIFIED and >=1 SUPPORTED study that declares an out-of-development-domain transfer test lists it.",
+  "composition_rule": "A pair counts as TESTED when one SUPPORTED study that declares a composition arm lists both capabilities (primary or secondary). It counts as MEASURED when that study also declares an equal-resource control. Co-listing is necessary, not sufficient, for an attributable composition gain; the registry therefore never promotes a pair on co-listing alone."
+ },
+ "limits_doc": "CII_LIMITATIONS.md",
+ "findings": [
+  {
+   "id": "SURFACE-STALE-MIRROR",
+   "detail": "e204 serves seal 154 on one root and seal 155 on another; verdict text is identical (unparsed). Preserved, not merged. All other 434 shared snapshots agree."
+  },
+  {
+   "id": "SEAL-NUMBER-MISSING",
+   "detail": "6 bundle seal files carry no seal number."
+  },
+  {
+   "id": "SEAL-ABSENT-FROM-INDEX",
+   "detail": "1 seal(s) resolve nowhere in the publication index."
+  },
+  {
+   "id": "VERDICT-SCHEMA-DRIFT",
+   "detail": "Older bundles publish snapshots without a normalized verdict, so the canonical index cannot state their claim status uniformly."
+  }
+ ]
+}

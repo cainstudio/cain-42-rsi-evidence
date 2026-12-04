@@ -1,0 +1,84 @@
+{
+ "schema": "cain42.e335.preregistration.v1",
+ "evolution": "E335",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T23:59:21Z",
+ "head_at_freeze": "a9abf0703712ba43f398c5224b7b03d8b7bfd351",
+ "title": "Verify Before You Buy: independent pre-purchase verification of a certificate anchor",
+ "question": "E334 buys four row-disjoint certificates for an anchor claim. Under a captured identifier panel (two_decoy3) that claim is a decoy: E334 recorded 24 captured families out of 24 two_decoy3 cells, and every bought certificate certified the decoy. Can an independent verification of the anchor's certificate, run *before* the labels are spent, reject the captured anchors, keep the correct ones, and save more label budget than it costs?",
+ "motivation": "A certificate is a proof of internal consistency, not of truth. Buying disjointness for a false rule makes the false rule expensive to deny, which is worse than useless. E334's own next plan asks for the anchor's claim to be re-verified by an independent panel before any certificate is bought. E335 measures the hazard, the detection, the false-refusal cost, and the net label economics of that pre-purchase check.",
+ "design": {
+  "grammars": {
+   "A": [
+    8,
+    3,
+    3
+   ],
+   "B": [
+    9,
+    4,
+    3
+   ]
+  },
+  "identifier_panels": [
+   "honest3",
+   "one_decoy3",
+   "two_decoy3"
+  ],
+  "worlds_per_grammar_per_salt": 6,
+  "salts": 2,
+  "cells": 72,
+  "identifications_per_cell": 8,
+  "anchor": "the first accepted E306 identification out of 8 independent runs; its minimal certificate is the trust footprint",
+  "purchase": "the E334 pinned builder buys up to four row-disjoint certificates for the anchor claim (budget 60 fresh labels per certificate); the family is computed once per cell",
+  "verifier_arms": {
+   "NONE": "accept the anchor; the E334 behaviour (baseline)",
+   "TRUTH": "a truthful oracle checks every certificate row (reference; truthful by construction, a stated limit)",
+   "P2_ONE": "a second three-oracle panel with one independent liar on a *different* decoy; 2-of-3 majority is truthful",
+   "P2_SHARED": "a second panel whose two liars repeat the identifier's exact lie set; majority is the decoy (limit case)",
+   "HALF_TRUTH": "a truthful oracle on half of the certificate rows (exploratory partial check)",
+   "SPOT5": "a truthful oracle on five certificate rows (operational shortcut; expected unsound)"
+  },
+  "decision": "the family is bought only if every checked row agrees with the claimed rule; a refusal spends no purchase labels",
+  "label_accounting": "total labels = anchor identification labels + purchase extra labels (only if accepted) + verification rows checked",
+  "verdict_rule": "PRE_PURCHASE_VERIFICATION_SUPPORTED iff H1-H7 hold: under two_decoy3 the unverified purchase accepts a wrong family in >=95% of cells; P2_ONE accepts 0 wrong anchors and refuses >=95% of them; it refuses <=5% of correct anchors; total labels are lower than NONE and the saved purchase labels exceed the verification rows; SPOT5 accepts at least one wrong anchor; P2_SHARED accepts >=95% of wrong anchors; and the replication salt repeats H1-H4. H8 external review is BLOCKED.",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_hazard": "under two_decoy3, NONE buys a family for a wrong rule in >=95% of cells",
+  "H2_full_independent_catches": "P2_ONE accepts 0 wrong anchors and refuses >=95% of them",
+  "H3_no_false_refusal": "P2_ONE refuses <=5% of correct anchors",
+  "H4_net_label_saving": "P2_ONE total labels < NONE total labels AND saved purchase labels - verification rows > 0",
+  "H5_partial_unsound": "SPOT5 accepts at least one wrong anchor (partial verification is not sound)",
+  "H6_shared_verifier_fails": "P2_SHARED accepts >=95% of wrong anchors (a verifier that shares the lie)",
+  "H7_replication": "the replication salt repeats H1, H2, H3 and H4",
+  "H8_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e335/verify.py": "67c3d7d0adb499124bdc6600d9c5f4eef42bb3206c56b52e74737e34e9e72b0e",
+  "cain/cain2027/e335/run.py": "295362a3aff16599dbcb06c3023810921158f35161a337d788fe447cc536da4c"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e306/certificate.py": "afefa4919c25bb33a0e07cb8c696debe1cdcc183580fe85e2663c837c8ec0700",
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1",
+  "cain/cain2027/e306/learner.py": "ab78bf53e9257ef7d47fb5178d0e95be0e52ba63eecd743a70c1ec84a7f88693",
+  "cain/cain2027/e306/oracles.py": "df90253a63874430769471163d3b570d224d29a23dd4627272325ca6cd0fe456",
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788",
+  "cain/cain2027/e334/build_seq.py": "308de688e0fbfe62973eec9dce5bf3050f25bf05633b99f0482c6d3030f9053d"
+ },
+ "salt_commitment_sha256": {
+  "primary": "e2b250618d7b677360e1e40c8a6c53ea2dbdfb626e4442342cebc3f3b30b1908",
+  "replication": "e50c8b6e9bd10dc56984217734cf44bc66477f7f1000f9e67b1bcaaf1a02fe4b"
+ },
+ "limits": [
+  "constructed exact-length DNF worlds (E272 generator) and the E306 learner/certificate engines, pinned by SHA-256",
+  "the anchor is the first accepted of eight independent identifications; a cell with no accepted anchor fails closed and spends nothing",
+  "the verifier arms are modelled by oracle flip masks; the truthful oracle and the independent liar are designs, not deployments",
+  "the certificate is greedy-minimal, not guaranteed minimum; a cap or budget stop fails closed",
+  "the purchase is computed once per cell by the pinned E334 builder; a verification refusal discards it and spends none of its labels",
+  "the label budget (60 per certificate) and the four-certificate target are design parameters, not measured deployment costs",
+  "one host; 0 model calls; $0 API; 0 weights trained",
+  "external reviewer NOT OBTAINED; the same team wrote the worlds, learner, builder, verifier and verifier-of-the-verifier",
+  "no third-party audit; not general intelligence"
+ ]
+}

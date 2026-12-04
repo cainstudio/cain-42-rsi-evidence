@@ -1,0 +1,91 @@
+{
+ "schema": "cain42.e320.preregistration.v1",
+ "evolution": "E320",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T19:46:10Z",
+ "head_at_freeze": "e8343cf1f428651679c6be1fd5d259e927db17b1",
+ "title": "Verification-budgeted exact identification: the anchor-rate curve",
+ "question": "Within a fixed anchor pool, does deferring the pool until the surviving rule set is small recover more exact identifications than paying every tie immediately, at the same total cost?",
+ "motivation": "E303's tie-only truthful anchor was exact and live when free (128/128, 0 false accepts, 6.87% anchor queries overall). A deployment pays for external verification, so E320 caps the anchor rate at 5%, 10% and 20% of labels used, plus no anchor at all, and measures the exactness/liveness curve under the same decoy adversary. A tie that the budget cannot pay for is skipped, never guessed.",
+ "design": {
+  "grammars": {
+   "A": {
+    "features": 8,
+    "terms": 3,
+    "literals": 3
+   },
+   "B": {
+    "features": 9,
+    "terms": 4,
+    "literals": 3
+   }
+  },
+  "panels": [
+   "honest4",
+   "one_decoy4",
+   "two_decoy4",
+   "two_disjoint4"
+  ],
+  "arms": [
+   "ALWAYS",
+   "POOL05",
+   "DEFER05",
+   "POOL10",
+   "DEFER10",
+   "NONE"
+  ],
+  "budget_rule": "POOL05/POOL10: at most floor(frac * 100) anchors, pay every tie; DEFER05/DEFER10: same pool, pay a tie only while the surviving rule set is <= 16; NONE never anchors; ALWAYS anchors every tie",
+  "adversary": "decoy-preserving: a liar answers the decoy rule's label on every row where the decoy differs from the truth, and the truth otherwise; the decoy differs from the truth by one literal",
+  "warm_start": "up to 60 labels of minimal-cover active queries (cover cap 800) before sound enumeration",
+  "worlds": {
+   "per_grammar_per_salt": 8,
+   "salts": 2,
+   "total": 128
+  },
+  "claims": 768,
+  "seed_labels": 20,
+  "pin_budget": 100,
+  "enum_cap": 300000,
+  "enum_max_nodes": 3000000,
+  "seed_rule": "seed = int.from_bytes(sha256('e320|<salt>|<grammar>|<index>')[:8], 'big')",
+  "checkpoint": "SHA-256 hash chain over every claim row; mid-chain and head recomputed",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_defer_beats_pool05": "DEFER05 accepted-correct > POOL05 on primary two-decoy claims (deferring until the survivor set is small beats paying every tie)",
+  "H2_defer10_ge_pool10": "DEFER10 accepted-correct >= POOL10 on primary two-decoy claims",
+  "H3_defer05_near_full": "DEFER05 accepted-correct >= 90% of ALWAYS on primary two-decoy claims",
+  "H4_no_false": "no budget arm (POOL05, DEFER05, POOL10, DEFER10, NONE) accepts a wrong rule in any claim",
+  "H5_replication": "the replication salt meets H1-H3 with zero budget-arm false accepts",
+  "H6_none_safe_not_live": "NONE accepts 0 wrong rules and fails closed more often than ALWAYS on primary two-decoy claims",
+  "H7_external_review": "external review is BLOCKED"
+ },
+ "verdict_rule": "DEFERRED_ANCHORING_SUPPORTED iff H1-H6; H7 external review is BLOCKED. A skipped tie is never a guessed label; every cap or label-budget stop fails closed.",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "hypothesis": "H7_external_review"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e320/world.py": "6d5fef00e77770ffbd329e98832cfbf32a27268c58971ae1e019aa650b32687b",
+  "cain/cain2027/e320/oracles.py": "b83bf4ac02e14794a15a6cc4ed3f24984a4669a9e3453f18a2a4c6666a63d0f6",
+  "cain/cain2027/e320/enumerate.py": "5dda7085327dc5ad2f83c6d7e70d490e4e9fd43390b966f82f05a0225aebaf60",
+  "cain/cain2027/e320/covers.py": "7bc35e90e2ad0f3a662c482da4c63c775809217bfb6bd38b75154123d2ff4909",
+  "cain/cain2027/e320/identify.py": "72b07558a5b4e50e747996b6028f7d4b044a77ff6cd5fad21c7187903ea169b3",
+  "cain/cain2027/e320/run.py": "2098312bea159c0f28287d4ea30dd130f7fc5ef5eec6cef5d373c30333efc362"
+ },
+ "salt_commitment_sha256": {
+  "primary": "3006497cc3d8666eb6eab499578f6228f2bcfe54fcb88bee92a73c58e4a41839",
+  "replication": "71708a6c999d1584efbce6425ea8699b383053fc55f9bf995eb90a87a996cbaf"
+ },
+ "limits": [
+  "constructed exact-length DNF worlds; two grammars; one decoy mutation per world",
+  "the decoy-preserving liar is a designed adversary, not an optimal one",
+  "the anchor is truthful by construction; its cost is modelled as a query rate, not money",
+  "the warm start is a bounded minimal-cover heuristic (cap 800), not a proof",
+  "8 worlds per grammar per panel per salt; 128 world-panel units; 768 claims",
+  "a skipped tie is never a guessed label; cap or budget stops fail closed",
+  "truth is used only for scoring and the reported truth-in-surviving-set check",
+  "external reviewer NOT OBTAINED; same team wrote worlds, adversary, learner and verifier",
+  "no third-party audit; no model call; no API spend; not general intelligence"
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "schema": "cain42.e340.preregistration.v1",
+ "evolution": "E340",
+ "title": "Pooled certificate audits under a noisy label oracle",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_at": "2026-11-26T00:46:22Z",
+ "question": "Every audit in this line assumed exact labels. A real verifier may read a wrong label with probability eps. Does count-only auditing survive label noise, how does pooling change the false-refusal rate, and what does a count tolerance buy and cost?",
+ "design": {
+  "worlds": "E306 exact-length DNF (A 8/3/3, B 9/4/3), E272 generator, pinned SHA-256",
+  "panels": [
+   "honest3",
+   "two_decoy3"
+  ],
+  "cells": "2 fresh salts x 2 grammars x 6 worlds x 2 panels = 48 identifications",
+  "learner": "E306 warm-start pinning front end (pinned SHA-256)",
+  "certificate": "E306 greedy-minimal certificate over the query trace (pinned SHA-256)",
+  "noise": "each queried label is flipped independently with probability eps before the count is taken; the counter is otherwise exact",
+  "tolerance": "a group passes when |claimed count - observed count| <= t; the audit rejects on the first group beyond t",
+  "arms": [
+   "ROW_EXACT",
+   "G8_3_EXACT",
+   "ROW_E01",
+   "G8_3_E01",
+   "ROW_E05",
+   "G8_3_E05",
+   "G8_3_E10",
+   "G8_3_E05_T1",
+   "G8_6_E05_T1",
+   "G8_3_E05_T2",
+   "G2_3_E05_T1",
+   "G16_3_E05_T1"
+  ],
+  "monte_carlo": "100 independent draws per certificate and arm",
+  "zero_model_calls": true,
+  "api_spend_usd": 0.0
+ },
+ "hypotheses": {
+  "H1_exact_arms_replicate": "ROW_EXACT detects >=0.999 and refuses 0 honest claims on both salts; G8_3_EXACT detects >=0.999 at <=0.5x the row audit's queries.",
+  "H2_one_percent_manageable": "At eps=1% and tolerance 0, G8_3 refuses <=15% of honest certificates and detects >=99% of captured wrong rules.",
+  "H3_five_percent_breaks_specificity": "At eps=5% and tolerance 0, G8_3 refuses >=70% of honest certificates while detecting >=99% of captured wrong rules.",
+  "H4_pooling_amplifies_noise": "At eps=5% and tolerance 0, the row audit refuses at least 20 percentage points fewer honest certificates than G8_3 does.",
+  "H5_tolerance_recovers_liveness": "At eps=5%, G8_3 with tolerance 1 refuses <=25% of honest certificates and still detects >=75% of captured wrong rules.",
+  "H6_tolerance_two_trades_more": "At eps=5%, tolerance 2 refuses fewer honest certificates than tolerance 1 AND detects fewer captured wrong rules than tolerance 1 (both strict).",
+  "H7_repetition_under_noise": "At eps=5% with tolerance 1, G8_6 detects at least 5 percentage points more captured wrong rules than G8_3 AND refuses at least 5 percentage points more honest certificates.",
+  "H8_replication": "The replication salt repeats the H2-H7 directions.",
+  "H9_external_review": "An outside reviewer has examined this study (expected BLOCKED)."
+ },
+ "decision_rule": "Verdict NOISY_AUDIT_BOUNDARY_SUPPORTED only if H1-H8 are all SUPPORTED (H9 excluded as BLOCKED); any NOT_SUPPORTED among H1-H8 makes it NOT_SUPPORTED.",
+ "calibration": "Thresholds were calibrated on the published E338 raw rows (OMEGA-000000313) with a separate Monte Carlo; E340 draws fresh salts and fresh worlds. This is disclosed; the thresholds are set from the mechanism, not fitted to E340.",
+ "salt_commitment_sha256": {
+  "primary": "85d034e0cc135af76418ca27bc5d9611655876115cb4281fe69f686793b91a52",
+  "replication": "6d46c898df772c762389791356412835522f9ee971d40c8c6ea29cafbb3ece82"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1",
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788",
+  "cain/cain2027/e306/learner.py": "ab78bf53e9257ef7d47fb5178d0e95be0e52ba63eecd743a70c1ec84a7f88693",
+  "cain/cain2027/e306/certificate.py": "afefa4919c25bb33a0e07cb8c696debe1cdcc183580fe85e2663c837c8ec0700",
+  "cain/cain2027/e306/oracles.py": "df90253a63874430769471163d3b570d224d29a23dd4627272325ca6cd0fe456",
+  "cain/cain2027/e336/pooled.py": "9d66c1d29660f91b74d8986eacbab2e9b0d76ba652a7bd9e2a8763a002e6322c",
+  "cain/cain2027/e340/noise.py": "94833aa13abfa7b9b3613eb6477ad094b38806bc436ed4e22afdba38f4b45f57",
+  "cain/cain2027/e340/run.py": "7837c8a9d052faceee2186f78ff2f2499f61876b7c1eade69a02ecde3f1dae62"
+ },
+ "external_review": "NOT_OBTAINED",
+ "limits": [
+  "constructed exact-length DNF worlds; label noise is independent and fixed-rate",
+  "the counter is otherwise exact; money, latency and privacy budget are not priced",
+  "tolerance accepts a bounded count difference; 100 Monte Carlo draws per cell and arm",
+  "certificates are greedy-minimal, not guaranteed minimum",
+  "same team wrote worlds, learner, noise model and verifier; no third-party audit",
+  "not general intelligence; AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL"
+ ]
+}

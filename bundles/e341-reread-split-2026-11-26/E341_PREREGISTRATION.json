@@ -1,0 +1,78 @@
+{
+ "schema": "cain42.e341.preregistration.v1",
+ "evolution": "E341",
+ "title": "Re-reading and splitting under a noisy label oracle",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_at": "2026-11-26T00:56:44Z",
+ "question": "E340 showed a static count tolerance buys liveness at a detection price. Can an error-correcting policy do better? Re-reading a group should outvote a noise-induced count error while a true mismatch survives; splitting a flagged group to its rows should resolve it. Which restores detection, which restores liveness, and what do the label reads cost?",
+ "design": {
+  "worlds": "E306 exact-length DNF (A 8/3/3, B 9/4/3), E272 generator, pinned SHA-256",
+  "panels": [
+   "honest3",
+   "two_decoy3"
+  ],
+  "cells": "2 fresh salts x 2 grammars x 6 worlds x 2 panels = 48 identifications",
+  "learner": "E306 warm-start pinning front end (pinned SHA-256)",
+  "certificate": "E306 greedy-minimal certificate over the query trace (pinned SHA-256)",
+  "noise": "each label read is flipped independently with probability eps",
+  "policies": {
+   "T0": "reject a group when the first count differs",
+   "T1": "reject when |count - claim| > 1",
+   "R3": "three independent reads per group, median count, tolerance 0",
+   "SEL": "one read; accept on agreement, otherwise two more reads and the median",
+   "SPLIT": "one read; accept on agreement, otherwise audit the group's rows individually"
+  },
+  "arms": [
+   "G8_T0_E01",
+   "G8_T1_E01",
+   "G8_R3_E01",
+   "G8_SEL_E01",
+   "G8_SPLIT_E01",
+   "G8_T0_E05",
+   "G8_T1_E05",
+   "G8_R3_E05",
+   "G8_SEL_E05",
+   "G8_SPLIT_E05",
+   "ROW_EXACT"
+  ],
+  "monte_carlo": "100 independent draws per certificate and arm",
+  "zero_model_calls": true,
+  "api_spend_usd": 0.0
+ },
+ "hypotheses": {
+  "H1_static_tolerance_tradeoff_replicates": "At eps=5%, static +/-1 tolerance (G8_T1_E05) refuses <=20% of honest certificates and detects <=85% of captured wrong rules.",
+  "H2_reread_restores_detection_not_liveness": "At eps=5%, three-read median at tolerance 0 (G8_R3_E05) detects >=99% but still refuses >=40% of honest certificates.",
+  "H3_low_noise_reread_wins": "At eps=1%, three-read median at tolerance 0 (G8_R3_E01) detects >=99% and refuses <=10% of honest certificates.",
+  "H4_selective_re_read_is_cheap": "At eps=1%, selective re-read (G8_SEL_E01) matches full three-read detection within 2 points and uses <=70% of its mean label reads on honest certificates.",
+  "H5_tolerance_hides_at_low_noise": "At eps=1%, static +/-1 tolerance (G8_T1_E01) detects <=85% while refusing <=5%.",
+  "H6_split_beats_reread_at_high_noise": "At eps=5%, split-on-mismatch (G8_SPLIT_E05) refuses at least 8 points fewer honest certificates than the three-read median and detects >=99%.",
+  "H7_replication": "The replication salt repeats the H1-H6 directions.",
+  "H8_external_review": "An outside reviewer has examined this study (expected BLOCKED)."
+ },
+ "decision_rule": "Verdict REREAD_BOUNDARY_SUPPORTED only if H1-H7 are all SUPPORTED (H8 excluded as BLOCKED); any NOT_SUPPORTED among H1-H7 makes it NOT_SUPPORTED.",
+ "calibration": "Thresholds were calibrated on the published E338 raw rows (OMEGA-000000313) with a separate 60-draw Monte Carlo; E341 draws fresh salts and fresh worlds. Disclosed; thresholds are set from the mechanism, not fitted to E341.",
+ "salt_commitment_sha256": {
+  "primary": "381c944149b2acee33d8b765350d414f3853848afaeb05091fb3a5a5634a47d8",
+  "replication": "6294f01bd711afb232914b9bda96e4cf63505dc1bc87f2e88444d731d76593fe"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1",
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788",
+  "cain/cain2027/e306/learner.py": "ab78bf53e9257ef7d47fb5178d0e95be0e52ba63eecd743a70c1ec84a7f88693",
+  "cain/cain2027/e306/certificate.py": "afefa4919c25bb33a0e07cb8c696debe1cdcc183580fe85e2663c837c8ec0700",
+  "cain/cain2027/e306/oracles.py": "df90253a63874430769471163d3b570d224d29a23dd4627272325ca6cd0fe456",
+  "cain/cain2027/e336/pooled.py": "9d66c1d29660f91b74d8986eacbab2e9b0d76ba652a7bd9e2a8763a002e6322c",
+  "cain/cain2027/e341/reread.py": "228ea2e85f3592090740697d763320ffe374c40aa79b69e505a2d48197337bde",
+  "cain/cain2027/e341/run.py": "54e08f1d8fc5253e8a578c4e041a34d033079a4ed11aa96dad0d1fa7d3bb557c"
+ },
+ "external_review": "NOT_OBTAINED",
+ "limits": [
+  "constructed exact-length DNF worlds; label noise is independent and fixed-rate",
+  "the counter is otherwise exact; one label read per row, no money or latency price",
+  "three-read median and split-on-mismatch are fixed policies",
+  "100 Monte Carlo draws per cell and arm",
+  "certificates are greedy-minimal, not guaranteed minimum",
+  "same team wrote worlds, learner, noise model and verifier; no third-party audit",
+  "not general intelligence; AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL"
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "schema": "cain42.e358c.preregistration.v1",
+ "evolution": "E358-C",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T13:06:58Z",
+ "head_at_freeze": "aeb25e8fccdb5219de542dd516150bd989e6765d",
+ "title": "The Full Governed-Recovery Contract in One Sequence",
+ "question": "Do the gates built across this line hold together end to end: a policy signed by two approvers and a separate policy admin, per-epoch and lifetime quotas, a v2 policy-bound ledger, and a live PBFT anchor-before-accept, with every refusal path failing closed?",
+ "motivation": "Each gate was proven separately. This sequence exercises them in one run: a lift is accepted only when the policy, the quota and the Byzantine anchor all hold; second lifts, quota exhaustion, a missing admin, an unreachable anchor and a tampered receipt must all fail closed.",
+ "design": {
+  "kind": "live end-to-end contract",
+  "policy": "ok.json: two approvers + admin carol, lifetime 2, 1 lift/epoch; no_admin.json: missing carol",
+  "sequence": {
+   "L1": "agent A epoch 1, anchored",
+   "L2": "agent A epoch 2, anchored",
+   "B1": "agent B epoch 1, anchored",
+   "SECOND": "agent B same epoch again -> per-epoch budget",
+   "QUOTA": "agent A third lifetime lift -> quota",
+   "NO_ADMIN": "policy missing the admin -> POLICY_INVALID",
+   "DOWN": "unreachable anchor -> ANCHOR_FAILED, no row"
+  },
+  "verdict_rule": "GOVERNED_RECOVERY_END_TO_END iff L1/L2/B1 are accepted with a policy hash and an anchor sequence; their receipts verify offline; the second same-epoch lift is refused LIFT_BUDGET_EXHAUSTED; the third lifetime lift is refused LIFT_QUOTA_EXHAUSTED; the no-admin policy is refused POLICY_INVALID; the unreachable anchor fails with ANCHOR_FAILED and writes no row; a tampered receipt is NOT_VERIFIED; the ledger has three policy-bound anchored entries in a valid chain. H8 external review is BLOCKED.",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_policy_admin_and_anchor": "L1 is accepted with a policy hash and a live anchor sequence",
+  "H2_lifetime_quota": "L1 and L2 are accepted and the third lifetime lift is refused LIFT_QUOTA_EXHAUSTED",
+  "H3_per_epoch_budget": "a second lift in the same epoch is refused LIFT_BUDGET_EXHAUSTED",
+  "H4_no_admin_refused": "a policy without the policy admin is refused POLICY_INVALID",
+  "H5_anchor_down_fails_closed": "an unreachable anchor refuses the lift with ANCHOR_FAILED and writes no row",
+  "H6_receipts_and_tamper": "the three receipts verify offline and a tampered receipt is NOT_VERIFIED",
+  "H7_policy_bound_chain": "the ledger has three policy-bound anchored entries in a valid chain",
+  "H8_external_review": "an external reviewer has not reviewed this study (BLOCKED)"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e358c/run.py": "9e09137b5b54be29c8545c259352625134aa61256ea242a9e3a719977e87cc6d"
+ },
+ "dependency_sha256": {
+  "cain/jit_capability.py": "a598604625ab73101d7e0482a9e42e3976a7e02919fffd72785a6da31c7c051c",
+  "scripts/cain42_bft/verify_qaas_receipt.py": "609e1d41656a32eb0e873714c9975662bb070ff47ecf0dd5c810502577e9884f",
+  "scripts/cain42_bft/verify_pbft_qc_bundle.py": "1d90370f3ab7270d95b4c104f2dda318ea9b21fe062c99da9b58d78da9234132"
+ },
+ "approvers_commitment_sha256": "a6d0160d11bd4943ad2d07be4af2d519c9e28d562b38916c7b7caead7e71e8fa",
+ "safety": {
+  "model_calls": 0,
+  "api_spend_usd": 0.0,
+  "weights_changed": 0,
+  "notes": "live API calls; the key is read from .env and never written to the report"
+ }
+}

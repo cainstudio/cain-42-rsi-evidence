@@ -1,0 +1,15 @@
+{
+ "schema": "cain42.fmr.deviations.v1",
+ "deviations": [
+  {
+   "id": "D1",
+   "when": "pre-result",
+   "what": "design fix before any report: 3-literal terms were replaced by 5-literal terms over distinct features and the split became 8 stratified shards of 32 rows (1 positive each), because a 3-literal shard could identify the rule alone and a term could be contradictory. Fresh salts were generated. No result existed under the earlier design."
+  },
+  {
+   "id": "D6",
+   "when": "pre-publication",
+   "what": "an intermediate fast audit predicate treated a single revealed row as if it were the whole sample sum, so every shard was rejected at r95; it was replaced by the exact aggregate test (per-candidate sample sums over a bitmask). No published run used the invalid predicate; the final run and the auditor use the exact test."
+  }
+ ]
+}

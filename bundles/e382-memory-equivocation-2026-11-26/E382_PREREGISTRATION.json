@@ -1,0 +1,58 @@
+{
+ "schema": "cain42.e382.preregistration.v1",
+ "evolution": "E382",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T18:24:16Z",
+ "head_at_freeze": "cba783ecce036a388f43b2ea03fe3be70386261f",
+ "title": "Memory Equivocation: A Self-Consistent Fork Is Invisible Without an Independent Reference",
+ "question": "The owner directive makes one governed shared memory a pillar. What if the store itself equivocates: serves a self-consistent fork or a valid prefix? Which detection mechanism catches it \u2014 local chain verification, cross-agent head gossip, full-chain gossip, or an independent anchor?",
+ "motivation": "E380-M/E381-M built the shared memory; E382 tests its equivocation resistance, the Byzantine doctrine applied to memory.",
+ "design": {
+  "instances": "2 salts x 12 store seeds = 24 sealed; 8 development stores",
+  "agents": 8,
+  "records": 32,
+  "scenarios": [
+   "HONEST",
+   "FORK_ONE",
+   "REWIND_ONE",
+   "FORK_ALL",
+   "REWIND_ALL"
+  ],
+  "mechanisms": [
+   "LOCAL",
+   "HEAD_GOSSIP",
+   "FULL_GOSSIP",
+   "ANCHOR"
+  ],
+  "endpoint": "detected (bool) per scenario and mechanism; false positives on HONEST; modelled message cost",
+  "verdict_rule": "EQUIVOCATION_NEEDS_ANCHOR iff H1-H6 and H8 pass; H7 external review is BLOCKED"
+ },
+ "hypotheses": {
+  "H1_local_is_blind": "local chain and signature verification detects none of the four attacks in 12/12 primary instances",
+  "H2_gossip_detects_split_only": "head gossip detects the two split views in 12/12 and misses the two consistent lies in 12/12",
+  "H3_anchor_detects_all": "the independent anchor detects all four attacks in 12/12 primary instances",
+  "H4_full_gossip_is_not_better": "full-chain gossip has the same detection as head gossip in 12/12 and costs at least 10x more in 12/12",
+  "H5_honest_no_false_positive": "every mechanism has 0 false positives on the honest store in 12/12",
+  "H6_replication": "H1-H5 and H8 all hold on the 12 replication instances",
+  "H7_external_review": "external review is BLOCKED",
+  "H8_dev_selection": "development-only selection chooses ANCHOR; on the sealed set it detects all four attacks in 12/12"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e382/run.py": "61d3bc5b622ca6d10a5a3fab8872e65d1712b58a02c50ea7e9d49fc5e81a694a"
+ },
+ "dependency_sha256": {},
+ "salt_commitment_sha256": {
+  "primary": "cfc4b5c3ed8cd7e49298a28fae6863b7beb6ed0f483b505aead853f16f1f19f2",
+  "replication": "51da415864fa4a7c1075bf5ae55796ab08795644010aaf40475de79964f4e6e8"
+ },
+ "limits": [
+  "single-host in-process store; equivocation modelled by the heads served to each agent",
+  "the colluding writer's signatures are valid by construction (equivocation, not forgery)",
+  "the anchor is an independent honest head; a deployment needs the PBFT/QaaS anchor or an equivalent external log",
+  "message costs are modelled (fixed sizes), not measured network bytes",
+  "every value is exact; closed-form detection",
+  "one host; 0 model calls; $0 API; 0 weights",
+  "engine source withheld; the standalone verifier recomputes every chain, head, detection and verdict",
+  "external reviewer NOT OBTAINED; no third-party audit; not general intelligence"
+ ]
+}

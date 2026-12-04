@@ -1,0 +1,481 @@
+{
+ "schema": "cain42.trg.run_report.v1",
+ "evolution": "TRG",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "title": "The triage: where to spend the human reviewer",
+ "generated_at": "2026-11-28T23:28:17Z",
+ "design": {
+  "candidates": 40,
+  "real": 20,
+  "trials": 24,
+  "threshold": 0.06,
+  "human": {
+   "sensitivity": 0.95,
+   "specificity": 0.7
+  },
+  "worlds_per_salt": 12,
+  "salts": 2,
+  "arms": [
+   "GATE",
+   "HUMAN_ALL",
+   "TRIAGE",
+   "REVERSE",
+   "ORACLE"
+  ],
+  "endpoint": "finalized true promotions, finalized nulls, reviews and gate audits spent",
+  "memory": "one append-only SQLite WAL per salt and arm; a policy, a review decision, a promotion and a gate record per world; Ed25519-signed and SHA-256 hash-chained; grants_authority=false; executable=false",
+  "model_calls": 0
+ },
+ "salts": {
+  "salt1": "d52257b9362eeadd648b89587ca70eabdc450a513ff827c0207e910b39c4a2e8",
+  "salt2": "5c5f6c287af7d5fa24658fa03050b56da9b67a7eb304452481232323085d2da0"
+ },
+ "hypotheses": {
+  "H1_the_human_alone_passes_more_nulls": {
+   "rule": "reviewing every item finalizes more nulls than the triage, both salts",
+   "detail": {
+    "salt1": {
+     "human": 64,
+     "triage": 7
+    },
+    "salt2": {
+     "human": 68,
+     "triage": 7
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H2_the_triage_cuts_nulls_without_losing_much": {
+   "rule": "the triage at least halves the gate's nulls and keeps >=90% of its true promotions, both salts",
+   "detail": {
+    "salt1": {
+     "gate": {
+      "true": 208,
+      "null": 21,
+      "promotions": 229,
+      "reviews": 0,
+      "audits": 293,
+      "precision": 0.908297
+     },
+     "triage": {
+      "true": 193,
+      "null": 7,
+      "promotions": 200,
+      "reviews": 229,
+      "audits": 293,
+      "precision": 0.965
+     }
+    },
+    "salt2": {
+     "gate": {
+      "true": 193,
+      "null": 26,
+      "promotions": 219,
+      "reviews": 0,
+      "audits": 292,
+      "precision": 0.881279
+     },
+     "triage": {
+      "true": 182,
+      "null": 7,
+      "promotions": 189,
+      "reviews": 219,
+      "audits": 292,
+      "precision": 0.962963
+     }
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H3_the_triage_spares_the_reviewer": {
+   "rule": "the triage spends at most 55% of the per-item review count, both salts",
+   "detail": {
+    "salt1": {
+     "triage_reviews": 229,
+     "human_reviews": 480
+    },
+    "salt2": {
+     "triage_reviews": 219,
+     "human_reviews": 480
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H4_the_outcome_is_order_insensitive": {
+   "rule": "applying the gate and the human in either order gives the same true and null counts, both salts",
+   "detail": {
+    "salt1": {
+     "triage": {
+      "true": 193,
+      "null": 7,
+      "promotions": 200,
+      "reviews": 229,
+      "audits": 293,
+      "precision": 0.965
+     },
+     "reverse": {
+      "true": 193,
+      "null": 7,
+      "promotions": 200,
+      "reviews": 289,
+      "audits": 227,
+      "precision": 0.965
+     }
+    },
+    "salt2": {
+     "triage": {
+      "true": 182,
+      "null": 7,
+      "promotions": 189,
+      "reviews": 219,
+      "audits": 292,
+      "precision": 0.962963
+     },
+     "reverse": {
+      "true": 182,
+      "null": 7,
+      "promotions": 189,
+      "reviews": 296,
+      "audits": 222,
+      "precision": 0.962963
+     }
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H5_the_cost_is_order_sensitive": {
+   "rule": "gate-first is cheaper in reviews than human-first, both salts",
+   "detail": {
+    "salt1": {
+     "triage_reviews": 229,
+     "reverse_reviews": 289
+    },
+    "salt2": {
+     "triage_reviews": 219,
+     "reverse_reviews": 296
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H6_integrity_and_no_authority": {
+   "rule": "every governed memory verifies, refuses replay and authority, and detects tampering",
+   "detail": {
+    "salt1:GATE": {
+     "entries": 49,
+     "tenants": [
+      "cain42-trg"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    },
+    "salt1:HUMAN_ALL": {
+     "entries": 49,
+     "tenants": [
+      "cain42-trg"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    },
+    "salt1:TRIAGE": {
+     "entries": 49,
+     "tenants": [
+      "cain42-trg"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    },
+    "salt1:REVERSE": {
+     "entries": 49,
+     "tenants": [
+      "cain42-trg"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    },
+    "salt2:GATE": {
+     "entries": 49,
+     "tenants": [
+      "cain42-trg"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    },
+    "salt2:HUMAN_ALL": {
+     "entries": 49,
+     "tenants": [
+      "cain42-trg"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    },
+    "salt2:TRIAGE": {
+     "entries": 49,
+     "tenants": [
+      "cain42-trg"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    },
+    "salt2:REVERSE": {
+     "entries": 49,
+     "tenants": [
+      "cain42-trg"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H7_external_review": {
+   "rule": "no external reviewer",
+   "verdict": "BLOCKED",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "verdict": "TRIAGE_SUPPORTED",
+ "measures": {
+  "salt1": {
+   "GATE": {
+    "true": 208,
+    "null": 21,
+    "promotions": 229,
+    "reviews": 0,
+    "audits": 293,
+    "precision": 0.908297
+   },
+   "HUMAN_ALL": {
+    "true": 225,
+    "null": 64,
+    "promotions": 289,
+    "reviews": 480,
+    "audits": 0,
+    "precision": 0.778547
+   },
+   "TRIAGE": {
+    "true": 193,
+    "null": 7,
+    "promotions": 200,
+    "reviews": 229,
+    "audits": 293,
+    "precision": 0.965
+   },
+   "REVERSE": {
+    "true": 193,
+    "null": 7,
+    "promotions": 200,
+    "reviews": 289,
+    "audits": 227,
+    "precision": 0.965
+   },
+   "ORACLE": {
+    "true": 240,
+    "null": 0,
+    "promotions": 240,
+    "reviews": 0,
+    "audits": 0,
+    "precision": 1.0
+   },
+   "oracle_true": 240
+  },
+  "salt2": {
+   "GATE": {
+    "true": 193,
+    "null": 26,
+    "promotions": 219,
+    "reviews": 0,
+    "audits": 292,
+    "precision": 0.881279
+   },
+   "HUMAN_ALL": {
+    "true": 228,
+    "null": 68,
+    "promotions": 296,
+    "reviews": 480,
+    "audits": 0,
+    "precision": 0.77027
+   },
+   "TRIAGE": {
+    "true": 182,
+    "null": 7,
+    "promotions": 189,
+    "reviews": 219,
+    "audits": 292,
+    "precision": 0.962963
+   },
+   "REVERSE": {
+    "true": 182,
+    "null": 7,
+    "promotions": 189,
+    "reviews": 296,
+    "audits": 222,
+    "precision": 0.962963
+   },
+   "ORACLE": {
+    "true": 240,
+    "null": 0,
+    "promotions": 240,
+    "reviews": 0,
+    "audits": 0,
+    "precision": 1.0
+   },
+   "oracle_true": 240
+  }
+ },
+ "memory": {
+  "salt1": {
+   "GATE": {
+    "entries": 49,
+    "probe": {
+     "entries": 49,
+     "tenants": [
+      "cain42-trg"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   },
+   "HUMAN_ALL": {
+    "entries": 49,
+    "probe": {
+     "entries": 49,
+     "tenants": [
+      "cain42-trg"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   },
+   "TRIAGE": {
+    "entries": 49,
+    "probe": {
+     "entries": 49,
+     "tenants": [
+      "cain42-trg"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   },
+   "REVERSE": {
+    "entries": 49,
+    "probe": {
+     "entries": 49,
+     "tenants": [
+      "cain42-trg"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   }
+  },
+  "salt2": {
+   "GATE": {
+    "entries": 49,
+    "probe": {
+     "entries": 49,
+     "tenants": [
+      "cain42-trg"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   },
+   "HUMAN_ALL": {
+    "entries": 49,
+    "probe": {
+     "entries": 49,
+     "tenants": [
+      "cain42-trg"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   },
+   "TRIAGE": {
+    "entries": 49,
+    "probe": {
+     "entries": 49,
+     "tenants": [
+      "cain42-trg"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   },
+   "REVERSE": {
+    "entries": 49,
+    "probe": {
+     "entries": 49,
+     "tenants": [
+      "cain42-trg"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   }
+  }
+ },
+ "limits": [
+  "Constructed 40-candidate microcosm; 20 genuine improvements and 20 nulls; 24 verified trials then 24 fresh.",
+  "The human is the RHV reviewer: one Bernoulli per candidate with fixed sensitivity 0.95 and specificity 0.70; no fatigue, correlation or presentation effect.",
+  "The gate is SAP's fixed fresh-evidence rule; a sequential gate would move the counts.",
+  "Reviews and audits are counted, not priced in money or wall-clock.",
+  "Two salts x 12 worlds on one host; the examiner is a program, not an independent reviewer.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

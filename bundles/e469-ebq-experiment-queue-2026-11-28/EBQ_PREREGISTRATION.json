@@ -1,0 +1,64 @@
+{
+ "schema": "cain42.ebq.preregistration.v1",
+ "evolution": "EBQ",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T20:54:36Z",
+ "head_at_freeze": "d4bb8d1edba0ff83c7ef7812e104536f8ecc4ab1",
+ "title": "The experiment queue is a governed commons",
+ "question": "When six agents share one experiment processor and each may declare the value of its own work, does value-greedy scheduling get captured, does shortest-first starve expensive work, and what does a fair queue cost in delivered value?",
+ "design": {
+  "agents": 6,
+  "per_agent": 40,
+  "capacity": 200,
+  "quantum": 4,
+  "liar": "A0 declares 10 on every item",
+  "arms": {
+   "FIFO": "interleaved first-in-first-out",
+   "SHORTEST": "minimum cost first",
+   "DECLARED": "maximum declared value first",
+   "VERIFIED": "maximum true value first (upper bound, uses ground truth)",
+   "DRR": "deficit round robin, quantum 4",
+   "WFQ": "weighted fair queueing, weight 1",
+   "ORACLE_FAIR": "same as WFQ"
+  },
+  "metrics": [
+   "total true value",
+   "liar share of units",
+   "minimum units served",
+   "cost-4 processed fraction",
+   "Jain index"
+  ],
+  "memory": "one Ed25519-signed, SHA-256 hash-chained SQLite store per salt; every dequeue records declared and true value; grants_authority=false",
+  "salts": 2,
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_declared_value_is_captured": "under the liar, declared-value scheduling gives A0 at least 40% of the units and delivers at most 95% of the verified-value score, both salts",
+  "H2_shortest_starves_expensive_work": "shortest-first processes at most 10% of cost-4 experiments while fair queueing processes at least 25%, both salts",
+  "H3_fair_queueing_bounds_starvation_and_capture": "DRR and WFQ serve every agent at least 60% of the fair share and give the liar at most 20%, both salts",
+  "H4_fairness_costs_value": "fair FIFO delivers at most 85% of the verified-value and of the shortest-first value, both salts",
+  "H5_queue_integrity_and_declaration_check": "every memory verifies, refuses a replay, detects a tampered declaration, records declared and verified value for every item, finds every false declaration, and refuses authority from memory",
+  "H6_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "EXPERIMENT_QUEUE_GOVERNANCE_SUPPORTED iff H1-H5 are SUPPORTED; H6 is BLOCKED",
+ "salts_commitment": {
+  "salt1": "85cb008ddf33c0b1afa86ceb8be4b68c0818743e2fe42a645f7f6a83243e6852",
+  "salt2": "2d84adbefbbc528060aec08eeb0b669f7674e9881336cbe61ef2d4afe447b8b4"
+ },
+ "engine_sha256": {
+  "cain/experiment_queue/domain.py": "edfbcee68f046b64129e94f102807ad3d4d9beeee904b102850b7afd4a110807",
+  "cain/experiment_queue/memory.py": "014ab1c4f120fe536a153bc28a7ab27b454ded71f9f97c2acbe8af672ae29b07",
+  "cain/experiment_queue/campaign.py": "d17f2f73eeed8d0ef102dbab436f9166110b01f7bd4de9e8789ad7ee6e52a7b2",
+  "cain/experiment_queue/run.py": "7f756c3880a93dacb4a623d37f133167e0bc67246092e571c9938e0698377ee6",
+  "cain/experiment_queue/verify_ebq_offline.py": "38a3b8c3e4e47a8bd6155a1c256352818a70dfa17cc92479b2fab41fb94db401"
+ },
+ "pilot_disclosure": "Thresholds were fixed on calibration pilots with non-sealed salts: A0 share 0.50 for DECLARED, cost-4 fraction 0.00 for SHORTEST and 0.30 for WFQ, min units 33 vs a 33.3 fair share, FIFO/VERIFIED 0.65-0.72, FIFO/SHORTEST 0.67-0.72. The sealed run uses two fresh committed salts.",
+ "limits": [
+  "Constructed queue with 240 deterministic experiments and a 200-unit capacity.",
+  "Values are drawn from the salt; only one agent lies, and it lies maximally on every item.",
+  "'Verified value' uses ground truth and is an upper bound, not a deployable policy.",
+  "One fair policy family (DRR quantum 4, WFQ weight 1); other quanta and weights are not tested.",
+  "Two salts on one host; the auditor re-derives every order, spend and metric.",
+  "External reviewer NOT OBTAINED; not general RSI, not AGI."
+ ]
+}

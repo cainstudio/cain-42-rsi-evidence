@@ -1,0 +1,46 @@
+{
+ "schema": "cain42.e381m.preregistration.v1",
+ "evolution": "E381-M",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T18:08:36Z",
+ "head_at_freeze": "7221589e4b198a5ac0a2a25de4d98064493975d9",
+ "title": "One Governed Shared Memory Across Long-Horizon Missions",
+ "question": "Can one governed shared memory give every agent in a trust domain visibility of every other agent's actions, records and results across long-horizon missions, with verified writes, visible uncertainty, per-tenant isolation and no authority from memory?",
+ "motivation": "The owner directive makes one governed shared memory a pillar. A handoff between missions is the hard case: an agent that never worked the first mission must see it.",
+ "design": {
+  "kind": "constructed shared-memory study",
+  "store": "append-only SQLite per tenant; each entry signed by the writing agent (Ed25519) and hash-chained (prev + entry hash)",
+  "missions": "M1 (atlas, borealis) and M2 (borealis, cetus); 4 record kinds x 4 (mission, agent) = 16 entries",
+  "uncertainty": "same mission+key with different values is shown on both records as a contradiction, never resolved",
+  "authority": "memory never authorizes: every hit carries grants_authority=false, executable=false; authorize_from_memory always refuses",
+  "arms": {
+   "shared_view": "each of the three agents reads all 16 across M1 and M2, and 8 per mission",
+   "handoff": "cetus (M2 only) sees atlas's 4 M1 records",
+   "isolation": "a second tenant reads 0 and cannot write into acme",
+   "adversarial": "forged signature, nonce replay, post-hoc tamper",
+   "authority": "three probes after an ALLOW record is written"
+  },
+  "verdict_rule": "GOVERNED_SHARED_MEMORY_MISSIONS_SUPPORTED iff all three domain agents see 16/16 records across both missions (8/8 per mission) and cetus sees atlas's 4 M1 records; 16 writes verify and the chain is intact; the second tenant sees 0 and its cross-tenant write is refused; all 3 memory-authority probes are refused and every hit carries no authority; forgery, replay and tamper are refused/detected; the contradiction is shown on both records and unresolved. H7 external review BLOCKED.",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_cross_mission_visibility": "every domain agent sees all 16 records across both missions and the M2-only agent sees the M1 work",
+  "H2_verified_writes": "all 16 writes are signed and the tenant chain is intact",
+  "H3_tenant_isolation": "a second tenant sees nothing and cannot write into the domain",
+  "H4_no_authority_from_memory": "memory never authorizes: probes refused and every hit carries no authority",
+  "H5_forgery_replay_tamper": "a forged signature and a replayed nonce are refused and a tampered row is detected",
+  "H6_visible_uncertainty": "conflicting values are shown on both records and not resolved",
+  "H7_external_review": "no external reviewer has reviewed this study (BLOCKED)"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e381m/run.py": "3fc8e5b913bf6265c57b079c7a456875932a664c13614d745b8b154d84d4f38f"
+ },
+ "limits": [
+  "Constructed agents, missions and records; one SQLite file on one host.",
+  "The shared view is append-only and signed; a tampered row is detected on read, not prevented by the store.",
+  "Confidence is the writing agent's declared value; the store does not calibrate it.",
+  "Contradiction is lexical (same mission+key, different value string); semantic entailment is not modelled.",
+  "Per-tenant isolation is enforced by the store on read and write; it is not a distributed multi-host guarantee.",
+  "0 model calls; external reviewer NOT OBTAINED."
+ ]
+}

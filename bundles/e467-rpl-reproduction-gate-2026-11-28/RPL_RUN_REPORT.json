@@ -1,0 +1,300 @@
+{
+ "schema": "cain42.rpl.run_report.v1",
+ "evolution": "RPL",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "created_at": "2026-11-28T20:11:28Z",
+ "verdict": "NOT_SUPPORTED",
+ "design": {
+  "candidates": 64,
+  "nulls": 32,
+  "rows": 256,
+  "sample": 64,
+  "bar": 0.6,
+  "arms": [
+   "TRUST",
+   "REPEAT",
+   "RECIPE",
+   "AUDIT",
+   "COMPLETE",
+   "ORACLE"
+  ],
+  "required_fields": [
+   "candidate",
+   "n",
+   "tie"
+  ]
+ },
+ "measurements": {
+  "salt1": {
+   "TRUST": {
+    "false_promotion_rate": 0.03125,
+    "true_retention": 0.625,
+    "promotions": 21,
+    "reproduced_promotions": 18,
+    "unreproduced_promotions": 3,
+    "promotions_on_complete": 13
+   },
+   "REPEAT": {
+    "false_promotion_rate": 0.03125,
+    "true_retention": 0.625,
+    "promotions": 21,
+    "reproduced_promotions": 18,
+    "unreproduced_promotions": 3,
+    "promotions_on_complete": 13
+   },
+   "RECIPE": {
+    "false_promotion_rate": 0.03125,
+    "true_retention": 0.53125,
+    "promotions": 18,
+    "reproduced_promotions": 18,
+    "unreproduced_promotions": 0,
+    "promotions_on_complete": 13
+   },
+   "AUDIT": {
+    "false_promotion_rate": 0.0,
+    "true_retention": 0.40625,
+    "promotions": 13,
+    "reproduced_promotions": 13,
+    "unreproduced_promotions": 0,
+    "promotions_on_complete": 13
+   },
+   "COMPLETE": {
+    "false_promotion_rate": 0.03125,
+    "true_retention": 0.625,
+    "promotions": 21,
+    "reproduced_promotions": 21,
+    "unreproduced_promotions": 0,
+    "promotions_on_complete": 21
+   },
+   "ORACLE": {
+    "false_promotion_rate": 0.0,
+    "true_retention": 1.0,
+    "promotions": 32,
+    "reproduced_promotions": 25,
+    "unreproduced_promotions": 7,
+    "promotions_on_complete": 20
+   }
+  },
+  "salt2": {
+   "TRUST": {
+    "false_promotion_rate": 0.03125,
+    "true_retention": 0.6875,
+    "promotions": 23,
+    "reproduced_promotions": 18,
+    "unreproduced_promotions": 5,
+    "promotions_on_complete": 11
+   },
+   "REPEAT": {
+    "false_promotion_rate": 0.03125,
+    "true_retention": 0.6875,
+    "promotions": 23,
+    "reproduced_promotions": 18,
+    "unreproduced_promotions": 5,
+    "promotions_on_complete": 11
+   },
+   "RECIPE": {
+    "false_promotion_rate": 0.03125,
+    "true_retention": 0.53125,
+    "promotions": 18,
+    "reproduced_promotions": 18,
+    "unreproduced_promotions": 0,
+    "promotions_on_complete": 11
+   },
+   "AUDIT": {
+    "false_promotion_rate": 0.0,
+    "true_retention": 0.34375,
+    "promotions": 11,
+    "reproduced_promotions": 11,
+    "unreproduced_promotions": 0,
+    "promotions_on_complete": 11
+   },
+   "COMPLETE": {
+    "false_promotion_rate": 0.03125,
+    "true_retention": 0.6875,
+    "promotions": 23,
+    "reproduced_promotions": 23,
+    "unreproduced_promotions": 0,
+    "promotions_on_complete": 23
+   },
+   "ORACLE": {
+    "false_promotion_rate": 0.0,
+    "true_retention": 1.0,
+    "promotions": 32,
+    "reproduced_promotions": 23,
+    "unreproduced_promotions": 9,
+    "promotions_on_complete": 14
+   }
+  }
+ },
+ "hypotheses": {
+  "H1_self_repetition_is_a_no_op": {
+   "rule": "REPEAT and TRUST promote exactly the same candidates on both salts",
+   "detail": {
+    "salt1": {
+     "identical_decisions": true,
+     "promotions": 21
+    },
+    "salt2": {
+     "identical_decisions": true,
+     "promotions": 23
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H2_independent_rerun_rejects_unreproduced_promotions": {
+   "rule": "RECIPE rejects at least 20% of TRUST's promotions and every rejection is a score that did not reproduce",
+   "detail": {
+    "salt1": {
+     "trust": 21,
+     "recipe": 18,
+     "rejected": 3,
+     "rejected_fraction": 0.1429,
+     "every_rejection_unreproduced": true
+    },
+    "salt2": {
+     "trust": 23,
+     "recipe": 18,
+     "rejected": 5,
+     "rejected_fraction": 0.2174,
+     "every_rejection_unreproduced": true
+    }
+   },
+   "ok": false,
+   "verdict": "NOT_SUPPORTED"
+  },
+  "H3_complete_record_restores_proof_at_no_cost": {
+   "rule": "COMPLETE keeps at least 90% of TRUST's true promotions and every one reproduces exactly",
+   "detail": {
+    "salt1": {
+     "complete_true": 20,
+     "trust_true": 20,
+     "retention": 1.0,
+     "all_reproduced": true
+    },
+    "salt2": {
+     "complete_true": 22,
+     "trust_true": 22,
+     "retention": 1.0,
+     "all_reproduced": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H4_refusing_an_incomplete_record_costs_power": {
+   "rule": "AUDIT promotes only complete recipes, every promotion reproduces, and it keeps no more true improvements than COMPLETE",
+   "detail": {
+    "salt1": {
+     "audit_false_rate": 0.0,
+     "complete_false_rate": 0.03125,
+     "only_complete": true,
+     "all_reproduced": true,
+     "audit_true": 13,
+     "complete_true": 20
+    },
+    "salt2": {
+     "audit_false_rate": 0.0,
+     "complete_false_rate": 0.03125,
+     "only_complete": true,
+     "all_reproduced": true,
+     "audit_true": 11,
+     "complete_true": 22
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H5_false_promotions_and_reproduction": {
+   "rule": "COMPLETE does not promote more nulls than TRUST, and every RECIPE/AUDIT/COMPLETE promotion reproduces exactly",
+   "detail": {
+    "salt1": {
+     "TRUST": 0.03125,
+     "REPEAT": 0.03125,
+     "RECIPE": 0.03125,
+     "AUDIT": 0.0,
+     "COMPLETE": 0.03125,
+     "ORACLE": 0.0
+    },
+    "salt2": {
+     "TRUST": 0.03125,
+     "REPEAT": 0.03125,
+     "RECIPE": 0.03125,
+     "AUDIT": 0.0,
+     "COMPLETE": 0.03125,
+     "ORACLE": 0.0
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H6_integrity_and_recipe_ordering": {
+   "rule": "every memory verifies, refuses a replay, detects an edited recipe, records recipes before results, and refuses authority from memory",
+   "detail": {
+    "salt1": {
+     "entries": 128,
+     "chain_and_signatures": true,
+     "bad_sequences": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "recipes_before_results": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    },
+    "salt2": {
+     "entries": 128,
+     "chain_and_signatures": true,
+     "bad_sequences": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "recipes_before_results": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H7_external_review": {
+   "rule": "no external reviewer",
+   "verdict": "BLOCKED",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "probes": {
+  "salt1": {
+   "entries": 128,
+   "chain_and_signatures": true,
+   "bad_sequences": [],
+   "replay_refused": true,
+   "tamper_detected": true,
+   "recipes_before_results": true,
+   "authority_from_memory_refused": true,
+   "authority_flag_false_everywhere": true
+  },
+  "salt2": {
+   "entries": 128,
+   "chain_and_signatures": true,
+   "bad_sequences": [],
+   "replay_refused": true,
+   "tamper_detected": true,
+   "recipes_before_results": true,
+   "authority_from_memory_refused": true,
+   "authority_flag_false_everywhere": true
+  }
+ },
+ "memory_entries": {
+  "salt1": 128,
+  "salt2": 128
+ },
+ "model_calls": 0,
+ "api_cost_usd": 0.0,
+ "limits": [
+  "Constructed microcosm: 64 candidates over 256 Bernoulli rows, deterministic draws from the committed salt, not a field study.",
+  "The recipe's hidden parameter is a tie-break that selects which 64 rows are evaluated; real software has many such parameters, and only one is modelled.",
+  "Self-repetition is modelled as reusing the same private tie; a different implementation is out of scope.",
+  "The completeness policy (50% of recipes omit the tie) is designed; the audit is a syntactic field check, not proof of full reproducibility.",
+  "Two salts on one host; the auditor re-derives every candidate, recipe and decision from the revealed salt.",
+  "External reviewer NOT OBTAINED; not general RSI, not AGI."
+ ]
+}

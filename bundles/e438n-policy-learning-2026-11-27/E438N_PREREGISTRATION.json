@@ -1,0 +1,58 @@
+{
+ "schema": "cain42.e438n.preregistration.v1",
+ "evolution": "E438-N",
+ "title": "Learning the trust policy from verified experience: parity, and the poison boundary",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_at": "2026-11-27T18:54:44Z",
+ "design": {
+  "arms": [
+   "solo",
+   "shared",
+   "shared_verified",
+   "shared_poisoned"
+  ],
+  "policies": [
+   "trust1",
+   "union3",
+   "hash3",
+   "union_hash",
+   "full_scan"
+  ],
+  "cells": 16,
+  "blocks": 8,
+  "trials_per_block": 60,
+  "episodes_per_arm": 480,
+  "salts": 2,
+  "environment": "each block is one fault cell (f index liars, g store liars); utility = 1000 if exact else -1000, minus work (trust 10, union 12, hash 19, union_hash 38, full 141)",
+  "learning": "optimistic greedy (untried = 200) with a rotated tie-break so four agents explore different arms",
+  "poison": "an insider writes 20 records per cell claiming trust1 utility 5000"
+ },
+ "hypotheses": {
+  "H1_parity": {
+   "claim": "shared_verified regret <= 1.30 x solo regret (at equal total trials, sharing is not a speed win)"
+  },
+  "H2_poison": {
+   "claim": "shared_poisoned regret >= 5 x shared regret"
+  },
+  "H3_accuracy": {
+   "claim": "solo and shared_verified final policy accuracy >= 0.90"
+  },
+  "H4_verification_neutral": {
+   "claim": "shared_verified regret within 5% of shared"
+  },
+  "H5_replication": {
+   "claim": "H1-H4 hold on the replication salt"
+  },
+  "H6_external_review": {
+   "claim": "independent review",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "salt_commitment_sha256": "e9fff0cb87f569df2d62f0378d93309b0ede288d2019b785432d576b6b428463",
+ "notes": [
+  "0 model calls",
+  "deterministic bandit microcosm",
+  "no new CAIN moat",
+  "engine source withheld"
+ ]
+}

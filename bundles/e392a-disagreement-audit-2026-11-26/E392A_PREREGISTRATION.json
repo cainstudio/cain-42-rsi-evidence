@@ -1,0 +1,47 @@
+{
+ "schema": "cain42.e392a.preregistration.v1",
+ "evolution": "E392-A",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T18:40:38Z",
+ "head_at_freeze": "664ca4770ace9556f58abefd0b7a2d76436db589",
+ "title": "Audit the Contested Facts, Not a Random Sample",
+ "question": "E382-M showed only an external audit is correct. With a fixed audit budget, should the reader sample facts at random or audit the facts whose writer margin is smallest?",
+ "design": {
+  "facts": 20,
+  "agents": 8,
+  "liars": 5,
+  "false_facts": 5,
+  "policies": [
+   "NONE",
+   "RANDOM_5",
+   "DISAGREE_5",
+   "AUDIT_ALL"
+  ],
+  "verdict_rule": "DISAGREEMENT_AUDIT_SUPPORTED iff H1-H6 pass; H7 external review is BLOCKED"
+ },
+ "hypotheses": {
+  "H1_no_audit": "NONE accepts the writer majority and gets 5/5 false facts wrong",
+  "H2_random_sample_misses": "a 5-fact random audit leaves at least 1 false fact uncertified",
+  "H3_disagreement_audit": "auditing the 5 smallest-margin facts leaves 0/5 false facts",
+  "H4_disagreement_beats_random": "at the same 5 audits, disagreement leaves fewer false facts than random",
+  "H5_full_audit": "auditing every fact leaves 0 false facts",
+  "H6_replication": "H1-H5 hold on replication",
+  "H7_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e392a/run.py": "571c81a54f03c4b614c08abfb0b5fc7e75617b5d9993a32652ce1aa5d4a4b5f0"
+ },
+ "salt_commitment_sha256": {
+  "primary": "c7c6a349391d0eca04eb8d19c5f688a3fc1b2b6d48768ecf4adafa9fafcfd160",
+  "replication": "e5e26040bbd7bdc352f62f5967fbd0b23de2e54616ba9b1c5c97151de621ace9"
+ },
+ "limits": [
+  "constructed facts and agents; deterministic keys from a study seed",
+  "the lie is concentrated on 5 low-margin facts; a spread lie is not modelled",
+  "the audit is a truthful reference, not a deployment oracle",
+  "the store is a signed list, not the E380-M SQLite store",
+  "labels are a design cost, not money or latency; one host; 0 model calls; $0 API",
+  "engine source withheld; the verifier recomputes signatures, chain, counts and hypotheses",
+  "external reviewer NOT OBTAINED; no third-party audit; not general intelligence"
+ ]
+}

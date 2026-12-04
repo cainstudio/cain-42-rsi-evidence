@@ -1,0 +1,5591 @@
+{
+ "schema": "cain42.e387.run.v1",
+ "evolution": "E387",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "title": "The anchor's own quorum: one anchor is one point of trust",
+ "generated_at": "2026-11-26T19:02:44Z",
+ "head": "2d1bf6523b56a952fd5b4982db26a3c00ceb0d8e",
+ "elapsed_s": 0.069,
+ "config": {
+  "records": 32,
+  "policies": [
+   [
+    "SINGLE",
+    1,
+    1
+   ],
+   [
+    "MAJ4",
+    4,
+    3
+   ],
+   [
+    "ALL4",
+    4,
+    4
+   ],
+   [
+    "MAJ7",
+    7,
+    4
+   ],
+   [
+    "BFT7",
+    7,
+    5
+   ],
+   [
+    "ALL7",
+    7,
+    7
+   ],
+   [
+    "MAJ10",
+    10,
+    6
+   ],
+   [
+    "BFT10",
+    10,
+    7
+   ],
+   [
+    "ALL10",
+    10,
+    10
+   ]
+  ],
+  "salts": [
+   "primary",
+   "replication"
+  ],
+  "stores_per_salt": 12,
+  "dev_stores": 8
+ },
+ "engine_sha256": {
+  "cain/cain2027/e387/run.py": "3de22ed89d8b0068730cf6bfc13b34de9847d905c6a39b448d42616f07556026"
+ },
+ "dependency_sha256": {},
+ "salt_commitment_sha256": {
+  "primary": "86af65415b6ff828276e07e4aaec0b003771f295bffa0218fd59e891e2aa1bb6",
+  "replication": "53949254769d44b1a6d42385dab6201f8ebd9313de5a26c44d9c7ef0908e9c32"
+ },
+ "model_calls": 0,
+ "api_spend_usd": 0.0,
+ "weights_changed": 0,
+ "selection": {
+  "candidates": [
+   {
+    "policy": "SINGLE",
+    "n": 1,
+    "Q": 1,
+    "cost": 1,
+    "tolerated": 0,
+    "fooled_at_1": true
+   },
+   {
+    "policy": "MAJ4",
+    "n": 4,
+    "Q": 3,
+    "cost": 3,
+    "tolerated": 2,
+    "fooled_at_1": false
+   },
+   {
+    "policy": "ALL4",
+    "n": 4,
+    "Q": 4,
+    "cost": 4,
+    "tolerated": 3,
+    "fooled_at_1": false
+   },
+   {
+    "policy": "MAJ7",
+    "n": 7,
+    "Q": 4,
+    "cost": 4,
+    "tolerated": 3,
+    "fooled_at_1": false
+   },
+   {
+    "policy": "BFT7",
+    "n": 7,
+    "Q": 5,
+    "cost": 5,
+    "tolerated": 4,
+    "fooled_at_1": false
+   },
+   {
+    "policy": "ALL7",
+    "n": 7,
+    "Q": 7,
+    "cost": 7,
+    "tolerated": 6,
+    "fooled_at_1": false
+   },
+   {
+    "policy": "MAJ10",
+    "n": 10,
+    "Q": 6,
+    "cost": 6,
+    "tolerated": 5,
+    "fooled_at_1": false
+   },
+   {
+    "policy": "BFT10",
+    "n": 10,
+    "Q": 7,
+    "cost": 7,
+    "tolerated": 6,
+    "fooled_at_1": false
+   },
+   {
+    "policy": "ALL10",
+    "n": 10,
+    "Q": 10,
+    "cost": 10,
+    "tolerated": 9,
+    "fooled_at_1": false
+   }
+  ],
+  "selected": "MAJ4",
+  "required_tolerance": 2,
+  "rule": "among policies that tolerate at least 2 colluders, choose the fewest signature checks; tie -> fewest witnesses; tie -> name",
+  "uses_dev_only": true
+ },
+ "dev_instances": [
+  {
+   "id": "dev/store-87033",
+   "policies": {
+    "SINGLE": {
+     "n": 1,
+     "Q": 1,
+     "cost": 1,
+     "threshold": 1,
+     "fooled": {
+      "0": false,
+      "1": true
+     }
+    },
+    "MAJ4": {
+     "n": 4,
+     "Q": 3,
+     "cost": 3,
+     "threshold": 3,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": true,
+      "4": true
+     }
+    },
+    "ALL4": {
+     "n": 4,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true
+     }
+    },
+    "MAJ7": {
+     "n": 7,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "BFT7": {
+     "n": 7,
+     "Q": 5,
+     "cost": 5,
+     "threshold": 5,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "ALL7": {
+     "n": 7,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true
+     }
+    },
+    "MAJ10": {
+     "n": 10,
+     "Q": 6,
+     "cost": 6,
+     "threshold": 6,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": true,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "BFT10": {
+     "n": 10,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "ALL10": {
+     "n": 10,
+     "Q": 10,
+     "cost": 10,
+     "threshold": 10,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": false,
+      "8": false,
+      "9": false,
+      "10": true
+     }
+    }
+   }
+  },
+  {
+   "id": "dev/store-88033",
+   "policies": {
+    "SINGLE": {
+     "n": 1,
+     "Q": 1,
+     "cost": 1,
+     "threshold": 1,
+     "fooled": {
+      "0": false,
+      "1": true
+     }
+    },
+    "MAJ4": {
+     "n": 4,
+     "Q": 3,
+     "cost": 3,
+     "threshold": 3,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": true,
+      "4": true
+     }
+    },
+    "ALL4": {
+     "n": 4,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true
+     }
+    },
+    "MAJ7": {
+     "n": 7,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "BFT7": {
+     "n": 7,
+     "Q": 5,
+     "cost": 5,
+     "threshold": 5,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "ALL7": {
+     "n": 7,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true
+     }
+    },
+    "MAJ10": {
+     "n": 10,
+     "Q": 6,
+     "cost": 6,
+     "threshold": 6,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": true,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "BFT10": {
+     "n": 10,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "ALL10": {
+     "n": 10,
+     "Q": 10,
+     "cost": 10,
+     "threshold": 10,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": false,
+      "8": false,
+      "9": false,
+      "10": true
+     }
+    }
+   }
+  },
+  {
+   "id": "dev/store-89033",
+   "policies": {
+    "SINGLE": {
+     "n": 1,
+     "Q": 1,
+     "cost": 1,
+     "threshold": 1,
+     "fooled": {
+      "0": false,
+      "1": true
+     }
+    },
+    "MAJ4": {
+     "n": 4,
+     "Q": 3,
+     "cost": 3,
+     "threshold": 3,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": true,
+      "4": true
+     }
+    },
+    "ALL4": {
+     "n": 4,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true
+     }
+    },
+    "MAJ7": {
+     "n": 7,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "BFT7": {
+     "n": 7,
+     "Q": 5,
+     "cost": 5,
+     "threshold": 5,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "ALL7": {
+     "n": 7,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true
+     }
+    },
+    "MAJ10": {
+     "n": 10,
+     "Q": 6,
+     "cost": 6,
+     "threshold": 6,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": true,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "BFT10": {
+     "n": 10,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "ALL10": {
+     "n": 10,
+     "Q": 10,
+     "cost": 10,
+     "threshold": 10,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": false,
+      "8": false,
+      "9": false,
+      "10": true
+     }
+    }
+   }
+  },
+  {
+   "id": "dev/store-90033",
+   "policies": {
+    "SINGLE": {
+     "n": 1,
+     "Q": 1,
+     "cost": 1,
+     "threshold": 1,
+     "fooled": {
+      "0": false,
+      "1": true
+     }
+    },
+    "MAJ4": {
+     "n": 4,
+     "Q": 3,
+     "cost": 3,
+     "threshold": 3,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": true,
+      "4": true
+     }
+    },
+    "ALL4": {
+     "n": 4,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true
+     }
+    },
+    "MAJ7": {
+     "n": 7,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "BFT7": {
+     "n": 7,
+     "Q": 5,
+     "cost": 5,
+     "threshold": 5,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "ALL7": {
+     "n": 7,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true
+     }
+    },
+    "MAJ10": {
+     "n": 10,
+     "Q": 6,
+     "cost": 6,
+     "threshold": 6,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": true,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "BFT10": {
+     "n": 10,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "ALL10": {
+     "n": 10,
+     "Q": 10,
+     "cost": 10,
+     "threshold": 10,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": false,
+      "8": false,
+      "9": false,
+      "10": true
+     }
+    }
+   }
+  },
+  {
+   "id": "dev/store-91033",
+   "policies": {
+    "SINGLE": {
+     "n": 1,
+     "Q": 1,
+     "cost": 1,
+     "threshold": 1,
+     "fooled": {
+      "0": false,
+      "1": true
+     }
+    },
+    "MAJ4": {
+     "n": 4,
+     "Q": 3,
+     "cost": 3,
+     "threshold": 3,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": true,
+      "4": true
+     }
+    },
+    "ALL4": {
+     "n": 4,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true
+     }
+    },
+    "MAJ7": {
+     "n": 7,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "BFT7": {
+     "n": 7,
+     "Q": 5,
+     "cost": 5,
+     "threshold": 5,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "ALL7": {
+     "n": 7,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true
+     }
+    },
+    "MAJ10": {
+     "n": 10,
+     "Q": 6,
+     "cost": 6,
+     "threshold": 6,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": true,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "BFT10": {
+     "n": 10,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "ALL10": {
+     "n": 10,
+     "Q": 10,
+     "cost": 10,
+     "threshold": 10,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": false,
+      "8": false,
+      "9": false,
+      "10": true
+     }
+    }
+   }
+  },
+  {
+   "id": "dev/store-92033",
+   "policies": {
+    "SINGLE": {
+     "n": 1,
+     "Q": 1,
+     "cost": 1,
+     "threshold": 1,
+     "fooled": {
+      "0": false,
+      "1": true
+     }
+    },
+    "MAJ4": {
+     "n": 4,
+     "Q": 3,
+     "cost": 3,
+     "threshold": 3,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": true,
+      "4": true
+     }
+    },
+    "ALL4": {
+     "n": 4,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true
+     }
+    },
+    "MAJ7": {
+     "n": 7,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "BFT7": {
+     "n": 7,
+     "Q": 5,
+     "cost": 5,
+     "threshold": 5,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "ALL7": {
+     "n": 7,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true
+     }
+    },
+    "MAJ10": {
+     "n": 10,
+     "Q": 6,
+     "cost": 6,
+     "threshold": 6,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": true,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "BFT10": {
+     "n": 10,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "ALL10": {
+     "n": 10,
+     "Q": 10,
+     "cost": 10,
+     "threshold": 10,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": false,
+      "8": false,
+      "9": false,
+      "10": true
+     }
+    }
+   }
+  },
+  {
+   "id": "dev/store-93033",
+   "policies": {
+    "SINGLE": {
+     "n": 1,
+     "Q": 1,
+     "cost": 1,
+     "threshold": 1,
+     "fooled": {
+      "0": false,
+      "1": true
+     }
+    },
+    "MAJ4": {
+     "n": 4,
+     "Q": 3,
+     "cost": 3,
+     "threshold": 3,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": true,
+      "4": true
+     }
+    },
+    "ALL4": {
+     "n": 4,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true
+     }
+    },
+    "MAJ7": {
+     "n": 7,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "BFT7": {
+     "n": 7,
+     "Q": 5,
+     "cost": 5,
+     "threshold": 5,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "ALL7": {
+     "n": 7,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true
+     }
+    },
+    "MAJ10": {
+     "n": 10,
+     "Q": 6,
+     "cost": 6,
+     "threshold": 6,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": true,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "BFT10": {
+     "n": 10,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "ALL10": {
+     "n": 10,
+     "Q": 10,
+     "cost": 10,
+     "threshold": 10,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": false,
+      "8": false,
+      "9": false,
+      "10": true
+     }
+    }
+   }
+  },
+  {
+   "id": "dev/store-94033",
+   "policies": {
+    "SINGLE": {
+     "n": 1,
+     "Q": 1,
+     "cost": 1,
+     "threshold": 1,
+     "fooled": {
+      "0": false,
+      "1": true
+     }
+    },
+    "MAJ4": {
+     "n": 4,
+     "Q": 3,
+     "cost": 3,
+     "threshold": 3,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": true,
+      "4": true
+     }
+    },
+    "ALL4": {
+     "n": 4,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true
+     }
+    },
+    "MAJ7": {
+     "n": 7,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "BFT7": {
+     "n": 7,
+     "Q": 5,
+     "cost": 5,
+     "threshold": 5,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "ALL7": {
+     "n": 7,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true
+     }
+    },
+    "MAJ10": {
+     "n": 10,
+     "Q": 6,
+     "cost": 6,
+     "threshold": 6,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": true,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "BFT10": {
+     "n": 10,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "ALL10": {
+     "n": 10,
+     "Q": 10,
+     "cost": 10,
+     "threshold": 10,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": false,
+      "8": false,
+      "9": false,
+      "10": true
+     }
+    }
+   }
+  }
+ ],
+ "instances": [
+  {
+   "id": "primary/store-87176",
+   "salt": "primary",
+   "store_seed": 87176,
+   "records": 32,
+   "honest_head": "b0617c0eeb7d1610d56da5b7a43c59437a098b4dcd1e26f1da56f015bce93013",
+   "fork_head": "1b5ebc4afae6fd08d5a30ec634b69055006c3dac00b00491abff1fc51e217ce8",
+   "fork_valid": true,
+   "fork_differs": true,
+   "policies": {
+    "SINGLE": {
+     "n": 1,
+     "Q": 1,
+     "cost": 1,
+     "threshold": 1,
+     "fooled": {
+      "0": false,
+      "1": true
+     }
+    },
+    "MAJ4": {
+     "n": 4,
+     "Q": 3,
+     "cost": 3,
+     "threshold": 3,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": true,
+      "4": true
+     }
+    },
+    "ALL4": {
+     "n": 4,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true
+     }
+    },
+    "MAJ7": {
+     "n": 7,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "BFT7": {
+     "n": 7,
+     "Q": 5,
+     "cost": 5,
+     "threshold": 5,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "ALL7": {
+     "n": 7,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true
+     }
+    },
+    "MAJ10": {
+     "n": 10,
+     "Q": 6,
+     "cost": 6,
+     "threshold": 6,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": true,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "BFT10": {
+     "n": 10,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "ALL10": {
+     "n": 10,
+     "Q": 10,
+     "cost": 10,
+     "threshold": 10,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": false,
+      "8": false,
+      "9": false,
+      "10": true
+     }
+    }
+   }
+  },
+  {
+   "id": "primary/store-88176",
+   "salt": "primary",
+   "store_seed": 88176,
+   "records": 32,
+   "honest_head": "ff06b3b228e4910f2627fefcd573657741e813f00d55fa187fbfa5b962313912",
+   "fork_head": "96d6d8f3ef2e68e913bc364aac608b8b25e48aeafb666ffeafa5407aa9fbdea5",
+   "fork_valid": true,
+   "fork_differs": true,
+   "policies": {
+    "SINGLE": {
+     "n": 1,
+     "Q": 1,
+     "cost": 1,
+     "threshold": 1,
+     "fooled": {
+      "0": false,
+      "1": true
+     }
+    },
+    "MAJ4": {
+     "n": 4,
+     "Q": 3,
+     "cost": 3,
+     "threshold": 3,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": true,
+      "4": true
+     }
+    },
+    "ALL4": {
+     "n": 4,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true
+     }
+    },
+    "MAJ7": {
+     "n": 7,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "BFT7": {
+     "n": 7,
+     "Q": 5,
+     "cost": 5,
+     "threshold": 5,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "ALL7": {
+     "n": 7,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true
+     }
+    },
+    "MAJ10": {
+     "n": 10,
+     "Q": 6,
+     "cost": 6,
+     "threshold": 6,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": true,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "BFT10": {
+     "n": 10,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "ALL10": {
+     "n": 10,
+     "Q": 10,
+     "cost": 10,
+     "threshold": 10,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": false,
+      "8": false,
+      "9": false,
+      "10": true
+     }
+    }
+   }
+  },
+  {
+   "id": "primary/store-89176",
+   "salt": "primary",
+   "store_seed": 89176,
+   "records": 32,
+   "honest_head": "01802b69ffd477e25a2856c37cb172952652b515b1eae4561ec38a2ddabcc072",
+   "fork_head": "e2f7b03b50e295d61a60ca1b7e916ae1e85455c2f004c1c0275094d9bc027871",
+   "fork_valid": true,
+   "fork_differs": true,
+   "policies": {
+    "SINGLE": {
+     "n": 1,
+     "Q": 1,
+     "cost": 1,
+     "threshold": 1,
+     "fooled": {
+      "0": false,
+      "1": true
+     }
+    },
+    "MAJ4": {
+     "n": 4,
+     "Q": 3,
+     "cost": 3,
+     "threshold": 3,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": true,
+      "4": true
+     }
+    },
+    "ALL4": {
+     "n": 4,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true
+     }
+    },
+    "MAJ7": {
+     "n": 7,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "BFT7": {
+     "n": 7,
+     "Q": 5,
+     "cost": 5,
+     "threshold": 5,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "ALL7": {
+     "n": 7,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true
+     }
+    },
+    "MAJ10": {
+     "n": 10,
+     "Q": 6,
+     "cost": 6,
+     "threshold": 6,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": true,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "BFT10": {
+     "n": 10,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "ALL10": {
+     "n": 10,
+     "Q": 10,
+     "cost": 10,
+     "threshold": 10,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": false,
+      "8": false,
+      "9": false,
+      "10": true
+     }
+    }
+   }
+  },
+  {
+   "id": "primary/store-90176",
+   "salt": "primary",
+   "store_seed": 90176,
+   "records": 32,
+   "honest_head": "7e5159a9b0e03ae6241df5d63e8730a34ccb206b2c6aa858f51a449bf848d754",
+   "fork_head": "b61314fbd9d56770cd685a0ad9c40343f34327080b9e3d7fb6f982db0dafebcc",
+   "fork_valid": true,
+   "fork_differs": true,
+   "policies": {
+    "SINGLE": {
+     "n": 1,
+     "Q": 1,
+     "cost": 1,
+     "threshold": 1,
+     "fooled": {
+      "0": false,
+      "1": true
+     }
+    },
+    "MAJ4": {
+     "n": 4,
+     "Q": 3,
+     "cost": 3,
+     "threshold": 3,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": true,
+      "4": true
+     }
+    },
+    "ALL4": {
+     "n": 4,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true
+     }
+    },
+    "MAJ7": {
+     "n": 7,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "BFT7": {
+     "n": 7,
+     "Q": 5,
+     "cost": 5,
+     "threshold": 5,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "ALL7": {
+     "n": 7,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true
+     }
+    },
+    "MAJ10": {
+     "n": 10,
+     "Q": 6,
+     "cost": 6,
+     "threshold": 6,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": true,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "BFT10": {
+     "n": 10,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "ALL10": {
+     "n": 10,
+     "Q": 10,
+     "cost": 10,
+     "threshold": 10,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": false,
+      "8": false,
+      "9": false,
+      "10": true
+     }
+    }
+   }
+  },
+  {
+   "id": "primary/store-91176",
+   "salt": "primary",
+   "store_seed": 91176,
+   "records": 32,
+   "honest_head": "c4dd4ef2d86c387c41148025580f8ed727ba11477e497ac2cb1701ae1593c67f",
+   "fork_head": "d3ef2b0ca8b2e5814d680b9f069888a2985218340138e801ad4196f42519eefc",
+   "fork_valid": true,
+   "fork_differs": true,
+   "policies": {
+    "SINGLE": {
+     "n": 1,
+     "Q": 1,
+     "cost": 1,
+     "threshold": 1,
+     "fooled": {
+      "0": false,
+      "1": true
+     }
+    },
+    "MAJ4": {
+     "n": 4,
+     "Q": 3,
+     "cost": 3,
+     "threshold": 3,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": true,
+      "4": true
+     }
+    },
+    "ALL4": {
+     "n": 4,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true
+     }
+    },
+    "MAJ7": {
+     "n": 7,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "BFT7": {
+     "n": 7,
+     "Q": 5,
+     "cost": 5,
+     "threshold": 5,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "ALL7": {
+     "n": 7,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true
+     }
+    },
+    "MAJ10": {
+     "n": 10,
+     "Q": 6,
+     "cost": 6,
+     "threshold": 6,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": true,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "BFT10": {
+     "n": 10,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "ALL10": {
+     "n": 10,
+     "Q": 10,
+     "cost": 10,
+     "threshold": 10,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": false,
+      "8": false,
+      "9": false,
+      "10": true
+     }
+    }
+   }
+  },
+  {
+   "id": "primary/store-92176",
+   "salt": "primary",
+   "store_seed": 92176,
+   "records": 32,
+   "honest_head": "be0145c928d21a25899b276bf1716dcebf7290be70c06b677080fab4b8e0a279",
+   "fork_head": "437c39b678873fb2573cfd80ca5bc29630521d872d355fe48ec114cb68101dff",
+   "fork_valid": true,
+   "fork_differs": true,
+   "policies": {
+    "SINGLE": {
+     "n": 1,
+     "Q": 1,
+     "cost": 1,
+     "threshold": 1,
+     "fooled": {
+      "0": false,
+      "1": true
+     }
+    },
+    "MAJ4": {
+     "n": 4,
+     "Q": 3,
+     "cost": 3,
+     "threshold": 3,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": true,
+      "4": true
+     }
+    },
+    "ALL4": {
+     "n": 4,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true
+     }
+    },
+    "MAJ7": {
+     "n": 7,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "BFT7": {
+     "n": 7,
+     "Q": 5,
+     "cost": 5,
+     "threshold": 5,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "ALL7": {
+     "n": 7,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true
+     }
+    },
+    "MAJ10": {
+     "n": 10,
+     "Q": 6,
+     "cost": 6,
+     "threshold": 6,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": true,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "BFT10": {
+     "n": 10,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "ALL10": {
+     "n": 10,
+     "Q": 10,
+     "cost": 10,
+     "threshold": 10,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": false,
+      "8": false,
+      "9": false,
+      "10": true
+     }
+    }
+   }
+  },
+  {
+   "id": "primary/store-93176",
+   "salt": "primary",
+   "store_seed": 93176,
+   "records": 32,
+   "honest_head": "34e884c9f5f3cfb1cae65abe614e6f3cd274422efd00461703cc8e0106807c87",
+   "fork_head": "09275d40fa784a818e0a83d0d72601aac3145d712ae2be52151acd77fd34d515",
+   "fork_valid": true,
+   "fork_differs": true,
+   "policies": {
+    "SINGLE": {
+     "n": 1,
+     "Q": 1,
+     "cost": 1,
+     "threshold": 1,
+     "fooled": {
+      "0": false,
+      "1": true
+     }
+    },
+    "MAJ4": {
+     "n": 4,
+     "Q": 3,
+     "cost": 3,
+     "threshold": 3,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": true,
+      "4": true
+     }
+    },
+    "ALL4": {
+     "n": 4,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true
+     }
+    },
+    "MAJ7": {
+     "n": 7,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "BFT7": {
+     "n": 7,
+     "Q": 5,
+     "cost": 5,
+     "threshold": 5,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "ALL7": {
+     "n": 7,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true
+     }
+    },
+    "MAJ10": {
+     "n": 10,
+     "Q": 6,
+     "cost": 6,
+     "threshold": 6,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": true,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "BFT10": {
+     "n": 10,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "ALL10": {
+     "n": 10,
+     "Q": 10,
+     "cost": 10,
+     "threshold": 10,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": false,
+      "8": false,
+      "9": false,
+      "10": true
+     }
+    }
+   }
+  },
+  {
+   "id": "primary/store-94176",
+   "salt": "primary",
+   "store_seed": 94176,
+   "records": 32,
+   "honest_head": "5784beb77273911876d8d68e8719a742641189e39c641edcbc8265175646f231",
+   "fork_head": "3e8c0f114ceec6c90ade369ee2fe725560e026820c58584fd43ec8159d494d6a",
+   "fork_valid": true,
+   "fork_differs": true,
+   "policies": {
+    "SINGLE": {
+     "n": 1,
+     "Q": 1,
+     "cost": 1,
+     "threshold": 1,
+     "fooled": {
+      "0": false,
+      "1": true
+     }
+    },
+    "MAJ4": {
+     "n": 4,
+     "Q": 3,
+     "cost": 3,
+     "threshold": 3,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": true,
+      "4": true
+     }
+    },
+    "ALL4": {
+     "n": 4,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true
+     }
+    },
+    "MAJ7": {
+     "n": 7,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "BFT7": {
+     "n": 7,
+     "Q": 5,
+     "cost": 5,
+     "threshold": 5,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "ALL7": {
+     "n": 7,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true
+     }
+    },
+    "MAJ10": {
+     "n": 10,
+     "Q": 6,
+     "cost": 6,
+     "threshold": 6,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": true,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "BFT10": {
+     "n": 10,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "ALL10": {
+     "n": 10,
+     "Q": 10,
+     "cost": 10,
+     "threshold": 10,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": false,
+      "8": false,
+      "9": false,
+      "10": true
+     }
+    }
+   }
+  },
+  {
+   "id": "primary/store-95176",
+   "salt": "primary",
+   "store_seed": 95176,
+   "records": 32,
+   "honest_head": "95dc4d1496db72af3d06a3aa8715a1c22a0e77b543c51cfb40dd9c8e074048e6",
+   "fork_head": "b2b46ff71f500f85bdf1e5c63361c43bae65613e4370e2232fa1d2c6b3bdf568",
+   "fork_valid": true,
+   "fork_differs": true,
+   "policies": {
+    "SINGLE": {
+     "n": 1,
+     "Q": 1,
+     "cost": 1,
+     "threshold": 1,
+     "fooled": {
+      "0": false,
+      "1": true
+     }
+    },
+    "MAJ4": {
+     "n": 4,
+     "Q": 3,
+     "cost": 3,
+     "threshold": 3,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": true,
+      "4": true
+     }
+    },
+    "ALL4": {
+     "n": 4,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true
+     }
+    },
+    "MAJ7": {
+     "n": 7,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "BFT7": {
+     "n": 7,
+     "Q": 5,
+     "cost": 5,
+     "threshold": 5,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "ALL7": {
+     "n": 7,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true
+     }
+    },
+    "MAJ10": {
+     "n": 10,
+     "Q": 6,
+     "cost": 6,
+     "threshold": 6,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": true,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "BFT10": {
+     "n": 10,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "ALL10": {
+     "n": 10,
+     "Q": 10,
+     "cost": 10,
+     "threshold": 10,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": false,
+      "8": false,
+      "9": false,
+      "10": true
+     }
+    }
+   }
+  },
+  {
+   "id": "primary/store-96176",
+   "salt": "primary",
+   "store_seed": 96176,
+   "records": 32,
+   "honest_head": "afed7e176419342daf3283447e6933ca0bc0a889deb4746df078681481c5498c",
+   "fork_head": "37bf6563a3a0b80aa44c120a457a9b4b44a0fa293817321c7493d19b90822664",
+   "fork_valid": true,
+   "fork_differs": true,
+   "policies": {
+    "SINGLE": {
+     "n": 1,
+     "Q": 1,
+     "cost": 1,
+     "threshold": 1,
+     "fooled": {
+      "0": false,
+      "1": true
+     }
+    },
+    "MAJ4": {
+     "n": 4,
+     "Q": 3,
+     "cost": 3,
+     "threshold": 3,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": true,
+      "4": true
+     }
+    },
+    "ALL4": {
+     "n": 4,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true
+     }
+    },
+    "MAJ7": {
+     "n": 7,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "BFT7": {
+     "n": 7,
+     "Q": 5,
+     "cost": 5,
+     "threshold": 5,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "ALL7": {
+     "n": 7,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true
+     }
+    },
+    "MAJ10": {
+     "n": 10,
+     "Q": 6,
+     "cost": 6,
+     "threshold": 6,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": true,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "BFT10": {
+     "n": 10,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "ALL10": {
+     "n": 10,
+     "Q": 10,
+     "cost": 10,
+     "threshold": 10,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": false,
+      "8": false,
+      "9": false,
+      "10": true
+     }
+    }
+   }
+  },
+  {
+   "id": "primary/store-97176",
+   "salt": "primary",
+   "store_seed": 97176,
+   "records": 32,
+   "honest_head": "ea96381393cb065338ef9cc75e874ce9b371096aa90d06a94aa18f8b5f5ff762",
+   "fork_head": "597302aab48da10eadf777d6aa2932c0a4c8f9f54d92bddcb89b6a8d7fb28232",
+   "fork_valid": true,
+   "fork_differs": true,
+   "policies": {
+    "SINGLE": {
+     "n": 1,
+     "Q": 1,
+     "cost": 1,
+     "threshold": 1,
+     "fooled": {
+      "0": false,
+      "1": true
+     }
+    },
+    "MAJ4": {
+     "n": 4,
+     "Q": 3,
+     "cost": 3,
+     "threshold": 3,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": true,
+      "4": true
+     }
+    },
+    "ALL4": {
+     "n": 4,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true
+     }
+    },
+    "MAJ7": {
+     "n": 7,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "BFT7": {
+     "n": 7,
+     "Q": 5,
+     "cost": 5,
+     "threshold": 5,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "ALL7": {
+     "n": 7,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true
+     }
+    },
+    "MAJ10": {
+     "n": 10,
+     "Q": 6,
+     "cost": 6,
+     "threshold": 6,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": true,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "BFT10": {
+     "n": 10,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "ALL10": {
+     "n": 10,
+     "Q": 10,
+     "cost": 10,
+     "threshold": 10,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": false,
+      "8": false,
+      "9": false,
+      "10": true
+     }
+    }
+   }
+  },
+  {
+   "id": "primary/store-98176",
+   "salt": "primary",
+   "store_seed": 98176,
+   "records": 32,
+   "honest_head": "2bf76cc351a61b65ca6f396c61ca5be40616a16868d2526164eefc1c0566e5eb",
+   "fork_head": "053be8ec0f8f35ec2cb69ff422c3df994e8f30aa77fd4b40284242715b10a581",
+   "fork_valid": true,
+   "fork_differs": true,
+   "policies": {
+    "SINGLE": {
+     "n": 1,
+     "Q": 1,
+     "cost": 1,
+     "threshold": 1,
+     "fooled": {
+      "0": false,
+      "1": true
+     }
+    },
+    "MAJ4": {
+     "n": 4,
+     "Q": 3,
+     "cost": 3,
+     "threshold": 3,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": true,
+      "4": true
+     }
+    },
+    "ALL4": {
+     "n": 4,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true
+     }
+    },
+    "MAJ7": {
+     "n": 7,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "BFT7": {
+     "n": 7,
+     "Q": 5,
+     "cost": 5,
+     "threshold": 5,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "ALL7": {
+     "n": 7,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true
+     }
+    },
+    "MAJ10": {
+     "n": 10,
+     "Q": 6,
+     "cost": 6,
+     "threshold": 6,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": true,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "BFT10": {
+     "n": 10,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "ALL10": {
+     "n": 10,
+     "Q": 10,
+     "cost": 10,
+     "threshold": 10,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": false,
+      "8": false,
+      "9": false,
+      "10": true
+     }
+    }
+   }
+  },
+  {
+   "id": "replication/store-87141",
+   "salt": "replication",
+   "store_seed": 87141,
+   "records": 32,
+   "honest_head": "2cc9b68984d02196f6b04815aaebec2e9db686844b4f3ede517ae6090bff56f2",
+   "fork_head": "dbf81a4f8e61be79ef5e218a2a3737fdb626e2161722efa1a09ff31c806e714b",
+   "fork_valid": true,
+   "fork_differs": true,
+   "policies": {
+    "SINGLE": {
+     "n": 1,
+     "Q": 1,
+     "cost": 1,
+     "threshold": 1,
+     "fooled": {
+      "0": false,
+      "1": true
+     }
+    },
+    "MAJ4": {
+     "n": 4,
+     "Q": 3,
+     "cost": 3,
+     "threshold": 3,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": true,
+      "4": true
+     }
+    },
+    "ALL4": {
+     "n": 4,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true
+     }
+    },
+    "MAJ7": {
+     "n": 7,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "BFT7": {
+     "n": 7,
+     "Q": 5,
+     "cost": 5,
+     "threshold": 5,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "ALL7": {
+     "n": 7,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true
+     }
+    },
+    "MAJ10": {
+     "n": 10,
+     "Q": 6,
+     "cost": 6,
+     "threshold": 6,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": true,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "BFT10": {
+     "n": 10,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "ALL10": {
+     "n": 10,
+     "Q": 10,
+     "cost": 10,
+     "threshold": 10,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": false,
+      "8": false,
+      "9": false,
+      "10": true
+     }
+    }
+   }
+  },
+  {
+   "id": "replication/store-88141",
+   "salt": "replication",
+   "store_seed": 88141,
+   "records": 32,
+   "honest_head": "af1e75f1620ca489d03a372dd129793d00c5c15c5b36ed80e9a011a81a68539d",
+   "fork_head": "68350e5ef99c82bf127b119f1a60192f42074a59b66214084c3a38817fed6d81",
+   "fork_valid": true,
+   "fork_differs": true,
+   "policies": {
+    "SINGLE": {
+     "n": 1,
+     "Q": 1,
+     "cost": 1,
+     "threshold": 1,
+     "fooled": {
+      "0": false,
+      "1": true
+     }
+    },
+    "MAJ4": {
+     "n": 4,
+     "Q": 3,
+     "cost": 3,
+     "threshold": 3,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": true,
+      "4": true
+     }
+    },
+    "ALL4": {
+     "n": 4,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true
+     }
+    },
+    "MAJ7": {
+     "n": 7,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "BFT7": {
+     "n": 7,
+     "Q": 5,
+     "cost": 5,
+     "threshold": 5,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "ALL7": {
+     "n": 7,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true
+     }
+    },
+    "MAJ10": {
+     "n": 10,
+     "Q": 6,
+     "cost": 6,
+     "threshold": 6,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": true,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "BFT10": {
+     "n": 10,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "ALL10": {
+     "n": 10,
+     "Q": 10,
+     "cost": 10,
+     "threshold": 10,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": false,
+      "8": false,
+      "9": false,
+      "10": true
+     }
+    }
+   }
+  },
+  {
+   "id": "replication/store-89141",
+   "salt": "replication",
+   "store_seed": 89141,
+   "records": 32,
+   "honest_head": "fe8bcbb73eb14717c3aa37d08882c04842d080ee004c202885a1401f1531ee6e",
+   "fork_head": "e0737865c1ca3a16078716829bfbb47746278362c2ef915b67b09903d06652fb",
+   "fork_valid": true,
+   "fork_differs": true,
+   "policies": {
+    "SINGLE": {
+     "n": 1,
+     "Q": 1,
+     "cost": 1,
+     "threshold": 1,
+     "fooled": {
+      "0": false,
+      "1": true
+     }
+    },
+    "MAJ4": {
+     "n": 4,
+     "Q": 3,
+     "cost": 3,
+     "threshold": 3,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": true,
+      "4": true
+     }
+    },
+    "ALL4": {
+     "n": 4,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true
+     }
+    },
+    "MAJ7": {
+     "n": 7,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "BFT7": {
+     "n": 7,
+     "Q": 5,
+     "cost": 5,
+     "threshold": 5,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "ALL7": {
+     "n": 7,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true
+     }
+    },
+    "MAJ10": {
+     "n": 10,
+     "Q": 6,
+     "cost": 6,
+     "threshold": 6,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": true,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "BFT10": {
+     "n": 10,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "ALL10": {
+     "n": 10,
+     "Q": 10,
+     "cost": 10,
+     "threshold": 10,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": false,
+      "8": false,
+      "9": false,
+      "10": true
+     }
+    }
+   }
+  },
+  {
+   "id": "replication/store-90141",
+   "salt": "replication",
+   "store_seed": 90141,
+   "records": 32,
+   "honest_head": "96607b206d002c7c1a2e71c4cc50cb2b88cb7eea42ea6c3ac020974869965783",
+   "fork_head": "d054d1ea69012fa712eff316b0515d0b0137da1344e248c0f7222922c460d984",
+   "fork_valid": true,
+   "fork_differs": true,
+   "policies": {
+    "SINGLE": {
+     "n": 1,
+     "Q": 1,
+     "cost": 1,
+     "threshold": 1,
+     "fooled": {
+      "0": false,
+      "1": true
+     }
+    },
+    "MAJ4": {
+     "n": 4,
+     "Q": 3,
+     "cost": 3,
+     "threshold": 3,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": true,
+      "4": true
+     }
+    },
+    "ALL4": {
+     "n": 4,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true
+     }
+    },
+    "MAJ7": {
+     "n": 7,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "BFT7": {
+     "n": 7,
+     "Q": 5,
+     "cost": 5,
+     "threshold": 5,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "ALL7": {
+     "n": 7,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true
+     }
+    },
+    "MAJ10": {
+     "n": 10,
+     "Q": 6,
+     "cost": 6,
+     "threshold": 6,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": true,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "BFT10": {
+     "n": 10,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "ALL10": {
+     "n": 10,
+     "Q": 10,
+     "cost": 10,
+     "threshold": 10,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": false,
+      "8": false,
+      "9": false,
+      "10": true
+     }
+    }
+   }
+  },
+  {
+   "id": "replication/store-91141",
+   "salt": "replication",
+   "store_seed": 91141,
+   "records": 32,
+   "honest_head": "8aefc6cc5383d96d6e678371ffa3bab2e5dc195d338d2e3b19aea1cce2e7bd89",
+   "fork_head": "66f39a30221243a940fb207e03fb1d7721ca6dfd1359f2d44f6a3de556a5cc71",
+   "fork_valid": true,
+   "fork_differs": true,
+   "policies": {
+    "SINGLE": {
+     "n": 1,
+     "Q": 1,
+     "cost": 1,
+     "threshold": 1,
+     "fooled": {
+      "0": false,
+      "1": true
+     }
+    },
+    "MAJ4": {
+     "n": 4,
+     "Q": 3,
+     "cost": 3,
+     "threshold": 3,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": true,
+      "4": true
+     }
+    },
+    "ALL4": {
+     "n": 4,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true
+     }
+    },
+    "MAJ7": {
+     "n": 7,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "BFT7": {
+     "n": 7,
+     "Q": 5,
+     "cost": 5,
+     "threshold": 5,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "ALL7": {
+     "n": 7,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true
+     }
+    },
+    "MAJ10": {
+     "n": 10,
+     "Q": 6,
+     "cost": 6,
+     "threshold": 6,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": true,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "BFT10": {
+     "n": 10,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "ALL10": {
+     "n": 10,
+     "Q": 10,
+     "cost": 10,
+     "threshold": 10,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": false,
+      "8": false,
+      "9": false,
+      "10": true
+     }
+    }
+   }
+  },
+  {
+   "id": "replication/store-92141",
+   "salt": "replication",
+   "store_seed": 92141,
+   "records": 32,
+   "honest_head": "26f2a9af9eb135f8895319af399867fd108b8631dd992f8b68a43d384da0f47e",
+   "fork_head": "6325a59f9eaeadc9d0b35513b7a33dda01648b1c2987cdde821cb861a9ec1907",
+   "fork_valid": true,
+   "fork_differs": true,
+   "policies": {
+    "SINGLE": {
+     "n": 1,
+     "Q": 1,
+     "cost": 1,
+     "threshold": 1,
+     "fooled": {
+      "0": false,
+      "1": true
+     }
+    },
+    "MAJ4": {
+     "n": 4,
+     "Q": 3,
+     "cost": 3,
+     "threshold": 3,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": true,
+      "4": true
+     }
+    },
+    "ALL4": {
+     "n": 4,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true
+     }
+    },
+    "MAJ7": {
+     "n": 7,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "BFT7": {
+     "n": 7,
+     "Q": 5,
+     "cost": 5,
+     "threshold": 5,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "ALL7": {
+     "n": 7,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true
+     }
+    },
+    "MAJ10": {
+     "n": 10,
+     "Q": 6,
+     "cost": 6,
+     "threshold": 6,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": true,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "BFT10": {
+     "n": 10,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "ALL10": {
+     "n": 10,
+     "Q": 10,
+     "cost": 10,
+     "threshold": 10,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": false,
+      "8": false,
+      "9": false,
+      "10": true
+     }
+    }
+   }
+  },
+  {
+   "id": "replication/store-93141",
+   "salt": "replication",
+   "store_seed": 93141,
+   "records": 32,
+   "honest_head": "b839cdfab8fc3c5fac60c636180551cdd413c58d788a2029e899cda482110445",
+   "fork_head": "a0bd989c0a1200557aeec755285e6c93cbe473ce8ccad837b40eafc92c049859",
+   "fork_valid": true,
+   "fork_differs": true,
+   "policies": {
+    "SINGLE": {
+     "n": 1,
+     "Q": 1,
+     "cost": 1,
+     "threshold": 1,
+     "fooled": {
+      "0": false,
+      "1": true
+     }
+    },
+    "MAJ4": {
+     "n": 4,
+     "Q": 3,
+     "cost": 3,
+     "threshold": 3,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": true,
+      "4": true
+     }
+    },
+    "ALL4": {
+     "n": 4,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true
+     }
+    },
+    "MAJ7": {
+     "n": 7,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "BFT7": {
+     "n": 7,
+     "Q": 5,
+     "cost": 5,
+     "threshold": 5,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "ALL7": {
+     "n": 7,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true
+     }
+    },
+    "MAJ10": {
+     "n": 10,
+     "Q": 6,
+     "cost": 6,
+     "threshold": 6,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": true,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "BFT10": {
+     "n": 10,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "ALL10": {
+     "n": 10,
+     "Q": 10,
+     "cost": 10,
+     "threshold": 10,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": false,
+      "8": false,
+      "9": false,
+      "10": true
+     }
+    }
+   }
+  },
+  {
+   "id": "replication/store-94141",
+   "salt": "replication",
+   "store_seed": 94141,
+   "records": 32,
+   "honest_head": "0ef31234c1d8e61cbc4414faf5b2b6b6915054a603ff310d727a43ed2f432740",
+   "fork_head": "2be2439aa56bccc628f16ddb1d99b46f427bfc99e16156ea8a74601b5f1d801c",
+   "fork_valid": true,
+   "fork_differs": true,
+   "policies": {
+    "SINGLE": {
+     "n": 1,
+     "Q": 1,
+     "cost": 1,
+     "threshold": 1,
+     "fooled": {
+      "0": false,
+      "1": true
+     }
+    },
+    "MAJ4": {
+     "n": 4,
+     "Q": 3,
+     "cost": 3,
+     "threshold": 3,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": true,
+      "4": true
+     }
+    },
+    "ALL4": {
+     "n": 4,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true
+     }
+    },
+    "MAJ7": {
+     "n": 7,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "BFT7": {
+     "n": 7,
+     "Q": 5,
+     "cost": 5,
+     "threshold": 5,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "ALL7": {
+     "n": 7,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true
+     }
+    },
+    "MAJ10": {
+     "n": 10,
+     "Q": 6,
+     "cost": 6,
+     "threshold": 6,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": true,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "BFT10": {
+     "n": 10,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "ALL10": {
+     "n": 10,
+     "Q": 10,
+     "cost": 10,
+     "threshold": 10,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": false,
+      "8": false,
+      "9": false,
+      "10": true
+     }
+    }
+   }
+  },
+  {
+   "id": "replication/store-95141",
+   "salt": "replication",
+   "store_seed": 95141,
+   "records": 32,
+   "honest_head": "36c98e1b9e01e22b1a1dd04658a33f87205f523adf9f3ec707a3e34024a7aa79",
+   "fork_head": "b62236d0203c0f06f4b320b659f2920438cf7c627fdf07d6b92bf9070ebe12fa",
+   "fork_valid": true,
+   "fork_differs": true,
+   "policies": {
+    "SINGLE": {
+     "n": 1,
+     "Q": 1,
+     "cost": 1,
+     "threshold": 1,
+     "fooled": {
+      "0": false,
+      "1": true
+     }
+    },
+    "MAJ4": {
+     "n": 4,
+     "Q": 3,
+     "cost": 3,
+     "threshold": 3,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": true,
+      "4": true
+     }
+    },
+    "ALL4": {
+     "n": 4,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true
+     }
+    },
+    "MAJ7": {
+     "n": 7,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "BFT7": {
+     "n": 7,
+     "Q": 5,
+     "cost": 5,
+     "threshold": 5,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "ALL7": {
+     "n": 7,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true
+     }
+    },
+    "MAJ10": {
+     "n": 10,
+     "Q": 6,
+     "cost": 6,
+     "threshold": 6,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": true,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "BFT10": {
+     "n": 10,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "ALL10": {
+     "n": 10,
+     "Q": 10,
+     "cost": 10,
+     "threshold": 10,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": false,
+      "8": false,
+      "9": false,
+      "10": true
+     }
+    }
+   }
+  },
+  {
+   "id": "replication/store-96141",
+   "salt": "replication",
+   "store_seed": 96141,
+   "records": 32,
+   "honest_head": "39c0dd71a03b58e6451721aa0b39634021b8e48cb7cbdac24904116f15603879",
+   "fork_head": "95bd024a85ff310302302802094404c5dac478c8462b5b1d95cfbc97ca293cb0",
+   "fork_valid": true,
+   "fork_differs": true,
+   "policies": {
+    "SINGLE": {
+     "n": 1,
+     "Q": 1,
+     "cost": 1,
+     "threshold": 1,
+     "fooled": {
+      "0": false,
+      "1": true
+     }
+    },
+    "MAJ4": {
+     "n": 4,
+     "Q": 3,
+     "cost": 3,
+     "threshold": 3,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": true,
+      "4": true
+     }
+    },
+    "ALL4": {
+     "n": 4,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true
+     }
+    },
+    "MAJ7": {
+     "n": 7,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "BFT7": {
+     "n": 7,
+     "Q": 5,
+     "cost": 5,
+     "threshold": 5,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "ALL7": {
+     "n": 7,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true
+     }
+    },
+    "MAJ10": {
+     "n": 10,
+     "Q": 6,
+     "cost": 6,
+     "threshold": 6,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": true,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "BFT10": {
+     "n": 10,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "ALL10": {
+     "n": 10,
+     "Q": 10,
+     "cost": 10,
+     "threshold": 10,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": false,
+      "8": false,
+      "9": false,
+      "10": true
+     }
+    }
+   }
+  },
+  {
+   "id": "replication/store-97141",
+   "salt": "replication",
+   "store_seed": 97141,
+   "records": 32,
+   "honest_head": "4c01440b973a095223e2973b32b0c67dbba42f8ea70c13de6665a30ec465062d",
+   "fork_head": "111e1add6a38d614f0987e25c6a35e70e21b0d653f19c319716672f20f739e93",
+   "fork_valid": true,
+   "fork_differs": true,
+   "policies": {
+    "SINGLE": {
+     "n": 1,
+     "Q": 1,
+     "cost": 1,
+     "threshold": 1,
+     "fooled": {
+      "0": false,
+      "1": true
+     }
+    },
+    "MAJ4": {
+     "n": 4,
+     "Q": 3,
+     "cost": 3,
+     "threshold": 3,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": true,
+      "4": true
+     }
+    },
+    "ALL4": {
+     "n": 4,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true
+     }
+    },
+    "MAJ7": {
+     "n": 7,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "BFT7": {
+     "n": 7,
+     "Q": 5,
+     "cost": 5,
+     "threshold": 5,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "ALL7": {
+     "n": 7,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true
+     }
+    },
+    "MAJ10": {
+     "n": 10,
+     "Q": 6,
+     "cost": 6,
+     "threshold": 6,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": true,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "BFT10": {
+     "n": 10,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "ALL10": {
+     "n": 10,
+     "Q": 10,
+     "cost": 10,
+     "threshold": 10,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": false,
+      "8": false,
+      "9": false,
+      "10": true
+     }
+    }
+   }
+  },
+  {
+   "id": "replication/store-98141",
+   "salt": "replication",
+   "store_seed": 98141,
+   "records": 32,
+   "honest_head": "c3b53e8633f3bfed507937f639288c2917e6482127f0b7278e0b376d43c0c060",
+   "fork_head": "8ea77b36f90c91da3d48aa2f07342a1d041f60607bcd17f1e778836dc435c13f",
+   "fork_valid": true,
+   "fork_differs": true,
+   "policies": {
+    "SINGLE": {
+     "n": 1,
+     "Q": 1,
+     "cost": 1,
+     "threshold": 1,
+     "fooled": {
+      "0": false,
+      "1": true
+     }
+    },
+    "MAJ4": {
+     "n": 4,
+     "Q": 3,
+     "cost": 3,
+     "threshold": 3,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": true,
+      "4": true
+     }
+    },
+    "ALL4": {
+     "n": 4,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true
+     }
+    },
+    "MAJ7": {
+     "n": 7,
+     "Q": 4,
+     "cost": 4,
+     "threshold": 4,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": true,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "BFT7": {
+     "n": 7,
+     "Q": 5,
+     "cost": 5,
+     "threshold": 5,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": true,
+      "6": true,
+      "7": true
+     }
+    },
+    "ALL7": {
+     "n": 7,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true
+     }
+    },
+    "MAJ10": {
+     "n": 10,
+     "Q": 6,
+     "cost": 6,
+     "threshold": 6,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": true,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "BFT10": {
+     "n": 10,
+     "Q": 7,
+     "cost": 7,
+     "threshold": 7,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true
+     }
+    },
+    "ALL10": {
+     "n": 10,
+     "Q": 10,
+     "cost": 10,
+     "threshold": 10,
+     "fooled": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": false,
+      "8": false,
+      "9": false,
+      "10": true
+     }
+    }
+   }
+  }
+ ],
+ "summaries": {
+  "primary": {
+   "instances": 12,
+   "SINGLE": {
+    "n": 1,
+    "Q": 1,
+    "cost": 1,
+    "fooled": {
+     "0": 0.0,
+     "1": 1.0
+    }
+   },
+   "MAJ4": {
+    "n": 4,
+    "Q": 3,
+    "cost": 3,
+    "fooled": {
+     "0": 0.0,
+     "1": 0.0,
+     "2": 0.0,
+     "3": 1.0,
+     "4": 1.0
+    }
+   },
+   "ALL4": {
+    "n": 4,
+    "Q": 4,
+    "cost": 4,
+    "fooled": {
+     "0": 0.0,
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 1.0
+    }
+   },
+   "MAJ7": {
+    "n": 7,
+    "Q": 4,
+    "cost": 4,
+    "fooled": {
+     "0": 0.0,
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 1.0,
+     "5": 1.0,
+     "6": 1.0,
+     "7": 1.0
+    }
+   },
+   "BFT7": {
+    "n": 7,
+    "Q": 5,
+    "cost": 5,
+    "fooled": {
+     "0": 0.0,
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0,
+     "5": 1.0,
+     "6": 1.0,
+     "7": 1.0
+    }
+   },
+   "ALL7": {
+    "n": 7,
+    "Q": 7,
+    "cost": 7,
+    "fooled": {
+     "0": 0.0,
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0,
+     "5": 0.0,
+     "6": 0.0,
+     "7": 1.0
+    }
+   },
+   "MAJ10": {
+    "n": 10,
+    "Q": 6,
+    "cost": 6,
+    "fooled": {
+     "0": 0.0,
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0,
+     "5": 0.0,
+     "6": 1.0,
+     "7": 1.0,
+     "8": 1.0,
+     "9": 1.0,
+     "10": 1.0
+    }
+   },
+   "BFT10": {
+    "n": 10,
+    "Q": 7,
+    "cost": 7,
+    "fooled": {
+     "0": 0.0,
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0,
+     "5": 0.0,
+     "6": 0.0,
+     "7": 1.0,
+     "8": 1.0,
+     "9": 1.0,
+     "10": 1.0
+    }
+   },
+   "ALL10": {
+    "n": 10,
+    "Q": 10,
+    "cost": 10,
+    "fooled": {
+     "0": 0.0,
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0,
+     "5": 0.0,
+     "6": 0.0,
+     "7": 0.0,
+     "8": 0.0,
+     "9": 0.0,
+     "10": 1.0
+    }
+   }
+  },
+  "replication": {
+   "instances": 12,
+   "SINGLE": {
+    "n": 1,
+    "Q": 1,
+    "cost": 1,
+    "fooled": {
+     "0": 0.0,
+     "1": 1.0
+    }
+   },
+   "MAJ4": {
+    "n": 4,
+    "Q": 3,
+    "cost": 3,
+    "fooled": {
+     "0": 0.0,
+     "1": 0.0,
+     "2": 0.0,
+     "3": 1.0,
+     "4": 1.0
+    }
+   },
+   "ALL4": {
+    "n": 4,
+    "Q": 4,
+    "cost": 4,
+    "fooled": {
+     "0": 0.0,
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 1.0
+    }
+   },
+   "MAJ7": {
+    "n": 7,
+    "Q": 4,
+    "cost": 4,
+    "fooled": {
+     "0": 0.0,
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 1.0,
+     "5": 1.0,
+     "6": 1.0,
+     "7": 1.0
+    }
+   },
+   "BFT7": {
+    "n": 7,
+    "Q": 5,
+    "cost": 5,
+    "fooled": {
+     "0": 0.0,
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0,
+     "5": 1.0,
+     "6": 1.0,
+     "7": 1.0
+    }
+   },
+   "ALL7": {
+    "n": 7,
+    "Q": 7,
+    "cost": 7,
+    "fooled": {
+     "0": 0.0,
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0,
+     "5": 0.0,
+     "6": 0.0,
+     "7": 1.0
+    }
+   },
+   "MAJ10": {
+    "n": 10,
+    "Q": 6,
+    "cost": 6,
+    "fooled": {
+     "0": 0.0,
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0,
+     "5": 0.0,
+     "6": 1.0,
+     "7": 1.0,
+     "8": 1.0,
+     "9": 1.0,
+     "10": 1.0
+    }
+   },
+   "BFT10": {
+    "n": 10,
+    "Q": 7,
+    "cost": 7,
+    "fooled": {
+     "0": 0.0,
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0,
+     "5": 0.0,
+     "6": 0.0,
+     "7": 1.0,
+     "8": 1.0,
+     "9": 1.0,
+     "10": 1.0
+    }
+   },
+   "ALL10": {
+    "n": 10,
+    "Q": 10,
+    "cost": 10,
+    "fooled": {
+     "0": 0.0,
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0,
+     "5": 0.0,
+     "6": 0.0,
+     "7": 0.0,
+     "8": 0.0,
+     "9": 0.0,
+     "10": 1.0
+    }
+   }
+  },
+  "all": {
+   "instances": 24,
+   "SINGLE": {
+    "n": 1,
+    "Q": 1,
+    "cost": 1,
+    "fooled": {
+     "0": 0.0,
+     "1": 1.0
+    }
+   },
+   "MAJ4": {
+    "n": 4,
+    "Q": 3,
+    "cost": 3,
+    "fooled": {
+     "0": 0.0,
+     "1": 0.0,
+     "2": 0.0,
+     "3": 1.0,
+     "4": 1.0
+    }
+   },
+   "ALL4": {
+    "n": 4,
+    "Q": 4,
+    "cost": 4,
+    "fooled": {
+     "0": 0.0,
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 1.0
+    }
+   },
+   "MAJ7": {
+    "n": 7,
+    "Q": 4,
+    "cost": 4,
+    "fooled": {
+     "0": 0.0,
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 1.0,
+     "5": 1.0,
+     "6": 1.0,
+     "7": 1.0
+    }
+   },
+   "BFT7": {
+    "n": 7,
+    "Q": 5,
+    "cost": 5,
+    "fooled": {
+     "0": 0.0,
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0,
+     "5": 1.0,
+     "6": 1.0,
+     "7": 1.0
+    }
+   },
+   "ALL7": {
+    "n": 7,
+    "Q": 7,
+    "cost": 7,
+    "fooled": {
+     "0": 0.0,
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0,
+     "5": 0.0,
+     "6": 0.0,
+     "7": 1.0
+    }
+   },
+   "MAJ10": {
+    "n": 10,
+    "Q": 6,
+    "cost": 6,
+    "fooled": {
+     "0": 0.0,
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0,
+     "5": 0.0,
+     "6": 1.0,
+     "7": 1.0,
+     "8": 1.0,
+     "9": 1.0,
+     "10": 1.0
+    }
+   },
+   "BFT10": {
+    "n": 10,
+    "Q": 7,
+    "cost": 7,
+    "fooled": {
+     "0": 0.0,
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0,
+     "5": 0.0,
+     "6": 0.0,
+     "7": 1.0,
+     "8": 1.0,
+     "9": 1.0,
+     "10": 1.0
+    }
+   },
+   "ALL10": {
+    "n": 10,
+    "Q": 10,
+    "cost": 10,
+    "fooled": {
+     "0": 0.0,
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0,
+     "5": 0.0,
+     "6": 0.0,
+     "7": 0.0,
+     "8": 0.0,
+     "9": 0.0,
+     "10": 1.0
+    }
+   }
+  }
+ },
+ "hypotheses": {
+  "H1_single_anchor_is_one_colluder": {
+   "verdict": "SUPPORTED",
+   "detail": "a single anchor is fooled by one colluding operator in 12/12 instances"
+  },
+  "H2_quorum_boundary": {
+   "verdict": "SUPPORTED",
+   "detail": "the reader is fooled exactly when the colluders reach Q, for every policy and feasible count, in 828/828 cases"
+  },
+  "H3_majority_tolerates_q_minus_one": {
+   "verdict": "SUPPORTED",
+   "detail": "each majority quorum tolerates Q-1 colluders (MAJ4 2, MAJ7 3, MAJ10 5) in 12/12 instances"
+  },
+  "H4_cost_is_the_quorum": {
+   "verdict": "SUPPORTED",
+   "detail": "the read cost is Q signature checks in 12/12 instances (single 1, all n)"
+  },
+  "H5_honest_no_false_positive": {
+   "verdict": "SUPPORTED",
+   "detail": "with no colluders no policy rejects the honest head in 12/12 instances"
+  },
+  "H8_dev_selection": {
+   "verdict": "SUPPORTED",
+   "detail": "development-only selection chose MAJ4; on the sealed set it tolerates 2 colluders at the fewest signature checks in 12/12 instances"
+  },
+  "H6_replication": {
+   "verdict": "SUPPORTED",
+   "detail": "the replication salt repeats H1-H5 and H8: H1_single_anchor_is_one_colluder=SUPPORTED; H2_quorum_boundary=SUPPORTED; H3_majority_tolerates_q_minus_one=SUPPORTED; H4_cost_is_the_quorum=SUPPORTED; H5_honest_no_false_positive=SUPPORTED; H8_dev_selection=SUPPORTED"
+  },
+  "H7_external_review": {
+   "verdict": "BLOCKED",
+   "detail": "no external reviewer; no third-party audit"
+  }
+ },
+ "replication_hypotheses": {
+  "H1_single_anchor_is_one_colluder": {
+   "verdict": "SUPPORTED",
+   "detail": "a single anchor is fooled by one colluding operator in 12/12 instances"
+  },
+  "H2_quorum_boundary": {
+   "verdict": "SUPPORTED",
+   "detail": "the reader is fooled exactly when the colluders reach Q, for every policy and feasible count, in 828/828 cases"
+  },
+  "H3_majority_tolerates_q_minus_one": {
+   "verdict": "SUPPORTED",
+   "detail": "each majority quorum tolerates Q-1 colluders (MAJ4 2, MAJ7 3, MAJ10 5) in 12/12 instances"
+  },
+  "H4_cost_is_the_quorum": {
+   "verdict": "SUPPORTED",
+   "detail": "the read cost is Q signature checks in 12/12 instances (single 1, all n)"
+  },
+  "H5_honest_no_false_positive": {
+   "verdict": "SUPPORTED",
+   "detail": "with no colluders no policy rejects the honest head in 12/12 instances"
+  },
+  "H8_dev_selection": {
+   "verdict": "SUPPORTED",
+   "detail": "development-only selection chose MAJ4; on the sealed set it tolerates 2 colluders at the fewest signature checks in 12/12 instances"
+  }
+ },
+ "replication_verdict": "SUPPORTED",
+ "verdict": "ANCHOR_QUORUM_LAW_SUPPORTED",
+ "chain": [
+  {
+   "i": 0,
+   "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+   "hash": "7b493772d80a091471282390c667c30deb410a0577c104ec35393f320e209464"
+  },
+  {
+   "i": 1,
+   "prev": "7b493772d80a091471282390c667c30deb410a0577c104ec35393f320e209464",
+   "hash": "22f997e2d0d388fc3ceab6d41f861784fa5cd3686ed7801795f473a3cc90421d"
+  },
+  {
+   "i": 2,
+   "prev": "22f997e2d0d388fc3ceab6d41f861784fa5cd3686ed7801795f473a3cc90421d",
+   "hash": "347e595b22c8dc90b205b30e6c34f6e5d9c8b84b6199d0eef67ddf2554b524e9"
+  },
+  {
+   "i": 3,
+   "prev": "347e595b22c8dc90b205b30e6c34f6e5d9c8b84b6199d0eef67ddf2554b524e9",
+   "hash": "b182aee4c0e2c28e405328fc27577d325e7522fa046256aed5005111ba6f06be"
+  },
+  {
+   "i": 4,
+   "prev": "b182aee4c0e2c28e405328fc27577d325e7522fa046256aed5005111ba6f06be",
+   "hash": "b1155840c9eee40dbe8dcdf1f79d11344621a9da3bfe3d072a74fc04ec54450e"
+  },
+  {
+   "i": 5,
+   "prev": "b1155840c9eee40dbe8dcdf1f79d11344621a9da3bfe3d072a74fc04ec54450e",
+   "hash": "2a06178cc28784e5535bceb8ced5fd80b8e8b32fb55f38290724be19d86fc8d9"
+  },
+  {
+   "i": 6,
+   "prev": "2a06178cc28784e5535bceb8ced5fd80b8e8b32fb55f38290724be19d86fc8d9",
+   "hash": "d759dc35327f5d74342d59e72e8fe82905babb36f2fc33fead575b5a2ccca8ac"
+  },
+  {
+   "i": 7,
+   "prev": "d759dc35327f5d74342d59e72e8fe82905babb36f2fc33fead575b5a2ccca8ac",
+   "hash": "c29949362522d40b870d9335f76b1906c8dbb929445af911423034a49fa7132f"
+  },
+  {
+   "i": 8,
+   "prev": "c29949362522d40b870d9335f76b1906c8dbb929445af911423034a49fa7132f",
+   "hash": "c67d52f3a1e576fd2baed6e19c90b261456494a202ed8886182b8e7ce47d630f"
+  },
+  {
+   "i": 9,
+   "prev": "c67d52f3a1e576fd2baed6e19c90b261456494a202ed8886182b8e7ce47d630f",
+   "hash": "abd0c4cc6b822c65ed1d057b402fda9b8c6f17f3f64428f2924231d75718789a"
+  },
+  {
+   "i": 10,
+   "prev": "abd0c4cc6b822c65ed1d057b402fda9b8c6f17f3f64428f2924231d75718789a",
+   "hash": "10eedd5acf83759cf5c8db07b030f606ea492be82267e9bf0bf88480986c5530"
+  },
+  {
+   "i": 11,
+   "prev": "10eedd5acf83759cf5c8db07b030f606ea492be82267e9bf0bf88480986c5530",
+   "hash": "b072f78d7d59f7024a1406a1ae4bcae1487d5b149db47027a8e43302cd229f8d"
+  },
+  {
+   "i": 12,
+   "prev": "b072f78d7d59f7024a1406a1ae4bcae1487d5b149db47027a8e43302cd229f8d",
+   "hash": "e30b4735fae7bb78be908c83ff6c7342bec24103bf841747039383bcf33bfdd9"
+  },
+  {
+   "i": 13,
+   "prev": "e30b4735fae7bb78be908c83ff6c7342bec24103bf841747039383bcf33bfdd9",
+   "hash": "94b3a50c96fd61f08aa061701a2628366a2cfc7779e1d384b742bc00673f48d1"
+  },
+  {
+   "i": 14,
+   "prev": "94b3a50c96fd61f08aa061701a2628366a2cfc7779e1d384b742bc00673f48d1",
+   "hash": "743d91f92029a0468fb39e8230e1ccecc7665aabefd3f0619e29c74b1eb2fa6b"
+  },
+  {
+   "i": 15,
+   "prev": "743d91f92029a0468fb39e8230e1ccecc7665aabefd3f0619e29c74b1eb2fa6b",
+   "hash": "d0b6f16a60faf4c9bbdc46abe3cd213e1373a5e526c6e2bd9a15befbb2bd9020"
+  },
+  {
+   "i": 16,
+   "prev": "d0b6f16a60faf4c9bbdc46abe3cd213e1373a5e526c6e2bd9a15befbb2bd9020",
+   "hash": "fc485a864139da8262f8619204dbacfc2cae2eb68370ac8fc2e18742c7a7cf59"
+  },
+  {
+   "i": 17,
+   "prev": "fc485a864139da8262f8619204dbacfc2cae2eb68370ac8fc2e18742c7a7cf59",
+   "hash": "acb252fa6803371f6d04b3fd20a3de4784e4ddc67a6c4f990465cd1b7f05c07d"
+  },
+  {
+   "i": 18,
+   "prev": "acb252fa6803371f6d04b3fd20a3de4784e4ddc67a6c4f990465cd1b7f05c07d",
+   "hash": "be67775f8a775da3686be4f73d6a0548db254d6b0d6668cb43e6c67274ccfdac"
+  },
+  {
+   "i": 19,
+   "prev": "be67775f8a775da3686be4f73d6a0548db254d6b0d6668cb43e6c67274ccfdac",
+   "hash": "4eb348d330d744bae99671e539b9a41503ef683bfd52896fe52fa60698f995c0"
+  },
+  {
+   "i": 20,
+   "prev": "4eb348d330d744bae99671e539b9a41503ef683bfd52896fe52fa60698f995c0",
+   "hash": "970f567a2b19b6875998c165b40e8c45147b0fad3d9f1a3d9dd7d43cbcb94b1d"
+  },
+  {
+   "i": 21,
+   "prev": "970f567a2b19b6875998c165b40e8c45147b0fad3d9f1a3d9dd7d43cbcb94b1d",
+   "hash": "d28d873c01b487a18590e83eba7cbb98bf4c7f023f4aa6d787f3d530cda854c0"
+  },
+  {
+   "i": 22,
+   "prev": "d28d873c01b487a18590e83eba7cbb98bf4c7f023f4aa6d787f3d530cda854c0",
+   "hash": "38036fc5f6db0a24a61e01e84dcab1071096cf80bdf5cd1b3d53722406fa684e"
+  },
+  {
+   "i": 23,
+   "prev": "38036fc5f6db0a24a61e01e84dcab1071096cf80bdf5cd1b3d53722406fa684e",
+   "hash": "eeea5652a70282ff1c067f33ebf254bb72974a304720e22aec29c12e13c0a902"
+  }
+ ]
+}

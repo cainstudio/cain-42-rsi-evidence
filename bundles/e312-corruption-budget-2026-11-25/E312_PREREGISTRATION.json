@@ -1,0 +1,88 @@
+{
+ "schema": "cain42.e312.preregistration.v1",
+ "evolution": "E312",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T19:43:48Z",
+ "head_at_freeze": "99cec240e60261a793c377824c5d068bef9ce6e2",
+ "title": "The corruption budget of certificate verification: how few lies forge a proof?",
+ "question": "E306 proved a certificate sound under truthful audit; E310 showed a captured auditor forges it; E311 measured the risk as overlap grows. How many rows must an auditor actually corrupt to forge a certificate, how does that price compare with the identifier's lie set, and how does a 2-of-3 audit quorum change it?",
+ "motivation": "The certificate theorem implies a sharp attacker's price that no earlier study measured: to confirm the wrong rule the auditor must flip exactly the certificate rows where the answer is contaminated. That is |X \u2229 D| rows \u2014 the trust footprint of the certificate \u2014 not the size of the identifier's lie set. E312 measures that price, compares a strategic subset with a random subset of the same size, and prices the quorum and denial.",
+ "design": {
+  "grammars": {
+   "A": {
+    "features": 8,
+    "terms": 3,
+    "literals": 3
+   },
+   "B": {
+    "features": 9,
+    "terms": 4,
+    "literals": 3
+   }
+  },
+  "identification_panels": {
+   "honest3": "no liar",
+   "two_decoy3": "two coherent one-literal decoy colluders (majority captured)"
+  },
+  "budgets": {
+   "max": 8,
+   "unit": "oracle lie rows"
+  },
+  "random_draws_per_budget": 20,
+  "worlds": {
+   "per_grammar_per_salt": 6,
+   "salts": 2,
+   "runs": 48
+  },
+  "certificates": 47,
+  "auditor_model": "one audit panel = three oracles, two of which flip S; its majority label is truth outside S and the opposite inside S",
+  "strategic_auditor": "for budget b, flip the b certificate rows that lie in the identifier's lie set D (all of them once b >= |X \u2229 D|)",
+  "random_auditor": "for budget b, flip a uniform random b-subset of D (20 draws)",
+  "quorum": "three audit panels, per-row 2-of-3 majority; one or two panels strategic at b = |X \u2229 D|",
+  "denial": "flip exactly one certificate row",
+  "reference_lie_set": "captured certificate: the identification panel's corrupt rows D; honest certificate: truth XOR an independent one-literal decoy (offset 1)",
+  "seed_rule": "rng seed = int.from_bytes(sha256('e312|<salt>|<grammar>|<p1>|<world>|<b>|<draw>')[:8], 'big')",
+  "checkpoint": "SHA-256 hash chain over every run row; mid-chain and head recomputed",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_strategic_price_is_contamination": "for every captured certificate the smallest strategic budget that forges equals |X \u2229 D|",
+  "H2_price_compression": "on captured certificates mean |X \u2229 D| <= 0.25 * mean |D|",
+  "H3_strategy_beats_luck": "at budget |X \u2229 D| the strategic auditor forges 100% of captured certificates while the random auditor forges < 50%",
+  "H4_quorum_doubles_the_price": "at budget |X \u2229 D| a 2-of-3 audit quorum with one strategic panel forges 0% and with two strategic panels forges 100%",
+  "H5_denial_costs_one": "flipping exactly one certificate row denies 100% of captured and 100% of honest certificates",
+  "H6_quorum_total_budget": "descriptive: the quorum's total forgery budget is 2|X \u2229 D|, and its ratio to |D| is reported",
+  "H7_replication": "the replication salt meets H1, H4 and the strategic half of H3"
+ },
+ "verdict_rule": "CORRUPTION_BUDGET_SUPPORTED iff H1-H5 and H7; H8 external review is BLOCKED. A refusal is safe and is never counted as an accept.",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "hypothesis": "H8_external_review"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e312/budget.py": "50725ebbd5660d884958ca4991a0855f5104239c253b8e853093e89de03d7a43",
+  "cain/cain2027/e312/run.py": "58fbd58f033fbd11343dc69d2c4a812c44191108bb4cd586a069d806b2b667b3"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788",
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1",
+  "cain/cain2027/e306/oracles.py": "df90253a63874430769471163d3b570d224d29a23dd4627272325ca6cd0fe456",
+  "cain/cain2027/e306/learner.py": "ab78bf53e9257ef7d47fb5178d0e95be0e52ba63eecd743a70c1ec84a7f88693",
+  "cain/cain2027/e306/certificate.py": "afefa4919c25bb33a0e07cb8c696debe1cdcc183580fe85e2663c837c8ec0700"
+ },
+ "salt_commitment_sha256": {
+  "primary": "11f244c523e059ae2af965b9da973087dd494ac37eda7748f076ba36da936029",
+  "replication": "1444574c665539d4bc1d4e57e603ca1c4467fabb2cf75d9d8f8ee9b434e6e11c"
+ },
+ "limits": [
+  "constructed exact-length DNF worlds; two grammars; E306 identification and certificate engines pinned by SHA-256",
+  "the strategic auditor is worst-case: it knows D and the certificate rows. A real adversary may not; the random arm is the lower-information comparison",
+  "budgets are oracle lie rows, not money, latency or a cost model",
+  "the quorum assumes two of three audit panels can be captured and coordinated; that is the failure case, not a deployment claim",
+  "denial is measured by flipping one certificate row; it is a refusal, not an accept",
+  "6 worlds per grammar per salt; 48 runs; 47 certificates; one host; 0 model calls",
+  "truth is used only for scoring and to build the modelled reference lie sets",
+  "external reviewer NOT OBTAINED; same team wrote worlds, auditors, learner and verifier",
+  "no third-party audit; no model call; no API spend; not general intelligence"
+ ]
+}

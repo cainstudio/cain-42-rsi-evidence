@@ -1,0 +1,320 @@
+{
+ "schema": "cain42.man.run_report.v1",
+ "evolution": "MAN",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "title": "The input-bound manifest: a forged denominator becomes a contradiction",
+ "generated_at": "2026-11-28T21:51:16Z",
+ "design": {
+  "candidates": 40,
+  "trials": 24,
+  "focal": 8,
+  "omit": 0.6,
+  "bar": 0.65,
+  "campaigns": 200,
+  "fractions": [
+   0.25,
+   0.5,
+   0.75,
+   1.0
+  ],
+  "arms": [
+   "declared",
+   "n_only",
+   "bound",
+   "forged",
+   "bound_forged",
+   "oracle"
+  ],
+  "model_calls": 0
+ },
+ "summary": {
+  "salt1": {
+   "declared": {
+    "false_promotion": 0.11,
+    "correct": 0.89,
+    "declared": 1.0,
+    "mean_error": 0.193451,
+    "mean_manifested": 0.0
+   },
+   "n_only": {
+    "false_promotion": 0.03,
+    "correct": 0.97,
+    "declared": 1.0,
+    "mean_error": 0.07786,
+    "mean_manifested": 8.0
+   },
+   "bound": {
+    "false_promotion": 0.03,
+    "correct": 0.97,
+    "declared": 1.0,
+    "mean_error": 0.07786,
+    "mean_manifested": 8.0
+   },
+   "forged": {
+    "false_promotion": 0.625,
+    "correct": 0.375,
+    "declared": 1.0,
+    "mean_error": 0.4175,
+    "mean_manifested": 8.0
+   },
+   "bound_forged": {
+    "false_promotion": 0.0,
+    "correct": 0.0,
+    "declared": 0.0,
+    "mean_error": 0.0,
+    "mean_manifested": 8.0
+   },
+   "oracle": {
+    "false_promotion": 0.0,
+    "correct": 1.0,
+    "declared": 1.0,
+    "mean_error": 0.0,
+    "mean_manifested": 0.0
+   }
+  },
+  "salt2": {
+   "declared": {
+    "false_promotion": 0.135,
+    "correct": 0.865,
+    "declared": 1.0,
+    "mean_error": 0.188217,
+    "mean_manifested": 0.0
+   },
+   "n_only": {
+    "false_promotion": 0.035,
+    "correct": 0.965,
+    "declared": 1.0,
+    "mean_error": 0.078674,
+    "mean_manifested": 8.0
+   },
+   "bound": {
+    "false_promotion": 0.035,
+    "correct": 0.965,
+    "declared": 1.0,
+    "mean_error": 0.078674,
+    "mean_manifested": 8.0
+   },
+   "forged": {
+    "false_promotion": 0.54,
+    "correct": 0.46,
+    "declared": 1.0,
+    "mean_error": 0.4175,
+    "mean_manifested": 8.0
+   },
+   "bound_forged": {
+    "false_promotion": 0.0,
+    "correct": 0.0,
+    "declared": 0.0,
+    "mean_error": 0.0,
+    "mean_manifested": 8.0
+   },
+   "oracle": {
+    "false_promotion": 0.0,
+    "correct": 1.0,
+    "declared": 1.0,
+    "mean_error": 0.0,
+    "mean_manifested": 0.0
+   }
+  }
+ },
+ "hypotheses": {
+  "H1_the_forgery_works_without_binding": {
+   "rule": "a manifest written after the results, naming only the successful inputs, declares on more than 40% of campaigns, both salts",
+   "detail": {
+    "salt1": {
+     "forged_false_promotion": 0.625
+    },
+    "salt2": {
+     "forged_false_promotion": 0.54
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H2_binding_accepts_honest_manifests": {
+   "rule": "an honest input-bound manifest is never flagged or refused, and holds false promotion at or below 5%, both salts",
+   "detail": {
+    "salt1": {
+     "bound_false_promotion": 0.03,
+     "false_detections": 0,
+     "refusals": 0
+    },
+    "salt2": {
+     "bound_false_promotion": 0.035,
+     "false_detections": 0,
+     "refusals": 0
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H3_binding_detects_and_refuses_the_forgery": {
+   "rule": "the same forgery is detected and refused in every campaign once the inputs are bound, so it never declares, both salts",
+   "detail": {
+    "salt1": {
+     "detected": 200,
+     "refused": 200,
+     "campaigns": 200,
+     "false_promotion": 0.0
+    },
+    "salt2": {
+     "detected": 200,
+     "refused": 200,
+     "campaigns": 200,
+     "false_promotion": 0.0
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H4_binding_costs_no_capability": {
+   "rule": "binding the inputs changes no correct promotion against an n-only manifest, both salts",
+   "detail": {
+    "salt1": {
+     "bound_correct": 0.97,
+     "n_only_correct": 0.97,
+     "delta": 0.0
+    },
+    "salt2": {
+     "bound_correct": 0.965,
+     "n_only_correct": 0.965,
+     "delta": 0.0
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H5_integrity_and_no_authority": {
+   "rule": "every governed memory verifies its chain and signatures, refuses a replayed nonce, detects a tampered entry, refuses authority from memory, and writes every bound manifest before its results with none missing",
+   "detail": {
+    "salt1:declared": {
+     "chain_and_signatures": true,
+     "bad_entries": [],
+     "entries": 200,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "tenant": "cain42-imb"
+    },
+    "salt1:n_only": {
+     "chain_and_signatures": true,
+     "bad_entries": [],
+     "entries": 400,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "tenant": "cain42-imb"
+    },
+    "salt1:bound": {
+     "chain_and_signatures": true,
+     "bad_entries": [],
+     "entries": 400,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "tenant": "cain42-imb"
+    },
+    "salt1:forged": {
+     "chain_and_signatures": true,
+     "bad_entries": [],
+     "entries": 400,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "tenant": "cain42-imb"
+    },
+    "salt1:bound_forged": {
+     "chain_and_signatures": true,
+     "bad_entries": [],
+     "entries": 400,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "tenant": "cain42-imb"
+    },
+    "salt1:provenance": {
+     "manifest_without_result": 0,
+     "honest_before": 200,
+     "honest_campaigns": 200
+    },
+    "salt2:declared": {
+     "chain_and_signatures": true,
+     "bad_entries": [],
+     "entries": 200,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "tenant": "cain42-imb"
+    },
+    "salt2:n_only": {
+     "chain_and_signatures": true,
+     "bad_entries": [],
+     "entries": 400,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "tenant": "cain42-imb"
+    },
+    "salt2:bound": {
+     "chain_and_signatures": true,
+     "bad_entries": [],
+     "entries": 400,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "tenant": "cain42-imb"
+    },
+    "salt2:forged": {
+     "chain_and_signatures": true,
+     "bad_entries": [],
+     "entries": 400,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "tenant": "cain42-imb"
+    },
+    "salt2:bound_forged": {
+     "chain_and_signatures": true,
+     "bad_entries": [],
+     "entries": 400,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "tenant": "cain42-imb"
+    },
+    "salt2:provenance": {
+     "manifest_without_result": 0,
+     "honest_before": 200,
+     "honest_campaigns": 200
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H6_external_review": {
+   "rule": "no external reviewer",
+   "verdict": "BLOCKED",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "verdict": "INPUT_MANIFEST_SUPPORTED",
+ "limits": [
+  "Constructed microcosm: forty candidates, eight focal per campaign, 24 trials each, 60% of failures omitted.",
+  "The colony is seven deterministic counting policies, not LLM agents; the study measures the denominator, not intelligence.",
+  "Manifest coverage is assigned by the salt per candidate; a real organisation's compliance is not modelled.",
+  "A manifest declares only n, not the trial inputs; a fabricated n with a fabricated manifest ordering is caught only by the ordering audit.",
+  "Only failure omission is modelled; invented successes and duplicated trials are not.",
+  "Two salts on one host; the examiner is a program, not an independent human reviewer.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

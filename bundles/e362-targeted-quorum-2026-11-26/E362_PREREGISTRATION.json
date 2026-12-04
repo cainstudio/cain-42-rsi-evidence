@@ -1,0 +1,88 @@
+{
+ "schema": "cain42.e362.preregistration.v1",
+ "evolution": "E362",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T13:42:51Z",
+ "head_at_freeze": "fe513694ac3e88c444cf0cdef88aff1efdbcd242",
+ "title": "Targeted Collusion under the Quorum Law",
+ "question": "E356 showed a governed 2-of-3 colony is correct under one liar. What happens with two colluders, and does adding independent oracles restore correctness?",
+ "scope": "collective correctness under Byzantine error at matched label cost; it does not support general research superiority (E155/E79/E157 negative)",
+ "design": {
+  "engine": "E281 exact-cover learner (pinned); CAP raised 800 -> 16,000",
+  "worlds": 12,
+  "salts": 2,
+  "panels": {
+   "honest5": [
+    5,
+    0,
+    "random"
+   ],
+   "p3_m1_r": [
+    3,
+    1,
+    "random"
+   ],
+   "p3_m1_t": [
+    3,
+    1,
+    "targeted"
+   ],
+   "p3_m2_t": [
+    3,
+    2,
+    "targeted"
+   ],
+   "p5_m2_r": [
+    5,
+    2,
+    "random"
+   ],
+   "p5_m2_t": [
+    5,
+    2,
+    "targeted"
+   ],
+   "p5_m3_t": [
+    5,
+    3,
+    "targeted"
+   ]
+  },
+  "arms": [
+   "single",
+   "majority"
+  ],
+  "budget": "100 rows x n reads; single budget n x 100 rows",
+  "audit_rows": 20,
+  "verdict_rule": "TARGETED_QUORUM_SUPPORTED iff H1-H6 hold. H7 external review BLOCKED."
+ },
+ "hypotheses": {
+  "H1_3of5_survives_two_targeted": "3-of-5 two targeted colluders >=16/24",
+  "H2_2of3_survives_one_targeted": "2-of-3 one targeted liar >=16/24",
+  "H3_2of3_breaks_at_two_targeted": "2-of-3 two targeted colluders <=4/24",
+  "H4_3of5_breaks_at_three_targeted": "3-of-5 three targeted colluders <=4/24",
+  "H5_single_stays_blind": "single <=8/24 in every panel with a liar",
+  "H6_replication": "replication repeats H1-H4 at >=7/12 / <=2/12",
+  "H7_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e362/run.py": "fc2b9e0408ae03579c8473f72d88c99e44d5466563b640eb820592cf4d471816"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e281/covers.py": "d1806b16b7a3227fde9c45d84e848a695d875e15469499c3b94adf28d35e6820",
+  "cain/cain2027/e281/oracles.py": "7530f30c311ef70b1d1d1f75ee9fa3e842667b862e73d568d3616bd08b3ec1fb",
+  "cain/cain2027/e281/world.py": "028247f4df19a05e5e54feb6ebe99e27f8955a0180e6203c9704a0f14aa2b706"
+ },
+ "salt_commitment_sha256": {
+  "primary": "b3010c2e6ec7816b5fdea670be53db72eb9a8a71e3de60903be49f9a61d3661c",
+  "replication": "abb6f21cc2cc3d44a65f26bd4b1796da2415510b4a6e385188659b2d7b5b4b09"
+ },
+ "limits": [
+  "constructed exact-DNF worlds; deterministic lie masks, not models",
+  "colluders share one 20% mask",
+  "independent truthful audit of 20 fresh rows",
+  "single budget n x 100 rows (cost-matched)",
+  "n > 2m is a counting statement about this majority rule",
+  "one host; 0 model calls; external reviewer NOT OBTAINED"
+ ]
+}

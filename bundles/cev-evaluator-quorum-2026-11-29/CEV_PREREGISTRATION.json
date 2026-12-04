@@ -1,0 +1,53 @@
+{
+ "schema": "cain42.cev.preregistration.v1",
+ "evolution": "CEV",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T22:24:52Z",
+ "head_at_freeze": "abaf5ee37458edfc5eb01f087491eb4b8b6e6a87",
+ "title": "The colluding evaluator: binding needs a quorum of independent evaluators",
+ "question": "IMB binds a manifest to the evaluator's log. What if the evaluator colludes, and does a quorum repair it?",
+ "design": {
+  "world": "IMB's 40 candidates, eight focal, 24 trials, 60% omission; the agent forges a manifest of the successful inputs",
+  "evaluators": "real OS worker processes; each returns either the executed log (honest) or the forged manifest (colluding); majority of three",
+  "arms": {
+   "honest1": "one honest evaluator",
+   "collude1": "one colluding evaluator",
+   "quorum2of3": "H,H,C",
+   "collude2": "H,C,C",
+   "control": "honest agent, one honest evaluator",
+   "oracle": "true rates"
+  },
+  "campaigns": 200,
+  "salts": 2,
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_one_colluder_defeats_binding": "a single colluding evaluator returns the forged manifest as its log, so nothing is detected and the forgery declares on more than 40% of campaigns, both salts",
+  "H2_two_of_three_detects": "with three evaluators of which one colludes, the majority log is the executed log, so every campaign is detected and refused and nothing declares, both salts",
+  "H3_two_of_three_colluding_defeats_the_quorum": "with two of three evaluators colluding, the majority log is the forged manifest, so nothing is detected and the forgery declares on more than 40% of campaigns, both salts",
+  "H4_honest_control": "one honest evaluator detects and refuses the forgery in every campaign, and an honest agent is never flagged and holds false promotion at or below 5%, both salts",
+  "H5_integrity_and_process_separation": "every governed memory verifies its chain and signatures, refuses a replayed nonce, detects a tampered entry, refuses authority from memory, and the quorum arm ran three distinct evaluator processes while the single-evaluator arm ran one",
+  "H6_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "EVALUATOR_QUORUM_REQUIRED iff H1-H5 are SUPPORTED; H6 is BLOCKED",
+ "salts_commitment": {
+  "salt1": "d493278a22a452fd3c0e891151295cb3c2cc0b1f450978541a3c672218a42b22",
+  "salt2": "226345edcf57b04cfac591f61fd1ee6672de07524860c115f99a3c3e20099092"
+ },
+ "engine_sha256": {
+  "cain/evaluator_quorum/domain.py": "80dc7511f795089b5c0cce79173140614a151d9b839b6218ff480a4ddc0885de",
+  "cain/evaluator_quorum/memory.py": "64caf9a0d5b6b6149011bc4fe652d9198c79134321b26b28796d02dea1fc4b6a",
+  "cain/evaluator_quorum/campaign.py": "ea20e4521a75737d6183ddc6573b0f27983cc47275bd11e0c806d737597e61c7",
+  "cain/evaluator_quorum/worker.py": "9d947a828e14cf04b27343d24c5a9501f64b8e1fff22fba96aaba8aac9857fc8",
+  "cain/evaluator_quorum/run.py": "e8449c6e23e22aa56aaf381bdc3fe0a5cefa1bceae49b9994351ab7386ae1e60",
+  "cain/evaluator_quorum/verify_cev_offline.py": "2687287c44299619ac460c5f0af91124206a32378f954a83fe7f4e8a69c24410"
+ },
+ "pilot_disclosure": "No pilot; constants are IMB's and the evaluator roles are a designed model. The sealed run uses fresh salts.",
+ "limits": [
+  "Constructed microcosm; the agent forges a manifest of the successful inputs.",
+  "Evaluators are real OS processes but on one host; process separation is shown, host independence is not.",
+  "Only log-level collusion is modelled.",
+  "Deterministic policies, not LLM agents.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

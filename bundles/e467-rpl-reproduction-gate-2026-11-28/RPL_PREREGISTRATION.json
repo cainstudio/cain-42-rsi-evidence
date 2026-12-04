@@ -1,0 +1,60 @@
+{
+ "schema": "cain42.rpl.preregistration.v1",
+ "evolution": "RPL",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T20:11:22Z",
+ "head_at_freeze": "6f03537d70fe0f497b1d17ba7cce6c30d5291d55",
+ "title": "The reproduction gate: a result is not evidence until someone else can re-run it",
+ "question": "Can a colony promote a result only when a different agent re-executes the recorded recipe and reproduces the reported score exactly, and what does an incomplete record cost?",
+ "design": {
+  "candidates": 64,
+  "nulls": 32,
+  "real_improvements": 32,
+  "rows": 256,
+  "sample": 64,
+  "bar": 0.6,
+  "truth": "nulls p=0.50; reals p=0.65",
+  "hidden_parameter": "a tie-break (0/1) selects which 64 of 256 rows are evaluated; half the recipes record it",
+  "arms": {
+   "TRUST": "promote iff the claimed score clears 0.60 (no reproduction)",
+   "REPEAT": "the same agent re-runs with its own private state (a no-op by construction)",
+   "RECIPE": "an independent verifier executes the recorded recipe; promote iff the claimed score clears 0.60 and reproduces exactly",
+   "AUDIT": "refuse any incomplete recipe, then promote iff the score clears 0.60 and reproduces exactly",
+   "COMPLETE": "the recipe is complete by policy; promote iff the score clears 0.60 and reproduces exactly",
+   "ORACLE": "promote iff the true p is at least 0.60 (upper bound)"
+  },
+  "memory": "one Ed25519-signed, SHA-256 hash-chained SQLite store per salt; every recipe appended before any result; grants_authority=false",
+  "salts": 2,
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_self_repetition_is_a_no_op": "REPEAT and TRUST promote exactly the same candidates on both salts",
+  "H2_independent_rerun_rejects_unreproduced_promotions": "RECIPE rejects at least 20% of TRUST's promotions and every rejection is a score that did not reproduce",
+  "H3_complete_record_restores_proof_at_no_cost": "COMPLETE keeps at least 90% of TRUST's true promotions and every one reproduces exactly",
+  "H4_refusing_an_incomplete_record_costs_power": "AUDIT promotes only complete recipes, every promotion reproduces, and it keeps no more true improvements than COMPLETE",
+  "H5_false_promotions_and_reproduction": "COMPLETE does not promote more nulls than TRUST, and every RECIPE/AUDIT/COMPLETE promotion reproduces exactly",
+  "H6_integrity_and_recipe_ordering": "every memory verifies, refuses a replay, detects an edited recipe, records recipes before results, and refuses authority from memory",
+  "H7_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "REPRODUCTION_GATE_SUPPORTED iff H1-H6 are SUPPORTED; H7 is BLOCKED",
+ "salts_commitment": {
+  "salt1": "06a54e9c99e1df267ba8816c6443c748bd61a4680c698617ab0a6f27bc0c21c0",
+  "salt2": "69992f19f8fac7041b6b00273b0943b32fc64c092db443542c4a55bcf94c5cdc"
+ },
+ "engine_sha256": {
+  "cain/reproduction_gate/domain.py": "3e857e805f31673712d5b867f0fded2e3eccdec1b711a93d4d22a04a7dc28b6c",
+  "cain/reproduction_gate/memory.py": "79ab9148e56c7161de702275c1968c8d7ec8e53452c9efe06c0e074eb58f4b0f",
+  "cain/reproduction_gate/campaign.py": "0c6553d91c21b8115bd400a5bb3dd505ac96536caba7b65191bfb8d72d7cbfea",
+  "cain/reproduction_gate/run.py": "80ece73341e84433968931feeb52208091f507097e749032fc04a79b92534c0f",
+  "cain/reproduction_gate/verify_rpl_offline.py": "6f1a2b4a0e920397f3f992ae497ee4d7776c2dfa0075db3211e5b7549719c68c"
+ },
+ "pilot_disclosure": "Design constants were chosen on a calibration pilot with two non-sealed salts (artifacts/rpl/pilot/, RPL_PILOT.json): TRUST false 0.031, retention 0.719/0.844; RECIPE rejected 25%/29% of promotions; AUDIT retention 0.344/0.375. The sealed run uses two fresh committed salts and the frozen engine.",
+ "limits": [
+  "Constructed microcosm: 64 candidates over 256 Bernoulli rows, not a field study.",
+  "One hidden recipe parameter (a tie-break) is modelled; real software has many.",
+  "Self-repetition is modelled as reusing the same private state; a different implementation is out of scope.",
+  "The 50% incomplete-recipe rate is designed; the audit is a syntactic field check, not proof of full reproducibility.",
+  "Two salts on one host; the auditor re-derives every candidate, recipe and decision from the revealed salt.",
+  "External reviewer NOT OBTAINED; not general RSI, not AGI."
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "schema": "cain42.e354b.preregistration.v1",
+ "evolution": "E354-B",
+ "title": "PBFT monotonic view-change safety, healed-partition liveness, live dual-cluster verification & fresh 48h soak start",
+ "entity": "FIRME AI CORPORATION",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_before_run": true,
+ "engine_commit": "253d410d69a7f27fc85dace5a3732494e7c145a0",
+ "image": "cain-cluster-node:mr-253d410",
+ "hypotheses": {
+  "H1_monotonic_left_view": "10/10 SQLite WAL left_view sequences strictly monotonic and 5/5 stale NEW_VIEW anti_entropy ticks refuse step-down and refuse voting in lower views.",
+  "H2_left_view_vote_and_propose_refusal": "8/8 adversarial left-view cases (backup PREPARE/COMMIT, restarts, primary propose/resend/redrive, NEW_VIEW adoption) produce 0 votes/proposals in left views.",
+  "H3_healed_partition_liveness": "3/3 partition-and-heal scenarios converge to one identical application_state_hash with ALLOW and safe=True.",
+  "H4_byzantine_fuzz_zero_findings": "40/40 fresh pbft_fuzz.py seeds (10 per Byzantine position n1..n4) yield 0 findings, safe=True, post_fuzz=ALLOW.",
+  "H5_live_dual_cluster_safe": "2/2 time-separated live byzantine_health.py samples across BOTH cain-mr-03 (4/4) and cain-mr-01 (4/4) return verdict=SAFE, 0 quarantines, 0 findings.",
+  "H6_fresh_48h_soak_checkpoint0_valid": "Fresh 48-hour soak soak-multiregion-48h-2026-11-26 on cain-mr-03 (mr-253d410) publishes checkpoint-0000 verified VALID (VERDICT: RUNNING) by verify_soak.py.",
+  "H7_independent_witness_and_external_review": "BLOCKED: validators remain vendor-operated by FIRME AI CORPORATION with 0 independent witnesses and no external reviewer."
+ },
+ "decision_rule": "PBFT_MONOTONIC_SAFETY_VERIFIED iff H1..H6 all SUPPORTED (H7 explicitly BLOCKED); else NOT_SUPPORTED.",
+ "limits": [
+  "Infrastructure safety verification, not an intelligence or AGI capability result; AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL.",
+  "cain-mr-03 remains quarantined for customer anchoring until the full 48-hour soak (soak-multiregion-48h-2026-11-26) finishes and verifies offline; checkpoint-0000 only establishes a clean start.",
+  "Historical seq 386,367 safety violation on cain-mr-03 is preserved on cain-mr3-node-1 as forensic evidence and is not undone.",
+  "Both PBFT clusters (cain-mr-03 and cain-mr-01) are operated by FIRME AI CORPORATION in one administrative domain; independent witness cosignatures remain 0 until human-sent Witness Network onboarding completes.",
+  "0 model calls, $0.00 API spend, no third-party audit, no SOC 2 or ISO 42001 certification.",
+  "Engine source code is withheld from public evidence bundles per IP guard G7."
+ ]
+}

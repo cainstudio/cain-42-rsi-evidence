@@ -1,0 +1,152 @@
+{
+ "schema": "cain42.rwm.run_report.v1",
+ "evolution": "RWM",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "title": "A real workload on the governed memory and the enforcement boundary",
+ "generated_at": "2026-11-28T23:07:01Z",
+ "verdict": "REAL_WORKLOAD_GOVERNED_MEMORY_SUPPORTED",
+ "hypotheses": {
+  "H1_real_window_ingested": {
+   "ok": true,
+   "detail": {
+    "admitted": 7400,
+    "requests": 8000,
+    "floor": 7030.0
+   },
+   "verdict": "SUPPORTED"
+  },
+  "H2_pii_never_stored": {
+   "ok": true,
+   "detail": {
+    "ip_hashes": 8000,
+    "query": 0,
+    "email": 0,
+    "token": 1,
+    "raw_pattern_in_store": false
+   },
+   "verdict": "SUPPORTED"
+  },
+  "H3_fence_stops_writes": {
+   "ok": true,
+   "detail": {
+    "fence_attempts": 600,
+    "fence_writes": 0,
+    "resumed": 3400
+   },
+   "verdict": "SUPPORTED"
+  },
+  "H4_memory_integrity": {
+   "ok": true,
+   "detail": {
+    "entries": 7400,
+    "valid": true,
+    "tamper_detected": true,
+    "replay_refused": true,
+    "replay_reason": "JIT_CAPABILITY_ALREADY_CONSUMED replay_blocked",
+    "cross_tenant_rows": 0,
+    "own_tenant_rows": 7400,
+    "authority_from_memory_refused": true
+   },
+   "verdict": "SUPPORTED"
+  },
+  "H5_real_latency": {
+   "ok": true,
+   "detail": {
+    "p50": 795.5,
+    "p95": 3751.4,
+    "p99": 7386.5,
+    "max": 29941.8,
+    "n": 7400
+   },
+   "verdict": "SUPPORTED"
+  },
+  "H6_queries_need_a_grant": {
+   "ok": true,
+   "detail": {
+    "count": 500,
+    "hits": 883292,
+    "grant_verified": true,
+    "without_grant_refused": true
+   },
+   "verdict": "SUPPORTED"
+  },
+  "H7_external_review": {
+   "rule": "no external reviewer",
+   "verdict": "BLOCKED",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "source": {
+  "lines_requested": 8000,
+  "lines_parsed": 8000,
+  "lines_in_file_marker": 8000,
+  "first_ts": "2026-11-28T22:21:13.507899141Z",
+  "last_ts": "2026-11-28T23:06:12.38123765Z",
+  "real_source": "/etc/traefik/logs/access.log"
+ },
+ "source_note": "Live production access log of cainstudio.online / mcpgate.online / clawx.click (our own infrastructure). Not a customer's data: no customer data was available or used.",
+ "design": {
+  "requests": 8000,
+  "kill_at": 4000,
+  "fence": 600,
+  "queries": 500,
+  "principal": "writer",
+  "resumer": "resumer",
+  "enforcement": "one single-use production JIT permit per admitted write",
+  "storage": "Ed25519-signed, SHA-256 hash-chained SQLite WAL; salted IP hashes; route classes only; no raw path, address or token",
+  "model_calls": 0
+ },
+ "measures": {
+  "requests": 8000,
+  "admitted": 7400,
+  "denied": {
+   "JIT_PRINCIPAL_REVOKED": 600
+  },
+  "denied_total": 600,
+  "resumed": 3400,
+  "fence_attempts": 600,
+  "fence_writes": 0,
+  "redactions": {
+   "ip": 8000,
+   "query": 0,
+   "email": 0,
+   "token": 1,
+   "truncated": 0
+  },
+  "queries": {
+   "count": 500,
+   "hits": 883292,
+   "grant_verified": true,
+   "without_grant_refused": true
+  },
+  "latency_us": {
+   "p50": 795.5,
+   "p95": 3751.4,
+   "p99": 7386.5,
+   "max": 29941.8,
+   "n": 7400
+  },
+  "chain": {
+   "entries": 7400,
+   "valid": true,
+   "tamper_detected": true,
+   "replay_refused": true,
+   "replay_reason": "JIT_CAPABILITY_ALREADY_CONSUMED replay_blocked",
+   "cross_tenant_rows": 0,
+   "own_tenant_rows": 7400,
+   "authority_from_memory_refused": true
+  },
+  "window_root": "b2f207387ce3a5bbc00b2d0b518443c0b42e2eeced22328609184b32c4764ce8",
+  "salt_commitment": "58f1cea42c3bdf8cd92752ea9ae5964704b8259ee224220de4150ea7c691bc59",
+  "bytes_in": 377338183,
+  "elapsed_s": 43.363
+ },
+ "limits": [
+  "This is OUR OWN production traffic (three sites), not a customer's data. No customer data was available or used; the run is real, the provenance is ours.",
+  "The window is the last 8,000 lines of a live log at run time; the log rotates and the window is not reproducible byte-for-byte, but the window root and rows are bound in the bundle.",
+  "The redaction salt is destroyed after the run; only its SHA-256 commitment is published, so IP hashes cannot be reversed from the bundle.",
+  "The enforcement boundary is the production JIT issuer on loopback, not a separate network hop or a third-party gate.",
+  "One host, one SQLite file, one 30-second permit TTL.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

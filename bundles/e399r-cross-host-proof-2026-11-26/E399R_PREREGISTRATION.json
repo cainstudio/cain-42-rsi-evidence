@@ -1,0 +1,40 @@
+{
+ "schema": "cain42.e399r.preregistration.v1",
+ "evolution": "E399-R",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T19:58:41Z",
+ "head_at_freeze": "90c26fd25dca4eb673b782b6d40ba397438ac549",
+ "title": "Cross-Host Replica Proof: verify the remote host alone",
+ "question": "Can a replica on a second host be verified alone \u2014 entries, signatures, inclusion proofs and a quorum receipt \u2014 with the local replica treated as unavailable, and are a tampered or truncated remote copy rejected?",
+ "design": {
+  "kind": "two-host replica-proof study",
+  "hosts": "local + 45.76.169.191 over SSH",
+  "entries": "4 signed hash-chained entries appended to both hosts",
+  "root": "Merkle over the 4 entry hashes, notarized once",
+  "verify": "fetch only the remote log; verify sigs, chain, 4 proofs and the receipt"
+ },
+ "hypotheses": {
+  "H1_remote_only_verification": "the remote copy alone verifies (4 sigs, chain, 4 proofs)",
+  "H2_replication": "both hosts hold 4 identical lines",
+  "H3_tamper_rejected": "a tampered remote entry fails its proof",
+  "H4_missing_rejected": "a truncated remote copy fails (missing proof)",
+  "H5_quorum_receipt": "the root is NOTARIZED and equals the receipt digest",
+  "H6_auditor": "the clean export passes and a tampered one is rejected",
+  "H7_external_review": "no external reviewer (BLOCKED)"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e399r/run.py": "3d56e771161a86acf9fc534d4871e40c58a52ff484a78891254bd04d5f6814b3"
+ },
+ "dependency_sha256": {
+  "scripts/cain42_bft/verify_qaas_receipt.py": "609e1d41656a32eb0e873714c9975662bb070ff47ecf0dd5c810502577e9884f",
+  "scripts/cain42_bft/verify_pbft_qc_bundle.py": "1d90370f3ab7270d95b4c104f2dda318ea9b21fe062c99da9b58d78da9234132",
+  "scripts/cain42_bft/message_fabric.py": "f6fc721958f6fbb9ce5fdab90a9c1b6153ded8ca124316c2dafaa20b5101922e",
+  "platform-gateway/routers/quorum_qaas.py": "2d6df195ec7eb8a7c91f0eef3766443d45ac01eb99bf6df601c598a7a3a6fdb5"
+ },
+ "limits": [
+  "Two hosts in one administrative domain; four real in-process PBFT engines.",
+  "The log is appended over SSH with no distributed transaction.",
+  "The proof shows membership in the root, not truth.",
+  "0 model calls; external reviewer NOT OBTAINED."
+ ]
+}

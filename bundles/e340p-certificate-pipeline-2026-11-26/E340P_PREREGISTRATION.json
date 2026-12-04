@@ -1,0 +1,86 @@
+{
+ "schema": "cain42.e340p.preregistration.v1",
+ "evolution": "E340-P",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "designation": "E340-P. The E340 identifier is owned by a concurrent noisy-audit study (cain/cain2027/e340, written minutes before this freeze). This pipeline study is a suffix designation with its own package, bundle, page and claim.",
+ "written_at": "2026-11-26T00:47:17Z",
+ "head_at_freeze": "e3dbed143a85b45e5f8f283fe9ae2c4ce3342aba",
+ "title": "The Certificate Pipeline, End to End: what the order of trust guarantees and what it costs",
+ "question": "E334 buys disjoint certificates; E335 shows a pre-purchase certificate check is exact; E339 shows it costs about half a re-identification and is self-funding. No study has run the whole pipeline end to end and ablated the order. Does verify-then-buy guarantee that no wrong family is ever retained, at what label cost, and what does buy-then-audit waste?",
+ "motivation": "The organism's certificate line now has parts but no integrated contract. A practitioner needs one measured answer: identify, verify, buy, and stand behind the retained family. The order is the contribution: a check after the purchase cannot un-spend the labels.",
+ "design": {
+  "grammars": {
+   "A": [
+    8,
+    3,
+    3
+   ],
+   "B": [
+    9,
+    4,
+    3
+   ]
+  },
+  "identifier_panels": [
+   "honest3",
+   "one_decoy3",
+   "two_decoy3"
+  ],
+  "worlds_per_grammar_per_salt": 8,
+  "salts": 2,
+  "cells": 96,
+  "identifications_per_cell": 8,
+  "anchor": "the first accepted E306 identification out of 8 independent runs; its minimal certificate is the trust footprint",
+  "purchase": "the E334 pinned builder computes up to four row-disjoint certificates once per cell (budget 60 fresh labels per certificate)",
+  "arms": {
+   "NAIVE": "identify -> buy (no check)",
+   "VERIFY": "identify -> independent 2-of-3 certificate check (one liar on a different decoy), whole certificate -> buy only if it passes",
+   "VERIFY_HALF": "the same check on half the certificate rows",
+   "VERIFY_SPOT5": "the same check on five certificate rows",
+   "BUY_THEN_AUDIT": "identify -> buy -> audit the whole certificate; a refusal discards the family but the purchase labels are spent",
+   "VERIFY_FAMILY_AUDIT": "verify -> buy -> audit the first purchased certificate (defence in depth)"
+  },
+  "label_accounting": "total labels = anchor identification labels + pre-check rows + purchase extra labels (if bought) + post-audit rows",
+  "end_to_end_security": "each retained family's exact one-lie denial price is computed from its actual row sets (E317/E334)",
+  "verdict_rule": "END_TO_END_PIPELINE_EXACT iff H1-H6 hold: NAIVE buys a wrong family in >=95% of captured cells; VERIFY retains 0 wrong families and refuses <=5% of correct anchors; BUY_THEN_AUDIT also ends at 0 wrong families but costs >=1000 more labels than VERIFY; the five-row check retains >=1 wrong family; VERIFY is self-funding against NAIVE; and the replication salt repeats H1, H2, H3 and H5. H7 external review is BLOCKED.",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_hazard": "NAIVE retains a wrong family in >=95% of captured cells",
+  "H2_pipeline_exact": "VERIFY retains 0 wrong families and refuses <=5% of correct anchors",
+  "H3_order_matters": "BUY_THEN_AUDIT also retains 0 wrong families but costs >=1000 more labels than VERIFY",
+  "H4_partial_unsound": "VERIFY_SPOT5 retains at least one wrong family",
+  "H5_self_funding": "VERIFY total labels < NAIVE total labels (net saving > 0)",
+  "H6_replication": "the replication salt repeats H1, H2, H3 and H5",
+  "H7_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e340p/run.py": "e320851c81297d42f6bc351bc7c1b9f659873a0e793be834f83a41f5afcee285"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e306/certificate.py": "afefa4919c25bb33a0e07cb8c696debe1cdcc183580fe85e2663c837c8ec0700",
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1",
+  "cain/cain2027/e306/learner.py": "ab78bf53e9257ef7d47fb5178d0e95be0e52ba63eecd743a70c1ec84a7f88693",
+  "cain/cain2027/e306/oracles.py": "df90253a63874430769471163d3b570d224d29a23dd4627272325ca6cd0fe456",
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788",
+  "cain/cain2027/e334/build_seq.py": "308de688e0fbfe62973eec9dce5bf3050f25bf05633b99f0482c6d3030f9053d",
+  "cain/cain2027/e335/verify.py": "67c3d7d0adb499124bdc6600d9c5f4eef42bb3206c56b52e74737e34e9e72b0e",
+  "cain/cain2027/e317/family.py": "98eadab579675a6bef0c374a97b73b5416a2c72cc0e3446010330d96f366f2d6"
+ },
+ "salt_commitment_sha256": {
+  "primary": "9d31bf502ef83969f7f48b0d4aa4e4c1bfb7d519d55b6ee9e0582489c7c7402b",
+  "replication": "a4157c2542684bff3df03b9a85b01166e27fbb5c3501803d5705e285af7124bf"
+ },
+ "limits": [
+  "constructed exact-length DNF worlds (E272 generator) and the E306 learner/certificate engines, pinned by SHA-256",
+  "the anchor is the first accepted of eight independent identifications; a cell with no accepted anchor fails closed",
+  "the verification panels are modelled by oracle flip masks; the truthful oracle and the independent liar are designs, not deployments",
+  "the certificate is greedy-minimal, not guaranteed minimum; a cap or budget stop fails closed",
+  "the purchase is computed once per cell by the pinned E334 builder; the NAIVE and BUY_THEN_AUDIT arms spend it even when the claim is wrong",
+  "the end-to-end denial is the exact one-lie price of the retained row sets; it is a security metric, not a new purchase",
+  "label counts are a design cost, not money or latency; the 60-label budget and four-certificate target are design parameters",
+  "one host; 0 model calls; $0 API; 0 weights trained",
+  "external reviewer NOT OBTAINED; the same team wrote the worlds, learner, builder, verifiers and verifier-of-the-verifier",
+  "no third-party audit; not general intelligence"
+ ]
+}

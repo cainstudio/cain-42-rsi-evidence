@@ -1,0 +1,74 @@
+{
+ "schema": "cain42.e352.preregistration.v1",
+ "evolution": "E352",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "designation": "E352. Direct follow-up to E349's stated limit: a correlated source was not tested. Own package, bundle, page and claim.",
+ "written_at": "2026-11-26T11:43:07Z",
+ "head_at_freeze": "95b2c60772974529b7f014bbe17630581d89cc2f",
+ "title": "Source Correlation: when the second source shares the first source's error",
+ "question": "E349's dual source assumed A, B and C were independent. Real sources can share an error. When B copies A with probability rho, does source diversity collapse toward a single source, and is the counterexample sweep (which uses one source) unaffected?",
+ "design": {
+  "grammars": {
+   "A": [
+    8,
+    3,
+    3
+   ],
+   "B": [
+    9,
+    4,
+    3
+   ]
+  },
+  "worlds_per_grammar_per_salt": 6,
+  "salts": 2,
+  "cells": 24,
+  "anchor": "honest3; the first accepted of 8 identifications; correct and certificate-valid",
+  "configs": {
+   "CLEAN": "0% corruption, one read from A",
+   "E10_SINGLE": "10%, one read from A",
+   "E10_FIVE": "10%, five reads from A, majority",
+   "E10_DUAL_R0": "10%, A+B independent, C on disagreement (E349)",
+   "E10_DUAL_R50": "10%, B copies A 50% of the time, else independent",
+   "E10_DUAL_R100": "10%, B always copies A (fully correlated)",
+   "E10_SWEEP": "10%, A single + E345 counterexample sweep (correlation-free baseline)"
+  },
+  "correlation": "deterministic per (salt, world seed, row, sample): with probability rho, B returns A's bit; otherwise B is an independent 10% flaky read. C is independent and only breaks a disagreement.",
+  "endpoint": "truthful audit of every completed certificate (re-read its rows from the truth, re-derive uniqueness)",
+  "verdict_rule": "CORRELATED_SOURCE_LIMIT_SUPPORTED iff H1-H6 hold: zero unsound and zero wrong-rule certificates; DUAL_R0 >= DUAL_R50 >= DUAL_R100; DUAL_R100 is at least 10 points below DUAL_R0; SWEEP is at least 50 points above DUAL_R100; DUAL_R0 reads <= FIVE reads; and the replication salt repeats H1-H5. If H1 fails the verdict is SILENT_CORRUPTION_FOUND. H7 external review is BLOCKED.",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_correlation_never_forges_evidence": "zero unsound and zero wrong-rule certificates in every config",
+  "H2_correlation_is_monotone": "DUAL_R0 >= DUAL_R50 >= DUAL_R100 completion",
+  "H3_full_correlation_collapses_diversity": "DUAL_R100 is at least 10 points below DUAL_R0",
+  "H4_sweep_is_unaffected_by_correlation": "SWEEP is at least 50 points above DUAL_R100",
+  "H5_independent_dual_costs_no_more_than_five": "DUAL_R0 reads <= FIVE reads",
+  "H6_replication": "the replication salt repeats H1-H5",
+  "H7_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e352/run.py": "f87650042b6132eed332ece0f18686846b6249033f864545e30870e1707275ec"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e306/certificate.py": "afefa4919c25bb33a0e07cb8c696debe1cdcc183580fe85e2663c837c8ec0700",
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1",
+  "cain/cain2027/e306/learner.py": "ab78bf53e9257ef7d47fb5178d0e95be0e52ba63eecd743a70c1ec84a7f88693",
+  "cain/cain2027/e306/oracles.py": "df90253a63874430769471163d3b570d224d29a23dd4627272325ca6cd0fe456",
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788"
+ },
+ "salt_commitment_sha256": {
+  "primary": "da22dd3d012dfa59cea447d554f533d1bf21af6e3c3cb08bd4a4ff0330d55e85",
+  "replication": "b72159d1eb4c6f5fbb9ba878cd6c806f78dda77c52f208fa04f2ab133ccffe6b"
+ },
+ "limits": [
+  "constructed exact-length DNF worlds (E272 generator) and the E306 learner/certificate engines, pinned by SHA-256",
+  "the anchor is honest and verified in every cell; this study isolates the purchase sources",
+  "A, B and C are deterministic flip channels at 10%; correlation is modelled as B copying A's bit with probability rho",
+  "a shared error and a shared truth are the same event at the bit level; the model does not distinguish them",
+  "sweeps are capped at five per certificate; the row pool is finite",
+  "the truthful audit is a construct with the truth known, not a deployment oracle",
+  "reads are a design cost, not money or latency; one host; 0 model calls; $0 API; 0 weights trained",
+  "external reviewer NOT OBTAINED; no third-party audit; not general intelligence"
+ ]
+}

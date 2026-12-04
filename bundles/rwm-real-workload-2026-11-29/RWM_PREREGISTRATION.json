@@ -1,0 +1,50 @@
+{
+ "schema": "cain42.rwm.preregistration.v1",
+ "evolution": "RWM",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T23:06:14Z",
+ "head_at_freeze": "53a9f293af4a41ba67b86ecd29fc81e97a1f35b8",
+ "title": "A real workload on the governed memory and the enforcement boundary",
+ "question": "Can one governed memory ingest a real, live HTTP access-log window with PII redaction and a single-use production permit per write, stop dead when the writer is revoked mid-stream, and resume under a new principal?",
+ "source": {
+  "kind": "live production access log",
+  "path": "/etc/traefik/logs/access.log",
+  "note": "Our own three sites. Not a customer's data: no customer data was available or used."
+ },
+ "design": {
+  "requests": 8000,
+  "kill_at": 4000,
+  "fence": 600,
+  "queries": 500,
+  "enforcement": "one single-use production JIT permit per admitted write",
+  "redaction": "salted IP hashes; route classes only; sensitive query params, emails and token-shaped strings replaced; the salt is never published",
+  "memory": "Ed25519-signed, SHA-256 hash-chained SQLite WAL; grants_authority=false; executable=false",
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_real_window_ingested": "8,000 real lines are parsed and at least 95% of the non-fenced requests are admitted",
+  "H2_pii_never_stored": "every record has a salted IP hash and no raw IP, email or token appears in rows or memory",
+  "H3_fence_stops_writes": "after revocation the 600 fenced requests produce 0 writes, and a new principal resumes",
+  "H4_memory_integrity": "chain and signatures valid, replay refused, tenant isolation, tamper detected, no authority from memory",
+  "H5_real_latency": "per-write p95 <= 25 ms over the real run",
+  "H6_queries_need_a_grant": "500 real route queries require a signed grant; a tampered grant is refused",
+  "H7_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "REAL_WORKLOAD_GOVERNED_MEMORY_SUPPORTED iff H1-H6 are SUPPORTED; H7 is BLOCKED",
+ "engine_sha256": {
+  "cain/real_workload/source.py": "311e467d202905f61f71a2b886a2ab47e7f35b076e26fd3656ebdfe8417a00bc",
+  "cain/real_workload/redact.py": "bd1b716531e72ab4f971665dd7e767263ddc20c9bfaa55b75ead4631e5cf97f4",
+  "cain/real_workload/memory.py": "c97e40053495220d988b056861d719f4261e8b9a6bcf77c82ba3c27e180e57b4",
+  "cain/real_workload/run.py": "6f562e86812346b31725f44cb2dbd3ff6b89e81451acb78167a2ae7f5e1414d2",
+  "cain/real_workload/verify_rwm_offline.py": "d6c0f5f6a1d635de3d32c7a9283f3c9c664e41a0b90c033aeeaceda35ab5b638"
+ },
+ "window_disclosure": "The window is the last 8,000 lines of a live log at run time. It is not reproducible byte-for-byte; the window root binds the admitted records and the source fingerprint records the point-in-time window.",
+ "limits": [
+  "This is our own production traffic, not a customer's data.",
+  "The live window rotates; the bundle binds the rows and the window root, not the raw lines (which are never published).",
+  "The redaction salt is destroyed; only its SHA-256 commitment is published.",
+  "The enforcement boundary is the production JIT issuer on loopback, not a separate host or network hop.",
+  "One host, one SQLite file, a 30-second permit TTL.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "schema": "cain42.e444n.preregistration.v1",
+ "evolution": "E444-N",
+ "title": "The audit's independence curve: a panel is worth its independence, not its size",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_at": "2026-11-27T19:47:39Z",
+ "design": {
+  "arms": [
+   "single",
+   "two_agree",
+   "majority3"
+  ],
+  "rhos": [
+   0.0,
+   0.25,
+   0.5,
+   0.75,
+   1.0
+  ],
+  "auditor_error": 0.2,
+  "cells": 16,
+  "m_verified": 8,
+  "draws": 400,
+  "salts": 2,
+  "episodes": 30,
+  "correlation": "with probability rho an auditor repeats auditor 1's verdict"
+ },
+ "hypotheses": {
+  "H1_independent_panel": {
+   "claim": "majority3 at rho=0 reaches >=0.88"
+  },
+  "H2_fully_correlated_panel": {
+   "claim": "majority3 at rho=1 is within 0.03 of single (a copied panel is one auditor)"
+  },
+  "H3_unanimity_amplifies_misses": {
+   "claim": "two_agree at rho=0 is at least 0.10 below single (both must be right)"
+  },
+  "H4_monotone_decay": {
+   "claim": "majority3 accuracy is non-increasing in rho and strictly lower at rho=1 than at rho=0"
+  },
+  "H5_replication": {
+   "claim": "H1-H4 hold on the replication salt"
+  },
+  "H6_external_review": {
+   "claim": "independent review",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "salt_commitment_sha256": "299300b5e6d7246eadd042884fe7a4ca2a3ed97b5ed49dd59a043e3c5404279c",
+ "notes": [
+  "0 model calls",
+  "deterministic simulation",
+  "no new CAIN moat",
+  "engine source withheld"
+ ]
+}

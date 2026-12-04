@@ -1,0 +1,83 @@
+{
+ "schema": "cain42.e334.preregistration.v1",
+ "evolution": "E334",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T23:46:44Z",
+ "head_at_freeze": "d7e0750ce344fbbc4d4f26c9c0404df8701d695a",
+ "title": "Buying Disjointness: the label price of row-disjoint certificate families",
+ "question": "E318 measured the largest row-disjoint sub-family of four free certificates and found it scarce (a pair in 91.7% of captured families, a triple in 4.2%, four in 0%). Its stated open question was whether a learner constrained to unused rows can construct larger disjoint families, and at what label cost. E334 measures that price, and asks whether the bought disjointness is a real security gain or only more certificates.",
+ "motivation": "A certificate is only useful if an adversary cannot cheaply deny it. Denial is governed by the certificate family's row overlap: one lie at a shared row denies every certificate that contains it. E317 priced this; E318 showed free certificates overlap heavily; E324 showed an optimal audit distribution helps only sometimes; E331-T showed schedules do not transfer. The remaining practical lever is construction: buy disjointness with labels.",
+ "design": {
+  "grammars": {
+   "A": [
+    8,
+    3,
+    3
+   ],
+   "B": [
+    9,
+    4,
+    3
+   ]
+  },
+  "panels": [
+   "honest3",
+   "two_decoy3"
+  ],
+  "worlds_per_grammar_per_salt": 6,
+  "salts": 2,
+  "cells": 48,
+  "free_identifications_per_cell": 8,
+  "extra_label_budget_per_certificate": 60,
+  "arms": {
+   "free4": "the first four independent E306 certificates (E318 baseline)",
+   "free8": "all eight independent certificates (volume control at twice the certificate count)",
+   "seq2": "two certificates bought to be row-disjoint for the anchor claim",
+   "seq4": "four certificates bought to be row-disjoint for the anchor claim",
+   "hybrid": "two bought disjoint certificates plus two free certificates"
+  },
+  "anchor": "the first accepted identification in the cell; all bought certificates certify its claimed rule",
+  "certificate": "greedy-minimal subset of the labels on which the accepted rule is the unique rule of the grammar",
+  "denial": "exact one-lie denial of the arm's actual row sets (max_cover / k); lower is better",
+  "verdict_rule": "DISJOINTNESS_PURCHASE_SUPPORTED iff H1-H7 hold on both salts: free scarcity replicates, seq4 builds 4 disjoint certificates in >=50% of cells (>=3 in >=75%), the mean extra label cost is <=40 per added certificate and seq4 costs no more than free8, seq4's denial beats free4 by >=0.15 and free8 by >=0.05 on captured families, no certificate is invalid and contamination is not worse, and the replication salt repeats it. H8 external review is BLOCKED.",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_free_scarcity_replicates": "free4: a disjoint pair in >=60% and four disjoint in <=10% of captured families",
+  "H2_disjoint_construction": "seq4 reaches k=4 in >=50% and k>=3 in >=75% of cells",
+  "H3_label_price": "<=40 fresh labels per added certificate; seq4 total labels <= free8 total labels",
+  "H4_denial_beats_free4": "seq4 one-lie denial is >=0.15 lower than free4 on captured families",
+  "H5_denial_beats_free8_volume": "seq4 one-lie denial is >=0.05 lower than free8 (disjointness beyond volume)",
+  "H6_no_harm": "every bought certificate is valid; mean contamination per certificate is not worse than free4 by more than 0.5",
+  "H7_replication": "the replication salt repeats the scarcity, denial and volume results",
+  "H8_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e334/build_seq.py": "308de688e0fbfe62973eec9dce5bf3050f25bf05633b99f0482c6d3030f9053d",
+  "cain/cain2027/e334/run.py": "7b3a53bdbbd06776538c7dc70d2522b67c958401f48a90bbb59402a14d6388fd"
+ },
+ "salt_commitment_sha256": {
+  "primary": "58c3659ae79d4d5e98b20456bf14049862a4dd6b733b68808eed0b65d8d4f47d",
+  "replication": "c819e0f08742b1b3a181a6b3af0e2cd523ec6be7764fb3f4925faed22b26e758"
+ },
+ "limits": [
+  "constructed exact-length DNF worlds (E272 generator) and the E306 learner/certificate engines, pinned by SHA-256",
+  "free certificates come from eight independent identifications; bought certificates reuse the anchor's labels and pay only for fresh rows",
+  "the bought certificate is greedy-minimal, not guaranteed minimum; a cap or budget stop fails closed",
+  "the anchor claim may be a decoy under the two_decoy3 panel; denial is measured on captured families only and correctness is reported separately",
+  "the label budget (60 per certificate) is a design parameter, not a measured deployment cost",
+  "one host; 0 model calls; $0 API; 0 weights trained",
+  "external reviewer NOT OBTAINED; same team wrote the worlds, learner, certificate builder and verifier",
+  "no third-party audit; not general intelligence"
+ ],
+ "engine_amendments": [
+  {
+   "deviation": "D1",
+   "at": "2026-11-25T23:49:49Z",
+   "file": "cain/cain2027/e334/run.py",
+   "from": "9eaf44eba3cf221388a639c8c4af612900c46ea28a3c02d6f8f9de231b7f2cb5",
+   "to": "7b3a53bdbbd06776538c7dc70d2522b67c958401f48a90bbb59402a14d6388fd",
+   "reason": "H1 used the certificate count instead of the largest row-disjoint sub-family; the first (unpublished) run is preserved as E334_RUN_REPORT.v1.json; no row or arm changed; the amended summary recomputes H1 from the row sets"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "schema": "cain42.e374l.deviations.v1",
+ "deviations": [
+  {
+   "id": "D1",
+   "when": "pre-result (no successful run retained)",
+   "what": "The first live run anchored all 8 lifts and wrote both batches to the queue (2 sequences, 8 done rows), and the lease/reclaim path worked (4 rows at attempt 2 in both crash arms). But four submitters in each crash arm reached their client-side hard deadline while the live quorum was slow (the reclaiming leader finished near the 40 s bound), so they recorded ANCHOR_FAILED TIMEOUT and wrote no ledger row. The client-side hard bound is now 180 s (the anchor timeout is 30 s with 3 retries), so a slow quorum delays a waiter instead of failing it. No lease, reclaim, arm, hypothesis or threshold changed; the failed report is preserved as E374L_RUN_REPORT.v1.json.",
+   "design_changed": false,
+   "hypotheses_changed": false,
+   "thresholds_changed": false,
+   "note": "The queue evidence (8 done rows, 2 sequences, attempts 2) from the failed run is consistent with the design; the failure was a client wait budget, not a recovery failure."
+  }
+ ]
+}

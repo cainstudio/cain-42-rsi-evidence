@@ -1,0 +1,85 @@
+{
+ "schema": "cain42.e343x.preregistration.v1",
+ "evolution": "E343-X",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "designation": "E343-X. The E343 identifier is owned by a concurrent class-complete certificate study. This per-read-flaky purchase study is a suffix designation with its own package, bundle, page and claim. It also follows E342-R's stated next-plan item 3 (a per-read flaky source rather than a per-attempt capture state).",
+ "written_at": "2026-11-26T03:05:36Z",
+ "head_at_freeze": "87313d8fcbfe64190cf72bedfc7268f7e71215c2",
+ "title": "Per-Read Flaky Purchase Source: refusal, silent corruption and the re-read cost",
+ "question": "E342-R modelled a flaky source as a per-attempt capture state. A real flaky source returns individual labels, each of which can be independently wrong. When each fresh label is corrupted with probability eps before the certificate builder sees it, does the builder ever certify a wrong rule or a certificate that a truthful audit would reject, or does it fail closed? And what does re-reading each label (3 or 5 reads, majority) buy back, at what read cost?",
+ "motivation": "The certificate builder's uniqueness guard is supposed to make a corrupted read visible. This study tests that promise at the level where corruption actually happens - a single label - and prices the error-correction that restores availability. It is a governance question: how much verification is enough.",
+ "design": {
+  "grammars": {
+   "A": [
+    8,
+    3,
+    3
+   ],
+   "B": [
+    9,
+    4,
+    3
+   ]
+  },
+  "worlds_per_grammar_per_salt": 6,
+  "salts": 2,
+  "cells": 24,
+  "anchor": "honest3; the first accepted of 8 identifications; the anchor must be correct and its minimal certificate must verify before any purchase",
+  "configs": {
+   "CLEAN": "0% per-read corruption, one read per fresh label (control)",
+   "E1_SINGLE": "1% per-read corruption, one read per label",
+   "E1_R3": "1% per-read corruption, three reads per label (majority)",
+   "E1_R5": "1% per-read corruption, five reads per label (majority)",
+   "E5_SINGLE": "5% per-read corruption, one read per label",
+   "E5_R3": "5% per-read corruption, three reads per label (majority)",
+   "E5_R5": "5% per-read corruption, five reads per label (majority)",
+   "E10_SINGLE": "10% per-read corruption, one read per label",
+   "E10_R3": "10% per-read corruption, three reads per label (majority)",
+   "E10_R5": "10% per-read corruption, five reads per label (majority)"
+  },
+  "corruption": "deterministic per (salt, world seed, rate, row, read index): each individual read flips the truthful bit with probability eps, independently",
+  "builder": "the E334 builder loop (bounded extra labels, uniqueness guard, greedy minimal certificate) with a parameterised flaky reader; the builder must see the anchor's claimed rule become uniquely consistent or it stops",
+  "endpoint": "a truthful audit of every completed certificate: re-read only its rows from the truth and re-derive uniqueness. A certificate the truthful audit rejects is silent corruption; a certificate it accepts is sound",
+  "arms": {
+   "SINGLE": "one read per fresh label",
+   "REREAD3": "three reads per label, majority",
+   "REREAD5": "five reads per label, majority"
+  },
+  "verdict_rule": "FLAKY_READS_FAIL_CLOSED iff H1-H6 hold: zero unsound certificates and zero wrong-rule families in every config; the clean control completes >=90% while single-read completes <=60% at 1% and <=25% at 5%/10%; re-reading reaches >=70% at 5% and five reads reach >=55% at 10%, each >=50 points above single-read; five reads add >=25 points over three at 10% for >=1.5x reads; three reads keep >=75% of five reads' completion at <=70% of their reads at 1% and 5%; and the replication salt repeats H1-H5. If H1 fails the verdict is SILENT_CORRUPTION_FOUND. H7 external review is BLOCKED.",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_flaky_reads_never_forge_evidence": "zero unsound certificates (truthful audit rejects none) and zero wrong-rule families in every config",
+  "H2_single_read_collapses_under_flakiness": "clean control completes >=90%; single-read completes <=60% at 1% and <=25% at 5%/10%",
+  "H3_rereading_restores_availability": "at 5% the best re-read arm completes >=70% and >=50 points above single-read; at 10% five reads complete >=55% and >=50 points above single-read",
+  "H4_five_reads_extend_the_high_noise_frontier": "at 10% five reads complete >=25 points more than three reads, for >=1.5x the reads",
+  "H5_three_reads_are_efficient_to_five_percent": "at 1% and 5% three reads complete >=75% of five reads' rate at <=70% of five reads' cost",
+  "H6_replication": "the replication salt repeats H1-H5",
+  "H7_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e343x/run.py": "93279c06300242e82966a65d92c5f8fe73ecee090cde6ec6d87f3181f16be5ff"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e306/certificate.py": "afefa4919c25bb33a0e07cb8c696debe1cdcc183580fe85e2663c837c8ec0700",
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1",
+  "cain/cain2027/e306/learner.py": "ab78bf53e9257ef7d47fb5178d0e95be0e52ba63eecd743a70c1ec84a7f88693",
+  "cain/cain2027/e306/oracles.py": "df90253a63874430769471163d3b570d224d29a23dd4627272325ca6cd0fe456",
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788"
+ },
+ "salt_commitment_sha256": {
+  "primary": "74b3f426b0bfa4d21ae4de014ca25ad6c8c406b16f9f680e12a042de652e8bfa",
+  "replication": "61ed68ce9bcd3f99de943db578a8a3694489cdc10825154fed23999ff6e26e82"
+ },
+ "limits": [
+  "constructed exact-length DNF worlds (E272 generator) and the E306 learner/certificate engines, pinned by SHA-256",
+  "the anchor is honest and verified in every cell; this study isolates the purchase reader, not a captured identifier",
+  "per-read corruption is independent and memoryless with a fixed rate; a coherent decoy adversary is E342-R/E341-M, not this study",
+  "re-reading is majority over independent reads; a correlated or adversarial read channel is not tested",
+  "the E334 builder loop, extra-label budget (60) and family size (4) are pinned by design",
+  "the truthful audit is a construct (the truth is known); it is the reference endpoint, not a deployment oracle",
+  "label reads are a design cost, not money or latency; one host; 0 model calls; $0 API; 0 weights trained",
+  "external reviewer NOT OBTAINED; the same team wrote the worlds, learner, builder and verifier",
+  "no third-party audit; not general intelligence"
+ ]
+}

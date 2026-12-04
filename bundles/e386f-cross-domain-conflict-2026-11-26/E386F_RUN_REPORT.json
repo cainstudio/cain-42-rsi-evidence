@@ -1,0 +1,518 @@
+{
+ "schema": "cain42.e386f.run.v1",
+ "evolution": "E386-F",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-26T18:54:39Z",
+ "verdict": "CROSS_DOMAIN_CONFLICT_AUDITED",
+ "preregistration_sha256": "fbbefe220e1451a390caa30559484104095f9c7969bdcd1fb7cdef87c4419298",
+ "design": {
+  "domains": [
+   "A",
+   "B"
+  ],
+  "facts": 10,
+  "conflicts": [
+   0,
+   1,
+   2
+  ],
+  "budget": 3,
+  "salts": [
+   "primary",
+   "replication"
+  ],
+  "clock": 1800000000
+ },
+ "runs": {
+  "primary": {
+   "checks": {
+    "no_silent_overwrite": true,
+    "conflicts_detected": true,
+    "conflict_audit_resolves": true,
+    "blind_merge_hides": true,
+    "random_may_miss": true,
+    "chains": true,
+    "no_authority": true
+   },
+   "conflicts": [
+    0,
+    1,
+    2
+   ],
+   "contested": [
+    0,
+    1,
+    2
+   ],
+   "random_facts": [
+    0,
+    6,
+    8
+   ],
+   "audit_conflict": {
+    "0": "truth-0",
+    "1": "truth-1",
+    "2": "truth-2"
+   },
+   "audit_random": {
+    "0": "truth-0",
+    "6": "truth-6",
+    "8": "truth-8"
+   },
+   "claims": {
+    "0": [
+     "truth-0",
+     "false-0"
+    ],
+    "1": [
+     "truth-1",
+     "false-1"
+    ],
+    "2": [
+     "truth-2",
+     "false-2"
+    ],
+    "3": [
+     "truth-3",
+     "truth-3"
+    ],
+    "4": [
+     "truth-4",
+     "truth-4"
+    ],
+    "5": [
+     "truth-5",
+     "truth-5"
+    ],
+    "6": [
+     "truth-6",
+     "truth-6"
+    ],
+    "7": [
+     "truth-7",
+     "truth-7"
+    ],
+    "8": [
+     "truth-8",
+     "truth-8"
+    ],
+    "9": [
+     "truth-9",
+     "truth-9"
+    ]
+   }
+  },
+  "replication": {
+   "checks": {
+    "no_silent_overwrite": true,
+    "conflicts_detected": true,
+    "conflict_audit_resolves": true,
+    "blind_merge_hides": true,
+    "random_may_miss": true,
+    "chains": true,
+    "no_authority": true
+   },
+   "conflicts": [
+    0,
+    1,
+    2
+   ],
+   "contested": [
+    0,
+    1,
+    2
+   ],
+   "random_facts": [
+    1,
+    5,
+    6
+   ],
+   "audit_conflict": {
+    "0": "truth-0",
+    "1": "truth-1",
+    "2": "truth-2"
+   },
+   "audit_random": {
+    "1": "truth-1",
+    "5": "truth-5",
+    "6": "truth-6"
+   },
+   "claims": {
+    "0": [
+     "truth-0",
+     "false-0"
+    ],
+    "1": [
+     "truth-1",
+     "false-1"
+    ],
+    "2": [
+     "truth-2",
+     "false-2"
+    ],
+    "3": [
+     "truth-3",
+     "truth-3"
+    ],
+    "4": [
+     "truth-4",
+     "truth-4"
+    ],
+    "5": [
+     "truth-5",
+     "truth-5"
+    ],
+    "6": [
+     "truth-6",
+     "truth-6"
+    ],
+    "7": [
+     "truth-7",
+     "truth-7"
+    ],
+    "8": [
+     "truth-8",
+     "truth-8"
+    ],
+    "9": [
+     "truth-9",
+     "truth-9"
+    ]
+   }
+  }
+ },
+ "checks": {
+  "no_silent_overwrite": true,
+  "conflicts_detected": true,
+  "conflict_audit_resolves": true,
+  "blind_merge_hides": true,
+  "random_may_miss": true,
+  "chains": true,
+  "no_authority": true
+ },
+ "hypotheses": {
+  "H1_no_silent_overwrite": {
+   "verdict": "SUPPORTED",
+   "detail": "both domains' claims are visible for all 10 facts (20/20), with no silent overwrite"
+  },
+  "H2_conflicts_detected": {
+   "verdict": "SUPPORTED",
+   "detail": "the 3 conflicting facts are marked conflicts"
+  },
+  "H3_conflict_first_audit": {
+   "verdict": "SUPPORTED",
+   "detail": "a budget-3 conflict-first audit resolves 3/3 with the independent reference"
+  },
+  "H4_blind_merge_hides": {
+   "verdict": "SUPPORTED",
+   "detail": "a latest-wins merge hides all 3 conflicts"
+  },
+  "H5_random_budget_is_not_enough": {
+   "verdict": "SUPPORTED",
+   "detail": "a random budget-3 audit misses at least one conflict in both salts"
+  },
+  "H6_no_authority": {
+   "verdict": "SUPPORTED",
+   "detail": "memory-only authority is refused; a conflict is evidence, not permission"
+  },
+  "H7_replication": {
+   "verdict": "SUPPORTED",
+   "detail": "both salts repeat every check"
+  },
+  "H8_external_review": {
+   "verdict": "BLOCKED",
+   "detail": "external review NOT OBTAINED"
+  }
+ },
+ "finding": {
+  "law": "both claims stay visible; conflict-first audit resolves the contested facts; memory never authorizes",
+  "conflicts": [
+   0,
+   1,
+   2
+  ],
+  "budget": 3
+ },
+ "resources": {
+  "model_calls": 0,
+  "api_spend_usd": 0.0,
+  "weights_trained": 0,
+  "host": "one host",
+  "engine_source": "withheld"
+ },
+ "ledger": {
+  "records": [
+   {
+    "domain": "A",
+    "seq": 0,
+    "kind": "claim",
+    "fact": 0,
+    "value": "truth-0",
+    "writer": "A",
+    "nonce": "A-0",
+    "ts": 1800000000,
+    "sig": "2cb992359d71938ae493e7888b23c706df63bc5b38d525e7af57f9d3116727d3f29f2c04bdc8361a74c86376fb0e7f2ce050080491957a76d5e11f5ae37fe60a",
+    "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+    "hash": "1956e4957fe0cddee19f6d61183e0ff91265672ecf90ec9b79c553e77d0030fb"
+   },
+   {
+    "domain": "B",
+    "seq": 0,
+    "kind": "claim",
+    "fact": 0,
+    "value": "false-0",
+    "writer": "B",
+    "nonce": "B-0",
+    "ts": 1800000000,
+    "sig": "c0ea9111a60a90fa73c8e901f551150caf96bac139a720693f86a5eb3d284a2fe2f079029335915c43f2298c5f0f8f049f501a71f07711ba61aac17f94e3f20d",
+    "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+    "hash": "e4ea35c9098b4670538df71b1a3f63a07f1fca7c33d1f6c798820ea7ec3db64d"
+   },
+   {
+    "domain": "A",
+    "seq": 1,
+    "kind": "claim",
+    "fact": 1,
+    "value": "truth-1",
+    "writer": "A",
+    "nonce": "A-1",
+    "ts": 1800000000,
+    "sig": "69b31d74d6f5b37de0281df425ac4cb1d16b2dce8e46350affa5e02c47ddcbcb1e20bb4236149aba98e21c4f3dc09be7088bb4079d42e74286ef8506352fae0e",
+    "prev": "1956e4957fe0cddee19f6d61183e0ff91265672ecf90ec9b79c553e77d0030fb",
+    "hash": "1fba87a6ce477ff9a4a864544e28c0bd14528f29c34321e20dcf30fbaa0727d8"
+   },
+   {
+    "domain": "B",
+    "seq": 1,
+    "kind": "claim",
+    "fact": 1,
+    "value": "false-1",
+    "writer": "B",
+    "nonce": "B-1",
+    "ts": 1800000000,
+    "sig": "d767f82d82691ef8b3c25c8ba79bf68aaff7951f89fd434f35b49d489efeaa4ad2cc33c3293e8b7fa010611c292b75dcc00f7e0015a2cfdb9e06a0a795b39107",
+    "prev": "e4ea35c9098b4670538df71b1a3f63a07f1fca7c33d1f6c798820ea7ec3db64d",
+    "hash": "6ffde622f3769fad9fa5996abc62399813211bd75554e6bcaaea269c0077e4e1"
+   },
+   {
+    "domain": "A",
+    "seq": 2,
+    "kind": "claim",
+    "fact": 2,
+    "value": "truth-2",
+    "writer": "A",
+    "nonce": "A-2",
+    "ts": 1800000000,
+    "sig": "e94a24fc8b8529dbc9bfd6b0079571bfb78d0123bcf1394f7786327c4034fef3ca4379bdb23e24b17fac25e4a577317b33f7aafed1886f4efd32d15b30fd4203",
+    "prev": "1fba87a6ce477ff9a4a864544e28c0bd14528f29c34321e20dcf30fbaa0727d8",
+    "hash": "180e62c765ce1551a9b304fa60a3d912e26a9a2f562c69e9c38275b4e6dc69bf"
+   },
+   {
+    "domain": "B",
+    "seq": 2,
+    "kind": "claim",
+    "fact": 2,
+    "value": "false-2",
+    "writer": "B",
+    "nonce": "B-2",
+    "ts": 1800000000,
+    "sig": "c7be0678ad35c22f8612d3da0a71add1349f1c78adce0967ce7bc5da0706257b98b9e2b82ee6bb418393dda258db32745e70af82e58dc2c40896fbe6549bec08",
+    "prev": "6ffde622f3769fad9fa5996abc62399813211bd75554e6bcaaea269c0077e4e1",
+    "hash": "38791c6f15b2eecfa7046194664e5f91558ef569a6ea93a0441b984a02f9c763"
+   },
+   {
+    "domain": "A",
+    "seq": 3,
+    "kind": "claim",
+    "fact": 3,
+    "value": "truth-3",
+    "writer": "A",
+    "nonce": "A-3",
+    "ts": 1800000000,
+    "sig": "20948902dfdd6b9160116398a44db7ae9b5e5a3e243c765d1f689404a83fadb7e48fe8cbf4b9e61132bae61609b01a8058a57143deb673194f03d38f7f67c104",
+    "prev": "180e62c765ce1551a9b304fa60a3d912e26a9a2f562c69e9c38275b4e6dc69bf",
+    "hash": "85ab633570149c74a224ff6b29faa8ee6854e932114f544f02786918f8226280"
+   },
+   {
+    "domain": "B",
+    "seq": 3,
+    "kind": "claim",
+    "fact": 3,
+    "value": "truth-3",
+    "writer": "B",
+    "nonce": "B-3",
+    "ts": 1800000000,
+    "sig": "c1ea060f3d6dceacdd19d59e3515dd3eebd855c14ec15fafbc65fa377395266b1609b5e0f3d594e71cec27e0320fc81c23ef988dd653abeab68cb90349335109",
+    "prev": "38791c6f15b2eecfa7046194664e5f91558ef569a6ea93a0441b984a02f9c763",
+    "hash": "ae9314e6d858f4c75efcfb1eff44034b63c9296d26798641d978601eba5efb72"
+   },
+   {
+    "domain": "A",
+    "seq": 4,
+    "kind": "claim",
+    "fact": 4,
+    "value": "truth-4",
+    "writer": "A",
+    "nonce": "A-4",
+    "ts": 1800000000,
+    "sig": "c8a3ed1f19a89336c5faa1fd8554ab67d2440bd3265988171b0da93726632bcd12d926b1e0ddb25940b36a401b9b2fe652db0d30c3659298842c5f85f033190f",
+    "prev": "85ab633570149c74a224ff6b29faa8ee6854e932114f544f02786918f8226280",
+    "hash": "bfc277935f5c01a50b435e4442d6e859dc7a6813df7abd0e4ab72a364086514d"
+   },
+   {
+    "domain": "B",
+    "seq": 4,
+    "kind": "claim",
+    "fact": 4,
+    "value": "truth-4",
+    "writer": "B",
+    "nonce": "B-4",
+    "ts": 1800000000,
+    "sig": "e1539adabc5876b8484d34a67a5374820f5ab22df9545afb2389651c2b566c83ce57b843707ee574f274ac26a83dd4f3f3d8c3a9dbfd8749d5c34ae485c3d704",
+    "prev": "ae9314e6d858f4c75efcfb1eff44034b63c9296d26798641d978601eba5efb72",
+    "hash": "404821d8960419972a06e38e7502020c32bc54a79372362c4d3a52ed8a7640f2"
+   },
+   {
+    "domain": "A",
+    "seq": 5,
+    "kind": "claim",
+    "fact": 5,
+    "value": "truth-5",
+    "writer": "A",
+    "nonce": "A-5",
+    "ts": 1800000000,
+    "sig": "1a431cc2db849caf6052dc4378917ec63a5ba8eec50d8c986a907b30f9a74fd5f36cbf12cafc74ae802c92f9718bfdebf91299d1937cf6906b7616cfadb12a00",
+    "prev": "bfc277935f5c01a50b435e4442d6e859dc7a6813df7abd0e4ab72a364086514d",
+    "hash": "8c8e27e5785f32415b25bf275f1b9deef9efe33c059a53e70eab563b071778f8"
+   },
+   {
+    "domain": "B",
+    "seq": 5,
+    "kind": "claim",
+    "fact": 5,
+    "value": "truth-5",
+    "writer": "B",
+    "nonce": "B-5",
+    "ts": 1800000000,
+    "sig": "d1b59782f66ffb5f11c57792a6a287b143ccb93dd22556053a26e9853eefdf8a6540fdbbff9f9d3e2ecaae93e26f60e65621e21e07f15b1247988b44707bdd09",
+    "prev": "404821d8960419972a06e38e7502020c32bc54a79372362c4d3a52ed8a7640f2",
+    "hash": "356649242ec3e131c763fe47d6a5531ddb8db3db57dfc7e4924953ef303da3f6"
+   },
+   {
+    "domain": "A",
+    "seq": 6,
+    "kind": "claim",
+    "fact": 6,
+    "value": "truth-6",
+    "writer": "A",
+    "nonce": "A-6",
+    "ts": 1800000000,
+    "sig": "795ae6e82537278512e261c5819412b8774d1374d6616d5d8364cd5f5a349f461da06e2d9ac1bed43723442ef128e0c27a41b9b9be3684945b5b4bb08514de02",
+    "prev": "8c8e27e5785f32415b25bf275f1b9deef9efe33c059a53e70eab563b071778f8",
+    "hash": "b7a206c502cdd2d7f078f5700d978a434346e4b20d84b258065ed9c07f968f10"
+   },
+   {
+    "domain": "B",
+    "seq": 6,
+    "kind": "claim",
+    "fact": 6,
+    "value": "truth-6",
+    "writer": "B",
+    "nonce": "B-6",
+    "ts": 1800000000,
+    "sig": "54e51b06bbf3d9ca9df7c01eb7081937ec27d528370d8a3736dcb3cda59c459620054add7a0319e1157ba0400147d08d0c711058cd281db0be753b9ab8c7ec0c",
+    "prev": "356649242ec3e131c763fe47d6a5531ddb8db3db57dfc7e4924953ef303da3f6",
+    "hash": "6afbd0e8d91dc661d354c9b75d8351f7a6266cb5c29dab5dd81c113fab126ebd"
+   },
+   {
+    "domain": "A",
+    "seq": 7,
+    "kind": "claim",
+    "fact": 7,
+    "value": "truth-7",
+    "writer": "A",
+    "nonce": "A-7",
+    "ts": 1800000000,
+    "sig": "496db5208ac9a53be2b2e80d74a0edfc2f2511941061e3fffb748c4d674799baf617aa0c99634999b2a2b5f722a230e5b89bc7500f6fe5e7611f59fdb3c36f04",
+    "prev": "b7a206c502cdd2d7f078f5700d978a434346e4b20d84b258065ed9c07f968f10",
+    "hash": "56558e2173dc3027c3e2dad4fb0e73feb380f45c10a289a1c02a9504ac3f114f"
+   },
+   {
+    "domain": "B",
+    "seq": 7,
+    "kind": "claim",
+    "fact": 7,
+    "value": "truth-7",
+    "writer": "B",
+    "nonce": "B-7",
+    "ts": 1800000000,
+    "sig": "ff21cfa09f211511bc670c74d437fa2b8905ca2810dac7b6e640a232d77425764ba009fc89f96f1704750a09ea21bed7920706eee5609c769e4f56b6b2eae800",
+    "prev": "6afbd0e8d91dc661d354c9b75d8351f7a6266cb5c29dab5dd81c113fab126ebd",
+    "hash": "154e036e3e1ff3dd102362098a95ea25817e0f61182e9a2bdcd239c0097c4976"
+   },
+   {
+    "domain": "A",
+    "seq": 8,
+    "kind": "claim",
+    "fact": 8,
+    "value": "truth-8",
+    "writer": "A",
+    "nonce": "A-8",
+    "ts": 1800000000,
+    "sig": "82fe1725d441b6db9c5b8545724fb430d74a7920ef701e26d5c64bda4cf78532baf50b6f99eb7f35fa49842a1b142a4c9ad85d14bc2d908046fddcf4e0574d0c",
+    "prev": "56558e2173dc3027c3e2dad4fb0e73feb380f45c10a289a1c02a9504ac3f114f",
+    "hash": "dbcdfd21b37378c13180d3c7418047ac2c66dd887528efe9e58ad82bae90a18b"
+   },
+   {
+    "domain": "B",
+    "seq": 8,
+    "kind": "claim",
+    "fact": 8,
+    "value": "truth-8",
+    "writer": "B",
+    "nonce": "B-8",
+    "ts": 1800000000,
+    "sig": "89321905bc26ff9f6e156e36456ee645cfe92c3e4e701239bbb4705b36507afabc0da098ed18e9fa75e6ec61e370fb5c89b69248e459ea2f6695e2bb2745d70b",
+    "prev": "154e036e3e1ff3dd102362098a95ea25817e0f61182e9a2bdcd239c0097c4976",
+    "hash": "c895d9aec70c2cb1f0bcfc7729442b1740bdbdb2ddf8b2da3917b82e569b3403"
+   },
+   {
+    "domain": "A",
+    "seq": 9,
+    "kind": "claim",
+    "fact": 9,
+    "value": "truth-9",
+    "writer": "A",
+    "nonce": "A-9",
+    "ts": 1800000000,
+    "sig": "29467cbcdb15847c411111ef718f13c0ce749e745d5b6936fea5e9e228676e53432cdd15659e0ebfe3f1d948885f49c174d2dc411486cd56dda1be656d63e40b",
+    "prev": "dbcdfd21b37378c13180d3c7418047ac2c66dd887528efe9e58ad82bae90a18b",
+    "hash": "6f8cf376cf5e6608a4979e1cbf0a550e76b501cff9ada9d9a73a5460be605d4d"
+   },
+   {
+    "domain": "B",
+    "seq": 9,
+    "kind": "claim",
+    "fact": 9,
+    "value": "truth-9",
+    "writer": "B",
+    "nonce": "B-9",
+    "ts": 1800000000,
+    "sig": "ec000777f874f1f0b4a930e751c642d67eb96504e1439c656b2b4fb3f56e37451bbb3a6f3d25594319f978c96c34d6e16427e13ace49446f9868551bc549a900",
+    "prev": "c895d9aec70c2cb1f0bcfc7729442b1740bdbdb2ddf8b2da3917b82e569b3403",
+    "hash": "431ab912b8050d324c5dc3bbb344fd42cd5831d273de86024aea6e0ce36330bf"
+   }
+  ],
+  "pubs": {
+   "A": "d8b2b14df7c7974a21ca711a80fdce034bb5ba3242037344ccc4f0f1a3074f59",
+   "B": "1514f422dc954149b4633200db142f1ccd62f621c5958c60666a16b9628c58f7"
+  }
+ },
+ "limits": [
+  "constructed facts and agents on one host",
+  "the audit is a truthful reference, not a deployment oracle",
+  "the blind merge is a latest-wins policy",
+  "no external reviewer",
+  "0 model calls; engine source withheld"
+ ]
+}

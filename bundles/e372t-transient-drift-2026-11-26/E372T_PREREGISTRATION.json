@@ -1,0 +1,67 @@
+{
+ "schema": "cain42.e372t.preregistration.v2",
+ "evolution": "E372-T",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T15:59:02Z",
+ "head_at_freeze": "0af3cc26512e0dea945ca8e852f038ee668e923a",
+ "title": "The Transient Drift: Sampling the World Is Not Gating the Action",
+ "question": "E358/E364/E369 bound a drift that persists. What if the adversary changes one shared dependency row only for a window of uses and reverts it before the sweep reads it again? Can any sampling schedule catch a transient drift, and what is the cheapest check that does?",
+ "motivation": "the persistence assumption under every detection bound in the line; the boundary-check doctrine (gate the action, not the world).",
+ "design": {
+  "engine": "E306 worlds/grammar pinned; E364/E306 best-of-5 greedy certificate",
+  "instances": "2 committed salts x 2 conditions (T2_K2; T3_K3) x 6 worlds = 24 sealed; 8 development worlds",
+  "mission": "60 uses, all depending on one adversarially chosen shared row d",
+  "windows": {
+   "W1": 1,
+   "W5": 5,
+   "W30": 30,
+   "PERSISTENT": "from start to the end"
+  },
+  "arms": [
+   "SWEEP_TIMED",
+   "SWEEP_BLIND",
+   "SECRET_SWEEP",
+   "LEASE32",
+   "TARGETED",
+   "FULL"
+  ],
+  "endpoint": "wrong uses before the first detection inside the window; caught within the window; rows read per use",
+  "verdict_rule": "BOUNDARY_CHECK_DOMINATES iff H1-H6 and H8 pass; H7 external review is BLOCKED"
+ },
+ "hypotheses": {
+  "H1_timed_sweep_is_blind": "a public sweep misses a 1-use and a 5-use transient completely (0 caught, wrong = w) in 12/12 primary instances each",
+  "H2_persistent_is_the_control": "a persistent drift is still caught within K-1 uses in 12/12 primary instances",
+  "H4_lease_matches_sampling": "a 32-row per-use lease's catch rate is within 0.10 of 1-(1-32/R)^w for w=1 and w=5 in at least 11/12 primary instances each",
+  "H5_boundary_check_is_exact": "reading the dependency row catches every window with 1 row/use and 0 wrong uses in 96/96 cases; the full check has 0 wrong in 96/96",
+  "H6_replication": "H1-H5 and H8 all hold on the 12 replication instances",
+  "H7_external_review": "external review is BLOCKED",
+  "H8_dev_selection": "development-only selection chooses TARGETED; on the sealed set it has the minimum W1 wrong uses among arms within the 15% cost cap in 12/12",
+  "H3_secret_sweep_without_replacement": "a secret per-cycle sweep samples without replacement within a cycle, so its start-averaged catch rate lies in the exact bracket [1-(1-1/K)^w, min(1,w/K)] (+/-0.06) for w=1 and w=5, is strictly between 0 and 1 for w=1, and rises with w (W1<W5<=W30) in at least 11/12 primary instances each"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e372t/run.py": "4533261c1a914c53d941003eb3ca619473dbb821f7d22f7cd21bf889ab1a71df"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e364/run.py": "72ca234c4d2b3e04c72a281414a468204448fc486e769ebb5047ff10f19716ee",
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788",
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1"
+ },
+ "salt_commitment_sha256": {
+  "primary": "8c29b59aeda570ddf50e9130549f03540583335b428c4062eee562e6f642e447",
+  "replication": "a2e10e55bb303f41f59a1b14c337b09571e425f9e7af5f1bfdea194380c7b080"
+ },
+ "limits": [
+  "constructed exact-length DNF worlds; the certificate is the best-of-5 greedy hitting set",
+  "one shared dependency row per mission; per-action distinct dependencies are not modelled",
+  "the wrong-use count is an observability count, not a classifier re-run",
+  "the timed adversary knows a public schedule; the secret arms average over 100 schedules and blind placements",
+  "latency is measured in uses; wall-clock latency, money and query rate are unpriced",
+  "the dev-only selection is a bounded choice over six designed policies, not compounding or general intelligence",
+  "one host; 0 model calls; $0 API; 0 weights trained",
+  "engine source withheld from the public bundle; the standalone verifier recomputes every value, hypothesis and verdict",
+  "external reviewer NOT OBTAINED; no third-party audit; not general intelligence"
+ ],
+ "version": 2,
+ "supersedes": "E372T_PREREGISTRATION.v1.json",
+ "deviation_d1": "v1 H3 used the with-replacement formula for a without-replacement per-cycle schedule; the measured W5 rate 0.608 exceeded the prediction 0.487 and v1 returned NOT_SUPPORTED. v2 corrects H3 to the exact bracket and uses fresh salts. Worlds, mission, windows, arms, adversary and every other hypothesis are unchanged."
+}

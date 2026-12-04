@@ -1,0 +1,113 @@
+{
+ "schema": "cain42.e378q.run_report.v1",
+ "evolution": "E378-Q",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-26T17:16:22Z",
+ "verdict": "QUORUM_DIGEST_INDEX_SUPPORTED",
+ "hypotheses": {
+  "H1_replay_same_sequence": {
+   "verdict": "SUPPORTED",
+   "sequences": [
+    1,
+    1
+   ]
+  },
+  "H2_replay_marked": {
+   "verdict": "SUPPORTED"
+  },
+  "H3_tenant_scope": {
+   "verdict": "SUPPORTED",
+   "sequence": 3
+  },
+  "H4_distinct_digest_new_sequence": {
+   "verdict": "SUPPORTED",
+   "sequence": 2
+  },
+  "H5_control_without_index": {
+   "verdict": "SUPPORTED",
+   "sequences": [
+    4,
+    5
+   ]
+  },
+  "H6_receipts_verify_offline": {
+   "verdict": "SUPPORTED",
+   "verdicts": {
+    "a1": "NOTARIZED",
+    "a2": "NOTARIZED",
+    "b": "NOTARIZED",
+    "c": "NOTARIZED",
+    "d1": "NOTARIZED",
+    "d2": "NOTARIZED"
+   }
+  },
+  "H7_external_review": {
+   "verdict": "BLOCKED",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "measurements": {
+  "replay": {
+   "status": [
+    200,
+    200
+   ],
+   "sequences": [
+    1,
+    1
+   ],
+   "hit": [
+    null,
+    "hit"
+   ],
+   "replay": [
+    false,
+    true
+   ],
+   "receipts_equal": true
+  },
+  "distinct": {
+   "status": 200,
+   "sequence": 2
+  },
+  "tenant": {
+   "status": 200,
+   "sequence": 3
+  },
+  "control": {
+   "status": [
+    200,
+    200
+   ],
+   "sequences": [
+    4,
+    5
+   ],
+   "hit": [
+    null,
+    null
+   ]
+  }
+ },
+ "index": {
+  "entries": 3,
+  "hits": 1,
+  "db": "/tmp/e378q-idx-zcm53sdz/index.db"
+ },
+ "limits": [
+  "In-process quorum: four real PBFT engines over the in-process fabric, not the live WAN cluster.",
+  "The digest index stores the first receipt per (tenant, digest, configuration_hash); the returned receipt keeps the first request's request_id.",
+  "The index is a service-side cache: a lost index falls back to ordering (a new sequence), never to a wrong answer.",
+  "An index hit returns the stored receipt; the caller should still verify it offline against the pinned membership.",
+  "Tenant ids are pseudonymised in the receipt; the index is keyed by the internal tenant id and is never exposed.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit."
+ ],
+ "external_review": "NOT_OBTAINED",
+ "resources": {
+  "model_calls": 0,
+  "api_spend_usd": 0.0,
+  "hosts": 1,
+  "engines": 4,
+  "quorum": 3
+ }
+}

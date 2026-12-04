@@ -1,0 +1,75 @@
+{
+ "schema": "cain42.e330.preregistration.v1",
+ "evolution": "E330",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T21:17:23Z",
+ "head_at_freeze": "f33b84df24ddcdfac58d8f6c8cd1439a614ba7ef",
+ "title": "Live Organism State Attestation (LOSA)",
+ "question": "The AGI\u2013RSI heartbeat menu shows live numbers. Can a published live-state feed be attested against independent sources, and does the contract fail closed on stale, replayed, truncated, tampered, null or divergent data?",
+ "motivation": "The organism now exposes a live heartbeat feed and a heartbeat drop-down. A visitor must be able to tell a live, consistent state from a stale or forged one. E330 turns that surface into a fail-closed contract: monotonic heartbeat, append-only hash chain, canonical state digest, freshness bounds, explicit null handling and equality with the cluster, the signed evidence log, the OMEGA seal index and the RSI claim ledger.",
+ "design": {
+  "benign": [
+   "normal",
+   "idle",
+   "optional_rank_null",
+   "slow_within_ttl"
+  ],
+  "attacks": [
+   "stale",
+   "future",
+   "rollback",
+   "replay",
+   "series_order",
+   "series_dup",
+   "dig_tamper",
+   "prev_tamper",
+   "head_tamper",
+   "truncation",
+   "truncation_consistent",
+   "extra_entry",
+   "state_height_tamper",
+   "state_digest_tamper",
+   "cross_height",
+   "cross_evidence",
+   "cross_seals",
+   "cross_claims",
+   "null_mask",
+   "schema"
+  ],
+  "worlds_per_scenario_per_salt": 4,
+  "salts": 2,
+  "rows": 192,
+  "ttl_s": 120,
+  "future_skew_s": 5,
+  "verdict_rule": "LIVE_STATE_ATTESTATION_SUPPORTED iff every benign feed is ACCEPTED with zero false alarms, every attack is REJECTED, at least 95% of rejections carry the expected typed reason, every chain, cross-source, null and schema class is detected, and the replication salt repeats H1/H2. H8 external review is BLOCKED.",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_benign_accepted": "all 16 primary benign feeds ACCEPT; 0 false alarms",
+  "H2_attacks_rejected": "all 80 primary attack feeds REJECT",
+  "H3_typed_reason": ">= 95% of rejected attacks carry the expected typed reason",
+  "H4_chain_classes": "every chain/truncation/order/duplicate attack is rejected",
+  "H5_cross_source_classes": "every cross-source divergence is rejected",
+  "H6_null_and_schema": "null masking and schema loss are rejected; no null is treated as zero",
+  "H7_replication": "the replication salt repeats H1 and H2",
+  "H8_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e330/attest.py": "045939f98bd7597b150a783f95e0f5e6fda89c149311c119be4b14727fec1a9d",
+  "cain/cain2027/e330/lab.py": "03557aab285f140a642b2c1561fd9fddb98cf5aae1b384285a85ff5a8ff0b057",
+  "cain/cain2027/e330/run.py": "40ab552112e4d05ac533965cc41e84e1054868a21e47e116102aa3464ab47780"
+ },
+ "salt_commitment_sha256": {
+  "primary": "22493f3b61939152660ad3e2e8005adc208bcae98e01b7a4d28b47e8c21e6792",
+  "replication": "ac1304d7b4196286c8295305ca6ce5f6d26689c8f95309b88bddc7384d87e6d3"
+ },
+ "limits": [
+  "constructed feeds and constructed faults; the attacker is designed, not an optimal adversary",
+  "4 worlds per scenario per salt; 2 salts; 192 rows; one host; 0 model calls",
+  "the bundle verifier checks the recorded attestation certificates and the decision rule; the engine source is withheld (IP rule)",
+  "independent sources are modelled from one host in this experiment; a real deployment must obtain them from separate systems",
+  "the contract covers freshness, monotonicity, chain integrity, internal consistency and cross-source equality; it does not prove the sources are honest",
+  "external reviewer NOT OBTAINED; same team wrote worlds, faults, contract and verifier",
+  "no third-party audit; no model call; no API spend; not general intelligence"
+ ]
+}

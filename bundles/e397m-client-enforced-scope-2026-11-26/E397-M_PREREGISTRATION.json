@@ -1,0 +1,57 @@
+{
+ "schema": "cain42.e397m.preregistration.v1",
+ "evolution": "E397-M",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T19:26:49Z",
+ "head_at_freeze": "1849c069d82a36641b8e05de1b54f624a60d3038",
+ "title": "Client-Enforced Scope: The Scope You Cannot Enforce Is a Promise",
+ "question": "E395-M named its limit: scope enforcement was a server-side field filter, so a malicious server could serve more. Can the client enforce the scope from a signed grant, reject fields outside it, require completeness and verify proofs?",
+ "scope": "single-host reference implementation of the governed shared memory the owner directive describes",
+ "design": {
+  "records": 40,
+  "fields": [
+   "record_id",
+   "status",
+   "amount",
+   "payload",
+   "timestamp"
+  ],
+  "scope": [
+   "record_id",
+   "status",
+   "amount",
+   "timestamp"
+  ],
+  "modes": [
+   "HONEST",
+   "OVER_SERVE",
+   "UNDER_SERVE",
+   "WRONG_SUBJECT",
+   "EXPIRED",
+   "FORGED"
+  ],
+  "views": 240,
+  "verdict_rule": "CLIENT_ENFORCED_SCOPE_SUPPORTED iff H1-H5 hold. H6 external review BLOCKED."
+ },
+ "hypotheses": {
+  "H1_honest_accepted": "the honest view is accepted and verified",
+  "H2_over_serve_detected": "a field outside the grant is rejected even though served",
+  "H3_under_serve_detected": "a missing granted field is rejected as incomplete",
+  "H4_grant_checks": "wrong-subject, expired and forged grants are refused",
+  "H5_no_leak_accepted": "no accepted view contains the payload",
+  "H6_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e397m/run.py": "946c5065f3c6898162cb3260a4cb36e1d82176d9fd95d3927a1acfc402a19a99"
+ },
+ "salt_commitment_sha256": {
+  "primary": "d0f5ad7a73cb43c9953879eb9a1a881001a7c123e61cf1efb602f610a369e2db",
+  "replication": "78bf02b28f621f9f4ec0ac4cb06e71156f9eed800428c458317176b569f2d364"
+ },
+ "limits": [
+  "constructed records on one host; one fixed analyst scope",
+  "the client must know its own scope",
+  "rejection is detection, not prevention",
+  "external reviewer NOT OBTAINED"
+ ]
+}

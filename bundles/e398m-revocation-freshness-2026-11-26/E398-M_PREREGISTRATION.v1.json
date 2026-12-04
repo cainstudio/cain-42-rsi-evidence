@@ -1,0 +1,43 @@
+{
+ "schema": "cain42.e398m.preregistration.v1",
+ "evolution": "E398-M",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T19:52:29Z",
+ "head_at_freeze": "b97cc51c891be0438017bacea4de793ba1e11c07",
+ "title": "Revocation Freshness: A Grant's Cache Lifetime Is Its Exposure",
+ "question": "E397-M enforced scope at the client. When a grant is revoked mid-session, how many uses still succeed? A client that verifies once, or every T uses, admits exactly the uses inside its cache window.",
+ "scope": "single-host reference implementation of the governed shared memory the owner directive describes",
+ "design": {
+  "uses": 30,
+  "revoke_at": 10,
+  "sessions_per_policy": 40,
+  "policies": {
+   "CHECK_EVERY_USE": 1,
+   "CACHE_ONCE": 31,
+   "CACHE_TTL_5": 5,
+   "CACHE_TTL_10": 10
+  },
+  "verdict_rule": "REVOCATION_FRESHNESS_LAW_SUPPORTED iff H1-H5 hold. H6 external review BLOCKED."
+ },
+ "hypotheses": {
+  "H1_check_every_use_is_safe": "zero post-revocation uses accepted",
+  "H2_cache_once_exposes_everything": "checking once accepts every post-revocation use",
+  "H3_ttl_is_the_exposure_bound": "a TTL of T exposes at most T-1 uses",
+  "H4_no_accept_after_a_post_revocation_check": "accepted uses lie inside the cache window",
+  "H5_no_false_denials": "no pre-revocation use is denied",
+  "H6_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e398m/run.py": "f5dfcb5955743a5972154d07e654373387e3ac94f163416014a4758ddbe4f0d7"
+ },
+ "salt_commitment_sha256": {
+  "primary": "2376668f68815b682dcc9a01cfd7cd657b114e8d905d9b66e9c402eabe25c9d9",
+  "replication": "5eaba2ec8d94f6934cb289e4aae21699b0307c1e78e0ffb9c3c00975754b652a"
+ },
+ "limits": [
+  "constructed sessions on one host",
+  "revocation is a boolean observed at a check",
+  "no network delay or propagation is modelled",
+  "external reviewer NOT OBTAINED"
+ ]
+}

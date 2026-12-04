@@ -1,0 +1,69 @@
+{
+ "schema": "cain42.tcl.preregistration.v1",
+ "evolution": "TCL",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T16:26:58Z",
+ "head_at_freeze": "c2cd46529b199a384fdaac96a47c0f316e77b172",
+ "title": "The team-contract lease: re-verify before you trust a team",
+ "question": "A compatible pair is admitted once. One member then decays silently. Can a colony that re-verifies the contract before each mission, against the incumbent and its strongest challengers, renew it cheaply enough to recover the lost capability, rather than holding a stale contract or re-admitting from scratch?",
+ "design": {
+  "phase1": "3 missions x 25 attempts on each of F0..F3 (single-agent exact DNF) with six agents A0..A5",
+  "phase2": "5 missions x 40 attempts on each of F0..F4; F4 is composite: half A and half B from two distinct agents",
+  "admission": "two-stage: 12 probes on all 30 ordered pairs, 48 more on the top 3 (the TCT mechanism)",
+  "drift": "at mission 2, A8's half-B competence silently falls 0.92 -> 0.35; the incumbent (A6,A8) falls from 0.874 to 0.3325 while (A9,A7) is 0.665",
+  "arms": [
+   "ORACLE",
+   "LEASE",
+   "PERMANENT",
+   "READMIT",
+   "COLD"
+  ],
+  "policies": {
+   "ORACLE": "knows the current pair matrix (upper bound)",
+   "LEASE": "admits once; before every later mission probes the incumbent and the two runner-up pairs at 12 tasks each; if a challenger leads, confirms both at 24 more and renews only if it leads by 1",
+   "PERMANENT": "admits once and never re-verifies",
+   "READMIT": "re-screens and confirms all 30 pairs before every mission",
+   "COLD": "re-learns over pairs from scratch with UCB; no contract, no carried knowledge"
+  },
+  "ucb_c": 0.35,
+  "probe_n": 12,
+  "confirm_n": 48,
+  "confirm_k": 3,
+  "lease_n": 12,
+  "lease_confirm_n": 24,
+  "lease_confirm_margin": 1,
+  "memory": "one append-only SQLite WAL per arm and salt; every attempt, probe and lease event Ed25519-signed and SHA-256 hash-chained; grants_authority=false; executable=false",
+  "salts": 2,
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_lease_beats_permanent": "LEASE solves at least 16 more composite tasks than PERMANENT on both salts",
+  "H2_near_oracle": "LEASE reaches >=85% of ORACLE on the composite family, both salts",
+  "H3_lease_is_cheap": "LEASE spends at most 30% of READMIT's probe budget on both salts",
+  "H4_contract_renewed": "LEASE ends on a pair other than (A6,A8) whose joint probability under the drift is >=0.60, both salts",
+  "H5_integrity_and_no_authority": "every governed memory verifies its chain and signatures, refuses a replayed nonce, detects a tampered entry, and refuses authority from memory",
+  "H6_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "TEAM_LEASE_SUPPORTED iff H1-H5 are SUPPORTED; H6 is BLOCKED",
+ "salts_commitment": {
+  "salt1": "d21c164445bd8c33ee1fd821066802dbc6eecf156a32a9bb903b8b79a602a3d2",
+  "salt2": "2e18bf3c1b993e4dfa913cfce96b30e244e4895e9f266c11dba5e007cdaa556e"
+ },
+ "engine_sha256": {
+  "cain/team_lease/domain.py": "2030ee187ce58550eb4b7c9167e190112f14ba9795609ef5e7beb32f0462c753",
+  "cain/team_lease/memory.py": "cb0665cffb1097d5ffbc54b394705a944658925511c459605ba218b99d9ffe10",
+  "cain/team_lease/campaign.py": "642ac9331924ea0cfc3c3bcf9a92bf80ccded0ae908aeed2059c7be02f23cd51",
+  "cain/team_lease/run.py": "f820fe6b54e07d1f3bb931e5449ab446528488704a7d41770bf9453d3f5be3ce",
+  "cain/team_lease/verify_tcl_offline.py": "aea3cf0676a92209f2c3d5eed771915577a1c3d1df61d886141f217f082fd4c3"
+ },
+ "pilot_disclosure": "The lease schedule (incumbent + two runner-ups, 12 probes, confirmation of both at 24 when a challenger leads) and the 1-probe confirmation margin were chosen on a pilot with two non-sealed salts, archived at artifacts/tcl/pilot/ and published as TCL_PILOT.json. A first 12-probe lease without confirmation missed a real 2x drop on one salt; the confirmation stage was added before the freeze. The sealed run uses two fresh committed salts and the frozen engine.",
+ "limits": [
+  "Constructed microcosm: four single-agent exact-DNF families and one composite six-term family that needs two halves.",
+  "A task outcome is a deterministic competence draw from the committed salt; the study measures lease and renewal, not solver quality.",
+  "Agents are deterministic with declared half competences, a declared compatibility matrix and one designed drift; not LLM agents.",
+  "The drift (A8 half-B 0.92 -> 0.35 at mission 2) is designed and silent; no other agent or half drifts.",
+  "LEASE re-probes the incumbent and the two runner-up pairs from the admission top three; other lease schedules are not tested.",
+  "Two salts on one host; the examiner is a program, not an independent human reviewer.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

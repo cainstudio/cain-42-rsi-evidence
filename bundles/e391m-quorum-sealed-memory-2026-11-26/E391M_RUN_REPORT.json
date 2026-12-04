@@ -1,0 +1,128 @@
+{
+ "schema": "cain42.e391m.run_report.v1",
+ "evolution": "E391-M",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-26T18:26:58Z",
+ "verdict": "QUORUM_SEALED_MEMORY_PROOFS_SUPPORTED",
+ "hypotheses": {
+  "H1_quorum_seal": {
+   "verdict": "SUPPORTED",
+   "sequences": [
+    1,
+    2
+   ]
+  },
+  "H2_auditor_verifies": {
+   "verdict": "SUPPORTED",
+   "entries": 21,
+   "broken": 0,
+   "audit": [
+    0,
+    [
+     "8/8 checks passed"
+    ]
+   ]
+  },
+  "H3_read_grants": {
+   "verdict": "SUPPORTED",
+   "no_grant": "GRANT_REQUIRED",
+   "wrong_tenant": "GRANT_MISMATCH"
+  },
+  "H4_retention": {
+   "verdict": "SUPPORTED",
+   "visible": 18,
+   "hidden": 2
+  },
+  "H5_deletion_proof": {
+   "verdict": "SUPPORTED",
+   "target": "81daf07882da6745eb824e74f0b7dfa3190cc7212c7b06f5b488134e72e9ad8e",
+   "tombstone": "52b0e5ee9d98e844ba9dd1d5c4892c399d18c6878705da517d156685ca7feb86",
+   "tombstone_targets": "deleted:81daf07882da6745eb824e74f0b7dfa3190cc7212c7b06f5b488134e72e9ad8e",
+   "visible_after": 18,
+   "chain_after": 21,
+   "broken": 0,
+   "proof_ok": true
+  },
+  "H6_tamper_detected": {
+   "verdict": "SUPPORTED",
+   "audit": [
+    1,
+    [
+     "6/8 checks passed"
+    ]
+   ]
+  },
+  "H7_external_review": {
+   "verdict": "BLOCKED",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "measurements": {
+  "seal": {
+   "initial": {
+    "status": 200,
+    "head": "69f5d1d4f23a08c9ec0019edd406d5550c330bacbdf19cfb5e3a0883bbccd0ad",
+    "sequence": 1,
+    "verify": "NOTARIZED"
+   },
+   "final": {
+    "status": 200,
+    "head": "52b0e5ee9d98e844ba9dd1d5c4892c399d18c6878705da517d156685ca7feb86",
+    "sequence": 2,
+    "verify": "NOTARIZED"
+   }
+  },
+  "grant_no": "GRANT_REQUIRED",
+  "grant_ok": {
+   "visible": 18,
+   "chain_entries": 20,
+   "broken": 0
+  },
+  "grant_wrong_tenant": "GRANT_MISMATCH",
+  "retention": {
+   "visible": 18,
+   "hidden": 2
+  },
+  "deletion": {
+   "target": "81daf07882da6745eb824e74f0b7dfa3190cc7212c7b06f5b488134e72e9ad8e",
+   "tombstone": "52b0e5ee9d98e844ba9dd1d5c4892c399d18c6878705da517d156685ca7feb86",
+   "tombstone_targets": "deleted:81daf07882da6745eb824e74f0b7dfa3190cc7212c7b06f5b488134e72e9ad8e",
+   "visible_after": 18,
+   "chain_after": 21,
+   "broken": 0,
+   "proof_ok": true
+  },
+  "audit": {
+   "clean": [
+    0,
+    [
+     "8/8 checks passed"
+    ]
+   ],
+   "tampered": [
+    1,
+    [
+     "6/8 checks passed"
+    ]
+   ]
+  }
+ },
+ "limits": [
+  "In-process PBFT quorum (four real engines), not the live WAN cluster; the memory log is one SQLite file on one host.",
+  "Deletion is an append-only tombstone (logical redaction): the original entry remains in the log, hidden by the tombstone. True erasure needs encryption keys and is not claimed.",
+  "Read grants are signed by a study grantor key; real identity/KMS is not solved.",
+  "Retention hides expired records from the service view; the chain keeps them for the auditor.",
+  "The auditor verifies signatures, the hash chain and the quorum receipt; it does not prove the truth of a record.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit."
+ ],
+ "external_review": "NOT_OBTAINED",
+ "resources": {
+  "model_calls": 0,
+  "api_spend_usd": 0.0,
+  "hosts": 1,
+  "engines": 4,
+  "quorum": 3,
+  "records": 20,
+  "export_entries": 21
+ }
+}

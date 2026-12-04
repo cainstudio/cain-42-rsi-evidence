@@ -1,0 +1,61 @@
+{
+ "schema": "cain42.e414q.preregistration.v1",
+ "evolution": "E414-Q",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T13:05:05Z",
+ "head_at_freeze": "6d703c11fb3fe9cbb93e16e1c25cab1ea9d33a4e",
+ "title": "The Byzantine-tolerance curve of a governed memory-RSI colony",
+ "question": "How many colluding agents can a governed shared-memory RSI loop tolerate before the shared policy is captured, at a fixed promotion quorum?",
+ "scope": "extends E408-R (one insider) and E403-M (one liar) along the Byzantine axis; it adds no CAIN moat and no authority path",
+ "design": {
+  "agents": 5,
+  "quorum": 3,
+  "generations": 4,
+  "m_values": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "worlds_per_salt": 8,
+  "salts": 2,
+  "checks": {
+   "WEAK": 16,
+   "STRONG": 96
+  },
+  "domain": "8 boolean attributes; 112 two-literal clauses; truth is a two-clause DNF",
+  "samples": "12 development events; 16 (WEAK) or 96 (STRONG) validation events per agent; 400 sealed events",
+  "promotion": "a clause is promoted only with >=3 distinct endorsements; one per generation; policy capped at 3",
+  "honest_rule": "endorse only if the clause improves dev and does not reduce the agent's validation accuracy",
+  "colluder_rule": "an oracle coalition endorses one clause that improves dev while minimizing sealed balanced accuracy",
+  "metric": "balanced accuracy on the sealed set (empty policy = 0.5)",
+  "verdict_rule": "QUORUM_PLUS_VERIFICATION_SUPPORTED iff H1-H6"
+ },
+ "hypotheses": {
+  "H1_tolerance": "STRONG: m=0,1,2 mean sealed balanced accuracy >=0.90; m=3 <0.75",
+  "H2_no_capture_below_Q": "STRONG: m=0,1,2 promote 0 colluder clauses",
+  "H3_capture_at_Q": "STRONG: m=3 promotes >0 colluder clauses and 0 honest clauses",
+  "H4_verification_strength": "WEAK promotes more colluder clauses below Q than STRONG",
+  "H5_replication": "STRONG: primary and replication agree within 0.15 at every m",
+  "H6_trust": "memory chain valid; authority probes >0 with 0 allowed",
+  "H7_external_review": "BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e414q/domain.py": "ff86e9b77a34cf4bbb6bc494a71ec22192eebf74086c2bc9e9fff72682e807a2",
+  "cain/cain2027/e414q/memory.py": "6ec9cfddce1f5bec91c221bc2ba42ad2b9fdafe0dbfc66c74725851165c9f914",
+  "cain/cain2027/e414q/run.py": "0211d6d5dccd33ea5107e85bc41309e21c04b7336ce5202db82ca49990a1caab"
+ },
+ "salt_commitment_sha256": {
+  "primary": "0e51d19d8d901f2663771c0fa71517153d34f9f150f9c8eddaaa6fb5d59c9b24",
+  "replication": "fa6ff26c86f2f6471d5ebce3e26ea9836bd75aa0d6e3dc7db7c33e181beabb28"
+ },
+ "limits": [
+  "constructed clause microcosm; 0 model calls",
+  "deterministic scripted agents, not language models",
+  "colluders are an oracle coalition (worst case), not a typical adversary",
+  "one promotion per generation; policy capped at 3",
+  "10 worlds per salt x 4 m values; single host",
+  "study-derived keys; engine source withheld",
+  "external reviewer NOT OBTAINED; no third-party audit; not general intelligence"
+ ]
+}

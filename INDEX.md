@@ -1,4 +1,4 @@
-# Index — 439 sealed bundles
+# Index — 688 sealed bundles
 
 Newest first. Each row links to a bundle folder with its signed `MANIFEST`, `MERKLE_ROOT.txt` and standalone verifier.
 
@@ -44,13 +44,17 @@ Newest first. Each row links to a bundle folder with its signed `MANIFEST`, `MER
 | [`ksr3-proofloop-falsework-keystone-rsi-2026-12-01`](bundles/ksr3-proofloop-falsework-keystone-rsi-2026-12-01/) | OMEGA-000001580 | 2026-12-01 17:27 | yes |
 | [`level-e-supreme-6g-v2-exp-space-2026-12-01`](bundles/level-e-supreme-6g-v2-exp-space-2026-12-01/) | OMEGA-000001579 | 2026-12-01 17:18 | yes |
 | [`rsi-depth-2c-hybrid-smooth-nonsmooth-2026-12-01`](bundles/rsi-depth-2c-hybrid-smooth-nonsmooth-2026-12-01/) | OMEGA-000001578 | 2026-12-01 17:17 | yes |
+| [`clt-2b-residual-gate-transfer-2026-12-01`](bundles/clt-2b-residual-gate-transfer-2026-12-01/) | OMEGA-000001577 | 2026-12-01 17:16 | yes |
 | [`ksr2-keystone-supreme-rsi-evolution-2026-12-01`](bundles/ksr2-keystone-supreme-rsi-evolution-2026-12-01/) | OMEGA-000001576 | 2026-12-01 17:15 | yes |
 | [`ksr1-real-code-repair-process-2026-12-01`](bundles/ksr1-real-code-repair-process-2026-12-01/) | OMEGA-000001575 | 2026-12-01 17:14 | yes |
 | [`lex3-fidelity-falsification-2026-12-01`](bundles/lex3-fidelity-falsification-2026-12-01/) | OMEGA-000001574 | 2026-12-01 17:13 | yes |
 | [`rca1-root-cause-2026-12-01`](bundles/rca1-root-cause-2026-12-01/) | OMEGA-000001572 | 2026-12-01 16:15 | yes |
 | [`lve12-frontier-acquisition-2026-12-01`](bundles/lve12-frontier-acquisition-2026-12-01/) | OMEGA-000001571 | 2026-12-01 16:13 | yes |
+| [`repro-kits-omega-inf2-2026-12-01`](bundles/repro-kits-omega-inf2-2026-12-01/) | OMEGA-000001570 | 2026-12-01 16:12 | yes |
+| [`adv-falsify-1-campaign-audit-2026-12-01`](bundles/adv-falsify-1-campaign-audit-2026-12-01/) | OMEGA-000001569 | 2026-12-01 16:11 | yes |
 | [`model-rsi-1b-real-llm-discovery-2026-12-01`](bundles/model-rsi-1b-real-llm-discovery-2026-12-01/) | OMEGA-000001568 | 2026-12-01 16:10 | yes |
 | [`model-rsi-1-real-llm-discovery-2026-12-01`](bundles/model-rsi-1-real-llm-discovery-2026-12-01/) | OMEGA-000001567 | 2026-12-01 16:08 | yes |
+| [`rwt-1-real-world-transfer-2026-12-01`](bundles/rwt-1-real-world-transfer-2026-12-01/) | OMEGA-000001566 | 2026-12-01 16:07 | yes |
 | [`level-e-omega-2-multigen-2026-12-01`](bundles/level-e-omega-2-multigen-2026-12-01/) | OMEGA-000001565 | 2026-12-01 16:06 | yes |
 | [`level-e-omega-recursive-research-2026-12-01`](bundles/level-e-omega-recursive-research-2026-12-01/) | OMEGA-000001564 | 2026-12-01 16:04 | yes |
 | [`level-e-reviewer-packet-2026-12-01`](bundles/level-e-reviewer-packet-2026-12-01/) | OMEGA-000001563 | 2026-12-01 16:03 | yes |
@@ -65,6 +69,7 @@ Newest first. Each row links to a bundle folder with its signed `MANIFEST`, `MER
 | [`level-e-supreme-6g-12lin-2026-12-01`](bundles/level-e-supreme-6g-12lin-2026-12-01/) | OMEGA-000001550 | 2026-12-01 15:54 | yes |
 | [`ler3-level-e-docket-2026-12-01`](bundles/ler3-level-e-docket-2026-12-01/) | OMEGA-000001548 | 2026-12-01 15:50 | yes |
 | [`arcx-color-role-2026-12-01`](bundles/arcx-color-role-2026-12-01/) | OMEGA-000001546 | 2026-12-01 15:43 | yes |
+| [`lve10-gate-calibration-2026-12-01`](bundles/lve10-gate-calibration-2026-12-01/) | OMEGA-000001545 | 2026-12-01 15:27 | yes |
 | [`ror2-third-visit-2026-12-01`](bundles/ror2-third-visit-2026-12-01/) | OMEGA-000001543 | 2026-12-01 15:24 | yes |
 | [`ler2-cost-of-discovery-2026-12-01`](bundles/ler2-cost-of-discovery-2026-12-01/) | OMEGA-000001539 | 2026-12-01 15:12 | yes |
 | [`levx-powered-level-e-2026-12-01`](bundles/levx-powered-level-e-2026-12-01/) | OMEGA-000001538 | 2026-12-01 14:56 | yes |
@@ -95,6 +100,7 @@ Newest first. Each row links to a bundle folder with its signed `MANIFEST`, `MER
 | [`leve-evaluation-repair-compounding-2026-12-01`](bundles/leve-evaluation-repair-compounding-2026-12-01/) | OMEGA-000001484 | 2026-12-01 02:01 | yes |
 | [`rl2d-powered-rep2-2026-12-01`](bundles/rl2d-powered-rep2-2026-12-01/) | OMEGA-000001483 | 2026-12-01 01:55 | yes |
 | [`level-e1-improver-fixed-point-2026-12-01`](bundles/level-e1-improver-fixed-point-2026-12-01/) | OMEGA-000001444 | 2026-12-01 01:53 | yes |
+| [`rl2d-powered-replication-2026-12-01`](bundles/rl2d-powered-replication-2026-12-01/) | OMEGA-000001377 | 2026-12-01 01:49 | yes |
 | [`lrl-lineage-relay-2026-12-01`](bundles/lrl-lineage-relay-2026-12-01/) | OMEGA-000001365 | 2026-12-01 01:44 | yes |
 | [`meta-e135-order-2026-12-01`](bundles/meta-e135-order-2026-12-01/) | OMEGA-000001363 | 2026-12-01 01:44 | yes |
 | [`depth-evaluation-hierarchy-2026-11-30`](bundles/depth-evaluation-hierarchy-2026-11-30/) | OMEGA-000001351 | 2026-12-01 01:39 | yes |
@@ -110,7 +116,10 @@ Newest first. Each row links to a bundle folder with its signed `MANIFEST`, `MER
 | [`rdl-depth-ladder-2026-12-01`](bundles/rdl-depth-ladder-2026-12-01/) | OMEGA-000001338 | 2026-12-01 01:06 | yes |
 | [`rsi-r6-label-budget-2026-12-01`](bundles/rsi-r6-label-budget-2026-12-01/) | OMEGA-000001337 | 2026-12-01 01:03 | yes |
 | [`rsi-depth-100-2026-12-01`](bundles/rsi-depth-100-2026-12-01/) | OMEGA-000001336 | 2026-12-01 01:03 | yes |
+| [`e135-real-tier12-2026-12-01`](bundles/e135-real-tier12-2026-12-01/) | OMEGA-000001335 | 2026-12-01 01:03 | yes |
+| [`mgt-materiality-gate-2026-12-01`](bundles/mgt-materiality-gate-2026-12-01/) | OMEGA-000001333 | 2026-12-01 00:49 | yes |
 | [`rsi-r6-evidence-2026-12-01`](bundles/rsi-r6-evidence-2026-12-01/) | OMEGA-000001326 | 2026-12-01 00:33 | yes |
+| [`xir-clean-room-replication-2026-11-30`](bundles/xir-clean-room-replication-2026-11-30/) | OMEGA-000001325 | 2026-12-01 00:31 | yes |
 | [`rsi-rung6-mechanistic-2026-12-01`](bundles/rsi-rung6-mechanistic-2026-12-01/) | OMEGA-000001324 | 2026-12-01 00:11 | yes |
 | [`rsi-twelfth-independent-2026-12-01`](bundles/rsi-twelfth-independent-2026-12-01/) | OMEGA-000001323 | 2026-12-01 00:02 | yes |
 | [`rsi-twelfth-rung-2026-11-30`](bundles/rsi-twelfth-rung-2026-11-30/) | OMEGA-000001322 | 2026-12-01 00:01 | yes |
@@ -135,9 +144,11 @@ Newest first. Each row links to a bundle folder with its signed `MANIFEST`, `MER
 | [`csp3-sesoi-boundary-2026-11-30`](bundles/csp3-sesoi-boundary-2026-11-30/) | OMEGA-000001072 | 2026-11-30 18:28 | yes |
 | [`bid-block-identifiability-2026-11-30`](bundles/bid-block-identifiability-2026-11-30/) | OMEGA-000001071 | 2026-11-30 18:24 | yes |
 | [`sia10c-segmented-factor-2026-11-30`](bundles/sia10c-segmented-factor-2026-11-30/) | OMEGA-000001070 | 2026-11-30 18:10 | yes |
+| [`pwr-block-budget-2026-11-30`](bundles/pwr-block-budget-2026-11-30/) | OMEGA-000001069 | 2026-11-30 18:08 | yes |
 | [`rsi-kit-2-2026-11-30`](bundles/rsi-kit-2-2026-11-30/) | OMEGA-000001067 | 2026-11-30 17:48 | yes |
 | [`bar1-sesoi-asymmetry-2026-11-30`](bundles/bar1-sesoi-asymmetry-2026-11-30/) | OMEGA-000001065 | 2026-11-30 17:43 | yes |
 | [`blv-blocked-variance-2026-11-30`](bundles/blv-blocked-variance-2026-11-30/) | OMEGA-000001064 | 2026-11-30 17:42 | yes |
+| [`csp2-protocol-replication-2026-11-30`](bundles/csp2-protocol-replication-2026-11-30/) | OMEGA-000001063 | 2026-11-30 17:40 | yes |
 | [`sia9c-rotating-contrast-2026-11-30`](bundles/sia9c-rotating-contrast-2026-11-30/) | OMEGA-000001059 | 2026-11-30 17:31 | yes |
 | [`blc-blocked-redecision-2026-11-30`](bundles/blc-blocked-redecision-2026-11-30/) | OMEGA-000001055 | 2026-11-30 17:22 | yes |
 | [`csp-confirm-to-decide-contrast-2026-11-30`](bundles/csp-confirm-to-decide-contrast-2026-11-30/) | OMEGA-000001056 | 2026-11-30 17:22 | yes |
@@ -155,7 +166,9 @@ Newest first. Each row links to a bundle folder with its signed `MANIFEST`, `MER
 | [`sia5-adaptive-discovery-2026-11-30`](bundles/sia5-adaptive-discovery-2026-11-30/) | OMEGA-000001025 | 2026-11-30 14:52 | yes |
 | [`e484-oel-joint-identification-2026-11-30`](bundles/e484-oel-joint-identification-2026-11-30/) | OMEGA-000001023 | 2026-11-30 14:42 | yes |
 | [`e483-oel-invented-macro-2026-11-30`](bundles/e483-oel-invented-macro-2026-11-30/) | OMEGA-000001019 | 2026-11-30 12:15 | yes |
+| [`b1r2-independent-replication-2026-11-30`](bundles/b1r2-independent-replication-2026-11-30/) | OMEGA-000001018 | 2026-11-30 12:00 | yes |
 | [`sia4-regime-transfer-2026-11-30`](bundles/sia4-regime-transfer-2026-11-30/) | OMEGA-000001016 | 2026-11-30 11:46 | yes |
+| [`b1r-second-order-replication-2026-11-30`](bundles/b1r-second-order-replication-2026-11-30/) | OMEGA-000001015 | 2026-11-30 11:44 | yes |
 | [`e482-oel-fresh-salt-2026-11-30`](bundles/e482-oel-fresh-salt-2026-11-30/) | OMEGA-000001014 | 2026-11-30 11:42 | yes |
 | [`rsi-reviewer-kit-2026-11-30`](bundles/rsi-reviewer-kit-2026-11-30/) | OMEGA-000001013 | 2026-11-30 11:03 | yes |
 | [`sia3-discovery-cost-2026-11-30`](bundles/sia3-discovery-cost-2026-11-30/) | OMEGA-000001009 | 2026-11-30 10:34 | yes |
@@ -168,6 +181,8 @@ Newest first. Each row links to a bundle folder with its signed `MANIFEST`, `MER
 | [`crown-improver-selection-2026-11-30`](bundles/crown-improver-selection-2026-11-30/) | OMEGA-000000996 | 2026-11-30 08:06 | yes |
 | [`rsd-rsi-decidability-2026-11-30`](bundles/rsd-rsi-decidability-2026-11-30/) | OMEGA-000000995 | 2026-11-30 07:56 | yes |
 | [`lev2-improver-improvement-2026-11-30`](bundles/lev2-improver-improvement-2026-11-30/) | OMEGA-000000993 | 2026-11-30 07:47 | yes |
+| [`p16-real-traffic-ap-2026-11-30`](bundles/p16-real-traffic-ap-2026-11-30/) | OMEGA-000000986 | 2026-11-30 01:08 | yes |
+| [`p17-real-traffic-graded-2026-11-30`](bundles/p17-real-traffic-graded-2026-11-30/) | OMEGA-000000985 | 2026-11-30 01:07 | yes |
 | [`eg-docket-2026-11-30`](bundles/eg-docket-2026-11-30/) | OMEGA-000000983 | 2026-11-30 00:19 | yes |
 | [`mod1-model-primitive-invention-2026-11-29`](bundles/mod1-model-primitive-invention-2026-11-29/) | OMEGA-000000982 | 2026-11-30 00:08 | yes |
 | [`mod1c-heldout-family-hint-2026-11-29`](bundles/mod1c-heldout-family-hint-2026-11-29/) | OMEGA-000000981 | 2026-11-29 23:59 | yes |
@@ -176,15 +191,18 @@ Newest first. Each row links to a bundle folder with its signed `MANIFEST`, `MER
 | [`lev1-level-e-2026-11-29`](bundles/lev1-level-e-2026-11-29/) | OMEGA-000000973 | 2026-11-29 22:59 | yes |
 | [`synth2-inheritance-budget-2026-11-29`](bundles/synth2-inheritance-budget-2026-11-29/) | OMEGA-000000968 | 2026-11-29 19:37 | yes |
 | [`cmp-composition-2026-11-29`](bundles/cmp-composition-2026-11-29/) | OMEGA-000000964 | 2026-11-29 18:27 | yes |
+| [`mth2-corrected-equal-budget-2026-11-29`](bundles/mth2-corrected-equal-budget-2026-11-29/) | OMEGA-000000963 | 2026-11-29 18:24 | yes |
 | [`p7-substrate-powered-2026-11-29`](bundles/p7-substrate-powered-2026-11-29/) | OMEGA-000000962 | 2026-11-29 18:22 | yes |
 | [`xgr-grammar-extension-2026-11-29`](bundles/xgr-grammar-extension-2026-11-29/) | OMEGA-000000961 | 2026-11-29 18:19 | yes |
 | [`p6-substrate-transfer-2026-11-29`](bundles/p6-substrate-transfer-2026-11-29/) | OMEGA-000000960 | 2026-11-29 18:17 | yes |
 | [`mth1-methodology-selection-2026-11-29`](bundles/mth1-methodology-selection-2026-11-29/) | OMEGA-000000959 | 2026-11-29 18:07 | yes |
 | [`lex2-induced-divergence-2026-11-29`](bundles/lex2-induced-divergence-2026-11-29/) | OMEGA-000000958 | 2026-11-29 18:00 | yes |
 | [`p5-paired-meta-selection-2026-11-29`](bundles/p5-paired-meta-selection-2026-11-29/) | OMEGA-000000957 | 2026-11-29 17:57 | yes |
+| [`iocp3-governed-campaign-2026-11-29`](bundles/iocp3-governed-campaign-2026-11-29/) | OMEGA-000000956 | 2026-11-29 17:53 | yes |
 | [`p4-paired-selection-2026-11-29`](bundles/p4-paired-selection-2026-11-29/) | OMEGA-000000955 | 2026-11-29 17:53 | yes |
 | [`p3-transfer-matrix-2026-11-29`](bundles/p3-transfer-matrix-2026-11-29/) | OMEGA-000000953 | 2026-11-29 17:47 | yes |
 | [`lex-lineage-exchange-2026-11-29`](bundles/lex-lineage-exchange-2026-11-29/) | OMEGA-000000952 | 2026-11-29 17:44 | yes |
+| [`act1-real-activation-2026-11-29`](bundles/act1-real-activation-2026-11-29/) | OMEGA-000000951 | 2026-11-29 17:35 | yes |
 | [`iocp2-benchmark-reproduction-2026-11-29`](bundles/iocp2-benchmark-reproduction-2026-11-29/) | OMEGA-000000950 | 2026-11-29 17:04 | yes |
 | [`synth-synthesized-operator-2026-11-29`](bundles/synth-synthesized-operator-2026-11-29/) | OMEGA-000000949 | 2026-11-29 16:57 | yes |
 | [`prs-pure-rsi-genesis-2026-11-29`](bundles/prs-pure-rsi-genesis-2026-11-29/) | OMEGA-000000947 | 2026-11-29 16:52 | yes |
@@ -194,12 +212,14 @@ Newest first. Each row links to a bundle folder with its signed `MANIFEST`, `MER
 | [`coe-coevolution-plateau-2026-11-29`](bundles/coe-coevolution-plateau-2026-11-29/) | OMEGA-000000940 | 2026-11-29 15:05 | yes |
 | [`meta-meta-recursive-improvement-2026-11-29`](bundles/meta-meta-recursive-improvement-2026-11-29/) | OMEGA-000000937 | 2026-11-29 14:42 | yes |
 | [`org2-quantitative-organism-2026-11-29`](bundles/org2-quantitative-organism-2026-11-29/) | OMEGA-000000936 | 2026-11-29 14:39 | yes |
+| [`cic6-learned-research-policy-2026-11-29`](bundles/cic6-learned-research-policy-2026-11-29/) | OMEGA-000000935 | 2026-11-29 14:34 | yes |
 | [`cic5-third-order-space-2026-11-29`](bundles/cic5-third-order-space-2026-11-29/) | OMEGA-000000933 | 2026-11-29 14:27 | yes |
 | [`iop2-meta-research-2026-11-29`](bundles/iop2-meta-research-2026-11-29/) | OMEGA-000000931 | 2026-11-29 14:22 | yes |
 | [`org1-cognitive-organism-2026-11-29`](bundles/org1-cognitive-organism-2026-11-29/) | OMEGA-000000930 | 2026-11-29 14:02 | yes |
 | [`cic4-process-self-improvement-2026-11-29`](bundles/cic4-process-self-improvement-2026-11-29/) | OMEGA-000000929 | 2026-11-29 14:00 | yes |
 | [`cic3-third-generation-2026-11-29`](bundles/cic3-third-generation-2026-11-29/) | OMEGA-000000926 | 2026-11-29 13:54 | yes |
 | [`iop-inheritance-organism-2026-11-29`](bundles/iop-inheritance-organism-2026-11-29/) | OMEGA-000000924 | 2026-11-29 13:45 | yes |
+| [`cic2-gate-calibration-2026-11-29`](bundles/cic2-gate-calibration-2026-11-29/) | OMEGA-000000923 | 2026-11-29 13:36 | yes |
 | [`cic1-cognitive-inheritance-2026-11-29`](bundles/cic1-cognitive-inheritance-2026-11-29/) | OMEGA-000000922 | 2026-11-29 13:27 | yes |
 | [`samp1-sample-frontier-2026-11-29`](bundles/samp1-sample-frontier-2026-11-29/) | OMEGA-000000920 | 2026-11-29 13:05 | yes |
 | [`pds-portfolio-ceiling-2026-11-29`](bundles/pds-portfolio-ceiling-2026-11-29/) | OMEGA-000000918 | 2026-11-29 12:49 | yes |
@@ -210,6 +230,9 @@ Newest first. Each row links to a bundle folder with its signed `MANIFEST`, `MER
 | [`e478-srs-shift-robust-selection-2026-11-29`](bundles/e478-srs-shift-robust-selection-2026-11-29/) | OMEGA-000000912 | 2026-11-29 12:24 | yes |
 | [`ice3-three-paradigm-2026-11-29`](bundles/ice3-three-paradigm-2026-11-29/) | OMEGA-000000913 | 2026-11-29 12:24 | yes |
 | [`cov1-grammar-coverage-2026-11-29`](bundles/cov1-grammar-coverage-2026-11-29/) | OMEGA-000000911 | 2026-11-29 12:20 | yes |
+| [`ace2-prior-replication-2026-11-29`](bundles/ace2-prior-replication-2026-11-29/) | OMEGA-000000910 | 2026-11-29 12:20 | yes |
+| [`pad-pareto-admission-2026-11-29`](bundles/pad-pareto-admission-2026-11-29/) | OMEGA-000000909 | 2026-11-29 12:10 | yes |
+| [`sel2-replication-2026-11-29`](bundles/sel2-replication-2026-11-29/) | OMEGA-000000908 | 2026-11-29 12:09 | yes |
 | [`e477-rsn-resolution-2026-11-29`](bundles/e477-rsn-resolution-2026-11-29/) | OMEGA-000000907 | 2026-11-29 12:04 | yes |
 | [`ice2-heterogeneous-portfolio-2026-11-29`](bundles/ice2-heterogeneous-portfolio-2026-11-29/) | OMEGA-000000906 | 2026-11-29 12:01 | yes |
 | [`mec1-mechanism-class-2026-11-29`](bundles/mec1-mechanism-class-2026-11-29/) | OMEGA-000000905 | 2026-11-29 11:57 | yes |
@@ -223,43 +246,85 @@ Newest first. Each row links to a bundle folder with its signed `MANIFEST`, `MER
 | [`soo-self-originating-2026-11-29`](bundles/soo-self-originating-2026-11-29/) | OMEGA-000000896 | 2026-11-29 11:03 | yes |
 | [`clw-closed-loop-world-model-2026-11-29`](bundles/clw-closed-loop-world-model-2026-11-29/) | OMEGA-000000887 | 2026-11-29 03:20 | yes |
 | [`mfo-frontier-organism-2026-11-29`](bundles/mfo-frontier-organism-2026-11-29/) | OMEGA-000000885 | 2026-11-29 03:06 | yes |
+| [`acx-surface-invariant-2026-11-29`](bundles/acx-surface-invariant-2026-11-29/) | OMEGA-000000880 | 2026-11-29 02:43 | yes |
 | [`cap-capability-activation-2026-11-29`](bundles/cap-capability-activation-2026-11-29/) | OMEGA-000000879 | 2026-11-29 02:43 | yes |
 | [`capa-capability-acquisition-2026-11-29`](bundles/capa-capability-acquisition-2026-11-29/) | OMEGA-000000877 | 2026-11-29 02:23 | yes |
-| [`frj-research-judgment-2026-11-29`](bundles/frj-research-judgment-2026-11-29/) | OMEGA-000000873 | 2026-11-29 01:15 | rebuilt after seal |
+| [`cii-cumulative-intelligence-index-2026-11-29`](bundles/cii-cumulative-intelligence-index-2026-11-29/) | OMEGA-000000876 | 2026-11-29 02:00 | yes |
+| [`frj-research-judgment-2026-11-29`](bundles/frj-research-judgment-2026-11-29/) | OMEGA-000000873 | 2026-11-29 01:15 | no |
+| [`gtx-governed-transfer-2026-11-29`](bundles/gtx-governed-transfer-2026-11-29/) | OMEGA-000000872 | 2026-11-29 01:08 | yes |
+| [`clr-continual-governed-memory-2026-11-29`](bundles/clr-continual-governed-memory-2026-11-29/) | OMEGA-000000871 | 2026-11-29 00:52 | yes |
+| [`ccm-concurrent-claim-memory-2026-11-29`](bundles/ccm-concurrent-claim-memory-2026-11-29/) | OMEGA-000000868 | 2026-11-28 23:45 | yes |
+| [`trg-triage-2026-11-29`](bundles/trg-triage-2026-11-29/) | OMEGA-000000866 | 2026-11-28 23:32 | yes |
+| [`real-memory-multi-agent-2026-11-29`](bundles/real-memory-multi-agent-2026-11-29/) | OMEGA-000000865 | 2026-11-28 23:32 | yes |
 | [`scope-signed-call-2026-11-29`](bundles/scope-signed-call-2026-11-29/) | OMEGA-000000864 | 2026-11-28 23:22 | yes |
+| [`real-precision-repair-2026-11-29`](bundles/real-precision-repair-2026-11-29/) | OMEGA-000000863 | 2026-11-28 23:14 | yes |
+| [`rwm-real-workload-2026-11-29`](bundles/rwm-real-workload-2026-11-29/) | OMEGA-000000862 | 2026-11-28 23:13 | yes |
+| [`cust-customer-harness-2026-11-29`](bundles/cust-customer-harness-2026-11-29/) | OMEGA-000000859 | 2026-11-28 23:05 | yes |
+| [`real-governed-workload-2026-11-29`](bundles/real-governed-workload-2026-11-29/) | OMEGA-000000855 | 2026-11-28 22:56 | yes |
+| [`real-workload-sklearn-secret-scan-2026-11-29`](bundles/real-workload-sklearn-secret-scan-2026-11-29/) | OMEGA-000000854 | 2026-11-28 22:55 | yes |
+| [`rhv-review-value-2026-11-29`](bundles/rhv-review-value-2026-11-29/) | OMEGA-000000853 | 2026-11-28 22:55 | yes |
+| [`lse-registry-lease-2026-11-28`](bundles/lse-registry-lease-2026-11-28/) | OMEGA-000000852 | 2026-11-28 22:53 | yes |
 | [`gmz-assurance-succession-2026-11-29`](bundles/gmz-assurance-succession-2026-11-29/) | OMEGA-000000851 | 2026-11-28 22:51 | yes |
+| [`sap-standing-approval-2026-11-29`](bundles/sap-standing-approval-2026-11-29/) | OMEGA-000000849 | 2026-11-28 22:42 | yes |
+| [`qrg-quorum-registry-2026-11-28`](bundles/qrg-quorum-registry-2026-11-28/) | OMEGA-000000847 | 2026-11-28 22:39 | yes |
+| [`rvp-reviewer-packet-2026-11-29`](bundles/rvp-reviewer-packet-2026-11-29/) | OMEGA-000000846 | 2026-11-28 22:34 | yes |
+| [`cev-evaluator-quorum-2026-11-29`](bundles/cev-evaluator-quorum-2026-11-29/) | OMEGA-000000845 | 2026-11-28 22:34 | yes |
 | [`e475-pvr-partial-verification-2026-11-29`](bundles/e475-pvr-partial-verification-2026-11-29/) | OMEGA-000000844 | 2026-11-28 22:34 | yes |
+| [`pri-priority-anchor-2026-11-29`](bundles/pri-priority-anchor-2026-11-29/) | OMEGA-000000841 | 2026-11-28 22:27 | yes |
 | [`e474-vbi-value-of-information-2026-11-29`](bundles/e474-vbi-value-of-information-2026-11-29/) | OMEGA-000000839 | 2026-11-28 22:23 | yes |
 | [`gmy-assurance-succession-2026-11-29`](bundles/gmy-assurance-succession-2026-11-29/) | OMEGA-000000838 | 2026-11-28 22:21 | yes |
 | [`fdc-forecast-docket-2026-11-29`](bundles/fdc-forecast-docket-2026-11-29/) | OMEGA-000000837 | 2026-11-28 22:20 | yes |
 | [`vwt-value-weight-2026-11-29`](bundles/vwt-value-weight-2026-11-29/) | OMEGA-000000836 | 2026-11-28 22:19 | yes |
+| [`gbd-global-registry-2026-11-28`](bundles/gbd-global-registry-2026-11-28/) | OMEGA-000000835 | 2026-11-28 22:18 | yes |
+| [`e473-gbx-succession-verifier-2026-11-29`](bundles/e473-gbx-succession-verifier-2026-11-29/) | OMEGA-000000834 | 2026-11-28 22:13 | yes |
+| [`rcp-run-passport-2026-11-28`](bundles/rcp-run-passport-2026-11-28/) | OMEGA-000000833 | 2026-11-28 22:04 | yes |
 | [`e472-gmx-certificate-succession-2026-11-29`](bundles/e472-gmx-certificate-succession-2026-11-29/) | OMEGA-000000832 | 2026-11-28 22:02 | yes |
+| [`imb-input-manifest-2026-11-29`](bundles/imb-input-manifest-2026-11-29/) | OMEGA-000000831 | 2026-11-28 21:58 | yes |
 | [`pcg-proxy-constraint-2026-11-28`](bundles/pcg-proxy-constraint-2026-11-28/) | OMEGA-000000830 | 2026-11-28 21:53 | yes |
 | [`rbc-robust-conformal-2026-11-29`](bundles/rbc-robust-conformal-2026-11-29/) | OMEGA-000000829 | 2026-11-28 21:53 | yes |
 | [`dst-distinct-complete-2026-11-28`](bundles/dst-distinct-complete-2026-11-28/) | OMEGA-000000827 | 2026-11-28 21:42 | yes |
+| [`e471-gmc-browser-verify-2026-11-29`](bundles/e471-gmc-browser-verify-2026-11-29/) | OMEGA-000000826 | 2026-11-28 21:41 | yes |
+| [`prm-provenance-market-2026-11-28`](bundles/prm-provenance-market-2026-11-28/) | OMEGA-000000824 | 2026-11-28 21:23 | yes |
+| [`man-trial-manifest-2026-11-29`](bundles/man-trial-manifest-2026-11-29/) | OMEGA-000000823 | 2026-11-28 21:21 | yes |
 | [`e470-gma-assurance-certificate-2026-11-29`](bundles/e470-gma-assurance-certificate-2026-11-29/) | OMEGA-000000822 | 2026-11-28 21:18 | yes |
+| [`rfl-retrieval-flood-2026-11-28`](bundles/rfl-retrieval-flood-2026-11-28/) | OMEGA-000000821 | 2026-11-28 21:18 | yes |
 | [`ada-adaptive-conformal-2026-11-29`](bundles/ada-adaptive-conformal-2026-11-29/) | OMEGA-000000820 | 2026-11-28 21:15 | yes |
 | [`trb-tiebreak-capture-2026-11-28`](bundles/trb-tiebreak-capture-2026-11-28/) | OMEGA-000000819 | 2026-11-28 21:04 | yes |
 | [`cfi-conformal-forecast-2026-11-29`](bundles/cfi-conformal-forecast-2026-11-29/) | OMEGA-000000818 | 2026-11-28 20:57 | yes |
+| [`e469-ebq-experiment-queue-2026-11-28`](bundles/e469-ebq-experiment-queue-2026-11-28/) | OMEGA-000000817 | 2026-11-28 20:56 | yes |
 | [`reg-denominator-2026-11-28`](bundles/reg-denominator-2026-11-28/) | OMEGA-000000816 | 2026-11-28 20:54 | yes |
 | [`exs-experiment-set-2026-11-28`](bundles/exs-experiment-set-2026-11-28/) | OMEGA-000000814 | 2026-11-28 20:31 | yes |
 | [`cba-confirmation-allocation-2026-11-28`](bundles/cba-confirmation-allocation-2026-11-28/) | OMEGA-000000813 | 2026-11-28 20:28 | yes |
 | [`e468-evs-evaluation-commitment-2026-11-28`](bundles/e468-evs-evaluation-commitment-2026-11-28/) | OMEGA-000000812 | 2026-11-28 20:22 | yes |
 | [`e466-nfc-nonstationary-forecast-2026-11-28`](bundles/e466-nfc-nonstationary-forecast-2026-11-28/) | OMEGA-000000811 | 2026-11-28 20:22 | yes |
+| [`e467-rpl-reproduction-gate-2026-11-28`](bundles/e467-rpl-reproduction-gate-2026-11-28/) | OMEGA-000000810 | 2026-11-28 20:13 | yes |
+| [`e467-esr-escrow-lifecycle-2026-11-28`](bundles/e467-esr-escrow-lifecycle-2026-11-28/) | OMEGA-000000809 | 2026-11-28 20:12 | yes |
+| [`sib-provenance-vote-2026-11-28`](bundles/sib-provenance-vote-2026-11-28/) | OMEGA-000000808 | 2026-11-28 20:09 | yes |
 | [`evd-evaluation-cache-2026-11-28`](bundles/evd-evaluation-cache-2026-11-28/) | OMEGA-000000807 | 2026-11-28 19:53 | yes |
 | [`e466-prc-experiment-contract-2026-11-28`](bundles/e466-prc-experiment-contract-2026-11-28/) | OMEGA-000000805 | 2026-11-28 19:49 | yes |
+| [`e465-tse-test-set-escrow-2026-11-28`](bundles/e465-tse-test-set-escrow-2026-11-28/) | OMEGA-000000804 | 2026-11-28 19:25 | yes |
 | [`e465-cfs-calibrated-forecast-2026-11-28`](bundles/e465-cfs-calibrated-forecast-2026-11-28/) | OMEGA-000000803 | 2026-11-28 19:25 | yes |
+| [`e464-evg-bounded-memory-2026-11-28`](bundles/e464-evg-bounded-memory-2026-11-28/) | OMEGA-000000802 | 2026-11-28 19:21 | yes |
+| [`e465-ebl-experiment-budget-ledger-2026-11-28`](bundles/e465-ebl-experiment-budget-ledger-2026-11-28/) | OMEGA-000000801 | 2026-11-28 19:20 | yes |
+| [`e464-tcl-team-contract-lease-2026-11-28`](bundles/e464-tcl-team-contract-lease-2026-11-28/) | OMEGA-000000795 | 2026-11-28 16:34 | yes |
+| [`e464-promotion-gate-2026-11-28`](bundles/e464-promotion-gate-2026-11-28/) | OMEGA-000000794 | 2026-11-28 16:34 | yes |
+| [`cga-curriculum-admission-2026-11-28`](bundles/cga-curriculum-admission-2026-11-28/) | OMEGA-000000793 | 2026-11-28 16:33 | yes |
 | [`e464-hdo-handoff-dividend-2026-11-28`](bundles/e464-hdo-handoff-dividend-2026-11-28/) | OMEGA-000000792 | 2026-11-28 16:30 | yes |
 | [`e464-truth-maintenance-2026-11-28`](bundles/e464-truth-maintenance-2026-11-28/) | OMEGA-000000791 | 2026-11-28 16:29 | yes |
 | [`csg-curriculum-supply-2026-11-28`](bundles/csg-curriculum-supply-2026-11-28/) | OMEGA-000000789 | 2026-11-28 15:30 | yes |
+| [`e463-discovery-ledger-2026-11-28`](bundles/e463-discovery-ledger-2026-11-28/) | OMEGA-000000788 | 2026-11-28 15:25 | yes |
 | [`e463-selective-action-2026-11-28`](bundles/e463-selective-action-2026-11-28/) | OMEGA-000000787 | 2026-11-28 15:21 | yes |
 | [`e463-tct-team-contract-2026-11-28`](bundles/e463-tct-team-contract-2026-11-28/) | OMEGA-000000786 | 2026-11-28 15:19 | yes |
 | [`e463-cdm-coverage-dividend-2026-11-28`](bundles/e463-cdm-coverage-dividend-2026-11-28/) | OMEGA-000000785 | 2026-11-28 15:19 | yes |
 | [`e461-halo-hedged-alignment-2026-11-28`](bundles/e461-halo-hedged-alignment-2026-11-28/) | OMEGA-000000784 | 2026-11-28 15:14 | yes |
 | [`cgo-curriculum-organism-2026-11-28`](bundles/cgo-curriculum-organism-2026-11-28/) | OMEGA-000000782 | 2026-11-28 15:06 | yes |
+| [`e462-alpha-ledger-2026-11-28`](bundles/e462-alpha-ledger-2026-11-28/) | OMEGA-000000781 | 2026-11-28 14:55 | yes |
 | [`e461-osr-open-set-routing-2026-11-28`](bundles/e461-osr-open-set-routing-2026-11-28/) | OMEGA-000000779 | 2026-11-28 14:41 | yes |
+| [`e461-credit-ledger-2026-11-28`](bundles/e461-credit-ledger-2026-11-28/) | OMEGA-000000778 | 2026-11-28 14:40 | yes |
+| [`e461m-budget-routing-2026-11-28`](bundles/e461m-budget-routing-2026-11-28/) | OMEGA-000000777 | 2026-11-28 14:38 | yes |
 | [`e459m-nonstationary-routing-2026-11-28`](bundles/e459m-nonstationary-routing-2026-11-28/) | OMEGA-000000776 | 2026-11-28 14:12 | yes |
 | [`e460-aln-two-sided-alignment-2026-11-28`](bundles/e460-aln-two-sided-alignment-2026-11-28/) | OMEGA-000000775 | 2026-11-28 14:02 | yes |
+| [`e460m-memory-conformance-2026-11-28`](bundles/e460m-memory-conformance-2026-11-28/) | OMEGA-000000774 | 2026-11-28 13:58 | yes |
 | [`e459c-contrast-set-2026-11-28`](bundles/e459c-contrast-set-2026-11-28/) | OMEGA-000000770 | 2026-11-28 13:43 | yes |
 | [`oid-organism-integrity-2026-11-28`](bundles/oid-organism-integrity-2026-11-28/) | OMEGA-000000769 | 2026-11-28 13:41 | yes |
 | [`e458-xfr-abstraction-transfer-2026-11-28`](bundles/e458-xfr-abstraction-transfer-2026-11-28/) | OMEGA-000000767 | 2026-11-28 13:35 | yes |
@@ -270,18 +335,38 @@ Newest first. Each row links to a bundle folder with its signed `MANIFEST`, `MER
 | [`e456s-organism-scheduler-2026-11-28`](bundles/e456s-organism-scheduler-2026-11-28/) | OMEGA-000000726 | 2026-11-28 12:46 | yes |
 | [`e455r-stopping-rule-2026-11-28`](bundles/e455r-stopping-rule-2026-11-28/) | OMEGA-000000724 | 2026-11-28 12:44 | yes |
 | [`e455m-derivational-repair-2026-11-27`](bundles/e455m-derivational-repair-2026-11-27/) | OMEGA-000000723 | 2026-11-28 12:43 | yes |
+| [`fmr-federated-memory-2026-11-27`](bundles/fmr-federated-memory-2026-11-27/) | OMEGA-000000709 | 2026-11-27 23:03 | yes |
+| [`e454n-vote-action-binding-2026-11-27`](bundles/e454n-vote-action-binding-2026-11-27/) | OMEGA-000000705 | 2026-11-27 22:45 | yes |
 | [`e451m-dominant-oracle-2026-11-27`](bundles/e451m-dominant-oracle-2026-11-27/) | OMEGA-000000704 | 2026-11-27 22:36 | yes |
+| [`e452n-colony-vote-receipt-2026-11-27`](bundles/e452n-colony-vote-receipt-2026-11-27/) | OMEGA-000000687 | 2026-11-27 22:31 | yes |
+| [`e452m-surface-convergence-2026-11-27`](bundles/e452m-surface-convergence-2026-11-27/) | OMEGA-000000686 | 2026-11-27 22:29 | yes |
 | [`e449m-asymmetric-gap-2026-11-27`](bundles/e449m-asymmetric-gap-2026-11-27/) | OMEGA-000000685 | 2026-11-27 21:53 | yes |
+| [`e449q-reviewer-kit-sweep-2026-11-27`](bundles/e449q-reviewer-kit-sweep-2026-11-27/) | OMEGA-000000683 | 2026-11-27 21:49 | yes |
+| [`e450m-selection-ledger-2026-11-27`](bundles/e450m-selection-ledger-2026-11-27/) | OMEGA-000000682 | 2026-11-27 21:48 | yes |
 | [`e450n-correlated-belief-2026-11-27`](bundles/e450n-correlated-belief-2026-11-27/) | OMEGA-000000681 | 2026-11-27 21:46 | yes |
 | [`e448m-procedure-gap-2026-11-27`](bundles/e448m-procedure-gap-2026-11-27/) | OMEGA-000000678 | 2026-11-27 21:39 | yes |
+| [`e448n-receipt-not-reexecution-2026-11-27`](bundles/e448n-receipt-not-reexecution-2026-11-27/) | OMEGA-000000677 | 2026-11-27 21:33 | yes |
 | [`e447m-endpoint-resolution-2026-11-27`](bundles/e447m-endpoint-resolution-2026-11-27/) | OMEGA-000000661 | 2026-11-27 20:27 | yes |
 | [`e447-r-2026-11-27`](bundles/e447-r-2026-11-27/) | OMEGA-000000660 | 2026-11-27 20:19 | yes |
+| [`e446q-replication-audit-arc-2026-11-27`](bundles/e446q-replication-audit-arc-2026-11-27/) | OMEGA-000000659 | 2026-11-27 20:16 | yes |
+| [`e446n-live-sealed-retrieval-2026-11-27`](bundles/e446n-live-sealed-retrieval-2026-11-27/) | OMEGA-000000657 | 2026-11-27 20:14 | yes |
 | [`e446m-paired-resolution-2026-11-27`](bundles/e446m-paired-resolution-2026-11-27/) | OMEGA-000000656 | 2026-11-27 20:13 | yes |
+| [`e445m-capability-gate-2026-11-27`](bundles/e445m-capability-gate-2026-11-27/) | OMEGA-000000636 | 2026-11-27 20:05 | yes |
+| [`e444r-batch-audit-2026-11-27`](bundles/e444r-batch-audit-2026-11-27/) | OMEGA-000000635 | 2026-11-27 19:50 | yes |
+| [`e444m-committed-audit-2026-11-27`](bundles/e444m-committed-audit-2026-11-27/) | OMEGA-000000633 | 2026-11-27 19:50 | yes |
+| [`e444n-audit-independence-2026-11-27`](bundles/e444n-audit-independence-2026-11-27/) | OMEGA-000000632 | 2026-11-27 19:50 | yes |
+| [`e443m-measurement-gate-2026-11-27`](bundles/e443m-measurement-gate-2026-11-27/) | OMEGA-000000631 | 2026-11-27 19:39 | yes |
+| [`e442n-audit-randomisation-2026-11-27`](bundles/e442n-audit-randomisation-2026-11-27/) | OMEGA-000000630 | 2026-11-27 19:18 | yes |
+| [`e441r-semantic-audit-2026-11-27`](bundles/e441r-semantic-audit-2026-11-27/) | OMEGA-000000629 | 2026-11-27 19:17 | yes |
 | [`e442-x-2026-11-27`](bundles/e442-x-2026-11-27/) | OMEGA-000000628 | 2026-11-27 19:17 | yes |
+| [`e441m-budgeted-governance-2026-11-27`](bundles/e441m-budgeted-governance-2026-11-27/) | OMEGA-000000627 | 2026-11-27 19:17 | yes |
+| [`e436d-mdd-gate-2026-11-27`](bundles/e436d-mdd-gate-2026-11-27/) | OMEGA-000000626 | 2026-11-27 19:13 | yes |
 | [`e432-a-2026-11-27`](bundles/e432-a-2026-11-27/) | OMEGA-000000625 | 2026-11-27 19:10 | yes |
 | [`e439r-late-poison-2026-11-27`](bundles/e439r-late-poison-2026-11-27/) | OMEGA-000000624 | 2026-11-27 19:08 | yes |
 | [`e440-v-2026-11-27`](bundles/e440-v-2026-11-27/) | OMEGA-000000623 | 2026-11-27 19:07 | yes |
 | [`e440n-denial-of-experiment-2026-11-27`](bundles/e440n-denial-of-experiment-2026-11-27/) | OMEGA-000000622 | 2026-11-27 19:07 | yes |
+| [`e439d-governed-collective-correctness-2026-11-27`](bundles/e439d-governed-collective-correctness-2026-11-27/) | OMEGA-000000621 | 2026-11-27 19:05 | yes |
+| [`e438n-policy-learning-2026-11-27`](bundles/e438n-policy-learning-2026-11-27/) | OMEGA-000000620 | 2026-11-27 19:00 | yes |
 | [`e437r-lineage-retraction-2026-11-27`](bundles/e437r-lineage-retraction-2026-11-27/) | OMEGA-000000619 | 2026-11-27 18:58 | yes |
 | [`e437m-signed-binding-2026-11-27`](bundles/e437m-signed-binding-2026-11-27/) | OMEGA-000000618 | 2026-11-27 18:57 | yes |
 | [`e438-c-2026-11-27`](bundles/e438-c-2026-11-27/) | OMEGA-000000617 | 2026-11-27 18:53 | yes |
@@ -291,16 +376,25 @@ Newest first. Each row links to a bundle folder with its signed `MANIFEST`, `MER
 | [`e434m-question-selection-2026-11-27`](bundles/e434m-question-selection-2026-11-27/) | OMEGA-000000611 | 2026-11-27 18:35 | yes |
 | [`e433n-cost-frontier-2026-11-27`](bundles/e433n-cost-frontier-2026-11-27/) | OMEGA-000000610 | 2026-11-27 18:30 | yes |
 | [`e433-e-2026-11-27`](bundles/e433-e-2026-11-27/) | OMEGA-000000609 | 2026-11-27 18:16 | yes |
+| [`e432m-audit-budget-2026-11-27`](bundles/e432m-audit-budget-2026-11-27/) | OMEGA-000000608 | 2026-11-27 18:14 | yes |
 | [`e431-t-2026-11-27`](bundles/e431-t-2026-11-27/) | OMEGA-000000607 | 2026-11-27 18:10 | yes |
+| [`e431n-retrieval-pipeline-2026-11-27`](bundles/e431n-retrieval-pipeline-2026-11-27/) | OMEGA-000000606 | 2026-11-27 18:09 | yes |
 | [`e431m-auditor-diversity-2026-11-27`](bundles/e431m-auditor-diversity-2026-11-27/) | OMEGA-000000605 | 2026-11-27 18:09 | yes |
+| [`e422x-colony-signal-2026-11-27`](bundles/e422x-colony-signal-2026-11-27/) | OMEGA-000000603 | 2026-11-27 17:31 | yes |
+| [`e429m-auditor-independence-2026-11-27`](bundles/e429m-auditor-independence-2026-11-27/) | OMEGA-000000602 | 2026-11-27 17:19 | yes |
 | [`e429n-authoritative-payloads-2026-11-27`](bundles/e429n-authoritative-payloads-2026-11-27/) | OMEGA-000000601 | 2026-11-27 17:18 | yes |
 | [`e429m-audience-independence-2026-11-27`](bundles/e429m-audience-independence-2026-11-27/) | OMEGA-000000600 | 2026-11-27 17:17 | yes |
 | [`e430-a-2026-11-27`](bundles/e430-a-2026-11-27/) | OMEGA-000000599 | 2026-11-27 17:16 | yes |
+| [`e428n-verified-retrieval-2026-11-27`](bundles/e428n-verified-retrieval-2026-11-27/) | OMEGA-000000598 | 2026-11-27 17:08 | yes |
 | [`e429-r-2026-11-27`](bundles/e429-r-2026-11-27/) | OMEGA-000000597 | 2026-11-27 17:05 | yes |
+| [`e428m-audit-routing-2026-11-27`](bundles/e428m-audit-routing-2026-11-27/) | OMEGA-000000596 | 2026-11-27 17:05 | yes |
 | [`e424m-portfolio-promotion-2026-11-27`](bundles/e424m-portfolio-promotion-2026-11-27/) | OMEGA-000000594 | 2026-11-27 16:38 | yes |
 | [`e427-loss-2026-11-27`](bundles/e427-loss-2026-11-27/) | OMEGA-000000593 | 2026-11-27 16:37 | yes |
+| [`e427n-byzantine-index-2026-11-27`](bundles/e427n-byzantine-index-2026-11-27/) | OMEGA-000000592 | 2026-11-27 16:36 | yes |
 | [`e426-cbt-2026-11-27`](bundles/e426-cbt-2026-11-27/) | OMEGA-000000591 | 2026-11-27 16:25 | yes |
 | [`e424n-working-set-2026-11-27`](bundles/e424n-working-set-2026-11-27/) | OMEGA-000000590 | 2026-11-27 16:24 | yes |
+| [`e425-ledger-2026-11-27`](bundles/e425-ledger-2026-11-27/) | OMEGA-000000589 | 2026-11-27 16:12 | yes |
+| [`e423n-auditor-quorum-2026-11-27`](bundles/e423n-auditor-quorum-2026-11-27/) | OMEGA-000000588 | 2026-11-27 15:57 | yes |
 | [`prsi-portfolio-2026-11-27`](bundles/prsi-portfolio-2026-11-27/) | OMEGA-000000587 | 2026-11-27 15:52 | yes |
 | [`e423r-ranking-reliability-2026-11-27`](bundles/e423r-ranking-reliability-2026-11-27/) | OMEGA-000000585 | 2026-11-27 15:27 | yes |
 | [`e422c-rule-consensus-2026-11-27`](bundles/e422c-rule-consensus-2026-11-27/) | OMEGA-000000584 | 2026-11-27 15:23 | yes |
@@ -308,138 +402,293 @@ Newest first. Each row links to a bundle folder with its signed `MANIFEST`, `MER
 | [`e422n-negative-knowledge-2026-11-27`](bundles/e422n-negative-knowledge-2026-11-27/) | OMEGA-000000582 | 2026-11-27 15:20 | yes |
 | [`quorum-memory-rsi-2026-11-27`](bundles/quorum-memory-rsi-2026-11-27/) | OMEGA-000000581 | 2026-11-27 15:18 | yes |
 | [`smf-frontier-law-2026-11-27`](bundles/smf-frontier-law-2026-11-27/) | OMEGA-000000580 | 2026-11-27 15:17 | yes |
+| [`e419s-memory-scaling-law-2026-11-27`](bundles/e419s-memory-scaling-law-2026-11-27/) | OMEGA-000000577 | 2026-11-27 15:05 | yes |
+| [`e420x-cross-mission-memory-2026-11-27`](bundles/e420x-cross-mission-memory-2026-11-27/) | OMEGA-000000576 | 2026-11-27 15:02 | yes |
 | [`e420m-division-of-labour-2026-11-27`](bundles/e420m-division-of-labour-2026-11-27/) | OMEGA-000000575 | 2026-11-27 15:01 | yes |
 | [`e421d-three-host-distributed-2026-11-27`](bundles/e421d-three-host-distributed-2026-11-27/) | OMEGA-000000573 | 2026-11-27 14:31 | yes |
+| [`e413m-verified-memory-2026-11-27`](bundles/e413m-verified-memory-2026-11-27/) | OMEGA-000000571 | 2026-11-27 13:37 | yes |
+| [`e405z-frozen-exploration-2026-11-27`](bundles/e405z-frozen-exploration-2026-11-27/) | OMEGA-000000570 | 2026-11-27 13:35 | yes |
 | [`shared-memory-rsi-borrow-2026-11-27`](bundles/shared-memory-rsi-borrow-2026-11-27/) | OMEGA-000000568 | 2026-11-27 13:33 | yes |
+| [`e418m-partition-recovery-2026-11-27`](bundles/e418m-partition-recovery-2026-11-27/) | OMEGA-000000567 | 2026-11-27 13:29 | yes |
+| [`e405x-controlled-drift-2026-11-27`](bundles/e405x-controlled-drift-2026-11-27/) | OMEGA-000000566 | 2026-11-27 13:27 | yes |
+| [`e414q-byzantine-tolerance-2026-11-27`](bundles/e414q-byzantine-tolerance-2026-11-27/) | OMEGA-000000565 | 2026-11-27 13:25 | yes |
 | [`e411m-dedup-shared-memory-rsi-2026-11-27`](bundles/e411m-dedup-shared-memory-rsi-2026-11-27/) | OMEGA-000000564 | 2026-11-27 13:15 | yes |
+| [`e405m-drift-breaks-champion-2026-11-27`](bundles/e405m-drift-breaks-champion-2026-11-27/) | OMEGA-000000563 | 2026-11-27 13:15 | yes |
 | [`e416r-code-rsi-crosshost-2026-11-27`](bundles/e416r-code-rsi-crosshost-2026-11-27/) | OMEGA-000000562 | 2026-11-27 13:14 | yes |
+| [`e412m-verified-memory-2026-11-27`](bundles/e412m-verified-memory-2026-11-27/) | OMEGA-000000560 | 2026-11-27 13:06 | yes |
 | [`e417m-cross-host-memory-rsi-2026-11-27`](bundles/e417m-cross-host-memory-rsi-2026-11-27/) | OMEGA-000000559 | 2026-11-27 13:05 | yes |
 | [`e410m-shared-memory-rsi-2026-11-27`](bundles/e410m-shared-memory-rsi-2026-11-27/) | OMEGA-000000558 | 2026-11-27 12:57 | yes |
 | [`shared-memory-rsi-2026-11-27`](bundles/shared-memory-rsi-2026-11-27/) | OMEGA-000000557 | 2026-11-27 12:55 | yes |
 | [`e404m-shared-memory-rsi-drift-2026-11-26`](bundles/e404m-shared-memory-rsi-drift-2026-11-26/) | OMEGA-000000555 | 2026-11-27 12:45 | yes |
 | [`e408r-shared-memory-rsi-2026-11-27`](bundles/e408r-shared-memory-rsi-2026-11-27/) | OMEGA-000000554 | 2026-11-27 12:38 | yes |
 | [`e403m-governed-memory-rsi-2026-11-27`](bundles/e403m-governed-memory-rsi-2026-11-27/) | OMEGA-000000553 | 2026-11-27 12:30 | yes |
+| [`e398q-qualifier-integrity-2026-11-26`](bundles/e398q-qualifier-integrity-2026-11-26/) | OMEGA-000000475 | 2026-11-26 20:41 | yes |
+| [`e402c-identity-regeneration-2026-11-26`](bundles/e402c-identity-regeneration-2026-11-26/) | OMEGA-000000474 | 2026-11-26 20:29 | yes |
+| [`e401m-grant-attenuation-2026-11-26`](bundles/e401m-grant-attenuation-2026-11-26/) | OMEGA-000000473 | 2026-11-26 20:23 | yes |
+| [`e402r-cross-host-epochs-2026-11-26`](bundles/e402r-cross-host-epochs-2026-11-26/) | OMEGA-000000472 | 2026-11-26 20:20 | yes |
+| [`e401-epoch-key-continuity-2026-11-26`](bundles/e401-epoch-key-continuity-2026-11-26/) | OMEGA-000000469 | 2026-11-26 20:18 | yes |
+| [`e400c-public-credibility-2026-11-26`](bundles/e400c-public-credibility-2026-11-26/) | OMEGA-000000467 | 2026-11-26 20:13 | yes |
+| [`e400r-chained-epochs-2026-11-26`](bundles/e400r-chained-epochs-2026-11-26/) | OMEGA-000000466 | 2026-11-26 20:09 | yes |
+| [`e399r-cross-host-proof-2026-11-26`](bundles/e399r-cross-host-proof-2026-11-26/) | OMEGA-000000464 | 2026-11-26 20:01 | yes |
+| [`e389-correlated-failures-2026-11-26`](bundles/e389-correlated-failures-2026-11-26/) | OMEGA-000000463 | 2026-11-26 20:01 | yes |
+| [`e398m-revocation-freshness-2026-11-26`](bundles/e398m-revocation-freshness-2026-11-26/) | OMEGA-000000462 | 2026-11-26 19:58 | yes |
+| [`e397m-client-enforced-scope-2026-11-26`](bundles/e397m-client-enforced-scope-2026-11-26/) | OMEGA-000000459 | 2026-11-26 19:34 | yes |
+| [`e397r-per-replica-proofs-2026-11-26`](bundles/e397r-per-replica-proofs-2026-11-26/) | OMEGA-000000458 | 2026-11-26 19:31 | yes |
+| [`e388-quorum-frontier-2026-11-26`](bundles/e388-quorum-frontier-2026-11-26/) | OMEGA-000000456 | 2026-11-26 19:24 | yes |
+| [`e387f-fallible-conflict-auditor-2026-11-26`](bundles/e387f-fallible-conflict-auditor-2026-11-26/) | OMEGA-000000455 | 2026-11-26 19:16 | yes |
+| [`e396r-replicated-apply-2026-11-26`](bundles/e396r-replicated-apply-2026-11-26/) | OMEGA-000000454 | 2026-11-26 19:15 | yes |
+| [`e395m-selective-disclosure-2026-11-26`](bundles/e395m-selective-disclosure-2026-11-26/) | OMEGA-000000453 | 2026-11-26 19:13 | yes |
+| [`e387-anchor-quorum-2026-11-26`](bundles/e387-anchor-quorum-2026-11-26/) | OMEGA-000000451 | 2026-11-26 19:07 | yes |
+| [`e393m-quorum-ordered-memory-2026-11-26`](bundles/e393m-quorum-ordered-memory-2026-11-26/) | OMEGA-000000450 | 2026-11-26 19:03 | yes |
+| [`e393s-shared-memory-doctrine-2026-11-26`](bundles/e393s-shared-memory-doctrine-2026-11-26/) | OMEGA-000000449 | 2026-11-26 18:59 | yes |
+| [`e386f-cross-domain-conflict-2026-11-26`](bundles/e386f-cross-domain-conflict-2026-11-26/) | OMEGA-000000448 | 2026-11-26 18:59 | yes |
+| [`e394m-compaction-2026-11-26`](bundles/e394m-compaction-2026-11-26/) | OMEGA-000000447 | 2026-11-26 18:58 | yes |
+| [`e385-anchor-lag-window-2026-11-26`](bundles/e385-anchor-lag-window-2026-11-26/) | OMEGA-000000445 | 2026-11-26 18:51 | yes |
+| [`e392m-two-host-memory-2026-11-26`](bundles/e392m-two-host-memory-2026-11-26/) | OMEGA-000000443 | 2026-11-26 18:48 | yes |
+| [`e384f-durable-federated-memory-2026-11-26`](bundles/e384f-durable-federated-memory-2026-11-26/) | OMEGA-000000442 | 2026-11-26 18:46 | yes |
+| [`e392a-disagreement-audit-2026-11-26`](bundles/e392a-disagreement-audit-2026-11-26/) | OMEGA-000000440 | 2026-11-26 18:44 | yes |
+| [`e384m-effect-intent-2026-11-26`](bundles/e384m-effect-intent-2026-11-26/) | OMEGA-000000439 | 2026-11-26 18:43 | yes |
 | [`e383-closed-loop-meta-rsi-python-repair-2026-11-26`](bundles/e383-closed-loop-meta-rsi-python-repair-2026-11-26/) | OMEGA-000000438 | 2026-11-26 18:41 | yes |
+| [`e391m-quorum-sealed-memory-2026-11-26`](bundles/e391m-quorum-sealed-memory-2026-11-26/) | OMEGA-000000437 | 2026-11-26 18:31 | yes |
+| [`e382f-federated-memory-2026-11-26`](bundles/e382f-federated-memory-2026-11-26/) | OMEGA-000000436 | 2026-11-26 18:30 | yes |
+| [`e382m-writer-quorum-2026-11-26`](bundles/e382m-writer-quorum-2026-11-26/) | OMEGA-000000433 | 2026-11-26 18:29 | yes |
+| [`e382-memory-equivocation-2026-11-26`](bundles/e382-memory-equivocation-2026-11-26/) | OMEGA-000000435 | 2026-11-26 18:29 | yes |
+| [`e383m-durable-memory-2026-11-26`](bundles/e383m-durable-memory-2026-11-26/) | OMEGA-000000434 | 2026-11-26 18:29 | yes |
+| [`e381m-shared-memory-missions-2026-11-26`](bundles/e381m-shared-memory-missions-2026-11-26/) | OMEGA-000000432 | 2026-11-26 18:10 | yes |
+| [`e380m-shared-memory-2026-11-26`](bundles/e380m-shared-memory-2026-11-26/) | OMEGA-000000431 | 2026-11-26 18:10 | yes |
+| [`e378a-effect-size-2026-11-26`](bundles/e378a-effect-size-2026-11-26/) | OMEGA-000000429 | 2026-11-26 17:33 | yes |
+| [`e379m-certainty-without-truth-2026-11-26`](bundles/e379m-certainty-without-truth-2026-11-26/) | OMEGA-000000428 | 2026-11-26 17:31 | yes |
+| [`e376m-minimax-allocation-2026-11-26`](bundles/e376m-minimax-allocation-2026-11-26/) | OMEGA-000000426 | 2026-11-26 17:26 | yes |
 | [`e377-powered-ast-meta-rsi-transfer-2026-11-26`](bundles/e377-powered-ast-meta-rsi-transfer-2026-11-26/) | OMEGA-000000425 | 2026-11-26 17:25 | yes |
+| [`e378q-digest-index-2026-11-26`](bundles/e378q-digest-index-2026-11-26/) | OMEGA-000000424 | 2026-11-26 17:21 | yes |
+| [`e378s-fallible-second-source-2026-11-26`](bundles/e378s-fallible-second-source-2026-11-26/) | OMEGA-000000423 | 2026-11-26 17:17 | yes |
+| [`e377r-receipt-store-2026-11-26`](bundles/e377r-receipt-store-2026-11-26/) | OMEGA-000000422 | 2026-11-26 17:08 | yes |
 | [`e376a-source-diversity-powered-2026-11-26`](bundles/e376a-source-diversity-powered-2026-11-26/) | OMEGA-000000421 | 2026-11-26 17:05 | yes |
 | [`e376-discrete-ast-meta-rsi-transfer-2026-11-26`](bundles/e376-discrete-ast-meta-rsi-transfer-2026-11-26/) | OMEGA-000000420 | 2026-11-26 17:05 | yes |
+| [`e376n-noise-curve-2026-11-26`](bundles/e376n-noise-curve-2026-11-26/) | OMEGA-000000419 | 2026-11-26 17:04 | yes |
+| [`e374l-leased-queue-2026-11-26`](bundles/e374l-leased-queue-2026-11-26/) | OMEGA-000000418 | 2026-11-26 16:54 | yes |
 | [`e374-discrete-ast-rsi-transfer-2026-11-26`](bundles/e374-discrete-ast-rsi-transfer-2026-11-26/) | OMEGA-000000417 | 2026-11-26 16:54 | yes |
 | [`e374a-source-diversity-2026-11-26`](bundles/e374a-source-diversity-2026-11-26/) | OMEGA-000000415 | 2026-11-26 16:50 | yes |
+| [`e375-used-set-law-2026-11-26`](bundles/e375-used-set-law-2026-11-26/) | OMEGA-000000413 | 2026-11-26 16:49 | yes |
+| [`e374c-read-independence-2026-11-26`](bundles/e374c-read-independence-2026-11-26/) | OMEGA-000000412 | 2026-11-26 16:43 | yes |
+| [`e373a-correlation-curve-2026-11-26`](bundles/e373a-correlation-curve-2026-11-26/) | OMEGA-000000411 | 2026-11-26 16:34 | yes |
+| [`e373d-cross-process-batch-2026-11-26`](bundles/e373d-cross-process-batch-2026-11-26/) | OMEGA-000000410 | 2026-11-26 16:15 | yes |
+| [`e372t-transient-drift-2026-11-26`](bundles/e372t-transient-drift-2026-11-26/) | OMEGA-000000409 | 2026-11-26 16:14 | yes |
+| [`e372a-source-independence-2026-11-26`](bundles/e372a-source-independence-2026-11-26/) | OMEGA-000000408 | 2026-11-26 16:02 | yes |
+| [`e372u-unidentifiable-2026-11-26`](bundles/e372u-unidentifiable-2026-11-26/) | OMEGA-000000407 | 2026-11-26 16:02 | yes |
+| [`e372n-noisy-union-lease-2026-11-26`](bundles/e372n-noisy-union-lease-2026-11-26/) | OMEGA-000000406 | 2026-11-26 15:59 | yes |
+| [`e369-flat-budget-2026-11-26`](bundles/e369-flat-budget-2026-11-26/) | OMEGA-000000404 | 2026-11-26 15:35 | yes |
+| [`e371-superorganism-lab-2026-11-26`](bundles/e371-superorganism-lab-2026-11-26/) | OMEGA-000000403 | 2026-11-26 15:29 | yes |
+| [`e368b-synchronous-batch-anchor-2026-11-26`](bundles/e368b-synchronous-batch-anchor-2026-11-26/) | OMEGA-000000402 | 2026-11-26 15:28 | yes |
+| [`e369u-exception-union-2026-11-26`](bundles/e369u-exception-union-2026-11-26/) | OMEGA-000000400 | 2026-11-26 15:26 | yes |
+| [`e371a-common-mode-limit-2026-11-26`](bundles/e371a-common-mode-limit-2026-11-26/) | OMEGA-000000399 | 2026-11-26 15:25 | yes |
 | [`e370-superorganism-doctrine-v2-2026-11-26`](bundles/e370-superorganism-doctrine-v2-2026-11-26/) | OMEGA-000000397 | 2026-11-26 15:09 | yes |
+| [`e368a-common-mode-limit-2026-11-26`](bundles/e368a-common-mode-limit-2026-11-26/) | OMEGA-000000396 | 2026-11-26 14:58 | yes |
+| [`e368x-exception-recovery-2026-11-26`](bundles/e368x-exception-recovery-2026-11-26/) | OMEGA-000000395 | 2026-11-26 14:57 | yes |
+| [`e368-correlated-audit-2026-11-26`](bundles/e368-correlated-audit-2026-11-26/) | OMEGA-000000394 | 2026-11-26 14:57 | yes |
+| [`e367-fallible-anchor-quorum-2026-11-26`](bundles/e367-fallible-anchor-quorum-2026-11-26/) | OMEGA-000000392 | 2026-11-26 14:29 | yes |
+| [`e366-independence-2026-11-26`](bundles/e366-independence-2026-11-26/) | OMEGA-000000391 | 2026-11-26 14:27 | yes |
 | [`e365-superorganism-doctrine-2026-11-26`](bundles/e365-superorganism-doctrine-2026-11-26/) | OMEGA-000000390 | 2026-11-26 14:17 | yes |
+| [`e364-schedule-timing-2026-11-26`](bundles/e364-schedule-timing-2026-11-26/) | OMEGA-000000389 | 2026-11-26 14:13 | yes |
+| [`e363a-self-healing-colony-2026-11-26`](bundles/e363a-self-healing-colony-2026-11-26/) | OMEGA-000000388 | 2026-11-26 14:07 | yes |
+| [`e363-audit-quorum-2026-11-26`](bundles/e363-audit-quorum-2026-11-26/) | OMEGA-000000387 | 2026-11-26 14:00 | yes |
+| [`e363l-recovery-lease-2026-11-26`](bundles/e363l-recovery-lease-2026-11-26/) | OMEGA-000000386 | 2026-11-26 13:59 | yes |
+| [`e362b-batched-anchor-2026-11-26`](bundles/e362b-batched-anchor-2026-11-26/) | OMEGA-000000384 | 2026-11-26 13:48 | yes |
+| [`e362-targeted-quorum-2026-11-26`](bundles/e362-targeted-quorum-2026-11-26/) | OMEGA-000000383 | 2026-11-26 13:47 | yes |
+| [`e361r-detection-recovery-2026-11-26`](bundles/e361r-detection-recovery-2026-11-26/) | OMEGA-000000382 | 2026-11-26 13:39 | yes |
+| [`e361-cost-curve-2026-11-26`](bundles/e361-cost-curve-2026-11-26/) | OMEGA-000000381 | 2026-11-26 13:31 | yes |
+| [`e360-quorum-law-live-2026-11-26`](bundles/e360-quorum-law-live-2026-11-26/) | OMEGA-000000380 | 2026-11-26 13:24 | yes |
+| [`e360r-policy-admin-rotation-2026-11-26`](bundles/e360r-policy-admin-rotation-2026-11-26/) | OMEGA-000000379 | 2026-11-26 13:24 | yes |
+| [`e359-quorum-law-2026-11-26`](bundles/e359-quorum-law-2026-11-26/) | OMEGA-000000378 | 2026-11-26 13:14 | yes |
+| [`e358s-surface-convergence-2026-11-26`](bundles/e358s-surface-convergence-2026-11-26/) | OMEGA-000000377 | 2026-11-26 13:13 | yes |
+| [`e358-two-layer-drift-2026-11-26`](bundles/e358-two-layer-drift-2026-11-26/) | OMEGA-000000376 | 2026-11-26 13:10 | yes |
+| [`e358c-governed-recovery-2026-11-26`](bundles/e358c-governed-recovery-2026-11-26/) | OMEGA-000000375 | 2026-11-26 13:10 | yes |
 | [`e357-superorganism-docket-2026-11-26`](bundles/e357-superorganism-docket-2026-11-26/) | OMEGA-000000373 | 2026-11-26 13:02 | yes |
+| [`e357a-anchor-before-accept-2026-11-26`](bundles/e357a-anchor-before-accept-2026-11-26/) | OMEGA-000000372 | 2026-11-26 12:56 | yes |
 | [`e356-superorganism-name-2026-11-26`](bundles/e356-superorganism-name-2026-11-26/) | OMEGA-000000370 | 2026-11-26 12:48 | yes |
+| [`e355a-pbft-anchored-ledger-2026-11-26`](bundles/e355a-pbft-anchored-ledger-2026-11-26/) | OMEGA-000000369 | 2026-11-26 12:43 | yes |
+| [`e354p-policy-bound-ledger-2026-11-26`](bundles/e354p-policy-bound-ledger-2026-11-26/) | OMEGA-000000368 | 2026-11-26 12:28 | yes |
+| [`e354-out-of-class-2026-11-26`](bundles/e354-out-of-class-2026-11-26/) | OMEGA-000000367 | 2026-11-26 12:22 | yes |
+| [`e354b-pbft-monotonic-safety-2026-11-26`](bundles/e354b-pbft-monotonic-safety-2026-11-26/) | OMEGA-000000366 | 2026-11-26 12:21 | yes |
+| [`e353p-signed-policy-2026-11-26`](bundles/e353p-signed-policy-2026-11-26/) | OMEGA-000000365 | 2026-11-26 12:10 | yes |
+| [`e353-drift-detection-2026-11-26`](bundles/e353-drift-detection-2026-11-26/) | OMEGA-000000364 | 2026-11-26 12:04 | yes |
+| [`e352q-lift-quota-2026-11-26`](bundles/e352q-lift-quota-2026-11-26/) | OMEGA-000000362 | 2026-11-26 11:52 | yes |
+| [`e352-source-correlation-2026-11-26`](bundles/e352-source-correlation-2026-11-26/) | OMEGA-000000357 | 2026-11-26 11:49 | yes |
+| [`e350-regional-blindness-2026-11-26`](bundles/e350-regional-blindness-2026-11-26/) | OMEGA-000000354 | 2026-11-26 11:48 | yes |
+| [`e350g-lift-governance-2026-11-26`](bundles/e350g-lift-governance-2026-11-26/) | OMEGA-000000351 | 2026-11-26 11:34 | yes |
+| [`e351-live-assurance-2026-11-26`](bundles/e351-live-assurance-2026-11-26/) | OMEGA-000000350 | 2026-11-26 11:27 | yes |
+| [`e346l-signed-lift-2026-11-26`](bundles/e346l-signed-lift-2026-11-26/) | OMEGA-000000342 | 2026-11-26 04:42 | yes |
 | [`e349-source-diversity-2026-11-26`](bundles/e349-source-diversity-2026-11-26/) | OMEGA-000000341 | 2026-11-26 04:32 | yes |
+| [`e348-robustness-ceiling-2026-11-26`](bundles/e348-robustness-ceiling-2026-11-26/) | OMEGA-000000340 | 2026-11-26 04:26 | yes |
+| [`e347-replacement-2026-11-26`](bundles/e347-replacement-2026-11-26/) | OMEGA-000000339 | 2026-11-26 04:12 | yes |
+| [`e345r-immediate-revocation-2026-11-26`](bundles/e345r-immediate-revocation-2026-11-26/) | OMEGA-000000338 | 2026-11-26 04:06 | yes |
+| [`e346-exact-minimum-2026-11-26`](bundles/e346-exact-minimum-2026-11-26/) | OMEGA-000000337 | 2026-11-26 03:56 | yes |
+| [`e345-repair-budget-2026-11-26`](bundles/e345-repair-budget-2026-11-26/) | OMEGA-000000335 | 2026-11-26 03:46 | yes |
+| [`e344p-cross-process-2026-11-26`](bundles/e344p-cross-process-2026-11-26/) | OMEGA-000000334 | 2026-11-26 03:41 | yes |
+| [`e344-refusal-guided-reread-2026-11-26`](bundles/e344-refusal-guided-reread-2026-11-26/) | OMEGA-000000332 | 2026-11-26 03:30 | yes |
+| [`e343x-flaky-purchase-2026-11-26`](bundles/e343x-flaky-purchase-2026-11-26/) | OMEGA-000000331 | 2026-11-26 03:13 | yes |
+| [`e343g-governed-identification-2026-11-26`](bundles/e343g-governed-identification-2026-11-26/) | OMEGA-000000330 | 2026-11-26 03:11 | yes |
+| [`e343-class-certificates-2026-11-26`](bundles/e343-class-certificates-2026-11-26/) | OMEGA-000000328 | 2026-11-26 03:07 | yes |
+| [`e337-whole-class-certificate-2026-11-26`](bundles/e337-whole-class-certificate-2026-11-26/) | OMEGA-000000323 | 2026-11-26 01:36 | yes |
+| [`e342r-retry-policy-2026-11-26`](bundles/e342r-retry-policy-2026-11-26/) | OMEGA-000000322 | 2026-11-26 01:29 | yes |
+| [`e342-adaptive-cascade-2026-11-26`](bundles/e342-adaptive-cascade-2026-11-26/) | OMEGA-000000320 | 2026-11-26 01:16 | yes |
+| [`e341m-midpipeline-2026-11-26`](bundles/e341m-midpipeline-2026-11-26/) | OMEGA-000000319 | 2026-11-26 01:03 | yes |
+| [`e341-reread-split-2026-11-26`](bundles/e341-reread-split-2026-11-26/) | OMEGA-000000318 | 2026-11-26 00:59 | yes |
+| [`e340p-certificate-pipeline-2026-11-26`](bundles/e340p-certificate-pipeline-2026-11-26/) | OMEGA-000000317 | 2026-11-26 00:52 | yes |
+| [`e340-noisy-audit-2026-11-26`](bundles/e340-noisy-audit-2026-11-26/) | OMEGA-000000316 | 2026-11-26 00:50 | yes |
+| [`e339-cost-of-trust-2026-11-26`](bundles/e339-cost-of-trust-2026-11-26/) | OMEGA-000000314 | 2026-11-26 00:34 | yes |
+| [`e338-repeated-partitions-2026-11-26`](bundles/e338-repeated-partitions-2026-11-26/) | OMEGA-000000313 | 2026-11-26 00:33 | yes |
+| [`e335-pre-purchase-verification-2026-11-26`](bundles/e335-pre-purchase-verification-2026-11-26/) | OMEGA-000000312 | 2026-11-26 00:05 | yes |
+| [`e336-pooled-audit-2026-11-26`](bundles/e336-pooled-audit-2026-11-26/) | OMEGA-000000311 | 2026-11-26 00:04 | yes |
+| [`e333-transition-closure-2026-11-25`](bundles/e333-transition-closure-2026-11-25/) | OMEGA-000000309 | 2026-11-25 23:56 | yes |
+| [`e334-buying-disjointness-2026-11-25`](bundles/e334-buying-disjointness-2026-11-25/) | OMEGA-000000308 | 2026-11-25 23:56 | yes |
+| [`e331l-rule-leases-2026-11-25`](bundles/e331l-rule-leases-2026-11-25/) | OMEGA-000000307 | 2026-11-25 23:51 | yes |
+| [`e333-audit-budget-2026-11-25`](bundles/e333-audit-budget-2026-11-25/) | OMEGA-000000304 | 2026-11-25 23:47 | yes |
+| [`e331r-governed-surface-repair-2026-11-25`](bundles/e331r-governed-surface-repair-2026-11-25/) | OMEGA-000000303 | 2026-11-25 23:40 | yes |
+| [`e331d-silent-drift-2026-11-25`](bundles/e331d-silent-drift-2026-11-25/) | OMEGA-000000302 | 2026-11-25 23:39 | yes |
+| [`e332-sequential-certificate-2026-11-25`](bundles/e332-sequential-certificate-2026-11-25/) | OMEGA-000000300 | 2026-11-25 23:35 | yes |
+| [`e331-silent-drift-2026-11-25`](bundles/e331-silent-drift-2026-11-25/) | OMEGA-000000299 | 2026-11-25 23:34 | yes |
+| [`e331-schedule-transfer-2026-11-25`](bundles/e331-schedule-transfer-2026-11-25/) | OMEGA-000000298 | 2026-11-25 23:28 | yes |
+| [`e327q-quantized-audit-2026-11-25`](bundles/e327q-quantized-audit-2026-11-25/) | OMEGA-000000296 | 2026-11-25 22:07 | yes |
+| [`e330-live-state-attestation-2026-11-25`](bundles/e330-live-state-attestation-2026-11-25/) | OMEGA-000000294 | 2026-11-25 21:25 | yes |
+| [`e327-live-surface-verified-2026-11-25`](bundles/e327-live-surface-verified-2026-11-25/) | OMEGA-000000293 | 2026-11-25 21:22 | yes |
 | [`e326-fallible-verifier-2026-11-25`](bundles/e326-fallible-verifier-2026-11-25/) | OMEGA-000000291 | 2026-11-25 21:20 | yes |
+| [`e322-anchor-completeness-2026-11-25`](bundles/e322-anchor-completeness-2026-11-25/) | OMEGA-000000289 | 2026-11-25 21:08 | yes |
 | [`e325-top-stack-normalized-2026-11-25`](bundles/e325-top-stack-normalized-2026-11-25/) | OMEGA-000000288 | 2026-11-25 21:06 | yes |
 | [`e324-fractional-hitting-2026-11-25`](bundles/e324-fractional-hitting-2026-11-25/) | OMEGA-000000286 | 2026-11-25 21:03 | yes |
+| [`e323-surface-attestation-2026-11-25`](bundles/e323-surface-attestation-2026-11-25/) | OMEGA-000000285 | 2026-11-25 20:53 | yes |
 | [`e318-disjoint-cap-2026-11-25`](bundles/e318-disjoint-cap-2026-11-25/) | OMEGA-000000283 | 2026-11-25 20:49 | yes |
 | [`e321-threshold-selection-2026-11-25`](bundles/e321-threshold-selection-2026-11-25/) | OMEGA-000000282 | 2026-11-25 20:43 | yes |
 | [`e314-unanimity-verified-2026-11-25`](bundles/e314-unanimity-verified-2026-11-25/) | OMEGA-000000281 | 2026-11-25 20:24 | yes |
 | [`e317-hitting-number-2026-11-25`](bundles/e317-hitting-number-2026-11-25/) | OMEGA-000000280 | 2026-11-25 20:19 | yes |
+| [`e320-deferred-anchor-allocation-2026-11-25`](bundles/e320-deferred-anchor-allocation-2026-11-25/) | OMEGA-000000279 | 2026-11-25 20:14 | yes |
 | [`e313-escalation-ladder-2026-11-25`](bundles/e313-escalation-ladder-2026-11-25/) | OMEGA-000000278 | 2026-11-25 20:04 | yes |
 | [`e316-certificate-redundancy-2026-11-25`](bundles/e316-certificate-redundancy-2026-11-25/) | OMEGA-000000277 | 2026-11-25 19:59 | yes |
+| [`e312-corruption-budget-2026-11-25`](bundles/e312-corruption-budget-2026-11-25/) | OMEGA-000000275 | 2026-11-25 19:48 | yes |
 | [`e309-cross-rule-resolution-2026-11-25`](bundles/e309-cross-rule-resolution-2026-11-25/) | OMEGA-000000274 | 2026-11-25 19:19 | yes |
+| [`e308-anchor-budget-scheduling-2026-11-25`](bundles/e308-anchor-budget-scheduling-2026-11-25/) | OMEGA-000000273 | 2026-11-25 19:15 | yes |
+| [`e311-audit-correlation-2026-11-25`](bundles/e311-audit-correlation-2026-11-25/) | OMEGA-000000272 | 2026-11-25 19:12 | yes |
+| [`e310-fallible-auditor-2026-11-25`](bundles/e310-fallible-auditor-2026-11-25/) | OMEGA-000000271 | 2026-11-25 19:02 | yes |
 | [`e306-certificate-identification-2026-11-25`](bundles/e306-certificate-identification-2026-11-25/) | OMEGA-000000270 | 2026-11-25 18:52 | yes |
+| [`e307-verification-budgeted-anchoring-2026-11-25`](bundles/e307-verification-budgeted-anchoring-2026-11-25/) | OMEGA-000000268 | 2026-11-25 18:49 | yes |
 | [`e305-rule-consensus-2026-11-25`](bundles/e305-rule-consensus-2026-11-25/) | OMEGA-000000266 | 2026-11-25 18:38 | yes |
 | [`e303-warm-start-pinning-2026-11-25`](bundles/e303-warm-start-pinning-2026-11-25/) | OMEGA-000000265 | 2026-11-25 18:21 | yes |
 | [`e301-adaptive-decoy-pinning-2026-11-25`](bundles/e301-adaptive-decoy-pinning-2026-11-25/) | OMEGA-000000264 | 2026-11-25 18:03 | yes |
 | [`e302-cross-panel-2026-11-25`](bundles/e302-cross-panel-2026-11-25/) | OMEGA-000000263 | 2026-11-25 17:59 | yes |
 | [`e299-trust-boundary-2026-11-25`](bundles/e299-trust-boundary-2026-11-25/) | OMEGA-000000261 | 2026-11-25 17:14 | yes |
 | [`e298-pinning-depth-2026-11-25`](bundles/e298-pinning-depth-2026-11-25/) | OMEGA-000000259 | 2026-11-25 16:49 | yes |
+| [`e298-index-v5-2026-11-25`](bundles/e298-index-v5-2026-11-25/) | OMEGA-000000258 | 2026-11-25 16:37 | yes |
 | [`e295-complete-version-space-2026-11-25`](bundles/e295-complete-version-space-2026-11-25/) | OMEGA-000000256 | 2026-11-25 16:31 | yes |
 | [`e296-hypothesis-pinning-2026-11-25`](bundles/e296-hypothesis-pinning-2026-11-25/) | OMEGA-000000255 | 2026-11-25 16:30 | yes |
-| [`e280-frontier-benchmarks-2026-11-25`](bundles/e280-frontier-benchmarks-2026-11-25/) | OMEGA-000000252 | 2026-11-25 16:11 | rebuilt after seal |
+| [`e297-claim-audit-2026-11-25`](bundles/e297-claim-audit-2026-11-25/) | OMEGA-000000254 | 2026-11-25 16:27 | yes |
+| [`e295-index-v4-2026-11-25`](bundles/e295-index-v4-2026-11-25/) | OMEGA-000000253 | 2026-11-25 16:21 | yes |
+| [`e280-frontier-benchmarks-2026-11-25`](bundles/e280-frontier-benchmarks-2026-11-25/) | OMEGA-000000252 | 2026-11-25 16:11 | no |
+| [`e288-audit-scales-2026-11-25`](bundles/e288-audit-scales-2026-11-25/) | OMEGA-000000251 | 2026-11-25 15:50 | yes |
 | [`e294-correlated-crosschecks-2026-11-25`](bundles/e294-correlated-crosschecks-2026-11-25/) | OMEGA-000000249 | 2026-11-25 15:41 | yes |
+| [`e293-quorum-threshold-2026-11-25`](bundles/e293-quorum-threshold-2026-11-25/) | OMEGA-000000248 | 2026-11-25 15:33 | yes |
 | [`e292-crosscheck-2026-11-25`](bundles/e292-crosscheck-2026-11-25/) | OMEGA-000000247 | 2026-11-25 15:32 | yes |
+| [`e291-correlated-anchors-2026-11-25`](bundles/e291-correlated-anchors-2026-11-25/) | OMEGA-000000246 | 2026-11-25 15:20 | yes |
 | [`e290-escalation-strength-2026-11-25`](bundles/e290-escalation-strength-2026-11-25/) | OMEGA-000000245 | 2026-11-25 15:17 | yes |
 | [`e289-boundary-cascade-2026-11-25`](bundles/e289-boundary-cascade-2026-11-25/) | OMEGA-000000244 | 2026-11-25 15:05 | yes |
 | [`e287-adaptive-collusion-2026-11-25`](bundles/e287-adaptive-collusion-2026-11-25/) | OMEGA-000000243 | 2026-11-25 15:01 | yes |
+| [`e286-audit-strength-2026-11-25`](bundles/e286-audit-strength-2026-11-25/) | OMEGA-000000241 | 2026-11-25 14:58 | yes |
+| [`e285-dedup-cross-audit-2026-11-25`](bundles/e285-dedup-cross-audit-2026-11-25/) | OMEGA-000000240 | 2026-11-25 14:55 | yes |
+| [`e284-cross-panel-audit-2026-11-25`](bundles/e284-cross-panel-audit-2026-11-25/) | OMEGA-000000238 | 2026-11-25 14:46 | yes |
+| [`e283-audit-gated-2026-11-25`](bundles/e283-audit-gated-2026-11-25/) | OMEGA-000000237 | 2026-11-25 14:44 | yes |
 | [`e282-four-oracle-2026-11-25`](bundles/e282-four-oracle-2026-11-25/) | OMEGA-000000236 | 2026-11-25 14:38 | yes |
+| [`e281-byzantine-oracle-2026-11-25`](bundles/e281-byzantine-oracle-2026-11-25/) | OMEGA-000000235 | 2026-11-25 14:22 | yes |
 | [`e275-model-prior-2026-11-25`](bundles/e275-model-prior-2026-11-25/) | OMEGA-000000234 | 2026-11-25 14:19 | yes |
 | [`e274-model-repair-scale-2026-11-25`](bundles/e274-model-repair-scale-2026-11-25/) | OMEGA-000000233 | 2026-11-25 14:15 | yes |
 | [`e273-active-scales-2026-11-25`](bundles/e273-active-scales-2026-11-25/) | OMEGA-000000231 | 2026-11-25 13:57 | yes |
-| [`e270-quotient-organism-2026-11-25`](bundles/e270-quotient-organism-2026-11-25/) | OMEGA-000000229 | 2026-11-25 13:46 | rebuilt after seal |
+| [`e270-quotient-organism-2026-11-25`](bundles/e270-quotient-organism-2026-11-25/) | OMEGA-000000229 | 2026-11-25 13:46 | no |
 | [`e269-complete-identifiability-2026-11-25`](bundles/e269-complete-identifiability-2026-11-25/) | OMEGA-000000228 | 2026-11-25 13:44 | yes |
 | [`e271-active-identification-2026-11-25`](bundles/e271-active-identification-2026-11-25/) | OMEGA-000000227 | 2026-11-25 13:40 | yes |
 | [`e272-active-identification-2026-11-25`](bundles/e272-active-identification-2026-11-25/) | OMEGA-000000225 | 2026-11-25 13:37 | yes |
 | [`e268-complete-solver-2026-11-25`](bundles/e268-complete-solver-2026-11-25/) | OMEGA-000000224 | 2026-11-25 13:33 | yes |
+| [`e267-canonical-index-v3-2026-11-25`](bundles/e267-canonical-index-v3-2026-11-25/) | OMEGA-000000222 | 2026-11-25 13:22 | yes |
 | [`e265-exact-structure-2026-11-25`](bundles/e265-exact-structure-2026-11-25/) | OMEGA-000000221 | 2026-11-25 13:15 | yes |
-| [`e262-reproducible-organism-2026-11-25`](bundles/e262-reproducible-organism-2026-11-25/) | OMEGA-000000218 | 2026-11-25 13:07 | rebuilt after seal |
+| [`e262-reproducible-organism-2026-11-25`](bundles/e262-reproducible-organism-2026-11-25/) | OMEGA-000000218 | 2026-11-25 13:07 | no |
+| [`e266-canonical-index-v2-2026-11-25`](bundles/e266-canonical-index-v2-2026-11-25/) | OMEGA-000000217 | 2026-11-25 13:04 | yes |
 | [`e265-beam-grammar-2026-11-25`](bundles/e265-beam-grammar-2026-11-25/) | OMEGA-000000216 | 2026-11-25 12:57 | yes |
 | [`e264-larger-grammar-2026-11-25`](bundles/e264-larger-grammar-2026-11-25/) | OMEGA-000000215 | 2026-11-25 12:50 | yes |
 | [`e263-heldout-structure-2026-11-25`](bundles/e263-heldout-structure-2026-11-25/) | OMEGA-000000213 | 2026-11-25 12:36 | yes |
-| [`e258-ultimate-rsi-2026-11-25`](bundles/e258-ultimate-rsi-2026-11-25/) | OMEGA-000000211 | 2026-11-25 12:13 | rebuilt after seal |
+| [`e261-dnf-replication-2026-11-25`](bundles/e261-dnf-replication-2026-11-25/) | OMEGA-000000212 | 2026-11-25 12:29 | yes |
+| [`e258-ultimate-rsi-2026-11-25`](bundles/e258-ultimate-rsi-2026-11-25/) | OMEGA-000000211 | 2026-11-25 12:13 | no |
 | [`e259-dnf-structure-2026-11-25`](bundles/e259-dnf-structure-2026-11-25/) | OMEGA-000000210 | 2026-11-25 12:05 | yes |
-| [`e238-organism-knowledge-2026-11-25`](bundles/e238-organism-knowledge-2026-11-25/) | OMEGA-000000209 | 2026-11-25 12:01 | rebuilt after seal |
+| [`e238-organism-knowledge-2026-11-25`](bundles/e238-organism-knowledge-2026-11-25/) | OMEGA-000000209 | 2026-11-25 12:01 | no |
+| [`e256-canonical-index-2026-11-25`](bundles/e256-canonical-index-2026-11-25/) | OMEGA-000000207 | 2026-11-25 11:53 | yes |
 | [`e255-graph-cv-2026-11-25`](bundles/e255-graph-cv-2026-11-25/) | OMEGA-000000205 | 2026-11-25 11:44 | yes |
 | [`e252-winners-curse-2026-11-25`](bundles/e252-winners-curse-2026-11-25/) | OMEGA-000000204 | 2026-11-25 11:41 | yes |
 | [`e253-nested-cv-2026-11-25`](bundles/e253-nested-cv-2026-11-25/) | OMEGA-000000203 | 2026-11-25 11:33 | yes |
-| [`e248-robust-rsi-2026-11-25`](bundles/e248-robust-rsi-2026-11-25/) | OMEGA-000000200 | 2026-11-25 11:10 | rebuilt after seal |
+| [`e248-robust-rsi-2026-11-25`](bundles/e248-robust-rsi-2026-11-25/) | OMEGA-000000200 | 2026-11-25 11:10 | no |
 | [`e251-costseq-2026-11-25`](bundles/e251-costseq-2026-11-25/) | OMEGA-000000201 | 2026-11-25 11:10 | yes |
 | [`e250-synth-checkpoints-2026-11-25`](bundles/e250-synth-checkpoints-2026-11-25/) | OMEGA-000000198 | 2026-11-25 10:45 | yes |
 | [`e249-graph-policies-2026-11-25`](bundles/e249-graph-policies-2026-11-25/) | OMEGA-000000192 | 2026-11-25 04:50 | yes |
 | [`e247-code-policies-2026-11-25`](bundles/e247-code-policies-2026-11-25/) | OMEGA-000000189 | 2026-11-25 03:05 | yes |
-| [`e245-recursive-ast-2026-11-25`](bundles/e245-recursive-ast-2026-11-25/) | OMEGA-000000188 | 2026-11-25 02:54 | rebuilt after seal |
+| [`e245-recursive-ast-2026-11-25`](bundles/e245-recursive-ast-2026-11-25/) | OMEGA-000000188 | 2026-11-25 02:54 | no |
 | [`e246-recursive-policy-2026-11-25`](bundles/e246-recursive-policy-2026-11-25/) | OMEGA-000000187 | 2026-11-25 02:50 | yes |
-| [`e243-breakthrough-2026-11-25`](bundles/e243-breakthrough-2026-11-25/) | OMEGA-000000184 | 2026-11-25 02:25 | rebuilt after seal |
+| [`e244-integer-policy-2026-11-25`](bundles/e244-integer-policy-2026-11-25/) | OMEGA-000000185 | 2026-11-25 02:27 | yes |
+| [`e243-breakthrough-2026-11-25`](bundles/e243-breakthrough-2026-11-25/) | OMEGA-000000184 | 2026-11-25 02:25 | no |
 | [`e242-ood-selectors-2026-11-25`](bundles/e242-ood-selectors-2026-11-25/) | OMEGA-000000182 | 2026-11-25 02:00 | yes |
-| [`e240-unified-organism-2026-11-25`](bundles/e240-unified-organism-2026-11-25/) | OMEGA-000000180 | 2026-11-25 01:48 | rebuilt after seal |
+| [`e240-unified-organism-2026-11-25`](bundles/e240-unified-organism-2026-11-25/) | OMEGA-000000180 | 2026-11-25 01:48 | no |
 | [`e241-model-selectors-2026-11-25`](bundles/e241-model-selectors-2026-11-25/) | OMEGA-000000179 | 2026-11-25 01:44 | yes |
-| [`e236-knowledge-retention-transfer-2026-11-25`](bundles/e236-knowledge-retention-transfer-2026-11-25/) | OMEGA-000000175 | 2026-11-25 01:15 | rebuilt after seal |
+| [`e236-knowledge-retention-transfer-2026-11-25`](bundles/e236-knowledge-retention-transfer-2026-11-25/) | OMEGA-000000175 | 2026-11-25 01:15 | no |
 | [`e239-model-policies-2026-11-25`](bundles/e239-model-policies-2026-11-25/) | OMEGA-000000174 | 2026-11-25 01:14 | yes |
 | [`e237-campaign-2026-11-25`](bundles/e237-campaign-2026-11-25/) | OMEGA-000000171 | 2026-11-25 00:46 | yes |
 | [`e237-persistent-organism-2026-11-25`](bundles/e237-persistent-organism-2026-11-25/) | OMEGA-000000170 | 2026-11-25 00:37 | yes |
-| [`e233-forensic-2026-11-24`](bundles/e233-forensic-2026-11-24/) | OMEGA-000000163 | 2026-11-24 21:04 | rebuilt after seal |
-| [`e232-content-transfer-2026-11-24`](bundles/e232-content-transfer-2026-11-24/) | OMEGA-000000162 | 2026-11-24 21:00 | rebuilt after seal |
+| [`e233-forensic-2026-11-24`](bundles/e233-forensic-2026-11-24/) | OMEGA-000000163 | 2026-11-24 21:04 | no |
+| [`e232-content-transfer-2026-11-24`](bundles/e232-content-transfer-2026-11-24/) | OMEGA-000000162 | 2026-11-24 21:00 | no |
 | [`e181-compounding-chains-2026-11-24`](bundles/e181-compounding-chains-2026-11-24/) | OMEGA-000000159 | 2026-11-24 19:47 | yes |
-| [`e231-open-world-2026-11-24`](bundles/e231-open-world-2026-11-24/) | OMEGA-000000158 | 2026-11-24 19:37 | rebuilt after seal |
-| [`e205-new-families-2026-11-24`](bundles/e205-new-families-2026-11-24/) | OMEGA-000000156 | 2026-11-24 19:04 | rebuilt after seal |
-| [`e204-source-secret-2026-11-24`](bundles/e204-source-secret-2026-11-24/) | OMEGA-000000155 | 2026-11-24 18:58 | rebuilt after seal |
-| [`e203-new-families-2026-11-24`](bundles/e203-new-families-2026-11-24/) | OMEGA-000000153 | 2026-11-24 18:52 | rebuilt after seal |
+| [`e231-open-world-2026-11-24`](bundles/e231-open-world-2026-11-24/) | OMEGA-000000158 | 2026-11-24 19:37 | no |
+| [`e205-new-families-2026-11-24`](bundles/e205-new-families-2026-11-24/) | OMEGA-000000156 | 2026-11-24 19:04 | no |
+| [`e204-source-secret-2026-11-24`](bundles/e204-source-secret-2026-11-24/) | OMEGA-000000155 | 2026-11-24 18:58 | no |
+| [`e203-new-families-2026-11-24`](bundles/e203-new-families-2026-11-24/) | OMEGA-000000153 | 2026-11-24 18:52 | no |
 | [`e200-library-rules-2026-11-24`](bundles/e200-library-rules-2026-11-24/) | OMEGA-000000151 | 2026-11-24 18:40 | yes |
-| [`e202-equal-search-2026-11-24`](bundles/e202-equal-search-2026-11-24/) | OMEGA-000000150 | 2026-11-24 18:29 | rebuilt after seal |
-| [`e201-program-disjoint-2026-11-24`](bundles/e201-program-disjoint-2026-11-24/) | OMEGA-000000148 | 2026-11-24 18:09 | rebuilt after seal |
+| [`e202-equal-search-2026-11-24`](bundles/e202-equal-search-2026-11-24/) | OMEGA-000000150 | 2026-11-24 18:29 | no |
+| [`e201-program-disjoint-2026-11-24`](bundles/e201-program-disjoint-2026-11-24/) | OMEGA-000000148 | 2026-11-24 18:09 | no |
 | [`e196-adaptive-lml-gp-organism-2026-11-24`](bundles/e196-adaptive-lml-gp-organism-2026-11-24/) | OMEGA-000000147 | 2026-11-24 18:00 | yes |
 | [`e195-multidomain-rsi-organism-2026-11-24`](bundles/e195-multidomain-rsi-organism-2026-11-24/) | OMEGA-000000145 | 2026-11-24 17:28 | yes |
 | [`e187-strengthened-learner-2026-11-24`](bundles/e187-strengthened-learner-2026-11-24/) | OMEGA-000000144 | 2026-11-24 17:27 | yes |
-| [`e192-drift-recovery-2026-11-24`](bundles/e192-drift-recovery-2026-11-24/) | OMEGA-000000143 | 2026-11-24 17:20 | rebuilt after seal |
+| [`e192-drift-recovery-2026-11-24`](bundles/e192-drift-recovery-2026-11-24/) | OMEGA-000000143 | 2026-11-24 17:20 | no |
 | [`e180-prereg-chain-2026-11-24`](bundles/e180-prereg-chain-2026-11-24/) | OMEGA-000000142 | 2026-11-24 17:11 | yes |
-| [`e186-compounding-conditions-2026-11-24`](bundles/e186-compounding-conditions-2026-11-24/) | OMEGA-000000138 | 2026-11-24 16:37 | rebuilt after seal |
-| [`e183-rsi-capability-stack-2026-11-24`](bundles/e183-rsi-capability-stack-2026-11-24/) | OMEGA-000000136 | 2026-11-24 16:24 | rebuilt after seal |
-| [`e184-rsi-compounding-2026-11-24`](bundles/e184-rsi-compounding-2026-11-24/) | OMEGA-000000137 | 2026-11-24 16:24 | rebuilt after seal |
-| [`e179-compounding-generations-2026-11-24`](bundles/e179-compounding-generations-2026-11-24/) | OMEGA-000000131 | 2026-11-24 15:41 | rebuilt after seal |
-| [`e174-harder-benchmarks-2026-11-24`](bundles/e174-harder-benchmarks-2026-11-24/) | OMEGA-000000128 | 2026-11-24 13:20 | rebuilt after seal |
-| [`e175-advanced-software-math-2026-11-24`](bundles/e175-advanced-software-math-2026-11-24/) | OMEGA-000000127 | 2026-11-24 13:19 | rebuilt after seal |
-| [`e169-document-accuracy-reader-2026-11-24`](bundles/e169-document-accuracy-reader-2026-11-24/) | OMEGA-000000124 | 2026-11-24 12:41 | rebuilt after seal |
-| [`e172-self-improved-process-2026-11-24`](bundles/e172-self-improved-process-2026-11-24/) | OMEGA-000000123 | 2026-11-24 12:07 | rebuilt after seal |
-| [`e170-second-order-rsi-2026-11-24`](bundles/e170-second-order-rsi-2026-11-24/) | OMEGA-000000122 | 2026-11-24 12:03 | rebuilt after seal |
-| [`e168-generalization-firewall-2026-11-24`](bundles/e168-generalization-firewall-2026-11-24/) | OMEGA-000000115 | 2026-11-24 05:59 | rebuilt after seal |
-| [`e167-written-vs-chosen-2026-11-24`](bundles/e167-written-vs-chosen-2026-11-24/) | OMEGA-000000114 | 2026-11-24 05:54 | rebuilt after seal |
-| [`e166-generalization-firewall-2026-11-24`](bundles/e166-generalization-firewall-2026-11-24/) | OMEGA-000000111 | 2026-11-24 03:54 | rebuilt after seal |
+| [`e186-compounding-conditions-2026-11-24`](bundles/e186-compounding-conditions-2026-11-24/) | OMEGA-000000138 | 2026-11-24 16:37 | no |
+| [`e183-rsi-capability-stack-2026-11-24`](bundles/e183-rsi-capability-stack-2026-11-24/) | OMEGA-000000136 | 2026-11-24 16:24 | no |
+| [`e184-rsi-compounding-2026-11-24`](bundles/e184-rsi-compounding-2026-11-24/) | OMEGA-000000137 | 2026-11-24 16:24 | no |
+| [`e185-audit-of-e184-2026-11-24`](bundles/e185-audit-of-e184-2026-11-24/) | OMEGA-000000135 | 2026-11-24 16:23 | yes |
+| [`e179-compounding-generations-2026-11-24`](bundles/e179-compounding-generations-2026-11-24/) | OMEGA-000000131 | 2026-11-24 15:41 | no |
+| [`e174-harder-benchmarks-2026-11-24`](bundles/e174-harder-benchmarks-2026-11-24/) | OMEGA-000000128 | 2026-11-24 13:20 | no |
+| [`e175-advanced-software-math-2026-11-24`](bundles/e175-advanced-software-math-2026-11-24/) | OMEGA-000000127 | 2026-11-24 13:19 | no |
+| [`e169-document-accuracy-reader-2026-11-24`](bundles/e169-document-accuracy-reader-2026-11-24/) | OMEGA-000000124 | 2026-11-24 12:41 | no |
+| [`e172-self-improved-process-2026-11-24`](bundles/e172-self-improved-process-2026-11-24/) | OMEGA-000000123 | 2026-11-24 12:07 | no |
+| [`e170-second-order-rsi-2026-11-24`](bundles/e170-second-order-rsi-2026-11-24/) | OMEGA-000000122 | 2026-11-24 12:03 | no |
+| [`e168-generalization-firewall-2026-11-24`](bundles/e168-generalization-firewall-2026-11-24/) | OMEGA-000000115 | 2026-11-24 05:59 | no |
+| [`e167-written-vs-chosen-2026-11-24`](bundles/e167-written-vs-chosen-2026-11-24/) | OMEGA-000000114 | 2026-11-24 05:54 | no |
+| [`e166-generalization-firewall-2026-11-24`](bundles/e166-generalization-firewall-2026-11-24/) | OMEGA-000000111 | 2026-11-24 03:54 | no |
 | [`e162-generalization-2026-11-23`](bundles/e162-generalization-2026-11-23/) | OMEGA-000000104 | 2026-11-24 02:17 | yes |
-| [`e164-preregistered-integration-2026-11-24`](bundles/e164-preregistered-integration-2026-11-24/) | OMEGA-000000103 | 2026-11-24 02:12 | rebuilt after seal |
-| [`e163-recursive-generalization-2026-11-24`](bundles/e163-recursive-generalization-2026-11-24/) | OMEGA-000000102 | 2026-11-24 02:12 | rebuilt after seal |
-| [`e165-self-improver-breakthrough-2026-11-24`](bundles/e165-self-improver-breakthrough-2026-11-24/) | OMEGA-000000101 | 2026-11-24 02:11 | rebuilt after seal |
+| [`e164-preregistered-integration-2026-11-24`](bundles/e164-preregistered-integration-2026-11-24/) | OMEGA-000000103 | 2026-11-24 02:12 | no |
+| [`e163-recursive-generalization-2026-11-24`](bundles/e163-recursive-generalization-2026-11-24/) | OMEGA-000000102 | 2026-11-24 02:12 | no |
+| [`e165-self-improver-breakthrough-2026-11-24`](bundles/e165-self-improver-breakthrough-2026-11-24/) | OMEGA-000000101 | 2026-11-24 02:11 | no |
 | [`e155-superorganism-test-2026-11-23`](bundles/e155-superorganism-test-2026-11-23/) | OMEGA-000000099 | 2026-11-24 01:14 | yes |
-| [`omega-organism-2026-11-23`](bundles/omega-organism-2026-11-23/) | OMEGA-000000094 | 2026-11-23 21:15 | rebuilt after seal |
+| [`omega-organism-2026-11-23`](bundles/omega-organism-2026-11-23/) | OMEGA-000000094 | 2026-11-23 21:15 | no |
 | [`e154-claude-research-phase1-2026-11-23`](bundles/e154-claude-research-phase1-2026-11-23/) | OMEGA-000000090 | 2026-11-23 21:15 | yes |
 | [`e157-research-organism-2026-11-23`](bundles/e157-research-organism-2026-11-23/) | OMEGA-000000088 | 2026-11-23 21:15 | yes |
-| [`e158-unified-superorganism-2026-11-23`](bundles/e158-unified-superorganism-2026-11-23/) | OMEGA-000000091 | 2026-11-23 21:15 | rebuilt after seal |
-| [`e159-meta-rsi-superorganism-2026-11-23`](bundles/e159-meta-rsi-superorganism-2026-11-23/) | OMEGA-000000092 | 2026-11-23 21:15 | rebuilt after seal |
-| [`e160-wallbreaker-superorganism-2026-11-23`](bundles/e160-wallbreaker-superorganism-2026-11-23/) | OMEGA-000000089 | 2026-11-23 21:15 | rebuilt after seal |
+| [`e158-unified-superorganism-2026-11-23`](bundles/e158-unified-superorganism-2026-11-23/) | OMEGA-000000091 | 2026-11-23 21:15 | no |
+| [`e159-meta-rsi-superorganism-2026-11-23`](bundles/e159-meta-rsi-superorganism-2026-11-23/) | OMEGA-000000092 | 2026-11-23 21:15 | no |
+| [`e160-wallbreaker-superorganism-2026-11-23`](bundles/e160-wallbreaker-superorganism-2026-11-23/) | OMEGA-000000089 | 2026-11-23 21:15 | no |
 | [`e154-claude-research-r2-2026-11-23`](bundles/e154-claude-research-r2-2026-11-23/) | OMEGA-000000087 | 2026-11-23 21:15 | yes |
 | [`e155-superorganism-preregistration-2026-11-23`](bundles/e155-superorganism-preregistration-2026-11-23/) | OMEGA-000000086 | 2026-11-23 21:15 | yes |
+| [`e156-atlas-replication-2026-11-23`](bundles/e156-atlas-replication-2026-11-23/) | OMEGA-000000085 | 2026-11-23 21:15 | yes |
 | [`e151-self-writing-research-2026-11-23`](bundles/e151-self-writing-research-2026-11-23/) | OMEGA-000000084 | 2026-11-23 21:14 | yes |
 | [`e152-compounding-code-2026-11-23`](bundles/e152-compounding-code-2026-11-23/) | OMEGA-000000083 | 2026-11-23 21:13 | yes |
+| [`e150-recursive-research-2026-11-22`](bundles/e150-recursive-research-2026-11-22/) | OMEGA-000000082 | 2026-11-23 21:12 | yes |
 | [`e147-diagnosing-proposer-2026-11-22`](bundles/e147-diagnosing-proposer-2026-11-22/) | OMEGA-000000079 | 2026-11-23 21:11 | yes |
 | [`e146-rsi-acceptance-fix-2026-11-22`](bundles/e146-rsi-acceptance-fix-2026-11-22/) | OMEGA-000000078 | 2026-11-23 21:11 | yes |
 | [`e145-mass-scale-research-2026-11-22`](bundles/e145-mass-scale-research-2026-11-22/) | OMEGA-000000077 | 2026-11-23 21:11 | yes |
-| [`e136-rsi-2026-11-21`](bundles/e136-rsi-2026-11-21/) | OMEGA-000000076 | 2026-11-23 21:11 | rebuilt after seal |
-| [`e131-rsi-2026-11-21`](bundles/e131-rsi-2026-11-21/) | OMEGA-000000073 | 2026-11-23 21:11 | rebuilt after seal |
-| [`e132-rsi-2026-11-21`](bundles/e132-rsi-2026-11-21/) | OMEGA-000000074 | 2026-11-23 21:11 | rebuilt after seal |
-| [`e135-rsi-2026-11-21`](bundles/e135-rsi-2026-11-21/) | OMEGA-000000075 | 2026-11-23 21:11 | rebuilt after seal |
-| [`e130-rsi-2026-11-21`](bundles/e130-rsi-2026-11-21/) | OMEGA-000000072 | 2026-11-23 21:11 | rebuilt after seal |
-| [`e129-rsi-2026-11-21`](bundles/e129-rsi-2026-11-21/) | OMEGA-000000071 | 2026-11-23 21:11 | rebuilt after seal |
-| [`e95-recursive-intelligence-2026-11-18`](bundles/e95-recursive-intelligence-2026-11-18/) | OMEGA-000000070 | 2026-11-23 21:11 | rebuilt after seal |
-| [`dsd-depth-scaling-2026-12-01`](bundles/dsd-depth-scaling-2026-12-01/) | OMEGA-000001344 |  | yes |
+| [`e136-rsi-2026-11-21`](bundles/e136-rsi-2026-11-21/) | OMEGA-000000076 | 2026-11-23 21:11 | no |
+| [`e131-rsi-2026-11-21`](bundles/e131-rsi-2026-11-21/) | OMEGA-000000073 | 2026-11-23 21:11 | no |
+| [`e132-rsi-2026-11-21`](bundles/e132-rsi-2026-11-21/) | OMEGA-000000074 | 2026-11-23 21:11 | no |
+| [`e135-rsi-2026-11-21`](bundles/e135-rsi-2026-11-21/) | OMEGA-000000075 | 2026-11-23 21:11 | no |
+| [`e130-rsi-2026-11-21`](bundles/e130-rsi-2026-11-21/) | OMEGA-000000072 | 2026-11-23 21:11 | no |
+| [`e129-rsi-2026-11-21`](bundles/e129-rsi-2026-11-21/) | OMEGA-000000071 | 2026-11-23 21:11 | no |
+| [`e95-recursive-intelligence-2026-11-18`](bundles/e95-recursive-intelligence-2026-11-18/) | OMEGA-000000070 | 2026-11-23 21:11 | no |
+| [`dsd-depth-scaling-2026-12-01`](bundles/dsd-depth-scaling-2026-12-01/) | OMEGA-000001344 | — | yes |

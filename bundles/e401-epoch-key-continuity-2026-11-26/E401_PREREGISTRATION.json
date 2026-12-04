@@ -1,0 +1,56 @@
+{
+ "schema": "cain42.e401.preregistration.v1",
+ "evolution": "E401",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T20:13:43Z",
+ "head_at_freeze": "4d08660ff77d234b5df97825e4d465241d2be25c",
+ "title": "Epoch Key Rotation and Continuity: A Chain Is Only Continuous If Every Key Transition Is Proven",
+ "question": "E400-R chains epoch roots under one study key. When the epoch key rotates, how does a reader prove the next epoch belongs to the same log, and what stops the old key from signing new epochs?",
+ "motivation": "the lifecycle gap after E400-R: key rotation, transition proof and revocation.",
+ "design": {
+  "instances": "2 salts x 12 stores = 24 sealed; 8 development stores",
+  "epochs": 12,
+  "rotate_every": 4,
+  "policies": [
+   "NO_ROTATION",
+   "NO_LINK",
+   "LINKED",
+   "LINKED_REVOKE"
+  ],
+  "attacks": [
+   "FORGE_EPOCH_OLD",
+   "TRANSITION_ONE_SIG",
+   "STRIP_TRANSITION",
+   "FORGE_WITH_SINGLE_KEY"
+  ],
+  "verdict_rule": "EPOCH_KEY_CONTINUITY_SUPPORTED iff H1-H6 and H8 pass; H7 external review is BLOCKED"
+ },
+ "hypotheses": {
+  "H1_no_rotation_is_forgeable": "a single key verifies the chain but accepts a forged epoch in 12/12 primary instances",
+  "H2_rotation_without_link_breaks": "rotation without a transition breaks continuity at both boundaries in 12/12",
+  "H3_linked_rotation_verifies": "a transition signed by both keys (2 transitions) verifies all 12 epochs in 12/12",
+  "H4_revocation_stops_the_old_key": "only the revoked policy rejects an epoch signed by the old key after rotation in 12/12",
+  "H5_partial_transitions_rejected": "a one-signature transition and a stripped transition are rejected in 12/12",
+  "H6_replication": "H1-H5 and H8 all hold on the 12 replication instances",
+  "H7_external_review": "external review is BLOCKED",
+  "H8_dev_selection": "development-only selection chooses LINKED_REVOKE; on the sealed set it has a full chain, rejects the old key and uses the fewest transitions in 12/12"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e401/run.py": "4a7b31d0c7acd14f732611dc75d72fdf1b7c118b71e58a37371df2a9ff7109a7"
+ },
+ "dependency_sha256": {},
+ "salt_commitment_sha256": {
+  "primary": "7c0a21ed71186ad144a52d9865b34f241e4f263ffb18d8bb43f1fa99df3fd928",
+  "replication": "6ca6f48004adc0b3696e1bcde57d10e3c4585d9527d9f2120ed5c242e3c37b94"
+ },
+ "limits": [
+  "design-property table over constructed stores on one host; signatures and roots modelled",
+  "three keys and two rotations only; rotation on compromise is not modelled",
+  "the reader knows the initial key out of band; a deployment needs a pinned root of trust",
+  "revocation is a policy check, not a distributed revocation service",
+  "every value is exact; no network or key-service latency is priced",
+  "one host; 0 model calls; $0 API; 0 weights",
+  "engine source withheld; the standalone verifier recomputes every cell and the verdict",
+  "external reviewer NOT OBTAINED; no third-party audit; not general intelligence"
+ ]
+}

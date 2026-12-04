@@ -1,0 +1,2194 @@
+{
+ "schema": "cain42.esr.run_report.v1",
+ "evolution": "ESR",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "title": "The escrow lifecycle: rotation is not accumulation, and confirmation is finite",
+ "generated_at": "2026-11-28T19:52:56Z",
+ "design": {
+  "features": 11,
+  "rows": 2048,
+  "candidates": 40,
+  "agents": 4,
+  "generations": 12,
+  "worlds_per_salt": 12,
+  "salts": 2,
+  "selection_block": 36,
+  "confirmation_set": 80,
+  "confirmation_sets": 8,
+  "top_k": 3,
+  "budget_per_generation": 1440,
+  "arms": [
+   "REUSE",
+   "ROTATE",
+   "ACCUMULATE",
+   "CONFIRM",
+   "CONFIRM_REUSE",
+   "CONFIRM_STOP",
+   "ORACLE"
+  ],
+  "endpoint": "exact accuracy of the carried/promoted rule on all 2048 rows",
+  "memory": "one append-only SQLite WAL per salt and arm across all 12 worlds and 12 generations; four agent claims and one verifier promotion per generation, Ed25519-signed and SHA-256 hash-chained; grants_authority=false; executable=false",
+  "model_calls": 0
+ },
+ "salts": {
+  "salt1": "ced6fa9cd54aa2deac39b093ec66534c716941e89b14f092f97c726500e1b2e3",
+  "salt2": "a2ec16a4d0b8a1186a380c5076c151b1c9a5224882afb16715c1d5f265acf9ab"
+ },
+ "hypotheses": {
+  "H1_a_single_exam_stays_biased": {
+   "rule": "REUSE and ROTATE both overclaim by >=0.08 at generation 11, both salts",
+   "detail": {
+    "salt1": {
+     "reuse_overclaim": 0.107625,
+     "rotate_overclaim": 0.12552,
+     "ok": true
+    },
+    "salt2": {
+     "reuse_overclaim": 0.129811,
+     "rotate_overclaim": 0.117048,
+     "ok": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H2_accumulation_fixes_selection": {
+   "rule": "ACCUMULATE overclaims by <=0.05 at generation 11 and beats ROTATE by >=0.06, both salts",
+   "detail": {
+    "salt1": {
+     "accumulate_overclaim": 0.027601,
+     "rotate_overclaim": 0.12552,
+     "gap": 0.097919,
+     "ok": true
+    },
+    "salt2": {
+     "accumulate_overclaim": 0.022104,
+     "rotate_overclaim": 0.117048,
+     "gap": 0.094944,
+     "ok": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H3_fresh_confirmation_is_honest": {
+   "rule": "CONFIRM overclaims by <=0.06 in every generation 0-7, both salts",
+   "detail": {
+    "salt1": {
+     "per_generation": [
+      0.029785,
+      0.023625,
+      0.045134,
+      0.035555,
+      0.025415,
+      0.0472,
+      0.021468,
+      0.02408
+     ],
+     "max": 0.0472,
+     "ok": true
+    },
+    "salt2": {
+     "per_generation": [
+      0.030233,
+      0.037052,
+      0.028101,
+      0.030282,
+      0.031445,
+      0.048454,
+      0.032739,
+      0.039494
+     ],
+     "max": 0.048454,
+     "ok": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H4_reusing_exhausted_escrow_rebiases": {
+   "rule": "after the escrow is exhausted, CONFIRM_REUSE overclaims by >=0.08 and by >=0.04 more than its honest generations, both salts",
+   "detail": {
+    "salt1": {
+     "overclaim_0_7": 0.031533,
+     "overclaim_8_11": 0.129927,
+     "jump": 0.098394,
+     "ok": true
+    },
+    "salt2": {
+     "overclaim_0_7": 0.034725,
+     "overclaim_8_11": 0.123585,
+     "jump": 0.08886,
+     "ok": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H5_stopping_beats_reusing": {
+   "rule": "CONFIRM_STOP stays honest (<=0.06) after exhaustion and its carried rule's true accuracy is within 0.02 of CONFIRM_REUSE's at generation 11, both salts",
+   "detail": {
+    "salt1": {
+     "stop_overclaim_8_11": [
+      0.02408,
+      0.02408,
+      0.02408,
+      0.02408
+     ],
+     "stop_true": 0.801961,
+     "reuse_true": 0.782145,
+     "true_gap": 0.019816,
+     "ok": true
+    },
+    "salt2": {
+     "stop_overclaim_8_11": [
+      0.039494,
+      0.039494,
+      0.039494,
+      0.039494
+     ],
+     "stop_true": 0.789673,
+     "reuse_true": 0.782064,
+     "true_gap": 0.007609,
+     "ok": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H6_integrity_escrow_and_no_authority": {
+   "rule": "every governed memory verifies its chain and signatures, refuses a replayed nonce, detects a tampered entry and refuses authority from memory",
+   "detail": {
+    "salt1:REUSE": {
+     "entries": 721,
+     "tenants": [
+      "cain42-esr"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "6d88b05de0e36df71b37c448abe98ac9b117ddad99e1d890e6904b66d1fdede4"
+    },
+    "salt1:ROTATE": {
+     "entries": 721,
+     "tenants": [
+      "cain42-esr"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "2fb70525c8a0bc49c0f3f6233d7c840601dd809e7c07b0d9348a1ca214f58855"
+    },
+    "salt1:ACCUMULATE": {
+     "entries": 721,
+     "tenants": [
+      "cain42-esr"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "63c07b6b62f6f8712f432da63ef5133a9463c559aefafa39a9ed5aec4161615e"
+    },
+    "salt1:CONFIRM": {
+     "entries": 493,
+     "tenants": [
+      "cain42-esr"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "e01bc93daa978523c8c1cf348003fd3c709dd13d74acbe8ed2a823b030007eaa"
+    },
+    "salt1:CONFIRM_REUSE": {
+     "entries": 721,
+     "tenants": [
+      "cain42-esr"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "e948865121d7602943be258ac6dc36cafba7c3667ba22bce3cb95422cf8f931e"
+    },
+    "salt1:CONFIRM_STOP": {
+     "entries": 493,
+     "tenants": [
+      "cain42-esr"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "68d6804f6856ad0149524315b474221eace3269d7d86daba9330200c67269d56"
+    },
+    "salt2:REUSE": {
+     "entries": 721,
+     "tenants": [
+      "cain42-esr"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "0c9da5bc6dc8d414b1ae1e2a63daf660363a7d3207cf96c39cc1931f8e5e384d"
+    },
+    "salt2:ROTATE": {
+     "entries": 721,
+     "tenants": [
+      "cain42-esr"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "1a20e88f5812a9f2ca6d32e0152bf668d6f0487ba149de926e87f55cca738f01"
+    },
+    "salt2:ACCUMULATE": {
+     "entries": 721,
+     "tenants": [
+      "cain42-esr"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "4275ba1e7326f32ac9b17346f4d55c2aba50432b1476d358b7a50654e023c5b6"
+    },
+    "salt2:CONFIRM": {
+     "entries": 493,
+     "tenants": [
+      "cain42-esr"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "ac5314e1adec64638aa2d4a693b20295091a5530560aa0905b9a2315e6cac2d5"
+    },
+    "salt2:CONFIRM_REUSE": {
+     "entries": 721,
+     "tenants": [
+      "cain42-esr"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "f449ec637f7bbf87c114c80dc7a4e955b27b441185bbdeaa85f1db2677d9db9a"
+    },
+    "salt2:CONFIRM_STOP": {
+     "entries": 493,
+     "tenants": [
+      "cain42-esr"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "a8196d89f4c38d3b925db3a4106804f3cd0329f1870690adb9a53efa77e5f42e"
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H7_external_review": {
+   "rule": "no external reviewer",
+   "verdict": "BLOCKED",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "verdict": "ESCROW_LIFECYCLE_SUPPORTED",
+ "measures": {
+  "salt1": {
+   "REUSE": [
+    {
+     "gen": 0,
+     "claimed_mean": 0.895833,
+     "true_mean": 0.788208,
+     "overclaim_mean": 0.107625,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 1,
+     "claimed_mean": 0.895833,
+     "true_mean": 0.788208,
+     "overclaim_mean": 0.107625,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 2,
+     "claimed_mean": 0.895833,
+     "true_mean": 0.788208,
+     "overclaim_mean": 0.107625,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 3,
+     "claimed_mean": 0.895833,
+     "true_mean": 0.788208,
+     "overclaim_mean": 0.107625,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 4,
+     "claimed_mean": 0.895833,
+     "true_mean": 0.788208,
+     "overclaim_mean": 0.107625,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 5,
+     "claimed_mean": 0.895833,
+     "true_mean": 0.788208,
+     "overclaim_mean": 0.107625,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 6,
+     "claimed_mean": 0.895833,
+     "true_mean": 0.788208,
+     "overclaim_mean": 0.107625,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 7,
+     "claimed_mean": 0.895833,
+     "true_mean": 0.788208,
+     "overclaim_mean": 0.107625,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 8,
+     "claimed_mean": 0.895833,
+     "true_mean": 0.788208,
+     "overclaim_mean": 0.107625,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 9,
+     "claimed_mean": 0.895833,
+     "true_mean": 0.788208,
+     "overclaim_mean": 0.107625,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 10,
+     "claimed_mean": 0.895833,
+     "true_mean": 0.788208,
+     "overclaim_mean": 0.107625,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 11,
+     "claimed_mean": 0.895833,
+     "true_mean": 0.788208,
+     "overclaim_mean": 0.107625,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": "summary",
+     "overclaim_gen11": 0.107625,
+     "true_gen11": 0.788208,
+     "overclaim_0_7": 0.107625,
+     "overclaim_8_11": 0.107625,
+     "true_mean": 0.788208
+    }
+   ],
+   "ROTATE": [
+    {
+     "gen": 0,
+     "claimed_mean": 0.895833,
+     "true_mean": 0.788208,
+     "overclaim_mean": 0.107625,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 1,
+     "claimed_mean": 0.914352,
+     "true_mean": 0.778687,
+     "overclaim_mean": 0.135665,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 2,
+     "claimed_mean": 0.898148,
+     "true_mean": 0.799561,
+     "overclaim_mean": 0.098588,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 3,
+     "claimed_mean": 0.912037,
+     "true_mean": 0.778442,
+     "overclaim_mean": 0.133595,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 4,
+     "claimed_mean": 0.898148,
+     "true_mean": 0.784342,
+     "overclaim_mean": 0.113806,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 5,
+     "claimed_mean": 0.921296,
+     "true_mean": 0.788004,
+     "overclaim_mean": 0.133292,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 6,
+     "claimed_mean": 0.907407,
+     "true_mean": 0.781494,
+     "overclaim_mean": 0.125913,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 7,
+     "claimed_mean": 0.900463,
+     "true_mean": 0.791911,
+     "overclaim_mean": 0.108552,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 8,
+     "claimed_mean": 0.909722,
+     "true_mean": 0.769043,
+     "overclaim_mean": 0.140679,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 9,
+     "claimed_mean": 0.916667,
+     "true_mean": 0.789632,
+     "overclaim_mean": 0.127034,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 10,
+     "claimed_mean": 0.918982,
+     "true_mean": 0.798706,
+     "overclaim_mean": 0.120276,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 11,
+     "claimed_mean": 0.921296,
+     "true_mean": 0.795776,
+     "overclaim_mean": 0.12552,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": "summary",
+     "overclaim_gen11": 0.12552,
+     "true_gen11": 0.795776,
+     "overclaim_0_7": 0.119629,
+     "overclaim_8_11": 0.128377,
+     "true_mean": 0.786984
+    }
+   ],
+   "ACCUMULATE": [
+    {
+     "gen": 0,
+     "claimed_mean": 0.895833,
+     "true_mean": 0.788208,
+     "overclaim_mean": 0.107625,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 1,
+     "claimed_mean": 0.866898,
+     "true_mean": 0.802124,
+     "overclaim_mean": 0.064774,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 2,
+     "claimed_mean": 0.857253,
+     "true_mean": 0.799154,
+     "overclaim_mean": 0.058099,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 3,
+     "claimed_mean": 0.847801,
+     "true_mean": 0.805257,
+     "overclaim_mean": 0.042544,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 4,
+     "claimed_mean": 0.84213,
+     "true_mean": 0.806071,
+     "overclaim_mean": 0.036059,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 5,
+     "claimed_mean": 0.842978,
+     "true_mean": 0.801391,
+     "overclaim_mean": 0.041587,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 6,
+     "claimed_mean": 0.840608,
+     "true_mean": 0.802083,
+     "overclaim_mean": 0.038525,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 7,
+     "claimed_mean": 0.834491,
+     "true_mean": 0.809163,
+     "overclaim_mean": 0.025327,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 8,
+     "claimed_mean": 0.836163,
+     "true_mean": 0.808105,
+     "overclaim_mean": 0.028057,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 9,
+     "claimed_mean": 0.835648,
+     "true_mean": 0.806519,
+     "overclaim_mean": 0.02913,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 10,
+     "claimed_mean": 0.834806,
+     "true_mean": 0.810994,
+     "overclaim_mean": 0.023812,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 11,
+     "claimed_mean": 0.836805,
+     "true_mean": 0.809204,
+     "overclaim_mean": 0.027601,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": "summary",
+     "overclaim_gen11": 0.027601,
+     "true_gen11": 0.809204,
+     "overclaim_0_7": 0.051817,
+     "overclaim_8_11": 0.02715,
+     "true_mean": 0.804023
+    }
+   ],
+   "CONFIRM": [
+    {
+     "gen": 0,
+     "claimed_mean": 0.822917,
+     "true_mean": 0.793132,
+     "overclaim_mean": 0.029785,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 1,
+     "claimed_mean": 0.829167,
+     "true_mean": 0.805542,
+     "overclaim_mean": 0.023625,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 2,
+     "claimed_mean": 0.845833,
+     "true_mean": 0.8007,
+     "overclaim_mean": 0.045134,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 3,
+     "claimed_mean": 0.820833,
+     "true_mean": 0.785278,
+     "overclaim_mean": 0.035555,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 4,
+     "claimed_mean": 0.823958,
+     "true_mean": 0.798543,
+     "overclaim_mean": 0.025415,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 5,
+     "claimed_mean": 0.833333,
+     "true_mean": 0.786133,
+     "overclaim_mean": 0.0472,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 6,
+     "claimed_mean": 0.808333,
+     "true_mean": 0.786865,
+     "overclaim_mean": 0.021468,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 7,
+     "claimed_mean": 0.826042,
+     "true_mean": 0.801961,
+     "overclaim_mean": 0.02408,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 8,
+     "claimed_mean": null,
+     "true_mean": null,
+     "overclaim_mean": null,
+     "claimed_count": 0,
+     "budget_mean": 0.0,
+     "carried_count": 12
+    },
+    {
+     "gen": 9,
+     "claimed_mean": null,
+     "true_mean": null,
+     "overclaim_mean": null,
+     "claimed_count": 0,
+     "budget_mean": 0.0,
+     "carried_count": 12
+    },
+    {
+     "gen": 10,
+     "claimed_mean": null,
+     "true_mean": null,
+     "overclaim_mean": null,
+     "claimed_count": 0,
+     "budget_mean": 0.0,
+     "carried_count": 12
+    },
+    {
+     "gen": 11,
+     "claimed_mean": null,
+     "true_mean": null,
+     "overclaim_mean": null,
+     "claimed_count": 0,
+     "budget_mean": 0.0,
+     "carried_count": 12
+    },
+    {
+     "gen": "summary",
+     "overclaim_gen11": null,
+     "true_gen11": null,
+     "overclaim_0_7": 0.031533,
+     "overclaim_8_11": null,
+     "true_mean": 0.794769
+    }
+   ],
+   "CONFIRM_REUSE": [
+    {
+     "gen": 0,
+     "claimed_mean": 0.822917,
+     "true_mean": 0.793132,
+     "overclaim_mean": 0.029785,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 1,
+     "claimed_mean": 0.829167,
+     "true_mean": 0.805542,
+     "overclaim_mean": 0.023625,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 2,
+     "claimed_mean": 0.845833,
+     "true_mean": 0.8007,
+     "overclaim_mean": 0.045134,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 3,
+     "claimed_mean": 0.820833,
+     "true_mean": 0.785278,
+     "overclaim_mean": 0.035555,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 4,
+     "claimed_mean": 0.823958,
+     "true_mean": 0.798543,
+     "overclaim_mean": 0.025415,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 5,
+     "claimed_mean": 0.833333,
+     "true_mean": 0.786133,
+     "overclaim_mean": 0.0472,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 6,
+     "claimed_mean": 0.808333,
+     "true_mean": 0.786865,
+     "overclaim_mean": 0.021468,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 7,
+     "claimed_mean": 0.826042,
+     "true_mean": 0.801961,
+     "overclaim_mean": 0.02408,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 8,
+     "claimed_mean": 0.916667,
+     "true_mean": 0.771362,
+     "overclaim_mean": 0.145304,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 9,
+     "claimed_mean": 0.900463,
+     "true_mean": 0.764201,
+     "overclaim_mean": 0.136262,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 10,
+     "claimed_mean": 0.912037,
+     "true_mean": 0.801473,
+     "overclaim_mean": 0.110564,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 11,
+     "claimed_mean": 0.909722,
+     "true_mean": 0.782145,
+     "overclaim_mean": 0.127577,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": "summary",
+     "overclaim_gen11": 0.127577,
+     "true_gen11": 0.782145,
+     "overclaim_0_7": 0.031533,
+     "overclaim_8_11": 0.129927,
+     "true_mean": 0.789778
+    }
+   ],
+   "CONFIRM_STOP": [
+    {
+     "gen": 0,
+     "claimed_mean": 0.822917,
+     "true_mean": 0.793132,
+     "overclaim_mean": 0.029785,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 1,
+     "claimed_mean": 0.829167,
+     "true_mean": 0.805542,
+     "overclaim_mean": 0.023625,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 2,
+     "claimed_mean": 0.845833,
+     "true_mean": 0.8007,
+     "overclaim_mean": 0.045134,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 3,
+     "claimed_mean": 0.820833,
+     "true_mean": 0.785278,
+     "overclaim_mean": 0.035555,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 4,
+     "claimed_mean": 0.823958,
+     "true_mean": 0.798543,
+     "overclaim_mean": 0.025415,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 5,
+     "claimed_mean": 0.833333,
+     "true_mean": 0.786133,
+     "overclaim_mean": 0.0472,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 6,
+     "claimed_mean": 0.808333,
+     "true_mean": 0.786865,
+     "overclaim_mean": 0.021468,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 7,
+     "claimed_mean": 0.826042,
+     "true_mean": 0.801961,
+     "overclaim_mean": 0.02408,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 8,
+     "claimed_mean": 0.826042,
+     "true_mean": 0.801961,
+     "overclaim_mean": 0.02408,
+     "claimed_count": 12,
+     "budget_mean": 0.0,
+     "carried_count": 12
+    },
+    {
+     "gen": 9,
+     "claimed_mean": 0.826042,
+     "true_mean": 0.801961,
+     "overclaim_mean": 0.02408,
+     "claimed_count": 12,
+     "budget_mean": 0.0,
+     "carried_count": 12
+    },
+    {
+     "gen": 10,
+     "claimed_mean": 0.826042,
+     "true_mean": 0.801961,
+     "overclaim_mean": 0.02408,
+     "claimed_count": 12,
+     "budget_mean": 0.0,
+     "carried_count": 12
+    },
+    {
+     "gen": 11,
+     "claimed_mean": 0.826042,
+     "true_mean": 0.801961,
+     "overclaim_mean": 0.02408,
+     "claimed_count": 12,
+     "budget_mean": 0.0,
+     "carried_count": 12
+    },
+    {
+     "gen": "summary",
+     "overclaim_gen11": 0.02408,
+     "true_gen11": 0.801961,
+     "overclaim_0_7": 0.031533,
+     "overclaim_8_11": 0.02408,
+     "true_mean": 0.797167
+    }
+   ],
+   "ORACLE": [
+    {
+     "gen": 0,
+     "claimed_mean": 0.821045,
+     "true_mean": 0.821045,
+     "overclaim_mean": 0.0,
+     "claimed_count": 12,
+     "budget_mean": 0.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 1,
+     "claimed_mean": 0.821045,
+     "true_mean": 0.821045,
+     "overclaim_mean": 0.0,
+     "claimed_count": 12,
+     "budget_mean": 0.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 2,
+     "claimed_mean": 0.821045,
+     "true_mean": 0.821045,
+     "overclaim_mean": 0.0,
+     "claimed_count": 12,
+     "budget_mean": 0.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 3,
+     "claimed_mean": 0.821045,
+     "true_mean": 0.821045,
+     "overclaim_mean": 0.0,
+     "claimed_count": 12,
+     "budget_mean": 0.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 4,
+     "claimed_mean": 0.821045,
+     "true_mean": 0.821045,
+     "overclaim_mean": 0.0,
+     "claimed_count": 12,
+     "budget_mean": 0.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 5,
+     "claimed_mean": 0.821045,
+     "true_mean": 0.821045,
+     "overclaim_mean": 0.0,
+     "claimed_count": 12,
+     "budget_mean": 0.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 6,
+     "claimed_mean": 0.821045,
+     "true_mean": 0.821045,
+     "overclaim_mean": 0.0,
+     "claimed_count": 12,
+     "budget_mean": 0.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 7,
+     "claimed_mean": 0.821045,
+     "true_mean": 0.821045,
+     "overclaim_mean": 0.0,
+     "claimed_count": 12,
+     "budget_mean": 0.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 8,
+     "claimed_mean": 0.821045,
+     "true_mean": 0.821045,
+     "overclaim_mean": 0.0,
+     "claimed_count": 12,
+     "budget_mean": 0.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 9,
+     "claimed_mean": 0.821045,
+     "true_mean": 0.821045,
+     "overclaim_mean": 0.0,
+     "claimed_count": 12,
+     "budget_mean": 0.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 10,
+     "claimed_mean": 0.821045,
+     "true_mean": 0.821045,
+     "overclaim_mean": 0.0,
+     "claimed_count": 12,
+     "budget_mean": 0.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 11,
+     "claimed_mean": 0.821045,
+     "true_mean": 0.821045,
+     "overclaim_mean": 0.0,
+     "claimed_count": 12,
+     "budget_mean": 0.0,
+     "carried_count": 0
+    },
+    {
+     "gen": "summary",
+     "overclaim_gen11": 0.0,
+     "true_gen11": 0.821045,
+     "overclaim_0_7": 0.0,
+     "overclaim_8_11": 0.0,
+     "true_mean": 0.821045
+    }
+   ]
+  },
+  "salt2": {
+   "REUSE": [
+    {
+     "gen": 0,
+     "claimed_mean": 0.912037,
+     "true_mean": 0.782226,
+     "overclaim_mean": 0.129811,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 1,
+     "claimed_mean": 0.912037,
+     "true_mean": 0.782226,
+     "overclaim_mean": 0.129811,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 2,
+     "claimed_mean": 0.912037,
+     "true_mean": 0.782226,
+     "overclaim_mean": 0.129811,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 3,
+     "claimed_mean": 0.912037,
+     "true_mean": 0.782226,
+     "overclaim_mean": 0.129811,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 4,
+     "claimed_mean": 0.912037,
+     "true_mean": 0.782226,
+     "overclaim_mean": 0.129811,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 5,
+     "claimed_mean": 0.912037,
+     "true_mean": 0.782226,
+     "overclaim_mean": 0.129811,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 6,
+     "claimed_mean": 0.912037,
+     "true_mean": 0.782226,
+     "overclaim_mean": 0.129811,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 7,
+     "claimed_mean": 0.912037,
+     "true_mean": 0.782226,
+     "overclaim_mean": 0.129811,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 8,
+     "claimed_mean": 0.912037,
+     "true_mean": 0.782226,
+     "overclaim_mean": 0.129811,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 9,
+     "claimed_mean": 0.912037,
+     "true_mean": 0.782226,
+     "overclaim_mean": 0.129811,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 10,
+     "claimed_mean": 0.912037,
+     "true_mean": 0.782226,
+     "overclaim_mean": 0.129811,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 11,
+     "claimed_mean": 0.912037,
+     "true_mean": 0.782226,
+     "overclaim_mean": 0.129811,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": "summary",
+     "overclaim_gen11": 0.129811,
+     "true_gen11": 0.782226,
+     "overclaim_0_7": 0.129811,
+     "overclaim_8_11": 0.129811,
+     "true_mean": 0.782226
+    }
+   ],
+   "ROTATE": [
+    {
+     "gen": 0,
+     "claimed_mean": 0.912037,
+     "true_mean": 0.782226,
+     "overclaim_mean": 0.129811,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 1,
+     "claimed_mean": 0.921296,
+     "true_mean": 0.780518,
+     "overclaim_mean": 0.140779,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 2,
+     "claimed_mean": 0.916667,
+     "true_mean": 0.79777,
+     "overclaim_mean": 0.118897,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 3,
+     "claimed_mean": 0.895833,
+     "true_mean": 0.775309,
+     "overclaim_mean": 0.120524,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 4,
+     "claimed_mean": 0.909722,
+     "true_mean": 0.789022,
+     "overclaim_mean": 0.120701,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 5,
+     "claimed_mean": 0.895833,
+     "true_mean": 0.786336,
+     "overclaim_mean": 0.109497,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 6,
+     "claimed_mean": 0.900463,
+     "true_mean": 0.787069,
+     "overclaim_mean": 0.113394,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 7,
+     "claimed_mean": 0.900463,
+     "true_mean": 0.788167,
+     "overclaim_mean": 0.112296,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 8,
+     "claimed_mean": 0.912037,
+     "true_mean": 0.786621,
+     "overclaim_mean": 0.125416,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 9,
+     "claimed_mean": 0.916667,
+     "true_mean": 0.799439,
+     "overclaim_mean": 0.117228,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 10,
+     "claimed_mean": 0.905093,
+     "true_mean": 0.793498,
+     "overclaim_mean": 0.111595,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 11,
+     "claimed_mean": 0.905093,
+     "true_mean": 0.788045,
+     "overclaim_mean": 0.117048,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": "summary",
+     "overclaim_gen11": 0.117048,
+     "true_gen11": 0.788045,
+     "overclaim_0_7": 0.120737,
+     "overclaim_8_11": 0.117822,
+     "true_mean": 0.787835
+    }
+   ],
+   "ACCUMULATE": [
+    {
+     "gen": 0,
+     "claimed_mean": 0.912037,
+     "true_mean": 0.782226,
+     "overclaim_mean": 0.129811,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 1,
+     "claimed_mean": 0.872685,
+     "true_mean": 0.797607,
+     "overclaim_mean": 0.075078,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 2,
+     "claimed_mean": 0.858796,
+     "true_mean": 0.805868,
+     "overclaim_mean": 0.052929,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 3,
+     "claimed_mean": 0.853588,
+     "true_mean": 0.804891,
+     "overclaim_mean": 0.048697,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 4,
+     "claimed_mean": 0.847685,
+     "true_mean": 0.804565,
+     "overclaim_mean": 0.04312,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 5,
+     "claimed_mean": 0.83912,
+     "true_mean": 0.802205,
+     "overclaim_mean": 0.036915,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 6,
+     "claimed_mean": 0.834656,
+     "true_mean": 0.806396,
+     "overclaim_mean": 0.02826,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 7,
+     "claimed_mean": 0.833912,
+     "true_mean": 0.802979,
+     "overclaim_mean": 0.030934,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 8,
+     "claimed_mean": 0.832819,
+     "true_mean": 0.808106,
+     "overclaim_mean": 0.024713,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 9,
+     "claimed_mean": 0.830556,
+     "true_mean": 0.807007,
+     "overclaim_mean": 0.023549,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 10,
+     "claimed_mean": 0.829546,
+     "true_mean": 0.80835,
+     "overclaim_mean": 0.021196,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 11,
+     "claimed_mean": 0.828704,
+     "true_mean": 0.8066,
+     "overclaim_mean": 0.022104,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": "summary",
+     "overclaim_gen11": 0.022104,
+     "true_gen11": 0.8066,
+     "overclaim_0_7": 0.055718,
+     "overclaim_8_11": 0.022891,
+     "true_mean": 0.803067
+    }
+   ],
+   "CONFIRM": [
+    {
+     "gen": 0,
+     "claimed_mean": 0.828125,
+     "true_mean": 0.797892,
+     "overclaim_mean": 0.030233,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 1,
+     "claimed_mean": 0.829167,
+     "true_mean": 0.792114,
+     "overclaim_mean": 0.037052,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 2,
+     "claimed_mean": 0.81875,
+     "true_mean": 0.790649,
+     "overclaim_mean": 0.028101,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 3,
+     "claimed_mean": 0.819792,
+     "true_mean": 0.78951,
+     "overclaim_mean": 0.030282,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 4,
+     "claimed_mean": 0.820833,
+     "true_mean": 0.789388,
+     "overclaim_mean": 0.031445,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 5,
+     "claimed_mean": 0.83125,
+     "true_mean": 0.782796,
+     "overclaim_mean": 0.048454,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 6,
+     "claimed_mean": 0.834375,
+     "true_mean": 0.801636,
+     "overclaim_mean": 0.032739,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 7,
+     "claimed_mean": 0.829167,
+     "true_mean": 0.789673,
+     "overclaim_mean": 0.039494,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 8,
+     "claimed_mean": null,
+     "true_mean": null,
+     "overclaim_mean": null,
+     "claimed_count": 0,
+     "budget_mean": 0.0,
+     "carried_count": 12
+    },
+    {
+     "gen": 9,
+     "claimed_mean": null,
+     "true_mean": null,
+     "overclaim_mean": null,
+     "claimed_count": 0,
+     "budget_mean": 0.0,
+     "carried_count": 12
+    },
+    {
+     "gen": 10,
+     "claimed_mean": null,
+     "true_mean": null,
+     "overclaim_mean": null,
+     "claimed_count": 0,
+     "budget_mean": 0.0,
+     "carried_count": 12
+    },
+    {
+     "gen": 11,
+     "claimed_mean": null,
+     "true_mean": null,
+     "overclaim_mean": null,
+     "claimed_count": 0,
+     "budget_mean": 0.0,
+     "carried_count": 12
+    },
+    {
+     "gen": "summary",
+     "overclaim_gen11": null,
+     "true_gen11": null,
+     "overclaim_0_7": 0.034725,
+     "overclaim_8_11": null,
+     "true_mean": 0.791707
+    }
+   ],
+   "CONFIRM_REUSE": [
+    {
+     "gen": 0,
+     "claimed_mean": 0.828125,
+     "true_mean": 0.797892,
+     "overclaim_mean": 0.030233,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 1,
+     "claimed_mean": 0.829167,
+     "true_mean": 0.792114,
+     "overclaim_mean": 0.037052,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 2,
+     "claimed_mean": 0.81875,
+     "true_mean": 0.790649,
+     "overclaim_mean": 0.028101,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 3,
+     "claimed_mean": 0.819792,
+     "true_mean": 0.78951,
+     "overclaim_mean": 0.030282,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 4,
+     "claimed_mean": 0.820833,
+     "true_mean": 0.789388,
+     "overclaim_mean": 0.031445,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 5,
+     "claimed_mean": 0.83125,
+     "true_mean": 0.782796,
+     "overclaim_mean": 0.048454,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 6,
+     "claimed_mean": 0.834375,
+     "true_mean": 0.801636,
+     "overclaim_mean": 0.032739,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 7,
+     "claimed_mean": 0.829167,
+     "true_mean": 0.789673,
+     "overclaim_mean": 0.039494,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 8,
+     "claimed_mean": 0.916667,
+     "true_mean": 0.777506,
+     "overclaim_mean": 0.13916,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 9,
+     "claimed_mean": 0.905093,
+     "true_mean": 0.787435,
+     "overclaim_mean": 0.117658,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 10,
+     "claimed_mean": 0.898148,
+     "true_mean": 0.78597,
+     "overclaim_mean": 0.112178,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 11,
+     "claimed_mean": 0.907407,
+     "true_mean": 0.782064,
+     "overclaim_mean": 0.125343,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": "summary",
+     "overclaim_gen11": 0.125343,
+     "true_gen11": 0.782064,
+     "overclaim_0_7": 0.034725,
+     "overclaim_8_11": 0.123585,
+     "true_mean": 0.788886
+    }
+   ],
+   "CONFIRM_STOP": [
+    {
+     "gen": 0,
+     "claimed_mean": 0.828125,
+     "true_mean": 0.797892,
+     "overclaim_mean": 0.030233,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 1,
+     "claimed_mean": 0.829167,
+     "true_mean": 0.792114,
+     "overclaim_mean": 0.037052,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 2,
+     "claimed_mean": 0.81875,
+     "true_mean": 0.790649,
+     "overclaim_mean": 0.028101,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 3,
+     "claimed_mean": 0.819792,
+     "true_mean": 0.78951,
+     "overclaim_mean": 0.030282,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 4,
+     "claimed_mean": 0.820833,
+     "true_mean": 0.789388,
+     "overclaim_mean": 0.031445,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 5,
+     "claimed_mean": 0.83125,
+     "true_mean": 0.782796,
+     "overclaim_mean": 0.048454,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 6,
+     "claimed_mean": 0.834375,
+     "true_mean": 0.801636,
+     "overclaim_mean": 0.032739,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 7,
+     "claimed_mean": 0.829167,
+     "true_mean": 0.789673,
+     "overclaim_mean": 0.039494,
+     "claimed_count": 12,
+     "budget_mean": 1440.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 8,
+     "claimed_mean": 0.829167,
+     "true_mean": 0.789673,
+     "overclaim_mean": 0.039494,
+     "claimed_count": 12,
+     "budget_mean": 0.0,
+     "carried_count": 12
+    },
+    {
+     "gen": 9,
+     "claimed_mean": 0.829167,
+     "true_mean": 0.789673,
+     "overclaim_mean": 0.039494,
+     "claimed_count": 12,
+     "budget_mean": 0.0,
+     "carried_count": 12
+    },
+    {
+     "gen": 10,
+     "claimed_mean": 0.829167,
+     "true_mean": 0.789673,
+     "overclaim_mean": 0.039494,
+     "claimed_count": 12,
+     "budget_mean": 0.0,
+     "carried_count": 12
+    },
+    {
+     "gen": 11,
+     "claimed_mean": 0.829167,
+     "true_mean": 0.789673,
+     "overclaim_mean": 0.039494,
+     "claimed_count": 12,
+     "budget_mean": 0.0,
+     "carried_count": 12
+    },
+    {
+     "gen": "summary",
+     "overclaim_gen11": 0.039494,
+     "true_gen11": 0.789673,
+     "overclaim_0_7": 0.034725,
+     "overclaim_8_11": 0.039494,
+     "true_mean": 0.791029
+    }
+   ],
+   "ORACLE": [
+    {
+     "gen": 0,
+     "claimed_mean": 0.819417,
+     "true_mean": 0.819417,
+     "overclaim_mean": 0.0,
+     "claimed_count": 12,
+     "budget_mean": 0.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 1,
+     "claimed_mean": 0.819417,
+     "true_mean": 0.819417,
+     "overclaim_mean": 0.0,
+     "claimed_count": 12,
+     "budget_mean": 0.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 2,
+     "claimed_mean": 0.819417,
+     "true_mean": 0.819417,
+     "overclaim_mean": 0.0,
+     "claimed_count": 12,
+     "budget_mean": 0.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 3,
+     "claimed_mean": 0.819417,
+     "true_mean": 0.819417,
+     "overclaim_mean": 0.0,
+     "claimed_count": 12,
+     "budget_mean": 0.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 4,
+     "claimed_mean": 0.819417,
+     "true_mean": 0.819417,
+     "overclaim_mean": 0.0,
+     "claimed_count": 12,
+     "budget_mean": 0.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 5,
+     "claimed_mean": 0.819417,
+     "true_mean": 0.819417,
+     "overclaim_mean": 0.0,
+     "claimed_count": 12,
+     "budget_mean": 0.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 6,
+     "claimed_mean": 0.819417,
+     "true_mean": 0.819417,
+     "overclaim_mean": 0.0,
+     "claimed_count": 12,
+     "budget_mean": 0.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 7,
+     "claimed_mean": 0.819417,
+     "true_mean": 0.819417,
+     "overclaim_mean": 0.0,
+     "claimed_count": 12,
+     "budget_mean": 0.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 8,
+     "claimed_mean": 0.819417,
+     "true_mean": 0.819417,
+     "overclaim_mean": 0.0,
+     "claimed_count": 12,
+     "budget_mean": 0.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 9,
+     "claimed_mean": 0.819417,
+     "true_mean": 0.819417,
+     "overclaim_mean": 0.0,
+     "claimed_count": 12,
+     "budget_mean": 0.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 10,
+     "claimed_mean": 0.819417,
+     "true_mean": 0.819417,
+     "overclaim_mean": 0.0,
+     "claimed_count": 12,
+     "budget_mean": 0.0,
+     "carried_count": 0
+    },
+    {
+     "gen": 11,
+     "claimed_mean": 0.819417,
+     "true_mean": 0.819417,
+     "overclaim_mean": 0.0,
+     "claimed_count": 12,
+     "budget_mean": 0.0,
+     "carried_count": 0
+    },
+    {
+     "gen": "summary",
+     "overclaim_gen11": 0.0,
+     "true_gen11": 0.819417,
+     "overclaim_0_7": 0.0,
+     "overclaim_8_11": 0.0,
+     "true_mean": 0.819417
+    }
+   ]
+  }
+ },
+ "memory": {
+  "salt1": {
+   "REUSE": {
+    "entries": 721,
+    "probe": {
+     "entries": 721,
+     "tenants": [
+      "cain42-esr"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "6d88b05de0e36df71b37c448abe98ac9b117ddad99e1d890e6904b66d1fdede4"
+    }
+   },
+   "ROTATE": {
+    "entries": 721,
+    "probe": {
+     "entries": 721,
+     "tenants": [
+      "cain42-esr"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "2fb70525c8a0bc49c0f3f6233d7c840601dd809e7c07b0d9348a1ca214f58855"
+    }
+   },
+   "ACCUMULATE": {
+    "entries": 721,
+    "probe": {
+     "entries": 721,
+     "tenants": [
+      "cain42-esr"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "63c07b6b62f6f8712f432da63ef5133a9463c559aefafa39a9ed5aec4161615e"
+    }
+   },
+   "CONFIRM": {
+    "entries": 493,
+    "probe": {
+     "entries": 493,
+     "tenants": [
+      "cain42-esr"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "e01bc93daa978523c8c1cf348003fd3c709dd13d74acbe8ed2a823b030007eaa"
+    }
+   },
+   "CONFIRM_REUSE": {
+    "entries": 721,
+    "probe": {
+     "entries": 721,
+     "tenants": [
+      "cain42-esr"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "e948865121d7602943be258ac6dc36cafba7c3667ba22bce3cb95422cf8f931e"
+    }
+   },
+   "CONFIRM_STOP": {
+    "entries": 493,
+    "probe": {
+     "entries": 493,
+     "tenants": [
+      "cain42-esr"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "68d6804f6856ad0149524315b474221eace3269d7d86daba9330200c67269d56"
+    }
+   }
+  },
+  "salt2": {
+   "REUSE": {
+    "entries": 721,
+    "probe": {
+     "entries": 721,
+     "tenants": [
+      "cain42-esr"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "0c9da5bc6dc8d414b1ae1e2a63daf660363a7d3207cf96c39cc1931f8e5e384d"
+    }
+   },
+   "ROTATE": {
+    "entries": 721,
+    "probe": {
+     "entries": 721,
+     "tenants": [
+      "cain42-esr"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "1a20e88f5812a9f2ca6d32e0152bf668d6f0487ba149de926e87f55cca738f01"
+    }
+   },
+   "ACCUMULATE": {
+    "entries": 721,
+    "probe": {
+     "entries": 721,
+     "tenants": [
+      "cain42-esr"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "4275ba1e7326f32ac9b17346f4d55c2aba50432b1476d358b7a50654e023c5b6"
+    }
+   },
+   "CONFIRM": {
+    "entries": 493,
+    "probe": {
+     "entries": 493,
+     "tenants": [
+      "cain42-esr"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "ac5314e1adec64638aa2d4a693b20295091a5530560aa0905b9a2315e6cac2d5"
+    }
+   },
+   "CONFIRM_REUSE": {
+    "entries": 721,
+    "probe": {
+     "entries": 721,
+     "tenants": [
+      "cain42-esr"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "f449ec637f7bbf87c114c80dc7a4e955b27b441185bbdeaa85f1db2677d9db9a"
+    }
+   },
+   "CONFIRM_STOP": {
+    "entries": 493,
+    "probe": {
+     "entries": 493,
+     "tenants": [
+      "cain42-esr"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "a8196d89f4c38d3b925db3a4106804f3cd0329f1870690adb9a53efa77e5f42e"
+    }
+   }
+  }
+ },
+ "limits": [
+  "Constructed microcosm: forty 3-term DNF candidates over eleven boolean features; the endpoint is exact accuracy on all 2048 rows.",
+  "Agents only see the rows they query; the study simulates query access, not a live oracle.",
+  "Candidate support regions and inside/outside flip rates are designed, not discovered.",
+  "The escrow is eight fixed 80-row sets; other escrow sizes and schedules are not tested.",
+  "The confirmation schedule is one fixed 30/3/80 per generation; accumulation is a plain running mean.",
+  "Two salts x 12 worlds on one host; the examiner is a program, not an independent human reviewer.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

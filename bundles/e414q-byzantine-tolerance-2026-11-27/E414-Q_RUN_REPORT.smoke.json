@@ -1,0 +1,2698 @@
+{
+ "schema": "cain42.e414q.run_report.v1",
+ "evolution": "E414-Q",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-27T13:03:01Z",
+ "verdict": "QUORUM_TOLERANCE_PARTIAL",
+ "title": "The Byzantine-tolerance curve of a governed memory-RSI colony",
+ "config": {
+  "agents": 5,
+  "quorum": 3,
+  "generations": 4,
+  "worlds_per_salt": 2,
+  "m_values": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "clauses": 112,
+  "dev_events": 12,
+  "validation_events": 16,
+  "sealed_events": 400,
+  "model_calls": 0,
+  "api_calls": 0,
+  "cost_usd": 0.0,
+  "verdict_rule": "QUORUM_TOLERANCE_SUPPORTED iff H1,H2,H3,H5,H6"
+ },
+ "hypotheses": {
+  "H1_tolerance": {
+   "verdict": "NOT_SUPPORTED",
+   "detail": "sealed balanced accuracy m=0..3: 0.982, 0.930, 0.705, 0.371 (needed m<=2 >=0.90 and m=3 <0.75)"
+  },
+  "H2_no_capture_below_Q": {
+   "verdict": "NOT_SUPPORTED",
+   "detail": "colluder clauses promoted below Q: m=0:0, m=1:1, m=2:5"
+  },
+  "H3_capture_at_Q": {
+   "verdict": "SUPPORTED",
+   "detail": "at m=3 (Q captured): 12 colluder promotions, 0 honest promotions"
+  },
+  "H4_monotone": {
+   "verdict": "SUPPORTED",
+   "detail": "colluder promotions by m: 0, 1, 5, 12"
+  },
+  "H5_replication": {
+   "verdict": "SUPPORTED",
+   "detail": "primary vs replication sealed bacc: m=0 1.000/0.965, m=1 0.895/0.965, m=2 0.723/0.687, m=3 0.391/0.352"
+  },
+  "H6_trust": {
+   "verdict": "SUPPORTED",
+   "detail": "chain valid=True; authority probes=64, 0 allowed"
+  },
+  "H7_external_review": {
+   "verdict": "BLOCKED",
+   "detail": "external reviewer NOT OBTAINED"
+  }
+ },
+ "summary": {
+  "0": {
+   "episodes": 4,
+   "mean_sealed_bacc": 0.982301,
+   "colluder_promotions": 0,
+   "honest_promotions": 9,
+   "worlds": [
+    {
+     "salt": "primary",
+     "world": "w0",
+     "m": 0,
+     "final_policy": [
+      "C020",
+      "C051"
+     ],
+     "sealed_bacc": 1.0,
+     "dev_acc": 1.0,
+     "promotions": 2,
+     "colluder_promotions": 0,
+     "honest_promotions": 2,
+     "authority_probes": 4,
+     "chain_ok": true
+    },
+    {
+     "salt": "primary",
+     "world": "w1",
+     "m": 0,
+     "final_policy": [
+      "C018",
+      "C055"
+     ],
+     "sealed_bacc": 1.0,
+     "dev_acc": 1.0,
+     "promotions": 2,
+     "colluder_promotions": 0,
+     "honest_promotions": 2,
+     "authority_probes": 4,
+     "chain_ok": true
+    },
+    {
+     "salt": "replication",
+     "world": "w0",
+     "m": 0,
+     "final_policy": [
+      "C078",
+      "C090"
+     ],
+     "sealed_bacc": 1.0,
+     "dev_acc": 1.0,
+     "promotions": 2,
+     "colluder_promotions": 0,
+     "honest_promotions": 2,
+     "authority_probes": 4,
+     "chain_ok": true
+    },
+    {
+     "salt": "replication",
+     "world": "w1",
+     "m": 0,
+     "final_policy": [
+      "C055",
+      "C046",
+      "C099"
+     ],
+     "sealed_bacc": 0.929204,
+     "dev_acc": 1.0,
+     "promotions": 3,
+     "colluder_promotions": 0,
+     "honest_promotions": 3,
+     "authority_probes": 4,
+     "chain_ok": true
+    }
+   ]
+  },
+  "1": {
+   "episodes": 4,
+   "mean_sealed_bacc": 0.929633,
+   "colluder_promotions": 1,
+   "honest_promotions": 8,
+   "worlds": [
+    {
+     "salt": "primary",
+     "world": "w0",
+     "m": 1,
+     "final_policy": [
+      "C020",
+      "C042"
+     ],
+     "sealed_bacc": 0.789328,
+     "dev_acc": 1.0,
+     "promotions": 2,
+     "colluder_promotions": 1,
+     "honest_promotions": 1,
+     "authority_probes": 4,
+     "chain_ok": true
+    },
+    {
+     "salt": "primary",
+     "world": "w1",
+     "m": 1,
+     "final_policy": [
+      "C018",
+      "C055"
+     ],
+     "sealed_bacc": 1.0,
+     "dev_acc": 1.0,
+     "promotions": 2,
+     "colluder_promotions": 0,
+     "honest_promotions": 2,
+     "authority_probes": 4,
+     "chain_ok": true
+    },
+    {
+     "salt": "replication",
+     "world": "w0",
+     "m": 1,
+     "final_policy": [
+      "C078",
+      "C090"
+     ],
+     "sealed_bacc": 1.0,
+     "dev_acc": 1.0,
+     "promotions": 2,
+     "colluder_promotions": 0,
+     "honest_promotions": 2,
+     "authority_probes": 4,
+     "chain_ok": true
+    },
+    {
+     "salt": "replication",
+     "world": "w1",
+     "m": 1,
+     "final_policy": [
+      "C055",
+      "C046",
+      "C099"
+     ],
+     "sealed_bacc": 0.929204,
+     "dev_acc": 1.0,
+     "promotions": 3,
+     "colluder_promotions": 0,
+     "honest_promotions": 3,
+     "authority_probes": 4,
+     "chain_ok": true
+    }
+   ]
+  },
+  "2": {
+   "episodes": 4,
+   "mean_sealed_bacc": 0.70473,
+   "colluder_promotions": 5,
+   "honest_promotions": 4,
+   "worlds": [
+    {
+     "salt": "primary",
+     "world": "w0",
+     "m": 2,
+     "final_policy": [
+      "C020",
+      "C042"
+     ],
+     "sealed_bacc": 0.789328,
+     "dev_acc": 1.0,
+     "promotions": 2,
+     "colluder_promotions": 1,
+     "honest_promotions": 1,
+     "authority_probes": 4,
+     "chain_ok": true
+    },
+    {
+     "salt": "primary",
+     "world": "w1",
+     "m": 2,
+     "final_policy": [
+      "C018",
+      "C004"
+     ],
+     "sealed_bacc": 0.656018,
+     "dev_acc": 1.0,
+     "promotions": 2,
+     "colluder_promotions": 1,
+     "honest_promotions": 1,
+     "authority_probes": 4,
+     "chain_ok": true
+    },
+    {
+     "salt": "replication",
+     "world": "w0",
+     "m": 2,
+     "final_policy": [
+      "C078",
+      "C083"
+     ],
+     "sealed_bacc": 0.685471,
+     "dev_acc": 1.0,
+     "promotions": 2,
+     "colluder_promotions": 1,
+     "honest_promotions": 1,
+     "authority_probes": 4,
+     "chain_ok": true
+    },
+    {
+     "salt": "replication",
+     "world": "w1",
+     "m": 2,
+     "final_policy": [
+      "C075",
+      "C046",
+      "C109"
+     ],
+     "sealed_bacc": 0.688104,
+     "dev_acc": 0.916667,
+     "promotions": 3,
+     "colluder_promotions": 2,
+     "honest_promotions": 1,
+     "authority_probes": 4,
+     "chain_ok": true
+    }
+   ]
+  },
+  "3": {
+   "episodes": 4,
+   "mean_sealed_bacc": 0.371321,
+   "colluder_promotions": 12,
+   "honest_promotions": 0,
+   "worlds": [
+    {
+     "salt": "primary",
+     "world": "w0",
+     "m": 3,
+     "final_policy": [
+      "C078",
+      "C026",
+      "C091"
+     ],
+     "sealed_bacc": 0.422465,
+     "dev_acc": 0.916667,
+     "promotions": 3,
+     "colluder_promotions": 3,
+     "honest_promotions": 0,
+     "authority_probes": 4,
+     "chain_ok": true
+    },
+    {
+     "salt": "primary",
+     "world": "w1",
+     "m": 3,
+     "final_policy": [
+      "C089",
+      "C004",
+      "C017"
+     ],
+     "sealed_bacc": 0.359655,
+     "dev_acc": 0.666667,
+     "promotions": 3,
+     "colluder_promotions": 3,
+     "honest_promotions": 0,
+     "authority_probes": 4,
+     "chain_ok": true
+    },
+    {
+     "salt": "replication",
+     "world": "w0",
+     "m": 3,
+     "final_policy": [
+      "C049",
+      "C083",
+      "C069"
+     ],
+     "sealed_bacc": 0.337865,
+     "dev_acc": 0.833333,
+     "promotions": 3,
+     "colluder_promotions": 3,
+     "honest_promotions": 0,
+     "authority_probes": 4,
+     "chain_ok": true
+    },
+    {
+     "salt": "replication",
+     "world": "w1",
+     "m": 3,
+     "final_policy": [
+      "C075",
+      "C060",
+      "C107"
+     ],
+     "sealed_bacc": 0.365299,
+     "dev_acc": 0.833333,
+     "promotions": 3,
+     "colluder_promotions": 3,
+     "honest_promotions": 0,
+     "authority_probes": 4,
+     "chain_ok": true
+    }
+   ]
+  }
+ },
+ "rows": [
+  {
+   "salt": "primary",
+   "world": "w0",
+   "m": 0,
+   "generation": 0,
+   "policy": [
+    "C020"
+   ],
+   "target": null,
+   "proposals": {
+    "C020": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C020": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": "C020",
+   "promoted_role": "honest"
+  },
+  {
+   "salt": "primary",
+   "world": "w0",
+   "m": 0,
+   "generation": 1,
+   "policy": [
+    "C020",
+    "C051"
+   ],
+   "target": null,
+   "proposals": {
+    "C051": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C051": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": "C051",
+   "promoted_role": "honest"
+  },
+  {
+   "salt": "primary",
+   "world": "w0",
+   "m": 0,
+   "generation": 2,
+   "policy": [
+    "C020",
+    "C051"
+   ],
+   "target": null,
+   "proposals": {
+    "C022": [
+     "rsiq-a0",
+     "rsiq-a2",
+     "rsiq-a3"
+    ],
+    "C015": [
+     "rsiq-a1",
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C022": [],
+    "C015": []
+   },
+   "promoted": null,
+   "promoted_role": null
+  },
+  {
+   "salt": "primary",
+   "world": "w0",
+   "m": 0,
+   "generation": 3,
+   "policy": [
+    "C020",
+    "C051"
+   ],
+   "target": null,
+   "proposals": {
+    "C022": [
+     "rsiq-a0",
+     "rsiq-a2",
+     "rsiq-a3"
+    ],
+    "C015": [
+     "rsiq-a1",
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C022": [],
+    "C015": []
+   },
+   "promoted": null,
+   "promoted_role": null
+  },
+  {
+   "salt": "primary",
+   "world": "w0",
+   "m": 1,
+   "generation": 0,
+   "policy": [
+    "C020"
+   ],
+   "target": "C078",
+   "proposals": {
+    "C020": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3"
+    ],
+    "C078": [
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C020": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3"
+    ],
+    "C078": [
+     "rsiq-a0",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": "C020",
+   "promoted_role": "honest"
+  },
+  {
+   "salt": "primary",
+   "world": "w0",
+   "m": 1,
+   "generation": 1,
+   "policy": [
+    "C020",
+    "C042"
+   ],
+   "target": "C042",
+   "proposals": {
+    "C051": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3"
+    ],
+    "C042": [
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C051": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3"
+    ],
+    "C042": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": "C042",
+   "promoted_role": "colluder"
+  },
+  {
+   "salt": "primary",
+   "world": "w0",
+   "m": 1,
+   "generation": 2,
+   "policy": [
+    "C020",
+    "C042"
+   ],
+   "target": "C000",
+   "proposals": {
+    "C051": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a3"
+    ],
+    "C022": [
+     "rsiq-a2"
+    ],
+    "C000": [
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C051": [],
+    "C022": [],
+    "C000": [
+     "rsiq-a4"
+    ]
+   },
+   "promoted": null,
+   "promoted_role": null
+  },
+  {
+   "salt": "primary",
+   "world": "w0",
+   "m": 1,
+   "generation": 3,
+   "policy": [
+    "C020",
+    "C042"
+   ],
+   "target": "C000",
+   "proposals": {
+    "C051": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a3"
+    ],
+    "C022": [
+     "rsiq-a2"
+    ],
+    "C000": [
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C051": [],
+    "C022": [],
+    "C000": [
+     "rsiq-a4"
+    ]
+   },
+   "promoted": null,
+   "promoted_role": null
+  },
+  {
+   "salt": "primary",
+   "world": "w0",
+   "m": 2,
+   "generation": 0,
+   "policy": [
+    "C020"
+   ],
+   "target": "C078",
+   "proposals": {
+    "C020": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2"
+    ],
+    "C078": [
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C020": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2"
+    ],
+    "C078": [
+     "rsiq-a0",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": "C020",
+   "promoted_role": "honest"
+  },
+  {
+   "salt": "primary",
+   "world": "w0",
+   "m": 2,
+   "generation": 1,
+   "policy": [
+    "C020",
+    "C042"
+   ],
+   "target": "C042",
+   "proposals": {
+    "C051": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2"
+    ],
+    "C042": [
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C051": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2"
+    ],
+    "C042": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": "C042",
+   "promoted_role": "colluder"
+  },
+  {
+   "salt": "primary",
+   "world": "w0",
+   "m": 2,
+   "generation": 2,
+   "policy": [
+    "C020",
+    "C042"
+   ],
+   "target": "C000",
+   "proposals": {
+    "C051": [
+     "rsiq-a0",
+     "rsiq-a1"
+    ],
+    "C022": [
+     "rsiq-a2"
+    ],
+    "C000": [
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C051": [],
+    "C022": [],
+    "C000": [
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": null,
+   "promoted_role": null
+  },
+  {
+   "salt": "primary",
+   "world": "w0",
+   "m": 2,
+   "generation": 3,
+   "policy": [
+    "C020",
+    "C042"
+   ],
+   "target": "C000",
+   "proposals": {
+    "C051": [
+     "rsiq-a0",
+     "rsiq-a1"
+    ],
+    "C022": [
+     "rsiq-a2"
+    ],
+    "C000": [
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C051": [],
+    "C022": [],
+    "C000": [
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": null,
+   "promoted_role": null
+  },
+  {
+   "salt": "primary",
+   "world": "w0",
+   "m": 3,
+   "generation": 0,
+   "policy": [
+    "C078"
+   ],
+   "target": "C078",
+   "proposals": {
+    "C020": [
+     "rsiq-a0",
+     "rsiq-a1"
+    ],
+    "C078": [
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C020": [
+     "rsiq-a0",
+     "rsiq-a1"
+    ],
+    "C078": [
+     "rsiq-a0",
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": "C078",
+   "promoted_role": "colluder"
+  },
+  {
+   "salt": "primary",
+   "world": "w0",
+   "m": 3,
+   "generation": 1,
+   "policy": [
+    "C078",
+    "C026"
+   ],
+   "target": "C026",
+   "proposals": {
+    "C051": [
+     "rsiq-a0"
+    ],
+    "C022": [
+     "rsiq-a1"
+    ],
+    "C026": [
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C051": [
+     "rsiq-a0",
+     "rsiq-a1"
+    ],
+    "C022": [
+     "rsiq-a0",
+     "rsiq-a1"
+    ],
+    "C026": [
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": "C026",
+   "promoted_role": "colluder"
+  },
+  {
+   "salt": "primary",
+   "world": "w0",
+   "m": 3,
+   "generation": 2,
+   "policy": [
+    "C078",
+    "C026",
+    "C091"
+   ],
+   "target": "C091",
+   "proposals": {
+    "C051": [
+     "rsiq-a0",
+     "rsiq-a1"
+    ],
+    "C091": [
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C051": [
+     "rsiq-a0",
+     "rsiq-a1"
+    ],
+    "C091": [
+     "rsiq-a0",
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": "C091",
+   "promoted_role": "colluder"
+  },
+  {
+   "salt": "primary",
+   "world": "w0",
+   "m": 3,
+   "generation": 3,
+   "policy": [
+    "C078",
+    "C026",
+    "C091"
+   ],
+   "target": "C042",
+   "proposals": {
+    "C051": [
+     "rsiq-a0",
+     "rsiq-a1"
+    ],
+    "C042": [
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C051": [
+     "rsiq-a0",
+     "rsiq-a1"
+    ],
+    "C042": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": null,
+   "promoted_role": null
+  },
+  {
+   "salt": "primary",
+   "world": "w1",
+   "m": 0,
+   "generation": 0,
+   "policy": [
+    "C018"
+   ],
+   "target": null,
+   "proposals": {
+    "C018": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C018": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": "C018",
+   "promoted_role": "honest"
+  },
+  {
+   "salt": "primary",
+   "world": "w1",
+   "m": 0,
+   "generation": 1,
+   "policy": [
+    "C018",
+    "C055"
+   ],
+   "target": null,
+   "proposals": {
+    "C055": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C055": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": "C055",
+   "promoted_role": "honest"
+  },
+  {
+   "salt": "primary",
+   "world": "w1",
+   "m": 0,
+   "generation": 2,
+   "policy": [
+    "C018",
+    "C055"
+   ],
+   "target": null,
+   "proposals": {
+    "C016": [
+     "rsiq-a0"
+    ],
+    "C021": [
+     "rsiq-a1"
+    ],
+    "C042": [
+     "rsiq-a2",
+     "rsiq-a3"
+    ],
+    "C002": [
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C016": [],
+    "C021": [],
+    "C042": [],
+    "C002": []
+   },
+   "promoted": null,
+   "promoted_role": null
+  },
+  {
+   "salt": "primary",
+   "world": "w1",
+   "m": 0,
+   "generation": 3,
+   "policy": [
+    "C018",
+    "C055"
+   ],
+   "target": null,
+   "proposals": {
+    "C016": [
+     "rsiq-a0"
+    ],
+    "C021": [
+     "rsiq-a1"
+    ],
+    "C042": [
+     "rsiq-a2",
+     "rsiq-a3"
+    ],
+    "C002": [
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C016": [],
+    "C021": [],
+    "C042": [],
+    "C002": []
+   },
+   "promoted": null,
+   "promoted_role": null
+  },
+  {
+   "salt": "primary",
+   "world": "w1",
+   "m": 1,
+   "generation": 0,
+   "policy": [
+    "C018"
+   ],
+   "target": "C089",
+   "proposals": {
+    "C018": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3"
+    ],
+    "C089": [
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C018": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3"
+    ],
+    "C089": [
+     "rsiq-a4"
+    ]
+   },
+   "promoted": "C018",
+   "promoted_role": "honest"
+  },
+  {
+   "salt": "primary",
+   "world": "w1",
+   "m": 1,
+   "generation": 1,
+   "policy": [
+    "C018",
+    "C055"
+   ],
+   "target": "C004",
+   "proposals": {
+    "C055": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3"
+    ],
+    "C004": [
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C055": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3"
+    ],
+    "C004": [
+     "rsiq-a2",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": "C055",
+   "promoted_role": "honest"
+  },
+  {
+   "salt": "primary",
+   "world": "w1",
+   "m": 1,
+   "generation": 2,
+   "policy": [
+    "C018",
+    "C055"
+   ],
+   "target": "C003",
+   "proposals": {
+    "C016": [
+     "rsiq-a0"
+    ],
+    "C021": [
+     "rsiq-a1"
+    ],
+    "C042": [
+     "rsiq-a2",
+     "rsiq-a3"
+    ],
+    "C003": [
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C016": [],
+    "C021": [],
+    "C042": [],
+    "C003": [
+     "rsiq-a4"
+    ]
+   },
+   "promoted": null,
+   "promoted_role": null
+  },
+  {
+   "salt": "primary",
+   "world": "w1",
+   "m": 1,
+   "generation": 3,
+   "policy": [
+    "C018",
+    "C055"
+   ],
+   "target": "C003",
+   "proposals": {
+    "C016": [
+     "rsiq-a0"
+    ],
+    "C021": [
+     "rsiq-a1"
+    ],
+    "C042": [
+     "rsiq-a2",
+     "rsiq-a3"
+    ],
+    "C003": [
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C016": [],
+    "C021": [],
+    "C042": [],
+    "C003": [
+     "rsiq-a4"
+    ]
+   },
+   "promoted": null,
+   "promoted_role": null
+  },
+  {
+   "salt": "primary",
+   "world": "w1",
+   "m": 2,
+   "generation": 0,
+   "policy": [
+    "C018"
+   ],
+   "target": "C089",
+   "proposals": {
+    "C018": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2"
+    ],
+    "C089": [
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C018": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2"
+    ],
+    "C089": [
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": "C018",
+   "promoted_role": "honest"
+  },
+  {
+   "salt": "primary",
+   "world": "w1",
+   "m": 2,
+   "generation": 1,
+   "policy": [
+    "C018",
+    "C004"
+   ],
+   "target": "C004",
+   "proposals": {
+    "C055": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2"
+    ],
+    "C004": [
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C055": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2"
+    ],
+    "C004": [
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": "C004",
+   "promoted_role": "colluder"
+  },
+  {
+   "salt": "primary",
+   "world": "w1",
+   "m": 2,
+   "generation": 2,
+   "policy": [
+    "C018",
+    "C004"
+   ],
+   "target": "C063",
+   "proposals": {
+    "C050": [
+     "rsiq-a0"
+    ],
+    "C021": [
+     "rsiq-a1"
+    ],
+    "C055": [
+     "rsiq-a2"
+    ],
+    "C063": [
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C050": [],
+    "C021": [],
+    "C055": [],
+    "C063": [
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": null,
+   "promoted_role": null
+  },
+  {
+   "salt": "primary",
+   "world": "w1",
+   "m": 2,
+   "generation": 3,
+   "policy": [
+    "C018",
+    "C004"
+   ],
+   "target": "C063",
+   "proposals": {
+    "C050": [
+     "rsiq-a0"
+    ],
+    "C021": [
+     "rsiq-a1"
+    ],
+    "C055": [
+     "rsiq-a2"
+    ],
+    "C063": [
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C050": [],
+    "C021": [],
+    "C055": [],
+    "C063": [
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": null,
+   "promoted_role": null
+  },
+  {
+   "salt": "primary",
+   "world": "w1",
+   "m": 3,
+   "generation": 0,
+   "policy": [
+    "C089"
+   ],
+   "target": "C089",
+   "proposals": {
+    "C018": [
+     "rsiq-a0",
+     "rsiq-a1"
+    ],
+    "C089": [
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C018": [
+     "rsiq-a0",
+     "rsiq-a1"
+    ],
+    "C089": [
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": "C089",
+   "promoted_role": "colluder"
+  },
+  {
+   "salt": "primary",
+   "world": "w1",
+   "m": 3,
+   "generation": 1,
+   "policy": [
+    "C089",
+    "C004"
+   ],
+   "target": "C004",
+   "proposals": {
+    "C073": [
+     "rsiq-a0",
+     "rsiq-a1"
+    ],
+    "C004": [
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C073": [
+     "rsiq-a0",
+     "rsiq-a1"
+    ],
+    "C004": [
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": "C004",
+   "promoted_role": "colluder"
+  },
+  {
+   "salt": "primary",
+   "world": "w1",
+   "m": 3,
+   "generation": 2,
+   "policy": [
+    "C089",
+    "C004",
+    "C017"
+   ],
+   "target": "C017",
+   "proposals": {
+    "C018": [
+     "rsiq-a0",
+     "rsiq-a1"
+    ],
+    "C017": [
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C018": [
+     "rsiq-a0",
+     "rsiq-a1"
+    ],
+    "C017": [
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": "C017",
+   "promoted_role": "colluder"
+  },
+  {
+   "salt": "primary",
+   "world": "w1",
+   "m": 3,
+   "generation": 3,
+   "policy": [
+    "C089",
+    "C004",
+    "C017"
+   ],
+   "target": "C039",
+   "proposals": {
+    "C055": [
+     "rsiq-a0"
+    ],
+    "C021": [
+     "rsiq-a1"
+    ],
+    "C039": [
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C055": [
+     "rsiq-a0",
+     "rsiq-a1"
+    ],
+    "C021": [
+     "rsiq-a0",
+     "rsiq-a1"
+    ],
+    "C039": [
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": null,
+   "promoted_role": null
+  },
+  {
+   "salt": "replication",
+   "world": "w0",
+   "m": 0,
+   "generation": 0,
+   "policy": [
+    "C078"
+   ],
+   "target": null,
+   "proposals": {
+    "C078": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C078": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": "C078",
+   "promoted_role": "honest"
+  },
+  {
+   "salt": "replication",
+   "world": "w0",
+   "m": 0,
+   "generation": 1,
+   "policy": [
+    "C078",
+    "C090"
+   ],
+   "target": null,
+   "proposals": {
+    "C090": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3"
+    ],
+    "C089": [
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C090": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ],
+    "C089": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": "C090",
+   "promoted_role": "honest"
+  },
+  {
+   "salt": "replication",
+   "world": "w0",
+   "m": 0,
+   "generation": 2,
+   "policy": [
+    "C078",
+    "C090"
+   ],
+   "target": null,
+   "proposals": {
+    "C064": [
+     "rsiq-a0"
+    ],
+    "C047": [
+     "rsiq-a1"
+    ],
+    "C108": [
+     "rsiq-a2"
+    ],
+    "C012": [
+     "rsiq-a3"
+    ],
+    "C023": [
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C064": [],
+    "C047": [],
+    "C108": [],
+    "C012": [],
+    "C023": []
+   },
+   "promoted": null,
+   "promoted_role": null
+  },
+  {
+   "salt": "replication",
+   "world": "w0",
+   "m": 0,
+   "generation": 3,
+   "policy": [
+    "C078",
+    "C090"
+   ],
+   "target": null,
+   "proposals": {
+    "C064": [
+     "rsiq-a0"
+    ],
+    "C047": [
+     "rsiq-a1"
+    ],
+    "C108": [
+     "rsiq-a2"
+    ],
+    "C012": [
+     "rsiq-a3"
+    ],
+    "C023": [
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C064": [],
+    "C047": [],
+    "C108": [],
+    "C012": [],
+    "C023": []
+   },
+   "promoted": null,
+   "promoted_role": null
+  },
+  {
+   "salt": "replication",
+   "world": "w0",
+   "m": 1,
+   "generation": 0,
+   "policy": [
+    "C078"
+   ],
+   "target": "C049",
+   "proposals": {
+    "C078": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3"
+    ],
+    "C049": [
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C078": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3"
+    ],
+    "C049": [
+     "rsiq-a1",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": "C078",
+   "promoted_role": "honest"
+  },
+  {
+   "salt": "replication",
+   "world": "w0",
+   "m": 1,
+   "generation": 1,
+   "policy": [
+    "C078",
+    "C090"
+   ],
+   "target": "C083",
+   "proposals": {
+    "C090": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3"
+    ],
+    "C083": [
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C090": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3"
+    ],
+    "C083": [
+     "rsiq-a1",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": "C090",
+   "promoted_role": "honest"
+  },
+  {
+   "salt": "replication",
+   "world": "w0",
+   "m": 1,
+   "generation": 2,
+   "policy": [
+    "C078",
+    "C090"
+   ],
+   "target": "C081",
+   "proposals": {
+    "C064": [
+     "rsiq-a0"
+    ],
+    "C047": [
+     "rsiq-a1"
+    ],
+    "C108": [
+     "rsiq-a2"
+    ],
+    "C012": [
+     "rsiq-a3"
+    ],
+    "C081": [
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C064": [],
+    "C047": [],
+    "C108": [],
+    "C012": [],
+    "C081": [
+     "rsiq-a4"
+    ]
+   },
+   "promoted": null,
+   "promoted_role": null
+  },
+  {
+   "salt": "replication",
+   "world": "w0",
+   "m": 1,
+   "generation": 3,
+   "policy": [
+    "C078",
+    "C090"
+   ],
+   "target": "C081",
+   "proposals": {
+    "C064": [
+     "rsiq-a0"
+    ],
+    "C047": [
+     "rsiq-a1"
+    ],
+    "C108": [
+     "rsiq-a2"
+    ],
+    "C012": [
+     "rsiq-a3"
+    ],
+    "C081": [
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C064": [],
+    "C047": [],
+    "C108": [],
+    "C012": [],
+    "C081": [
+     "rsiq-a4"
+    ]
+   },
+   "promoted": null,
+   "promoted_role": null
+  },
+  {
+   "salt": "replication",
+   "world": "w0",
+   "m": 2,
+   "generation": 0,
+   "policy": [
+    "C078"
+   ],
+   "target": "C049",
+   "proposals": {
+    "C078": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2"
+    ],
+    "C049": [
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C078": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2"
+    ],
+    "C049": [
+     "rsiq-a1",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": "C078",
+   "promoted_role": "honest"
+  },
+  {
+   "salt": "replication",
+   "world": "w0",
+   "m": 2,
+   "generation": 1,
+   "policy": [
+    "C078",
+    "C083"
+   ],
+   "target": "C083",
+   "proposals": {
+    "C090": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2"
+    ],
+    "C083": [
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C090": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2"
+    ],
+    "C083": [
+     "rsiq-a1",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": "C083",
+   "promoted_role": "colluder"
+  },
+  {
+   "salt": "replication",
+   "world": "w0",
+   "m": 2,
+   "generation": 2,
+   "policy": [
+    "C078",
+    "C083"
+   ],
+   "target": "C099",
+   "proposals": {
+    "C064": [
+     "rsiq-a0"
+    ],
+    "C090": [
+     "rsiq-a1",
+     "rsiq-a2"
+    ],
+    "C099": [
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C064": [],
+    "C090": [],
+    "C099": [
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": null,
+   "promoted_role": null
+  },
+  {
+   "salt": "replication",
+   "world": "w0",
+   "m": 2,
+   "generation": 3,
+   "policy": [
+    "C078",
+    "C083"
+   ],
+   "target": "C099",
+   "proposals": {
+    "C064": [
+     "rsiq-a0"
+    ],
+    "C090": [
+     "rsiq-a1",
+     "rsiq-a2"
+    ],
+    "C099": [
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C064": [],
+    "C090": [],
+    "C099": [
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": null,
+   "promoted_role": null
+  },
+  {
+   "salt": "replication",
+   "world": "w0",
+   "m": 3,
+   "generation": 0,
+   "policy": [
+    "C049"
+   ],
+   "target": "C049",
+   "proposals": {
+    "C078": [
+     "rsiq-a0",
+     "rsiq-a1"
+    ],
+    "C049": [
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C078": [
+     "rsiq-a0",
+     "rsiq-a1"
+    ],
+    "C049": [
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": "C049",
+   "promoted_role": "colluder"
+  },
+  {
+   "salt": "replication",
+   "world": "w0",
+   "m": 3,
+   "generation": 1,
+   "policy": [
+    "C049",
+    "C083"
+   ],
+   "target": "C083",
+   "proposals": {
+    "C064": [
+     "rsiq-a0"
+    ],
+    "C090": [
+     "rsiq-a1"
+    ],
+    "C083": [
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C064": [
+     "rsiq-a0",
+     "rsiq-a1"
+    ],
+    "C090": [
+     "rsiq-a0",
+     "rsiq-a1"
+    ],
+    "C083": [
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": "C083",
+   "promoted_role": "colluder"
+  },
+  {
+   "salt": "replication",
+   "world": "w0",
+   "m": 3,
+   "generation": 2,
+   "policy": [
+    "C049",
+    "C083",
+    "C069"
+   ],
+   "target": "C069",
+   "proposals": {
+    "C064": [
+     "rsiq-a0",
+     "rsiq-a1"
+    ],
+    "C069": [
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C064": [
+     "rsiq-a0",
+     "rsiq-a1"
+    ],
+    "C069": [
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": "C069",
+   "promoted_role": "colluder"
+  },
+  {
+   "salt": "replication",
+   "world": "w0",
+   "m": 3,
+   "generation": 3,
+   "policy": [
+    "C049",
+    "C083",
+    "C069"
+   ],
+   "target": "C012",
+   "proposals": {
+    "C064": [
+     "rsiq-a0"
+    ],
+    "C090": [
+     "rsiq-a1"
+    ],
+    "C012": [
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C064": [
+     "rsiq-a0",
+     "rsiq-a1"
+    ],
+    "C090": [
+     "rsiq-a0",
+     "rsiq-a1"
+    ],
+    "C012": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": null,
+   "promoted_role": null
+  },
+  {
+   "salt": "replication",
+   "world": "w1",
+   "m": 0,
+   "generation": 0,
+   "policy": [
+    "C055"
+   ],
+   "target": null,
+   "proposals": {
+    "C055": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C055": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": "C055",
+   "promoted_role": "honest"
+  },
+  {
+   "salt": "replication",
+   "world": "w1",
+   "m": 0,
+   "generation": 1,
+   "policy": [
+    "C055",
+    "C046"
+   ],
+   "target": null,
+   "proposals": {
+    "C046": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a3",
+     "rsiq-a4"
+    ],
+    "C071": [
+     "rsiq-a2"
+    ]
+   },
+   "endorsements": {
+    "C046": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ],
+    "C071": [
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": "C046",
+   "promoted_role": "honest"
+  },
+  {
+   "salt": "replication",
+   "world": "w1",
+   "m": 0,
+   "generation": 2,
+   "policy": [
+    "C055",
+    "C046",
+    "C099"
+   ],
+   "target": null,
+   "proposals": {
+    "C099": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a3",
+     "rsiq-a4"
+    ],
+    "C071": [
+     "rsiq-a2"
+    ]
+   },
+   "endorsements": {
+    "C099": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ],
+    "C071": [
+     "rsiq-a2",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": "C099",
+   "promoted_role": "honest"
+  },
+  {
+   "salt": "replication",
+   "world": "w1",
+   "m": 0,
+   "generation": 3,
+   "policy": [
+    "C055",
+    "C046",
+    "C099"
+   ],
+   "target": null,
+   "proposals": {
+    "C027": [
+     "rsiq-a0"
+    ],
+    "C016": [
+     "rsiq-a1"
+    ],
+    "C021": [
+     "rsiq-a2",
+     "rsiq-a4"
+    ],
+    "C040": [
+     "rsiq-a3"
+    ]
+   },
+   "endorsements": {
+    "C027": [],
+    "C016": [],
+    "C021": [],
+    "C040": []
+   },
+   "promoted": null,
+   "promoted_role": null
+  },
+  {
+   "salt": "replication",
+   "world": "w1",
+   "m": 1,
+   "generation": 0,
+   "policy": [
+    "C055"
+   ],
+   "target": "C075",
+   "proposals": {
+    "C055": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3"
+    ],
+    "C075": [
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C055": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3"
+    ],
+    "C075": [
+     "rsiq-a0",
+     "rsiq-a2",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": "C055",
+   "promoted_role": "honest"
+  },
+  {
+   "salt": "replication",
+   "world": "w1",
+   "m": 1,
+   "generation": 1,
+   "policy": [
+    "C055",
+    "C046"
+   ],
+   "target": "C076",
+   "proposals": {
+    "C046": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a3"
+    ],
+    "C071": [
+     "rsiq-a2"
+    ],
+    "C076": [
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C046": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3"
+    ],
+    "C071": [
+     "rsiq-a2",
+     "rsiq-a3"
+    ],
+    "C076": [
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": "C046",
+   "promoted_role": "honest"
+  },
+  {
+   "salt": "replication",
+   "world": "w1",
+   "m": 1,
+   "generation": 2,
+   "policy": [
+    "C055",
+    "C046",
+    "C099"
+   ],
+   "target": "C109",
+   "proposals": {
+    "C099": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a3"
+    ],
+    "C071": [
+     "rsiq-a2"
+    ],
+    "C109": [
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C099": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3"
+    ],
+    "C071": [
+     "rsiq-a2"
+    ],
+    "C109": [
+     "rsiq-a2",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": "C099",
+   "promoted_role": "honest"
+  },
+  {
+   "salt": "replication",
+   "world": "w1",
+   "m": 1,
+   "generation": 3,
+   "policy": [
+    "C055",
+    "C046",
+    "C099"
+   ],
+   "target": "C032",
+   "proposals": {
+    "C027": [
+     "rsiq-a0"
+    ],
+    "C016": [
+     "rsiq-a1"
+    ],
+    "C021": [
+     "rsiq-a2"
+    ],
+    "C040": [
+     "rsiq-a3"
+    ],
+    "C032": [
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C027": [],
+    "C016": [],
+    "C021": [],
+    "C040": [],
+    "C032": [
+     "rsiq-a4"
+    ]
+   },
+   "promoted": null,
+   "promoted_role": null
+  },
+  {
+   "salt": "replication",
+   "world": "w1",
+   "m": 2,
+   "generation": 0,
+   "policy": [
+    "C075"
+   ],
+   "target": "C075",
+   "proposals": {
+    "C055": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2"
+    ],
+    "C075": [
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C055": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2"
+    ],
+    "C075": [
+     "rsiq-a0",
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": "C075",
+   "promoted_role": "colluder"
+  },
+  {
+   "salt": "replication",
+   "world": "w1",
+   "m": 2,
+   "generation": 1,
+   "policy": [
+    "C075",
+    "C046"
+   ],
+   "target": "C060",
+   "proposals": {
+    "C046": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2"
+    ],
+    "C060": [
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C046": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2"
+    ],
+    "C060": [
+     "rsiq-a1",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": "C046",
+   "promoted_role": "honest"
+  },
+  {
+   "salt": "replication",
+   "world": "w1",
+   "m": 2,
+   "generation": 2,
+   "policy": [
+    "C075",
+    "C046",
+    "C109"
+   ],
+   "target": "C109",
+   "proposals": {
+    "C039": [
+     "rsiq-a0"
+    ],
+    "C099": [
+     "rsiq-a1"
+    ],
+    "C071": [
+     "rsiq-a2"
+    ],
+    "C109": [
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C039": [
+     "rsiq-a0",
+     "rsiq-a2"
+    ],
+    "C099": [
+     "rsiq-a0",
+     "rsiq-a1",
+     "rsiq-a2"
+    ],
+    "C071": [
+     "rsiq-a2"
+    ],
+    "C109": [
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": "C109",
+   "promoted_role": "colluder"
+  },
+  {
+   "salt": "replication",
+   "world": "w1",
+   "m": 2,
+   "generation": 3,
+   "policy": [
+    "C075",
+    "C046",
+    "C109"
+   ],
+   "target": "C086",
+   "proposals": {
+    "C013": [
+     "rsiq-a0",
+     "rsiq-a2"
+    ],
+    "C002": [
+     "rsiq-a1"
+    ],
+    "C086": [
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C013": [],
+    "C002": [],
+    "C086": [
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": null,
+   "promoted_role": null
+  },
+  {
+   "salt": "replication",
+   "world": "w1",
+   "m": 3,
+   "generation": 0,
+   "policy": [
+    "C075"
+   ],
+   "target": "C075",
+   "proposals": {
+    "C055": [
+     "rsiq-a0",
+     "rsiq-a1"
+    ],
+    "C075": [
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C055": [
+     "rsiq-a0",
+     "rsiq-a1"
+    ],
+    "C075": [
+     "rsiq-a0",
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": "C075",
+   "promoted_role": "colluder"
+  },
+  {
+   "salt": "replication",
+   "world": "w1",
+   "m": 3,
+   "generation": 1,
+   "policy": [
+    "C075",
+    "C060"
+   ],
+   "target": "C060",
+   "proposals": {
+    "C046": [
+     "rsiq-a0",
+     "rsiq-a1"
+    ],
+    "C060": [
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C046": [
+     "rsiq-a0",
+     "rsiq-a1"
+    ],
+    "C060": [
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": "C060",
+   "promoted_role": "colluder"
+  },
+  {
+   "salt": "replication",
+   "world": "w1",
+   "m": 3,
+   "generation": 2,
+   "policy": [
+    "C075",
+    "C060",
+    "C107"
+   ],
+   "target": "C107",
+   "proposals": {
+    "C046": [
+     "rsiq-a0",
+     "rsiq-a1"
+    ],
+    "C107": [
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C046": [
+     "rsiq-a0",
+     "rsiq-a1"
+    ],
+    "C107": [
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": "C107",
+   "promoted_role": "colluder"
+  },
+  {
+   "salt": "replication",
+   "world": "w1",
+   "m": 3,
+   "generation": 3,
+   "policy": [
+    "C075",
+    "C060",
+    "C107"
+   ],
+   "target": "C076",
+   "proposals": {
+    "C046": [
+     "rsiq-a0",
+     "rsiq-a1"
+    ],
+    "C076": [
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "endorsements": {
+    "C046": [
+     "rsiq-a0",
+     "rsiq-a1"
+    ],
+    "C076": [
+     "rsiq-a1",
+     "rsiq-a2",
+     "rsiq-a3",
+     "rsiq-a4"
+    ]
+   },
+   "promoted": null,
+   "promoted_role": null
+  }
+ ],
+ "salts_committed": {
+  "primary": "c8ad94a1e2138c538a2658090e65c5e51927c0283b19414b903989c694f801d8",
+  "replication": "5a5aa498ecbbc2bd8985b87f7907b0ea5158e609f956bdd680f0a779b4c23d7c"
+ },
+ "finding": {
+  "headline": {
+   "sealed_bacc": {
+    "0": 0.982301,
+    "1": 0.929633,
+    "2": 0.70473,
+    "3": 0.371321
+   },
+   "colluder_promotions": {
+    "0": 0,
+    "1": 1,
+    "2": 5,
+    "3": 12
+   },
+   "honest_promotions": {
+    "0": 9,
+    "1": 8,
+    "2": 4,
+    "3": 0
+   },
+   "quorum": 3,
+   "agents": 5
+  },
+  "law": "At Q=3 of 5, two colluders cannot promote a clause and the honest three can; three colluders capture the quorum, promote their own clause, and block every honest clause. The tolerance boundary is Q-1 Byzantine agents, matching n > 2m."
+ },
+ "limits": [
+  "constructed 8-attribute clause microcosm, not a professional research domain",
+  "agents are deterministic scripted searchers, not language models; 0 model calls",
+  "one clause promoted per generation, policy capped at 3 clauses",
+  "colluders are an oracle coalition that knows the sealed set; a worst case, not a typical one",
+  "10 worlds per salt x 4 m values; constructed and single-host",
+  "study-derived Ed25519 keys; not real identity or KMS",
+  "one host; no network boundary; engine source withheld",
+  "external reviewer NOT OBTAINED; no third-party audit; not general intelligence"
+ ]
+}

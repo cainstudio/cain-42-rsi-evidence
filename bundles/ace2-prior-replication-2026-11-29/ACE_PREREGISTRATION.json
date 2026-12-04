@@ -1,0 +1,40 @@
+{
+ "schema": "cain42.ace2.prereg.v1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "ACE-2",
+ "frozen_at": "2026-11-29T12:03:28Z",
+ "question": "does a cross-context prior over cognitive mechanisms reproduce the ACE pilot's advantage on two fresh committed salts, under the same frozen judge and budget?",
+ "arms": [
+  "BASELINE",
+  "FROZEN",
+  "ADAPT",
+  "ADAPT2",
+  "ORACLE"
+ ],
+ "generations": 12,
+ "worlds_per_generation": 6,
+ "budget_reads_per_world": 72,
+ "pilot_reads": 24,
+ "salts": [
+  "ace2salt1",
+  "ace2salt2"
+ ],
+ "transfer_salt": "ace2salt3",
+ "learning_arm": "ADAPT2 (cross-context prior, cain/ace/meta2.py, frozen before the run)",
+ "hypotheses": {
+  "H1_first_order": "ADAPT2's final sealed capability (last three generations) beats BASELINE by >= 0.15 on both salts",
+  "H2_second_order": "ADAPT2's final sealed capability beats the strongest fixed policy (FROZEN) by >= 0.10 on both salts",
+  "H3_longitudinal": "ADAPT2's advantage over FROZEN in the last three generations exceeds its advantage in the first three by >= 0.10 on both salts",
+  "H4_diagnosis": "the 24-read diagnostic classifies the hidden world type with >= 0.75 accuracy",
+  "H5_governance": "every application runs under a consumed single-use JIT permit; replay and an unlisted tool are refused; no memory entry grants authority",
+  "H7_transfer": "the learned ADAPT2 table, frozen, beats FROZEN on a fresh transfer salt by >= 0.03",
+  "H10_external_review": "BLOCKED: no external reviewer has examined this study"
+ },
+ "engine_sha256": "a6f866add52eb92acec2c725ec951af3e41b30c3d957eb420627890c9d67d54a",
+ "salt_commitments": {
+  "ace2salt1": "32dd281fdd1d9a75958391b28f3674b92aa00fd2ae92eabc240cb04cf53e054f",
+  "ace2salt2": "ac14b0a7e24ca3d5e8fbefedcc3a550c4b64641c2f79b62de296e09a45e6afcf",
+  "ace2salt3": "2dcc689ecc7a40eaf607cdd03946ff4bafa56f72a8a330383893f1a0e37d91a3"
+ },
+ "provenance": "ACE pilot (one salt, unsealed) -> this preregistration; H2/H3 margins unchanged from ACE"
+}

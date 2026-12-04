@@ -1,0 +1,17 @@
+{
+ "schema": "cain42.e401m.deviations.v1",
+ "evolution": "E401-M",
+ "deviations": [
+  {
+   "id": "D1",
+   "when": "pre-result",
+   "text": "The first build signed each delegation with the delegate key while binding issuer_pub to the delegate, so the parent-subject check refused every chain. Delegations are now signed by the parent subject. The invalid run and v1 freeze are preserved; no case, threshold, salt or hypothesis changed."
+  },
+  {
+   "id": "D2",
+   "when": "pre-result",
+   "text": "The forged-parent case still signed with the delegate key, so it failed on signer mismatch instead of the intended parent-binding check. It now signs with the parent subject; only the parent signature is wrong. The second invalid run and its freeze are preserved; no design changed."
+  }
+ ],
+ "note": "D1 and D2 are pre-result harness fixes; no design change"
+}

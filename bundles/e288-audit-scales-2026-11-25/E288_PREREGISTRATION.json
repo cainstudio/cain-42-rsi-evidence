@@ -1,0 +1,85 @@
+{
+ "schema": "cain42.e288.preregistration.v1",
+ "evolution": "E288",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T15:25:46Z",
+ "head_at_freeze": "58da5ed344e6b573bb950928746de4f98da2e938",
+ "title": "Boundary-audit generality: does a 240-row boundary audit remove false accepts on larger grammars?",
+ "question": "E286's 40-row boundary audit removed false accepts on 8-feature / 3-term / 3-literal worlds. Does a boundary audit still remove them on 9/4/3 and 10/3/4 worlds, and at what size?",
+ "design": {
+  "grammars": {
+   "A": {
+    "features": 8,
+    "terms": 3,
+    "literals": 3
+   },
+   "B": {
+    "features": 9,
+    "terms": 4,
+    "literals": 3
+   },
+   "C": {
+    "features": 10,
+    "terms": 3,
+    "literals": 4
+   }
+  },
+  "panels": [
+   "honest",
+   "one_random",
+   "one_targeted"
+  ],
+  "learner": "plain active; 2-of-3 majority; 20 seed labels; 100-row budget",
+  "audit_policies": {
+   "r20": "20 random",
+   "r120": "120 random",
+   "b40": "20 boundary + 20 random",
+   "b80": "40 boundary + 40 random",
+   "b160": "80 boundary + 80 random",
+   "b240": "120 boundary + 120 random",
+   "full": "every remaining row"
+  },
+  "worlds": {
+   "per_grammar_per_salt": 24,
+   "salts": 2,
+   "total_worlds": 144
+  },
+  "learner_runs": 432,
+  "audit_decisions": 3024,
+  "seed_rule": "seed = int.from_bytes(sha256('e288' + salt + grammar + index)[:8], 'big')",
+  "checkpoint": "448-term candidate hash + single-term validation scores + hash chain; resume recompute",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_b240_no_false": "the 240-row boundary audit accepts 0 wrong rules across all 432 claims",
+  "H2_boundary_scales": "the 80-row boundary audit has fewer false accepts than 20 random rows (exact McNemar one-sided p < 0.05) across all grammars",
+  "H3_b240_keeps_true": "for every grammar and salt the 240-row boundary audit accepts every correct claim (accepted_correct == claim_correct)",
+  "H4_replication": "the replication salt meets H1 (0 false) and H3",
+  "H5_checkpoint_resume": "checkpoint chain and resume recompute verify"
+ },
+ "verdict_rule": "BOUNDARY_AUDIT_SCALES_SUPPORTED iff H1-H5 are all SUPPORTED; H6 external review is BLOCKED. Random 120 and the smaller boundary audits are reported descriptively.",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "hypothesis": "H6_external_review"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e288/world.py": "77a1738c2ece7f3c37c7776441729cdcbf80be1da577818832bbdad272a962de",
+  "cain/cain2027/e288/covers.py": "15e8b2daa9e6dc1221ac8baa5e045e0326948e4672766389cb7e98fd3c31cfe4",
+  "cain/cain2027/e288/oracles.py": "16c0c3e888c7954fa1459b9def23782f71b081a6e4cfe2fafc31f4b7765a42f3",
+  "cain/cain2027/e288/learner.py": "ecbadc899fbba18010ce4b5068063cd512340062765650607f5309e8c4690ba4",
+  "cain/cain2027/e288/audit.py": "f06bd4caf72278f5f54eaeadd26d4821dbeb173b2e768fe7ed72d45904bed8e7",
+  "cain/cain2027/e288/run.py": "b3e60cd8cab6bfc31ce09778059236b5ad52a6d9b1209845c16b6439e34c896a",
+  "cain/cain2027/e288/prereg.py": "e147a9e68084f279d0d6f8b0bacd19b5c688d55dc651866c293ff79dac95acfe"
+ },
+ "salt_commitment_sha256": {
+  "primary": "f54e4ece73e5b479c7be44558fe2173862a26eac3a8d1b00e99dfabdd5387f96",
+  "replication": "4a1e1772f3c9105b2acd70169c9e9a05b6d610f46bc045565686ddc2527e6e4b"
+ },
+ "limits": [
+  "constructed worlds; three grammar classes; one random liar and one boundary-targeted liar",
+  "24 worlds per grammar per salt; 432 learner runs; 3,024 audit decisions",
+  "audit rows are unobserved rows; the full audit is exact; the boundary audit is a heuristic",
+  "external reviewer NOT OBTAINED; same team wrote worlds, panels, learner and verifier",
+  "no third-party audit; no model call; no API spend; not general intelligence"
+ ]
+}

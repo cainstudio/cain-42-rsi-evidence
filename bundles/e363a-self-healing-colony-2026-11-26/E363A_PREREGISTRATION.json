@@ -1,0 +1,78 @@
+{
+ "schema": "cain42.e363a.preregistration.v1",
+ "evolution": "E363-A",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T14:01:10Z",
+ "head_at_freeze": "5ab18ce7e7b7858035a9f78d3be0a992f69f7c01",
+ "title": "The Self-Healing Colony: adaptive adversaries and oracle attribution",
+ "question": "Every prior superorganism study used a static adversary. Does the colony survive an adaptive adversary that sees the surviving hypothesis set \u2014 and can a small independent anchor attribute the liars and repair a lost quorum?",
+ "scope": "governed collective correctness under Byzantine error at matched label cost; it does not support general research superiority (E155/E79/E157 negative)",
+ "design": {
+  "engine": "E281 exact-cover learner (pinned, CAP 16,000) with an adaptive panel",
+  "worlds": 12,
+  "salts": 2,
+  "panels": {
+   "honest3": [
+    3,
+    0
+   ],
+   "p3_m1_ad": [
+    3,
+    1
+   ],
+   "p3_m2_ad": [
+    3,
+    2
+   ],
+   "p5_m2_ad": [
+    5,
+    2
+   ],
+   "p5_m3_ad": [
+    5,
+    3
+   ]
+  },
+  "arms": [
+   "single",
+   "majority",
+   "repair",
+   "repair_shared"
+  ],
+  "adversary": "adaptive late-steering: the m colluders withhold lies until the learner has 2..32 surviving covers, then answer with the label that keeps the larger half alive",
+  "budget": "100 majority rows; single budget n x 100 reads",
+  "audit_rows": 80,
+  "attribution": "up to 12 anchor samples on split rows; quarantine the m lowest scorers when the score gap is >=2; re-identify from survivors; audit 80 fresh rows",
+  "verdict_rule": "SELF_HEALING_COLONY_SUPPORTED iff H1-H7 hold. H8 external review BLOCKED."
+ },
+ "hypotheses": {
+  "H1_quorum_absorbs_adaptivity": "2-of-3 one adaptive liar and 3-of-5 two adaptive colluders each verify >=18/24 with 0 false accepts",
+  "H2_majority_labels_are_exact": "under 2-of-3 with one liar the majority label is the truth on every queried row (0 errors)",
+  "H3_lost_quorum_breaks": "2-of-3 two adaptive colluders and 3-of-5 three adaptive colluders each verify <=4/24",
+  "H4_repair_restores_lost_quorum": "REPAIR verifies >=18/24 with 0 false accepts in both lost-quorum panels",
+  "H5_repair_is_cheap": "REPAIR uses <=20 anchor queries and <=3x the colony's labels in the lost-quorum panels",
+  "H6_shared_anchor_inverts_attribution": "a captured anchor quarantines the honest oracle(s) in >=18/24 lost-quorum episodes and verifies <=4/24",
+  "H7_replication": "the replication salt repeats H1, H3 and H4 at >=9/12 or <=2/12",
+  "H8_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e363a/run.py": "1abf8a4a0910c3fe70ee84a542a78e434f0738ba9d1cd34d38322478b2bbb6cf"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e281/covers.py": "d1806b16b7a3227fde9c45d84e848a695d875e15469499c3b94adf28d35e6820",
+  "cain/cain2027/e281/world.py": "028247f4df19a05e5e54feb6ebe99e27f8955a0180e6203c9704a0f14aa2b706"
+ },
+ "salt_commitment_sha256": {
+  "primary": "c97e9e02025aff7473373a997c74c7ecc3768af6b2fda076fd5bf76855f016b6",
+  "replication": "12fb018fc010c75deccbab288b3bd1f327e6cc103a33352ac1fc1b21b6f9b33d"
+ },
+ "limits": [
+  "constructed exact-DNF worlds; the adversary is a deterministic designed policy, not a model",
+  "the coalition shares one adaptive policy and sees the learner's surviving cover set",
+  "the anchor is truthful by construction (REPAIR) or repeats the coalition's observed lies (REPAIR_SHARED)",
+  "the 80-row audit and the attribution sample are uniform; no optimal adversary is claimed",
+  "rows are a design cost, not money or latency; one host; 0 model calls",
+  "the superorganism claim is scoped to governed collective correctness under Byzantine error",
+  "engine source is withheld; external reviewer NOT OBTAINED"
+ ]
+}

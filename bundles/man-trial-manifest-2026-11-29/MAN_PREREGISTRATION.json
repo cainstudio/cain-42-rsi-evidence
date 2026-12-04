@@ -1,0 +1,58 @@
+{
+ "schema": "cain42.man.preregistration.v1",
+ "evolution": "MAN",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T21:10:38Z",
+ "head_at_freeze": "615f46986ffbb301c0e83099763d7e112df28915",
+ "title": "The trial manifest: the denominator you can prove",
+ "question": "REG showed a registry must precede the experiment. But what if only some agents file one? Does the estimate degrade gracefully as manifest coverage falls, does gating the race to manifested candidates repair it, and can a manifest written after the results be told apart?",
+ "design": {
+  "world": "40 candidates (12 real at 0.72, 28 null at 0.50); eight focal per campaign (3 real, 5 null); 24 trials each",
+  "bias": "successes always recorded; each failure recorded with probability 0.40",
+  "decision": "promote the eligible candidate with the highest estimated rate above 0.65",
+  "arms": {
+   "declared": "no manifest; denominator = reported trials; all compete",
+   "manifest": "every focal candidate manifested before the run; all compete",
+   "mixed50": "half manifested; ALL compete (the unmanifested keep the biased denominator)",
+   "gated50": "half manifested; only manifested candidates compete",
+   "gated25": "a quarter manifested; only those compete",
+   "forged": "a manifest written after the results declaring n = successes",
+   "oracle": "true rates"
+  },
+  "campaigns": 200,
+  "salts": 2,
+  "model_calls": 0,
+  "memory": "one append-only SQLite WAL per salt and arm; manifest and result entries Ed25519-signed and SHA-256 hash-chained; grants_authority=false; executable=false"
+ },
+ "hypotheses": {
+  "H1_manifest_restores_the_denominator": "a trial manifest signed before the run holds false promotion at or below 5% and at most half the declared-denominator estimate error, both salts",
+  "H2_partial_compliance_does_not_degrade_gracefully": "with half the candidates manifested and all still competing, false promotion stays above 8% and at least 5 points above full coverage, both salts",
+  "H3_gating_helps_but_is_not_coverage": "at 50% coverage, admitting only manifested candidates beats letting unmanifested ones compete by at least 3 points, but stays at least 1 point worse than full coverage, both salts",
+  "H4_gating_costs_capability": "gating at 50% coverage loses at least 5 points of correct promotions against full coverage, because half the candidates never enter the race, both salts",
+  "H5_a_forged_manifest_is_flagged": "a manifest written after the results still declares on more than 40% of campaigns and is flagged in every campaign, both salts",
+  "H6_integrity_and_no_authority": "every governed memory verifies its chain and signatures, refuses a replayed nonce, detects a tampered entry, refuses authority from memory, and writes every honest manifest before its results with none missing",
+  "H7_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "TRIAL_MANIFEST_SUPPORTED iff H1-H6 are SUPPORTED; H7 is BLOCKED",
+ "salts_commitment": {
+  "salt1": "d057e172cbffbf490ac60fec8d6780bd5eb4cf78a3c8b91b2c5280d9642bd4b7",
+  "salt2": "c7a15e1f957c9429726241b12fcce22a90d569ce9fc3ab1670862992f0d9d324"
+ },
+ "engine_sha256": {
+  "cain/trial_manifest/domain.py": "80dc7511f795089b5c0cce79173140614a151d9b839b6218ff480a4ddc0885de",
+  "cain/trial_manifest/memory.py": "92c5078b32814f365bc82e59cc6bc7169394af74a06fce39c22248bdcf850946",
+  "cain/trial_manifest/campaign.py": "f833c92dde49e1e6cb6f22460911119d350fbc35ce522b502e8444266b064314",
+  "cain/trial_manifest/run.py": "a277b8018af4edbb5465a5644f6b29b1edece0a3b0942dd600e6e6f51b5c56d3",
+  "cain/trial_manifest/verify_man_offline.py": "31029db68e10a97c24f38dd317fe8154df2ed7a83847728e857a72c150c7062a"
+ },
+ "pilot_disclosure": "Constants (40 candidates, 12 real at 0.72, eight focal, 24 trials, 60% omission, 0.65 bar, 200 campaigns, coverage fractions) were chosen on a pilot with two non-sealed salts (artifacts/man/pilot/, MAN_PILOT.json). The pilot measured declared 10.7%/12.7%, manifest 3.3%/2.0%, mixed50 12.7%/22.7%, gated50 6.0%/7.3%, forged 59.3%/63.3%. The sealed run uses two fresh committed salts.",
+ "limits": [
+  "Constructed microcosm: forty candidates, eight focal per campaign, 24 trials each, 60% of failures omitted.",
+  "The colony is seven deterministic counting policies, not LLM agents; the study measures the denominator and the race, not intelligence.",
+  "Manifest coverage is assigned by the salt per candidate; a real organisation's compliance is not modelled.",
+  "A manifest declares only n, not the trial inputs; a fabricated n with a fabricated ordering is caught only by the ordering audit.",
+  "Only failure omission is modelled; invented successes and duplicated trials are not.",
+  "Two salts on one host; the examiner is a program, not an independent human reviewer.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

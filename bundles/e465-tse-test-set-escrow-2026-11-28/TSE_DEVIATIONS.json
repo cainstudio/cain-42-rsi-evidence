@@ -1,0 +1,23 @@
+{
+ "schema": "cain42.tse.deviations.v1",
+ "deviations": [
+  {
+   "id": "D0",
+   "phase": "design",
+   "kind": "PILOT_SELECTION",
+   "text": "Thresholds and the confirmation schedule were chosen on non-sealed pilot salts (artifacts/tse/pilot/, TSE_PILOT.json). The sealed run uses two fresh committed salts and the frozen engine."
+  },
+  {
+   "id": "D1",
+   "phase": "pre-freeze",
+   "kind": "REPORTING_FIX",
+   "text": "In the first pilot the ESCROW_CONFIRM arm reported its 12-row selection score as the apparent score instead of its 96-row confirmation score, which made the confirmation arm look as if it overclaimed by 0.13. Fixed before the freeze; no sealed result existed and no measurement, arm, threshold or hypothesis changed."
+  },
+  {
+   "id": "D2",
+   "phase": "pre-freeze",
+   "kind": "POWER_FIX",
+   "text": "A first pilot with one world per salt was underpowered (the proposer sometimes promoted the oracle-best rule by luck). The design was fixed at 12 independent worlds per salt, frozen before the sealed run; the one-world pilot is not claimed."
+  }
+ ]
+}

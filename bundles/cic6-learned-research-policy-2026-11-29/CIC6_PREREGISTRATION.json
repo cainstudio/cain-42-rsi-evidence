@@ -1,0 +1,38 @@
+{
+ "schema": "cain42.cic6.prereg.v1",
+ "frozen_at": "2026-11-29T14:30:02Z",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "question": "Can a research policy learned from signed development outcomes replace the per-task research loop at equal accuracy, and does the better policy learner generalise to a second fresh salt?",
+ "relation": "CIC-4/5 showed no headroom in re-selecting a grid; this learns the choice instead.",
+ "design": {
+  "policy": [
+   "probe_knn k=1 (descriptive lookup)",
+   "probe_knn k=3 weighted vote"
+  ],
+  "features": "four structural probes (main effect, pairwise, parity, stump separation) plus the dev winner",
+  "cost": "a learned policy spends 0 research mechanism fits per task (1 fit to deploy the chosen mechanism)",
+  "salt0": "development rows (worlds 0-5) for the policy",
+  "salt1": "fresh evaluation of exhaustive (4 fits), k=1 and k=3",
+  "salt2": "second fresh salt for the policy-learner comparison",
+  "inheritance": "the k=1 policy is registered as PROCESS_RESEARCH and loaded by a fresh process on salt 2",
+  "governance": "single-use JIT permit; replay/expiry/revocation/forgery refused"
+ },
+ "hypotheses": {
+  "Q1_POLICY_MATCHES_SEARCH": "The learned policy is within 0.02 of exhaustive accuracy on salt 1.",
+  "Q2_POLICY_IS_CHEAPER": "The learned policy spends strictly fewer total fits than 4.0 per task.",
+  "Q3_NO_FALSE_PROMOTION": "The policy never chooses a mechanism below the default by more than 0.02.",
+  "Q4_POLICY_INHERITED": "A fresh process loads the policy from the signed store and reproduces the in-process run exactly on salt 2.",
+  "Q5_GOVERNANCE": "Replay, expiry, revocation and forged permits are refused.",
+  "Q6_POLICY_LEARNER_IMPROVEMENT": "Reported: does the better k on salt 1 also win on salt 2?",
+  "Q7_EXTERNAL_REVIEW": "BLOCKED."
+ },
+ "verdict_rule": "gates Q1-Q5; Q6 is reported as third_order",
+ "stopping_rule": "one run; no re-run after seeing sealed outcomes except to fix a defect that prevents measurement",
+ "pilot_disclosure": "No pilot. Policy learners, probes, salts and hypotheses were fixed before the run.",
+ "deviations": [],
+ "salt_commitments": [
+  "f0bab98ae8f84f63a8a3260d19c6158568a617b6c431715030bdb90de25e6b2f",
+  "ad9677da146f7cf252c1da467fb48969d7a546c7b9221ec03ec1a9d4f83641b8",
+  "7c1a7bc3c7679c6547ce20b2912f53ad7a3708beff8a0f6348333fc87022a8a5"
+ ]
+}

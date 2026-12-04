@@ -1,0 +1,81 @@
+{
+ "schema": "cain42.e342r.preregistration.v1",
+ "evolution": "E342-R",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "designation": "E342-R. The E342 identifier is owned by a concurrent adaptive-cascade study (cain/cain2027/e342). This retry-policy study is a suffix designation with its own package, bundle, page and claim.",
+ "written_at": "2026-11-26T01:12:38Z",
+ "head_at_freeze": "b15b209db26d8d7a512155b8dd26cf933634337e",
+ "title": "Retry Policy for a Flaky Purchase Source: availability and label cost",
+ "question": "E341-M showed a captured purchase fails closed and that one explicit retry from an honest source recovers. The operational question is how to retry when the source is flaky: retry blind, or probe the source first? When capture persists, blind retries spend labels on attempts that cannot succeed; when capture is rare, a probe that usually passes is pure overhead. What is the frontier?",
+ "motivation": "A retry policy is a governance decision about where to spend verification budget. The certificate builder's guard is the fail-closed backstop; the policy decides availability and cost. E342-R maps the conditional trade-off rather than assuming one policy is best.",
+ "design": {
+  "grammars": {
+   "A": [
+    8,
+    3,
+    3
+   ],
+   "B": [
+    9,
+    4,
+    3
+   ]
+  },
+  "worlds_per_grammar_per_salt": 6,
+  "salts": 2,
+  "cells": 24,
+  "anchor": "honest3; the first accepted of 8 identifications; its minimal certificate is verified before any purchase",
+  "regimes": {
+   "PERSISTENT": "every purchase attempt is captured (100%)",
+   "INTERMITTENT": "each attempt is captured with probability 50%",
+   "MOSTLY_HONEST": "each attempt is captured with probability 10%"
+  },
+  "capture": "deterministic per (regime, salt, world seed, attempt); a captured attempt buys from two_decoy3, an honest attempt from honest3",
+  "arms": {
+   "SINGLE": "one attempt",
+   "BLIND_3": "up to three attempts, stop on the first valid family",
+   "HEALTH_4_3": "probe four fresh labels before each attempt; skip a source that disagrees with the claimed rule; up to three attempts",
+   "HEALTH_8_3": "the same with eight probes"
+  },
+  "label_accounting": "probe rows and purchase fresh labels are both counted; a skipped attempt spends its probe labels only",
+  "builder": "the E334 pinned builder; a captured attempt never certifies the decoy because the claimed rule must be unique under the labels it reads",
+  "verdict_rule": "RETRY_POLICY_FRONTIER_MAPPED iff H1-H6 hold: under persistent capture no arm succeeds, four probes detect >=40% of captured attempts, and HEALTH_4_3 saves >=10% of BLIND_3's labels; under intermittent capture three attempts raise success by >=30 points over one and health-gating does not lose >=5 points of success; under mostly-honest capture four probes cost >=3% more labels than blind retries; no policy retains a wrong family; every attempt count is bounded by 3; and the replication salt repeats H1, H2, H3a and H3b. H7 external review is BLOCKED.",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_persistent_fails_and_probes_help": "under persistent capture every arm succeeds in <=5%, four probes detect >=40%, and HEALTH_4_3 saves >=10% of BLIND_3's labels",
+  "H2_retry_raises_availability": "under intermittent capture three blind attempts raise success by >=30 points over one, and HEALTH_8_3 loses <=5 points versus BLIND_3",
+  "H3a_probe_saves_when_capture_persists": "HEALTH_4_3 spends >=10% fewer labels than BLIND_3 under persistent capture",
+  "H3b_probe_costs_when_capture_is_rare": "HEALTH_4_3 spends >=3% more labels than BLIND_3 under mostly-honest capture",
+  "H4_no_wrong_family": "no policy retains a wrong family",
+  "H5_attempts_bounded": "every attempt count is <=3",
+  "H6_replication": "the replication salt repeats H1, H2, H3a and H3b",
+  "H7_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e342r/run.py": "95e540b8dbd06e068b56be82153f9a53b56e5c51f1561f66a492679057c6cdb6"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e306/certificate.py": "afefa4919c25bb33a0e07cb8c696debe1cdcc183580fe85e2663c837c8ec0700",
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1",
+  "cain/cain2027/e306/learner.py": "ab78bf53e9257ef7d47fb5178d0e95be0e52ba63eecd743a70c1ec84a7f88693",
+  "cain/cain2027/e306/oracles.py": "df90253a63874430769471163d3b570d224d29a23dd4627272325ca6cd0fe456",
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788",
+  "cain/cain2027/e334/build_seq.py": "308de688e0fbfe62973eec9dce5bf3050f25bf05633b99f0482c6d3030f9053d"
+ },
+ "salt_commitment_sha256": {
+  "primary": "6bb9309e9f6ac62fa2aad2b11c9161bebd81167823bca6586a7f89d177820b25",
+  "replication": "b9a529f00044062be4a30369a72dc3a8a60e3b7b1cad1c6cb5ca1ae99d680794"
+ },
+ "limits": [
+  "constructed exact-length DNF worlds (E272 generator) and the E306 learner/certificate and E334 builder engines, pinned by SHA-256",
+  "the anchor is honest in every cell; this study isolates the purchase-source retry policy, not a captured identifier",
+  "capture is independent per attempt with a fixed probability; a persistent adversary and a per-read flaky source are the two ends",
+  "the probes are fresh rows compared with the claimed rule; probe rows are sampled deterministically and may overlap the anchor trace",
+  "the builder's uniqueness check is the fail-closed backstop in every arm; a captured attempt that probes healthy still cannot certify the decoy",
+  "the retry cap is three attempts by design; an escalating policy with a cost cap is not tested",
+  "label counts are a design cost, not money or latency; one host; 0 model calls; $0 API; 0 weights trained",
+  "external reviewer NOT OBTAINED; the same team wrote the worlds, learner, builder, probes and verifier",
+  "no third-party audit; not general intelligence"
+ ]
+}

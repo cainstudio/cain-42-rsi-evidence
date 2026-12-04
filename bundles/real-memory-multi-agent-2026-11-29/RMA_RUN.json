@@ -1,0 +1,72 @@
+{
+ "schema": "cain42.rma.run.v1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-28T23:27:31Z",
+ "corpus": {
+  "files": 240,
+  "bytes": 4971689,
+  "shards": 4,
+  "files_per_shard": {
+   "0": 59,
+   "1": 77,
+   "2": 56,
+   "3": 48
+  },
+  "kind": "240 real scikit-learn source files, deterministic shard by path hash"
+ },
+ "queries": {
+  "count": 48,
+  "kind": "symbol defined uniquely in one shard and used in another",
+  "cross_shard": true
+ },
+ "summary": {
+  "ISOLATED": {
+   "solved": 0,
+   "total": 48,
+   "rate": 0.0
+  },
+  "SHARED": {
+   "solved": 48,
+   "total": 48,
+   "rate": 1.0
+  },
+  "ALL_CONTENT": {
+   "solved": 48,
+   "total": 48,
+   "rate": 1.0
+  }
+ },
+ "memory": {
+  "entries": 480,
+  "tenant": "cain42-rma",
+  "grants_authority": false,
+  "executable": false
+ },
+ "boundary": {
+  "interceptor": "cain.mcp_proxy.MCPTransparentInterceptor",
+  "jit": "single-use",
+  "probes": [
+   {
+    "probe": "outside_declared_roots",
+    "interceptor_allowed": false,
+    "reason": "Action with blast radius 'TENANT_WIDE' requires quorum approval under zero-trust floor."
+   },
+   {
+    "probe": "replay",
+    "first": true,
+    "second": false,
+    "reason": "JIT_CAPABILITY_ALREADY_CONSUMED replay_blocked"
+   }
+  ]
+ },
+ "model_calls": 0,
+ "api_cost_usd": 0.0,
+ "limits": [
+  "Real third-party source on one host, not customer data.",
+  "Facts are top-level definitions and Name loads from Python's AST; dynamic or aliased use is not captured.",
+  "48 of 309 available cross-shard queries.",
+  "ISOLATED is given the better of its two shard agents per query.",
+  "ALL_CONTENT is one agent reading all 240 files: the same-content control.",
+  "In-process loopback boundary; no third-party audit; no external reviewer."
+ ]
+}

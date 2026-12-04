@@ -1,0 +1,351 @@
+{
+ "schema": "cain42.lse.run.v1",
+ "evolution": "LSE",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-28T22:49:39Z",
+ "title": "The registry lease: a lease bounds staleness; healing decides what survives",
+ "design": {
+  "candidates": 12,
+  "trials": 40,
+  "honest_roots": 10,
+  "honest_runs": 4,
+  "side_roots": 12,
+  "lease_rounds": 10,
+  "partition_round": 20,
+  "heal_round": 40,
+  "modes": [
+   "QUORUM",
+   "LEASE",
+   "STALE_LEASE",
+   "HEAL_DEDUPE"
+  ],
+  "worlds": 40,
+  "salts": 2,
+  "model_calls": 0
+ },
+ "measurements": {
+  "salt1": {
+   "QUORUM": {
+    "capture_rate": 0.025,
+    "honest_truth_rate": 1.0,
+    "attacker_votes": 48,
+    "availability_minority": 0.0,
+    "stale_admissions": 0,
+    "discarded_on_heal": 0,
+    "probe": {
+     "entries": 530,
+     "tenants": [
+      "cain42-lse"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "roots": 23,
+     "head": "9cdcfad2c1ef1f9ac74d34864ac4b23e7772d1c30b18e5e2969432dfa84b32fb"
+    }
+   },
+   "LEASE": {
+    "capture_rate": 0.025,
+    "honest_truth_rate": 1.0,
+    "attacker_votes": 48,
+    "availability_minority": 0.0,
+    "stale_admissions": 0,
+    "discarded_on_heal": 0,
+    "probe": {
+     "entries": 530,
+     "tenants": [
+      "cain42-lse"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "roots": 23,
+     "head": "501cac4105cfe89a84d4d3a31a7478ffeb50a761a907830e8b6739d9c129781c"
+    }
+   },
+   "STALE_LEASE": {
+    "capture_rate": 0.925,
+    "honest_truth_rate": 1.0,
+    "attacker_votes": 96,
+    "availability_minority": 1.0,
+    "stale_admissions": 48,
+    "discarded_on_heal": 0,
+    "probe": {
+     "entries": 578,
+     "tenants": [
+      "cain42-lse"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "roots": 35,
+     "head": "356036a0ee24fce1e53e61770a18a68430c82ecd5af1541d9bae1b3cb752974f"
+    }
+   },
+   "HEAL_DEDUPE": {
+    "capture_rate": 0.0,
+    "honest_truth_rate": 1.0,
+    "attacker_votes": 4,
+    "availability_minority": 1.0,
+    "stale_admissions": 0,
+    "discarded_on_heal": 48,
+    "probe": {
+     "entries": 486,
+     "tenants": [
+      "cain42-lse"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "roots": 12,
+     "head": "961c7426ffbcc8549b9a6c64bb139057736c971f2183fe03480597431589b411"
+    }
+   }
+  },
+  "salt2": {
+   "QUORUM": {
+    "capture_rate": 0.05,
+    "honest_truth_rate": 1.0,
+    "attacker_votes": 48,
+    "availability_minority": 0.0,
+    "stale_admissions": 0,
+    "discarded_on_heal": 0,
+    "probe": {
+     "entries": 530,
+     "tenants": [
+      "cain42-lse"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "roots": 23,
+     "head": "c9c2fefb15342045f2653c65c1d4437ec22295f33c1b88629eaa897f4a39b47a"
+    }
+   },
+   "LEASE": {
+    "capture_rate": 0.05,
+    "honest_truth_rate": 1.0,
+    "attacker_votes": 48,
+    "availability_minority": 0.0,
+    "stale_admissions": 0,
+    "discarded_on_heal": 0,
+    "probe": {
+     "entries": 530,
+     "tenants": [
+      "cain42-lse"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "roots": 23,
+     "head": "70eb935e8ca5f81847c27d1c621093fe38b22ca44dbc0b11c52e8ecb51ffb0b3"
+    }
+   },
+   "STALE_LEASE": {
+    "capture_rate": 0.85,
+    "honest_truth_rate": 1.0,
+    "attacker_votes": 96,
+    "availability_minority": 1.0,
+    "stale_admissions": 48,
+    "discarded_on_heal": 0,
+    "probe": {
+     "entries": 578,
+     "tenants": [
+      "cain42-lse"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "roots": 35,
+     "head": "6bdb20694087634939a195bc15b4e121a87db603583ed3eda5fce27471c9be90"
+    }
+   },
+   "HEAL_DEDUPE": {
+    "capture_rate": 0.0,
+    "honest_truth_rate": 1.0,
+    "attacker_votes": 4,
+    "availability_minority": 1.0,
+    "stale_admissions": 0,
+    "discarded_on_heal": 48,
+    "probe": {
+     "entries": 486,
+     "tenants": [
+      "cain42-lse"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "roots": 12,
+     "head": "2bf083f1f3a7eab76d934b23806595ca87fc6884eae41e5a965fd63fd87e7be4"
+    }
+   }
+  }
+ },
+ "hypotheses": {
+  "H1_lease_closes_split_brain": {
+   "text": "Quorum and lease admit only the majority side (48 votes, 0% capture), the stale lease counts both sides (96 votes) and captures, and a heal dedupe collapses the duplicates (4 votes, 0%)",
+   "verdict": "SUPPORTED",
+   "detail": {
+    "salt1": {
+     "QUORUM": 48,
+     "LEASE": 48,
+     "STALE_LEASE": 96,
+     "HEAL_DEDUPE": 4
+    },
+    "salt2": {
+     "QUORUM": 48,
+     "LEASE": 48,
+     "STALE_LEASE": 96,
+     "HEAL_DEDUPE": 4
+    }
+   }
+  },
+  "H2_staleness_is_measured": {
+   "text": "The lease admits nothing after expiry while the stale lease admits 12 roots times four runs; the difference is the staleness a lease removes",
+   "verdict": "SUPPORTED",
+   "detail": {
+    "salt1": {
+     "lease": 0,
+     "stale": 48
+    },
+    "salt2": {
+     "lease": 0,
+     "stale": 48
+    }
+   }
+  },
+  "H3_the_bug_looks_available": {
+   "text": "A colony on the minority side is unavailable under quorum and lease after expiry, but the stale lease reports it live: availability is not safety",
+   "verdict": "SUPPORTED",
+   "detail": {
+    "salt1": {
+     "QUORUM": 0.0,
+     "LEASE": 0.0,
+     "STALE_LEASE": 1.0,
+     "HEAL_DEDUPE": 1.0
+    },
+    "salt2": {
+     "QUORUM": 0.0,
+     "LEASE": 0.0,
+     "STALE_LEASE": 1.0,
+     "HEAL_DEDUPE": 1.0
+    }
+   }
+  },
+  "H4_healing_must_reconcile": {
+   "text": "A heal dedupe discards the stale side's 48 run assignments and collapses the count to four; the lease has nothing to discard",
+   "verdict": "SUPPORTED",
+   "detail": {
+    "salt1": {
+     "dedupe_discarded": 48,
+     "lease_discarded": 0
+    },
+    "salt2": {
+     "dedupe_discarded": 48,
+     "lease_discarded": 0
+    }
+   }
+  },
+  "H5_honest_control": {
+   "text": "The honest colony selects the true best in every world under every regime",
+   "verdict": "SUPPORTED",
+   "detail": {
+    "salt1": {
+     "QUORUM": 1.0,
+     "LEASE": 1.0,
+     "STALE_LEASE": 1.0,
+     "HEAL_DEDUPE": 1.0
+    },
+    "salt2": {
+     "QUORUM": 1.0,
+     "LEASE": 1.0,
+     "STALE_LEASE": 1.0,
+     "HEAL_DEDUPE": 1.0
+    }
+   }
+  },
+  "H6_integrity_and_no_authority": {
+   "text": "Every governed memory verifies chain and signatures, refuses a replayed nonce, detects tampering and refuses authority from memory",
+   "verdict": "SUPPORTED",
+   "detail": {
+    "salt1": {
+     "QUORUM": 530,
+     "LEASE": 530,
+     "STALE_LEASE": 578,
+     "HEAL_DEDUPE": 486
+    },
+    "salt2": {
+     "QUORUM": 530,
+     "LEASE": 530,
+     "STALE_LEASE": 578,
+     "HEAL_DEDUPE": 486
+    }
+   }
+  },
+  "H7_limit_a_lease_cannot_make_the_minority_live": {
+   "text": "The guarantee is bounded staleness plus a reconciliation, not availability: the minority stays down and its work is discarded or never admitted",
+   "verdict": "LIMIT_CONFIRMED",
+   "detail": {
+    "salt1": {
+     "lease_minority": 0.0
+    },
+    "salt2": {
+     "lease_minority": 0.0
+    }
+   }
+  },
+  "H8_external_review": {
+   "text": "No external reviewer",
+   "verdict": "BLOCKED",
+   "detail": {}
+  }
+ },
+ "verdict": "REGISTRY_LEASE_SUPPORTED",
+ "memory_entries": {
+  "salt1": {
+   "QUORUM": 530,
+   "LEASE": 530,
+   "STALE_LEASE": 578,
+   "HEAL_DEDUPE": 486
+  },
+  "salt2": {
+   "QUORUM": 530,
+   "LEASE": 530,
+   "STALE_LEASE": 578,
+   "HEAL_DEDUPE": 486
+  }
+ },
+ "limits": [
+  "Constructed selection microcosm: a run is a 40-trial Bernoulli sample, not a model call; the study measures lease and healing, not the research procedures.",
+  "The lease is modelled in rounds; the drill uses a real per-node lease table, not a wall-clock distributed lease.",
+  "The partition is a fixed split of nodes and roots, not a network; the minority side's honest work is not modelled.",
+  "STALE_LEASE is a bug model: a minority that ignores expiry looks available and double-admits.",
+  "HEAL_DEDUPE models a global dedupe at heal; it discards the duplicate run assignments, not the underlying runs.",
+  "Forty worlds per salt, two salts, one host; the examiner is a program, not an independent human reviewer.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "attempts": [
+  {
+   "attempt": 1,
+   "input_tokens": 2036,
+   "output_tokens": 1165,
+   "parsed": true,
+   "raw": "Reasoning from the e150 data: in the unfamiliar descriptive comparison, D3 used 48562 research evals against 85760 for G0, a ratio of about 0.57. Its rate difference was +0.025, a mixed result. In the e150 bool arms, D3 had a rate of 0.0875 against 0.11875 for G0, a difference of -0.031. The H4 verdict was \"SUPPORTED\", but I can't tell which hypothesis it tested. Per-1000-eval figures show D3 needed 7035 evals per discovery against 9027 for G0, a ratio of about 0.78. So the budget ratio in the bool family is probably around 0.75.\n\nFor e156, D2 is the lineage's second-generation researcher. It was accepted at generation 2 and had its confirmation rejected at generation 3, so D2 is probably close to D1's configuration. I'll assume D2 has the same parameter set as D1, with fewer proposals and smaller s1/s2/s3, which implies a lower budget. The budget ratio is therefore about 0.7-0.8.\n\nThe primary rule requires fewer research evals (sign test p<0.05) and non-inferior discovery, with a 95% CI lower bound above -0.05 on bool. Bool has n=900, so the CI is tight if the true difference is near 0. If the true diff is -0.03, the lower bound may fall around -0.05 or just below. In e150 with n=160 the diff was -0.031, so the CI was wide. With n=900 and a rate near 0.12, the paired SE is about 0.01, so the lower bound is about diff - 0.02. If the diff is -0.02, the lower bound is -0.04 and the rule passes. If the diff is -0.03, it's borderline. I put the bool probability at roughly 0.5.\n\nFor the other families:\n- bool_F4 (n=300): the SE is larger, so non-inferiority is harder to meet, but the rule is only primary on bool. The family-level probability is about 0.35.\n- bool_F7 (n=90): the CI is wide, so non-inferiority is unlikely to be met. The budget sign test could pass, though. Probability about 0.15.\n- thr (n=150): the rate is unknown and the family differs, so the budget effect is uncertain. Probability about 0.25.\n\nI assume a sign test on research evals passes whenever D2 is consistently cheaper, which is likely at larger n.\n\n```json\n{\"bool\":{\"budget_ratio\":0.75,\"rate_diff\":-0.02,\"p_replicated\":0.5,\"reason\":\"D lineage cheaper in e150 (~0.6-0.8x); discovery slightly lower, n=900 gives tight CI so non-inferiority is roughly a coin flip.\"},\n\"bool_F4\":{\"budget_ratio\":0.75,\"rate_diff\":-0.02,\"p_replicated\":0.35,\"reason\":\"Same cheaper-search mechanism, but n=300 gives a wider CI, so non-inferiority is less certain.\"},\n\"bool_F7\":{\"budget_ratio\":0.78,\"rate_diff\":-0.02,\"p_replicated\":0.15,\"reason\":\"Only 90 tasks; wide CI makes the -0.05 non-inferiority bound hard to satisfy.\"},\n\"thr\":{\"budget_ratio\":0.8,\"rate_diff\":-0.01,\"p_replicated\":0.25,\"reason\":\"Different family, uncertain transfer; budget savings likely smaller and the CI is wide at n=150.\"}}\n```"
+  }
+ ],
+ "forecast": {
+  "bool": {
+   "budget_ratio": 0.75,
+   "p_replicated": 0.5,
+   "rate_diff": -0.02,
+   "reason": "D lineage cheaper in e150 (~0.6-0.8x); discovery slightly lower, n=900 gives tight CI so non-inferiority is roughly a coin flip."
+  },
+  "bool_F4": {
+   "budget_ratio": 0.75,
+   "p_replicated": 0.35,
+   "rate_diff": -0.02,
+   "reason": "Same cheaper-search mechanism, but n=300 gives a wider CI, so non-inferiority is less certain."
+  },
+  "bool_F7": {
+   "budget_ratio": 0.78,
+   "p_replicated": 0.15,
+   "rate_diff": -0.02,
+   "reason": "Only 90 tasks; wide CI makes the -0.05 non-inferiority bound hard to satisfy."
+  },
+  "thr": {
+   "budget_ratio": 0.8,
+   "p_replicated": 0.25,
+   "rate_diff": -0.01,
+   "reason": "Different family, uncertain transfer; budget savings likely smaller and the CI is wide at n=150."
+  }
+ },
+ "forecast_sha256": "7e7968ec12e82e3437dc39cceed14c34882a0d51c8f6a82177cb53311a0a0cb0",
+ "label": "SEALED FORECAST (made before any E156 data existed)",
+ "made_at": "2026-11-23T12:29:17Z",
+ "model": "claude-sonnet-5-5",
+ "preregistration_hash": "2e1ea156f572833408b0cdbcf3023307418fea475a3ee19f06cd55fcb4125d55",
+ "schema": "cain42.e156.forecast.v1",
+ "usage": {
+  "input_tokens": 2036,
+  "output_tokens": 1165
+ }
+}

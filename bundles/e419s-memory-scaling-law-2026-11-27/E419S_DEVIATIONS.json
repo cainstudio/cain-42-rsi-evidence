@@ -1,0 +1,40 @@
+{
+ "schema": "cain42.e419s.deviations.v1",
+ "deviations": [
+  {
+   "id": "D6",
+   "when": "pre-run",
+   "what": "the superseded run (preserved as E419S_RUN_REPORT.v1.json with SALTS.v1.json) counted behaviourally equivalent programmes as failed re-executions because the verifier also required equal programme length, and therefore withheld their observations from the library. The verifier now accepts any programme whose true behaviour matches, and a zero-step identity proof is represented as an empty programme. Fresh salts were generated for this run; no threshold or hypothesis changed."
+  },
+  {
+   "id": "D5",
+   "when": "pre-result",
+   "what": "the replication arms were stored under the same key as the primary arms, so the salt-2 run overwrote the salt-1 arm; arms are now keyed by arm+team+committed salt. The sealed endpoint also now counts a zero-step (identity) solve. Fixed before any report, seal or publication."
+  },
+  {
+   "id": "D4",
+   "when": "pre-result",
+   "what": "the exported chain summed the same shared database once per agent (16x) and mixed independent private chains; the export now keeps one valid chain per database and reports every chain separately. Counting/export only; no run row changed. Fixed before the reported run."
+  },
+  {
+   "id": "D3",
+   "when": "pre-result",
+   "what": "the report stored agent a0's library for private arms, which cannot reproduce the sealed best-agent endpoint; private arms now also store the best agent's library and every agent's library, and progress is printed. Fixed before the reported run; no row retained."
+  },
+  {
+   "id": "D2",
+   "when": "pre-result",
+   "what": "the read query expected a tenant column that the table (correctly) does not store; the tenant is a constant in the signed payload. Fixed before the reported run; no row retained."
+  },
+  {
+   "id": "D1",
+   "when": "pre-result",
+   "what": "worker recorded depth=None for a zero-step (identity) solve; fixed to report 0 before the reported run; no row was retained from the failed launch."
+  },
+  {
+   "id": "D0",
+   "when": "pre-result",
+   "what": "namespace relocation from E419-M to E419-S after a concurrent session claimed E419-M; the frozen engine keeps the E419 label inside its own files, and fresh salts were generated for the E419-S run. No result existed under the earlier label."
+  }
+ ]
+}

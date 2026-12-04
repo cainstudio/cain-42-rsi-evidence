@@ -1,0 +1,14 @@
+{
+ "schema": "cain42.e373d.deviations.v1",
+ "deviations": [
+  {
+   "id": "D1",
+   "when": "pre-result (no successful run retained)",
+   "what": "The first live run completed the cross-process arm (8 lifts, 2 batches, 2 anchors, 8/8 proofs and receipts, one chain), the down arm (0 rows, 4 queue errors) and every cross-process hypothesis. The opt-out control was refused by a transient QaaS connection drop (ANCHOR_FAILED RemoteDisconnected / URLError), so H5 failed. A dropped connection is now retried (RemoteDisconnected / ConnectionResetError are transient and bounded like a timeout; an ECONNREFUSED URLError still fails immediately) and a 6 s pause was added before the control arm. The failed report is preserved as E373D_RUN_REPORT.v1.json.",
+   "design_changed": false,
+   "hypotheses_changed": false,
+   "thresholds_changed": false,
+   "note": "The core cross-process result is unchanged; the control reuses the E368-B per-entry path."
+  }
+ ]
+}

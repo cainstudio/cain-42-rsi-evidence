@@ -1,0 +1,62 @@
+{
+ "schema": "cain42.trg.preregistration.v1",
+ "evolution": "TRG",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T23:28:13Z",
+ "head_at_freeze": "a80878fbc76414e52cfd9c1fe0571cd5f83f54b1",
+ "title": "The triage: where to spend the human reviewer",
+ "question": "A fresh-evidence gate and an imperfect human reviewer both fail, differently. Does composing them beat either alone, does the order matter, and what does the composition cost?",
+ "design": {
+  "candidates": 40,
+  "real": 20,
+  "trials": 24,
+  "threshold": 0.06,
+  "human": {
+   "sensitivity": 0.95,
+   "specificity": 0.7
+  },
+  "worlds_per_salt": 12,
+  "salts": 2,
+  "arms": [
+   "GATE",
+   "HUMAN_ALL",
+   "TRIAGE",
+   "REVERSE",
+   "ORACLE"
+  ],
+  "endpoint": "finalized true promotions, finalized nulls, reviews and gate audits spent",
+  "memory": "one append-only SQLite WAL per salt and arm; a policy, a review decision, a promotion and a gate record per world; Ed25519-signed and SHA-256 hash-chained; grants_authority=false; executable=false",
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_the_human_alone_passes_more_nulls": "reviewing every item finalizes more nulls than the triage, both salts",
+  "H2_the_triage_cuts_nulls_without_losing_much": "the triage at least halves the gate's nulls and keeps >=90% of its true promotions, both salts",
+  "H3_the_triage_spares_the_reviewer": "the triage spends at most 55% of the per-item review count, both salts",
+  "H4_the_outcome_is_order_insensitive": "applying the gate and the human in either order gives the same true and null counts, both salts",
+  "H5_the_cost_is_order_sensitive": "gate-first is cheaper in reviews than human-first, both salts",
+  "H6_integrity_and_no_authority": "every governed memory verifies, refuses replay and authority, and detects tampering",
+  "H7_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "TRIAGE_SUPPORTED iff H1-H6 are SUPPORTED; H7 is BLOCKED",
+ "salts_commitment": {
+  "salt1": "d52257b9362eeadd648b89587ca70eabdc450a513ff827c0207e910b39c4a2e8",
+  "salt2": "5c5f6c287af7d5fa24658fa03050b56da9b67a7eb304452481232323085d2da0"
+ },
+ "engine_sha256": {
+  "cain/review_value/domain.py": "b827b2ce88fd5378630f8ef0bbf9d9f245ac21da22e9500645a83a3dc88069b7",
+  "cain/review_value/campaign.py": "9f8a1b08c7d328e9de867bb875a39fd89ac18849886beaea05492d26cc46e348",
+  "cain/triage/campaign.py": "9dcea94b64a7fbdb6407999ff525056c9828552a95fd981bd79bc43e45d3d00d",
+  "cain/triage/memory.py": "5481ad5ab363f18572b316f065a29f0810a542f87e3a099141b895b2624be328",
+  "cain/triage/run.py": "1d80b353167dc9553b5e56cb10677d08cbb602efaf1a644521bc2d7fcc279b63",
+  "cain/triage/verify_trg_offline.py": "5cf22628b08d2d25aa8d2c1c3f6bc1755b3e4b12fc83c4ed063370cb0b23fd8a"
+ },
+ "pilot_disclosure": "No pilot was run; the constants (the RHV reviewer at 0.95/0.70 and SAP's 0.06 fresh threshold) were fixed before the freeze. The sealed run uses two fresh committed salts.",
+ "limits": [
+  "Constructed 40-candidate microcosm; 20 genuine improvements and 20 nulls; 24 verified trials then 24 fresh.",
+  "The human is the RHV reviewer: one Bernoulli per candidate with fixed sensitivity 0.95 and specificity 0.70; no fatigue, correlation or presentation effect.",
+  "The gate is SAP's fixed fresh-evidence rule; a sequential gate would move the counts.",
+  "Reviews and audits are counted, not priced in money or wall-clock.",
+  "Two salts x 12 worlds on one host; the examiner is a program, not an independent reviewer.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

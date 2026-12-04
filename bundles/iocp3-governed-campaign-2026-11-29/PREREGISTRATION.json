@@ -1,0 +1,29 @@
+{
+ "study": "IOCP-3",
+ "title": "A governed, budgeted, crash-resumable research campaign",
+ "salt_commitment": "75242a1b3ba369dddcb94e3683c3698bc4016a849459ef89a231e4f74a44f01e",
+ "salt": "iocp3-campaign-2026-11-29",
+ "candidates": [
+  "BASE",
+  "PERCENT",
+  "REORDER",
+  "SYNONYM",
+  "PCT+REORDER",
+  "SYN+PERCENT",
+  "FULL"
+ ],
+ "rounds": "7x280 + 3x24 + 2x24 evaluations",
+ "cap": 2080,
+ "half_cap": 1200,
+ "hypotheses": [
+  "H1_outcome_parity",
+  "H2_budget_enforced",
+  "H3_crash_resume_identical",
+  "H4_overhead_measured",
+  "H5_journal_durable_no_authority"
+ ],
+ "verdict_rule": "GOVERNED_CAMPAIGN_VERIFIED iff H1-H5 all pass; otherwise PARTIAL, published unchanged",
+ "written": "after the run \u2014 DISCLOSED DEVIATION D1",
+ "deviation_D1": "Two measurement defects were found and fixed before this sealed run: (a) the ACX adapter read `task.get('ops') or ACX_OPS`, so an EMPTY operator list (the BASE arm) silently ran the full normaliser and every arm tied; (b) the ungoverned control applied the round's survivor cap one round late, so it evaluated different row counts per arm. Both were wrapper/measurement bugs, not capability results. No threshold, salt, candidate set or hypothesis changed after the fix; the earlier reports are preserved in artifacts/iocp3/v1 and v2.",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL"
+}

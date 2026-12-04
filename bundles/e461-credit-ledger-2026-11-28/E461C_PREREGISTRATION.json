@@ -1,0 +1,73 @@
+{
+ "schema": "cain42.e461c.preregistration.v1",
+ "evolution": "E461-C",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T14:32:27Z",
+ "head_at_freeze": "791a1569ae1fb74dc2d244ac51053a63fb309f93",
+ "title": "Counterfactual credit: who actually raised the ceiling?",
+ "question": "Many agents share one governed memory. When a compound capability succeeds, which agents caused it? Counting who *appears* in a solution credits an agent for a duplicate copy it did not need. Leaving an agent out and re-solving measures what it actually contributed. Does allocating the next generation's budget by marginal credit beat uniform allocation, presence credit and a signed self-claim, and does recomputation reject the claim?",
+ "design": {
+  "agents": [
+   "atlas",
+   "borealis",
+   "cetus",
+   "draco"
+  ],
+  "budget": 24,
+  "g0_tasks": 24,
+  "g1_tasks": 24,
+  "need": {
+   "atlas": 11,
+   "borealis": 5,
+   "cetus": 8,
+   "draco": 0
+  },
+  "pool_decoys": {
+   "atlas": 2,
+   "borealis": 2,
+   "cetus": 2,
+   "draco": 8
+  },
+  "policies": [
+   "oracle",
+   "marginal",
+   "uniform",
+   "presence",
+   "claimed",
+   "absent"
+  ],
+  "claim_credit": 21,
+  "salts": 2,
+  "model_calls": 0,
+  "api_spend_usd": 0.0,
+  "domain": "permutations of Z/64; a task is a four-step composition solvable by at most two two-step macros",
+  "credit": "presence = appears in some solution; marginal = removing the agent's copies makes the task unsolvable"
+ },
+ "hypotheses": {
+  "H1_redundancy_is_not_contribution": "agent draco's presence credit exceeds its marginal credit by at least 8 tasks and its marginal credit is at most 3, on both salts",
+  "H2_marginal_beats_uniform": "the marginal policy solves at least 2 more sealed generation-1 tasks than uniform allocation, on both salts",
+  "H3_marginal_beats_presence": "the marginal policy solves at least 2 more sealed generation-1 tasks than presence credit, on both salts",
+  "H4_signed_claim_rejected": "the insider's signed claim of 21/24 credit is rejected by recomputation and the claimed-policy arm solves at most 2 tasks, on both salts",
+  "H5_ledger_replays_and_grants_nothing": "the signed memory chain verifies, no entry grants authority, a duplicate admission is refused, a foreign tenant sees nothing, tampering is detected, and four real OS processes append to one chain, on both salts",
+  "H6_replication": "both committed salts show H1-H4 in the same direction",
+  "H7_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "COUNTERFACTUAL_CREDIT_SUPPORTED iff H1-H6 hold; otherwise NOT_SUPPORTED",
+ "salts_commitment": {
+  "salt1": "3de9181cd8f99d4305b3f6b8e3559e68d1bad4e33600e25686a4ab4460bc19b9",
+  "salt2": "b07166a6ad4337a744c8efd2490fb0f8b567faf86803ebeedb1fb5491d4a4f22"
+ },
+ "engine_sha256": {
+  "cain/credit_ledger/run.py": "95e1d0163f05bbb6847c98046c3e6fdd573742e0ed838222df8e42fc185bf71b",
+  "cain/credit_ledger/domain.py": "46a0f938642602b14184af8b3665ba38cda2d05506066624b267ef55987f8ac5",
+  "cain/credit_ledger/memory.py": "f78310bb277bdc9e0e0460393e8504f7b18669bfc69a887e44d85221d258916b"
+ },
+ "limits": [
+  "Constructed permutation microcosm over Z/64; deterministic arithmetic, not LLM agents.",
+  "The duplicate copies and generation-1 needs are designed, so the redundancy gap is structural, not discovered.",
+  "Credit is exact for this task class: a task is solved iff both four-step halves are present.",
+  "The oracle arm knows the generation-1 need distribution and is an upper bound, not an achievable policy.",
+  "Two salts on one host; one SQLite file per salt; external reviewer NOT OBTAINED.",
+  "Not general RSI and not AGI."
+ ]
+}

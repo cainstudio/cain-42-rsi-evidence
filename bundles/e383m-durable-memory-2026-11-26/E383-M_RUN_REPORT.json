@@ -1,0 +1,153 @@
+{
+ "schema": "cain42.e383m.run.v1",
+ "evolution": "E383-M",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-26T18:25:30Z",
+ "verdict": "DURABLE_GOVERNED_MEMORY_VERIFIED",
+ "preregistration_sha256": "6e6a3823c53aa04cde413b2fb3229be0f61b63c3ea674e2ad3a7a595658c3844",
+ "design": {
+  "domain": "acme",
+  "other_tenant": "globex",
+  "agents": 6,
+  "records_per_agent": 20,
+  "restarts": 3,
+  "replay_attempts": 120,
+  "revoked_attempts": 20,
+  "tenant_patterns": [
+   "acme' OR '1'='1",
+   "acme%",
+   "ACME",
+   "acme\\uff41cme",
+   "../acme"
+  ],
+  "tenant_probes_per_pattern": 100,
+  "conflict_keys": 20,
+  "conflict_writers": 3
+ },
+ "probes": [
+  {
+   "probe": "H1_durability",
+   "ok": true,
+   "detail": "120/120 records written; after 3 restarts counts [120, 120, 120], chain valid True, sequence contiguous",
+   "written": 120,
+   "counts": [
+    120,
+    120,
+    120
+   ],
+   "chain": true
+  },
+  {
+   "probe": "H2_replay",
+   "ok": true,
+   "detail": "120/120 replayed nonces refused after restart",
+   "refused": 120,
+   "attempts": 120
+  },
+  {
+   "probe": "H5_revocation_persists",
+   "ok": true,
+   "detail": "20/20 writes by a revoked agent refused after restart",
+   "refused": 20
+  },
+  {
+   "probe": "H3_crash_atomicity",
+   "ok": true,
+   "detail": "pre-commit crash: 120->120 (no partial row); post-commit crash: ->121 (one complete row); chain True/True",
+   "before": 120,
+   "after_before": 120,
+   "after_after": 121
+  },
+  {
+   "probe": "H4_adversarial_isolation",
+   "ok": true,
+   "detail": "0 records leaked across 1000 adversarial probes; 500 refused",
+   "leaks": 0,
+   "probes": 1000,
+   "refused": 500
+  },
+  {
+   "probe": "H6_conflict_visibility",
+   "ok": true,
+   "detail": "181 records visible; 20/20 keys show all 3 conflicting values; 0 silent overwrites",
+   "visible": 181,
+   "conflicted": 20,
+   "silent_overwrites": 0
+  }
+ ],
+ "hypotheses": {
+  "H1_durability": {
+   "verdict": "SUPPORTED",
+   "detail": "records, chain and contiguous sequence survive 3 process restarts"
+  },
+  "H2_replay": {
+   "verdict": "SUPPORTED",
+   "detail": "every replayed nonce is refused, including across a restart"
+  },
+  "H3_crash_atomicity": {
+   "verdict": "SUPPORTED",
+   "detail": "a kill before commit leaves no partial row; a kill after commit leaves one complete row and a valid chain"
+  },
+  "H4_adversarial_isolation": {
+   "verdict": "SUPPORTED",
+   "detail": "injection-shaped, wildcard, case, homoglyph and traversal tenant probes return no record"
+  },
+  "H5_revocation_persists": {
+   "verdict": "SUPPORTED",
+   "detail": "a revoked agent stays revoked after a restart"
+  },
+  "H6_conflict_visibility": {
+   "verdict": "SUPPORTED",
+   "detail": "every conflicting claim is visible and grouped; no silent overwrite; memory grants no authority"
+  },
+  "H7_external_review": {
+   "verdict": "BLOCKED",
+   "detail": "external review NOT OBTAINED"
+  }
+ },
+ "finding": {
+  "verdict": "DURABLE_GOVERNED_MEMORY_VERIFIED",
+  "headline": {
+   "agents": 6,
+   "records": 120,
+   "restarts": 3,
+   "restart_counts": [
+    120,
+    120,
+    120
+   ],
+   "chain_after_restarts": true,
+   "replay_refused": 120,
+   "revoked_refused": 20,
+   "crash_before_commit_added": 0,
+   "crash_after_commit_added": 1,
+   "adversarial_leaks": 0,
+   "adversarial_probes": 1000,
+   "conflict_keys": 20,
+   "conflict_claims": 60,
+   "silent_overwrites": 0,
+   "model_calls": 0,
+   "api_spend_usd": 0.0
+  },
+  "law": "a governed shared memory can survive restart, replay and crash, isolate adversarial tenant probes, and show every conflicting claim without granting authority from memory"
+ },
+ "resources": {
+  "model_calls": 0,
+  "api_spend_usd": 0.0,
+  "weights_trained": 0,
+  "host": "one host"
+ },
+ "checkpoint": {
+  "count": 6,
+  "head": "4c85c4cf0f608670ad6c405010bc812d04f21199149088f74471179ba4869654",
+  "mid": "aedde034b7b7cbe6b67fb357a6a2cd532c989b177a462cad99345020e17f19d5"
+ },
+ "limits": [
+  "single host; SQLite WAL with synchronous=FULL; not deployed and not a distributed service",
+  "tenant isolation is a store boundary on one database, not a separate deployment or enclave",
+  "agent keys are derived from a study seed; real identity/KMS is not solved",
+  "conflict resolution is visibility only: the store never chooses a winner",
+  "uncertainty is writer-declared and only its presence is verified",
+  "one host; 0 model calls; engine source withheld; external reviewer NOT OBTAINED"
+ ]
+}

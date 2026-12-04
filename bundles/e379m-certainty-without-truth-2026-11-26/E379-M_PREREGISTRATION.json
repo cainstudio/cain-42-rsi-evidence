@@ -1,0 +1,52 @@
+{
+ "schema": "cain42.e379m.preregistration.v1",
+ "evolution": "E379-M",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T17:25:02Z",
+ "head_at_freeze": "d32a80e9f4039cce953cc2915780baebf823224c",
+ "title": "Certainty Without Truth: Calibration of the Colony Under Corruption",
+ "question": "E372-U showed a common-mode channel produces a coherent alternative world. Does the colony know when it is wrong? It states certainty exactly when a unique cover is found, which is exactly what a coherent corruption produces.",
+ "scope": "collective correctness under Byzantine error; metacognitive calibration of the colony",
+ "design": {
+  "worlds": 12,
+  "salts": 2,
+  "conditions": [
+   "honest",
+   "one_liar",
+   "common_alt",
+   "incoherent"
+  ],
+  "oracles": 5,
+  "learner": "E281 exact-cover, CAP 16,000",
+  "budget": 100,
+  "seed_rows": 20,
+  "confidence": "1.0 if a unique cover is claimed, else no claim",
+  "verdict_rule": "CONFIDENCE_INVERSION_CONFIRMED iff H1-H5 hold. H6 external review BLOCKED."
+ },
+ "hypotheses": {
+  "H1_honest_is_correct_and_calibrated": "honest: >=10/12 correct, ECE <=0.15, coverage >=10/12",
+  "H2_common_mode_is_maximally_overconfident": "common: <=1/12 correct, confidence >=0.9, Brier >=0.8",
+  "H3_one_liar_is_outvoted": "one liar: >=9/12 correct",
+  "H4_structure_visible_truth_invisible": "minority consistency >=0.9 under common, <=0.6 under incoherent, accuracy 0 vs high",
+  "H5_replication": "replication repeats H2",
+  "H6_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e379m/run.py": "8df46ea01116f42de9115789776012df845760da39cdabf4118a6eef3e8b7efb"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e281/covers.py": "d1806b16b7a3227fde9c45d84e848a695d875e15469499c3b94adf28d35e6820",
+  "cain/cain2027/e281/world.py": "028247f4df19a05e5e54feb6ebe99e27f8955a0180e6203c9704a0f14aa2b706",
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788"
+ },
+ "salt_commitment_sha256": {
+  "primary": "008a0a6e37a1c20a7d1c3e08fa4453dd0ec9c26c3f7819e3f7cf9adea880f762",
+  "replication": "bd8095c43e5d65408126b42bdaba05ae11778c3f74d7df29070389a14c4d3f48"
+ },
+ "limits": [
+  "constructed worlds; designed one-literal alternative",
+  "confidence is stated uniqueness",
+  "structure visible, truth not",
+  "one host; 0 model calls; external reviewer NOT OBTAINED"
+ ]
+}

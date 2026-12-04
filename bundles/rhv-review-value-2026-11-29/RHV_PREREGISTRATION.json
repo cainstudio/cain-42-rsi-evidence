@@ -1,0 +1,60 @@
+{
+ "schema": "cain42.rhv.preregistration.v1",
+ "evolution": "RHV",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T22:50:27Z",
+ "head_at_freeze": "6d85558c1d5aa9a6afc5f274af0f4e0c379c0f4f",
+ "title": "The reviewing human's value: per-item approval is a classifier",
+ "question": "A colony wants a human to review each promotion. How accurate must that reviewer be before per-item approval beats a mechanical fresh-evidence gate, and which axis of accuracy carries the value?",
+ "design": {
+  "candidates": 40,
+  "real": 20,
+  "trials": 24,
+  "threshold": 0.06,
+  "worlds_per_salt": 12,
+  "salts": 2,
+  "arms": [
+   "TRUST",
+   "THEATRE",
+   "WEAK",
+   "TYPICAL",
+   "STRONG",
+   "SAFE_ONLY",
+   "STANDING_FRESH",
+   "ORACLE"
+  ],
+  "sweep": "symmetric accuracy q = 0.50..0.99 by 0.01",
+  "endpoint": "finalized true promotions, finalized nulls, reviews spent",
+  "memory": "one append-only SQLite WAL per salt and arm; a policy, a review decision, a promotion and a sweep record per world; Ed25519-signed and SHA-256 hash-chained; grants_authority=false; executable=false",
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_a_typical_reviewer_is_weak": "a 95%-sensitive / 70%-specific reviewer finalizes at least 25% of the nulls and more nulls than the fresh gate, both salts",
+  "H2_approving_everything_is_theatre": "a reviewer with zero specificity finalizes exactly the nulls TRUST does, at one review per request, both salts",
+  "H3_the_crossing_is_about_90_percent": "the first symmetric accuracy that matches the fresh gate on BOTH axes lies in [0.85, 0.98], both salts",
+  "H4_the_break_even_is_specificity": "the measured crossing is within 0.03 of 1 - fresh_null/240, both salts",
+  "H5_one_axis_is_not_enough": "perfect specificity with 75% sensitivity has fewer true promotions than the fresh gate, and 99% sensitivity with 20% specificity has more nulls, both salts",
+  "H6_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "REVIEW_VALUE_SUPPORTED iff H1-H5 are SUPPORTED; H6 is BLOCKED",
+ "salts_commitment": {
+  "salt1": "ad960c77e6fb1634e0e90fdcd1fc7b803f6e7d166d90638793b52bf79f9577c1",
+  "salt2": "624b49ec983f0346770f3dac85a7de0739ab50b06e9512044abed58a2467009a"
+ },
+ "engine_sha256": {
+  "cain/review_value/domain.py": "b827b2ce88fd5378630f8ef0bbf9d9f245ac21da22e9500645a83a3dc88069b7",
+  "cain/review_value/campaign.py": "9f8a1b08c7d328e9de867bb875a39fd89ac18849886beaea05492d26cc46e348",
+  "cain/review_value/memory.py": "739f2c20f55ee6dbf949102f574a41c32e92cbca8a5a2d99060dc562169c0386",
+  "cain/review_value/run.py": "b778f8d06db0fd682c708316b937dc934e2cb1de290bfc7e93c6f9595869f7dc",
+  "cain/review_value/verify_rhv_offline.py": "dbbd647ed1926c3f4c8bbc58ece121bc15f2d252cad14699b951641bba9f0a5e"
+ },
+ "pilot_disclosure": "No pilot was run; the constants were fixed before the freeze. The sealed run uses two fresh committed salts.",
+ "limits": [
+  "Constructed 40-candidate microcosm; 20 genuine improvements and 20 nulls; a review decision is a single Bernoulli with declared sensitivity and specificity.",
+  "The reviewer is memoryless and independent across candidates; correlated human error, fatigue, anchoring and presentation attacks are not modelled.",
+  "The sweep assumes symmetric accuracy; the asymmetric arms show why both axes matter.",
+  "The fresh gate is SAP's fixed 24-trial rule; a sequential or larger confirmation would move the crossing.",
+  "Two salts x 12 worlds on one host; the examiner is a program, not an independent human reviewer.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

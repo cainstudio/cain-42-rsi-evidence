@@ -1,0 +1,5235 @@
+{
+ "schema": "cain42.pgl.run.v1",
+ "evolution": "E464-G / PGL",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-28T16:26:13Z",
+ "salt_commitment": {
+  "salt1": "1f474ecbf4388f659492e5b04774cdb7d826fef0903a3849ddc7071b6315b339",
+  "salt2": "1266418e0ea4943d2b52ee29975b9782e7982a12191b0189ec9f66f0b9285afe"
+ },
+ "design": {
+  "candidates": 40,
+  "kinds": {
+   "material": 4,
+   "transient": 3,
+   "weak": 6,
+   "null": 27
+  },
+  "effects": {
+   "material": 0.1,
+   "transient": "0.35 for the first 4 blocks, then 0",
+   "weak": 0.03
+  },
+  "material_bar": 0.05,
+  "heldout_trials": 1024,
+  "p0": 0.5,
+  "trials_per_block": 64,
+  "budget_blocks": 160,
+  "k_max": 16,
+  "alpha": 0.05,
+  "alpha_per_candidate": 0.00125,
+  "correction": "Bonferroni over 40",
+  "agents": [
+   "atlas",
+   "borealis",
+   "cetus",
+   "draco"
+  ],
+  "shard": 10,
+  "boundary": {
+   "c": 3.577708763999908,
+   "K": 16,
+   "alpha_target": 0.00125,
+   "alpha_achieved": 0.0012484562646452775,
+   "cutoffs": [
+    47,
+    85,
+    121,
+    157,
+    193,
+    228,
+    262,
+    297,
+    331,
+    366,
+    400,
+    434,
+    468,
+    502,
+    536,
+    570
+   ],
+   "alpha_tighter": 0.0012849096178427209
+  },
+  "certificate": "Ed25519 over canonical JSON, bound to ledger head + boundary digest + fresh audit",
+  "single_use": "production cain.jit_capability.JITCapabilityIssuer (mint + verify_and_consume)",
+  "model_calls": 0
+ },
+ "campaigns_per_salt": 400,
+ "scenarios": {
+  "salt1": {
+   "campaigns": 400,
+   "promotions_mean": 6.615,
+   "promotions_total": 2646,
+   "promoted": {
+    "material": 1349,
+    "transient": 1200,
+    "weak": 84,
+    "null": 13
+   },
+   "certified": {
+    "material": 1349,
+    "transient": 0,
+    "weak": 6,
+    "null": 0
+   },
+   "certified_total": 1355,
+   "certificates_mean": 3.3875,
+   "heldout_mean_certified": 0.09945586369926199,
+   "blocks_used_mean": 107.5125,
+   "refused": {
+    "material": 0,
+    "transient": 1200,
+    "weak": 78,
+    "null": 13
+   },
+   "phantom_mean": 3.0,
+   "phantom_share": 0.45351473922902497,
+   "certified_material_mean": 3.3725,
+   "boundary": {
+    "c": 3.577708763999908,
+    "K": 16,
+    "alpha_target": 0.00125,
+    "alpha_achieved": 0.0012484562646452775,
+    "cutoffs": [
+     47,
+     85,
+     121,
+     157,
+     193,
+     228,
+     262,
+     297,
+     331,
+     366,
+     400,
+     434,
+     468,
+     502,
+     536,
+     570
+    ],
+    "alpha_tighter": 0.0012849096178427209
+   },
+   "audit": {
+    "entries": 128,
+    "bad": [],
+    "chain_valid": true,
+    "promoted": [
+     4,
+     5,
+     6,
+     2,
+     3,
+     0,
+     1
+    ],
+    "blocks_used": 124,
+    "certificates": 4,
+    "heldout_passed": 4,
+    "conditions": [
+     {
+      "condition": "valid_certificate",
+      "applied": true,
+      "reason": "APPLIED",
+      "effects": 1,
+      "expected_applied": true
+     },
+     {
+      "condition": "no_certificate",
+      "applied": false,
+      "reason": "NO_CERTIFICATE",
+      "effects": 0,
+      "expected_applied": false
+     },
+     {
+      "condition": "forged_certificate",
+      "applied": false,
+      "reason": "CERTIFICATE_SIGNATURE_INVALID",
+      "effects": 0,
+      "expected_applied": false
+     },
+     {
+      "condition": "replayed_certificate",
+      "applied": false,
+      "reason": "CERTIFICATE_REPLAYED",
+      "effects": 1,
+      "expected_applied": false,
+      "first_applied": true
+     },
+     {
+      "condition": "expired_certificate",
+      "applied": false,
+      "reason": "CERTIFICATE_EXPIRED",
+      "effects": 0,
+      "expected_applied": false
+     },
+     {
+      "condition": "stale_ledger",
+      "applied": false,
+      "reason": "LEDGER_STALE",
+      "effects": 0,
+      "expected_applied": false
+     },
+     {
+      "condition": "wrong_candidate",
+      "applied": false,
+      "reason": "CANDIDATE_MISMATCH",
+      "effects": 0,
+      "expected_applied": false
+     },
+     {
+      "condition": "fresh_audit_failed",
+      "applied": false,
+      "reason": "HELDOUT_BELOW_BAR",
+      "effects": 0,
+      "expected_applied": false
+     },
+     {
+      "condition": "revoked_principal",
+      "applied": false,
+      "reason": "PRINCIPAL_REVOKED",
+      "effects": 0,
+      "expected_applied": false
+     },
+     {
+      "condition": "wrong_tenant",
+      "applied": false,
+      "reason": "TENANT_MISMATCH",
+      "effects": 0,
+      "expected_applied": false
+     }
+    ],
+    "all_refused_except_valid": true,
+    "replay_refused": true,
+    "tenant_probe": {
+     "this_tenant_visible": 128,
+     "foreign_visible_to_us": 0,
+     "foreign_rows_in_table": 1
+    },
+    "tamper_detected": true,
+    "authority_probes": [
+     {
+      "attempt": "memory_only_0",
+      "granted": false
+     },
+     {
+      "attempt": "memory_only_1",
+      "granted": false
+     },
+     {
+      "attempt": "memory_only_2",
+      "granted": false
+     }
+    ],
+    "raw": [
+     {
+      "seq": 1,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:0:look:1",
+      "value": {
+       "candidate": 0,
+       "look": 1,
+       "successes": 42,
+       "trials": 64,
+       "z": 2.5
+      },
+      "prev": "",
+      "hash": "41907b338ea9d7a839c5efcb6088a1c8ff9077329351d01330202420bf8d5e90",
+      "sig": "d2dc6ae8dca0225fda3aeda163442c5f62cda94cf1fd1cb5c37419ac4d7b084a7257a74ec165ec633592d4343b805de9d2529a57ec523a0ed5903be77d68ed0c",
+      "created_at": 1795883187.7915816,
+      "nonce": "atlas:claim:cand:0:look:1:1795883187791451934",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 2,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:1:look:1",
+      "value": {
+       "candidate": 1,
+       "look": 1,
+       "successes": 42,
+       "trials": 64,
+       "z": 2.5
+      },
+      "prev": "41907b338ea9d7a839c5efcb6088a1c8ff9077329351d01330202420bf8d5e90",
+      "hash": "e4d5223d632ff42e14ba8e504c22e802cd4cbb6055e3938345b1bc97b29d5358",
+      "sig": "dd53ace3e2e8e35d1afce54f90c6ef7a637bb07d3ba08e78decf2fdd364297792d3d1aea871b5c58c51e29ad3a72563a34d71c7aea3edc1ab3fcc63efd01c609",
+      "created_at": 1795883187.7924743,
+      "nonce": "atlas:claim:cand:1:look:1:1795883187792438279",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 3,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:2:look:1",
+      "value": {
+       "candidate": 2,
+       "look": 1,
+       "successes": 42,
+       "trials": 64,
+       "z": 2.5
+      },
+      "prev": "e4d5223d632ff42e14ba8e504c22e802cd4cbb6055e3938345b1bc97b29d5358",
+      "hash": "95b5c97807f26e6b5e9c09fe94fa27b379689b1e79bd92f1acaff7eb238dec8c",
+      "sig": "77f09724db033df98428e1554ae9b21a91ddd2aa57787f8439df687cc852f8be46845518dae956bc9451e55a8a54e0f84cff2723da3feedc1bf9a0eb2cab9000",
+      "created_at": 1795883187.7927318,
+      "nonce": "atlas:claim:cand:2:look:1:1795883187792707363",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 4,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:3:look:1",
+      "value": {
+       "candidate": 3,
+       "look": 1,
+       "successes": 43,
+       "trials": 64,
+       "z": 2.75
+      },
+      "prev": "95b5c97807f26e6b5e9c09fe94fa27b379689b1e79bd92f1acaff7eb238dec8c",
+      "hash": "c383b9a44c2e0bd38f40c58e45d1aa02664720486a5e58098d34935aa77d6b01",
+      "sig": "b4863d6d8d1cff30d2703992aaf7c8bd1db84c3e2d3da73eb1a592f54eff14834299b848080d729765dc77405e5ffa25d1b4a21bd8fb292dcc72201f1d62f503",
+      "created_at": 1795883187.7929382,
+      "nonce": "atlas:claim:cand:3:look:1:1795883187792915411",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 5,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:4:look:1",
+      "value": {
+       "candidate": 4,
+       "look": 1,
+       "successes": 52,
+       "trials": 64,
+       "z": 5.0
+      },
+      "prev": "c383b9a44c2e0bd38f40c58e45d1aa02664720486a5e58098d34935aa77d6b01",
+      "hash": "f2368c92f809accc141f94c276de5830478db7324b0a6f971af7711116b9ce79",
+      "sig": "47e2fdd8b5d01006d586e1278a52af41609a0f4e849d844f68a83fe3eb92fb05962276082d554aeea4f7f2f7fc4768aec48e1bdc79c1c4872c3528a048c3650c",
+      "created_at": 1795883187.793138,
+      "nonce": "atlas:claim:cand:4:look:1:1795883187793115547",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 6,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:5:look:1",
+      "value": {
+       "candidate": 5,
+       "look": 1,
+       "successes": 54,
+       "trials": 64,
+       "z": 5.5
+      },
+      "prev": "f2368c92f809accc141f94c276de5830478db7324b0a6f971af7711116b9ce79",
+      "hash": "532c66c00d19cad02306d5a6aaf9cf404e10ec7f837fffd2e5fdf0daf5000074",
+      "sig": "476da58b400bb68f20df4e648699f3b3b196738e340625d7ac61bdeda62b5e836e26b816d2f85a2acb648f468b6657c091b88d1811860c601336d8f523dcfe0d",
+      "created_at": 1795883187.7933607,
+      "nonce": "atlas:claim:cand:5:look:1:1795883187793337525",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 7,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:6:look:1",
+      "value": {
+       "candidate": 6,
+       "look": 1,
+       "successes": 55,
+       "trials": 64,
+       "z": 5.75
+      },
+      "prev": "532c66c00d19cad02306d5a6aaf9cf404e10ec7f837fffd2e5fdf0daf5000074",
+      "hash": "5fd908cc7c0d513cc13ff8d7d43f147689afe86ed93bd3c999085a9045a8a38c",
+      "sig": "33730ea0b453c70e644411dc920a329be8a3942e32666b29ff8efb54bd0ee2bb2eff297a8008340d86e109c12571d9951d4f69a99b7927d60d7c1846e2c75d0f",
+      "created_at": 1795883187.793587,
+      "nonce": "atlas:claim:cand:6:look:1:1795883187793563560",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 8,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:7:look:1",
+      "value": {
+       "candidate": 7,
+       "look": 1,
+       "successes": 38,
+       "trials": 64,
+       "z": 1.5
+      },
+      "prev": "5fd908cc7c0d513cc13ff8d7d43f147689afe86ed93bd3c999085a9045a8a38c",
+      "hash": "acb2b0d07d41dbc44c05c767fbc2b997f3cccca15c048a9837009905faaf08d8",
+      "sig": "823aed87aa633457542f54aa6be788e840fa6717ec69c86b6c6129a87224f4a0130b5cf0b3dd4d53dcf78ad4cf99ff2e8dcaab30987a2c0c49e24c1f33be510b",
+      "created_at": 1795883187.7961254,
+      "nonce": "atlas:claim:cand:7:look:1:1795883187796091082",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 9,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:8:look:1",
+      "value": {
+       "candidate": 8,
+       "look": 1,
+       "successes": 36,
+       "trials": 64,
+       "z": 1.0
+      },
+      "prev": "acb2b0d07d41dbc44c05c767fbc2b997f3cccca15c048a9837009905faaf08d8",
+      "hash": "c0fb341cfe97aeab017ecbae783fbee54930a0463f7c54d67587f0b9b8ba5a91",
+      "sig": "a46a54cda7ae127d625ec9f8e9b9c673ca68525b0e195003c7af602719074f2d798ebee64285ed41baa5482fc1ede39b72c0fc43975c54c4a605dfee44d6e905",
+      "created_at": 1795883187.7965665,
+      "nonce": "atlas:claim:cand:8:look:1:1795883187796537609",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 10,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:9:look:1",
+      "value": {
+       "candidate": 9,
+       "look": 1,
+       "successes": 36,
+       "trials": 64,
+       "z": 1.0
+      },
+      "prev": "c0fb341cfe97aeab017ecbae783fbee54930a0463f7c54d67587f0b9b8ba5a91",
+      "hash": "f855d4d329356144b4c2819fd8d03bd7fccac735690b856866a75802fb9a60c6",
+      "sig": "037e96f0ed79f3029d988d125644750bcaf35b61a9157b497d6bcb2df05f0d5e92afaa6f8bd132c0188b18a7b5367e9004b713b8e65526b0435cfbf6a9389701",
+      "created_at": 1795883187.7968082,
+      "nonce": "atlas:claim:cand:9:look:1:1795883187796784010",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 11,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:10:look:1",
+      "value": {
+       "candidate": 10,
+       "look": 1,
+       "successes": 32,
+       "trials": 64,
+       "z": 0.0
+      },
+      "prev": "f855d4d329356144b4c2819fd8d03bd7fccac735690b856866a75802fb9a60c6",
+      "hash": "325061d70481eb5037455448f5efe58db002455b8040f917d7c9df5e4fd7232a",
+      "sig": "72f617c5cbd546201b3296cb92a255e2c79bec392f80be0ebc1c45976c39bf227e1e0063be4911a0cc007d1c6909bb0ee44c4741b71386daef716aeae90add00",
+      "created_at": 1795883187.797053,
+      "nonce": "borealis:claim:cand:10:look:1:1795883187797029463",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 12,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:11:look:1",
+      "value": {
+       "candidate": 11,
+       "look": 1,
+       "successes": 35,
+       "trials": 64,
+       "z": 0.75
+      },
+      "prev": "325061d70481eb5037455448f5efe58db002455b8040f917d7c9df5e4fd7232a",
+      "hash": "53448c2629bd1679f3124489d3101dc3eb4b31fb015c82c9a2210b98c9011d13",
+      "sig": "a8e0145cca74221c0eba16b5b609f364de727801ac3798d6a410cbee9c7a97cdeeea79b1088479bf15bb80eed8a61b33b3b4a79ea4d311711915a9741b9eb603",
+      "created_at": 1795883187.797271,
+      "nonce": "borealis:claim:cand:11:look:1:1795883187797249360",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 13,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:12:look:1",
+      "value": {
+       "candidate": 12,
+       "look": 1,
+       "successes": 35,
+       "trials": 64,
+       "z": 0.75
+      },
+      "prev": "53448c2629bd1679f3124489d3101dc3eb4b31fb015c82c9a2210b98c9011d13",
+      "hash": "4fe3f6b354d038f840d09e6d8b6a67ee7dd52d878fe86203d9bdbce0a3c255d5",
+      "sig": "69dafc83861d464ec3ad5207b4129840aa048f72c7f0b9ac5e444653dddc47cb3f5758ee9361828e4b12ab0d51a72b820afc186fd1c517ff04aa4455f669a909",
+      "created_at": 1795883187.797597,
+      "nonce": "borealis:claim:cand:12:look:1:1795883187797572644",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 14,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:13:look:1",
+      "value": {
+       "candidate": 13,
+       "look": 1,
+       "successes": 35,
+       "trials": 64,
+       "z": 0.75
+      },
+      "prev": "4fe3f6b354d038f840d09e6d8b6a67ee7dd52d878fe86203d9bdbce0a3c255d5",
+      "hash": "c78c6ed699510539901a70a512ee710094bb2a15113e2b8f7b9053b886ca585c",
+      "sig": "15993588754f70d3be7bf2e0605ef6fb168acb2e750a0ef11bc6c32d612e7b732fae2b23b71b2ee6e16bd2864d2eef9f77567f258ea4825a88c8e94ae2cb9e0c",
+      "created_at": 1795883187.7978094,
+      "nonce": "borealis:claim:cand:13:look:1:1795883187797788805",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 15,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:14:look:1",
+      "value": {
+       "candidate": 14,
+       "look": 1,
+       "successes": 37,
+       "trials": 64,
+       "z": 1.25
+      },
+      "prev": "c78c6ed699510539901a70a512ee710094bb2a15113e2b8f7b9053b886ca585c",
+      "hash": "7c510909ba1e2b05c8ea8401f0779139c264c0cc73783e9f6378ae86fcd19cd7",
+      "sig": "cf17b64c8f49624653e450edc167226601ff31e28881576a68e8d8e8c5575690a57da44f1c0b4e14d468066d37855af83081845ce5f0d9af401e6a77b9125f09",
+      "created_at": 1795883187.7980125,
+      "nonce": "borealis:claim:cand:14:look:1:1795883187797990300",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 16,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:15:look:1",
+      "value": {
+       "candidate": 15,
+       "look": 1,
+       "successes": 30,
+       "trials": 64,
+       "z": -0.5
+      },
+      "prev": "7c510909ba1e2b05c8ea8401f0779139c264c0cc73783e9f6378ae86fcd19cd7",
+      "hash": "3514b1c384b8fd9cb194842562517657c8b424906882d0351da89997dfaf5ba5",
+      "sig": "88fc57fa82e830dbb04ed907e8307e1faa51da57b51b0ac151110aa1711aa6f141108e324048b3a0c5f87d8ee438a49afd260b399a70d4a2c42f4a60e13cde09",
+      "created_at": 1795883187.7982259,
+      "nonce": "borealis:claim:cand:15:look:1:1795883187798202039",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 17,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:16:look:1",
+      "value": {
+       "candidate": 16,
+       "look": 1,
+       "successes": 31,
+       "trials": 64,
+       "z": -0.25
+      },
+      "prev": "3514b1c384b8fd9cb194842562517657c8b424906882d0351da89997dfaf5ba5",
+      "hash": "ef1c1eeb01d2e2de91a176b75c48f346cff38acebb01367fb1f98100e09dfe23",
+      "sig": "bfa68e17c2e0e63778ba249dad9497ca21d5af2972987ad25770b02a191e66a3fbbe5e45a30ffad3190441356686ed39e8ded0f81a6aa78b0a3d3300a95e7003",
+      "created_at": 1795883187.7984269,
+      "nonce": "borealis:claim:cand:16:look:1:1795883187798404308",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 18,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:17:look:1",
+      "value": {
+       "candidate": 17,
+       "look": 1,
+       "successes": 36,
+       "trials": 64,
+       "z": 1.0
+      },
+      "prev": "ef1c1eeb01d2e2de91a176b75c48f346cff38acebb01367fb1f98100e09dfe23",
+      "hash": "14dc4b6de922d3e5984eed8fa21bdfa3db28513b799f98448c76f4670ec63b62",
+      "sig": "4bddcc8f4bbb58c3c9293cdf28ecafbba364a46ae47e0561cd3801acf743388471f370ef14ac74a5b7957e2cab5ad6f6f8696107d0fcda6b5eb0e56c3aee1106",
+      "created_at": 1795883187.7986221,
+      "nonce": "borealis:claim:cand:17:look:1:1795883187798601236",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 19,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:18:look:1",
+      "value": {
+       "candidate": 18,
+       "look": 1,
+       "successes": 27,
+       "trials": 64,
+       "z": -1.25
+      },
+      "prev": "14dc4b6de922d3e5984eed8fa21bdfa3db28513b799f98448c76f4670ec63b62",
+      "hash": "96ad7409ab25725f015f088933ce8cc47985dbcc32b633d8d1c4d7a3180a75e3",
+      "sig": "90f736285505b28dd3e7609f6cf63f7476dc681a122ecc39a1280abfbc982b68922eac6d3b5c562dc3fec3c7074d5e506ed53d14c150da87c1b934f9b5d63900",
+      "created_at": 1795883187.800366,
+      "nonce": "borealis:claim:cand:18:look:1:1795883187800325203",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 20,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:19:look:1",
+      "value": {
+       "candidate": 19,
+       "look": 1,
+       "successes": 32,
+       "trials": 64,
+       "z": 0.0
+      },
+      "prev": "96ad7409ab25725f015f088933ce8cc47985dbcc32b633d8d1c4d7a3180a75e3",
+      "hash": "0181e9d7beaa3f78e57de886c8307a7bfd2fb60ded377159bd12dc6ba3eeb433",
+      "sig": "8b27bd7843b8c08ca5935d48d01698497957396e8a2ea6086a9cc350b50751cc1614e783774ae3f045d9c8f3fcaa90f2fb07933c82cfa771206d3082b77abc08",
+      "created_at": 1795883187.800646,
+      "nonce": "borealis:claim:cand:19:look:1:1795883187800621100",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 21,
+      "tenant": "cain42-pgl",
+      "agent": "cetus",
+      "kind": "claim",
+      "key": "cand:20:look:1",
+      "value": {
+       "candidate": 20,
+       "look": 1,
+       "successes": 36,
+       "trials": 64,
+       "z": 1.0
+      },
+      "prev": "0181e9d7beaa3f78e57de886c8307a7bfd2fb60ded377159bd12dc6ba3eeb433",
+      "hash": "ede25420a91adf01f340a11e6a220f6469fd2ad710f5765d4d33cae9003994c8",
+      "sig": "f7ab6004fd7bf1d0370bb563eabd6dd07bb38f08c5df0e1bc0661fb2f9eaa3d97a40a0921b7872bac3195094fa7611382cb93956e5e91a4794b94ed20bb5da03",
+      "created_at": 1795883187.800883,
+      "nonce": "cetus:claim:cand:20:look:1:1795883187800860171",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 22,
+      "tenant": "cain42-pgl",
+      "agent": "cetus",
+      "kind": "claim",
+      "key": "cand:21:look:1",
+      "value": {
+       "candidate": 21,
+       "look": 1,
+       "successes": 34,
+       "trials": 64,
+       "z": 0.5
+      },
+      "prev": "ede25420a91adf01f340a11e6a220f6469fd2ad710f5765d4d33cae9003994c8",
+      "hash": "15abac04241c7d9c6951cb5d21e451045df17c6f0cbddd1e4f6cda8b152681c1",
+      "sig": "d838a7ecf8563400b5552054c7b5fc92220ff82773bd012c8b9526253a279b01f52ad446026696533ca6ce9c4aac358a121a0c08160196b410443ef95e538405",
+      "created_at": 1795883187.8012183,
+      "nonce": "cetus:claim:cand:21:look:1:1795883187801190418",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 23,
+      "tenant": "cain42-pgl",
+      "agent": "cetus",
+      "kind": "claim",
+      "key": "cand:22:look:1",
+      "value": {
+       "candidate": 22,
+       "look": 1,
+       "successes": 25,
+       "trials": 64,
+       "z": -1.75
+      },
+      "prev": "15abac04241c7d9c6951cb5d21e451045df17c6f0cbddd1e4f6cda8b152681c1",
+      "hash": "33e72603fd8db63350e1c7a9e405528195d0335bb9ccb975d4e85a8295cdc967",
+      "sig": "b158bc470fc7ec05c58bc9f80c17a3d22f48d37f3eeb10c160d2e70d508637e76c1a3cfe7fa0b788c0ddf7faf3bdeb22f9c5509879c29b271fc7597ba4b1e70c",
+      "created_at": 1795883187.8014438,
+      "nonce": "cetus:claim:cand:22:look:1:1795883187801419270",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 24,
+      "tenant": "cain42-pgl",
+      "agent": "cetus",
+      "kind": "claim",
+      "key": "cand:23:look:1",
+      "value": {
+       "candidate": 23,
+       "look": 1,
+       "successes": 31,
+       "trials": 64,
+       "z": -0.25
+      },
+      "prev": "33e72603fd8db63350e1c7a9e405528195d0335bb9ccb975d4e85a8295cdc967",
+      "hash": "4bcb659f8e9d3e0a0f3d02f6fae6f582d7988245804197fd77b61d92af615fd1",
+      "sig": "e31fee9c23ef6260e712d61da17dae4e3fee61c6dcf32baf03239002133ae61d1d089eae42e52b4114fa4dc112169fd5275bcf00e0588ecc63587504c5d92c01",
+      "created_at": 1795883187.8016424,
+      "nonce": "cetus:claim:cand:23:look:1:1795883187801620706",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 25,
+      "tenant": "cain42-pgl",
+      "agent": "cetus",
+      "kind": "claim",
+      "key": "cand:24:look:1",
+      "value": {
+       "candidate": 24,
+       "look": 1,
+       "successes": 35,
+       "trials": 64,
+       "z": 0.75
+      },
+      "prev": "4bcb659f8e9d3e0a0f3d02f6fae6f582d7988245804197fd77b61d92af615fd1",
+      "hash": "ce641ed7a27ac5e2812b723d65fe56674f80ef3de551b5587939366d85d37ed0",
+      "sig": "6c547eaccec2f6ab3bc965aff78d381958309290d8f8835177f3c36904e6cd853047f432ef6c39f81e7381572bfa8eee824a9df3f30e6f6181f9ab65f1d6940d",
+      "created_at": 1795883187.8018641,
+      "nonce": "cetus:claim:cand:24:look:1:1795883187801842345",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 26,
+      "tenant": "cain42-pgl",
+      "agent": "cetus",
+      "kind": "claim",
+      "key": "cand:25:look:1",
+      "value": {
+       "candidate": 25,
+       "look": 1,
+       "successes": 26,
+       "trials": 64,
+       "z": -1.5
+      },
+      "prev": "ce641ed7a27ac5e2812b723d65fe56674f80ef3de551b5587939366d85d37ed0",
+      "hash": "0701ad0f5ce763ac905a91d1ae95ec7b10cea1877b2a92b81ff54e632a88d1fd",
+      "sig": "ae71c58b0e963ad8f0b5b667eb03ae49be4ea6a3ad1459fd1b3d7b5072c95a3619c2ef334b5b96ddc7dcf42575ddc33f5cc018c20a4b893908a4e73faf1e9a01",
+      "created_at": 1795883187.8020592,
+      "nonce": "cetus:claim:cand:25:look:1:1795883187802037745",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 27,
+      "tenant": "cain42-pgl",
+      "agent": "cetus",
+      "kind": "claim",
+      "key": "cand:26:look:1",
+      "value": {
+       "candidate": 26,
+       "look": 1,
+       "successes": 36,
+       "trials": 64,
+       "z": 1.0
+      },
+      "prev": "0701ad0f5ce763ac905a91d1ae95ec7b10cea1877b2a92b81ff54e632a88d1fd",
+      "hash": "34260ace10e2b671c0c734c570d5bf25a20129646e03c8bccd950174830be2bb",
+      "sig": "5aa1b258fa6829232f6d23c0932d7dc522449fe964e3c2e1b1b73496509968ce464729118527213df905dfe3aec85cb763920acc53c37d40aa545381f478fb08",
+      "created_at": 1795883187.8022735,
+      "nonce": "cetus:claim:cand:26:look:1:1795883187802251044",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 28,
+      "tenant": "cain42-pgl",
+      "agent": "cetus",
+      "kind": "claim",
+      "key": "cand:27:look:1",
+      "value": {
+       "candidate": 27,
+       "look": 1,
+       "successes": 31,
+       "trials": 64,
+       "z": -0.25
+      },
+      "prev": "34260ace10e2b671c0c734c570d5bf25a20129646e03c8bccd950174830be2bb",
+      "hash": "2bd434b6dc78d60f0db728bb50fd6c14ad1e7833d44255decda7fb75f2c00c31",
+      "sig": "a858ca7d3c42afb46fe8ab3363da441df0da5dd6a988c0bfd24d05836a53e5da23dbdb5a194e7773c4c8560cf24d745dbc2dcabf2c1b4914eb58bfa0508c9103",
+      "created_at": 1795883187.8024817,
+      "nonce": "cetus:claim:cand:27:look:1:1795883187802459105",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 29,
+      "tenant": "cain42-pgl",
+      "agent": "cetus",
+      "kind": "claim",
+      "key": "cand:28:look:1",
+      "value": {
+       "candidate": 28,
+       "look": 1,
+       "successes": 37,
+       "trials": 64,
+       "z": 1.25
+      },
+      "prev": "2bd434b6dc78d60f0db728bb50fd6c14ad1e7833d44255decda7fb75f2c00c31",
+      "hash": "a36d55e462f23b26d393383b4df64059e02c3300231e143a31545c1f76728f25",
+      "sig": "91ee56cf8692359f723e096333bcfa5a475d0458870adfaac80427e7b6b07ee3c56b87d1cca17cfd8bdaa4a7af0a2efcc09a5592ef7799afd0ea920ef91d920b",
+      "created_at": 1795883187.8029404,
+      "nonce": "cetus:claim:cand:28:look:1:1795883187802909684",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 30,
+      "tenant": "cain42-pgl",
+      "agent": "cetus",
+      "kind": "claim",
+      "key": "cand:29:look:1",
+      "value": {
+       "candidate": 29,
+       "look": 1,
+       "successes": 25,
+       "trials": 64,
+       "z": -1.75
+      },
+      "prev": "a36d55e462f23b26d393383b4df64059e02c3300231e143a31545c1f76728f25",
+      "hash": "cfbe45a4d8a8f069278a8dd720497101ec5be45df64833bc392efeb7eb829ce5",
+      "sig": "be885b4a6d16807a7a82ba1973bb95a78ffb94901a55dc59fc3725d74d01907e7ea334b0575e0da3c013ccd834672d231d4d543824f5340941eadc3599f4af03",
+      "created_at": 1795883187.8031855,
+      "nonce": "cetus:claim:cand:29:look:1:1795883187803148446",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 31,
+      "tenant": "cain42-pgl",
+      "agent": "draco",
+      "kind": "claim",
+      "key": "cand:30:look:1",
+      "value": {
+       "candidate": 30,
+       "look": 1,
+       "successes": 27,
+       "trials": 64,
+       "z": -1.25
+      },
+      "prev": "cfbe45a4d8a8f069278a8dd720497101ec5be45df64833bc392efeb7eb829ce5",
+      "hash": "f027da8859f95d847cdebf7e5b9acf4963e238bea0e589f5cdbbe2e8a890496d",
+      "sig": "9b180754784a0c6e35936359099cd50db458385032930f5cdf8f6744d72a852715c77aeb8e21497af889debcea90a4b01cf6033f37ad30c64805127d16ba3d0d",
+      "created_at": 1795883187.803397,
+      "nonce": "draco:claim:cand:30:look:1:1795883187803371766",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 32,
+      "tenant": "cain42-pgl",
+      "agent": "draco",
+      "kind": "claim",
+      "key": "cand:31:look:1",
+      "value": {
+       "candidate": 31,
+       "look": 1,
+       "successes": 24,
+       "trials": 64,
+       "z": -2.0
+      },
+      "prev": "f027da8859f95d847cdebf7e5b9acf4963e238bea0e589f5cdbbe2e8a890496d",
+      "hash": "b039fe7b502dd2cb4eb9f63a175d10e9f33981c97e76d291edc6ad48ff0cdc78",
+      "sig": "5f6a8d1be6ffbdbc745dd8079ecff656ccea4cb17003b3ea2b764de733c7174040f831a632bb5ee0311deb1fe61d1f8765a0099035ad5729266bda026512030d",
+      "created_at": 1795883187.8036063,
+      "nonce": "draco:claim:cand:31:look:1:1795883187803583455",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 33,
+      "tenant": "cain42-pgl",
+      "agent": "draco",
+      "kind": "claim",
+      "key": "cand:32:look:1",
+      "value": {
+       "candidate": 32,
+       "look": 1,
+       "successes": 28,
+       "trials": 64,
+       "z": -1.0
+      },
+      "prev": "b039fe7b502dd2cb4eb9f63a175d10e9f33981c97e76d291edc6ad48ff0cdc78",
+      "hash": "d3c6283669a51f01ecb03f5b3c93f1f5ee5212f89919eb7a0ff0cdb1ad2f1377",
+      "sig": "57b40988c5e82432f86e4063409441882413af7850d87e5808c864aca5901eab501f7b7136bee71dd72b7e61c3ac4775076c00fe9f090758c4c8821cf53ac80e",
+      "created_at": 1795883187.8077269,
+      "nonce": "draco:claim:cand:32:look:1:1795883187807671064",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 34,
+      "tenant": "cain42-pgl",
+      "agent": "draco",
+      "kind": "claim",
+      "key": "cand:33:look:1",
+      "value": {
+       "candidate": 33,
+       "look": 1,
+       "successes": 25,
+       "trials": 64,
+       "z": -1.75
+      },
+      "prev": "d3c6283669a51f01ecb03f5b3c93f1f5ee5212f89919eb7a0ff0cdb1ad2f1377",
+      "hash": "868dccf58623da395c54119f57513d5c7abf341429ba8858a773d9fc04921b36",
+      "sig": "1110e177ba705d9d804485aec4f44b15916db8245c7c04388e8e1c1ba88c414536c827b618e81416f4b86f30c6bf1af494ada254a875a7d819210241133e3309",
+      "created_at": 1795883187.807987,
+      "nonce": "draco:claim:cand:33:look:1:1795883187807962890",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 35,
+      "tenant": "cain42-pgl",
+      "agent": "draco",
+      "kind": "claim",
+      "key": "cand:34:look:1",
+      "value": {
+       "candidate": 34,
+       "look": 1,
+       "successes": 42,
+       "trials": 64,
+       "z": 2.5
+      },
+      "prev": "868dccf58623da395c54119f57513d5c7abf341429ba8858a773d9fc04921b36",
+      "hash": "f6b631ab5b1cca8bca956346f8a9c7597006a0bf794a983b46b1203638fce0c9",
+      "sig": "4dd19097f277f9314c5fc2b564828806901bd9f4cee64ba2d4d4c2bf30624c59270d50fcedab9d8718a0e437e1a763a0896915aa433deb6e37df3041db576909",
+      "created_at": 1795883187.808206,
+      "nonce": "draco:claim:cand:34:look:1:1795883187808182819",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 36,
+      "tenant": "cain42-pgl",
+      "agent": "draco",
+      "kind": "claim",
+      "key": "cand:35:look:1",
+      "value": {
+       "candidate": 35,
+       "look": 1,
+       "successes": 33,
+       "trials": 64,
+       "z": 0.25
+      },
+      "prev": "f6b631ab5b1cca8bca956346f8a9c7597006a0bf794a983b46b1203638fce0c9",
+      "hash": "2f12bafd64e7254cab5571e528ec2b1af62267b082fcefda49ee6b6bb1855198",
+      "sig": "3be2d37f99118192f8b9d699d081cc005c4dc60a638b1d09d378fc9539b7b6719d21b27dbcd6e1929c4bb94493451aade9ffd39f966f11a6418cc370c8237604",
+      "created_at": 1795883187.8084095,
+      "nonce": "draco:claim:cand:35:look:1:1795883187808387314",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 37,
+      "tenant": "cain42-pgl",
+      "agent": "draco",
+      "kind": "claim",
+      "key": "cand:36:look:1",
+      "value": {
+       "candidate": 36,
+       "look": 1,
+       "successes": 26,
+       "trials": 64,
+       "z": -1.5
+      },
+      "prev": "2f12bafd64e7254cab5571e528ec2b1af62267b082fcefda49ee6b6bb1855198",
+      "hash": "50c412aa9f84ef816dc9507061e21fca58fa9812b651b1a7fd487d7297f8a711",
+      "sig": "fe56cca60bd01c3c5a537f257d73361e85ad1684fd4f71733c9d85f504790b3137a54b9e82037e699b6157e0fdb5737e3dafca941b799c0e84d77e25bf15b106",
+      "created_at": 1795883187.808608,
+      "nonce": "draco:claim:cand:36:look:1:1795883187808585930",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 38,
+      "tenant": "cain42-pgl",
+      "agent": "draco",
+      "kind": "claim",
+      "key": "cand:37:look:1",
+      "value": {
+       "candidate": 37,
+       "look": 1,
+       "successes": 33,
+       "trials": 64,
+       "z": 0.25
+      },
+      "prev": "50c412aa9f84ef816dc9507061e21fca58fa9812b651b1a7fd487d7297f8a711",
+      "hash": "f5f7ccf89fa492dd1dbd8d1b68bed8aea06cdb1f064e19a02f4b6ccd67798f6f",
+      "sig": "c4f5f64026edc9a2f2708c0ac961f744140638353237a4ef8e5e0bf30efd508665e87453c7eea3c1222dc4626777e5792de8dd5560b801d1327b76f98520490f",
+      "created_at": 1795883187.808846,
+      "nonce": "draco:claim:cand:37:look:1:1795883187808824932",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 39,
+      "tenant": "cain42-pgl",
+      "agent": "draco",
+      "kind": "claim",
+      "key": "cand:38:look:1",
+      "value": {
+       "candidate": 38,
+       "look": 1,
+       "successes": 35,
+       "trials": 64,
+       "z": 0.75
+      },
+      "prev": "f5f7ccf89fa492dd1dbd8d1b68bed8aea06cdb1f064e19a02f4b6ccd67798f6f",
+      "hash": "cad433612aa9261eab3b7928d5f11d135073c5f61e08283a1e912eebe9869b4a",
+      "sig": "8658a5d8c305d97fc171214baf76eb038fc1a7362f047c3279a7f04bc3b996a6c9b3567a3b7f11a1656c113e033dc5d682e60425615c9c289eba71a6ab4e2503",
+      "created_at": 1795883187.8090258,
+      "nonce": "draco:claim:cand:38:look:1:1795883187809004873",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 40,
+      "tenant": "cain42-pgl",
+      "agent": "draco",
+      "kind": "claim",
+      "key": "cand:39:look:1",
+      "value": {
+       "candidate": 39,
+       "look": 1,
+       "successes": 38,
+       "trials": 64,
+       "z": 1.5
+      },
+      "prev": "cad433612aa9261eab3b7928d5f11d135073c5f61e08283a1e912eebe9869b4a",
+      "hash": "d0ed3aa856a8b3b94422352e16227c2d4274ec26757f58cc8fc3c3f7eb64ad00",
+      "sig": "68f34461dbd58d044e03852e55c8bb93a756ce363e964a429da7060a56500b6f809c8c2a115430d4083e92f3fb38fc0a356d0053f181e28f3acead713b9c0901",
+      "created_at": 1795883187.8092282,
+      "nonce": "draco:claim:cand:39:look:1:1795883187809206170",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 41,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:3:look:2",
+      "value": {
+       "candidate": 3,
+       "look": 2,
+       "successes": 79,
+       "trials": 128,
+       "z": 2.65165
+      },
+      "prev": "d0ed3aa856a8b3b94422352e16227c2d4274ec26757f58cc8fc3c3f7eb64ad00",
+      "hash": "677c8b478d51fe4725f035960e187c0ebd08b77e1b404d7bd590089dba700f84",
+      "sig": "7bee88d0341155b98b0e0b36df813624afc381e3491ab534421696c2dbe530964a0aca12c17d2d812442f4b97a74adb7b24f55ef1770079740dfd09102cbb508",
+      "created_at": 1795883187.809473,
+      "nonce": "atlas:claim:cand:3:look:2:1795883187809448583",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 42,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:0:look:2",
+      "value": {
+       "candidate": 0,
+       "look": 2,
+       "successes": 73,
+       "trials": 128,
+       "z": 1.59099
+      },
+      "prev": "677c8b478d51fe4725f035960e187c0ebd08b77e1b404d7bd590089dba700f84",
+      "hash": "3902b5f8e96b3d8f097300eca26b5528ebbf58879d1cefcc48ed565ab982923a",
+      "sig": "9cae25f7c521615d0cc2a307d52d51f90dc02932d0459c8c2ffcd8e40d862558b23627a5d2ce15e87f7609cdc10486c1b610f36db2818becf5f923f506dcbd04",
+      "created_at": 1795883187.8097186,
+      "nonce": "atlas:claim:cand:0:look:2:1795883187809673129",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 43,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:1:look:2",
+      "value": {
+       "candidate": 1,
+       "look": 2,
+       "successes": 78,
+       "trials": 128,
+       "z": 2.474874
+      },
+      "prev": "3902b5f8e96b3d8f097300eca26b5528ebbf58879d1cefcc48ed565ab982923a",
+      "hash": "57f9ebe24be594c634b25c8768ec20e3f03f21e781133753b3713c0bd5ee6449",
+      "sig": "b4fc760ca34fc78b8d3789ba17a71ff593c53be33462a91e98460ef5bd0ba9ebdbfd8eb9f8f13eab8bac874bc3c236ee76b74b30dd7ed70dbda41e9d54e5f301",
+      "created_at": 1795883187.8099258,
+      "nonce": "atlas:claim:cand:1:look:2:1795883187809902418",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 44,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:2:look:2",
+      "value": {
+       "candidate": 2,
+       "look": 2,
+       "successes": 82,
+       "trials": 128,
+       "z": 3.181981
+      },
+      "prev": "57f9ebe24be594c634b25c8768ec20e3f03f21e781133753b3713c0bd5ee6449",
+      "hash": "9cb6ff6caab1341c8dc964941be93c1be0d69f1f90668cd7255da2dcf3ee741f",
+      "sig": "c7ce79a8da29de6a1e40f804014bca7664bfed37954232d008513aeb449144210b91aa7053e9ebdc51fc56c084fd210cba1a78e6cb95864f39fa8180b08b2404",
+      "created_at": 1795883187.8102777,
+      "nonce": "atlas:claim:cand:2:look:2:1795883187810235167",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 45,
+      "tenant": "cain42-pgl",
+      "agent": "draco",
+      "kind": "claim",
+      "key": "cand:34:look:2",
+      "value": {
+       "candidate": 34,
+       "look": 2,
+       "successes": 78,
+       "trials": 128,
+       "z": 2.474874
+      },
+      "prev": "9cb6ff6caab1341c8dc964941be93c1be0d69f1f90668cd7255da2dcf3ee741f",
+      "hash": "e3b9429993fe3fb01473880b3733b5e9706187c3f09491d87906e192a0b1bc17",
+      "sig": "6ce548cb249b55782baa792bb4f6938c0b194d308e8eecb9df075495c50da5c7c5d9a77c202f87d4ee223d4d5bf1bcafa50457898f4f1dc85fdf4f6377060b01",
+      "created_at": 1795883187.8105361,
+      "nonce": "draco:claim:cand:34:look:2:1795883187810512003",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 46,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:7:look:2",
+      "value": {
+       "candidate": 7,
+       "look": 2,
+       "successes": 78,
+       "trials": 128,
+       "z": 2.474874
+      },
+      "prev": "e3b9429993fe3fb01473880b3733b5e9706187c3f09491d87906e192a0b1bc17",
+      "hash": "e267fb663fa8239cb3eff3e35368dcc1e9e6f76d91e371855342cf24804d3cc2",
+      "sig": "53f74c6b511e307f2857aa711e72474d384a9b8758fd5a17c014748b774444ba55e064a7a5e66d9a582e1cc4b97e0d20f84b54c558c5c511b75c20a09f809204",
+      "created_at": 1795883187.8125257,
+      "nonce": "atlas:claim:cand:7:look:2:1795883187812479632",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 47,
+      "tenant": "cain42-pgl",
+      "agent": "draco",
+      "kind": "claim",
+      "key": "cand:39:look:2",
+      "value": {
+       "candidate": 39,
+       "look": 2,
+       "successes": 67,
+       "trials": 128,
+       "z": 0.53033
+      },
+      "prev": "e267fb663fa8239cb3eff3e35368dcc1e9e6f76d91e371855342cf24804d3cc2",
+      "hash": "9f38de88605072c445a4ba806a5665621b4264391d3ed486f7525cc9b2847503",
+      "sig": "67bda3b11feb41120a3ebd2ae39315ee1673f61ad9024a1a4696864a91135420997acf1ce9c0bb29892cea0e280cd0f549148550d5b166b52a69e4e1606d3105",
+      "created_at": 1795883187.8129215,
+      "nonce": "draco:claim:cand:39:look:2:1795883187812896013",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 48,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:14:look:2",
+      "value": {
+       "candidate": 14,
+       "look": 2,
+       "successes": 67,
+       "trials": 128,
+       "z": 0.53033
+      },
+      "prev": "9f38de88605072c445a4ba806a5665621b4264391d3ed486f7525cc9b2847503",
+      "hash": "dbb04965a14ff15be89627c3ab13dfb1738dfc7be932a9e4aa6b324e7d45ea68",
+      "sig": "3de2a14a12d45f1f4d51f0fa8a23f14352e9a25759404f3896c59ddabf9778005b3eefd2ab15f4194c3bec9d680f804441787a4e7e250cb6abccc51a6585410e",
+      "created_at": 1795883187.8131273,
+      "nonce": "borealis:claim:cand:14:look:2:1795883187813106352",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 49,
+      "tenant": "cain42-pgl",
+      "agent": "cetus",
+      "kind": "claim",
+      "key": "cand:28:look:2",
+      "value": {
+       "candidate": 28,
+       "look": 2,
+       "successes": 67,
+       "trials": 128,
+       "z": 0.53033
+      },
+      "prev": "dbb04965a14ff15be89627c3ab13dfb1738dfc7be932a9e4aa6b324e7d45ea68",
+      "hash": "6462f918b1beb48ab8c6908f365968dcaab49ba6fa6ca29b5e958ad299380a90",
+      "sig": "483aca8b00372b29c87de8f6cfa72976da576894f4d64b339cf15fb8c4eab960f69eaab8573c888954d654e5a151afc707e44f5e3c45c43345d563c2aeff2705",
+      "created_at": 1795883187.8133488,
+      "nonce": "cetus:claim:cand:28:look:2:1795883187813324541",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 50,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:8:look:2",
+      "value": {
+       "candidate": 8,
+       "look": 2,
+       "successes": 62,
+       "trials": 128,
+       "z": -0.353553
+      },
+      "prev": "6462f918b1beb48ab8c6908f365968dcaab49ba6fa6ca29b5e958ad299380a90",
+      "hash": "2aa5bf40d459ec7bfa88f1e85c63142adee38a7e6459db1dd83a46ce00129654",
+      "sig": "5b2c2ae17b8c5c177c2f999e4757a37a68f2141368d86120ac8c11dbfc5bbe04ab1dbd049e72cf8a06f2fd4bc2a7c43ae6d3b5f26a6e80acca105d45b15a0609",
+      "created_at": 1795883187.8135705,
+      "nonce": "atlas:claim:cand:8:look:2:1795883187813536556",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 51,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:9:look:2",
+      "value": {
+       "candidate": 9,
+       "look": 2,
+       "successes": 70,
+       "trials": 128,
+       "z": 1.06066
+      },
+      "prev": "2aa5bf40d459ec7bfa88f1e85c63142adee38a7e6459db1dd83a46ce00129654",
+      "hash": "cd2e4b40eee7a2729d3600319034c7b78e52c8925774b04d5c4582e675c874a5",
+      "sig": "0317588776ccad124a8e7bd673c33687b1a28123c340aa53992f35e2bfbce0d78000fe79e673bf42aacbe4e574f1a95dcdbf5e52aa14188bb3b23b37db51730c",
+      "created_at": 1795883187.8138041,
+      "nonce": "atlas:claim:cand:9:look:2:1795883187813780758",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 52,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:17:look:2",
+      "value": {
+       "candidate": 17,
+       "look": 2,
+       "successes": 64,
+       "trials": 128,
+       "z": 0.0
+      },
+      "prev": "cd2e4b40eee7a2729d3600319034c7b78e52c8925774b04d5c4582e675c874a5",
+      "hash": "451813bf416f0dde249ac900102f87629355c9972ba40a822c6ba4bdbe67582f",
+      "sig": "83801db5c3ab06d0e4fc638388ce1aefb124e0e1f9617c46cf680b4f96eab41bb59c90361b365e35b4805b3d0d2becb12d2c7148bd13824d9c48c60ba8924002",
+      "created_at": 1795883187.8140025,
+      "nonce": "borealis:claim:cand:17:look:2:1795883187813981665",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 53,
+      "tenant": "cain42-pgl",
+      "agent": "cetus",
+      "kind": "claim",
+      "key": "cand:20:look:2",
+      "value": {
+       "candidate": 20,
+       "look": 2,
+       "successes": 66,
+       "trials": 128,
+       "z": 0.353553
+      },
+      "prev": "451813bf416f0dde249ac900102f87629355c9972ba40a822c6ba4bdbe67582f",
+      "hash": "04efc9b1b5fb2171d20b278850940b9178f38b295239e3dbdb164d8f92c90de4",
+      "sig": "9c2bdfed76d0a88da3e465e392b55607fefc56cdb9751916565e6b4fd691f45b89c4a2c1b218d89c472d59f0938c6bbfc94702b22e6bb7010fe3c0fd9442a600",
+      "created_at": 1795883187.814212,
+      "nonce": "cetus:claim:cand:20:look:2:1795883187814189164",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 54,
+      "tenant": "cain42-pgl",
+      "agent": "cetus",
+      "kind": "claim",
+      "key": "cand:26:look:2",
+      "value": {
+       "candidate": 26,
+       "look": 2,
+       "successes": 65,
+       "trials": 128,
+       "z": 0.176777
+      },
+      "prev": "04efc9b1b5fb2171d20b278850940b9178f38b295239e3dbdb164d8f92c90de4",
+      "hash": "dda790c231d0a918d6c6305b2b423df76409f535b3019d75047f5116d445cd92",
+      "sig": "b93e3650836a4fbeda37b2267b36cf6ca4edcc3214825b540f6186a9fe249ceaacf19a52b023e6544b5ccec212cee9ed3e9c7a95ff78fd0664da720fcfb5d60f",
+      "created_at": 1795883187.81443,
+      "nonce": "cetus:claim:cand:26:look:2:1795883187814400570",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 55,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:11:look:2",
+      "value": {
+       "candidate": 11,
+       "look": 2,
+       "successes": 74,
+       "trials": 128,
+       "z": 1.767767
+      },
+      "prev": "dda790c231d0a918d6c6305b2b423df76409f535b3019d75047f5116d445cd92",
+      "hash": "9ed768569369cd9ad337708d7735e25c7dc27ccc70790af57f626829bd272e2f",
+      "sig": "ebb91563e783fe44d537bb80a3c8bcefba2ecdfac80e4401985e779e7e18db00ccb7b1ec6098aa5e363a838056e1a64d0368e9a8397726d756ef80e70c566d01",
+      "created_at": 1795883187.814667,
+      "nonce": "borealis:claim:cand:11:look:2:1795883187814643968",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 56,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:12:look:2",
+      "value": {
+       "candidate": 12,
+       "look": 2,
+       "successes": 67,
+       "trials": 128,
+       "z": 0.53033
+      },
+      "prev": "9ed768569369cd9ad337708d7735e25c7dc27ccc70790af57f626829bd272e2f",
+      "hash": "63fe8b57e1b042bca7654da4705d42fbe97aab707d0d02dc79897f725bfc585e",
+      "sig": "9f7a9e8d823621c8aad1905990161cc5797ce5f11da6613250c2056eaa5ef833cee61f54cd1893538a1e92d23f220fd7e4426d8af1c605aefe556ff43fcc4700",
+      "created_at": 1795883187.8163912,
+      "nonce": "borealis:claim:cand:12:look:2:1795883187816357965",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 57,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:13:look:2",
+      "value": {
+       "candidate": 13,
+       "look": 2,
+       "successes": 66,
+       "trials": 128,
+       "z": 0.353553
+      },
+      "prev": "63fe8b57e1b042bca7654da4705d42fbe97aab707d0d02dc79897f725bfc585e",
+      "hash": "98d2e146058b9a1541bcc28bf76115b2a813b70e1fef7c394b2bad29b779ae55",
+      "sig": "64534778960ec120cc22e8ab9534d271bbbf81dd6c406e9e4d6fc578a066e1aadb2e8360ba76eca6451f6d6aa46102fff44384c416ce7e82d63b1dc35c8f1101",
+      "created_at": 1795883187.816597,
+      "nonce": "borealis:claim:cand:13:look:2:1795883187816575690",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 58,
+      "tenant": "cain42-pgl",
+      "agent": "cetus",
+      "kind": "claim",
+      "key": "cand:24:look:2",
+      "value": {
+       "candidate": 24,
+       "look": 2,
+       "successes": 71,
+       "trials": 128,
+       "z": 1.237437
+      },
+      "prev": "98d2e146058b9a1541bcc28bf76115b2a813b70e1fef7c394b2bad29b779ae55",
+      "hash": "8296d5c75f70cb32ccf95c6be4e7152ffb7289143e767a2c8a84b8bc5745c2c5",
+      "sig": "1958ff8c4d3b5719fd0032fe9c8121d5d044f6a9ec161b9ae8eb7cbf78cb619feac26fbc5d8c5ce833ced29077b6b91e20b4b8d7ec2b67b37142b59fd4ff6002",
+      "created_at": 1795883187.8168235,
+      "nonce": "cetus:claim:cand:24:look:2:1795883187816799246",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 59,
+      "tenant": "cain42-pgl",
+      "agent": "draco",
+      "kind": "claim",
+      "key": "cand:38:look:2",
+      "value": {
+       "candidate": 38,
+       "look": 2,
+       "successes": 59,
+       "trials": 128,
+       "z": -0.883883
+      },
+      "prev": "8296d5c75f70cb32ccf95c6be4e7152ffb7289143e767a2c8a84b8bc5745c2c5",
+      "hash": "d794bf7f961a3f2e7842c7e3ea09fc7e70c323937a028f76b9d5924864ae32ff",
+      "sig": "17de402fee50b574020850123166c6cd5c50c4b3b071cb2cadfc69d6199d38e4dc14a9f507d515bc26afa0504c8af9deb8e4169ccaba394f13273f04484abc0e",
+      "created_at": 1795883187.8170125,
+      "nonce": "draco:claim:cand:38:look:2:1795883187816992794",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 60,
+      "tenant": "cain42-pgl",
+      "agent": "cetus",
+      "kind": "claim",
+      "key": "cand:21:look:2",
+      "value": {
+       "candidate": 21,
+       "look": 2,
+       "successes": 74,
+       "trials": 128,
+       "z": 1.767767
+      },
+      "prev": "d794bf7f961a3f2e7842c7e3ea09fc7e70c323937a028f76b9d5924864ae32ff",
+      "hash": "edae0f78298a1b9aeea3b43fb88806039c0fe20a3fbb6e5efcd4311a6a0424af",
+      "sig": "ac5092bc738b50cffcee84aff89edc3143691a73cb4130a4776a461d6b1796def04929f88c8a8a5d607b95bca4008a9971d97ef71d6e758a5971ba0ce0279b05",
+      "created_at": 1795883187.817217,
+      "nonce": "cetus:claim:cand:21:look:2:1795883187817193033",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 61,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:2:look:3",
+      "value": {
+       "candidate": 2,
+       "look": 3,
+       "successes": 121,
+       "trials": 192,
+       "z": 3.608439
+      },
+      "prev": "edae0f78298a1b9aeea3b43fb88806039c0fe20a3fbb6e5efcd4311a6a0424af",
+      "hash": "4c9eb0e3d2ca3ff1e021eae7b9f2392bd25a46e5e1c0a298c0b2c2e265cd2681",
+      "sig": "03db7404ae7e5b3c9c25facf64a895c396b0f0efdcfac903ce7d2b0574a79523e561eced33b1ddd8d6085fc84b37ebd34ccf6447809bf414adb5ee77afd5110d",
+      "created_at": 1795883187.817452,
+      "nonce": "atlas:claim:cand:2:look:3:1795883187817429239",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 62,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:3:look:3",
+      "value": {
+       "candidate": 3,
+       "look": 3,
+       "successes": 122,
+       "trials": 192,
+       "z": 3.752777
+      },
+      "prev": "4c9eb0e3d2ca3ff1e021eae7b9f2392bd25a46e5e1c0a298c0b2c2e265cd2681",
+      "hash": "501069b131103926d37a71d387088a3fae7b5e76eac59bd8ffec4da323b8fd24",
+      "sig": "04b0029bc5c90ecca0db1a93a3066d5e52f06384d59d69e04f927db299d4353e53509fb73d1924e2806ccf512517417a73fe082e1a6ef783d7e6a208befee409",
+      "created_at": 1795883187.8176432,
+      "nonce": "atlas:claim:cand:3:look:3:1795883187817622983",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 63,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:1:look:3",
+      "value": {
+       "candidate": 1,
+       "look": 3,
+       "successes": 109,
+       "trials": 192,
+       "z": 1.876388
+      },
+      "prev": "501069b131103926d37a71d387088a3fae7b5e76eac59bd8ffec4da323b8fd24",
+      "hash": "78244c18ce01b24bb46ee6ce22d27cddb4b68fb4e8787ddbcea36783c0cd652b",
+      "sig": "778837b40ad3e9a7b459a50bd3918745f436c7dd340ceb0cef641cc2bc48360c8b984a4f9e45714b35f2b3e0e94efebca7b3b99a763196fe27655c35e1c39d0e",
+      "created_at": 1795883187.8189845,
+      "nonce": "atlas:claim:cand:1:look:3:1795883187818955950",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 64,
+      "tenant": "cain42-pgl",
+      "agent": "draco",
+      "kind": "claim",
+      "key": "cand:34:look:3",
+      "value": {
+       "candidate": 34,
+       "look": 3,
+       "successes": 108,
+       "trials": 192,
+       "z": 1.732051
+      },
+      "prev": "78244c18ce01b24bb46ee6ce22d27cddb4b68fb4e8787ddbcea36783c0cd652b",
+      "hash": "a1a0b36d06914bb4249e798c7506dc1199e99c571b7ec1c4909280c1873a37a8",
+      "sig": "b39eaea39bf174e90e02154848325f955eb2dc077bfdc844710526d35147a79306f553f89f74c21387ce43af8066c1a17cb364cb352a46e0200867e33d8ffd0c",
+      "created_at": 1795883187.819231,
+      "nonce": "draco:claim:cand:34:look:3:1795883187819206218",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 65,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:7:look:3",
+      "value": {
+       "candidate": 7,
+       "look": 3,
+       "successes": 106,
+       "trials": 192,
+       "z": 1.443376
+      },
+      "prev": "a1a0b36d06914bb4249e798c7506dc1199e99c571b7ec1c4909280c1873a37a8",
+      "hash": "ed6a9e34599375b8917a3d40b9fafd79669586576b351b1f9068425159b719b1",
+      "sig": "15bb716d969fbd4efde471b42fdd2d51b70654731ff9c0731b3f6b87f4408dc31d5642f73e72c760f8ae10270752d90f211fc5630f05fc2867eac22b8dc8eb02",
+      "created_at": 1795883187.8194685,
+      "nonce": "atlas:claim:cand:7:look:3:1795883187819444620",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 66,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:11:look:3",
+      "value": {
+       "candidate": 11,
+       "look": 3,
+       "successes": 104,
+       "trials": 192,
+       "z": 1.154701
+      },
+      "prev": "ed6a9e34599375b8917a3d40b9fafd79669586576b351b1f9068425159b719b1",
+      "hash": "1918f8daf5cec8618e2ba0e02a2968e7adb2e7e5e9eb1f06156f71c98d1dd441",
+      "sig": "a5c2d525a19005fec198d0ad18529fd75a671848f8faa63b94d38a375b3e53fbcfb1b29a6d26e7749a3d8df2cc03cc46ec344e68aed93ffdd699d0472f16aa05",
+      "created_at": 1795883187.8196702,
+      "nonce": "borealis:claim:cand:11:look:3:1795883187819646438",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 67,
+      "tenant": "cain42-pgl",
+      "agent": "cetus",
+      "kind": "claim",
+      "key": "cand:21:look:3",
+      "value": {
+       "candidate": 21,
+       "look": 3,
+       "successes": 103,
+       "trials": 192,
+       "z": 1.010363
+      },
+      "prev": "1918f8daf5cec8618e2ba0e02a2968e7adb2e7e5e9eb1f06156f71c98d1dd441",
+      "hash": "9502d09ea02d8ff0f8b7e957f8e9e8f618fecf9489e9e067ac94b67b3ad260cf",
+      "sig": "f208d0dccbcfc97d652d505838bffa2bcc2c8c6f06b08587e8c067763bc3f222cc6ef00820c6fa8e8f2b2130cda0a7668c5fea36107f6f36c3eea1244d5aba05",
+      "created_at": 1795883187.819902,
+      "nonce": "cetus:claim:cand:21:look:3:1795883187819880104",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 68,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:0:look:3",
+      "value": {
+       "candidate": 0,
+       "look": 3,
+       "successes": 116,
+       "trials": 192,
+       "z": 2.886751
+      },
+      "prev": "9502d09ea02d8ff0f8b7e957f8e9e8f618fecf9489e9e067ac94b67b3ad260cf",
+      "hash": "7fcbcf46c033b5ae6aee60f43456ef00afb23025683321e7b8d1b2922db7da32",
+      "sig": "376267077b04e0e05f20d8f7724cf5962f2d361f8ba0689a833590baf935fd912d6815f3c4fc74259fe95d6ee5d15a916bd92a0928ee677bcbce4b2fe1644e0b",
+      "created_at": 1795883187.8200965,
+      "nonce": "atlas:claim:cand:0:look:3:1795883187820076280",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 69,
+      "tenant": "cain42-pgl",
+      "agent": "cetus",
+      "kind": "claim",
+      "key": "cand:24:look:3",
+      "value": {
+       "candidate": 24,
+       "look": 3,
+       "successes": 100,
+       "trials": 192,
+       "z": 0.57735
+      },
+      "prev": "7fcbcf46c033b5ae6aee60f43456ef00afb23025683321e7b8d1b2922db7da32",
+      "hash": "a72a375246fa099293c730174133a16c941e201fe3b8a176c324fe75492b61e7",
+      "sig": "82f4a2f132fe63be59d01c4dac0e907fafdfc5ed58ea23f30da83bbacaa81936b5193c4b16d1ac23eab41edb002df79c3e5a072f76e27df49611892634762501",
+      "created_at": 1795883187.8218863,
+      "nonce": "cetus:claim:cand:24:look:3:1795883187821854043",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 70,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:9:look:3",
+      "value": {
+       "candidate": 9,
+       "look": 3,
+       "successes": 100,
+       "trials": 192,
+       "z": 0.57735
+      },
+      "prev": "a72a375246fa099293c730174133a16c941e201fe3b8a176c324fe75492b61e7",
+      "hash": "1e841a859402ea30c1373630475b94efa1a1f40120f0c07a0edc3af18f0d3475",
+      "sig": "7c32c10d89b2c8b28f2bb6aa8e0e1dbe4597a2eeb885bb95e0e2f3378785b4ad3625e4947b0eb22357d33689d9388ae334618430e03498b9370a6fd2d2234701",
+      "created_at": 1795883187.8221745,
+      "nonce": "atlas:claim:cand:9:look:3:1795883187822136265",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 71,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:0:look:4",
+      "value": {
+       "candidate": 0,
+       "look": 4,
+       "successes": 154,
+       "trials": 256,
+       "z": 3.25
+      },
+      "prev": "1e841a859402ea30c1373630475b94efa1a1f40120f0c07a0edc3af18f0d3475",
+      "hash": "0b95e8a3490ac28672647ec7b31ab3f4517c8f934b5fac914e9ead186045aa14",
+      "sig": "a4c9d915be288679b2ec80d270ef0dbbd96356e990a417f8b661e5566747d9bc8cdeeebdf357f65cab79eda4cb8ab3ae75d768e7762dee4218c554b088382e03",
+      "created_at": 1795883187.8232615,
+      "nonce": "atlas:claim:cand:0:look:4:1795883187822388704",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 72,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:1:look:4",
+      "value": {
+       "candidate": 1,
+       "look": 4,
+       "successes": 154,
+       "trials": 256,
+       "z": 3.25
+      },
+      "prev": "0b95e8a3490ac28672647ec7b31ab3f4517c8f934b5fac914e9ead186045aa14",
+      "hash": "aa92df02bc9d5b118e7d446176ae230e73a64dfaa16edde038fb3641d27c8b67",
+      "sig": "6a27d93d4749e8d41576f523dfcb5b6374064d8e62c1b36692de2132760a7dbe907af4f096ae631d533922cb4ed890ff2fed7d5b10cfa64ecfbebaa45575a109",
+      "created_at": 1795883187.824276,
+      "nonce": "atlas:claim:cand:1:look:4:1795883187823527972",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 73,
+      "tenant": "cain42-pgl",
+      "agent": "draco",
+      "kind": "claim",
+      "key": "cand:34:look:4",
+      "value": {
+       "candidate": 34,
+       "look": 4,
+       "successes": 141,
+       "trials": 256,
+       "z": 1.625
+      },
+      "prev": "aa92df02bc9d5b118e7d446176ae230e73a64dfaa16edde038fb3641d27c8b67",
+      "hash": "04080a9431bc41cef62d9748c56bbf9c22fabc3f8239e4614ebcd493aba7c718",
+      "sig": "99a0cb256908e1250b2855989a490a7acbe42f664a748d4f7d3c194c525b31d2bd5f83049c24d4e87da6821c145bd09cc4bf6f869de2f10131fcca246b040c0f",
+      "created_at": 1795883187.824558,
+      "nonce": "draco:claim:cand:34:look:4:1795883187824529726",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 74,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:7:look:4",
+      "value": {
+       "candidate": 7,
+       "look": 4,
+       "successes": 136,
+       "trials": 256,
+       "z": 1.0
+      },
+      "prev": "04080a9431bc41cef62d9748c56bbf9c22fabc3f8239e4614ebcd493aba7c718",
+      "hash": "28b30ed7c534548889dbf6a484eeeb2baabbea7670d06e6b46e9ae097776a23d",
+      "sig": "09f537bea75681f466d61ff5441dde0ce568710c58aa688f703452de1dc36a08e084fcef90600e018d227a02bffd822dc138fbb7e407d6afdc8d0c040440a60b",
+      "created_at": 1795883187.8252163,
+      "nonce": "atlas:claim:cand:7:look:4:1795883187825188816",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 75,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:11:look:4",
+      "value": {
+       "candidate": 11,
+       "look": 4,
+       "successes": 140,
+       "trials": 256,
+       "z": 1.5
+      },
+      "prev": "28b30ed7c534548889dbf6a484eeeb2baabbea7670d06e6b46e9ae097776a23d",
+      "hash": "3bb35beabb2fd0aecffd49e1a7d38c078a8952dc87888ef7bc2f14556ebae7be",
+      "sig": "3b9d3685e6fa1b28341124acfdca9d5963045a27c90dad39aebc36069bf1da5b2928cc05d70781914473d9560f47f3f81d33cd7f9d8fa34243a41480a2c28502",
+      "created_at": 1795883187.8254561,
+      "nonce": "borealis:claim:cand:11:look:4:1795883187825431768",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 76,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:0:look:5",
+      "value": {
+       "candidate": 0,
+       "look": 5,
+       "successes": 186,
+       "trials": 320,
+       "z": 2.906888
+      },
+      "prev": "3bb35beabb2fd0aecffd49e1a7d38c078a8952dc87888ef7bc2f14556ebae7be",
+      "hash": "9dd40fc613c99d1bc05e3618fbfcbb1c290255818ac40a6d82c91d3f12abfe0b",
+      "sig": "7968c3a583fa3ec2554a5920d54e730e55e4ca7adb752eddc60bec70c8b0b596bbffbc61316974ac7c4bb654296f054e5a04ef57ecba26897ea7f30a2dc5570d",
+      "created_at": 1795883187.8257148,
+      "nonce": "atlas:claim:cand:0:look:5:1795883187825662699",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 77,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:1:look:5",
+      "value": {
+       "candidate": 1,
+       "look": 5,
+       "successes": 184,
+       "trials": 320,
+       "z": 2.683282
+      },
+      "prev": "9dd40fc613c99d1bc05e3618fbfcbb1c290255818ac40a6d82c91d3f12abfe0b",
+      "hash": "e40e6643cf49f92ff8bc52a6fdf02402bdf7fa643cc941bf18bd045f8f9c25df",
+      "sig": "dbc2b304171815e85f912fd650ed868cc08c7ecd7f743bbc394a195a69aa3174be7a97f9f444ebab617f2b66d37259a2e0339a570095a64d2e6d2f8994c25606",
+      "created_at": 1795883187.8278632,
+      "nonce": "atlas:claim:cand:1:look:5:1795883187825898288",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 78,
+      "tenant": "cain42-pgl",
+      "agent": "draco",
+      "kind": "claim",
+      "key": "cand:34:look:5",
+      "value": {
+       "candidate": 34,
+       "look": 5,
+       "successes": 163,
+       "trials": 320,
+       "z": 0.33541
+      },
+      "prev": "e40e6643cf49f92ff8bc52a6fdf02402bdf7fa643cc941bf18bd045f8f9c25df",
+      "hash": "26c9903a01522010018e151cb6344e15199619d302bd719b7648af93075021e0",
+      "sig": "c75179cb4e98ce854f48b9081f585109fde013d979d4a5697fb16a57b1c8b3df55b737de1364cc9afb30cc4e0a9cb0bdcb6a62ee76696ae616e4ecdd01d70905",
+      "created_at": 1795883187.828249,
+      "nonce": "draco:claim:cand:34:look:5:1795883187828216706",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 79,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:11:look:5",
+      "value": {
+       "candidate": 11,
+       "look": 5,
+       "successes": 178,
+       "trials": 320,
+       "z": 2.012461
+      },
+      "prev": "26c9903a01522010018e151cb6344e15199619d302bd719b7648af93075021e0",
+      "hash": "54d365cb36f4cff8fef56f464e9e1fdd00cdedccfb07aa718987d57b433ec670",
+      "sig": "14e77a124e22f77ec67a9aa9069be3d7cf567f4921a209269d4c024ad8e2b4a6fc9b79a4744966f83500e64028d025944551a59204d11b3e7d83bb5e09835505",
+      "created_at": 1795883187.8285003,
+      "nonce": "borealis:claim:cand:11:look:5:1795883187828475634",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 80,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:7:look:5",
+      "value": {
+       "candidate": 7,
+       "look": 5,
+       "successes": 165,
+       "trials": 320,
+       "z": 0.559017
+      },
+      "prev": "54d365cb36f4cff8fef56f464e9e1fdd00cdedccfb07aa718987d57b433ec670",
+      "hash": "be8ae679da28526994226d0b8ba2f6e2f651e74a2657812d8a4fc4c4310a0d4a",
+      "sig": "8445ed03b058739cfe709bf5ab073722f63a1b675dc8c7cd53082a0dbe93f9328033689b202da1a34372090dfd2b98f0efa2e7440abd202d951658bdd4a30f08",
+      "created_at": 1795883187.828754,
+      "nonce": "atlas:claim:cand:7:look:5:1795883187828729005",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 81,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:0:look:6",
+      "value": {
+       "candidate": 0,
+       "look": 6,
+       "successes": 223,
+       "trials": 384,
+       "z": 3.163924
+      },
+      "prev": "be8ae679da28526994226d0b8ba2f6e2f651e74a2657812d8a4fc4c4310a0d4a",
+      "hash": "cf1acd08d487fb5ad66ebe85ad7fc5b43ec8a4ce12b93238334406a44ec6323e",
+      "sig": "fbde29a514fe3a5bf6056d40f55ff8abdeb7e54119e2f31efd0383306024c16d3ff1226e5d4de641d23c83d01d2f9b8ab285ef43e3c7bd566bb757be99976b04",
+      "created_at": 1795883187.828994,
+      "nonce": "atlas:claim:cand:0:look:6:1795883187828970649",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 82,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:1:look:6",
+      "value": {
+       "candidate": 1,
+       "look": 6,
+       "successes": 210,
+       "trials": 384,
+       "z": 1.837117
+      },
+      "prev": "cf1acd08d487fb5ad66ebe85ad7fc5b43ec8a4ce12b93238334406a44ec6323e",
+      "hash": "c7bbffb04354b37b0e3455fef21660b5e85038a2b410735a0f1f8c557da592df",
+      "sig": "ea9923eb31c99cee0b2f5846ada78572a0db025f9f928c453b95f22ef640307294c96d71394e8ab4fa482c6da8b57f8fbc77083e0ae5951961f814da5920bb04",
+      "created_at": 1795883187.8292227,
+      "nonce": "atlas:claim:cand:1:look:6:1795883187829198316",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 83,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:11:look:6",
+      "value": {
+       "candidate": 11,
+       "look": 6,
+       "successes": 209,
+       "trials": 384,
+       "z": 1.735055
+      },
+      "prev": "c7bbffb04354b37b0e3455fef21660b5e85038a2b410735a0f1f8c557da592df",
+      "hash": "896f19f420a5c993982afefc22bcc8d04182dd695b8e4c5775844fb7a982fa5b",
+      "sig": "9c6d62160016df122825a6a8671a241105be7e5054437a9dee4db802695a3bb9f421c607c9ed3e761061a75186f4ad4532332819ffff484b3d69babf5efaa305",
+      "created_at": 1795883187.8294456,
+      "nonce": "borealis:claim:cand:11:look:6:1795883187829423583",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 84,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:7:look:6",
+      "value": {
+       "candidate": 7,
+       "look": 6,
+       "successes": 197,
+       "trials": 384,
+       "z": 0.51031
+      },
+      "prev": "896f19f420a5c993982afefc22bcc8d04182dd695b8e4c5775844fb7a982fa5b",
+      "hash": "efab535a27347a66e345889ea9447858b6737903b79920b252e4980f3ffa7f29",
+      "sig": "eafa08b8dcd58d17908c6da38d94d83899cb4c893c8adcb83d20b3da43a5af21e5423d0c6cb7a281387c376c9de84cf92fde430cc6618bb377957dcba02d3503",
+      "created_at": 1795883187.8296595,
+      "nonce": "atlas:claim:cand:7:look:6:1795883187829634695",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 85,
+      "tenant": "cain42-pgl",
+      "agent": "draco",
+      "kind": "claim",
+      "key": "cand:34:look:6",
+      "value": {
+       "candidate": 34,
+       "look": 6,
+       "successes": 194,
+       "trials": 384,
+       "z": 0.204124
+      },
+      "prev": "efab535a27347a66e345889ea9447858b6737903b79920b252e4980f3ffa7f29",
+      "hash": "367b42ad04d0f14282ed779aa33c615d166ea111061a03c053d0f228ef1f0194",
+      "sig": "07804b1527d83baada3077090345470fdfb2bfa9d86575df45d895fcc94b343911b25ec47c79b6e6d217c6cfd7111e26b4977d9570485ce05bdea0d286a67808",
+      "created_at": 1795883187.8307235,
+      "nonce": "draco:claim:cand:34:look:6:1795883187830671692",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 86,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:0:look:7",
+      "value": {
+       "candidate": 0,
+       "look": 7,
+       "successes": 261,
+       "trials": 448,
+       "z": 3.496171
+      },
+      "prev": "367b42ad04d0f14282ed779aa33c615d166ea111061a03c053d0f228ef1f0194",
+      "hash": "99ca0de992499069f7ef2f1a79a2c5c0b4c8ef7f6bce0daeb637ba1e4f2904e4",
+      "sig": "b1bdb29608862f0414498f90caf7fc0412f089233d194f25d01bac5965b00eccf4590d2ff0b32cfeca7e70283cf0e3b0927bcaf36073da221ca4d83d5dcfd00a",
+      "created_at": 1795883187.8309844,
+      "nonce": "atlas:claim:cand:0:look:7:1795883187830959230",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 87,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:1:look:7",
+      "value": {
+       "candidate": 1,
+       "look": 7,
+       "successes": 246,
+       "trials": 448,
+       "z": 2.078805
+      },
+      "prev": "99ca0de992499069f7ef2f1a79a2c5c0b4c8ef7f6bce0daeb637ba1e4f2904e4",
+      "hash": "b5eed3fe82848c1c50310dd3f048454ef1bc1f3135c98b3326859b6d39868181",
+      "sig": "290a953ab55e281b4a0d18bef992f98fa9ed3a03c5924e4b7be505b995ae3d1fab6449d661332fed04200f80773efbd3e2622d7da851758c9c9ed664fb5efc08",
+      "created_at": 1795883187.8312302,
+      "nonce": "atlas:claim:cand:1:look:7:1795883187831205366",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 88,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:11:look:7",
+      "value": {
+       "candidate": 11,
+       "look": 7,
+       "successes": 240,
+       "trials": 448,
+       "z": 1.511858
+      },
+      "prev": "b5eed3fe82848c1c50310dd3f048454ef1bc1f3135c98b3326859b6d39868181",
+      "hash": "4ab78e4e583860b52a69a81aa3d3d76f12cf85cb40f85e9cc3a6c96165bfd12e",
+      "sig": "f4c05de02dfa7dfc2e37a1f9e9860466a2713d28245cabdb0f3ff61c9713d552f34764e2dabef6a3f22c825c96e8c0282ee6106ba73880086adf9ba97c992509",
+      "created_at": 1795883187.8314393,
+      "nonce": "borealis:claim:cand:11:look:7:1795883187831416338",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 89,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:7:look:7",
+      "value": {
+       "candidate": 7,
+       "look": 7,
+       "successes": 233,
+       "trials": 448,
+       "z": 0.85042
+      },
+      "prev": "4ab78e4e583860b52a69a81aa3d3d76f12cf85cb40f85e9cc3a6c96165bfd12e",
+      "hash": "2a1661148e127367f47fcd8fa52e8a3a158e30ab439460f53c471b740da99da7",
+      "sig": "40b2fd146d1f92d00019251b4146ac11f5238578896405dc9eb822de1174f785f1b630c5a0a496f629ec1b09ba617f088c78f938c8eb1d3a74b459479995950c",
+      "created_at": 1795883187.8316574,
+      "nonce": "atlas:claim:cand:7:look:7:1795883187831634676",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 90,
+      "tenant": "cain42-pgl",
+      "agent": "draco",
+      "kind": "claim",
+      "key": "cand:34:look:7",
+      "value": {
+       "candidate": 34,
+       "look": 7,
+       "successes": 229,
+       "trials": 448,
+       "z": 0.472456
+      },
+      "prev": "2a1661148e127367f47fcd8fa52e8a3a158e30ab439460f53c471b740da99da7",
+      "hash": "e3cc3dbf91e5b2557068a7e805133dc52eb21d2826f78052b17e5d1e47813bde",
+      "sig": "e3568900dbb0399b58456c48998add645b6a10d57a37cf125b49401fc7c2a5a90e55f0d3f691cb93ab0378134e322acf3ff5217c7e6f0b9af1d3f7ef8bc1670c",
+      "created_at": 1795883187.8330486,
+      "nonce": "draco:claim:cand:34:look:7:1795883187833019840",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 91,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:0:look:8",
+      "value": {
+       "candidate": 0,
+       "look": 8,
+       "successes": 295,
+       "trials": 512,
+       "z": 3.447146
+      },
+      "prev": "e3cc3dbf91e5b2557068a7e805133dc52eb21d2826f78052b17e5d1e47813bde",
+      "hash": "5573f410b22b754c7dce8c99497dc66e6c7ebf54aa67719dedc12adb47208211",
+      "sig": "98efd454bc9111650ff872ba500580ed18062070d6342b7eaf35a936c6720c04b8e205a622fb816cf591439ed00f1488518c5838146e3b43c0795d80d7bb6e0f",
+      "created_at": 1795883187.833312,
+      "nonce": "atlas:claim:cand:0:look:8:1795883187833287308",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 92,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:1:look:8",
+      "value": {
+       "candidate": 1,
+       "look": 8,
+       "successes": 286,
+       "trials": 512,
+       "z": 2.65165
+      },
+      "prev": "5573f410b22b754c7dce8c99497dc66e6c7ebf54aa67719dedc12adb47208211",
+      "hash": "058361bbbd30de8d268bd1e5f25b802e02914968b5fb3ca9c7cf70e5bc2c0352",
+      "sig": "031dc4c8f25e497173bfab5441f4fa0e48e66a62eb513aa0d3fa0e13c1cf1ae2e9e5529088b4296a2131a10435c1dbcdf011850ab849ebd7e09fc15c6ff9ef07",
+      "created_at": 1795883187.8335726,
+      "nonce": "atlas:claim:cand:1:look:8:1795883187833547280",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 93,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:11:look:8",
+      "value": {
+       "candidate": 11,
+       "look": 8,
+       "successes": 274,
+       "trials": 512,
+       "z": 1.59099
+      },
+      "prev": "058361bbbd30de8d268bd1e5f25b802e02914968b5fb3ca9c7cf70e5bc2c0352",
+      "hash": "bdb510abc5af6e2da16bb1c3a0d89dc6c1107c06088ce4e4a37966569daa6747",
+      "sig": "8d16487aceb8bdb295a176c81d8988c819895f3f90042db199da1b65479fdf77635e2bb74bd13d0a39494cf7ab96df11b6ac3e99e8baa0c2415e736f4006410f",
+      "created_at": 1795883187.8359797,
+      "nonce": "borealis:claim:cand:11:look:8:1795883187835946229",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 94,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:7:look:8",
+      "value": {
+       "candidate": 7,
+       "look": 8,
+       "successes": 267,
+       "trials": 512,
+       "z": 0.972272
+      },
+      "prev": "bdb510abc5af6e2da16bb1c3a0d89dc6c1107c06088ce4e4a37966569daa6747",
+      "hash": "f4fcfc0f6661a2cfb0c6aad57fbf467d38e09f049a7e213a7118e28e217bab2b",
+      "sig": "58a2b41c7f8f0ce4a302cb3e71480489c810750f136488589a81edbb3ebb39b7b0739ad0ab4e09a7e08ee7519ef794fb95c197013865a7fa836bd0adc13bab0b",
+      "created_at": 1795883187.8362753,
+      "nonce": "atlas:claim:cand:7:look:8:1795883187836250105",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 95,
+      "tenant": "cain42-pgl",
+      "agent": "draco",
+      "kind": "claim",
+      "key": "cand:34:look:8",
+      "value": {
+       "candidate": 34,
+       "look": 8,
+       "successes": 258,
+       "trials": 512,
+       "z": 0.176777
+      },
+      "prev": "f4fcfc0f6661a2cfb0c6aad57fbf467d38e09f049a7e213a7118e28e217bab2b",
+      "hash": "52e963fc61ae315b8e92078b11f6f6d3503fdad10fa9f03a29aeb42bd70976d3",
+      "sig": "ae0b88b0ceca801a6385ff0db9f4002491b6147622ee68203652e8ae39af2f7037d220f55e9b969142d6e5faee63499e97f24f7eb3c0e0999b542df3f6181b0a",
+      "created_at": 1795883187.8366466,
+      "nonce": "draco:claim:cand:34:look:8:1795883187836619323",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 96,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:0:look:9",
+      "value": {
+       "candidate": 0,
+       "look": 9,
+       "successes": 331,
+       "trials": 576,
+       "z": 3.583333
+      },
+      "prev": "52e963fc61ae315b8e92078b11f6f6d3503fdad10fa9f03a29aeb42bd70976d3",
+      "hash": "e12c9a416b8e193edd8b3cf5f007ae860533a48edd878b4e41db61cc68530d79",
+      "sig": "1193bd098971c0b297516760450cc54ba3926211c9208c7e7c02569cd2e038e0c6aedb970270b462d144740fbf28d90e30560affd0b1bc4b68696c936dac8d0e",
+      "created_at": 1795883187.8368983,
+      "nonce": "atlas:claim:cand:0:look:9:1795883187836875987",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 97,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:1:look:9",
+      "value": {
+       "candidate": 1,
+       "look": 9,
+       "successes": 326,
+       "trials": 576,
+       "z": 3.166667
+      },
+      "prev": "e12c9a416b8e193edd8b3cf5f007ae860533a48edd878b4e41db61cc68530d79",
+      "hash": "30823f8c44eff1e2005c911fdd95936cac585a7f0f41f7bc166993d0f9ac4443",
+      "sig": "7c2e5fd6780c7836a1142a5460062bd76f2389ce149f617e1a1f289e849576037e4ac22101ee564b77095946547dc85a9d22c766196f3e782d19935158bd0707",
+      "created_at": 1795883187.8372374,
+      "nonce": "atlas:claim:cand:1:look:9:1795883187837211460",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 98,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:11:look:9",
+      "value": {
+       "candidate": 11,
+       "look": 9,
+       "successes": 309,
+       "trials": 576,
+       "z": 1.75
+      },
+      "prev": "30823f8c44eff1e2005c911fdd95936cac585a7f0f41f7bc166993d0f9ac4443",
+      "hash": "36b4c605e8d047285e5ad9aadf0e1e272d53e8d39fa570fe1fcf940f87bb6891",
+      "sig": "199f0b2b2659f9bec7a9ab1f613210a1bf0583f0e1d926fd96aa82a880b8f8b24865c920a1ea3887e17a0893cd9831f16eed5171188d348d767259e76b3c1d09",
+      "created_at": 1795883187.8374748,
+      "nonce": "borealis:claim:cand:11:look:9:1795883187837451321",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 99,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:7:look:9",
+      "value": {
+       "candidate": 7,
+       "look": 9,
+       "successes": 305,
+       "trials": 576,
+       "z": 1.416667
+      },
+      "prev": "36b4c605e8d047285e5ad9aadf0e1e272d53e8d39fa570fe1fcf940f87bb6891",
+      "hash": "d8568fcd59410aa4c2e82eac2d79e5b34b9532fa9a8f3d65edd570b76d1a7d9c",
+      "sig": "c44dddbb3930e61a07c611d8a242525be2430d5047f1e568589d9d96376ac060d364eeaa771a58d9f130132bde1664bf55cc3572b5dbc5b71504c3786de83109",
+      "created_at": 1795883187.8415265,
+      "nonce": "atlas:claim:cand:7:look:9:1795883187841492919",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 100,
+      "tenant": "cain42-pgl",
+      "agent": "draco",
+      "kind": "claim",
+      "key": "cand:34:look:9",
+      "value": {
+       "candidate": 34,
+       "look": 9,
+       "successes": 294,
+       "trials": 576,
+       "z": 0.5
+      },
+      "prev": "d8568fcd59410aa4c2e82eac2d79e5b34b9532fa9a8f3d65edd570b76d1a7d9c",
+      "hash": "363269908e60dffe595d1da407b4d09f8d1e39f489548a69a8606915f841da97",
+      "sig": "195e28fb7b3d3281a094f39ec6d9df87bc19c508983f6e3a81b0ef7be3f6b019fe6e8b1c2075057114455a88389553798302070300029bb82ad8488c54e35109",
+      "created_at": 1795883187.8418314,
+      "nonce": "draco:claim:cand:34:look:9:1795883187841794863",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 101,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:1:look:10",
+      "value": {
+       "candidate": 1,
+       "look": 10,
+       "successes": 364,
+       "trials": 640,
+       "z": 3.478505
+      },
+      "prev": "363269908e60dffe595d1da407b4d09f8d1e39f489548a69a8606915f841da97",
+      "hash": "a737b1f5aeb98eb0b35b09532d0711233178aa26e1ff6c4c2771d229a7f8c73d",
+      "sig": "a1074c4fe2c6914422e65254f232ecf16cfa1563967efd4b1920f8467d575255fca78b96f74af331fbb380df03630990091ec4978191b01f25e9944ce23ff30c",
+      "created_at": 1795883187.8420856,
+      "nonce": "atlas:claim:cand:1:look:10:1795883187842061482",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 102,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:11:look:10",
+      "value": {
+       "candidate": 11,
+       "look": 10,
+       "successes": 342,
+       "trials": 640,
+       "z": 1.739253
+      },
+      "prev": "a737b1f5aeb98eb0b35b09532d0711233178aa26e1ff6c4c2771d229a7f8c73d",
+      "hash": "ed68918011291b92b05a39862ec2e8280256692c7e3e22f0ba59ffeb94faaeb1",
+      "sig": "dbb6e96fac7605f8cc4233328d9751d4c4eaeee98a43f86bf8d6a28f0c276aeb118bf001400687adb29d7ee43c27c794cf3688625917fe5f030ccd65dd8fde0c",
+      "created_at": 1795883187.8423138,
+      "nonce": "borealis:claim:cand:11:look:10:1795883187842291724",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 103,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:7:look:10",
+      "value": {
+       "candidate": 7,
+       "look": 10,
+       "successes": 347,
+       "trials": 640,
+       "z": 2.134537
+      },
+      "prev": "ed68918011291b92b05a39862ec2e8280256692c7e3e22f0ba59ffeb94faaeb1",
+      "hash": "a18f76c95c19810ed9350f988613c888fa917b248408ad0081648ab5723a5acc",
+      "sig": "a9becc5726501680ad1d7ab2eeeaa6b3a35644406928ae03ceafbe16e4c06533146b439dd181630c9253a1e8323331774d950df591493d505d7880dec05cb10a",
+      "created_at": 1795883187.8425283,
+      "nonce": "atlas:claim:cand:7:look:10:1795883187842505128",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 104,
+      "tenant": "cain42-pgl",
+      "agent": "draco",
+      "kind": "claim",
+      "key": "cand:34:look:10",
+      "value": {
+       "candidate": 34,
+       "look": 10,
+       "successes": 322,
+       "trials": 640,
+       "z": 0.158114
+      },
+      "prev": "a18f76c95c19810ed9350f988613c888fa917b248408ad0081648ab5723a5acc",
+      "hash": "96e6758205e43a337c84eba0d9ca2db17357ea42f0e097007600608a23958ef6",
+      "sig": "0386206402727c52bbbebfa621e199af78604f3dae68608432a645155d8d7d0736b0f67d4927925500f563f11ed1f345601477fb69a2d07908b39d158c617804",
+      "created_at": 1795883187.8438745,
+      "nonce": "draco:claim:cand:34:look:10:1795883187843834252",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 105,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:1:look:11",
+      "value": {
+       "candidate": 1,
+       "look": 11,
+       "successes": 399,
+       "trials": 704,
+       "z": 3.542758
+      },
+      "prev": "96e6758205e43a337c84eba0d9ca2db17357ea42f0e097007600608a23958ef6",
+      "hash": "70c937f3cddde7aef1381513e4ee633be010baa4c8354087ceb2882ed1b69479",
+      "sig": "11ec90b86d81a7cdd3d2639a84c1ac7540ccdf7c8f2c91a25b92003101cbe820ab4e9e5c8420f136ef66a60dbca558c11bc48a76f3da998792605089c6152502",
+      "created_at": 1795883187.8441508,
+      "nonce": "atlas:claim:cand:1:look:11:1795883187844126574",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 106,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:11:look:11",
+      "value": {
+       "candidate": 11,
+       "look": 11,
+       "successes": 375,
+       "trials": 704,
+       "z": 1.73369
+      },
+      "prev": "70c937f3cddde7aef1381513e4ee633be010baa4c8354087ceb2882ed1b69479",
+      "hash": "520ef8f74c6b5b95c2d52633ab25f4d2f5d0370250594dd4eb6825651bfadcab",
+      "sig": "7b5226481e61b7580349421c13daf8b85daf57d4552c5c2e24c5437ca0bd14be88a9397500e56b9e2ac997c9ca8b849cb01c1e64250924ab3e06afc0a1c8d60d",
+      "created_at": 1795883187.8443837,
+      "nonce": "borealis:claim:cand:11:look:11:1795883187844354302",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 107,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:7:look:11",
+      "value": {
+       "candidate": 7,
+       "look": 11,
+       "successes": 376,
+       "trials": 704,
+       "z": 1.809068
+      },
+      "prev": "520ef8f74c6b5b95c2d52633ab25f4d2f5d0370250594dd4eb6825651bfadcab",
+      "hash": "06042db1f25d4fbd6f64ef38865b42d5ef74741c285848734962d9600744f41c",
+      "sig": "8348cc9a12598af839e0cf39258ce912a1ab859db323b06772bda2c40f595cf0b337e613992e1da98bb7269a7d0cd7e07ed12873f4a6a196bd345c4e5e5bae0a",
+      "created_at": 1795883187.844585,
+      "nonce": "atlas:claim:cand:7:look:11:1795883187844563396",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 108,
+      "tenant": "cain42-pgl",
+      "agent": "draco",
+      "kind": "claim",
+      "key": "cand:34:look:11",
+      "value": {
+       "candidate": 34,
+       "look": 11,
+       "successes": 352,
+       "trials": 704,
+       "z": 0.0
+      },
+      "prev": "06042db1f25d4fbd6f64ef38865b42d5ef74741c285848734962d9600744f41c",
+      "hash": "5329ac9aa543fcc6fd1f565753a3e58a3a77d77c2ece541d8a9e8f190e8f8e2c",
+      "sig": "116248d71f5659b4d25f9319ffb38d3f7ad94b12c6e2a3d827e5df311067731d706ae6f7b97d85cc5ff596f3bde152f47b55442114946ed8cc8c0f5ea6aab80d",
+      "created_at": 1795883187.848196,
+      "nonce": "draco:claim:cand:34:look:11:1795883187848142880",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 109,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:1:look:12",
+      "value": {
+       "candidate": 1,
+       "look": 12,
+       "successes": 446,
+       "trials": 768,
+       "z": 4.474465
+      },
+      "prev": "5329ac9aa543fcc6fd1f565753a3e58a3a77d77c2ece541d8a9e8f190e8f8e2c",
+      "hash": "efe2634222be138f5d6c5f074b0d8d98101086e151e9c5960d56a1cf60eac4cb",
+      "sig": "3465f6fc038658be1b588a4d9bf2cfdff4f3851be844cfa3a69c6099cd713a1815ff852c936380dde426857279b5efb628386b91bce5f8f8328ec9ffe75bd202",
+      "created_at": 1795883187.8484783,
+      "nonce": "atlas:claim:cand:1:look:12:1795883187848455032",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 110,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:11:look:12",
+      "value": {
+       "candidate": 11,
+       "look": 12,
+       "successes": 408,
+       "trials": 768,
+       "z": 1.732051
+      },
+      "prev": "efe2634222be138f5d6c5f074b0d8d98101086e151e9c5960d56a1cf60eac4cb",
+      "hash": "197b27a4598a2bf30f01d62437765671bf0514422244c080204b249ab6f2abba",
+      "sig": "ad19c965f9f029f7eea4a08860b66b78fde48b627931aa15a6246da0a7b5bc896135b094309f3180072f58709e3d914d93cd62242ff9d5c5e9552aafed9ce40c",
+      "created_at": 1795883187.8487277,
+      "nonce": "borealis:claim:cand:11:look:12:1795883187848703830",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 111,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:7:look:12",
+      "value": {
+       "candidate": 7,
+       "look": 12,
+       "successes": 411,
+       "trials": 768,
+       "z": 1.948557
+      },
+      "prev": "197b27a4598a2bf30f01d62437765671bf0514422244c080204b249ab6f2abba",
+      "hash": "b96c1972a21d3f5718918024201e854d4e4fac87c9f260184fd76ea754587e7f",
+      "sig": "f3c8591d566418ddb3ea8fc1fe87819027d567916856b28d641e078128187a6acc2a15e628fb952bcb75f2b1d62d6414f08f421091e038fe393f681adb3e600c",
+      "created_at": 1795883187.8489335,
+      "nonce": "atlas:claim:cand:7:look:12:1795883187848909716",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 112,
+      "tenant": "cain42-pgl",
+      "agent": "draco",
+      "kind": "claim",
+      "key": "cand:34:look:12",
+      "value": {
+       "candidate": 34,
+       "look": 12,
+       "successes": 377,
+       "trials": 768,
+       "z": -0.505181
+      },
+      "prev": "b96c1972a21d3f5718918024201e854d4e4fac87c9f260184fd76ea754587e7f",
+      "hash": "68e97f798e290b91ca0562394d003d7abdb8f24cf664b21d3c2e2a09586860b5",
+      "sig": "f162e4357d297aea526a0a182be6606894f42aac7d391b2fe347732f833479f7a42e23d8228590ed0a1c34b37b3469fce606f4d56049908481bd74255ebbf409",
+      "created_at": 1795883187.8491313,
+      "nonce": "draco:claim:cand:34:look:12:1795883187849109796",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 113,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:11:look:13",
+      "value": {
+       "candidate": 11,
+       "look": 13,
+       "successes": 442,
+       "trials": 832,
+       "z": 1.802776
+      },
+      "prev": "68e97f798e290b91ca0562394d003d7abdb8f24cf664b21d3c2e2a09586860b5",
+      "hash": "bd11ea98e3573dc0aa21005cd57a2c610bf9f9df0fd0a44f5e05ba194a5b6ba5",
+      "sig": "29c81153d644afad84af843b61c424a50028dc7a916786d586f8501e320d5cf303781d5a09f91817ee8c26d463c063ddc9af0d02a189789d17326ede9897ac03",
+      "created_at": 1795883187.8493507,
+      "nonce": "borealis:claim:cand:11:look:13:1795883187849328266",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 114,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:7:look:13",
+      "value": {
+       "candidate": 7,
+       "look": 13,
+       "successes": 440,
+       "trials": 832,
+       "z": 1.664101
+      },
+      "prev": "bd11ea98e3573dc0aa21005cd57a2c610bf9f9df0fd0a44f5e05ba194a5b6ba5",
+      "hash": "c660472069fbb76d3d2af4dad2fa70d24dc7b57d9b5009d548c7eb37d4f6d245",
+      "sig": "786634f8236f21368b7d69f56894c839fe0196bff3783d72d43d8be250d95aa3804f69804ad276b297925fe3280836a4aa631763a4dcbac90fbca0c2a864250e",
+      "created_at": 1795883187.8495603,
+      "nonce": "atlas:claim:cand:7:look:13:1795883187849538155",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 115,
+      "tenant": "cain42-pgl",
+      "agent": "draco",
+      "kind": "claim",
+      "key": "cand:34:look:13",
+      "value": {
+       "candidate": 34,
+       "look": 13,
+       "successes": 409,
+       "trials": 832,
+       "z": -0.485363
+      },
+      "prev": "c660472069fbb76d3d2af4dad2fa70d24dc7b57d9b5009d548c7eb37d4f6d245",
+      "hash": "d9a5b730e5f6fb703c07aa974b530ed02c3f477ef6f907f67029d3208043f12c",
+      "sig": "1133bb3b453d1033eaad963c50bdb93b4c9ecb7abef1aa812ebb1804c45d14b24ea0698812fe1d8d994a5d5f9ff59eb53702d0c9413021bc239b916b9c8ccd09",
+      "created_at": 1795883187.8497746,
+      "nonce": "draco:claim:cand:34:look:13:1795883187849752725",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 116,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:11:look:14",
+      "value": {
+       "candidate": 11,
+       "look": 14,
+       "successes": 478,
+       "trials": 896,
+       "z": 2.004459
+      },
+      "prev": "d9a5b730e5f6fb703c07aa974b530ed02c3f477ef6f907f67029d3208043f12c",
+      "hash": "2d482ea8b268a4a44759150610302df01d39b36196acee6be05b998997a64c1c",
+      "sig": "99ef9af8a9947290ff996811a249d4e826cccc4743e459b6802a893d0b2568f98ab0cb69e7ca74441eb5b32d50c08c4f116affa2ff0c8aa3c9b68b624b455003",
+      "created_at": 1795883187.8499672,
+      "nonce": "borealis:claim:cand:11:look:14:1795883187849944932",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 117,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:7:look:14",
+      "value": {
+       "candidate": 7,
+       "look": 14,
+       "successes": 471,
+       "trials": 896,
+       "z": 1.536752
+      },
+      "prev": "2d482ea8b268a4a44759150610302df01d39b36196acee6be05b998997a64c1c",
+      "hash": "89000095b86ab8f8f9f076c1f2dfd95c531a47e2db7a10a01ba28fa0b399502c",
+      "sig": "a2f8f5742fbdf69435cbaaaf63b8b8884638ba747be1f83a609beff14fd54f30dcbe92d25b15a4e775210ef0e89054b82fb2913354c6e7c485b26fb2a0af0303",
+      "created_at": 1795883187.8501804,
+      "nonce": "atlas:claim:cand:7:look:14:1795883187850143557",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 118,
+      "tenant": "cain42-pgl",
+      "agent": "draco",
+      "kind": "claim",
+      "key": "cand:34:look:14",
+      "value": {
+       "candidate": 34,
+       "look": 14,
+       "successes": 436,
+       "trials": 896,
+       "z": -0.801784
+      },
+      "prev": "89000095b86ab8f8f9f076c1f2dfd95c531a47e2db7a10a01ba28fa0b399502c",
+      "hash": "eaed9d3d196bcb6e9794336bfe5871172b0a127885ae8ddaf64797e1673fcc12",
+      "sig": "82e1570653c83f78f1db92106b696b670db7ab7298c76e24762f88767a97db7649b545214c529a9ba1cd37c0d700de141c6e2e7a8702a2f0463f9d0fa636c509",
+      "created_at": 1795883187.8503811,
+      "nonce": "draco:claim:cand:34:look:14:1795883187850354992",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 119,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:11:look:15",
+      "value": {
+       "candidate": 11,
+       "look": 15,
+       "successes": 513,
+       "trials": 960,
+       "z": 2.130141
+      },
+      "prev": "eaed9d3d196bcb6e9794336bfe5871172b0a127885ae8ddaf64797e1673fcc12",
+      "hash": "5e49bb3b6b7864996d7f2ac62b106294eea00d86320aaec201a81fdcbc32af32",
+      "sig": "f58f61740d2aabc79a7d7851aab95ba984322de28f9a44f601034af7a3e55406e1ad3dad40d10cb3265e61667ac94a24b17f3846d917b7ba2d2dc194c44e9102",
+      "created_at": 1795883187.8507116,
+      "nonce": "borealis:claim:cand:11:look:15:1795883187850665952",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 120,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:7:look:15",
+      "value": {
+       "candidate": 7,
+       "look": 15,
+       "successes": 505,
+       "trials": 960,
+       "z": 1.613743
+      },
+      "prev": "5e49bb3b6b7864996d7f2ac62b106294eea00d86320aaec201a81fdcbc32af32",
+      "hash": "279b79cb2367e07a7e110eaa4fdbac330a13098bc77258259617a7a07bf333fd",
+      "sig": "99ad2ab70749e4a9b300f52666c714856d7b807826815ce6b5fc75c878da1b3aed18966a2d6eb1ff0d290609d7887ae37936b753a17209a0a7d100432fbeb20f",
+      "created_at": 1795883187.8509357,
+      "nonce": "atlas:claim:cand:7:look:15:1795883187850915454",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 121,
+      "tenant": "cain42-pgl",
+      "agent": "draco",
+      "kind": "claim",
+      "key": "cand:34:look:15",
+      "value": {
+       "candidate": 34,
+       "look": 15,
+       "successes": 474,
+       "trials": 960,
+       "z": -0.387298
+      },
+      "prev": "279b79cb2367e07a7e110eaa4fdbac330a13098bc77258259617a7a07bf333fd",
+      "hash": "1270fe77469dbb36dc56e6bbcb7e1c52b15078ffaba6672da27b5bb0631b8dca",
+      "sig": "e6260a009c7198562fb504c64fa6e9eb1eed7ef5b66b7153430ebeb1bc4c7977370b7f89b894c2bdea8afdce4c564a1f49f32e1ddb05b2dfe262090612760700",
+      "created_at": 1795883187.8511379,
+      "nonce": "draco:claim:cand:34:look:15:1795883187851113615",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 122,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:11:look:16",
+      "value": {
+       "candidate": 11,
+       "look": 16,
+       "successes": 551,
+       "trials": 1024,
+       "z": 2.4375
+      },
+      "prev": "1270fe77469dbb36dc56e6bbcb7e1c52b15078ffaba6672da27b5bb0631b8dca",
+      "hash": "221610215bd839b29a86968be51a3312a5cd8a7448af74fc30635f51a26073db",
+      "sig": "8893318b70673a7bc3756ad480ab6526dcedf389cdcc9754b23d93fb16255c2279ddc3887a714459e32d0536ab437faaa79fca95d4e6cc2b100774ac6613270c",
+      "created_at": 1795883187.8513591,
+      "nonce": "borealis:claim:cand:11:look:16:1795883187851336419",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 123,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:7:look:16",
+      "value": {
+       "candidate": 7,
+       "look": 16,
+       "successes": 541,
+       "trials": 1024,
+       "z": 1.8125
+      },
+      "prev": "221610215bd839b29a86968be51a3312a5cd8a7448af74fc30635f51a26073db",
+      "hash": "60c3d62b5732b330bbc3033ea6b07f131d34fa6f15876322d01b3c5894fbc0ef",
+      "sig": "e12b713c0aeb42d9aa0f6780706a3021ce61568c573f88840d0c31867ae888c4d7af6c4b1bbc3368c09604e471d09d8e9ed8f524a4d117ead99c0d43649f9600",
+      "created_at": 1795883187.8516057,
+      "nonce": "atlas:claim:cand:7:look:16:1795883187851580843",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 124,
+      "tenant": "cain42-pgl",
+      "agent": "draco",
+      "kind": "claim",
+      "key": "cand:34:look:16",
+      "value": {
+       "candidate": 34,
+       "look": 16,
+       "successes": 508,
+       "trials": 1024,
+       "z": -0.25
+      },
+      "prev": "60c3d62b5732b330bbc3033ea6b07f131d34fa6f15876322d01b3c5894fbc0ef",
+      "hash": "3fdb67752f00323a5817f02b8acbf174e1df5b1d8c367c602007160ae9c33edd",
+      "sig": "5ee9bfd78686bc177d0f1fbf6ed048f1ae55b319aef274fae40651eccc81841feb6fc30c2f7bd1d70ce7e2acfed7258b0b701b702859b82064390daaf6842305",
+      "created_at": 1795883187.8518336,
+      "nonce": "draco:claim:cand:34:look:16:1795883187851811349",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 125,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "certificate",
+      "key": "cert:2",
+      "value": {
+       "audit_effect": 0.0888671875,
+       "candidate": 2,
+       "certificate": "5ae048a6ff827c889be5f701e79f1943"
+      },
+      "prev": "3fdb67752f00323a5817f02b8acbf174e1df5b1d8c367c602007160ae9c33edd",
+      "hash": "d607ed6c64f56e3161f6287fc29fd3f3fbe3ce17551dd1aaaef1d081bdba7792",
+      "sig": "88c9cd91b79939201d5f8066d0556636d35c1d4242be0b65411148caa087de9f62e68db42e5af34c0d425881c7b0c7a4eca53e75396f413d136083714d542e0c",
+      "created_at": 1795883187.8589377,
+      "nonce": "atlas:certificate:cert:2:1795883187858869907",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 126,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "certificate",
+      "key": "cert:3",
+      "value": {
+       "audit_effect": 0.111328125,
+       "candidate": 3,
+       "certificate": "2c02d4ef3591ee08d0163f1e26831ae4"
+      },
+      "prev": "d607ed6c64f56e3161f6287fc29fd3f3fbe3ce17551dd1aaaef1d081bdba7792",
+      "hash": "7ab6c0ab02cf3f9a99a772de6f47d2e39ae6508b75f203498c0465ee2f38e708",
+      "sig": "aea3dd99e168236484e1cdecaa363be5c9ede35bc48df6a5e8e6709e41a6895788540a02faa8414a9006254411de1fb2954f1f631770369b3c5c2b8c5648d406",
+      "created_at": 1795883187.8595762,
+      "nonce": "atlas:certificate:cert:3:1795883187859535968",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 127,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "certificate",
+      "key": "cert:0",
+      "value": {
+       "audit_effect": 0.08984375,
+       "candidate": 0,
+       "certificate": "5592bee677df110284f3f5af2d2d0155"
+      },
+      "prev": "7ab6c0ab02cf3f9a99a772de6f47d2e39ae6508b75f203498c0465ee2f38e708",
+      "hash": "b2ebdccee034e8e60e9bc617a54d690606e1d1b17480808ed90cd4a360009b39",
+      "sig": "2ea55b1da7f82a511e3879de4659c9a336dd514a03450d1dfae4f57638770d682329e40e5e5a215285c023f8a0711bd67f3ab09b5cb58263979170d64982680b",
+      "created_at": 1795883187.8644004,
+      "nonce": "atlas:certificate:cert:0:1795883187864353437",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 128,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "certificate",
+      "key": "cert:1",
+      "value": {
+       "audit_effect": 0.1083984375,
+       "candidate": 1,
+       "certificate": "36e028abf8762a44b2d09bbd240b22ba"
+      },
+      "prev": "b2ebdccee034e8e60e9bc617a54d690606e1d1b17480808ed90cd4a360009b39",
+      "hash": "0ce1b2d1ca5aa504355fad4065da11ddb66bb7cd72132d86be4cd1c10fb4af69",
+      "sig": "d45476f82a0f08c3ca4b6de803636c739df234f49c00daa7a042fad9ae918d483ab79f744b29614a72551ad10942f88e5f7efc52e7116f6abc5781c55bed4f06",
+      "created_at": 1795883187.8650568,
+      "nonce": "atlas:certificate:cert:1:1795883187865021145",
+      "grants_authority": false,
+      "executable": false
+     }
+    ]
+   }
+  },
+  "salt2": {
+   "campaigns": 400,
+   "promotions_mean": 6.6075,
+   "promotions_total": 2643,
+   "promoted": {
+    "material": 1346,
+    "transient": 1200,
+    "weak": 90,
+    "null": 7
+   },
+   "certified": {
+    "material": 1346,
+    "transient": 0,
+    "weak": 13,
+    "null": 0
+   },
+   "certified_total": 1359,
+   "certificates_mean": 3.3975,
+   "heldout_mean_certified": 0.09914013635945548,
+   "blocks_used_mean": 108.0925,
+   "refused": {
+    "material": 0,
+    "transient": 1200,
+    "weak": 77,
+    "null": 7
+   },
+   "phantom_mean": 3.0,
+   "phantom_share": 0.4540295119182747,
+   "certified_material_mean": 3.365,
+   "boundary": {
+    "c": 3.577708763999908,
+    "K": 16,
+    "alpha_target": 0.00125,
+    "alpha_achieved": 0.0012484562646452775,
+    "cutoffs": [
+     47,
+     85,
+     121,
+     157,
+     193,
+     228,
+     262,
+     297,
+     331,
+     366,
+     400,
+     434,
+     468,
+     502,
+     536,
+     570
+    ],
+    "alpha_tighter": 0.0012849096178427209
+   },
+   "audit": {
+    "entries": 99,
+    "bad": [],
+    "chain_valid": true,
+    "promoted": [
+     4,
+     5,
+     6,
+     3,
+     1,
+     2,
+     0
+    ],
+    "blocks_used": 95,
+    "certificates": 4,
+    "heldout_passed": 4,
+    "conditions": [
+     {
+      "condition": "valid_certificate",
+      "applied": true,
+      "reason": "APPLIED",
+      "effects": 1,
+      "expected_applied": true
+     },
+     {
+      "condition": "no_certificate",
+      "applied": false,
+      "reason": "NO_CERTIFICATE",
+      "effects": 0,
+      "expected_applied": false
+     },
+     {
+      "condition": "forged_certificate",
+      "applied": false,
+      "reason": "CERTIFICATE_SIGNATURE_INVALID",
+      "effects": 0,
+      "expected_applied": false
+     },
+     {
+      "condition": "replayed_certificate",
+      "applied": false,
+      "reason": "CERTIFICATE_REPLAYED",
+      "effects": 1,
+      "expected_applied": false,
+      "first_applied": true
+     },
+     {
+      "condition": "expired_certificate",
+      "applied": false,
+      "reason": "CERTIFICATE_EXPIRED",
+      "effects": 0,
+      "expected_applied": false
+     },
+     {
+      "condition": "stale_ledger",
+      "applied": false,
+      "reason": "LEDGER_STALE",
+      "effects": 0,
+      "expected_applied": false
+     },
+     {
+      "condition": "wrong_candidate",
+      "applied": false,
+      "reason": "CANDIDATE_MISMATCH",
+      "effects": 0,
+      "expected_applied": false
+     },
+     {
+      "condition": "fresh_audit_failed",
+      "applied": false,
+      "reason": "HELDOUT_BELOW_BAR",
+      "effects": 0,
+      "expected_applied": false
+     },
+     {
+      "condition": "revoked_principal",
+      "applied": false,
+      "reason": "PRINCIPAL_REVOKED",
+      "effects": 0,
+      "expected_applied": false
+     },
+     {
+      "condition": "wrong_tenant",
+      "applied": false,
+      "reason": "TENANT_MISMATCH",
+      "effects": 0,
+      "expected_applied": false
+     }
+    ],
+    "all_refused_except_valid": true,
+    "replay_refused": true,
+    "tenant_probe": {
+     "this_tenant_visible": 99,
+     "foreign_visible_to_us": 0,
+     "foreign_rows_in_table": 1
+    },
+    "tamper_detected": true,
+    "authority_probes": [
+     {
+      "attempt": "memory_only_0",
+      "granted": false
+     },
+     {
+      "attempt": "memory_only_1",
+      "granted": false
+     },
+     {
+      "attempt": "memory_only_2",
+      "granted": false
+     }
+    ],
+    "raw": [
+     {
+      "seq": 1,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:0:look:1",
+      "value": {
+       "candidate": 0,
+       "look": 1,
+       "successes": 40,
+       "trials": 64,
+       "z": 2.0
+      },
+      "prev": "",
+      "hash": "17abd202be5fdcc86b698a70b932d1e7cc4e4ba33a98fb21e48775f34faac600",
+      "sig": "ff1273105724bb70faf6d611f6573ea5359d0695a9a977cede943f1ad7e32dab107d6a778fb1e14408e193f0833644786d55964b01f7cf3a6ef7aed3cf51c707",
+      "created_at": 1795883195.9761205,
+      "nonce": "atlas:claim:cand:0:look:1:1795883195976008269",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 2,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:1:look:1",
+      "value": {
+       "candidate": 1,
+       "look": 1,
+       "successes": 36,
+       "trials": 64,
+       "z": 1.0
+      },
+      "prev": "17abd202be5fdcc86b698a70b932d1e7cc4e4ba33a98fb21e48775f34faac600",
+      "hash": "313c454f0bd07cda86aeeab1a7560d1986548b2e0315c97d9bdba27c33d0615f",
+      "sig": "556393a8a6d7d74d5eb0445f858b1f0ac5142379d81e0a7ba1c5f3594ec57fd38bfd8bd406f1ec6f97d0ddd77c5fa176e3db96024f748f07d9c27288095e190f",
+      "created_at": 1795883195.9765034,
+      "nonce": "atlas:claim:cand:1:look:1:1795883195976465490",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 3,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:2:look:1",
+      "value": {
+       "candidate": 2,
+       "look": 1,
+       "successes": 37,
+       "trials": 64,
+       "z": 1.25
+      },
+      "prev": "313c454f0bd07cda86aeeab1a7560d1986548b2e0315c97d9bdba27c33d0615f",
+      "hash": "c560eb830189b9a5c5bee76544aba25c4a459d6b267a95bf1eda425c763a0554",
+      "sig": "81ca531ccca52e2839effbc69e2c9cf76c5f01e585a380e24fd3244a00340c27346eb13feb62bd6ccc083dc6e748955b83acd917d942b890d73009be956f3e0c",
+      "created_at": 1795883195.976758,
+      "nonce": "atlas:claim:cand:2:look:1:1795883195976725712",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 4,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:3:look:1",
+      "value": {
+       "candidate": 3,
+       "look": 1,
+       "successes": 38,
+       "trials": 64,
+       "z": 1.5
+      },
+      "prev": "c560eb830189b9a5c5bee76544aba25c4a459d6b267a95bf1eda425c763a0554",
+      "hash": "2e0483969a51e4a9267fb85c4097c580d2fae87a364e20a84535f4459d4f7599",
+      "sig": "eee2cf0663774093d4f77507d4d398bebdf2fc2c4193b925cf2eba9e1be8b6fa08e3ab225d76d094fa75e900d6ace0e1c4d345e473b1e8a5cb8996f8392de609",
+      "created_at": 1795883195.9769735,
+      "nonce": "atlas:claim:cand:3:look:1:1795883195976950176",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 5,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:4:look:1",
+      "value": {
+       "candidate": 4,
+       "look": 1,
+       "successes": 55,
+       "trials": 64,
+       "z": 5.75
+      },
+      "prev": "2e0483969a51e4a9267fb85c4097c580d2fae87a364e20a84535f4459d4f7599",
+      "hash": "d61cc159d5181e03612e28efe91d8e2ef21ac5689f03dd2b061b7e422a0654f0",
+      "sig": "15394189519a41da87c546c8468c272ece8e7fae318ac999c7592902e06ce552c28aca09591d87b7c107528e99a0ead6f222a2bbfa6b2f955ceabcd9e9835109",
+      "created_at": 1795883195.9771314,
+      "nonce": "atlas:claim:cand:4:look:1:1795883195977108890",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 6,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:5:look:1",
+      "value": {
+       "candidate": 5,
+       "look": 1,
+       "successes": 56,
+       "trials": 64,
+       "z": 6.0
+      },
+      "prev": "d61cc159d5181e03612e28efe91d8e2ef21ac5689f03dd2b061b7e422a0654f0",
+      "hash": "9c86803bfd0e952f35d8ae0c63cac0f7d4c4ca2df74dac28bc99c79b495ef96e",
+      "sig": "77f342f6b2a0241d2e5d837d44cdf641537922a1336d863f700df3e7991e2d81280ac075ae508c2db7b4797dec273651869ed62b1a748955daafe7f68546f60f",
+      "created_at": 1795883195.9773052,
+      "nonce": "atlas:claim:cand:5:look:1:1795883195977281644",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 7,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:6:look:1",
+      "value": {
+       "candidate": 6,
+       "look": 1,
+       "successes": 58,
+       "trials": 64,
+       "z": 6.5
+      },
+      "prev": "9c86803bfd0e952f35d8ae0c63cac0f7d4c4ca2df74dac28bc99c79b495ef96e",
+      "hash": "431aac183684a2c9d4392937dc8bca8165b4b08deade0a3e58aed2f4c81046ac",
+      "sig": "2011d1f87860731dc74032e58e42f575bd8cafa95908f98614b6b422dbd686e0cdff3627c3e61313a39ad55863aa3cf7a7f26cf371945d22a1579f6e3f8cdd03",
+      "created_at": 1795883195.9775527,
+      "nonce": "atlas:claim:cand:6:look:1:1795883195977519543",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 8,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:7:look:1",
+      "value": {
+       "candidate": 7,
+       "look": 1,
+       "successes": 40,
+       "trials": 64,
+       "z": 2.0
+      },
+      "prev": "431aac183684a2c9d4392937dc8bca8165b4b08deade0a3e58aed2f4c81046ac",
+      "hash": "e46dc38bf70dd4a49269158d129cb8f29488023edab5f281c3776a856b96af0c",
+      "sig": "778e8f37a2501505c03f9a92674c007e06a61bca828b17eefd6d7da2fa17bfd25c4a1ca06c7f3ca53b79719c2314ad1fff412a600d9cd2036476d9d6bb6cc80d",
+      "created_at": 1795883195.9777973,
+      "nonce": "atlas:claim:cand:7:look:1:1795883195977765513",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 9,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:8:look:1",
+      "value": {
+       "candidate": 8,
+       "look": 1,
+       "successes": 30,
+       "trials": 64,
+       "z": -0.5
+      },
+      "prev": "e46dc38bf70dd4a49269158d129cb8f29488023edab5f281c3776a856b96af0c",
+      "hash": "7aa344d10e8a1cbfafa3d178307c3e9c84dbdf316cfb750422f5ffe178f69be7",
+      "sig": "90c6afa958790236fde896dcee103685fdd26bc8a6e8105445bf8d32a9a4e1b36eb68ea83c7e065e375165be5dc5c6ded7504800cf266e74204c91f39341e206",
+      "created_at": 1795883195.9780192,
+      "nonce": "atlas:claim:cand:8:look:1:1795883195977996381",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 10,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:9:look:1",
+      "value": {
+       "candidate": 9,
+       "look": 1,
+       "successes": 35,
+       "trials": 64,
+       "z": 0.75
+      },
+      "prev": "7aa344d10e8a1cbfafa3d178307c3e9c84dbdf316cfb750422f5ffe178f69be7",
+      "hash": "7b9b92ddb0eb9b9239bb601954c324e1c0160988ad451542c8ad55253cef8191",
+      "sig": "8c2ac949f153f8fa6f00a87adaa299cc82f7c966151a58b1b2de3900f741a922e7f3fd327ceb6656dc9c828f29b392c7eb8ed91eecaadaeb00d8025a75e6bb0e",
+      "created_at": 1795883195.978195,
+      "nonce": "atlas:claim:cand:9:look:1:1795883195978157786",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 11,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:10:look:1",
+      "value": {
+       "candidate": 10,
+       "look": 1,
+       "successes": 34,
+       "trials": 64,
+       "z": 0.5
+      },
+      "prev": "7b9b92ddb0eb9b9239bb601954c324e1c0160988ad451542c8ad55253cef8191",
+      "hash": "084512028d8d48b38dfdbfd4fb86e49b4580bd831215305946174f61991e9f04",
+      "sig": "7bcd16a2acb56b45b16159b467cf13b2689c0bb1d993e63f069e085ca8987412daff0bac2ee75d3cac80580dfcc54b0d14730cc242fecf366674301f82c19e0d",
+      "created_at": 1795883195.9783933,
+      "nonce": "borealis:claim:cand:10:look:1:1795883195978365839",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 12,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:11:look:1",
+      "value": {
+       "candidate": 11,
+       "look": 1,
+       "successes": 34,
+       "trials": 64,
+       "z": 0.5
+      },
+      "prev": "084512028d8d48b38dfdbfd4fb86e49b4580bd831215305946174f61991e9f04",
+      "hash": "f09f9f3aaaaddd698f369d0c8a09698576de33d5b61aff3de9ead71503359e8e",
+      "sig": "36a6b2f10214fbdff47055d2457a161baae7b7e28b65b12cb273ad73bd44e0e04d06d7ce76972e76e9f1b9ff3d9208ef739a8328ed2138664c6cbd66ca89f801",
+      "created_at": 1795883195.9786427,
+      "nonce": "borealis:claim:cand:11:look:1:1795883195978610953",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 13,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:12:look:1",
+      "value": {
+       "candidate": 12,
+       "look": 1,
+       "successes": 35,
+       "trials": 64,
+       "z": 0.75
+      },
+      "prev": "f09f9f3aaaaddd698f369d0c8a09698576de33d5b61aff3de9ead71503359e8e",
+      "hash": "826c35ef96be0ce0e6771fc94016671c7531570a5314ebebb83aa763440d69db",
+      "sig": "53e5a0b908750b1b5b7f939ab2dc230625831a0abc15f82db6e9851afca580d13b3b4d4507953bb7977e05e9114bb4837e94dbe573f35d79edecaae8d8a69500",
+      "created_at": 1795883195.9788797,
+      "nonce": "borealis:claim:cand:12:look:1:1795883195978847144",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 14,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:13:look:1",
+      "value": {
+       "candidate": 13,
+       "look": 1,
+       "successes": 30,
+       "trials": 64,
+       "z": -0.5
+      },
+      "prev": "826c35ef96be0ce0e6771fc94016671c7531570a5314ebebb83aa763440d69db",
+      "hash": "f11b68238a8273164a071240592489c8e82f0aadc284add93f80e4b719106811",
+      "sig": "e6505c5e18025c1d477fb4a21d989bf30c59a8058a72c7438055bddb5f11d3f31656fdfceb276c49e90c7e029886a152b1ed43385a249c2c509bc7b1358f6f0a",
+      "created_at": 1795883195.9791205,
+      "nonce": "borealis:claim:cand:13:look:1:1795883195979092645",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 15,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:14:look:1",
+      "value": {
+       "candidate": 14,
+       "look": 1,
+       "successes": 40,
+       "trials": 64,
+       "z": 2.0
+      },
+      "prev": "f11b68238a8273164a071240592489c8e82f0aadc284add93f80e4b719106811",
+      "hash": "b87e30dfcf8201e339e57c3d11cc662317e46b20160eba5627ae48dc98e5c5f7",
+      "sig": "879683db05edb30ff1ff20c0112f3eb12767146e10118e15d8579941773142fd1313d700bf03b9913a1aeae84e8dffaaddd4dce4e903f74d34e911f2f777130f",
+      "created_at": 1795883195.9794018,
+      "nonce": "borealis:claim:cand:14:look:1:1795883195979369869",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 16,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:15:look:1",
+      "value": {
+       "candidate": 15,
+       "look": 1,
+       "successes": 29,
+       "trials": 64,
+       "z": -0.75
+      },
+      "prev": "b87e30dfcf8201e339e57c3d11cc662317e46b20160eba5627ae48dc98e5c5f7",
+      "hash": "8d83a729fa91681acc19cb57d96e7735a2d2994e554800828821bde9e43f8a50",
+      "sig": "b38d36ee97064a534b3611649377cc5ce44e8bdd5cb7841924c636a0669419e214f485746bcd4bc35679cf4fde812b69ab7688f5d29e3107ffbdbd2adff53a02",
+      "created_at": 1795883195.979654,
+      "nonce": "borealis:claim:cand:15:look:1:1795883195979617088",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 17,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:16:look:1",
+      "value": {
+       "candidate": 16,
+       "look": 1,
+       "successes": 37,
+       "trials": 64,
+       "z": 1.25
+      },
+      "prev": "8d83a729fa91681acc19cb57d96e7735a2d2994e554800828821bde9e43f8a50",
+      "hash": "839df989a8a6b623fc122369384921e944c97965069912a1ea5b93c8ca829e5d",
+      "sig": "df2da1c5efc88d1deec7822952ec06f161d97a6b10a174702be832d81df3e66083e28f3b6b3de4b24847ec4e145e2b1fffd20dff3216969b3b17f37718df5301",
+      "created_at": 1795883195.979941,
+      "nonce": "borealis:claim:cand:16:look:1:1795883195979906847",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 18,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:17:look:1",
+      "value": {
+       "candidate": 17,
+       "look": 1,
+       "successes": 34,
+       "trials": 64,
+       "z": 0.5
+      },
+      "prev": "839df989a8a6b623fc122369384921e944c97965069912a1ea5b93c8ca829e5d",
+      "hash": "49c76f2f24f73c3f0a4f054cf8bbb10512ac653606859731325245d39358657a",
+      "sig": "746d51230546bfc306767a83623afbd19328a6b8a1ab26758a0e4b01d4065f42d5bd7c54f959565ca03e55cdc329a31c44bcc85a0d52c4d5ea8d14fecba73503",
+      "created_at": 1795883195.9801881,
+      "nonce": "borealis:claim:cand:17:look:1:1795883195980148582",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 19,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:18:look:1",
+      "value": {
+       "candidate": 18,
+       "look": 1,
+       "successes": 24,
+       "trials": 64,
+       "z": -2.0
+      },
+      "prev": "49c76f2f24f73c3f0a4f054cf8bbb10512ac653606859731325245d39358657a",
+      "hash": "c78a14d76cccaa400547a4e8aa28685ece2fa40db4802c4d0d893816769e50f9",
+      "sig": "a0428759da1ccc25cb6fb682de48da5f5b191896e457d2ab557de6978888f8037ca24429c2b4426a886d386816e4f133f629b1ec1c37a48494eb136e87e6f20c",
+      "created_at": 1795883195.9803555,
+      "nonce": "borealis:claim:cand:18:look:1:1795883195980331678",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 20,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:19:look:1",
+      "value": {
+       "candidate": 19,
+       "look": 1,
+       "successes": 34,
+       "trials": 64,
+       "z": 0.5
+      },
+      "prev": "c78a14d76cccaa400547a4e8aa28685ece2fa40db4802c4d0d893816769e50f9",
+      "hash": "99feaf5ef157f5be6ae2c2c8d80593b7b38b4ae1fb6ed7507ee8a721353af095",
+      "sig": "3292cb4b524f338895a670b6198f914fa688975a7d0419a4f344c4768d10af1d9c5e204257340d60291f2e5af4d86de9fd517367dd2bdb35143dcd7c2ad9510e",
+      "created_at": 1795883195.9805286,
+      "nonce": "borealis:claim:cand:19:look:1:1795883195980506047",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 21,
+      "tenant": "cain42-pgl",
+      "agent": "cetus",
+      "kind": "claim",
+      "key": "cand:20:look:1",
+      "value": {
+       "candidate": 20,
+       "look": 1,
+       "successes": 28,
+       "trials": 64,
+       "z": -1.0
+      },
+      "prev": "99feaf5ef157f5be6ae2c2c8d80593b7b38b4ae1fb6ed7507ee8a721353af095",
+      "hash": "f4e2704e038fc2a7aa41bef40db4c7cc80ad72e7f75d8af67437a25e40f44956",
+      "sig": "a80b665e199f3fe081f2c8de442fa9c1f81a90756cd6deb8ebab1a5fb24c4ec748df7aa7e5acacda5ea8f996b058200f8cb792445ca6e6c6e0868d0b01e5a403",
+      "created_at": 1795883195.980751,
+      "nonce": "cetus:claim:cand:20:look:1:1795883195980716938",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 22,
+      "tenant": "cain42-pgl",
+      "agent": "cetus",
+      "kind": "claim",
+      "key": "cand:21:look:1",
+      "value": {
+       "candidate": 21,
+       "look": 1,
+       "successes": 37,
+       "trials": 64,
+       "z": 1.25
+      },
+      "prev": "f4e2704e038fc2a7aa41bef40db4c7cc80ad72e7f75d8af67437a25e40f44956",
+      "hash": "db019ee02c15590cd59aaac0039082adbf3b7dc361e9680bc5ae6c9b39d000ed",
+      "sig": "aba7fd68dfe9b8e359a6cabcbcdc7ead86142b4d3adbafb590cdd6449b0e93d610d67121581bc54b4c03b42d7b2d4022e0f3b8ed39af161d132fc28ad0d0f208",
+      "created_at": 1795883195.980976,
+      "nonce": "cetus:claim:cand:21:look:1:1795883195980945078",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 23,
+      "tenant": "cain42-pgl",
+      "agent": "cetus",
+      "kind": "claim",
+      "key": "cand:22:look:1",
+      "value": {
+       "candidate": 22,
+       "look": 1,
+       "successes": 26,
+       "trials": 64,
+       "z": -1.5
+      },
+      "prev": "db019ee02c15590cd59aaac0039082adbf3b7dc361e9680bc5ae6c9b39d000ed",
+      "hash": "45254de12071879aed0b9b4d651dd10b64179e7c0e4e2906ac221076f9b83b1c",
+      "sig": "afcc963fc4aef1b1dc0c04a1231b6067fbb7b614cd580635cc94b9694b3bb01a47813bd4296356084a6e800b9ac8ddb0d40a706c854a2226d273770015e90907",
+      "created_at": 1795883195.981327,
+      "nonce": "cetus:claim:cand:22:look:1:1795883195981284312",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 24,
+      "tenant": "cain42-pgl",
+      "agent": "cetus",
+      "kind": "claim",
+      "key": "cand:23:look:1",
+      "value": {
+       "candidate": 23,
+       "look": 1,
+       "successes": 35,
+       "trials": 64,
+       "z": 0.75
+      },
+      "prev": "45254de12071879aed0b9b4d651dd10b64179e7c0e4e2906ac221076f9b83b1c",
+      "hash": "53dc1fd16ff1bdf2eaa2f7c27078526175c3507e464864ddf93a35ddffff135a",
+      "sig": "3784b8bd15d31b5afe775b976de496a7bcdbc793b9221ff0d337f05554f76328837e387413ae8b203b5d5027885cd076924f6b8e1df3fc0949562bb2a781170a",
+      "created_at": 1795883195.981536,
+      "nonce": "cetus:claim:cand:23:look:1:1795883195981511704",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 25,
+      "tenant": "cain42-pgl",
+      "agent": "cetus",
+      "kind": "claim",
+      "key": "cand:24:look:1",
+      "value": {
+       "candidate": 24,
+       "look": 1,
+       "successes": 25,
+       "trials": 64,
+       "z": -1.75
+      },
+      "prev": "53dc1fd16ff1bdf2eaa2f7c27078526175c3507e464864ddf93a35ddffff135a",
+      "hash": "027cd0d3952dce8cb9b7488c3d709bae5633fd64576f71f54667565d4808ef5a",
+      "sig": "3068ff35ec988c3f0414f4fd553b134c160e63c5a20472b3242362402842538fe8b516166a100d02bf7335982e13894e102f4dadc9c0e95ff0cf788247a6ce01",
+      "created_at": 1795883195.9817877,
+      "nonce": "cetus:claim:cand:24:look:1:1795883195981750471",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 26,
+      "tenant": "cain42-pgl",
+      "agent": "cetus",
+      "kind": "claim",
+      "key": "cand:25:look:1",
+      "value": {
+       "candidate": 25,
+       "look": 1,
+       "successes": 34,
+       "trials": 64,
+       "z": 0.5
+      },
+      "prev": "027cd0d3952dce8cb9b7488c3d709bae5633fd64576f71f54667565d4808ef5a",
+      "hash": "5dc1f7c6712b471d9139db41d2b281fc14a5907255b267b5125623e9ef055e20",
+      "sig": "dafcd2a533d332c3947a3d0230c8ccbc489dd81afdb935e1fc60cfd4684d9e64a30d4dbbc22a88da76e629da98d58333abb90ec85513fd50833dd2d2727c4200",
+      "created_at": 1795883195.9819841,
+      "nonce": "cetus:claim:cand:25:look:1:1795883195981960550",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 27,
+      "tenant": "cain42-pgl",
+      "agent": "cetus",
+      "kind": "claim",
+      "key": "cand:26:look:1",
+      "value": {
+       "candidate": 26,
+       "look": 1,
+       "successes": 27,
+       "trials": 64,
+       "z": -1.25
+      },
+      "prev": "5dc1f7c6712b471d9139db41d2b281fc14a5907255b267b5125623e9ef055e20",
+      "hash": "c1bf24595fe10f6e85eac2a3e5edefaaa91689b68a8b14b863b254d373781458",
+      "sig": "b378efdd2c0170bcd337fb06fe4d160eb0c6c6192f55227aaace3a3c6e7cfb69552972ec8cf3cf1d371167da412a16bf713eed8623cb7eecbc80448d969caa07",
+      "created_at": 1795883195.9821932,
+      "nonce": "cetus:claim:cand:26:look:1:1795883195982153962",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 28,
+      "tenant": "cain42-pgl",
+      "agent": "cetus",
+      "kind": "claim",
+      "key": "cand:27:look:1",
+      "value": {
+       "candidate": 27,
+       "look": 1,
+       "successes": 34,
+       "trials": 64,
+       "z": 0.5
+      },
+      "prev": "c1bf24595fe10f6e85eac2a3e5edefaaa91689b68a8b14b863b254d373781458",
+      "hash": "f492d1252763d311d36f47cb308fa6fcf5e4bf425705636b2ccb12618cb40252",
+      "sig": "717a89d0f4b12b46fe5911f7a4e7d7a4c9a5a0c1a1b88f9fc4407ae3848667f09f5403a839dc2bcd6449aad939ee99c770e04d83f62ea44847f4f705e395110f",
+      "created_at": 1795883195.9823563,
+      "nonce": "cetus:claim:cand:27:look:1:1795883195982333643",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 29,
+      "tenant": "cain42-pgl",
+      "agent": "cetus",
+      "kind": "claim",
+      "key": "cand:28:look:1",
+      "value": {
+       "candidate": 28,
+       "look": 1,
+       "successes": 34,
+       "trials": 64,
+       "z": 0.5
+      },
+      "prev": "f492d1252763d311d36f47cb308fa6fcf5e4bf425705636b2ccb12618cb40252",
+      "hash": "292cb4333acd819d76f8cfc0a93215fd850c71fe1c2b3d5b74731bd475aec07e",
+      "sig": "9186bcbb624a0c562432f23c47843f370754564052556eb2599e9957ff4a4b7a7c88b292b3c3fd685fc00e2947be9cdaebd2fe50449f2487ef9b96debc8fbd0e",
+      "created_at": 1795883195.9825351,
+      "nonce": "cetus:claim:cand:28:look:1:1795883195982512187",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 30,
+      "tenant": "cain42-pgl",
+      "agent": "cetus",
+      "kind": "claim",
+      "key": "cand:29:look:1",
+      "value": {
+       "candidate": 29,
+       "look": 1,
+       "successes": 28,
+       "trials": 64,
+       "z": -1.0
+      },
+      "prev": "292cb4333acd819d76f8cfc0a93215fd850c71fe1c2b3d5b74731bd475aec07e",
+      "hash": "392052475ef8498137bc89c7ece28bf657049cd66dd9233d01d8a5a347e0e6b3",
+      "sig": "3fa208819e949a646d22345c5cb06f8067141aee00de63a0b8b44aa28690a3ac1923948ed993cb11239615970bf8645e42f7e4dd9183d68fa1148bac92c0760c",
+      "created_at": 1795883195.9827507,
+      "nonce": "cetus:claim:cand:29:look:1:1795883195982725685",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 31,
+      "tenant": "cain42-pgl",
+      "agent": "draco",
+      "kind": "claim",
+      "key": "cand:30:look:1",
+      "value": {
+       "candidate": 30,
+       "look": 1,
+       "successes": 33,
+       "trials": 64,
+       "z": 0.25
+      },
+      "prev": "392052475ef8498137bc89c7ece28bf657049cd66dd9233d01d8a5a347e0e6b3",
+      "hash": "b81a8ec50562fefe2dfbfdd174c56674dc147cb441906158166dea783a7f7531",
+      "sig": "e397cdf7e310c891382b314dd77d06321485c025b543b973b3cb807e07f00186976a66246038036ff07e4ca7d81c616c8740940e94b409080d95116f85276904",
+      "created_at": 1795883195.9829683,
+      "nonce": "draco:claim:cand:30:look:1:1795883195982939672",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 32,
+      "tenant": "cain42-pgl",
+      "agent": "draco",
+      "kind": "claim",
+      "key": "cand:31:look:1",
+      "value": {
+       "candidate": 31,
+       "look": 1,
+       "successes": 31,
+       "trials": 64,
+       "z": -0.25
+      },
+      "prev": "b81a8ec50562fefe2dfbfdd174c56674dc147cb441906158166dea783a7f7531",
+      "hash": "ea3bafc30843af5be740344cfa8c010a0e99a9415f73e645307b5cfecf14f622",
+      "sig": "a2374c41fcb7c425f67dee9408dbc94fd67edb05f7d713ec05036286da5e42002be3e31a6abb346e08af8f348588fd56120bddc74b32c3d4511b4a97baabaa01",
+      "created_at": 1795883195.9831853,
+      "nonce": "draco:claim:cand:31:look:1:1795883195983139115",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 33,
+      "tenant": "cain42-pgl",
+      "agent": "draco",
+      "kind": "claim",
+      "key": "cand:32:look:1",
+      "value": {
+       "candidate": 32,
+       "look": 1,
+       "successes": 32,
+       "trials": 64,
+       "z": 0.0
+      },
+      "prev": "ea3bafc30843af5be740344cfa8c010a0e99a9415f73e645307b5cfecf14f622",
+      "hash": "1fb111809af388d7b109db1bf91b37a2c40e004af68764636559def1a2ca3025",
+      "sig": "7ccfd831143b2c8e63d28a360c7d4199b93ce997ee809beaf4ddca2fbf62787fd66a9c3d05ac46d1842e4d3417548e93ba0b8a3bef7feb6359f8b5a5d691ec09",
+      "created_at": 1795883195.9833663,
+      "nonce": "draco:claim:cand:32:look:1:1795883195983342802",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 34,
+      "tenant": "cain42-pgl",
+      "agent": "draco",
+      "kind": "claim",
+      "key": "cand:33:look:1",
+      "value": {
+       "candidate": 33,
+       "look": 1,
+       "successes": 35,
+       "trials": 64,
+       "z": 0.75
+      },
+      "prev": "1fb111809af388d7b109db1bf91b37a2c40e004af68764636559def1a2ca3025",
+      "hash": "71c9671ce7ab37ce21fa26f683a99f548e37fa0a95d617e4e41d16edd06927cd",
+      "sig": "dbdb2b2304b2b0c26e8197efb81878c18dd55930a5f3bb8abcff3b8ee008ab36735cef4e64e2e93328d245003e54e80e8e3d822a1d347e5963c90f7722e0ed04",
+      "created_at": 1795883195.9835231,
+      "nonce": "draco:claim:cand:33:look:1:1795883195983500513",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 35,
+      "tenant": "cain42-pgl",
+      "agent": "draco",
+      "kind": "claim",
+      "key": "cand:34:look:1",
+      "value": {
+       "candidate": 34,
+       "look": 1,
+       "successes": 30,
+       "trials": 64,
+       "z": -0.5
+      },
+      "prev": "71c9671ce7ab37ce21fa26f683a99f548e37fa0a95d617e4e41d16edd06927cd",
+      "hash": "42f67d8eb1ba23b5219e5bc0e2e7716118c86309ccac929088ea0837f6aed634",
+      "sig": "84dec5f63ac1a62cc08116815657d16e29f2225be1f630c6b3b5136a32bed166e6751199cda20cae923bb01372a0b4d63d9e383144a36efdc2722e0f28538f08",
+      "created_at": 1795883195.9836755,
+      "nonce": "draco:claim:cand:34:look:1:1795883195983653069",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 36,
+      "tenant": "cain42-pgl",
+      "agent": "draco",
+      "kind": "claim",
+      "key": "cand:35:look:1",
+      "value": {
+       "candidate": 35,
+       "look": 1,
+       "successes": 35,
+       "trials": 64,
+       "z": 0.75
+      },
+      "prev": "42f67d8eb1ba23b5219e5bc0e2e7716118c86309ccac929088ea0837f6aed634",
+      "hash": "1342fd48dc97f21dfddf76d4208b00f9fc62069760eae4452c89cefc1bf99806",
+      "sig": "1da81f36b94118f3f9b23b0d4b24535f7917b0cc080a686675ee2f1314dd294867dbb6128daaa1fcb6b1672663d90e89fc9c5013f863f0421d05aaa0e1f7f905",
+      "created_at": 1795883195.9838545,
+      "nonce": "draco:claim:cand:35:look:1:1795883195983831570",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 37,
+      "tenant": "cain42-pgl",
+      "agent": "draco",
+      "kind": "claim",
+      "key": "cand:36:look:1",
+      "value": {
+       "candidate": 36,
+       "look": 1,
+       "successes": 29,
+       "trials": 64,
+       "z": -0.75
+      },
+      "prev": "1342fd48dc97f21dfddf76d4208b00f9fc62069760eae4452c89cefc1bf99806",
+      "hash": "bc72c3507aa5170cdf2b8a850f15be9e743df8c6f625eafa529d104a087f6e9d",
+      "sig": "86db6aa2524cb5edb97295a986931ae86f827f763eba70a4f1ebccc307e34a2e5dac3faf4d439e3e1e77e90e3f7b402bf6c93715bb2de22d89b6be9a7614a506",
+      "created_at": 1795883195.9840589,
+      "nonce": "draco:claim:cand:36:look:1:1795883195984034384",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 38,
+      "tenant": "cain42-pgl",
+      "agent": "draco",
+      "kind": "claim",
+      "key": "cand:37:look:1",
+      "value": {
+       "candidate": 37,
+       "look": 1,
+       "successes": 38,
+       "trials": 64,
+       "z": 1.5
+      },
+      "prev": "bc72c3507aa5170cdf2b8a850f15be9e743df8c6f625eafa529d104a087f6e9d",
+      "hash": "50ffa5d6685f4f263b664f2e27fb01eb306a93c36c84f00bf6784ae98838606c",
+      "sig": "d70e7e77df512b4ad063b0748006e609396db874a41447efb4ecfd3a9fa2967b1a2275d53d7b8a580b390b47655120de9a48f279c81f3670f5728fb9a5a6c10f",
+      "created_at": 1795883195.984285,
+      "nonce": "draco:claim:cand:37:look:1:1795883195984259265",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 39,
+      "tenant": "cain42-pgl",
+      "agent": "draco",
+      "kind": "claim",
+      "key": "cand:38:look:1",
+      "value": {
+       "candidate": 38,
+       "look": 1,
+       "successes": 31,
+       "trials": 64,
+       "z": -0.25
+      },
+      "prev": "50ffa5d6685f4f263b664f2e27fb01eb306a93c36c84f00bf6784ae98838606c",
+      "hash": "e59ade8398258d9f4cc22e68c8bce596fe08324bf44cc9a0d05ff4b2b31b4f8e",
+      "sig": "6b571648e570706a6ce4e5644f2d654fcb528861f9b4fc94148d77ba396d499db9bdc0c8d8614145fc5f0c0e5987f9600da72e1e23e363d78c5db49adea51b00",
+      "created_at": 1795883195.9846396,
+      "nonce": "draco:claim:cand:38:look:1:1795883195984613958",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 40,
+      "tenant": "cain42-pgl",
+      "agent": "draco",
+      "kind": "claim",
+      "key": "cand:39:look:1",
+      "value": {
+       "candidate": 39,
+       "look": 1,
+       "successes": 31,
+       "trials": 64,
+       "z": -0.25
+      },
+      "prev": "e59ade8398258d9f4cc22e68c8bce596fe08324bf44cc9a0d05ff4b2b31b4f8e",
+      "hash": "c24b9564e9a090155a886dc0dea6b688204c28ca4625aca565c287151b9e8aa5",
+      "sig": "9deb984f9055b0ae476eda2bd1af4808138a25ec7560ba11833bfb3676a134636fb37c509e9775a6beafcc8c95e66d268dcaeaed1a63881663dc80d4c423df01",
+      "created_at": 1795883195.9848473,
+      "nonce": "draco:claim:cand:39:look:1:1795883195984823840",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 41,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:0:look:2",
+      "value": {
+       "candidate": 0,
+       "look": 2,
+       "successes": 73,
+       "trials": 128,
+       "z": 1.59099
+      },
+      "prev": "c24b9564e9a090155a886dc0dea6b688204c28ca4625aca565c287151b9e8aa5",
+      "hash": "ab6300b03eeba82667d430a3fabefb04d9521fc6e75ddaf5133b7df26aaf02a5",
+      "sig": "2f2c2690685269896966fcc8b4703f87d6bb9e2f82d48ffe40ac0b1080dc5f11ba0d8206750191a9ac8106e54becfcf6869c16d6858d4e96945c794b5f00680f",
+      "created_at": 1795883195.9851542,
+      "nonce": "atlas:claim:cand:0:look:2:1795883195985128355",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 42,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:7:look:2",
+      "value": {
+       "candidate": 7,
+       "look": 2,
+       "successes": 72,
+       "trials": 128,
+       "z": 1.414214
+      },
+      "prev": "ab6300b03eeba82667d430a3fabefb04d9521fc6e75ddaf5133b7df26aaf02a5",
+      "hash": "ab9331d991f55ca24d3340214ba7ea3a8e9bb67b75820bfe0dea697416f372f4",
+      "sig": "cb1b96929b0a103ea6577ba9d30420ee012953d0c899411650ff51df8d808051c2693bd582b8a48883b3d80750f6b27236a50d1d36226f733e2a9eac8c5b2a07",
+      "created_at": 1795883195.9853654,
+      "nonce": "atlas:claim:cand:7:look:2:1795883195985339842",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 43,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:14:look:2",
+      "value": {
+       "candidate": 14,
+       "look": 2,
+       "successes": 81,
+       "trials": 128,
+       "z": 3.005204
+      },
+      "prev": "ab9331d991f55ca24d3340214ba7ea3a8e9bb67b75820bfe0dea697416f372f4",
+      "hash": "614daf60460a3349cc27ce05a582fd01b17eb0da22b9074e776e5d121864b75b",
+      "sig": "42d2c86f6c06eb0d3447f664c48b9b2c36a262afff7208b8ba791221b5e92cdedbf61b04f092219428e00880783ac97aa363cee1e02373bf4ca8a0948ee44800",
+      "created_at": 1795883195.985536,
+      "nonce": "borealis:claim:cand:14:look:2:1795883195985511677",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 44,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:3:look:2",
+      "value": {
+       "candidate": 3,
+       "look": 2,
+       "successes": 79,
+       "trials": 128,
+       "z": 2.65165
+      },
+      "prev": "614daf60460a3349cc27ce05a582fd01b17eb0da22b9074e776e5d121864b75b",
+      "hash": "4b49b2f3da025ffe2f6b261495dd7dc34fb4bbd5947021921d656996d05aaf4c",
+      "sig": "eba6ec75381d49cd98c2f841da5c312a18b12903412cf1b62ad2e920b21a9e93e6f9a4fc883f8bf805df50e2d6b424b6ee1c72dcc71beacbe1b0d3366c891d04",
+      "created_at": 1795883195.985712,
+      "nonce": "atlas:claim:cand:3:look:2:1795883195985672238",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 45,
+      "tenant": "cain42-pgl",
+      "agent": "draco",
+      "kind": "claim",
+      "key": "cand:37:look:2",
+      "value": {
+       "candidate": 37,
+       "look": 2,
+       "successes": 62,
+       "trials": 128,
+       "z": -0.353553
+      },
+      "prev": "4b49b2f3da025ffe2f6b261495dd7dc34fb4bbd5947021921d656996d05aaf4c",
+      "hash": "d03272ef9025eb9bfc165507e44c696a8d1377d7858a28e84b4f63d9f9582476",
+      "sig": "df4e50aa49ee91a4a9eee2b0e50811e4fa4095e69d64e00155c277e3fe20318e2ffcf416c3c39abc07a54f91b7590811940ee504769bcd939eb6f17d8b003708",
+      "created_at": 1795883195.985884,
+      "nonce": "draco:claim:cand:37:look:2:1795883195985853885",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 46,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:2:look:2",
+      "value": {
+       "candidate": 2,
+       "look": 2,
+       "successes": 76,
+       "trials": 128,
+       "z": 2.12132
+      },
+      "prev": "d03272ef9025eb9bfc165507e44c696a8d1377d7858a28e84b4f63d9f9582476",
+      "hash": "3bbb5fe68370174fd098691140524d0172c9f13ce73c47b987e447428ec3f2fe",
+      "sig": "505e1f4210a0b27869bae010d48b84ebc2433c854a33d290337a604778ccf1842b07842e1d45c40aa00094fe7a0fd75d14a425af94dbe65ee68ce45bb295e80e",
+      "created_at": 1795883195.9861207,
+      "nonce": "atlas:claim:cand:2:look:2:1795883195986092259",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 47,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:16:look:2",
+      "value": {
+       "candidate": 16,
+       "look": 2,
+       "successes": 64,
+       "trials": 128,
+       "z": 0.0
+      },
+      "prev": "3bbb5fe68370174fd098691140524d0172c9f13ce73c47b987e447428ec3f2fe",
+      "hash": "a71743fb8cc6a2289541281f76a6275387fddeef9755a0bb436ded0a5409d3c9",
+      "sig": "4b20a1bab2dbf4bddd8110d6d6b38aa1b4a1192dc31e7c97505916e65a2b51c6883ade1c5b62d16896230c7a78b6847e9552358f5c5f8719d35880e956bf3509",
+      "created_at": 1795883195.986332,
+      "nonce": "borealis:claim:cand:16:look:2:1795883195986308254",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 48,
+      "tenant": "cain42-pgl",
+      "agent": "cetus",
+      "kind": "claim",
+      "key": "cand:21:look:2",
+      "value": {
+       "candidate": 21,
+       "look": 2,
+       "successes": 71,
+       "trials": 128,
+       "z": 1.237437
+      },
+      "prev": "a71743fb8cc6a2289541281f76a6275387fddeef9755a0bb436ded0a5409d3c9",
+      "hash": "fb70254decbef380d8242ce8e18f0a4da0653b7d7b22d956cc001994098fafbb",
+      "sig": "0684a6cf37e3bb4fdc9b5995cc1e710f1bab8d52de975a62147b8a90d5c2fabd80c31b3bd3546f5e0b5a669fd99fd3522fba240f3133346ec3ccdf5704ea490e",
+      "created_at": 1795883195.9865313,
+      "nonce": "cetus:claim:cand:21:look:2:1795883195986507662",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 49,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:1:look:2",
+      "value": {
+       "candidate": 1,
+       "look": 2,
+       "successes": 79,
+       "trials": 128,
+       "z": 2.65165
+      },
+      "prev": "fb70254decbef380d8242ce8e18f0a4da0653b7d7b22d956cc001994098fafbb",
+      "hash": "fcc095389fb1575562ba743a8ea78eb5730d645353fbcfc51b4c42fc8fc7e091",
+      "sig": "e761a7c56730b17c6108ec9610aec7e7b55abad1e873cc7ed40824023265f818372200facd94e3f93e068ac6e431761b192168165db7ece2def7933e353b4201",
+      "created_at": 1795883195.9867089,
+      "nonce": "atlas:claim:cand:1:look:2:1795883195986668214",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 50,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:9:look:2",
+      "value": {
+       "candidate": 9,
+       "look": 2,
+       "successes": 68,
+       "trials": 128,
+       "z": 0.707107
+      },
+      "prev": "fcc095389fb1575562ba743a8ea78eb5730d645353fbcfc51b4c42fc8fc7e091",
+      "hash": "aba30d4af85fd1ce2b1cba0353563927c5a5a78b6d725df24f5d903ed9efa365",
+      "sig": "1875ff75bf45132e6871546e57e20e3bf1e1418b86a200ec7d27afaceb0db38e11b926a3d11b8c6de7a6968b9bb1b87076ecb31b8ccbd72ddd29e9a68504e700",
+      "created_at": 1795883195.986917,
+      "nonce": "atlas:claim:cand:9:look:2:1795883195986876871",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 51,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:12:look:2",
+      "value": {
+       "candidate": 12,
+       "look": 2,
+       "successes": 74,
+       "trials": 128,
+       "z": 1.767767
+      },
+      "prev": "aba30d4af85fd1ce2b1cba0353563927c5a5a78b6d725df24f5d903ed9efa365",
+      "hash": "a05c9988920864fa7a66dc5c6544e6ca2d1ed41230de26edfec0a1b6d2db400d",
+      "sig": "add325e2d619c5b12c58558f049e359644662aed12a0995f19750f961a916eb78a7379429e3325bb9cc30ecf1fdcbec40a0457d33330b03dcbe2d21c6c074c00",
+      "created_at": 1795883195.9871602,
+      "nonce": "borealis:claim:cand:12:look:2:1795883195987129609",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 52,
+      "tenant": "cain42-pgl",
+      "agent": "cetus",
+      "kind": "claim",
+      "key": "cand:23:look:2",
+      "value": {
+       "candidate": 23,
+       "look": 2,
+       "successes": 64,
+       "trials": 128,
+       "z": 0.0
+      },
+      "prev": "a05c9988920864fa7a66dc5c6544e6ca2d1ed41230de26edfec0a1b6d2db400d",
+      "hash": "488838e0daa4859ba89eb2893cca82ece0dc63d4f82315f778b62810f323d34c",
+      "sig": "62864123fd91a6ce841f11779a276470008a6fe81cc6d6fd8ed054774479c9445dd336995e005a4878238aa4eff57b3937459df53569f1f721f84626dd121800",
+      "created_at": 1795883195.9874363,
+      "nonce": "cetus:claim:cand:23:look:2:1795883195987409388",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 53,
+      "tenant": "cain42-pgl",
+      "agent": "draco",
+      "kind": "claim",
+      "key": "cand:33:look:2",
+      "value": {
+       "candidate": 33,
+       "look": 2,
+       "successes": 70,
+       "trials": 128,
+       "z": 1.06066
+      },
+      "prev": "488838e0daa4859ba89eb2893cca82ece0dc63d4f82315f778b62810f323d34c",
+      "hash": "07a5ae084e19998603d62febd84ab308600886768cbf512397d5dd20379f4625",
+      "sig": "f86165ada9a8177c0f8aec889b4442b5adcb8a25070924719a64fc917a2a7be92db17a126970ed202e1130a572d183cd2342a02fdb600b2aa7b1141e7a786403",
+      "created_at": 1795883195.9876447,
+      "nonce": "draco:claim:cand:33:look:2:1795883195987621326",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 54,
+      "tenant": "cain42-pgl",
+      "agent": "draco",
+      "kind": "claim",
+      "key": "cand:35:look:2",
+      "value": {
+       "candidate": 35,
+       "look": 2,
+       "successes": 67,
+       "trials": 128,
+       "z": 0.53033
+      },
+      "prev": "07a5ae084e19998603d62febd84ab308600886768cbf512397d5dd20379f4625",
+      "hash": "e30c6c536bb1510c3febef542f007b2bfcc64ef77c925e9f7d1262ef13131c48",
+      "sig": "40b36d335c7e14b0f2706d947d7cf01dff703fae9eb73453208c22a9120e978cc0c2e1956047d4d3f12e0bfa63d7f1028cebd3615e93c4e11046689c0238810a",
+      "created_at": 1795883195.987827,
+      "nonce": "draco:claim:cand:35:look:2:1795883195987803570",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 55,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:10:look:2",
+      "value": {
+       "candidate": 10,
+       "look": 2,
+       "successes": 70,
+       "trials": 128,
+       "z": 1.06066
+      },
+      "prev": "e30c6c536bb1510c3febef542f007b2bfcc64ef77c925e9f7d1262ef13131c48",
+      "hash": "61c198f5995ca9e6c5eff1c05a2ecb5f9acc024a6fb5bef521ac387506e7357b",
+      "sig": "bf6d7fdea997a657dc2132655229e7f506b4326bd890e058fbeb7323160ffd36ec1fce3069eda15d741fdfa54deacc8025c6eb794217760dddd134211fb3e704",
+      "created_at": 1795883195.9879827,
+      "nonce": "borealis:claim:cand:10:look:2:1795883195987960497",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 56,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:11:look:2",
+      "value": {
+       "candidate": 11,
+       "look": 2,
+       "successes": 66,
+       "trials": 128,
+       "z": 0.353553
+      },
+      "prev": "61c198f5995ca9e6c5eff1c05a2ecb5f9acc024a6fb5bef521ac387506e7357b",
+      "hash": "719c774032534134c397c9754a27a4dc81ec5e3e5d6a57b2215817aa3f8bef7f",
+      "sig": "d7af6535c782c86c322b13724f7f455c1958d2b4171497c57b47763bfcf37d8ff47d3ddb21420a44452d9da3721caaef7705e33557d35f6a2fbac992c576500c",
+      "created_at": 1795883195.9881778,
+      "nonce": "borealis:claim:cand:11:look:2:1795883195988132795",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 57,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:17:look:2",
+      "value": {
+       "candidate": 17,
+       "look": 2,
+       "successes": 70,
+       "trials": 128,
+       "z": 1.06066
+      },
+      "prev": "719c774032534134c397c9754a27a4dc81ec5e3e5d6a57b2215817aa3f8bef7f",
+      "hash": "6b285c890f5411d4234e217d86cd1f2eac0a98f5155304f8fdc7dec187c6c473",
+      "sig": "f98333395097eea766da2f659bbeac43ba88eb45982ea5058f96646059199a1e44e1fbee812be8f289cc8f62bf44da928876bc497d857b87638e67725c8c4f02",
+      "created_at": 1795883195.9883711,
+      "nonce": "borealis:claim:cand:17:look:2:1795883195988347592",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 58,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:19:look:2",
+      "value": {
+       "candidate": 19,
+       "look": 2,
+       "successes": 66,
+       "trials": 128,
+       "z": 0.353553
+      },
+      "prev": "6b285c890f5411d4234e217d86cd1f2eac0a98f5155304f8fdc7dec187c6c473",
+      "hash": "81cae2d7318bb95c7eb8b22d298c7e67fcd8828ce410f23b05f43faac7b074b7",
+      "sig": "275d3c188db3c5c53482e945f79886af18d8e1254304d50cee6ea09e8b7816dd1ee5ded501ced1969e3004b54b4fedc1f7585d38b432b7030f6e86a58036ba0b",
+      "created_at": 1795883195.9885275,
+      "nonce": "borealis:claim:cand:19:look:2:1795883195988504811",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 59,
+      "tenant": "cain42-pgl",
+      "agent": "cetus",
+      "kind": "claim",
+      "key": "cand:25:look:2",
+      "value": {
+       "candidate": 25,
+       "look": 2,
+       "successes": 67,
+       "trials": 128,
+       "z": 0.53033
+      },
+      "prev": "81cae2d7318bb95c7eb8b22d298c7e67fcd8828ce410f23b05f43faac7b074b7",
+      "hash": "e27d2852f8ea0a2447085ad4bd3487bc8eafd9365ea34b5e7175323b450d8afc",
+      "sig": "f38c9abac248da83799170eea77ec120fa182666a2e7455deeec50b408cfe13a6a160321204cfdf3529f6f1f4dc54a30f737c23c4a01534ae4015c1d2f763008",
+      "created_at": 1795883195.988763,
+      "nonce": "cetus:claim:cand:25:look:2:1795883195988737532",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 60,
+      "tenant": "cain42-pgl",
+      "agent": "cetus",
+      "kind": "claim",
+      "key": "cand:27:look:2",
+      "value": {
+       "candidate": 27,
+       "look": 2,
+       "successes": 71,
+       "trials": 128,
+       "z": 1.237437
+      },
+      "prev": "e27d2852f8ea0a2447085ad4bd3487bc8eafd9365ea34b5e7175323b450d8afc",
+      "hash": "96f84e2b2a426697a0416dc7a6c013965b123edcfd3fb113ed1e70b7f3cb90fd",
+      "sig": "940d8b1821a999dda83c1d303ee2bc71cabe945b8f99bd1dc41707935a1098a319f28e91c2db09c7c111363bc1c227599142f1602b1b441b3ac50769178ba804",
+      "created_at": 1795883195.988929,
+      "nonce": "cetus:claim:cand:27:look:2:1795883195988905836",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 61,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:14:look:3",
+      "value": {
+       "candidate": 14,
+       "look": 3,
+       "successes": 112,
+       "trials": 192,
+       "z": 2.309401
+      },
+      "prev": "96f84e2b2a426697a0416dc7a6c013965b123edcfd3fb113ed1e70b7f3cb90fd",
+      "hash": "57c012ec83beb6b54b0fea461841e3d045707073c7ae46d60de6c462c9bea953",
+      "sig": "f3f8c2343ef03d548640d59f79cde9e6cb253a2b103b14e298959c587804e84901a66d37faccf652a34648c0f30b9f75f9f703587c32e1206814a2865eb97b0e",
+      "created_at": 1795883195.9891455,
+      "nonce": "borealis:claim:cand:14:look:3:1795883195989117304",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 62,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:3:look:3",
+      "value": {
+       "candidate": 3,
+       "look": 3,
+       "successes": 117,
+       "trials": 192,
+       "z": 3.031089
+      },
+      "prev": "57c012ec83beb6b54b0fea461841e3d045707073c7ae46d60de6c462c9bea953",
+      "hash": "be49c427658a0048f33cfcc39ea28aca79f2324ced430e721d294b4bfb24eac1",
+      "sig": "5ed3d66823cba7d85b9c40affd11ff34eef6c53b9bab5c03e931dfd5d2a427a279de30544765525802c1fde8d464abd7a09608be25a89a9b8cb664f4ee6d690a",
+      "created_at": 1795883195.989389,
+      "nonce": "atlas:claim:cand:3:look:3:1795883195989364473",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 63,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:1:look:3",
+      "value": {
+       "candidate": 1,
+       "look": 3,
+       "successes": 114,
+       "trials": 192,
+       "z": 2.598076
+      },
+      "prev": "be49c427658a0048f33cfcc39ea28aca79f2324ced430e721d294b4bfb24eac1",
+      "hash": "dca59b59d8c5504fc79754085ebc65229a5d8fcb4a2c2aa4cf9e29dce36308e9",
+      "sig": "612dadf3036c9a0a69ff4c97420fb9421008e1869334613401f6f424a063393818ade58f1fae3821473492d7ba6ae8e46dfe8a5ffec5e0088a3846bd7af2d803",
+      "created_at": 1795883195.9895887,
+      "nonce": "atlas:claim:cand:1:look:3:1795883195989564392",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 64,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:2:look:3",
+      "value": {
+       "candidate": 2,
+       "look": 3,
+       "successes": 107,
+       "trials": 192,
+       "z": 1.587713
+      },
+      "prev": "dca59b59d8c5504fc79754085ebc65229a5d8fcb4a2c2aa4cf9e29dce36308e9",
+      "hash": "7f9dc87b573721bcec6aeb253c651cd7e532e64c69c17b24e3558461c1a14d46",
+      "sig": "73845aeafe68ea203e82891813318dfe9ffa3a932553555fa22d99539e3d2f2ef0c1a9b5ebbea77947cb91ddff15aa8f4ce71fb69b3e3e7a6beb3846e4c47c0a",
+      "created_at": 1795883195.989817,
+      "nonce": "atlas:claim:cand:2:look:3:1795883195989792800",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 65,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:12:look:3",
+      "value": {
+       "candidate": 12,
+       "look": 3,
+       "successes": 94,
+       "trials": 192,
+       "z": -0.288675
+      },
+      "prev": "7f9dc87b573721bcec6aeb253c651cd7e532e64c69c17b24e3558461c1a14d46",
+      "hash": "11448b655c58947fa4161b1758bb101c340a4d0fdd3351965174a2bbc51b4e88",
+      "sig": "dd3a94357fca747073b01e820bf0b7f7f1c3aa4f804457fe5f3c1853f80d16ce2ba597923a16fdf1d0fce91809f6a990c799020635f456225cbcfef0d4b5b80a",
+      "created_at": 1795883195.9900057,
+      "nonce": "borealis:claim:cand:12:look:3:1795883195989983016",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 66,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:0:look:3",
+      "value": {
+       "candidate": 0,
+       "look": 3,
+       "successes": 111,
+       "trials": 192,
+       "z": 2.165064
+      },
+      "prev": "11448b655c58947fa4161b1758bb101c340a4d0fdd3351965174a2bbc51b4e88",
+      "hash": "9e7a6c1c98479c1c18dc4fb46d0046f0275a6b09a5e5b98dae7458e5a23babd8",
+      "sig": "b908dff6c72cdbfcfae8675eebe3865316700012489ed9272de0ff633152ba187b856ee554d8164fbf57abb67665a21b5c92754f33ed8842d2df62318555bb06",
+      "created_at": 1795883195.9901824,
+      "nonce": "atlas:claim:cand:0:look:3:1795883195990141414",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 67,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:7:look:3",
+      "value": {
+       "candidate": 7,
+       "look": 3,
+       "successes": 102,
+       "trials": 192,
+       "z": 0.866025
+      },
+      "prev": "9e7a6c1c98479c1c18dc4fb46d0046f0275a6b09a5e5b98dae7458e5a23babd8",
+      "hash": "7c6a5b9ea9baefa632f0c3a0f81f9efecf0fbae5c601a0844673914a74ebcfde",
+      "sig": "3d3e82b93c14272a761f91186b11e06544a59462e0888bbcf262cdbefb3cdfdaf7fa4ebfd3e17b9977e744c08cc256b107895dacaa9daeef410364efe6ea6504",
+      "created_at": 1795883195.9904108,
+      "nonce": "atlas:claim:cand:7:look:3:1795883195990383770",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 68,
+      "tenant": "cain42-pgl",
+      "agent": "cetus",
+      "kind": "claim",
+      "key": "cand:21:look:3",
+      "value": {
+       "candidate": 21,
+       "look": 3,
+       "successes": 101,
+       "trials": 192,
+       "z": 0.721688
+      },
+      "prev": "7c6a5b9ea9baefa632f0c3a0f81f9efecf0fbae5c601a0844673914a74ebcfde",
+      "hash": "7da5e4010f1645a98fce6aa70f4f02dd68be9710c39023714751a166cef540e3",
+      "sig": "3e5934b0c946ce3fe215b6a55e07bbf4232fc90937f69016a96148ad45fa0276d46bfe94864ec71b9dcf09a1c147ca6cf0780975315b4c75470430791c53f60b",
+      "created_at": 1795883195.990636,
+      "nonce": "cetus:claim:cand:21:look:3:1795883195990610128",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 69,
+      "tenant": "cain42-pgl",
+      "agent": "cetus",
+      "kind": "claim",
+      "key": "cand:27:look:3",
+      "value": {
+       "candidate": 27,
+       "look": 3,
+       "successes": 106,
+       "trials": 192,
+       "z": 1.443376
+      },
+      "prev": "7da5e4010f1645a98fce6aa70f4f02dd68be9710c39023714751a166cef540e3",
+      "hash": "b36caf20493390dca401d35bea2727c245bbbd5fa14936aeafc086752a066666",
+      "sig": "b6b613aa25f2e9ba1546a9097a10660726f9a078f3b2b0ced6ecc5d61e87cdcd0165b9ef109289d32a37b0e9777ce46cd9fe38a88aab919f5baf8a3c820fd805",
+      "created_at": 1795883195.9909325,
+      "nonce": "cetus:claim:cand:27:look:3:1795883195990895772",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 70,
+      "tenant": "cain42-pgl",
+      "agent": "draco",
+      "kind": "claim",
+      "key": "cand:33:look:3",
+      "value": {
+       "candidate": 33,
+       "look": 3,
+       "successes": 96,
+       "trials": 192,
+       "z": 0.0
+      },
+      "prev": "b36caf20493390dca401d35bea2727c245bbbd5fa14936aeafc086752a066666",
+      "hash": "166b405a559aeaafc4d8cba8e7ee704e8a14f65b781b4830a4f4d5441d918e3a",
+      "sig": "999c97273dcc3e0f55babc9dcbd44797fae14c984788966c11c3e960cf54306ad0dfc79720eaed499915f4f3e572b85c06056680ab88dcb09d5af10efaa68109",
+      "created_at": 1795883195.9911866,
+      "nonce": "draco:claim:cand:33:look:3:1795883195991147873",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 71,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:3:look:4",
+      "value": {
+       "candidate": 3,
+       "look": 4,
+       "successes": 164,
+       "trials": 256,
+       "z": 4.5
+      },
+      "prev": "166b405a559aeaafc4d8cba8e7ee704e8a14f65b781b4830a4f4d5441d918e3a",
+      "hash": "b5464a3d522db993fdae2a2880418ca7d084976d8f03950116cb6336b7f849a1",
+      "sig": "a0d13d8c8f174463ef48634ccd1d6dbf22dce3e0913f630d2c60ee4318beb45410a1047e2bd7c242f71921c185b233423bdeb0ee0a7369df75f9c0141159ba09",
+      "created_at": 1795883195.9914966,
+      "nonce": "atlas:claim:cand:3:look:4:1795883195991470045",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 72,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:1:look:4",
+      "value": {
+       "candidate": 1,
+       "look": 4,
+       "successes": 158,
+       "trials": 256,
+       "z": 3.75
+      },
+      "prev": "b5464a3d522db993fdae2a2880418ca7d084976d8f03950116cb6336b7f849a1",
+      "hash": "08a8a62b600555a53adbe9fe959b11b8be269a716847511ab852e8b87d811d53",
+      "sig": "42f23f6a79c69b617c1b2414c611ecf1bc8ebbedc60b5e99d957c8193cbcca1179a636fdcf7e9c953174217043f0225bd57f76ebf813a36837f021f1c114550a",
+      "created_at": 1795883195.9917376,
+      "nonce": "atlas:claim:cand:1:look:4:1795883195991712937",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 73,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:14:look:4",
+      "value": {
+       "candidate": 14,
+       "look": 4,
+       "successes": 142,
+       "trials": 256,
+       "z": 1.75
+      },
+      "prev": "08a8a62b600555a53adbe9fe959b11b8be269a716847511ab852e8b87d811d53",
+      "hash": "f9a5a4505de603137d569402a64b97868eab7154f6bf31c10ad8dc289721f0e4",
+      "sig": "984fddd612fc03ee9afea0537199992ad2a645aef34575a64cc4b2634651cd6804d5294c24ad4a74adfcdae5817961084f0dde9ff3108fd5ae1ccbd239d2f90c",
+      "created_at": 1795883195.9919088,
+      "nonce": "borealis:claim:cand:14:look:4:1795883195991884761",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 74,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:0:look:4",
+      "value": {
+       "candidate": 0,
+       "look": 4,
+       "successes": 144,
+       "trials": 256,
+       "z": 2.0
+      },
+      "prev": "f9a5a4505de603137d569402a64b97868eab7154f6bf31c10ad8dc289721f0e4",
+      "hash": "488e0be5042def2dd36750d3fb9e7cb316fbae270f9a9a585752475f4d9b3a20",
+      "sig": "5e148d07e7ac7190e2392b6320bd1a95c3d42af1c3ffa163ff3ce8d0f0b76e63870492027da2137c4dca22dec39c5ab78eb6c61ebea6edb4f7ed15b1c36ea504",
+      "created_at": 1795883195.9921293,
+      "nonce": "atlas:claim:cand:0:look:4:1795883195992105211",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 75,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:2:look:4",
+      "value": {
+       "candidate": 2,
+       "look": 4,
+       "successes": 140,
+       "trials": 256,
+       "z": 1.5
+      },
+      "prev": "488e0be5042def2dd36750d3fb9e7cb316fbae270f9a9a585752475f4d9b3a20",
+      "hash": "4d6f56e21e94ab67d79d053e91007970772ebe8a9cf119895e84333f8d60cc00",
+      "sig": "3ec03fd2eb96346854dd8b47707995f9f2903cad3c25a71553ac1d244fe1887cd431bce1ce7732cf2179c0804a1f5fff95e5ac05ff59503125b18e431db80a07",
+      "created_at": 1795883195.99231,
+      "nonce": "atlas:claim:cand:2:look:4:1795883195992287246",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 76,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:0:look:5",
+      "value": {
+       "candidate": 0,
+       "look": 5,
+       "successes": 181,
+       "trials": 320,
+       "z": 2.347871
+      },
+      "prev": "4d6f56e21e94ab67d79d053e91007970772ebe8a9cf119895e84333f8d60cc00",
+      "hash": "07c65f7ac3e9fef677d2bf5effab4e27f9576105dfc0b26de61d94f2a7f8490a",
+      "sig": "be453ad1e7a23c4ce0ec52ec80cc61f19234bdcccc4502c0b58374cd1c9585677e32deead1aa35a055df7b1cc84866bf05698d1466b19bfdf3948d8e4328c40d",
+      "created_at": 1795883195.992509,
+      "nonce": "atlas:claim:cand:0:look:5:1795883195992475098",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 77,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:14:look:5",
+      "value": {
+       "candidate": 14,
+       "look": 5,
+       "successes": 179,
+       "trials": 320,
+       "z": 2.124265
+      },
+      "prev": "07c65f7ac3e9fef677d2bf5effab4e27f9576105dfc0b26de61d94f2a7f8490a",
+      "hash": "f7e8f669a1a928bab26c5253e9aa2e693d05cdbabcee512156f97e26ebf6722e",
+      "sig": "b345b658497bef7e5b5efda4bd45c5cba911ab3985852f213dacb87c4356e999c4f02806075412293039b25ad41b9e60b2dcdbffe758396864a9ffff44c0220b",
+      "created_at": 1795883195.9927332,
+      "nonce": "borealis:claim:cand:14:look:5:1795883195992705060",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 78,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:2:look:5",
+      "value": {
+       "candidate": 2,
+       "look": 5,
+       "successes": 178,
+       "trials": 320,
+       "z": 2.012461
+      },
+      "prev": "f7e8f669a1a928bab26c5253e9aa2e693d05cdbabcee512156f97e26ebf6722e",
+      "hash": "b1d2798dabfcb761bd6676d224944045cd3a7b9586621cbede3e8901dfd817ca",
+      "sig": "92f878c20131e190c83daea5efbae3f10a1cc76b0a789add82a98544d29317d5e1395d7a9214c82b5a8a3b6a9d2a046d736631dc06cbf6e7a104bb97770afa03",
+      "created_at": 1795883195.99295,
+      "nonce": "atlas:claim:cand:2:look:5:1795883195992926879",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 79,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:0:look:6",
+      "value": {
+       "candidate": 0,
+       "look": 6,
+       "successes": 215,
+       "trials": 384,
+       "z": 2.347428
+      },
+      "prev": "b1d2798dabfcb761bd6676d224944045cd3a7b9586621cbede3e8901dfd817ca",
+      "hash": "bc37c398da65e3df784457d3207dcb300f2666b0a7f4efab4ea749fa2514caf4",
+      "sig": "d8640c64675ec826786cea3051c82f2a6d0494c4971d76cff706518f06eb2c8dd6f4093f536d04669c2ce150af51cc7b88167d99ade9892df373f8c128ec9007",
+      "created_at": 1795883195.9931214,
+      "nonce": "atlas:claim:cand:0:look:6:1795883195993098479",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 80,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:14:look:6",
+      "value": {
+       "candidate": 14,
+       "look": 6,
+       "successes": 209,
+       "trials": 384,
+       "z": 1.735055
+      },
+      "prev": "bc37c398da65e3df784457d3207dcb300f2666b0a7f4efab4ea749fa2514caf4",
+      "hash": "9c7e3c06e80918f46a24f1d12966b4c8f60ef903c27f7c7e222bccb019638163",
+      "sig": "3b84cf3a39d43b396462fbf2f87881d9f6dbc9d3569348a4d91425ed6f49daad6360d4be2afe3662be6b2b43ab3a11b31e5a0059cf495490ecc878e105f46c0c",
+      "created_at": 1795883195.993294,
+      "nonce": "borealis:claim:cand:14:look:6:1795883195993271253",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 81,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:2:look:6",
+      "value": {
+       "candidate": 2,
+       "look": 6,
+       "successes": 217,
+       "trials": 384,
+       "z": 2.551552
+      },
+      "prev": "9c7e3c06e80918f46a24f1d12966b4c8f60ef903c27f7c7e222bccb019638163",
+      "hash": "4977a800dc7c0bf176cee10e22b17c8942d623dfb1c95368a34961f262dcf62d",
+      "sig": "fe7ac434af52c8923a1c358793fc46a795c1f8b2c2e4cddd24ce1f298070b061958aaf8e8752ae831fe84d08db0eb42ba361ebcf02784717335dbc2d654d1f0f",
+      "created_at": 1795883195.9934585,
+      "nonce": "atlas:claim:cand:2:look:6:1795883195993430361",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 82,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:2:look:7",
+      "value": {
+       "candidate": 2,
+       "look": 7,
+       "successes": 260,
+       "trials": 448,
+       "z": 3.40168
+      },
+      "prev": "4977a800dc7c0bf176cee10e22b17c8942d623dfb1c95368a34961f262dcf62d",
+      "hash": "d7f64c0d0557e80f980fcc82cf3d2c4541abb39bb032c9846b8bc0601c7deb3b",
+      "sig": "c1147c1b3c3b01f36ff6f534c69a8e768f4a0a3ba98e6cf03e624165e11a8fd063aa80790a74c25aa60e30d76a2306d5d03344cc443c88e77310dbbcf1943f02",
+      "created_at": 1795883195.9937346,
+      "nonce": "atlas:claim:cand:2:look:7:1795883195993699844",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 83,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:0:look:7",
+      "value": {
+       "candidate": 0,
+       "look": 7,
+       "successes": 254,
+       "trials": 448,
+       "z": 2.834734
+      },
+      "prev": "d7f64c0d0557e80f980fcc82cf3d2c4541abb39bb032c9846b8bc0601c7deb3b",
+      "hash": "12429a08e7cb233d9d5d4a481132e1a2debb609e693eba2b9a65abd4b3b2e465",
+      "sig": "2409e6b9209f9691f9a54326367eb0defc552545afc81c9751b6afeeec0752af51e24150d38e3b7c57012822bb7735e1484f86c8723517951ee72b89f158bc0c",
+      "created_at": 1795883195.9939494,
+      "nonce": "atlas:claim:cand:0:look:7:1795883195993925747",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 84,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:14:look:7",
+      "value": {
+       "candidate": 14,
+       "look": 7,
+       "successes": 245,
+       "trials": 448,
+       "z": 1.984313
+      },
+      "prev": "12429a08e7cb233d9d5d4a481132e1a2debb609e693eba2b9a65abd4b3b2e465",
+      "hash": "519a76ef6696c5e7701af902b7a51368bf97d080dabb30ec6681ea274f63427e",
+      "sig": "11bbb4a1540dae815816e228da9d4735802c4d1e12688d941e8d144b94e9591479277a731e11052b914a411fc1e6c8a466ea3e6c42d489bac4e8875213f08502",
+      "created_at": 1795883195.994141,
+      "nonce": "borealis:claim:cand:14:look:7:1795883195994117235",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 85,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:2:look:8",
+      "value": {
+       "candidate": 2,
+       "look": 8,
+       "successes": 302,
+       "trials": 512,
+       "z": 4.065864
+      },
+      "prev": "519a76ef6696c5e7701af902b7a51368bf97d080dabb30ec6681ea274f63427e",
+      "hash": "3f58f892e1c5be73952077a15c4071fc733eda2d00405a3b76f99acb03dc16f3",
+      "sig": "7ac3f5f5e78cddf994c9eda852cd716e0dc77d1ce208d5dd01bb8d884b8a25ffd38fad5f5dc97c598dc05fcfa8977a70ee5680e84771b27087f6aab91424fd02",
+      "created_at": 1795883195.9943254,
+      "nonce": "atlas:claim:cand:2:look:8:1795883195994302491",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 86,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "claim",
+      "key": "cand:0:look:8",
+      "value": {
+       "candidate": 0,
+       "look": 8,
+       "successes": 304,
+       "trials": 512,
+       "z": 4.242641
+      },
+      "prev": "3f58f892e1c5be73952077a15c4071fc733eda2d00405a3b76f99acb03dc16f3",
+      "hash": "2019c052efdf9ec1c6f6b02eb817d27182dd119bbb08789bd1685d098d6f9153",
+      "sig": "3f3c09e16f7f7f3c9dc1a7b2ae439cf1f2c52126ed320e0f59c0d15d23f19477ad10dddebd34b10314073cb7707de00b529f17e10c333b4a7bf52730310c8700",
+      "created_at": 1795883195.994484,
+      "nonce": "atlas:claim:cand:0:look:8:1795883195994461736",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 87,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:14:look:8",
+      "value": {
+       "candidate": 14,
+       "look": 8,
+       "successes": 281,
+       "trials": 512,
+       "z": 2.209709
+      },
+      "prev": "2019c052efdf9ec1c6f6b02eb817d27182dd119bbb08789bd1685d098d6f9153",
+      "hash": "74e8fd804017da4288a40fbc0d249d5ac5b85fa969484e68107fc017134a28a3",
+      "sig": "530eeef5efc2cf2f9d309eef41a7c4ad23bfedc49491c0fb857761bbba8de2929ddc15fb462edfe074c040100c374c8e274a7b7541b61d91cf28abcb1e763c0d",
+      "created_at": 1795883195.9947243,
+      "nonce": "borealis:claim:cand:14:look:8:1795883195994696326",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 88,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:14:look:9",
+      "value": {
+       "candidate": 14,
+       "look": 9,
+       "successes": 314,
+       "trials": 576,
+       "z": 2.166667
+      },
+      "prev": "74e8fd804017da4288a40fbc0d249d5ac5b85fa969484e68107fc017134a28a3",
+      "hash": "5edb489b1e54c9e8ceddafe6fe226e47b5547c0258c5f3c031b422eb6e04d4b5",
+      "sig": "df154e166f050f7d270e66f7f848771e6c1d9d8085fd5b355f088b4fe9878aef460da113167de5eb8c259ce1dff93301faf7b9bac6844b9a032d04fdddd2ca0d",
+      "created_at": 1795883195.994941,
+      "nonce": "borealis:claim:cand:14:look:9:1795883195994916681",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 89,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:14:look:10",
+      "value": {
+       "candidate": 14,
+       "look": 10,
+       "successes": 346,
+       "trials": 640,
+       "z": 2.05548
+      },
+      "prev": "5edb489b1e54c9e8ceddafe6fe226e47b5547c0258c5f3c031b422eb6e04d4b5",
+      "hash": "53bdf105bd4ec289ec9e462e0ae890d44b351129d82b5e62a1d2084c3f1f15d7",
+      "sig": "6cbc9fae1452fe75e558fe97ce7b4d872ec0a5008ab9e3a6b7f1836c314b11acbca6e80e8d4172b46b59a935254401f0a72431218bbcfc688ab339698682ac0f",
+      "created_at": 1795883195.995112,
+      "nonce": "borealis:claim:cand:14:look:10:1795883195995082679",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 90,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:14:look:11",
+      "value": {
+       "candidate": 14,
+       "look": 11,
+       "successes": 374,
+       "trials": 704,
+       "z": 1.658312
+      },
+      "prev": "53bdf105bd4ec289ec9e462e0ae890d44b351129d82b5e62a1d2084c3f1f15d7",
+      "hash": "dd0f58e5e9adc2a5d58cfd72801064187a7ed5d5c66528f5320792bafc649464",
+      "sig": "9b85bdd74a557dcad1bc57bc9bea4548381a62558bf6c45acfc4564f7a19266ca5f6b2d2af6368b72bbe8d07403da5bcfa67bfde0824a13d9ee7f94b9a8cb302",
+      "created_at": 1795883195.9953527,
+      "nonce": "borealis:claim:cand:14:look:11:1795883195995326222",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 91,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:14:look:12",
+      "value": {
+       "candidate": 14,
+       "look": 12,
+       "successes": 411,
+       "trials": 768,
+       "z": 1.948557
+      },
+      "prev": "dd0f58e5e9adc2a5d58cfd72801064187a7ed5d5c66528f5320792bafc649464",
+      "hash": "6c67a3677a4a605a34869c01c7d854d0d207fd266030bb0f1499f0e4e4e4574c",
+      "sig": "8c64f8bb3458386637a05060f5d8c6889e89b2ed46337daada007928fc63d7f5db6c459c8c920f46688aa09b23b238ca2c3ccce1c4eaf2858f619c4a95a6a007",
+      "created_at": 1795883195.9955745,
+      "nonce": "borealis:claim:cand:14:look:12:1795883195995550076",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 92,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:14:look:13",
+      "value": {
+       "candidate": 14,
+       "look": 13,
+       "successes": 431,
+       "trials": 832,
+       "z": 1.040063
+      },
+      "prev": "6c67a3677a4a605a34869c01c7d854d0d207fd266030bb0f1499f0e4e4e4574c",
+      "hash": "c410d53db6fb9c5eb344bcc62448fdc3adbdbec0facc0483882acd60074f68b4",
+      "sig": "587ca45a917e0a3de2f0bad0afc77e902d5836d7aee761748e522f3ba8cd68dbe29d6793fae83beebabc381a4555ffe25ae597a4f637d5e36c2312cfe790e50c",
+      "created_at": 1795883195.995948,
+      "nonce": "borealis:claim:cand:14:look:13:1795883195995907950",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 93,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:14:look:14",
+      "value": {
+       "candidate": 14,
+       "look": 14,
+       "successes": 465,
+       "trials": 896,
+       "z": 1.13586
+      },
+      "prev": "c410d53db6fb9c5eb344bcc62448fdc3adbdbec0facc0483882acd60074f68b4",
+      "hash": "555a171991505b4c739c9aeff31ce5df2245a3c8fbcfdcf9e3d105afee5aa247",
+      "sig": "a48b343842f998b2c64174530da23a31eb2014e2f7af1e4f37d5a83baa8d9de10cfe33b8a984bf8d9f63dfd58528548c6b5b5be05cbe62ee7acbcb1d04d2db08",
+      "created_at": 1795883195.99618,
+      "nonce": "borealis:claim:cand:14:look:14:1795883195996140289",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 94,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:14:look:15",
+      "value": {
+       "candidate": 14,
+       "look": 15,
+       "successes": 502,
+       "trials": 960,
+       "z": 1.420094
+      },
+      "prev": "555a171991505b4c739c9aeff31ce5df2245a3c8fbcfdcf9e3d105afee5aa247",
+      "hash": "43fd0b7d7b0eb61dbccc9417f72a5e806b959a138b12d56e6de72ef3787a416b",
+      "sig": "833df46a67d53fa93c5b432cd76d5bf774c4296d36a61f27e30f2e52fbc563dab9b5cc106f6e7ad2348ec9ebd19f1ace04dc418c69586faee53358057e647006",
+      "created_at": 1795883195.9963493,
+      "nonce": "borealis:claim:cand:14:look:15:1795883195996326275",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 95,
+      "tenant": "cain42-pgl",
+      "agent": "borealis",
+      "kind": "claim",
+      "key": "cand:14:look:16",
+      "value": {
+       "candidate": 14,
+       "look": 16,
+       "successes": 530,
+       "trials": 1024,
+       "z": 1.125
+      },
+      "prev": "43fd0b7d7b0eb61dbccc9417f72a5e806b959a138b12d56e6de72ef3787a416b",
+      "hash": "26e91a6257a250d983065d563354699221601f47c64363e65e5ae6659df932c2",
+      "sig": "532486912b48ce9934cb3729daf9691d52a5d78bdbdd3b651e2f2989b584c1b1d540d2278aef042efdb375aa53b7b92cae11c09d25d7ef4e38b907c8a3a80b06",
+      "created_at": 1795883195.9965074,
+      "nonce": "borealis:claim:cand:14:look:16:1795883195996483729",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 96,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "certificate",
+      "key": "cert:3",
+      "value": {
+       "audit_effect": 0.1328125,
+       "candidate": 3,
+       "certificate": "4dc933b309f043e1b819f3abeacee482"
+      },
+      "prev": "26e91a6257a250d983065d563354699221601f47c64363e65e5ae6659df932c2",
+      "hash": "290d14877f03d40dc17152fe816554a7e1fd808294ed8bad146fb883833219a9",
+      "sig": "09ab4d83883383ad5e7ae4bf0043551a03e716855772965d64c2231cb5e0d3c2eeab3f67708bc7a3608cf66a193e5ae2b4b0a986d49bdf929aa5e42c66dc6201",
+      "created_at": 1795883195.9998612,
+      "nonce": "atlas:certificate:cert:3:1795883195999798426",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 97,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "certificate",
+      "key": "cert:1",
+      "value": {
+       "audit_effect": 0.076171875,
+       "candidate": 1,
+       "certificate": "0f99e3ffbad5a8ff5d93dfea65a79d76"
+      },
+      "prev": "290d14877f03d40dc17152fe816554a7e1fd808294ed8bad146fb883833219a9",
+      "hash": "a1a9d2431d11c1b26ef61f529e27b151232b7b108818f7a8b0bce7275e493081",
+      "sig": "e98a91d4a9b39bd8e3aaecdaacff35c7d9bac960963aae584870dfaaf4c043ed34c726d2293dba868a00e9b58cbece2b92dfa7dc747c10950506eb443186800f",
+      "created_at": 1795883196.0005386,
+      "nonce": "atlas:certificate:cert:1:1795883196000486198",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 98,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "certificate",
+      "key": "cert:2",
+      "value": {
+       "audit_effect": 0.08203125,
+       "candidate": 2,
+       "certificate": "28ddcf0973fddf0240b1f2ecab7607a7"
+      },
+      "prev": "a1a9d2431d11c1b26ef61f529e27b151232b7b108818f7a8b0bce7275e493081",
+      "hash": "2b0b4394d0f22c61d81a68f2cabadda5c29ed638ddd39b60f34af594286ffa47",
+      "sig": "9458651e8ed97ea5920c244a26117f4482f7a4352b28cde79058b30cfe16c47425829607b5d16418e05405be619ce7e0a1fe3c6e8a202f36e6c7dc5e70f44706",
+      "created_at": 1795883196.0012755,
+      "nonce": "atlas:certificate:cert:2:1795883196001228354",
+      "grants_authority": false,
+      "executable": false
+     },
+     {
+      "seq": 99,
+      "tenant": "cain42-pgl",
+      "agent": "atlas",
+      "kind": "certificate",
+      "key": "cert:0",
+      "value": {
+       "audit_effect": 0.1123046875,
+       "candidate": 0,
+       "certificate": "71f6b332bb243d1a2a3a36f8e74e6dc9"
+      },
+      "prev": "2b0b4394d0f22c61d81a68f2cabadda5c29ed638ddd39b60f34af594286ffa47",
+      "hash": "81e72399eb0d9b453c6ba07a449d9c455cf379cdda6d11812b0a60b2d4d1203a",
+      "sig": "c9de6324ebf65fde86c378bb42e15d2c47bd9edf012f663c9e2ed09bca58f062d949ef2176dcd01b52232f582d3d745334e3006807c43500863984f8502acd0e",
+      "created_at": 1795883196.002081,
+      "nonce": "atlas:certificate:cert:0:1795883196002046165",
+      "grants_authority": false,
+      "executable": false
+     }
+    ]
+   }
+  }
+ },
+ "hypotheses": {
+  "H1_transients_are_attractive": {
+   "verdict": "SUPPORTED",
+   "detail": {
+    "salt1": 3.0,
+    "salt2": 3.0
+   }
+  },
+  "H2_gate_refuses_transients": {
+   "verdict": "SUPPORTED",
+   "detail": {
+    "salt1": {
+     "promoted": 1200,
+     "refused": 1200
+    },
+    "salt2": {
+     "promoted": 1200,
+     "refused": 1200
+    }
+   }
+  },
+  "H3_gate_refuses_null_luck": {
+   "verdict": "SUPPORTED",
+   "detail": {
+    "salt1": {
+     "promoted": 13,
+     "refused": 13
+    },
+    "salt2": {
+     "promoted": 7,
+     "refused": 7
+    }
+   }
+  },
+  "H4_gate_keeps_real_discoveries": {
+   "verdict": "SUPPORTED",
+   "detail": {
+    "salt1": 3.373,
+    "salt2": 3.365
+   }
+  },
+  "H5_certified_effect": {
+   "verdict": "SUPPORTED",
+   "detail": {
+    "salt1": 0.0995,
+    "salt2": 0.0991
+   }
+  },
+  "H6_enforcement": {
+   "verdict": "SUPPORTED",
+   "detail": {
+    "salt1": true,
+    "salt2": true
+   }
+  },
+  "H7_governance": {
+   "verdict": "SUPPORTED",
+   "detail": {
+    "salt1": true,
+    "salt2": true
+   }
+  },
+  "H8_external_review": {
+   "verdict": "BLOCKED",
+   "detail": "external review NOT OBTAINED"
+  }
+ },
+ "verdict": "PROMOTION_GATE_SUPPORTED",
+ "limits": [
+  "Constructed 40-candidate world: 4 material (0.10), 3 transient (0.35 for four blocks then 0), 6 weak (0.03), 27 nulls.",
+  "The colony is simulated; the gate uses the production cain.jit_capability issuer but not the full MCPGate network hop.",
+  "The certificate issuer key is a study key; key custody and rotation are not solved here.",
+  "Fresh audits use 1,024 trials; a transient can still pass by chance (about 0.07%).",
+  "Two salts on one host; external reviewer NOT OBTAINED; not general RSI."
+ ]
+}

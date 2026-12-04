@@ -1,0 +1,138 @@
+{
+ "schema": "cain42.e392m.run_report.v1",
+ "evolution": "E392-M",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-26T18:45:10Z",
+ "verdict": "TWO_HOST_ENCRYPTED_MEMORY_SUPPORTED",
+ "hypotheses": {
+  "H1_two_host_replication": {
+   "verdict": "SUPPORTED",
+   "local_sha": "715a2a7472b671dceebbeb6a164c74b8d299abc070b7611000652cb7b816e7b1",
+   "remote_sha": "715a2a7472b671dceebbeb6a164c74b8d299abc070b7611000652cb7b816e7b1",
+   "identical": true,
+   "lines_before": 10,
+   "lines": 11,
+   "identical_after": true
+  },
+  "H2_quorum_seal": {
+   "verdict": "SUPPORTED",
+   "sequence": 1
+  },
+  "H3_independent_replica_audit": {
+   "verdict": "SUPPORTED",
+   "audit": [
+    0,
+    [
+     "10/10 checks passed"
+    ]
+   ]
+  },
+  "H4_divergence_detected": {
+   "verdict": "SUPPORTED"
+  },
+  "H5_encrypted_at_rest": {
+   "verdict": "SUPPORTED",
+   "export": {
+    "has_plaintext": false,
+    "has_ciphertext": true,
+    "has_keys": false
+   }
+  },
+  "H6_true_erasure": {
+   "verdict": "SUPPORTED",
+   "target": "deb133e5ad477306179574a16bf839760caec1bf3c9c7181e8c590d012c9b449",
+   "tombstone": "a1f796384f3bb2ecfbbc8e8a704ea96839d88be855122c57b89149e20afd5048",
+   "decrypt_after": "KEY_DESTROYED",
+   "marker_absent_local": true,
+   "marker_absent_keys": true,
+   "marker_absent_remote": true,
+   "tombstone_targets": true,
+   "decrypt_retained": true
+  },
+  "H7_external_review": {
+   "verdict": "BLOCKED",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "measurements": {
+  "before": {
+   "entries": 10,
+   "head": "9670ac1cc20d30434b6c543a45fef5b61d86cacd53689fef995c98d79e7155cf",
+   "decrypt_first": true
+  },
+  "replication": {
+   "local_sha": "715a2a7472b671dceebbeb6a164c74b8d299abc070b7611000652cb7b816e7b1",
+   "remote_sha": "715a2a7472b671dceebbeb6a164c74b8d299abc070b7611000652cb7b816e7b1",
+   "identical": true,
+   "lines_before": 10,
+   "lines": 11,
+   "identical_after": true
+  },
+  "erasure": {
+   "target": "deb133e5ad477306179574a16bf839760caec1bf3c9c7181e8c590d012c9b449",
+   "tombstone": "a1f796384f3bb2ecfbbc8e8a704ea96839d88be855122c57b89149e20afd5048",
+   "decrypt_after": "KEY_DESTROYED",
+   "marker_absent_local": true,
+   "marker_absent_keys": true,
+   "marker_absent_remote": true,
+   "tombstone_targets": true,
+   "decrypt_retained": true
+  },
+  "seal": {
+   "status": 200,
+   "head": "a1f796384f3bb2ecfbbc8e8a704ea96839d88be855122c57b89149e20afd5048",
+   "sequence": 1,
+   "verify": "NOTARIZED"
+  },
+  "fetch": {
+   "lines": 11,
+   "identical": true
+  },
+  "audit": {
+   "remote": [
+    0,
+    [
+     "10/10 checks passed"
+    ]
+   ],
+   "remote_with_export": [
+    0,
+    [
+     "10/10 checks passed"
+    ]
+   ]
+  },
+  "export": {
+   "has_plaintext": false,
+   "has_ciphertext": true,
+   "has_keys": false
+  },
+  "divergence": {
+   "detected": true,
+   "audit": [
+    1,
+    [
+     "9/10 checks passed"
+    ]
+   ],
+   "restored": true
+  }
+ },
+ "limits": [
+  "Two hosts in the same administrative domain (local + 45.76.169.191); the quorum is four real in-process PBFT engines, not the WAN cluster.",
+  "The log is a JSONL file appended over SSH; a write is accepted only if both appends succeed, but there is no distributed transaction across the two files.",
+  "Erasure is at the key level: the per-record data key is destroyed and the ciphertext is not scrubbed from the log. True byte-level erasure needs key rotation and compaction and is not claimed.",
+  "The key store is a JSON file on both hosts; a host that kept a copy of the key could still decrypt. Key custody is not solved.",
+  "The auditor proves integrity and quorum binding, not the truth of a record.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit."
+ ],
+ "external_review": "NOT_OBTAINED",
+ "resources": {
+  "model_calls": 0,
+  "api_spend_usd": 0.0,
+  "hosts": 2,
+  "engines": 4,
+  "quorum": 3,
+  "entries": 11
+ }
+}

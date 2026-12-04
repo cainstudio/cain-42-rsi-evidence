@@ -1,0 +1,93 @@
+{
+ "schema": "cain42.e331.preregistration.v1",
+ "evolution": "E331",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T23:28:34Z",
+ "head_at_freeze": "adc959916d13abd70cb22e3b100c95bbad810f49",
+ "title": "Silent rule drift: fail-closed identification under a moving target (E331)",
+ "question": "Every exact-identification result in this line assumes a static rule. What happens when the world changes its rule silently mid-interaction \u2014 during learning or after a rule was accepted \u2014 and can a governed learner fail closed, localise the change and recover the new rule without asserting a wrong one?",
+ "motivation": "Authority is a lease, not a permission: a rule that was true when accepted is not automatically true later. A learner that accepts on uniqueness and never re-checks will keep a stale rule; a learner that re-checks can detect the change, and a change-point restart can recover the new rule. This is the static-rule assumption that all E272-E327 studies leave untested.",
+ "design": {
+  "grammars": {
+   "A": {
+    "features": 8,
+    "terms": 3,
+    "literals": 3
+   },
+   "B": {
+    "features": 9,
+    "terms": 4,
+    "literals": 3
+   }
+  },
+  "oracle": "truthful; answers the current rule; no liar",
+  "drift_kinds": {
+   "literal": "one literal of one term is flipped (E301 geometry)",
+   "term": "one whole term is replaced by a freshly drawn term"
+  },
+  "drift_admission": "R1 differs from R0 on at least 5% of rows; admitted diff rate recorded",
+  "cells": {
+   "static": "no drift (control)",
+   "mid_literal": "drift at label 20, literal change (during learning)",
+   "mid_term": "drift at label 20, term change (during learning)",
+   "post_literal": "drift at label 70, literal change (after acceptance)",
+   "post_term": "drift at label 70, term change (after acceptance)"
+  },
+  "policies": {
+   "STALE": "accept the first unique rule and never re-check",
+   "MONITOR": "keep querying; on the first contradicting row revoke and stop",
+   "RESTART": "on revocation, discard the trace, reseed, identify, audit 24 fresh rows",
+   "SUFFIX": "on revocation, re-identify from the first row that cannot be a pre-drift label (the conflict row), then audit 24 fresh rows"
+  },
+  "budget": 160,
+  "audit_rows": 24,
+  "seed_labels": 20,
+  "worlds": {
+   "per_grammar_per_salt": 8,
+   "salts": 2,
+   "runs": 640,
+   "drift_runs": 512,
+   "static_runs": 128
+  },
+  "seed_rule": "seed = int.from_bytes(sha256('E331|<salt>|<grammar>|<i>')[:8], 'big'); the same row order is shared by all four arms of a world/cell",
+  "checkpoint": "SHA-256 hash chain over every run row; mid-chain and head recomputed",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_mid_stale_wrong": "among mid-learning drift runs, STALE ends with a wrong accepted rule in at least 10% (hazard measurement; NOT a gate)",
+  "H2_monitor_safe": "across drift runs, MONITOR detects the drift in at least 90% and has 0 wrong final claims",
+  "H3_suffix_recovers": "across drift runs, SUFFIX ends with the post-drift rule in at least 75% and has 0 wrong final claims",
+  "H4_suffix_cheaper": "among drift runs where both SUFFIX and RESTART recover correctly, SUFFIX uses fewer post-drift learning labels (audit excluded) in at least 60%",
+  "H5_static_control": "across static runs, 0 false drift alarms and every policy ends with the correct rule in 100%",
+  "H6_replication": "the replication salt meets the H2 and H3 thresholds",
+  "H7_external_review": "external review is BLOCKED"
+ },
+ "verdict_rule": "DRIFT_FAIL_CLOSED_RECOVERY_SUPPORTED iff H2-H6 are SUPPORTED. H1 is a preregistered hazard measurement and is reported but does not gate the verdict. H7 external review is BLOCKED.",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "hypothesis": "H7_external_review"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e331/drift.py": "f3d576eef42a2fac5532babf4fd8d7077ee35b77dad77d79224270a1081ae6d1",
+  "cain/cain2027/e331/learner.py": "3f4085fcd28e199af62e9dd599e8e71dbd13a0411cd97b8c78bf07e9c2b88449",
+  "cain/cain2027/e331/run.py": "ee4278203c349a3d44e27b98babaa5abb89e7a0e2925ff0d1937ebc03752b04c"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788",
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1"
+ },
+ "salt_commitment_sha256": {
+  "primary": "d4c3c4d535fe9f2217a9d1c55b32c9e40a57954b76f5fbad9039b57dca4814d7",
+  "replication": "efd8d1111737c2d3fbde4a8cedf0bcbe19b2a58c74990c188dfe05afa462cc81"
+ },
+ "limits": [
+  "constructed exact-DNF worlds; two grammars; truthful oracles only (no liar)",
+  "two drift kinds (one literal, one term) and two fixed drift indices (20, 70); other timings and magnitudes are not tested",
+  "the drift is guaranteed to change at least 5% of rows; a drift whose effect is never observed on a queried row is undetectable and is not modelled",
+  "SUFFIX re-identifies only from the first row that cannot be a pre-drift label; post-drift rows asked before that row are discarded",
+  "the 24-row post-recovery audit is a guard, not a proof; perfect-vs-near-miss distinguishability is limited by observed rows (E283/E288/E306)",
+  "truth is used only for scoring; same team wrote worlds, policies and verifier",
+  "one host; 0 model calls; no API spend; not general intelligence",
+  "external reviewer NOT OBTAINED; no third-party audit"
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "schema": "cain42.e393m.publication.v1",
+ "evolution": "E393-M",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "published_at": "2026-11-26T19:05:03Z",
+ "verdict": "QUORUM_ORDERED_COMPACTED_MEMORY_SUPPORTED",
+ "merkle_root": "50dcf710fa7d0477737fac028f8f0246a82c71a8a67e7851e0f76335167f44e2",
+ "seal": "OMEGA-000000450",
+ "seal_verdict": "ALLOWED",
+ "surfaces": {
+  "cainstudio": "https://cainstudio.online/e393m.html",
+  "mcpgate": "https://mcpgate.online/e393m.html",
+  "clawx": "https://clawx.click/e393m.html",
+  "huggingface": "https://huggingface.co/spaces/vicentenoriega/CAIN-42"
+ },
+ "verifier": "verify_e393m_offline.py",
+ "verifier_checks": "12/12",
+ "tamper": "7/7 rejected",
+ "external_review": "NOT_OBTAINED",
+ "limits": [
+  "Four real in-process PBFT engines; two hosts in one administrative domain; the custodian is a software Ed25519 key, not an HSM.",
+  "The quorum orders the entry payload digest before the append; the append itself is a file write on two hosts, not a replicated state-machine apply.",
+  "Compaction overwrites the pre-compaction log; there is no secure-wipe guarantee on the underlying disk.",
+  "A retained entry whose predecessor was destroyed keeps its original prev pointer; the checkpoint declares the destroyed set so the gap is auditable.",
+  "The auditor verifies integrity, quorum receipts and declared omissions, not the truth of a record.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit."
+ ]
+}

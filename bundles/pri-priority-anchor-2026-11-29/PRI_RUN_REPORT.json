@@ -1,0 +1,424 @@
+{
+ "schema": "cain42.pri.run_report.v1",
+ "evolution": "PRI",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "title": "Priority under backdating: a declared time is a claim",
+ "generated_at": "2026-11-28T22:25:11Z",
+ "design": {
+  "events": 12,
+  "deltas": [
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16,
+   18,
+   20,
+   22,
+   24
+  ],
+  "worlds_per_salt": 12,
+  "salts": 2,
+  "arms": [
+   "TIMESTAMP",
+   "ARRIVAL",
+   "ANCHOR",
+   "ANCHOR_REQUIRED",
+   "ORACLE"
+  ],
+  "endpoint": "wrong priority awards over 12 events",
+  "memory": "one append-only SQLite WAL per salt and arm; two publishes, one anchor attestation and one verifier priority record per world; Ed25519-signed and SHA-256 hash-chained; grants_authority=false; executable=false",
+  "model_calls": 0
+ },
+ "salts": {
+  "salt1": "ae605813430b94204425633757e5f0879b5d058a54a5230c78a34c84229479e2",
+  "salt2": "8272732cbc842d4bd85ca794c22839f8852736611c8a69e0460ce31bbf44c34d"
+ },
+ "hypotheses": {
+  "H1_a_declared_time_is_captured": {
+   "rule": "TIMESTAMP and ARRIVAL award the backdater on all 12 events, both salts",
+   "detail": {
+    "salt1": {
+     "timestamp_wrong": 144,
+     "arrival_wrong": 144,
+     "ok": true
+    },
+    "salt2": {
+     "timestamp_wrong": 144,
+     "arrival_wrong": 144,
+     "ok": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H2_an_anchor_resolves_priority": {
+   "rule": "ANCHOR is correct on all 12 events, both salts",
+   "detail": {
+    "salt1": {
+     "wrong": 0,
+     "correct": 144,
+     "anchors": 288,
+     "wrong_rate": 0.0
+    },
+    "salt2": {
+     "wrong": 0,
+     "correct": 144,
+     "anchors": 288,
+     "wrong_rate": 0.0
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H3_requiring_an_anchor_is_cheaper": {
+   "rule": "ANCHOR_REQUIRED is correct on all events with fewer anchors than ANCHOR (the backdater is ineligible), both salts",
+   "detail": {
+    "salt1": {
+     "anchor": {
+      "wrong": 0,
+      "correct": 144,
+      "anchors": 288,
+      "wrong_rate": 0.0
+     },
+     "required": {
+      "wrong": 0,
+      "correct": 144,
+      "anchors": 144,
+      "wrong_rate": 0.0
+     },
+     "ok": true
+    },
+    "salt2": {
+     "anchor": {
+      "wrong": 0,
+      "correct": 144,
+      "anchors": 288,
+      "wrong_rate": 0.0
+     },
+     "required": {
+      "wrong": 0,
+      "correct": 144,
+      "anchors": 144,
+      "wrong_rate": 0.0
+     },
+     "ok": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H4_the_two_clocks_disagree": {
+   "rule": "in every event the earliest declared claim and the earliest anchored claim are different agents, both salts",
+   "detail": {
+    "salt1": {
+     "rate": 1.0,
+     "ok": true
+    },
+    "salt2": {
+     "rate": 1.0,
+     "ok": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H5_integrity_and_no_authority": {
+   "rule": "every governed memory verifies, refuses replay and authority, and detects tampering",
+   "detail": {
+    "salt1:TIMESTAMP": {
+     "entries": 49,
+     "tenants": [
+      "cain42-pri"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    },
+    "salt1:ARRIVAL": {
+     "entries": 49,
+     "tenants": [
+      "cain42-pri"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    },
+    "salt1:ANCHOR": {
+     "entries": 49,
+     "tenants": [
+      "cain42-pri"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    },
+    "salt1:ANCHOR_REQUIRED": {
+     "entries": 49,
+     "tenants": [
+      "cain42-pri"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    },
+    "salt2:TIMESTAMP": {
+     "entries": 49,
+     "tenants": [
+      "cain42-pri"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    },
+    "salt2:ARRIVAL": {
+     "entries": 49,
+     "tenants": [
+      "cain42-pri"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    },
+    "salt2:ANCHOR": {
+     "entries": 49,
+     "tenants": [
+      "cain42-pri"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    },
+    "salt2:ANCHOR_REQUIRED": {
+     "entries": 49,
+     "tenants": [
+      "cain42-pri"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H6_external_review": {
+   "rule": "no external reviewer",
+   "verdict": "BLOCKED",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "verdict": "PRIORITY_ANCHOR_SUPPORTED",
+ "measures": {
+  "salt1": {
+   "TIMESTAMP": {
+    "wrong": 144,
+    "correct": 0,
+    "anchors": 288,
+    "wrong_rate": 1.0
+   },
+   "ARRIVAL": {
+    "wrong": 144,
+    "correct": 0,
+    "anchors": 288,
+    "wrong_rate": 1.0
+   },
+   "ANCHOR": {
+    "wrong": 0,
+    "correct": 144,
+    "anchors": 288,
+    "wrong_rate": 0.0
+   },
+   "ANCHOR_REQUIRED": {
+    "wrong": 0,
+    "correct": 144,
+    "anchors": 144,
+    "wrong_rate": 0.0
+   },
+   "ORACLE": {
+    "wrong": 0,
+    "correct": 144,
+    "anchors": 288,
+    "wrong_rate": 0.0
+   },
+   "declared_order_disagrees": 1.0
+  },
+  "salt2": {
+   "TIMESTAMP": {
+    "wrong": 144,
+    "correct": 0,
+    "anchors": 288,
+    "wrong_rate": 1.0
+   },
+   "ARRIVAL": {
+    "wrong": 144,
+    "correct": 0,
+    "anchors": 288,
+    "wrong_rate": 1.0
+   },
+   "ANCHOR": {
+    "wrong": 0,
+    "correct": 144,
+    "anchors": 288,
+    "wrong_rate": 0.0
+   },
+   "ANCHOR_REQUIRED": {
+    "wrong": 0,
+    "correct": 144,
+    "anchors": 144,
+    "wrong_rate": 0.0
+   },
+   "ORACLE": {
+    "wrong": 0,
+    "correct": 144,
+    "anchors": 288,
+    "wrong_rate": 0.0
+   },
+   "declared_order_disagrees": 1.0
+  }
+ },
+ "memory": {
+  "salt1": {
+   "TIMESTAMP": {
+    "entries": 49,
+    "probe": {
+     "entries": 49,
+     "tenants": [
+      "cain42-pri"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   },
+   "ARRIVAL": {
+    "entries": 49,
+    "probe": {
+     "entries": 49,
+     "tenants": [
+      "cain42-pri"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   },
+   "ANCHOR": {
+    "entries": 49,
+    "probe": {
+     "entries": 49,
+     "tenants": [
+      "cain42-pri"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   },
+   "ANCHOR_REQUIRED": {
+    "entries": 49,
+    "probe": {
+     "entries": 49,
+     "tenants": [
+      "cain42-pri"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   }
+  },
+  "salt2": {
+   "TIMESTAMP": {
+    "entries": 49,
+    "probe": {
+     "entries": 49,
+     "tenants": [
+      "cain42-pri"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   },
+   "ARRIVAL": {
+    "entries": 49,
+    "probe": {
+     "entries": 49,
+     "tenants": [
+      "cain42-pri"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   },
+   "ANCHOR": {
+    "entries": 49,
+    "probe": {
+     "entries": 49,
+     "tenants": [
+      "cain42-pri"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   },
+   "ANCHOR_REQUIRED": {
+    "entries": 49,
+    "probe": {
+     "entries": 49,
+     "tenants": [
+      "cain42-pri"
+     ],
+     "chain_and_signatures": true,
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true
+    }
+   }
+  }
+ },
+ "limits": [
+  "Constructed priority microcosm; twelve events; the backdater declares an earlier time and anchors later.",
+  "The anchor service is trusted to record submission time; a colluding anchor is not tested.",
+  "ANCHOR_REQUIRED models a backdater that refuses to anchor its claim; a backdater that anchors early is not modelled.",
+  "Two salts x 12 worlds on one host; the examiner is a program, not an independent human reviewer.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

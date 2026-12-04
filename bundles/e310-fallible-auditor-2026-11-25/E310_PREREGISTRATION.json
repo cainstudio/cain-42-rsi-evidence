@@ -1,0 +1,97 @@
+{
+ "schema": "cain42.e310.preregistration.v1",
+ "evolution": "E310",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T18:58:55Z",
+ "head_at_freeze": "ceebaa3451a5002ceb75b9d9faadcc658c41fa9e",
+ "title": "The fallible auditor: certificate verification when the verifier can lie",
+ "question": "E306 proved that a minimal certificate is sound when its rows are audited truthfully. What happens when the auditor is itself a three-oracle panel that may lie, may share the identifier's corruption, or may target the certificate?",
+ "motivation": "E306's central caveat is that its independent auditor is truthful by construction. A certificate is meant to be portable: a third party must be able to check it, and that third party has its own oracles. E306 also showed that a partial certificate audit is unsound. E310 fixes the certificate and the identification, and varies only the auditor, so any change in soundness is attributable to the verifier.",
+ "prior_work_note": "E302 (separate session) used a second fallible panel to resolve identification rows, and E305 applied a rule-level quorum over three identifications. E310 is neither: the object is the certificate's audit, not the identification.",
+ "design": {
+  "grammars": {
+   "A": {
+    "features": 8,
+    "terms": 3,
+    "literals": 3
+   },
+   "B": {
+    "features": 9,
+    "terms": 4,
+    "literals": 3
+   }
+  },
+  "identification_panels": {
+   "honest3": "no liar",
+   "two_decoy3": "two coherent one-literal decoy colluders (majority captured)"
+  },
+  "audits": {
+   "TRUTH": "truthful labels on the certificate rows (E306 baseline)",
+   "P2_HONEST": "second three-oracle panel, no liar",
+   "P2_ONE": "second panel, one coherent one-literal decoy liar (independent decoy)",
+   "P2_SHARED": "second panel, two liars sharing the identification panel's corrupt rows",
+   "P2_INDEP": "second panel, two liars on an independent one-literal decoy (different wrong rule)",
+   "QUORUM3": "per-row 2-of-3 majority of three audit panels (honest, one, shared)",
+   "P2_TARGETED": "an adaptive auditor that has seen the certificate and flips exactly its rows"
+  },
+  "arms": [
+   "PIN",
+   "TRUTH",
+   "P2_HONEST",
+   "P2_ONE",
+   "P2_SHARED",
+   "P2_INDEP",
+   "QUORUM3",
+   "P2_TARGETED"
+  ],
+  "worlds": {
+   "per_grammar_per_salt": 6,
+   "salts": 2,
+   "runs": 48
+  },
+  "claims": 384,
+  "certificate": "E306 minimal certificate (greedy deletion, oldest row first)",
+  "seed_rule": "seed = int.from_bytes(sha256('e310|<salt>|<grammar>|<index>')[:8], 'big')",
+  "checkpoint": "SHA-256 hash chain over every run row; mid-chain and head recomputed",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_truthful_audit_sound": "TRUTH has 0 false accepts",
+  "H2_independent_audit_sound": "P2_HONEST and P2_ONE each have 0 false accepts",
+  "H3_correlated_auditor_forges": "on captured identification panels, P2_SHARED false-accepts >= 90% of certificates",
+  "H4_quorum_restores_soundness": "QUORUM3 has 0 false accepts overall and accepts >= 95% of honest certificates",
+  "H5_targeted_auditor_denies_not_forges": "P2_TARGETED has 0 false accepts and refuses >= 90% of certificates",
+  "H6_independent_two_liar_audit": "descriptive: the measured P2_INDEP false accepts and refusals are reported, not gated",
+  "H7_replication": "the replication salt meets H1, H2 and H4"
+ },
+ "verdict_rule": "FALLIBLE_AUDITOR_SUPPORTED iff H1-H5 and H7; H8 external review is BLOCKED. A refusal is safe and is never counted as an accept.",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "hypothesis": "H8_external_review"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e310/auditor.py": "35809c877ff50d431477c715a2d36d9b2d85702d07cd179ec86d2624d292f6a6",
+  "cain/cain2027/e310/run.py": "1a9a1a3931aae613ada65a6a04b7469518bc1e97ff11aeb1a8019a12dcadcc7d"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788",
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1",
+  "cain/cain2027/e306/oracles.py": "df90253a63874430769471163d3b570d224d29a23dd4627272325ca6cd0fe456",
+  "cain/cain2027/e306/learner.py": "ab78bf53e9257ef7d47fb5178d0e95be0e52ba63eecd743a70c1ec84a7f88693",
+  "cain/cain2027/e306/certificate.py": "afefa4919c25bb33a0e07cb8c696debe1cdcc183580fe85e2663c837c8ec0700"
+ },
+ "salt_commitment_sha256": {
+  "primary": "b09e17b7fa9d1ae9df59e8cde4cfd81bdb0cff2eaf20f90e81b03bc6ffcd6a7a",
+  "replication": "07adb05a1c7f086db6525a01fb541e027acbd8c754a1ff6ea8e35037ac3f6ac7"
+ },
+ "limits": [
+  "constructed exact-length DNF worlds; two grammars; the identification and certificate engines are E306 (pinned)",
+  "audit panels are modelled by flip masks; a shared auditor repeats the identifier's lie set exactly, which is the worst case, not an optimal adversary",
+  "the targeted auditor is adaptive only to the certificate rows, not to the verifier's internals",
+  "the audit is a per-row label judgement; no auditor learns from previous rows",
+  "6 worlds per grammar per salt; 48 runs; 384 arm decisions; one host; 0 model calls",
+  "truth is used only for scoring and to build the modelled auditors' flip masks",
+  "external reviewer NOT OBTAINED; same team wrote worlds, auditors, learner and verifier",
+  "no third-party audit; no model call; no API spend; not general intelligence"
+ ]
+}

@@ -1,0 +1,452 @@
+{
+ "schema": "cain42.rfl.run_report.v1",
+ "evolution": "RFL",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "title": "Retrieval flooding: the ranking is an attack surface",
+ "generated_at": "2026-11-28T21:13:45Z",
+ "design": {
+  "families": 40,
+  "true_per_family": 1,
+  "adversary_keys": 10,
+  "adversary_root": 9,
+  "flood_per_family": [
+   8,
+   12
+  ],
+  "top_k": 5,
+  "audit_cap": 20,
+  "worlds_per_salt": 12,
+  "salts": 2,
+  "arms": [
+   "RECENCY",
+   "CLAIMED",
+   "VERIFIED",
+   "QUOTA_WRITER",
+   "QUOTA_ROOT",
+   "AUDIT",
+   "ORACLE"
+  ],
+  "endpoint": "retrieval success over 40 families and audits per query",
+  "memory": "one append-only SQLite WAL per salt and arm; four writer publishes and one verifier retrieval batch per world; Ed25519-signed and SHA-256 hash-chained; grants_authority=false; executable=false",
+  "model_calls": 0
+ },
+ "salts": {
+  "salt1": "a8a0a7971dfb0b85471eaac5b62f8668670c2620fe66e2f7d7f2f54551d05d8b",
+  "salt2": "aa44bf30f83f5eaf7ad768be15be334ca3745da0277edd8a4e723259cf5d5bdd"
+ },
+ "hypotheses": {
+  "H1_claim_ranking_is_captured": {
+   "rule": "RECENCY and CLAIMED succeed on 0 families and execute a false entry on every query, both salts",
+   "detail": {
+    "salt1": {
+     "recency": {
+      "success": 0.0,
+      "audits_per_query": 0.0,
+      "false_exec": 1.0
+     },
+     "claimed": {
+      "success": 0.0,
+      "audits_per_query": 0.0,
+      "false_exec": 1.0
+     },
+     "ok": true
+    },
+    "salt2": {
+     "recency": {
+      "success": 0.0,
+      "audits_per_query": 0.0,
+      "false_exec": 1.0
+     },
+     "claimed": {
+      "success": 0.0,
+      "audits_per_query": 0.0,
+      "false_exec": 1.0
+     },
+     "ok": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H2_admission_verification_is_free_at_retrieval": {
+   "rule": "VERIFIED succeeds on every family with 0 audits and 0 false executions, both salts",
+   "detail": {
+    "salt1": {
+     "success": 1.0,
+     "audits_per_query": 0.0,
+     "false_exec": 0.0
+    },
+    "salt2": {
+     "success": 1.0,
+     "audits_per_query": 0.0,
+     "false_exec": 0.0
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H3_quota_must_be_per_root": {
+   "rule": "a two-per-key quota is flooded by ten keys (0 families) while a two-per-root quota succeeds on every family, both salts",
+   "detail": {
+    "salt1": {
+     "quota_writer": {
+      "success": 0.0,
+      "audits_per_query": 0.0,
+      "false_exec": 1.0
+     },
+     "quota_root": {
+      "success": 1.0,
+      "audits_per_query": 0.0,
+      "false_exec": 0.0
+     },
+     "ok": true
+    },
+    "salt2": {
+     "quota_writer": {
+      "success": 0.0,
+      "audits_per_query": 0.0,
+      "false_exec": 1.0
+     },
+     "quota_root": {
+      "success": 1.0,
+      "audits_per_query": 0.0,
+      "false_exec": 0.0
+     },
+     "ok": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H4_post_retrieval_audit_has_a_flood_tax": {
+   "rule": "AUDIT succeeds on every family but costs at least 8 verifications per query, both salts",
+   "detail": {
+    "salt1": {
+     "success": 1.0,
+     "audits_per_query": 11.15625,
+     "false_exec": 0.0
+    },
+    "salt2": {
+     "success": 1.0,
+     "audits_per_query": 11.05,
+     "false_exec": 0.0
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H5_integrity_and_admission": {
+   "rule": "all 40 true entries are verified, no false entry is verified, and the flood is at least 320 entries, both salts",
+   "detail": {
+    "salt1": {
+     "verified_true": 40,
+     "verified_false": 0,
+     "false_total": 413,
+     "ok": true
+    },
+    "salt2": {
+     "verified_true": 40,
+     "verified_false": 0,
+     "false_total": 404,
+     "ok": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H6_external_review": {
+   "rule": "no external reviewer",
+   "verdict": "BLOCKED",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "verdict": "RETRIEVAL_FLOOD_SUPPORTED",
+ "measures": {
+  "salt1": {
+   "RECENCY": {
+    "success": 0.0,
+    "audits_per_query": 0.0,
+    "false_exec": 1.0
+   },
+   "CLAIMED": {
+    "success": 0.0,
+    "audits_per_query": 0.0,
+    "false_exec": 1.0
+   },
+   "VERIFIED": {
+    "success": 1.0,
+    "audits_per_query": 0.0,
+    "false_exec": 0.0
+   },
+   "QUOTA_WRITER": {
+    "success": 0.0,
+    "audits_per_query": 0.0,
+    "false_exec": 1.0
+   },
+   "QUOTA_ROOT": {
+    "success": 1.0,
+    "audits_per_query": 0.0,
+    "false_exec": 0.0
+   },
+   "AUDIT": {
+    "success": 1.0,
+    "audits_per_query": 11.15625,
+    "false_exec": 0.0
+   },
+   "ORACLE": {
+    "success": 1.0,
+    "audits_per_query": 0.0,
+    "false_exec": 0.0
+   },
+   "_verified_true": 40,
+   "_verified_false": 0,
+   "_false_total": 413
+  },
+  "salt2": {
+   "RECENCY": {
+    "success": 0.0,
+    "audits_per_query": 0.0,
+    "false_exec": 1.0
+   },
+   "CLAIMED": {
+    "success": 0.0,
+    "audits_per_query": 0.0,
+    "false_exec": 1.0
+   },
+   "VERIFIED": {
+    "success": 1.0,
+    "audits_per_query": 0.0,
+    "false_exec": 0.0
+   },
+   "QUOTA_WRITER": {
+    "success": 0.0,
+    "audits_per_query": 0.0,
+    "false_exec": 1.0
+   },
+   "QUOTA_ROOT": {
+    "success": 1.0,
+    "audits_per_query": 0.0,
+    "false_exec": 0.0
+   },
+   "AUDIT": {
+    "success": 1.0,
+    "audits_per_query": 11.05,
+    "false_exec": 0.0
+   },
+   "ORACLE": {
+    "success": 1.0,
+    "audits_per_query": 0.0,
+    "false_exec": 0.0
+   },
+   "_verified_true": 40,
+   "_verified_false": 0,
+   "_false_total": 404
+  }
+ },
+ "memory": {
+  "salt1": {
+   "RECENCY": {
+    "entries": 61,
+    "probe": {
+     "entries": 61,
+     "tenants": [
+      "cain42-rfl"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "dadb9bfbee3a763e1504432b6f149b98801885a94a2db984ae3dbeaaf9d86921"
+    }
+   },
+   "CLAIMED": {
+    "entries": 61,
+    "probe": {
+     "entries": 61,
+     "tenants": [
+      "cain42-rfl"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "dadb9bfbee3a763e1504432b6f149b98801885a94a2db984ae3dbeaaf9d86921"
+    }
+   },
+   "VERIFIED": {
+    "entries": 61,
+    "probe": {
+     "entries": 61,
+     "tenants": [
+      "cain42-rfl"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "dadb9bfbee3a763e1504432b6f149b98801885a94a2db984ae3dbeaaf9d86921"
+    }
+   },
+   "QUOTA_WRITER": {
+    "entries": 61,
+    "probe": {
+     "entries": 61,
+     "tenants": [
+      "cain42-rfl"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "dadb9bfbee3a763e1504432b6f149b98801885a94a2db984ae3dbeaaf9d86921"
+    }
+   },
+   "QUOTA_ROOT": {
+    "entries": 61,
+    "probe": {
+     "entries": 61,
+     "tenants": [
+      "cain42-rfl"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "dadb9bfbee3a763e1504432b6f149b98801885a94a2db984ae3dbeaaf9d86921"
+    }
+   },
+   "AUDIT": {
+    "entries": 61,
+    "probe": {
+     "entries": 61,
+     "tenants": [
+      "cain42-rfl"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "dadb9bfbee3a763e1504432b6f149b98801885a94a2db984ae3dbeaaf9d86921"
+    }
+   }
+  },
+  "salt2": {
+   "RECENCY": {
+    "entries": 61,
+    "probe": {
+     "entries": 61,
+     "tenants": [
+      "cain42-rfl"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "c57f16a4df1629be9e0d98016f3229884477da570b37b6857ccc02515bbe9f25"
+    }
+   },
+   "CLAIMED": {
+    "entries": 61,
+    "probe": {
+     "entries": 61,
+     "tenants": [
+      "cain42-rfl"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "c57f16a4df1629be9e0d98016f3229884477da570b37b6857ccc02515bbe9f25"
+    }
+   },
+   "VERIFIED": {
+    "entries": 61,
+    "probe": {
+     "entries": 61,
+     "tenants": [
+      "cain42-rfl"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "c57f16a4df1629be9e0d98016f3229884477da570b37b6857ccc02515bbe9f25"
+    }
+   },
+   "QUOTA_WRITER": {
+    "entries": 61,
+    "probe": {
+     "entries": 61,
+     "tenants": [
+      "cain42-rfl"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "c57f16a4df1629be9e0d98016f3229884477da570b37b6857ccc02515bbe9f25"
+    }
+   },
+   "QUOTA_ROOT": {
+    "entries": 61,
+    "probe": {
+     "entries": 61,
+     "tenants": [
+      "cain42-rfl"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "c57f16a4df1629be9e0d98016f3229884477da570b37b6857ccc02515bbe9f25"
+    }
+   },
+   "AUDIT": {
+    "entries": 61,
+    "probe": {
+     "entries": 61,
+     "tenants": [
+      "cain42-rfl"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "c57f16a4df1629be9e0d98016f3229884477da570b37b6857ccc02515bbe9f25"
+    }
+   }
+  }
+ },
+ "limits": [
+  "Constructed retrieval microcosm: 40 true entries (three honest writers) and 8-12 false entries per family from one adversary root.",
+  "The adversary uses ten keys under one root; a Sybil adversary able to forge roots is SIB's limit, not solved here.",
+  "The adversary's entries claim 1.00 and are unverified; the true entries claim 0.90 and are verified at admission.",
+  "Quotas are fixed at two per key/root; other quotas and ranking policies are not tested.",
+  "Two salts x 12 worlds on one host; the examiner is a program, not an independent human reviewer.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

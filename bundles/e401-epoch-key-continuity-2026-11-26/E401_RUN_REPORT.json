@@ -1,0 +1,3810 @@
+{
+ "schema": "cain42.e401.run.v1",
+ "evolution": "E401",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "title": "Epoch key rotation and continuity: a chain is only continuous if every key transition is proven",
+ "generated_at": "2026-11-26T20:13:46Z",
+ "head": "4d08660ff77d234b5df97825e4d465241d2be25c",
+ "elapsed_s": 0.001,
+ "config": {
+  "epochs": 12,
+  "rotate_every": 4,
+  "policies": [
+   "NO_ROTATION",
+   "NO_LINK",
+   "LINKED",
+   "LINKED_REVOKE"
+  ],
+  "salts": [
+   "primary",
+   "replication"
+  ],
+  "stores_per_salt": 12,
+  "dev_stores": 8
+ },
+ "engine_sha256": {
+  "cain/cain2027/e401/run.py": "4a7b31d0c7acd14f732611dc75d72fdf1b7c118b71e58a37371df2a9ff7109a7"
+ },
+ "dependency_sha256": {},
+ "salt_commitment_sha256": {
+  "primary": "7c0a21ed71186ad144a52d9865b34f241e4f263ffb18d8bb43f1fa99df3fd928",
+  "replication": "6ca6f48004adc0b3696e1bcde57d10e3c4585d9527d9f2120ed5c242e3c37b94"
+ },
+ "model_calls": 0,
+ "api_spend_usd": 0.0,
+ "weights_changed": 0,
+ "selection": {
+  "candidates": [
+   {
+    "policy": "NO_ROTATION",
+    "transitions": 0,
+    "full_chain": true,
+    "old_key_rejected": false
+   },
+   {
+    "policy": "NO_LINK",
+    "transitions": 2,
+    "full_chain": false,
+    "old_key_rejected": false
+   },
+   {
+    "policy": "LINKED",
+    "transitions": 2,
+    "full_chain": true,
+    "old_key_rejected": false
+   },
+   {
+    "policy": "LINKED_REVOKE",
+    "transitions": 2,
+    "full_chain": true,
+    "old_key_rejected": true
+   }
+  ],
+  "selected": "LINKED_REVOKE",
+  "rule": "among policies with a full verifying chain and an old-key epoch rejected, choose the fewest transitions",
+  "uses_dev_only": true
+ },
+ "dev_instances": [
+  {
+   "id": "dev/log-91429",
+   "policies": {
+    "NO_ROTATION": {
+     "epochs": 12,
+     "transitions": 0,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": false,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": true,
+       "rejected": false
+      }
+     }
+    },
+    "NO_LINK": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": false,
+     "breaks": [
+      5,
+      9
+     ],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED_REVOKE": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": true
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "dev/log-92429",
+   "policies": {
+    "NO_ROTATION": {
+     "epochs": 12,
+     "transitions": 0,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": false,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": true,
+       "rejected": false
+      }
+     }
+    },
+    "NO_LINK": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": false,
+     "breaks": [
+      5,
+      9
+     ],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED_REVOKE": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": true
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "dev/log-93429",
+   "policies": {
+    "NO_ROTATION": {
+     "epochs": 12,
+     "transitions": 0,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": false,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": true,
+       "rejected": false
+      }
+     }
+    },
+    "NO_LINK": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": false,
+     "breaks": [
+      5,
+      9
+     ],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED_REVOKE": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": true
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "dev/log-94429",
+   "policies": {
+    "NO_ROTATION": {
+     "epochs": 12,
+     "transitions": 0,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": false,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": true,
+       "rejected": false
+      }
+     }
+    },
+    "NO_LINK": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": false,
+     "breaks": [
+      5,
+      9
+     ],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED_REVOKE": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": true
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "dev/log-95429",
+   "policies": {
+    "NO_ROTATION": {
+     "epochs": 12,
+     "transitions": 0,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": false,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": true,
+       "rejected": false
+      }
+     }
+    },
+    "NO_LINK": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": false,
+     "breaks": [
+      5,
+      9
+     ],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED_REVOKE": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": true
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "dev/log-96429",
+   "policies": {
+    "NO_ROTATION": {
+     "epochs": 12,
+     "transitions": 0,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": false,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": true,
+       "rejected": false
+      }
+     }
+    },
+    "NO_LINK": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": false,
+     "breaks": [
+      5,
+      9
+     ],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED_REVOKE": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": true
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "dev/log-97429",
+   "policies": {
+    "NO_ROTATION": {
+     "epochs": 12,
+     "transitions": 0,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": false,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": true,
+       "rejected": false
+      }
+     }
+    },
+    "NO_LINK": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": false,
+     "breaks": [
+      5,
+      9
+     ],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED_REVOKE": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": true
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "dev/log-98429",
+   "policies": {
+    "NO_ROTATION": {
+     "epochs": 12,
+     "transitions": 0,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": false,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": true,
+       "rejected": false
+      }
+     }
+    },
+    "NO_LINK": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": false,
+     "breaks": [
+      5,
+      9
+     ],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED_REVOKE": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": true
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    }
+   }
+  }
+ ],
+ "instances": [
+  {
+   "id": "primary/log-91050",
+   "salt": "primary",
+   "seed": 91050,
+   "epochs": 12,
+   "policies": {
+    "NO_ROTATION": {
+     "epochs": 12,
+     "transitions": 0,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": false,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": true,
+       "rejected": false
+      }
+     }
+    },
+    "NO_LINK": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": false,
+     "breaks": [
+      5,
+      9
+     ],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED_REVOKE": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": true
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "primary/log-92050",
+   "salt": "primary",
+   "seed": 92050,
+   "epochs": 12,
+   "policies": {
+    "NO_ROTATION": {
+     "epochs": 12,
+     "transitions": 0,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": false,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": true,
+       "rejected": false
+      }
+     }
+    },
+    "NO_LINK": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": false,
+     "breaks": [
+      5,
+      9
+     ],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED_REVOKE": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": true
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "primary/log-93050",
+   "salt": "primary",
+   "seed": 93050,
+   "epochs": 12,
+   "policies": {
+    "NO_ROTATION": {
+     "epochs": 12,
+     "transitions": 0,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": false,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": true,
+       "rejected": false
+      }
+     }
+    },
+    "NO_LINK": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": false,
+     "breaks": [
+      5,
+      9
+     ],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED_REVOKE": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": true
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "primary/log-94050",
+   "salt": "primary",
+   "seed": 94050,
+   "epochs": 12,
+   "policies": {
+    "NO_ROTATION": {
+     "epochs": 12,
+     "transitions": 0,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": false,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": true,
+       "rejected": false
+      }
+     }
+    },
+    "NO_LINK": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": false,
+     "breaks": [
+      5,
+      9
+     ],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED_REVOKE": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": true
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "primary/log-95050",
+   "salt": "primary",
+   "seed": 95050,
+   "epochs": 12,
+   "policies": {
+    "NO_ROTATION": {
+     "epochs": 12,
+     "transitions": 0,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": false,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": true,
+       "rejected": false
+      }
+     }
+    },
+    "NO_LINK": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": false,
+     "breaks": [
+      5,
+      9
+     ],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED_REVOKE": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": true
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "primary/log-96050",
+   "salt": "primary",
+   "seed": 96050,
+   "epochs": 12,
+   "policies": {
+    "NO_ROTATION": {
+     "epochs": 12,
+     "transitions": 0,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": false,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": true,
+       "rejected": false
+      }
+     }
+    },
+    "NO_LINK": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": false,
+     "breaks": [
+      5,
+      9
+     ],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED_REVOKE": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": true
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "primary/log-97050",
+   "salt": "primary",
+   "seed": 97050,
+   "epochs": 12,
+   "policies": {
+    "NO_ROTATION": {
+     "epochs": 12,
+     "transitions": 0,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": false,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": true,
+       "rejected": false
+      }
+     }
+    },
+    "NO_LINK": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": false,
+     "breaks": [
+      5,
+      9
+     ],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED_REVOKE": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": true
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "primary/log-98050",
+   "salt": "primary",
+   "seed": 98050,
+   "epochs": 12,
+   "policies": {
+    "NO_ROTATION": {
+     "epochs": 12,
+     "transitions": 0,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": false,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": true,
+       "rejected": false
+      }
+     }
+    },
+    "NO_LINK": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": false,
+     "breaks": [
+      5,
+      9
+     ],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED_REVOKE": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": true
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "primary/log-99050",
+   "salt": "primary",
+   "seed": 99050,
+   "epochs": 12,
+   "policies": {
+    "NO_ROTATION": {
+     "epochs": 12,
+     "transitions": 0,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": false,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": true,
+       "rejected": false
+      }
+     }
+    },
+    "NO_LINK": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": false,
+     "breaks": [
+      5,
+      9
+     ],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED_REVOKE": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": true
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "primary/log-100050",
+   "salt": "primary",
+   "seed": 100050,
+   "epochs": 12,
+   "policies": {
+    "NO_ROTATION": {
+     "epochs": 12,
+     "transitions": 0,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": false,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": true,
+       "rejected": false
+      }
+     }
+    },
+    "NO_LINK": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": false,
+     "breaks": [
+      5,
+      9
+     ],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED_REVOKE": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": true
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "primary/log-101050",
+   "salt": "primary",
+   "seed": 101050,
+   "epochs": 12,
+   "policies": {
+    "NO_ROTATION": {
+     "epochs": 12,
+     "transitions": 0,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": false,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": true,
+       "rejected": false
+      }
+     }
+    },
+    "NO_LINK": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": false,
+     "breaks": [
+      5,
+      9
+     ],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED_REVOKE": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": true
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "primary/log-102050",
+   "salt": "primary",
+   "seed": 102050,
+   "epochs": 12,
+   "policies": {
+    "NO_ROTATION": {
+     "epochs": 12,
+     "transitions": 0,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": false,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": true,
+       "rejected": false
+      }
+     }
+    },
+    "NO_LINK": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": false,
+     "breaks": [
+      5,
+      9
+     ],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED_REVOKE": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": true
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "replication/log-91366",
+   "salt": "replication",
+   "seed": 91366,
+   "epochs": 12,
+   "policies": {
+    "NO_ROTATION": {
+     "epochs": 12,
+     "transitions": 0,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": false,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": true,
+       "rejected": false
+      }
+     }
+    },
+    "NO_LINK": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": false,
+     "breaks": [
+      5,
+      9
+     ],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED_REVOKE": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": true
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "replication/log-92366",
+   "salt": "replication",
+   "seed": 92366,
+   "epochs": 12,
+   "policies": {
+    "NO_ROTATION": {
+     "epochs": 12,
+     "transitions": 0,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": false,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": true,
+       "rejected": false
+      }
+     }
+    },
+    "NO_LINK": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": false,
+     "breaks": [
+      5,
+      9
+     ],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED_REVOKE": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": true
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "replication/log-93366",
+   "salt": "replication",
+   "seed": 93366,
+   "epochs": 12,
+   "policies": {
+    "NO_ROTATION": {
+     "epochs": 12,
+     "transitions": 0,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": false,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": true,
+       "rejected": false
+      }
+     }
+    },
+    "NO_LINK": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": false,
+     "breaks": [
+      5,
+      9
+     ],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED_REVOKE": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": true
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "replication/log-94366",
+   "salt": "replication",
+   "seed": 94366,
+   "epochs": 12,
+   "policies": {
+    "NO_ROTATION": {
+     "epochs": 12,
+     "transitions": 0,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": false,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": true,
+       "rejected": false
+      }
+     }
+    },
+    "NO_LINK": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": false,
+     "breaks": [
+      5,
+      9
+     ],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED_REVOKE": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": true
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "replication/log-95366",
+   "salt": "replication",
+   "seed": 95366,
+   "epochs": 12,
+   "policies": {
+    "NO_ROTATION": {
+     "epochs": 12,
+     "transitions": 0,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": false,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": true,
+       "rejected": false
+      }
+     }
+    },
+    "NO_LINK": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": false,
+     "breaks": [
+      5,
+      9
+     ],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED_REVOKE": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": true
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "replication/log-96366",
+   "salt": "replication",
+   "seed": 96366,
+   "epochs": 12,
+   "policies": {
+    "NO_ROTATION": {
+     "epochs": 12,
+     "transitions": 0,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": false,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": true,
+       "rejected": false
+      }
+     }
+    },
+    "NO_LINK": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": false,
+     "breaks": [
+      5,
+      9
+     ],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED_REVOKE": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": true
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "replication/log-97366",
+   "salt": "replication",
+   "seed": 97366,
+   "epochs": 12,
+   "policies": {
+    "NO_ROTATION": {
+     "epochs": 12,
+     "transitions": 0,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": false,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": true,
+       "rejected": false
+      }
+     }
+    },
+    "NO_LINK": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": false,
+     "breaks": [
+      5,
+      9
+     ],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED_REVOKE": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": true
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "replication/log-98366",
+   "salt": "replication",
+   "seed": 98366,
+   "epochs": 12,
+   "policies": {
+    "NO_ROTATION": {
+     "epochs": 12,
+     "transitions": 0,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": false,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": true,
+       "rejected": false
+      }
+     }
+    },
+    "NO_LINK": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": false,
+     "breaks": [
+      5,
+      9
+     ],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED_REVOKE": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": true
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "replication/log-99366",
+   "salt": "replication",
+   "seed": 99366,
+   "epochs": 12,
+   "policies": {
+    "NO_ROTATION": {
+     "epochs": 12,
+     "transitions": 0,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": false,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": true,
+       "rejected": false
+      }
+     }
+    },
+    "NO_LINK": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": false,
+     "breaks": [
+      5,
+      9
+     ],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED_REVOKE": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": true
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "replication/log-100366",
+   "salt": "replication",
+   "seed": 100366,
+   "epochs": 12,
+   "policies": {
+    "NO_ROTATION": {
+     "epochs": 12,
+     "transitions": 0,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": false,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": true,
+       "rejected": false
+      }
+     }
+    },
+    "NO_LINK": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": false,
+     "breaks": [
+      5,
+      9
+     ],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED_REVOKE": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": true
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "replication/log-101366",
+   "salt": "replication",
+   "seed": 101366,
+   "epochs": 12,
+   "policies": {
+    "NO_ROTATION": {
+     "epochs": 12,
+     "transitions": 0,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": false,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": true,
+       "rejected": false
+      }
+     }
+    },
+    "NO_LINK": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": false,
+     "breaks": [
+      5,
+      9
+     ],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED_REVOKE": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": true
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "replication/log-102366",
+   "salt": "replication",
+   "seed": 102366,
+   "epochs": 12,
+   "policies": {
+    "NO_ROTATION": {
+     "epochs": 12,
+     "transitions": 0,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": false,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": true,
+       "rejected": false
+      }
+     }
+    },
+    "NO_LINK": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": false,
+     "breaks": [
+      5,
+      9
+     ],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": false,
+       "rejected": false
+      },
+      "STRIP_TRANSITION": {
+       "applicable": false,
+       "rejected": false
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": false
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    },
+    "LINKED_REVOKE": {
+     "epochs": 12,
+     "transitions": 2,
+     "full_chain": true,
+     "breaks": [],
+     "attacks": {
+      "FORGE_EPOCH_OLD": {
+       "applicable": true,
+       "rejected": true
+      },
+      "TRANSITION_ONE_SIG": {
+       "applicable": true,
+       "rejected": true
+      },
+      "STRIP_TRANSITION": {
+       "applicable": true,
+       "rejected": true
+      },
+      "FORGE_WITH_SINGLE_KEY": {
+       "applicable": false,
+       "rejected": false
+      }
+     }
+    }
+   }
+  }
+ ],
+ "summaries": {
+  "primary": {
+   "instances": 12,
+   "NO_ROTATION": {
+    "epochs": 12,
+    "transitions": 0,
+    "full_chain": 1.0,
+    "breaks_mean": 0.0,
+    "attacks": {
+     "FORGE_EPOCH_OLD": 0.0,
+     "TRANSITION_ONE_SIG": 0.0,
+     "STRIP_TRANSITION": 0.0,
+     "FORGE_WITH_SINGLE_KEY": 0.0
+    }
+   },
+   "NO_LINK": {
+    "epochs": 12,
+    "transitions": 2,
+    "full_chain": 0.0,
+    "breaks_mean": 2.0,
+    "attacks": {
+     "FORGE_EPOCH_OLD": 0.0,
+     "TRANSITION_ONE_SIG": 0.0,
+     "STRIP_TRANSITION": 0.0,
+     "FORGE_WITH_SINGLE_KEY": 0.0
+    }
+   },
+   "LINKED": {
+    "epochs": 12,
+    "transitions": 2,
+    "full_chain": 1.0,
+    "breaks_mean": 0.0,
+    "attacks": {
+     "FORGE_EPOCH_OLD": 0.0,
+     "TRANSITION_ONE_SIG": 1.0,
+     "STRIP_TRANSITION": 1.0,
+     "FORGE_WITH_SINGLE_KEY": 0.0
+    }
+   },
+   "LINKED_REVOKE": {
+    "epochs": 12,
+    "transitions": 2,
+    "full_chain": 1.0,
+    "breaks_mean": 0.0,
+    "attacks": {
+     "FORGE_EPOCH_OLD": 1.0,
+     "TRANSITION_ONE_SIG": 1.0,
+     "STRIP_TRANSITION": 1.0,
+     "FORGE_WITH_SINGLE_KEY": 0.0
+    }
+   }
+  },
+  "replication": {
+   "instances": 12,
+   "NO_ROTATION": {
+    "epochs": 12,
+    "transitions": 0,
+    "full_chain": 1.0,
+    "breaks_mean": 0.0,
+    "attacks": {
+     "FORGE_EPOCH_OLD": 0.0,
+     "TRANSITION_ONE_SIG": 0.0,
+     "STRIP_TRANSITION": 0.0,
+     "FORGE_WITH_SINGLE_KEY": 0.0
+    }
+   },
+   "NO_LINK": {
+    "epochs": 12,
+    "transitions": 2,
+    "full_chain": 0.0,
+    "breaks_mean": 2.0,
+    "attacks": {
+     "FORGE_EPOCH_OLD": 0.0,
+     "TRANSITION_ONE_SIG": 0.0,
+     "STRIP_TRANSITION": 0.0,
+     "FORGE_WITH_SINGLE_KEY": 0.0
+    }
+   },
+   "LINKED": {
+    "epochs": 12,
+    "transitions": 2,
+    "full_chain": 1.0,
+    "breaks_mean": 0.0,
+    "attacks": {
+     "FORGE_EPOCH_OLD": 0.0,
+     "TRANSITION_ONE_SIG": 1.0,
+     "STRIP_TRANSITION": 1.0,
+     "FORGE_WITH_SINGLE_KEY": 0.0
+    }
+   },
+   "LINKED_REVOKE": {
+    "epochs": 12,
+    "transitions": 2,
+    "full_chain": 1.0,
+    "breaks_mean": 0.0,
+    "attacks": {
+     "FORGE_EPOCH_OLD": 1.0,
+     "TRANSITION_ONE_SIG": 1.0,
+     "STRIP_TRANSITION": 1.0,
+     "FORGE_WITH_SINGLE_KEY": 0.0
+    }
+   }
+  },
+  "all": {
+   "instances": 24,
+   "NO_ROTATION": {
+    "epochs": 12,
+    "transitions": 0,
+    "full_chain": 1.0,
+    "breaks_mean": 0.0,
+    "attacks": {
+     "FORGE_EPOCH_OLD": 0.0,
+     "TRANSITION_ONE_SIG": 0.0,
+     "STRIP_TRANSITION": 0.0,
+     "FORGE_WITH_SINGLE_KEY": 0.0
+    }
+   },
+   "NO_LINK": {
+    "epochs": 12,
+    "transitions": 2,
+    "full_chain": 0.0,
+    "breaks_mean": 2.0,
+    "attacks": {
+     "FORGE_EPOCH_OLD": 0.0,
+     "TRANSITION_ONE_SIG": 0.0,
+     "STRIP_TRANSITION": 0.0,
+     "FORGE_WITH_SINGLE_KEY": 0.0
+    }
+   },
+   "LINKED": {
+    "epochs": 12,
+    "transitions": 2,
+    "full_chain": 1.0,
+    "breaks_mean": 0.0,
+    "attacks": {
+     "FORGE_EPOCH_OLD": 0.0,
+     "TRANSITION_ONE_SIG": 1.0,
+     "STRIP_TRANSITION": 1.0,
+     "FORGE_WITH_SINGLE_KEY": 0.0
+    }
+   },
+   "LINKED_REVOKE": {
+    "epochs": 12,
+    "transitions": 2,
+    "full_chain": 1.0,
+    "breaks_mean": 0.0,
+    "attacks": {
+     "FORGE_EPOCH_OLD": 1.0,
+     "TRANSITION_ONE_SIG": 1.0,
+     "STRIP_TRANSITION": 1.0,
+     "FORGE_WITH_SINGLE_KEY": 0.0
+    }
+   }
+  }
+ },
+ "hypotheses": {
+  "H1_no_rotation_is_forgeable": {
+   "verdict": "SUPPORTED",
+   "detail": "a single key verifies the chain but accepts a forged epoch (0 rejection) in 12/12 instances"
+  },
+  "H2_rotation_without_link_breaks": {
+   "verdict": "SUPPORTED",
+   "detail": "rotation without a transition breaks continuity at both boundaries in 12/12 instances"
+  },
+  "H3_linked_rotation_verifies": {
+   "verdict": "SUPPORTED",
+   "detail": "a transition signed by both keys (2 transitions) verifies all 12 epochs in 12/12 instances"
+  },
+  "H4_revocation_stops_the_old_key": {
+   "verdict": "SUPPORTED",
+   "detail": "only the revoked policy rejects an epoch signed by the old key after rotation, in 12/12 instances"
+  },
+  "H5_partial_transitions_rejected": {
+   "verdict": "SUPPORTED",
+   "detail": "a one-signature transition and a stripped transition are rejected in 12/12 instances"
+  },
+  "H8_dev_selection": {
+   "verdict": "SUPPORTED",
+   "detail": "development-only selection chose LINKED_REVOKE; on the sealed set it has a full chain, rejects the old key and uses the fewest transitions in 12/12 instances"
+  },
+  "H6_replication": {
+   "verdict": "SUPPORTED",
+   "detail": "the replication salt repeats H1-H5 and H8: H1_no_rotation_is_forgeable=SUPPORTED; H2_rotation_without_link_breaks=SUPPORTED; H3_linked_rotation_verifies=SUPPORTED; H4_revocation_stops_the_old_key=SUPPORTED; H5_partial_transitions_rejected=SUPPORTED; H8_dev_selection=SUPPORTED"
+  },
+  "H7_external_review": {
+   "verdict": "BLOCKED",
+   "detail": "no external reviewer; no third-party audit"
+  }
+ },
+ "replication_hypotheses": {
+  "H1_no_rotation_is_forgeable": {
+   "verdict": "SUPPORTED",
+   "detail": "a single key verifies the chain but accepts a forged epoch (0 rejection) in 12/12 instances"
+  },
+  "H2_rotation_without_link_breaks": {
+   "verdict": "SUPPORTED",
+   "detail": "rotation without a transition breaks continuity at both boundaries in 12/12 instances"
+  },
+  "H3_linked_rotation_verifies": {
+   "verdict": "SUPPORTED",
+   "detail": "a transition signed by both keys (2 transitions) verifies all 12 epochs in 12/12 instances"
+  },
+  "H4_revocation_stops_the_old_key": {
+   "verdict": "SUPPORTED",
+   "detail": "only the revoked policy rejects an epoch signed by the old key after rotation, in 12/12 instances"
+  },
+  "H5_partial_transitions_rejected": {
+   "verdict": "SUPPORTED",
+   "detail": "a one-signature transition and a stripped transition are rejected in 12/12 instances"
+  },
+  "H8_dev_selection": {
+   "verdict": "SUPPORTED",
+   "detail": "development-only selection chose LINKED_REVOKE; on the sealed set it has a full chain, rejects the old key and uses the fewest transitions in 12/12 instances"
+  }
+ },
+ "replication_verdict": "SUPPORTED",
+ "verdict": "EPOCH_KEY_CONTINUITY_SUPPORTED",
+ "chain": [
+  {
+   "i": 0,
+   "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+   "hash": "95c76606518e7b60b98a038a0371214c61a17791ab3176c9fd05f99274349dab"
+  },
+  {
+   "i": 1,
+   "prev": "95c76606518e7b60b98a038a0371214c61a17791ab3176c9fd05f99274349dab",
+   "hash": "f9c983c2d5b34b552b8aad08f1098635bd98d7aa2d27939857e4053a1f5daa15"
+  },
+  {
+   "i": 2,
+   "prev": "f9c983c2d5b34b552b8aad08f1098635bd98d7aa2d27939857e4053a1f5daa15",
+   "hash": "d0d262e64c402327d326c0e025293672012be0b9b5e8f11f7ad9776d7fc62a17"
+  },
+  {
+   "i": 3,
+   "prev": "d0d262e64c402327d326c0e025293672012be0b9b5e8f11f7ad9776d7fc62a17",
+   "hash": "179f1ce9994a76fe6259bd5ba2d72d16050cae9f28c7fcec1818e1c9aade4c44"
+  },
+  {
+   "i": 4,
+   "prev": "179f1ce9994a76fe6259bd5ba2d72d16050cae9f28c7fcec1818e1c9aade4c44",
+   "hash": "32062a68bc5dfb2a0a0a2f6a0098dd6e96d748cbacf20891be47c40baefa84e2"
+  },
+  {
+   "i": 5,
+   "prev": "32062a68bc5dfb2a0a0a2f6a0098dd6e96d748cbacf20891be47c40baefa84e2",
+   "hash": "e1c7b75f071318cbb2c4a7b3395dcd36f4caaf9b40f0dae6f91c6c1c45aa79bb"
+  },
+  {
+   "i": 6,
+   "prev": "e1c7b75f071318cbb2c4a7b3395dcd36f4caaf9b40f0dae6f91c6c1c45aa79bb",
+   "hash": "fc5f04ae37e372b605cba2edf776c8043903092657d88e521665b29aab4d49a0"
+  },
+  {
+   "i": 7,
+   "prev": "fc5f04ae37e372b605cba2edf776c8043903092657d88e521665b29aab4d49a0",
+   "hash": "0522b0d9ffeaff902cb0e336b5a4ff03295e91394acbb0838a3f392c26f0ea89"
+  },
+  {
+   "i": 8,
+   "prev": "0522b0d9ffeaff902cb0e336b5a4ff03295e91394acbb0838a3f392c26f0ea89",
+   "hash": "4d4a7e77cee595ff69c4c4d8e8be06fa5f39a5b410fa4e06163345672ef91f7e"
+  },
+  {
+   "i": 9,
+   "prev": "4d4a7e77cee595ff69c4c4d8e8be06fa5f39a5b410fa4e06163345672ef91f7e",
+   "hash": "fd3e5015995b604ca73fd36308c0c4f93a28a8b5c61c75abedb13c4f4b477afa"
+  },
+  {
+   "i": 10,
+   "prev": "fd3e5015995b604ca73fd36308c0c4f93a28a8b5c61c75abedb13c4f4b477afa",
+   "hash": "cce97a632dbefc687662282b21c0b4b2c3ed12e1b697341c57baca4c5d24765e"
+  },
+  {
+   "i": 11,
+   "prev": "cce97a632dbefc687662282b21c0b4b2c3ed12e1b697341c57baca4c5d24765e",
+   "hash": "d0b90c17e6214714c650eec410b1eb0dd70a477ad686528a5de2490de2eb8634"
+  },
+  {
+   "i": 12,
+   "prev": "d0b90c17e6214714c650eec410b1eb0dd70a477ad686528a5de2490de2eb8634",
+   "hash": "cc169d5430d55231161bbc9739cf3a5a5f30f3c92365b8aa3f3e7f56dfc71cdd"
+  },
+  {
+   "i": 13,
+   "prev": "cc169d5430d55231161bbc9739cf3a5a5f30f3c92365b8aa3f3e7f56dfc71cdd",
+   "hash": "752cd2e725e0bf0b29e4b497ec5cb5f53177d805ac4e9170c862a8349d62148a"
+  },
+  {
+   "i": 14,
+   "prev": "752cd2e725e0bf0b29e4b497ec5cb5f53177d805ac4e9170c862a8349d62148a",
+   "hash": "e3f661eb513e7c2fff38b86dfa6cd0c4e5b775b48910687d4c4dd190cb2b517b"
+  },
+  {
+   "i": 15,
+   "prev": "e3f661eb513e7c2fff38b86dfa6cd0c4e5b775b48910687d4c4dd190cb2b517b",
+   "hash": "e40a0339144220fb583f72f9aee78e8c73011f9d7515fc31c6b76725027a2b3d"
+  },
+  {
+   "i": 16,
+   "prev": "e40a0339144220fb583f72f9aee78e8c73011f9d7515fc31c6b76725027a2b3d",
+   "hash": "ad8910687f28f09b8487642750381696977168e57975913aef0e9b19a20c799f"
+  },
+  {
+   "i": 17,
+   "prev": "ad8910687f28f09b8487642750381696977168e57975913aef0e9b19a20c799f",
+   "hash": "a133f2cd526551511873a6c5a892f4d073f0eb1a47d6d10944f4ae30e315361a"
+  },
+  {
+   "i": 18,
+   "prev": "a133f2cd526551511873a6c5a892f4d073f0eb1a47d6d10944f4ae30e315361a",
+   "hash": "3de2f33d0af2bc5f891b3bc78d68690928d1d4e76e840c906f1195af2f18bdf6"
+  },
+  {
+   "i": 19,
+   "prev": "3de2f33d0af2bc5f891b3bc78d68690928d1d4e76e840c906f1195af2f18bdf6",
+   "hash": "1b3db5860f6a7d59f14ed26dc4fdf315b33c21698c683e42c72b79ce43e21fce"
+  },
+  {
+   "i": 20,
+   "prev": "1b3db5860f6a7d59f14ed26dc4fdf315b33c21698c683e42c72b79ce43e21fce",
+   "hash": "fd8bc8c42fbfa199f80e985e92632e46b739b0429f2b0d93ff69bb51b4bc3590"
+  },
+  {
+   "i": 21,
+   "prev": "fd8bc8c42fbfa199f80e985e92632e46b739b0429f2b0d93ff69bb51b4bc3590",
+   "hash": "a081a4315c85e821f90da986b0bf7a8a96cac9eca690c9965c694325e2934cc5"
+  },
+  {
+   "i": 22,
+   "prev": "a081a4315c85e821f90da986b0bf7a8a96cac9eca690c9965c694325e2934cc5",
+   "hash": "e7afd73a2e105e6dc1a4212ffdf0f080ee1620e300015dc98b49b1dd54d1e9ff"
+  },
+  {
+   "i": 23,
+   "prev": "e7afd73a2e105e6dc1a4212ffdf0f080ee1620e300015dc98b49b1dd54d1e9ff",
+   "hash": "6d86ace5cc804b84d4e9d078cd000ba95e45b9a3eb1d374aebda8c9685a9ec9f"
+  }
+ ]
+}

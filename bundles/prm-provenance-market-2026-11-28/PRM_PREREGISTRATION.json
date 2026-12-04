@@ -1,0 +1,70 @@
+{
+ "schema": "cain42.prm.preregistration.v1",
+ "evolution": "PRM",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T21:03:04Z",
+ "head_at_freeze": "039c358aaa5f8e6fe7f46d1c4045483a27f00c9b",
+ "title": "The provenance market: a root is worth what it costs to buy and what it loses when it is wrong",
+ "question": "SIB showed a root majority captures one-vote-per-root. If provenance roots can be bought, what does a root cost, does verified independent work buy more voice than buying another root, and what bond makes a bought root unprofitable?",
+ "design": {
+  "candidates": 12,
+  "trials_per_experiment": 40,
+  "honest_roots": 10,
+  "truth": "candidate 0 true success 0.62; decoy 3 true 0.45; others 0.30-0.46",
+  "work_levels": [
+   1,
+   2,
+   4
+  ],
+  "honest_colony": "each root publishes K distinct verified experiments per candidate",
+  "bought_root": "one genuine, selectively reported run of the decoy (best of 512 trials), reported under 4 identities with one experiment id",
+  "sybil_pool": 160,
+  "report_copies": 4,
+  "worlds": 40,
+  "salts": 2,
+  "policies": {
+   "ROOT": "one vote per provenance root, however much work the root published",
+   "VERIFIED_WORK": "weight each root by its count of distinct verified experiments, capped at K",
+   "UNVERIFIED_WORK": "weight each root by its count of reported claims: a bought root that reports one run four times counts four times",
+   "ORACLE": "true success rate (upper bound)"
+  },
+  "bond": "price per root that makes capturing a T-trial mission break even at a 0.17 gain per trial",
+  "missions": [
+   100,
+   1000,
+   10000
+  ],
+  "model_calls": 0,
+  "memory": "one append-only SQLite WAL per salt and work level; every claim carries its provenance root and experiment id, Ed25519-signed and SHA-256 hash-chained; grants_authority=false; executable=false"
+ },
+ "hypotheses": {
+  "H1_verified_work_buys_voice": "Each doubling of honest verified work raises the median number of bought roots needed to capture by at least 60%, while one vote per root does not move by more than 20%",
+  "H2_unverified_work_collapses": "Counting reported claims instead of distinct experiments is no better than one vote per root at every work level, and at one unit of work a bought root counts four times (at most half the root threshold)",
+  "H3_bond_price_halves": "The bond per root that makes a 1,000-trial capture break even falls by at least 40% with each doubling of verified work",
+  "H4_honest_control": "With no bought roots every policy selects the true best in every world, at every work level",
+  "H5_integrity_and_no_authority": "Every governed memory verifies chain and signatures, refuses a replayed nonce, detects tampering and refuses authority from memory",
+  "H6_limit_work_is_the_only_lever": "At one unit of verified work the price of capture equals one vote per root and 30 bought roots still capture: the market price is the only defence",
+  "H7_external_review": "no external reviewer (BLOCKED)"
+ },
+ "verdict_rule": "PROVENANCE_MARKET_SUPPORTED iff H1-H5 are SUPPORTED and H6 is LIMIT_CONFIRMED; H7 is BLOCKED",
+ "salts_commitment": {
+  "salt1": "beccbb38c9304f5c6c762c6fb86a140a47c2158ededfe78c8cbfc6e49fd2305c",
+  "salt2": "f10b420c69ea8d33a138fc60e10dc935af04f7e8e3fcdced0004e2301e5db838"
+ },
+ "engine_sha256": {
+  "cain/provenance_market/domain.py": "c6c1eaac2f66f433314d42491537b4281f04370336450015af42af82ae3aac0c",
+  "cain/provenance_market/memory.py": "8ea90990cc110ace8a6a579d86f8ada8bcebc5fa7fcf38669d4df95e4d818148",
+  "cain/provenance_market/policies.py": "3e821938523c88a1031b38c1d6369833c696ed2ab4145eec2f1d653013736aa1",
+  "cain/provenance_market/run.py": "36bee72d84ebf9f1775e5d9b539635d159244b9ba793d8cad79a2a36360e0b3a",
+  "cain/provenance_market/verify_prm_offline.py": "45d363166a223d0eef41d7b2ea4dd3c884308af674b7bdd4471f759f5ac1dde1"
+ },
+ "pilot_disclosure": "Work levels, the 160-root pool, the four reported copies and the 0.17 per-trial gain were chosen on a pilot with two non-sealed salts (artifacts/prm/pilot/, PRM_PILOT.json). The sealed run uses two fresh committed salts and the frozen engine.",
+ "limits": [
+  "Constructed selection microcosm: a task outcome is a declared success rate, not a model call; the study measures promotion policy and price, not the research procedures.",
+  "Every draw is deterministic from the committed salt, so the auditor re-derives every sample, every threshold and every bond price.",
+  "A bought root's run is genuine but selectively reported; its four reports share one experiment id, so verified work counts it once and unverified work counts it four times.",
+  "Provenance roots and experiment ids are declared and pinned out of band; an adversary that can forge a root or an execution receipt defeats the rule, which is identity/attestation and outside this study.",
+  "Forty worlds per salt, two salts, one host; the examiner is a program, not an independent human reviewer.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

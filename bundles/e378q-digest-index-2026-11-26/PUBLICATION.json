@@ -1,0 +1,28 @@
+{
+ "schema": "cain42.e378q.publication.v1",
+ "evolution": "E378-Q",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "published_at": "2026-11-26T17:24:20Z",
+ "verdict": "QUORUM_DIGEST_INDEX_SUPPORTED",
+ "merkle_root": "9efee9f949c1f91c6b6575785d995a1065e4628f0f603e533583545b7dc26e33",
+ "seal": "OMEGA-000000424",
+ "seal_verdict": "ALLOWED",
+ "surfaces": {
+  "cainstudio": "https://cainstudio.online/e378q.html",
+  "mcpgate": "https://mcpgate.online/e378q.html",
+  "clawx": "https://clawx.click/e378q.html",
+  "huggingface": "https://huggingface.co/spaces/vicentenoriega/CAIN-42"
+ },
+ "verifier": "verify_e378q_offline.py",
+ "verifier_checks": "32/32",
+ "tamper": "9/9 rejected",
+ "external_review": "NOT_OBTAINED",
+ "limits": [
+  "In-process quorum: four real PBFT engines over the in-process fabric, not the live WAN cluster.",
+  "The digest index stores the first receipt per (tenant, digest, configuration_hash); the returned receipt keeps the first request's request_id.",
+  "The index is a service-side cache: a lost index falls back to ordering (a new sequence), never to a wrong answer.",
+  "An index hit returns the stored receipt; the caller should still verify it offline against the pinned membership.",
+  "Tenant ids are pseudonymised in the receipt; the index is keyed by the internal tenant id and is never exposed.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit."
+ ]
+}

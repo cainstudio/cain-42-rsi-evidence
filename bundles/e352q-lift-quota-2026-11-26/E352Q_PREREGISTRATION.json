@@ -1,0 +1,72 @@
+{
+ "schema": "cain42.e352q.preregistration.v1",
+ "evolution": "E352-Q",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "designation": "E352-Q. The E352 identifier belongs to a concurrent study. This lift-quota study is a suffix designation with its own package, bundle, page, claim and block.",
+ "written_at": "2026-11-26T11:44:18Z",
+ "head_at_freeze": "95b2c60772974529b7f014bbe17630581d89cc2f",
+ "title": "Lift Quotas and the Revocation-Event Ledger",
+ "question": "E350-G bounded one epoch (one lift per revocation). A principal with revocation authority can still loop revoke -> lift forever. Can a lifetime quota, a rolling-window quota, a repeated-cycle alert and an append-only revocation-event ledger bound the loop and make it auditable?",
+ "motivation": "Recovery abuse is the mirror image of a kill bypass. A quota per principal and per time window, plus an append-only event ledger, turns recovery into a governed, auditable budget instead of an unlimited loop.",
+ "design": {
+  "grammars": {
+   "A": [
+    8,
+    3,
+    3
+   ],
+   "B": [
+    9,
+    4,
+    3
+   ]
+  },
+  "worlds_per_grammar_per_salt": 2,
+  "salts": 2,
+  "cells": 8,
+  "production_change": "append-only hash-chained revocation-event ledger; lifetime lift quota (CAIN_JIT_LIFTS_PER_PRINCIPAL); rolling-window quota (CAIN_JIT_LIFTS_PER_WINDOW / CAIN_JIT_LIFT_WINDOW_SECONDS); repeated_cycle flag on the third lift.",
+  "arms": {
+   "PARITY": "in-process vs worker parity",
+   "QUOTA": "four revoke/lift cycles with a lifetime cap of 3",
+   "WINDOW": "four revoke/lift cycles with a cap of 2 per 2 s, then a 2.2 s wait",
+   "EVENTS": "global revocation-event and lift ledgers"
+  },
+  "verdict_rule": "LIFT_QUOTA_ENFORCED iff on the pooled 8 cells: the first three quota lifts are accepted and the fourth is refused LIFT_QUOTA_EXHAUSTED 8/8; the third lift carries repeated_cycle=true while the first two are false 8/8; the third window lift is refused LIFT_WINDOW_EXHAUSTED and the post-wait lift is accepted 8/8; the revocation-event ledger and the lift ledger are hash-chained with 64 events and 48 lifts and valid chains; PARITY 8/8. H6 external review is BLOCKED.",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_lifetime_quota": "three lifts are accepted and the fourth is refused LIFT_QUOTA_EXHAUSTED in 8/8",
+  "H2_repeated_cycle_flag": "the third lift reports repeated_cycle=true and the first two false in 8/8",
+  "H3_rolling_window": "with two lifts per 2 s, the third is refused LIFT_WINDOW_EXHAUSTED and a lift after 2.2 s is accepted in 8/8",
+  "H4_event_ledger": "the revocation-event and lift ledgers are hash-chained, with 64 events and 48 lifts and valid chains",
+  "H5_parity": "the worker pipeline matches the in-process run in 8/8",
+  "H6_external_review": "an external reviewer has not reviewed this study (BLOCKED)"
+ },
+ "salt_commitment_sha256": {
+  "primary": "8d15b257b5c88450ae70f4df94ee80b5bb8dd01cba9a86bf6cddaaca2b643a46",
+  "replication": "fd0b65686aebcd758c5b14231d5f83c40eedb24e09e107722b76c610985cdf04"
+ },
+ "jit_key_commitment_sha256": "ea9902813e4b6f52f6e25aaab04b5d818bd89fea2e8c10ffe4116419bf124148",
+ "approvers_commitment_sha256": "49de8974d4758982dea70bc5674d3925c1b82f34cb2b8184c03a3f9cd4d51680",
+ "engine_sha256": {
+  "cain/cain2027/e352q/run.py": "e6b88867e306520ed82e61a216dcb22b92074cab996594c69abdfc2bfb180d10",
+  "cain/cain2027/e352q/worker.py": "4f3b24afa9bced94994743f555fd59cb9e43f6bd29d28e61061d04756106eeb2"
+ },
+ "dependency_sha256": {
+  "cain/jit_capability.py": "a1956158731a8a7e6421747e865b3ea9a176ac5744aaf59080f4aac87b0d009f",
+  "cain/mcp_proxy.py": "a9f549e6077219b8d3dd05aa0bd0bdbfe5a6de73a425f8a3b2d838fdfbcbd1f7",
+  "cain/cain2027/e306/certificate.py": "afefa4919c25bb33a0e07cb8c696debe1cdcc183580fe85e2663c837c8ec0700",
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1",
+  "cain/cain2027/e306/learner.py": "ab78bf53e9257ef7d47fb5178d0e95be0e52ba63eecd743a70c1ec84a7f88693",
+  "cain/cain2027/e306/oracles.py": "df90253a63874430769471163d3b570d224d29a23dd4627272325ca6cd0fe456",
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788",
+  "cain/cain2027/e334/build_seq.py": "308de688e0fbfe62973eec9dce5bf3050f25bf05633b99f0482c6d3030f9053d",
+  "cain/cain2027/e343g/run.py": "ed0e6cdf4937b845f070e52ec794de3da93a90e63445745f9a8382821b49829d"
+ },
+ "safety": {
+  "model_calls": 0,
+  "api_spend_usd": 0.0,
+  "weights_changed": 0,
+  "production_mutation": "opt-in quotas + event ledger; default unchanged; loopback/one host"
+ }
+}

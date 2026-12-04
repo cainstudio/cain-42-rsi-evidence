@@ -1,0 +1,32 @@
+{
+ "schema": "cain42.e368b.deviations.v1",
+ "deviations": [
+  {
+   "id": "D1",
+   "when": "pre-result (no successful run retained)",
+   "what": "The first launch produced a report in which only one of two batches anchored: 4 of 8 lifts were accepted with ANCHOR_FAILED HTTPError; the early and opt-out arms were refused. The QaaS endpoint was healthy before and after (individual and four concurrent calls returned NOTARIZED). A bounded retry (3 attempts, 1.5 s linear backoff, only HTTP 429/5xx and timeouts) and a 4 s inter-arm spacing were added before any successful run; the failed report is preserved as E368B_RUN_REPORT.v1.json.",
+   "design_changed": false,
+   "hypotheses_changed": false,
+   "thresholds_changed": false,
+   "note": "A definitive failure (unreachable endpoint, non-NOTARIZED verdict, digest mismatch) still fails closed with no retry loop."
+  },
+  {
+   "id": "D2",
+   "when": "pre-result (no successful run retained)",
+   "what": "The second launch accepted the batch arm (8 lifts, 2 anchors, 11/11 proofs) but the opt-out control's two concurrent non-batch lifts forked the ledger chain (both read the same prev), and the H2 accounting compared the carried receipts (13, one per accepted lift) with an expected 5 instead of checking 5 distinct roots/entries. The read-prev/insert phase is now serialized by a process lock in every mode, and H2 checks all receipts plus 5 distinct digests. The second report is preserved as E368B_RUN_REPORT.v2.json.",
+   "design_changed": false,
+   "hypotheses_changed": false,
+   "thresholds_changed": false,
+   "note": "H6 still requires both opt-out lifts to be anchored individually and the chain to verify; the finding is that the per-entry path was not concurrency-safe."
+  },
+  {
+   "id": "D3",
+   "when": "post-run, reporting only",
+   "what": "resources.live_notarizations was computed from the batch-gate counters (2 batch + 1 early = 3) and omitted the two per-entry opt-out anchors. It is now 5, recomputed from the distinct anchor sequences in the raw arms (2 batch + 1 early + 2 per-entry). No raw row, proof, receipt, arm or hypothesis changed; the verifier recomputes the number from the rows.",
+   "design_changed": false,
+   "hypotheses_changed": false,
+   "thresholds_changed": false,
+   "note": "The frozen engine is unchanged; this is a summary-field correction."
+  }
+ ]
+}

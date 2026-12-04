@@ -1,0 +1,66 @@
+{
+ "schema": "cain42.e350.preregistration.v1",
+ "evolution": "E350",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T11:29:50Z",
+ "head_at_freeze": "2129feb5a1564b99f5fa604c5aace05c64dd6903",
+ "title": "Regional Blindness of the Minimum Class Certificate",
+ "question": "E348 priced independent per-row noise and named correlated failure as its open limit. If a feature channel breaks, every row in one of the 16 feature-value regions is misread. Which wrong rules can such a fault hide, what part of that exposure is structural (no certificate can fix it), and what does a diversity repair cost in rows?",
+ "motivation": "A certificate is audited by reading its rows. A regional fault is a realistic correlated error: one broken sensor or feature extractor flips a whole half-space. Counting rows does not measure this; the certificate must be diverse across regions.",
+ "design": {
+  "grammar": "exact-length DNF, n_features=8, term_len=2, at most K terms",
+  "class": {
+   "K2": "every distinct non-empty union of 1..2 term masks = 6,232 rules",
+   "K3": "every distinct non-empty union of 1..3 term masks = 219,144 rules"
+  },
+  "conditions": {
+   "T2_K2": "2-term truths, declared class K=2 (6 worlds x 2 salts)",
+   "T3_K3": "3-term truths, declared class K=3 (6 worlds x 2 salts)"
+  },
+  "worlds": 6,
+  "salts": 2,
+  "instances": 24,
+  "regions": "the 16 feature-value half-spaces of the 8-bit row cube",
+  "hidden": "a wrong rule is hidden by region R when every certificate row on which it differs lies inside R",
+  "floor": "rules whose entire difference set D(h) lies inside one region: hidden for every certificate",
+  "arms": {
+   "MIN": "best-of-5 greedy class certificate",
+   "AUG4": "E348 row-margin augmentation to margin 4",
+   "DIV": "regional-diversity repair: repeatedly break the region hiding the most rules by adding a row outside it (<=25 extra rows)",
+   "RAND": "MIN plus as many random rows as DIV used"
+  },
+  "verdict_rule": "REGIONAL_BLINDNESS_QUANTIFIED_SUPPORTED iff H1-H6 hold. H7 external review is BLOCKED. The per-instance exposure counts and repair ratios are reported descriptively.",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_minimum_is_regionally_exposed": "the minimum certificate is hidden by some single-region fault for >=50 wrong rules in every instance",
+  "H2_global_blind_regions_exist": "in >=8/24 instances some region contains the whole certificate, so one feature fault blinds the entire audit",
+  "H3_structural_floor": "every instance has at least one wrong rule whose entire difference lies inside one region (hidden for every certificate)",
+  "H4_diversity_repair": "DIV strictly reduces exposure in >=22/24 instances and lands within 4x of the structural floor in >=20/24",
+  "H5_row_margin_is_not_diversity": "AUG4 still leaves more hidden rules than the structural floor in >=20/24",
+  "H6_replication": "H1-H5 hold on the replication salt",
+  "H7_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e350/run.py": "1b7974dfcca13d4927cff8c7dc7dbe4201c8602dee0d7c8b6f5af0d889b44645"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788",
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1"
+ },
+ "salt_commitment_sha256": {
+  "primary": "69d6187987cbc0a11089079b1f737fbd07f961473557eba67ade5aae08504fcb",
+  "replication": "20f9431061486fa83a36d294fad615aa5f755c0b8e9679fb8fc28b8701d7cfa9"
+ },
+ "limits": [
+  "constructed exact-length DNF worlds (E306/E272 generator, two-literal terms, one negated literal)",
+  "the declared class is enumerated exhaustively (6,232 and 219,144 rules), not sampled",
+  "regions are the 16 feature-value half-spaces; a fault flips every row in one region",
+  "a hidden rule is one whose differing certificate rows all lie in the faulted region; the floor is structural",
+  "the minimum certificate is the best-of-5 greedy hitting set; DIV is greedy and not claimed minimum-cost",
+  "exposure counts rules, not a measured auditor acceptance rate",
+  "rows are a design cost, not money or latency; one host; 0 model calls; $0 API; 0 weights",
+  "engine source is withheld from the public bundle; the standalone verifier recomputes summaries and the verdict from the raw rows (record-level)",
+  "external reviewer NOT OBTAINED; the same team wrote the worlds, regions, repair and verifier; no third-party audit; not general intelligence"
+ ]
+}

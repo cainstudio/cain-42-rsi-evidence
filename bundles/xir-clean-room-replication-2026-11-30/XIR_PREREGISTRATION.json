@@ -1,0 +1,96 @@
+{
+ "schema": "cain42.xir.prereg.v1",
+ "study": "XIR-1",
+ "title": "A clean-room cross-implementation replication of the streaming precision result",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "created_at": "2026-12-01T00:21:30Z",
+ "question": "Every replication in this line has been same-code and same-team. Can the published SIA-17S/SIA-18C streaming result be rebuilt from its published description alone, by an implementation that shares no code with the original, on fresh salts?",
+ "clean_room": {
+  "built_from": [
+   "/sia17s.html (seal OMEGA-000001249)",
+   "/sia18c.html (seal OMEGA-000001250)",
+   "sia17s-snapshot.json",
+   "sia18c-snapshot.json"
+  ],
+  "original_engine_hashes": {
+   "cain/sia17s/run.py": "4982da07edbbbb7c71a154db480ac2904995e7975629172a780305cc6c33ca23",
+   "cain/sia18c/run.py": "4e3048b97cfdef5dd405361f9e4cbc627a25941fcb65a7be8b6ed5660c10a40b"
+  },
+  "original_engines_read": false,
+  "same_team": true,
+  "what_this_is_not": "not an external review, not an independent organisation, not a third-party audit"
+ },
+ "design": {
+  "n_candidates": 120,
+  "n_real": 6,
+  "base_p": 0.5,
+  "delta": 0.35,
+  "budget": 2400,
+  "pilot_n": 12,
+  "bar": 0.7,
+  "bar_sweep": [
+   0.65,
+   0.7,
+   0.75
+  ],
+  "confirm_samples": {
+   "pilot20": [
+    20,
+    48
+   ],
+   "pilot28": [
+    28,
+    34
+   ]
+  },
+  "conditions": [
+   "base",
+   "adversarial",
+   "bursty"
+  ],
+  "policies": [
+   "uniform",
+   "pilot20",
+   "pilot28",
+   "oracle"
+  ],
+  "worlds_per_salt_per_condition": 120,
+  "salts": [
+   "primary",
+   "replication"
+  ]
+ },
+ "hypotheses": {
+  "H1_recall_non_inferior": "pilot20 true >= uniform true - 0.25, both salts",
+  "H2_precision_gain": "pilot20 false <= uniform false / 10, both salts",
+  "H3_spec_top28_also_holds": "the top-28 reading also satisfies H1 and H2, both salts",
+  "H4_order_robust": "adversarial-order pilot20 true >= base pilot20 true - 1.0, both salts",
+  "H5_rate_robust": "bursty-rate pilot20 true >= base pilot20 true - 1.0, both salts",
+  "H6_oracle_ceiling": "oracle false == 0 and oracle true >= every arm, both salts",
+  "H7_description_sufficient": "at the primary bar the clean-room uniform false count is within 25% of the published count on both salts (the published description was enough to rebuild the measurement)"
+ },
+ "gated": [
+  "H1_recall_non_inferior",
+  "H2_precision_gain",
+  "H3_spec_top28_also_holds",
+  "H4_order_robust",
+  "H5_rate_robust",
+  "H6_oracle_ceiling",
+  "H7_description_sufficient"
+ ],
+ "decidability": {
+  "sesoi": 0.5,
+  "paired_unit": "one world",
+  "n_per_salt": 120,
+  "rule": "CONFIRMED / INFORMATIVE_NULL / UNDERPOWERED / NEGATIVE / SIGNIFICANT_BELOW_SESOI"
+ },
+ "salt_commitment": "6db52c0da42433309cc28553f49bec67854ea33d2e2abe764c49ac66d298f1ed",
+ "pilot_disclosure": "One pilot on two non-sealed salts (`pilotalpha`/`pilotbeta`) checked that the description could be turned into a running world model and that all arms spend within the 2400 budget. It did NOT tune the bar to the pilot: BAR=0.70 was inferred from the published uniform false counts before any XIR run (P(X>=14 | n=20,p=.5)*114 = 6.58 vs published 6.29). The pilot fixed two free parameters the description leaves open, both of which are TESTED rather than assumed: the two faithful readings of 'top 28' (top-20 at 48 samples, top-28 at 34 samples), and H7's form. H7 was first written as 'the gap exceeds 25% under at least one bar', which the pilot showed is trivially satisfied by the bar sweep; it was restated before the freeze to the primary-bar sufficiency question. No threshold was set from pilot numbers.",
+ "limits": [
+  "constructed Bernoulli candidates; exactly 6 real among 120; one delta (+0.35) and one budget (2400); the arrival order and the bursty cluster are designed",
+  "a CLEAN-ROOM re-implementation by the SAME team, not an external review: it shares no code with the original engines but it does share the authors",
+  "the promotion bar and the top-k allocation are not fixed by the published description; both readings are tested and the bar is swept, but a third reading could differ",
+  "no cost heterogeneity and no poisoned samples: SIA-18C's cost-aware refutation and PPS-1's poison repair are out of scope for this replication",
+  "12,000 Monte-Carlo worlds per salt-cell group; two salts on one host"
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "schema": "cain42.e372n.preregistration.v1",
+ "evolution": "E372-N",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T15:50:04Z",
+ "head_at_freeze": "1ed4da442a0cf4dd8b4186a7123094b8d3c35662",
+ "title": "The Noisy Exception Lease: never act on a single read",
+ "question": "The E369-U union lease (E + 32 rotating complement rows) is exact with a truthful check. What must it do when each read is wrong with probability 0%, 1% or 5% before it changes the exception set?",
+ "design": {
+  "instances": "2 salts x 2 grammars x 6 worlds = 24; two second-drift cases = 48 episodes",
+  "policies": [
+   "SINGLE",
+   "R3",
+   "SEL",
+   "TOL1",
+   "FULL"
+  ],
+  "eps": [
+   0.0,
+   0.01,
+   0.05
+  ],
+  "uses": 60,
+  "second_at": 10,
+  "lease": 32,
+  "verdict_rule": "NOISY_UNION_LEASE_MAPPED iff H1-H6 pass; H7 external review is BLOCKED"
+ },
+ "hypotheses": {
+  "H1_clean_lease": "with a truthful check SINGLE, R3, SEL and FULL are exact with 0 false revocations in 24/24 primary episodes",
+  "H2_single_noise_false_revocations": "at 1% noise SINGLE false-revokes in at least 12/24 episodes while R3 has at most 2 false revocations and is exact in at least 22/24",
+  "H3_selective_is_cheaper": "at 5% noise SEL costs at most 70% of R3 in 24/24 primary episodes",
+  "H4_tolerance_hides_drift": "TOL1 is wrong on all 50 post-drift uses with a truthful check in 24/24 primary episodes",
+  "H5_union_coverage_kept": "the union lease remains exact after re-recovery with a truthful check",
+  "H6_replication": "H1-H5 all hold on replication",
+  "H7_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e372n/run.py": "e0c046e2386f2058af936a4a831f2f22c40d0463d4bff04d1247b2fce76753c6"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e358/run.py": "a492132e6fe699fb786430e1ae6eb45f672178c8fbd6f16f0e3478fd04820d2c",
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788",
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1"
+ },
+ "salt_commitment_sha256": {
+  "primary": "d763fb6547b0c3ab6a32368d2fea926ca1975f7b6aebb01b887b030e00b96d9c",
+  "replication": "036bb0b3f86aeb9ce9448b3d1263ad9dfbe8ecd07c98df31eaced46f19168c21"
+ },
+ "limits": [
+  "constructed exact-length DNF worlds; one-row drifts only",
+  "per-read noise is independent and memoryless; correlated noise is E340-E349",
+  "the union lease is a fixed public order; a hidden order changes the mean, not the bound",
+  "a false revocation toggles exception membership; a re-read policy is not modelled to roll it back",
+  "labels are a design cost, not money or latency; one host; 0 model calls; $0 API",
+  "engine source withheld; the standalone verifier recomputes the policy arithmetic and hypotheses",
+  "external reviewer NOT OBTAINED; no third-party audit; not general intelligence"
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "schema": "cain42.e344.preregistration.v1",
+ "evolution": "E344",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "designation": "E344. Direct follow-up to E343-X's stated next plan (adaptive read depth) and to E343-X's H3 failure at 10% per-read flakiness. Own package, bundle, page and claim.",
+ "written_at": "2026-11-26T03:23:14Z",
+ "head_at_freeze": "47613aa15419d98871c97170a3b3a51b439124e3",
+ "title": "Refusal-Guided Re-reading: the counterexample row is the repair target",
+ "question": "E343-X showed that at 10% per-read flakiness one read never completes a family and five reads reach only 45.8%; re-reading every label is wasteful because most rows are not load-bearing. When the builder refuses with another rule, can that refusal point to the row to re-read? Does re-reading a fresh row from the counterexample set restore liveness more cheaply than reading every label five times, and does the choice of row matter?",
+ "motivation": "A refusal is information. The difference between the rule the labels imply and the anchor's claimed rule is exactly the evidence that would settle the disagreement; a corrupted read lies inside it. Using that set is a targeted repair, not blind redundancy.",
+ "design": {
+  "grammars": {
+   "A": [
+    8,
+    3,
+    3
+   ],
+   "B": [
+    9,
+    4,
+    3
+   ]
+  },
+  "worlds_per_grammar_per_salt": 6,
+  "salts": 2,
+  "cells": 24,
+  "anchor": "honest3; the first accepted of 8 identifications; correct and certificate-valid",
+  "configs": {
+   "CLEAN": "0% corruption, one read per fresh label (control)",
+   "E5_SINGLE": "5%, one read per label",
+   "E5_THREE": "5%, three reads per label, majority",
+   "E5_CEX": "5%, one read, then refusal-guided re-reading of a fresh counterexample row (two extra reads, majority), up to 10 repairs per certificate",
+   "E10_SINGLE": "10%, one read per label",
+   "E10_FIVE": "10%, five reads per label, majority",
+   "E10_CEX": "10%, the counterexample-guided repair",
+   "E10_LAST": "10%, repair the most recent fresh row instead",
+   "E10_ALL": "10%, cycle the fresh rows instead"
+  },
+  "corruption": "deterministic independent flips per (salt, world seed, rate, row, read index)",
+  "repair": "on other_rule, d = implied_rule XOR claimed; re-read the most recent fresh row with a 1 bit in d; on unsatisfiable/cap, re-read the most recent fresh row; two extra independent reads per repair, majority; at most 10 repairs per certificate",
+  "endpoint": "truthful audit of every completed certificate (re-read its rows from the truth, re-derive uniqueness)",
+  "verdict_rule": "COUNTEREXAMPLE_GUIDED_REREAD_SUPPORTED iff H1-H6 hold: zero unsound and zero wrong-rule certificates; at 10% CEX completion >= FIVE and >= SINGLE+30 points; CEX reads <=65% of FIVE; at 5% CEX completion >= THREE-10 points at <=60% of THREE's reads; at 10% CEX beats LAST and ALL by >=20 points each; and the replication salt repeats H1-H5. If H1 fails the verdict is SILENT_CORRUPTION_FOUND. H7 external review is BLOCKED.",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_rereading_never_forges_evidence": "zero unsound and zero wrong-rule certificates in every config",
+  "H2_counterexample_restores_10pct_liveness": "at 10% CEX completion >= FIVE and >= SINGLE + 30 points",
+  "H3_counterexample_is_cheaper_than_five_reads": "at 10% CEX reads <= 65% of FIVE reads",
+  "H4_counterexample_is_cheaper_than_three_reads_at_5pct": "at 5% CEX completion >= THREE - 10 points at <= 60% of THREE reads",
+  "H5_the_counterexample_row_is_the_right_target": "at 10% CEX completion >= LAST + 20 points and >= ALL + 20 points",
+  "H6_replication": "the replication salt repeats H1-H5",
+  "H7_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e344/run.py": "86cdd854955bef07e5029ff33dbdaf119f563a1f1f25987e80387c9da9d18aff"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e306/certificate.py": "afefa4919c25bb33a0e07cb8c696debe1cdcc183580fe85e2663c837c8ec0700",
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1",
+  "cain/cain2027/e306/learner.py": "ab78bf53e9257ef7d47fb5178d0e95be0e52ba63eecd743a70c1ec84a7f88693",
+  "cain/cain2027/e306/oracles.py": "df90253a63874430769471163d3b570d224d29a23dd4627272325ca6cd0fe456",
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788"
+ },
+ "salt_commitment_sha256": {
+  "primary": "9ba099fb63e74ccffead368a7dbcc24415f620a6dfc40e54337f8018a744e94c",
+  "replication": "2568d22340ff9e874013d7f0a32211825c0e065adc4f1078ba8a95c09469dbbc"
+ },
+ "limits": [
+  "constructed exact-length DNF worlds (E272 generator) and the E306 learner/certificate engines, pinned by SHA-256",
+  "the anchor is honest and verified in every cell; this study isolates the repair policy",
+  "per-read corruption is independent and memoryless at a fixed rate; a coherent decoy adversary and a correlated channel are not tested",
+  "repair reads only fresh rows; anchor rows are truthful and are never re-read",
+  "the counterexample is the symmetric difference between the implied rule and the claim; when it contains no fresh row the policy falls back to the most recent fresh row",
+  "at most 10 repairs per certificate; two extra reads per repair; majority over an odd number of votes",
+  "the truthful audit is a construct with the truth known, not a deployment oracle",
+  "reads are a design cost, not money or latency; one host; 0 model calls; $0 API; 0 weights trained",
+  "external reviewer NOT OBTAINED; no third-party audit; not general intelligence"
+ ]
+}

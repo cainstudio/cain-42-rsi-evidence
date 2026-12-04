@@ -1,0 +1,42 @@
+{
+ "schema": "cain42.e393m.preregistration.v1",
+ "evolution": "E393-M",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T18:59:44Z",
+ "head_at_freeze": "383a7a0cbd80dfe0ef623e173ca32016700714e6",
+ "title": "Quorum-Ordered Memory: append ordered before it exists, attested destruction, compaction",
+ "question": "Can each append's digest be notarized before the append, a deletion be attested by a signed destruction receipt, and compaction remove the erased ciphertext from both hosts while the log remains auditable?",
+ "design": {
+  "kind": "two-host quorum-ordered memory study",
+  "order": "the payload digest is notarized first; the entry stores quorum_sequence/quorum_digest; no receipt -> no append",
+  "erasure": "destroy the wrapped key; sign a destruction receipt (custodian); append a quorum-ordered tombstone",
+  "compaction": "signed checkpoint (old head + its receipt + retained/destroyed sets + agent keys); erased entry removed; log overwritten on both hosts",
+  "audit": "standalone auditor on the fetched remote log: checkpoint sig, old-head receipt, retained sigs/gaps, per-entry quorum receipts, destroyed absence, destruction receipts",
+  "tamper_test": "a semantic mutation of the signed checkpoint line is applied to a copy of the shipped artifacts and must be rejected"
+ },
+ "hypotheses": {
+  "H1_quorum_ordered_append": "6/6 entries carry a NOTARIZED quorum receipt and the payload digest matches",
+  "H2_quorum_refusal": "a write with no quorum nodes is refused and appends nothing",
+  "H3_attested_destruction": "the destruction receipt verifies, the key is gone, decryption fails",
+  "H4_compaction_removes_ciphertext": "both hosts hold the compacted log and the marker is absent",
+  "H5_compacted_audit": "the compacted log fetched from the replica audits clean",
+  "H6_tamper_rejected": "a semantic tamper of the signed checkpoint is rejected by the auditor",
+  "H7_external_review": "no external reviewer has reviewed this study (BLOCKED)"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e393m/run.py": "9ffd5edf0c2c6ebf6aa9f3dd34a11335f4f2f6c4246ef7c3cf515d7f4b5218ec"
+ },
+ "dependency_sha256": {
+  "scripts/cain42_bft/verify_qaas_receipt.py": "609e1d41656a32eb0e873714c9975662bb070ff47ecf0dd5c810502577e9884f",
+  "scripts/cain42_bft/verify_pbft_qc_bundle.py": "1d90370f3ab7270d95b4c104f2dda318ea9b21fe062c99da9b58d78da9234132",
+  "scripts/cain42_bft/message_fabric.py": "f6fc721958f6fbb9ce5fdab90a9c1b6153ded8ca124316c2dafaa20b5101922e",
+  "platform-gateway/routers/quorum_qaas.py": "2d6df195ec7eb8a7c91f0eef3766443d45ac01eb99bf6df601c598a7a3a6fdb5"
+ },
+ "limits": [
+  "Four real in-process PBFT engines; two hosts in one administrative domain; the custodian is a software key, not an HSM.",
+  "The quorum orders the payload digest before the append; the append is a file write on two hosts, not a replicated state-machine apply.",
+  "Compaction overwrites the log; there is no secure-wipe guarantee on the disk.",
+  "The auditor verifies integrity, quorum receipts and declared omissions, not the truth of a record.",
+  "0 model calls; external reviewer NOT OBTAINED."
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "schema": "cain42.e283.preregistration.v1",
+ "evolution": "E283",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-25T14:36:16Z",
+ "head_at_freeze": "462c6ed70fde554e5b1fd67e61f5515653c28a0b",
+ "title": "Audit-gated active identification: keeping active label efficiency without premature claims",
+ "question": "Can an active learner that makes a fresh pre-audit part of its stopping rule keep its label advantage under a Byzantine oracle panel while eliminating the premature unique-cover claims E281 observed?",
+ "motivation": "E281 found that a unique cover is not truth: active labelling verified 21/24 while random labelling verified 24/24, because three active claims were unique but wrong and the audit refused them. E283 moves verification into the loop: a failed pre-audit becomes learning data and active disambiguation continues.",
+ "design": {
+  "env": "noise-free exact-length DNF; 8 features; 3 terms of 3 literals; one negated literal",
+  "panels": [
+   "honest",
+   "one_random",
+   "one_targeted"
+  ],
+  "arms": [
+   "plain",
+   "gated",
+   "random"
+  ],
+  "reading": "2-of-3 majority of oracles A, B, C; 3 oracle calls per row",
+  "seed_labels": 20,
+  "budget": 100,
+  "pre_audit_rows": 12,
+  "final_audit_rows": 20,
+  "active_candidates": 96,
+  "cap": 800,
+  "sealed_worlds": {
+   "primary": 48,
+   "replication": 48
+  },
+  "cells": 9,
+  "episodes": 864,
+  "seed_rule": "seed = int.from_bytes(sha256('e283' + salt + index)[:8], 'big')",
+  "checkpoint": "448-term candidate hash + single-term validation scores + hash chain; resume recompute",
+  "external": "NOT_OBTAINED",
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_gated_verifies": "GATED verifies >= 45/48 primary worlds exactly under ONE_RANDOM",
+  "H2_beats_plain": "GATED correct > PLAIN correct under ONE_RANDOM (exact McNemar one-sided p < 0.05)",
+  "H3_keeps_efficiency": "GATED labels-to-claim is at least 15% lower than RANDOM under ONE_RANDOM AND the paired sign test has p < 0.01",
+  "H4_replication": "the replication salt meets H1 (>=45/48) and the H2/H3 directions",
+  "H5_no_false_accept": "zero false accepted rules across all 864 episodes (panel and independent audits)",
+  "H6_honest": "GATED verifies >= 47/48 primary worlds under HONEST3",
+  "H7_targeted": "GATED verifies >= 45/48 primary worlds under ONE_TARGETED",
+  "H8_checkpoint_resume": "checkpoint chain and resume recompute verify"
+ },
+ "verdict_rule": "AUDIT_GATED_ACTIVE_SUPPORTED iff H1-H8 are all SUPPORTED; H9 external review is BLOCKED and is not required to run",
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "hypothesis": "H9_external_review"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e283/world.py": "b0417a33efbdd777e0a9f3248d8dbfc8c84da626e856afaf1dc8f8b47a74e67a",
+  "cain/cain2027/e283/covers.py": "fc67941181c718d2c935e25b750613fc5df222ee834bab0e32f733acbdc16314",
+  "cain/cain2027/e283/oracles.py": "3851ecd210c2c4c8c16cdfc755bed10c501bb340d00b5ef55dd7be173ee5cb4e",
+  "cain/cain2027/e283/learner.py": "5c8734cd3c199f6a1130eb95c900154899f25791a5f436f3bc9cfea8462449d8",
+  "cain/cain2027/e283/run.py": "e6562b9162db1e36adc1c24ddfad06a44651c375769f2ea709493516ebf53b32",
+  "cain/cain2027/e283/prereg.py": "c3e749fbae9ff38ac0f7b1574e1fefcfae9293eaebd70878ec38477183bb8193"
+ },
+ "salt_commitment_sha256": {
+  "primary": "ed79349562ecc02bde66362e66bdd5f579c0be88c03e4aa2adaddf927347e889",
+  "replication": "29d1981ac0dab4057a9ec962480c75651472771c44fabe3e94da0067fbbf9317"
+ },
+ "limits": [
+  "constructed worlds; one random liar and one boundary-targeted liar; not an optimal adversary",
+  "48 sealed worlds per salt; 864 episodes; 20 seed labels; 100-row budget; pre-audit 12; final audit 20",
+  "the final independent audit oracle E is honest by construction; a deployment needs an outside verifier",
+  "external reviewer NOT OBTAINED; same team wrote worlds, panels, learner and verifier",
+  "no third-party audit; no model call; no API spend; not general intelligence"
+ ]
+}

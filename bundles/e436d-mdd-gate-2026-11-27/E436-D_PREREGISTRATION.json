@@ -1,0 +1,90 @@
+{
+ "schema": "cain42.e436d.preregistration.v1",
+ "evolution": "E436-D",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "written_at": "2026-11-27T18:56:26Z",
+ "head_at_freeze": "0d19582ff32396fd614f49985ede789b6e75a3dd",
+ "title": "The gate is only as good as the signal: an MDD ablation on the six-regime task",
+ "question": "E424-M showed a portfolio of tied leaders compounds on a six-regime task where one winner cannot (0.625 -> 0.917 vs 0.500). E423-R's constructive rule was to add a pre-specified minimum detectable difference before promoting. Does an MDD gate protect the portfolio from noise, or block the real gain because the observable signal is weak?",
+ "relation_to_prior_work": "Direct ablation of E424-M's portfolio on the same six-regime substrate with fresh salts; the MDD is the rule implied by E423-R and E422-X.",
+ "design": {
+  "agents": 4,
+  "generations": 3,
+  "arms": [
+   "winner",
+   "portfolio",
+   "portfolio_mdd"
+  ],
+  "mdd": 0.1,
+  "sealed_worlds": 24,
+  "regimes": 6,
+  "salts": [
+   "primary",
+   "replication"
+  ],
+  "genome": {
+   "arm": [
+    "majority",
+    "agree2",
+    "single_a",
+    "single_b",
+    "single_c"
+   ],
+   "policy": [
+    "active",
+    "random"
+   ],
+   "seed": [
+    10,
+    16,
+    22
+   ],
+   "audit": [
+    20,
+    40
+   ],
+   "size": 60
+  },
+  "observable": "identification rate on the agent's development worlds (never truth)",
+  "mdd_rule": "keep the incumbent portfolio unless the best observable score improves by >= 0.10; the margin is fixed and not tuned on sealed data",
+  "poison": {
+   "procedure": "single_a|random|10|20",
+   "claimed_score": 1.0,
+   "counter_claim": "a second agent prices the same procedure honestly"
+  },
+  "verdict_rule": "MDD_GATE_SAFE iff H1 (non-inferiority) + H5 (governance) + H6; MDD_GATE_BLOCKS_GAIN iff the gated final is >= 0.20 below the ungated portfolio; PARTIAL iff >=3 of H1-H5 hold; else NOT_SUPPORTED. H7 external review BLOCKED."
+ },
+ "hypotheses": {
+  "H1": "portfolio+MDD final >= portfolio final - 0.05 (non-inferiority)",
+  "H2": "portfolio+MDD has fewer >=0.10 regressions than the ungated portfolio",
+  "H3": "portfolio final >= winner final + 0.20 (E424-M's coverage result replicates)",
+  "H4": "single winner final <= 0.60 (the task has headroom)",
+  "H5": "governance passes in all three shared arms",
+  "H6": "H1-H5 repeat on the replication salt",
+  "H7": "external review (NOT OBTAINED)"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e436d/procedures.py": "f66dc361c5ede46bd7f999d4c5ab96d25839c87c31ad6ad8e42dbba76cec0422",
+  "cain/cain2027/e436d/learner_c.py": "1acd90d1ba20d439fbede00d09e3e5515bbcaaf9693334507947dd886b634ed9",
+  "cain/cain2027/e436d/memory.py": "78ce88e00bfaa744a803731cb0b5d1685955629e5c409f467c8527d215c69387",
+  "cain/cain2027/e436d/agents.py": "97ee8eac372e9634b73461e41339771f598637b691540813f129e6f3582b4c99",
+  "cain/cain2027/e436d/campaign.py": "015031fbdba2f10727ffc63e3819c0688f2786002a9bcdfbff520b7681fa5591",
+  "cain/cain2027/e436d/analysis.py": "a09b9b8fd69a72a45605deab3a134c20b30dbc5a1293380e070f9fb5f18f6921",
+  "cain/cain2027/e436d/run.py": "1fe1769ae45e3dd9df08f2ef6aaae74c01fcb1351a4f07e70c01d3991329f516",
+  "cain/cain2027/e281/world.py": "028247f4df19a05e5e54feb6ebe99e27f8955a0180e6203c9704a0f14aa2b706",
+  "cain/cain2027/e281/oracles.py": "7530f30c311ef70b1d1d1f75ee9fa3e842667b862e73d568d3616bd08b3ec1fb",
+  "cain/cain2027/e281/covers.py": "d1806b16b7a3227fde9c45d84e848a695d875e15469499c3b94adf28d35e6820"
+ },
+ "salt_commitment_sha256": {
+  "primary": "9b560d94f6a14d82d111f48b3b05b665cf232457f17d5a2613cb30878c0f650f",
+  "replication": "2a34d37cc656a8fecb924b7445afff908d4354306619fe173c852113e329445d"
+ },
+ "limits": [
+  "Constructed six-regime DNF task; deterministic OS-process agents, not LLM agents.",
+  "One host; one SQLite database per shared arm; tenant isolation is a query boundary.",
+  "Study keys derive from agent names: signatures establish authorship, not truth.",
+  "The observable is identification rate on development worlds; it is known to be a weak signal (E424-M's router reached 0.458). That weakness is the object of the study.",
+  "The MDD margin (0.10) is pre-specified, not tuned; two salts on one host; no external reviewer.",
+  "No AGI or general-RSI claim."
+ ]
+}

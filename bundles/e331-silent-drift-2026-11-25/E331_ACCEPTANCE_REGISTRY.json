@@ -1,0 +1,82 @@
+{
+ "schema": "cain42.e331.acceptance_registry.v1",
+ "evolution": "E331",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-25T23:30:40Z",
+ "verdict": "DRIFT_FAIL_CLOSED_RECOVERY_SUPPORTED",
+ "gates": [
+  "H2_monitor_safe",
+  "H3_suffix_recovers",
+  "H4_suffix_cheaper",
+  "H5_static_control",
+  "H6_replication"
+ ],
+ "hazard_measurement": "H1_mid_stale_wrong",
+ "hypotheses": {
+  "H1_mid_stale_wrong": {
+   "verdict": "SUPPORTED",
+   "fraction": 0.9219,
+   "runs": 64,
+   "note": "hazard measurement, not a gate"
+  },
+  "H2_monitor_safe": {
+   "verdict": "SUPPORTED",
+   "detected_fraction": 0.9766,
+   "wrong_final": 0,
+   "transient_wrong": 59,
+   "runs": 128
+  },
+  "H3_suffix_recovers": {
+   "verdict": "SUPPORTED",
+   "recovered_fraction": 0.9922,
+   "wrong_final": 0,
+   "runs": 128
+  },
+  "H4_suffix_cheaper": {
+   "verdict": "SUPPORTED",
+   "win_fraction": 0.7143,
+   "pairs": 126
+  },
+  "H5_static_control": {
+   "verdict": "SUPPORTED",
+   "false_alarms": 0,
+   "correct_fraction": 1.0
+  },
+  "H6_replication": {
+   "verdict": "SUPPORTED",
+   "monitor_detected": 1.0,
+   "monitor_wrong": 0,
+   "suffix_recovered": 0.9844,
+   "suffix_wrong": 0
+  },
+  "H7_external_review": {
+   "verdict": "BLOCKED",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "runs": {
+  "total": 640,
+  "drift": 512,
+  "static": 128,
+  "salts": 2,
+  "model_calls": 0,
+  "api_spend_usd": 0.0
+ },
+ "external_review": {
+  "status": "NOT_OBTAINED",
+  "hypothesis": "H7_external_review"
+ },
+ "evidence": {
+  "bundle": "https://clawx.click/evidence/e331-silent-drift-2026-11-25/",
+  "verifier": "verify_e331_offline.py",
+  "preregistration_sha256": "38a168e1975d47b2ab2c1350b8c4da2ce747832cf8dc5d4d165d4236f3c9e282"
+ },
+ "scope": {
+  "constructed_worlds": true,
+  "same_team": true,
+  "one_host": true,
+  "independent_review": false,
+  "agi_claim": false,
+  "rsi_promotion": false
+ }
+}

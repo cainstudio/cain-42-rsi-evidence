@@ -1,0 +1,162 @@
+{
+ "policies": {
+  "p1": {
+   "statement": {
+    "schema": "cain42.jit.lift_policy.v1",
+    "lifts_per_epoch": 1,
+    "lifetime_cap": 3,
+    "window_cap": 0,
+    "window_s": 86400.0,
+    "max_window_s": 300.0,
+    "min_approvers": 2,
+    "approvers": [
+     "alice",
+     "bob"
+    ],
+    "policy_admin": "carol",
+    "issued_at": 1795699302.7579823,
+    "not_after": 1795702902.757983
+   },
+   "signatures": {
+    "alice": "c5ef38da9eec6c35d4d9ea6eea8537a2023e24e34bdf14d3f9afdb59c8686627ca5e8cb468b2200677e3781e4b0c56aa5d539c0d81eda6edbf919cfa88acad0a",
+    "bob": "4574f015c510502b1f0f6b8585b5f3358019d9e9c91e588459da75d3ee2b1ef6db3c8e0cb3be9ca4e98551e4e1cf0af761eaa2e6d9e465d49c64c01ad9d2270f",
+    "carol": "824e3a9a53d549c9b880c032bf9b6d88034cd690a78a6cbd8c3ea18934ee4f4d5a7f8f5b03cd021b689c0ccc85a6b311becf615bb97ad341ad1df47c0270de07"
+   }
+  },
+  "p2": {
+   "statement": {
+    "schema": "cain42.jit.lift_policy.v1",
+    "lifts_per_epoch": 1,
+    "lifetime_cap": 3,
+    "window_cap": 0,
+    "window_s": 86400.0,
+    "max_window_s": 300.0,
+    "min_approvers": 2,
+    "approvers": [
+     "alice",
+     "bob"
+    ],
+    "policy_admin": "dave",
+    "issued_at": 1795699302.7592053,
+    "not_after": 1795702902.7592058
+   },
+   "signatures": {
+    "alice": "b4b2f84c06e945f6da7e1b8bd8f806336889857b566a3d6a1bfc4c478ecf207674c264c8e1d67cbad0bc261e97ddb8eb16b12b7d4408d1d861c6e206218bfa06",
+    "bob": "6707f06cbac1c48742d71fdf06d2b64aaf08ecb66454b09a6e4dca4bc745c57269bf74fb0ae6074bc3c84e7593be0855517b986f494fb8ee0437d2ea4c2a4b0f",
+    "dave": "9f2da66ce6e98da85c4582a3c2cd1c4101797c0e444ea9ccedce929122c1e7dfff10f5977b8a6f3168bb6b60c2d7745798e027f7b5535d6375ca7d7328378e03"
+   }
+  }
+ },
+ "rotations": {
+  "good": {
+   "rotations": [
+    {
+     "statement": {
+      "schema": "cain42.jit.policy_rotation.v1",
+      "old_admin": "carol",
+      "new_admin": "dave",
+      "nonce": "1795699302759793811"
+     },
+     "signatures": {
+      "carol": "cdec86273b6073a966475ec10bd2cbc4fe99ab2bc71b38ca910dc478798e0b83e85d98fd7a21f42176b89422e9da2d1de5bc91db3543d28e5a4513889d197e09",
+      "dave": "e56705d728816454c4bd7862d6d8800284b5856f581c920e84f3e24e61a5a87ed11f93fd8d67693fdd393b5e7ac958b050620cfad7029e85c52fd0f5867e6a0a"
+     }
+    }
+   ]
+  },
+  "one_sig": {
+   "rotations": [
+    {
+     "statement": {
+      "schema": "cain42.jit.policy_rotation.v1",
+      "old_admin": "carol",
+      "new_admin": "dave",
+      "nonce": "1795699302759960757"
+     },
+     "signatures": {
+      "carol": "c40e51bade49945a6d00da22509b4dc66a4fb834f2d60f3f562c8df3e7ddc4085934ad6a9d4d52e8e5ff5c36d39fdd0d72a04e76523735b5f6f5c75ec46b2608"
+     }
+    }
+   ]
+  },
+  "wrong_signer": {
+   "rotations": [
+    {
+     "statement": {
+      "schema": "cain42.jit.policy_rotation.v1",
+      "old_admin": "carol",
+      "new_admin": "dave",
+      "nonce": "1795699302760040874"
+     },
+     "signatures": {
+      "carol": "dd70aa534ebef89e6e80e67539c1f397d9da01fc51629df4918cf214f2039c161c3473ff2024389109b4d0810bbe13f081ec32bedfe5d202784a7da3f75bda07",
+      "mallory": "faf19cd86a5c42d9990ba28490b86e3ad68c7eb3bba748a476e7a781fc3f1bd1676de670dd988329c98c16274516484010e90a1b094ff2a94c7b3f6b847b7c08"
+     }
+    }
+   ]
+  },
+  "broken": {
+   "rotations": [
+    {
+     "statement": {
+      "schema": "cain42.jit.policy_rotation.v1",
+      "old_admin": "carol",
+      "new_admin": "dave",
+      "nonce": "1795699302760176922"
+     },
+     "signatures": {
+      "carol": "87f7584c6baf8dc165fbf2dfcc73e7d1c7aa8444385601b5f8fd13790ae13cd7e078f6cf56ae70514a9a945532b855ed4c52fd06e1be9abfe5273b4bd2cfe604",
+      "dave": "a2ab7d75191bc77532a315b411d6d526ab04b0bd681a1dd3c76567e2bd8a77b6635dee8e0eefe4e862b5d5b2b7fb23f1faaa6e3c447aea5346b8bd4e774fab04"
+     }
+    },
+    {
+     "statement": {
+      "schema": "cain42.jit.policy_rotation.v1",
+      "old_admin": "carol",
+      "new_admin": "mallory",
+      "nonce": "1795699302760328255"
+     },
+     "signatures": {
+      "carol": "3e6dba6bebe3c2012337a836b37f344c4220e1d7d6441df3cccdcb9221985141f1e8ff2af3483f9889eb85a7bc30c013e52e7dc09ff721fa70b61cc6360bee0f",
+      "mallory": "fff175d66108b7a9d17d266f0dfb4a26befc91b8a1d219f8c790483624c56ce6d68aacbc70af47875403494ca32ef829f135c7387e4051013c69eb8926cf9501"
+     }
+    }
+   ]
+  },
+  "replay": {
+   "rotations": [
+    {
+     "statement": {
+      "schema": "cain42.jit.policy_rotation.v1",
+      "old_admin": "carol",
+      "new_admin": "dave",
+      "nonce": "1795699302760475381"
+     },
+     "signatures": {
+      "carol": "c0bcf8101f76647e49d8101e0b71c9b6f9b305df7ec48405836e6c56628a942377a10db15c2fc3115245c688987a25fcbe280272f5ff8368c603bd89fd6fb30e",
+      "dave": "2d59f07eaf69e55765e4047e467dbd1d0c74ee984a6b04b0d9250abdebca59c3fd65c9f399be1aa594bfb2578dcea841dfc3034329f366674ddc6f664ae4940c"
+     }
+    },
+    {
+     "statement": {
+      "schema": "cain42.jit.policy_rotation.v1",
+      "old_admin": "carol",
+      "new_admin": "dave",
+      "nonce": "1795699302760613471"
+     },
+     "signatures": {
+      "carol": "6f5cc1271b6d3839a97737d40c32e8e0d1b78c856e06501d770761a1b0beeab8b1f623fcf6073f7ecd3f76db42a1888a49dee8bc1eb3d1971b3da0d8900a4b0e",
+      "dave": "176d89bce3c1d37394fe94dc567cd99106b2335d44af2cf569bce761667acd3a8a52893c67b9b7480e8d41246bb34eccf14e87a30813d9dcfc362f6e63ba180f"
+     }
+    }
+   ]
+  }
+ },
+ "approvers_public": {
+  "alice": "ba05142d47ebe1c9733756710f3e46b04eda45a797eb137ff4be152374eb8443",
+  "bob": "c919d964c5fd79e24c703a97207f22e7421fbff3a8fd0f9dfc60d1e0ffcac783",
+  "carol": "96b3b8a4cc879133905d0492d6fc66ef3779f16a767d10ee237c730c2fb5c54f",
+  "dave": "d431b2a2e8a4f1a6ef7b1c4dd7ce5d8c562f626ed09cc8bc01185d9120f56aca",
+  "mallory": "49c8ab40c68cf972725472d83abca466aab60be8cd53cb0bdd800a7aa2441362"
+ }
+}

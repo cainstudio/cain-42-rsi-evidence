@@ -1,0 +1,119 @@
+{
+ "schema": "cain42.cii.surface_reconciliation.v1",
+ "shared_root_note": "cainstudio.online and mcpgate.online are served from platform-gateway/frontend",
+ "counts": {
+  "canonical_rows": 542,
+  "snapshot_union": 436,
+  "served_surfaces": {
+   "cainstudio": {
+    "snapshots": 435,
+    "sample": []
+   },
+   "mcpgate": {
+    "snapshots": 435,
+    "sample": []
+   },
+   "clawx": {
+    "snapshots": 435,
+    "sample": []
+   },
+   "hf": {
+    "snapshots": 417,
+    "sample": []
+   }
+  },
+  "keys_on_multiple_surfaces": 435,
+  "verdict_or_seal_disagreements": 1,
+  "verdict_disagreements": 0,
+  "seal_only_disagreements": 1,
+  "seal_rows": 508,
+  "seal_rows_with_number": 502,
+  "seal_resolved_to_index": 499,
+  "seal_absent_from_index": 1,
+  "seal_root_mismatch": 0,
+  "seal_number_missing": 6,
+  "rows_with_no_source": 0,
+  "records_missing_local_bundle": 112,
+  "records_missing_snapshot": 106
+ },
+ "seal_index_resolution_pct": 99.4,
+ "missing_by_surface": {
+  "cainstudio": {
+   "count": 1,
+   "ids": [
+    "compounding"
+   ]
+  },
+  "mcpgate": {
+   "count": 1,
+   "ids": [
+    "compounding"
+   ]
+  },
+  "clawx": {
+   "count": 1,
+   "ids": [
+    "compounding"
+   ]
+  },
+  "hf": {
+   "count": 19,
+   "ids": [
+    "e145",
+    "e146",
+    "e147",
+    "e148",
+    "e149",
+    "e150",
+    "e151",
+    "e152",
+    "e154",
+    "e156",
+    "e157",
+    "e158",
+    "e159",
+    "e160",
+    "e161",
+    "e162",
+    "e171",
+    "e176",
+    "e180"
+   ]
+  }
+ },
+ "disagreements": [
+  {
+   "id": "e204",
+   "surfaces": [
+    "cainstudio",
+    "clawx",
+    "hf",
+    "mcpgate"
+   ],
+   "verdict_agreement": true,
+   "seal_agreement": false,
+   "sha_identical": false,
+   "verdicts": [
+    "None"
+   ],
+   "seals": [
+    154,
+    155
+   ]
+  }
+ ],
+ "seal_absent_from_index_ids": [
+  "rpl4"
+ ],
+ "seal_root_mismatch_ids": [],
+ "seal_number_missing_ids": [
+  "e188-v",
+  "e201",
+  "e202",
+  "e203",
+  "e204",
+  "e205"
+ ],
+ "rows_with_no_source_ids": [],
+ "finding": "The three served roots agree on verdict and seal for every snapshot they share; the only cross-surface difference is staleness (files a root does not serve). The seal index is not perfectly reconciled with the bundle seal files: entries can be absent from the index, can carry no number, or (historically) can be reordered by a concurrent writer. These are preserved and flagged, never merged silently."
+}

@@ -1,0 +1,63 @@
+{
+ "schema": "cain42.e364.preregistration.v1",
+ "evolution": "E364",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T13:59:28Z",
+ "head_at_freeze": "5ab18ce7e7b7858035a9f78d3be0a992f69f7c01",
+ "title": "The Adversary Knows the Sweep: Schedule Timing Law for Drift Verification",
+ "question": "E358's two-layer defence guarantees detection within the rotation cycle L = ceil(|R|/S) for a drift that is already present when the sweep starts. The adversary chooses when to inject the drift, not only where. Does schedule secrecy restore or strengthen the bound against a timing adversary, or does re-randomising row positions every cycle make it worse?",
+ "motivation": "E358's named next-plan item 3 (adaptive sweep) and its hidden-permutation result, tested against an adversary who can choose the injection round. Also completes the drift line with the timing assumption made explicit.",
+ "design": {
+  "engine": "E306 worlds/grammar pinned; E346-style best-of-5 greedy certificate",
+  "instances": "2 committed salts x 2 conditions (T2_K2 class 6,232; T3_K3 class 219,144) x 6 worlds = 24 sealed; 8 development worlds",
+  "sweep": 32,
+  "rows": 256,
+  "cycle": "L = ceil((256-m)/32)",
+  "schedules": [
+   "PUBLIC_FIXED",
+   "SECRET_FIXED",
+   "SECRET_PER_CYCLE",
+   "ROTATED_FIXED",
+   "IID",
+   "FULL"
+  ],
+  "adversary_regimes": [
+   "PRE_COMMITTED (drift present before round 1)",
+   "TIMING (drift injected after a chosen round)"
+  ],
+  "endpoint": "rounds from injection to the next read of the drift row",
+  "selection": "development-only: min mean timing bound at cost <= 15% of a full sweep, tie -> min mean pre-placed latency, tie -> cost",
+  "verdict_rule": "SCHEDULE_TIMING_LAW_SUPPORTED iff H1-H6 and H8 pass; H7 external review is BLOCKED"
+ },
+ "hypotheses": {
+  "H1_fixed_cycle_bounds_timing": "a time-invariant order (public and secret-fixed) has timing worst case exactly L in 12/12 primary instances",
+  "H2_randomised_per_cycle_doubles": "a per-cycle fresh permutation and a per-cycle rotated phase both reach at least 2L-2 in at least 11/12 primary instances",
+  "H3_secrecy_helps_precommitted_only": "a secret fixed order halves the pre-committed expectation versus a public fixed order (<=0.60x) in at least 11/12 primary instances",
+  "H4_iid_has_no_bound": "the i.i.d. analytic P(latency > 2L) is at least 0.01 in 12/12 and its realised worst case exceeds 2L in at least 11/12 primary instances",
+  "H5_cost_cap": "every sweep arm costs at most 15% of a full 256-row sweep and all sweep arms cost the same in every instance",
+  "H6_replication": "H1-H5 and H8 all hold on the 12 replication instances",
+  "H7_external_review": "external review is BLOCKED",
+  "H8_dev_selection": "development-only selection chooses SECRET_FIXED; on the sealed set it attains the minimum timing bound in 12/12 and its pre-placed mean is <=0.75x the public order's in 12/12 primary instances"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e364/run.py": "cd41b5c014a024c82cb8a664ef378e911eb586717d4c9745cc5e1228a0e0ac6a"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788",
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1"
+ },
+ "salt_commitment_sha256": {
+  "primary": "bf913a6c0d4d724acbf301cd2ce0cf243b8e0b5bfd6a4d93d1748a30edc41ba5",
+  "replication": "93ba9e5543bfe37bfced8576a6a3e0e6dcf1d80551f0fe72c12f5928f7911415"
+ },
+ "limits": [
+  "constructed exact-length DNF worlds; the certificate is the best-of-5 greedy hitting set, not the exact minimum",
+  "drift is a one-row (minimal out-of-class) truth-table change; truth-preserving rewrites are not drift",
+  "the auditor is truthful and exact; per-label noise and a coherent decoy are out of scope (E340-E349)",
+  "latency is measured in verification rounds; wall-clock latency, money and query rate are unpriced",
+  "the committed salt makes the schedule reproducible after the run; a deployment needs a secret not revealed until after use",
+  "one host; 0 model calls; $0 API; 0 weights trained",
+  "engine source withheld from the public bundle; the standalone verifier recomputes the latency tables, hypotheses and verdict",
+  "external reviewer NOT OBTAINED; no third-party audit; not general intelligence"
+ ]
+}

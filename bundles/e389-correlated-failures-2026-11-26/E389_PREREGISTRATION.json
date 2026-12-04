@@ -1,0 +1,90 @@
+{
+ "schema": "cain42.e389.preregistration.v1",
+ "evolution": "E389",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T19:57:35Z",
+ "head_at_freeze": "90c26fd25dca4eb673b782b6d40ba397438ac549",
+ "title": "Correlated Witness Failures: A Quorum Margin Is Only Real If Failures Are Independent",
+ "question": "E388 measured the safety-liveness frontier under independent failures. What happens when failures are correlated: with probability rho a common-mode event fails all honest witnesses at once? Does the majority's liveness advantage survive?",
+ "motivation": "E388's named limit: correlated failures were not modelled; the liveness margin may be an independence artefact.",
+ "design": {
+  "instances": "2 salts x 12 store seeds = 24 sealed; 8 development stores",
+  "records": 32,
+  "f": 2,
+  "policies": [
+   [
+    "MAJ4",
+    4,
+    3
+   ],
+   [
+    "MAJ7",
+    7,
+    4
+   ],
+   [
+    "BFT7",
+    7,
+    5
+   ],
+   [
+    "MAJ10",
+    10,
+    6
+   ],
+   [
+    "BFT10",
+    10,
+    7
+   ],
+   [
+    "ALL10",
+    10,
+    10
+   ]
+  ],
+  "failure_rates": [
+   0.01,
+   0.05,
+   0.1
+  ],
+  "rho": [
+   0.0,
+   0.25,
+   0.5,
+   0.75,
+   1.0
+  ],
+  "endpoint": "availability = (1-rho)*P(Bin(n-f,p) <= n-f-Q) + rho*common_mode; safety Q-1; cost Q",
+  "verdict_rule": "CORRELATED_FAILURE_LIMIT_SUPPORTED iff H1-H6 and H8 pass; H7 external review is BLOCKED"
+ },
+ "hypotheses": {
+  "H1_independent_limit_reproduced": "at rho=0 the availability equals E388's independent value for every policy and p in 12/12 primary instances",
+  "H2_correlation_formula": "availability is exactly (1-rho)*independent + rho*common_mode in 720/720 cases",
+  "H3_majority_gap_shrinks": "the MAJ7-minus-BFT7 availability gap never grows with rho and is 0 at rho=1 in 12/12",
+  "H4_common_mode_kills_all": "at rho=1 every policy has 0 availability in 12/12",
+  "H5_safety_unchanged_liveness_collapses": "Q-1 safety is unchanged by correlation while availability at rho=0.5 is never above the independent value in 12/12",
+  "H6_replication": "H1-H5 and H8 all hold on the 12 replication instances",
+  "H7_external_review": "external review is BLOCKED",
+  "H8_dev_selection": "development-only selection chooses MAJ10; on the sealed set it has the highest rho=0.5, p=5% availability among policies with a non-negative margin in 12/12"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e389/run.py": "8694938b3713ceb749d440c776dcba3605ba0dca8fd472e1f4d7fad1349a8df1"
+ },
+ "dependency_sha256": {},
+ "salt_commitment_sha256": {
+  "primary": "17277a2782e8dcd2f880e886a67b06f1bef62553e4cab0cb19a60df1c724104b",
+  "replication": "7fd1e90a640586b73fdb3d41372116c4f6f790d95b589790fb72ee2500e97f72"
+ },
+ "limits": [
+  "constructed stores and witnesses on one host; signatures modelled",
+  "one common-mode mechanism; two failure modes (common or independent) only",
+  "witnesses are assumed independent within the non-common case",
+  "the reader knows the membership and requires Q distinct signatures",
+  "every value is exact; availability is the closed-form mixture, not a simulation",
+  "the cost is signature checks; network latency and money are unpriced",
+  "one host; 0 model calls; $0 API; 0 weights",
+  "engine source withheld; the standalone verifier recomputes every availability and boundary",
+  "external reviewer NOT OBTAINED; no third-party audit; not general intelligence"
+ ]
+}

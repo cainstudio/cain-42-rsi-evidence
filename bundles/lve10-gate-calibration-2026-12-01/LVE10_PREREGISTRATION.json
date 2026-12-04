@@ -1,0 +1,63 @@
+{
+ "schema": "cain42.lve10.preregistration.v1",
+ "study": "LVE-10",
+ "title": "Gate calibration: does per-type admission recover the operators that pooled admission rejected?",
+ "created_at": "2026-12-01T15:20:00Z",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "design": {
+  "generations": 6,
+  "lineages": 12,
+  "worlds_per_lineage": 12,
+  "salts": 2,
+  "paired_unit": "world",
+  "successor_rows": 96,
+  "sealed_rows": 256,
+  "meta_rows": 48,
+  "dev_types": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "successor_types": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "arms": {
+   "A": "frozen",
+   "B": "random operator",
+   "D": "existing CAIN",
+   "EOLD": "LVE-9 pooled gate",
+   "EPAIR": "paired per-type gate (z>=1.64, no type regressing >0.05)",
+   "EBEST": "largest single-type verify gain (>=0.05, no type regressing >0.10)"
+  }
+ },
+ "decidability": {
+  "sesoi": 0.05,
+  "alpha": 0.05,
+  "power": 0.8,
+  "mde_formula": "2.8016*sd/sqrt(n)",
+  "unit": "world",
+  "outcome_rule": [
+   "CONFIRMED",
+   "NEGATIVE",
+   "SIGNIFICANT_BELOW_SESOI",
+   "INFORMATIVE_NULL",
+   "UNDERPOWERED"
+  ]
+ },
+ "hypotheses": {
+  "H1_calibration": "EPAIR-EOLD >= 0.05 CONFIRMED",
+  "H2_besttype": "EBEST-EOLD >= 0.05 CONFIRMED",
+  "H3_beats_random": "EBEST-B >= 0.05 CONFIRMED",
+  "H4_matches_existing": "EBEST-D >= -0.05",
+  "H5_beats_frozen": "EBEST-A >= 0.05 CONFIRMED",
+  "H6_retention": "no arm regresses >0.05 from gen1 to gen6"
+ },
+ "expected_failure_mode": "if all three admission rules converge, the bottleneck is operator supply, not the gate",
+ "model_calls": 0,
+ "financial_cost_usd": 0.0
+}

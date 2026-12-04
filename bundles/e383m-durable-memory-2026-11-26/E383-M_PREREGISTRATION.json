@@ -1,0 +1,59 @@
+{
+ "schema": "cain42.e383m.preregistration.v1",
+ "evolution": "E383-M",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T18:25:21Z",
+ "head_at_freeze": "83fe694b91105928f2ee2bbf0555cde3694b0db7",
+ "title": "Durable, Restart-Safe, Replay-Proof Governed Shared Memory",
+ "question": "E380-M's own limits named restart, replay, crash atomicity and adversarial tenant probes. Can the governed shared memory survive all four, keep revocation, and show every conflicting claim without granting authority?",
+ "scope": "single-host reference implementation of the governed shared memory the owner directive describes",
+ "design": {
+  "domain": "acme",
+  "other_tenant": "globex",
+  "agents": 6,
+  "records_per_agent": 20,
+  "kinds": [
+   "action",
+   "record",
+   "result"
+  ],
+  "restarts": 3,
+  "replay_attempts": 120,
+  "revoked_attempts": 20,
+  "tenant_patterns": [
+   "acme' OR '1'='1",
+   "acme%",
+   "ACME",
+   "acme\\uff41cme",
+   "../acme"
+  ],
+  "tenant_probes_per_pattern": 100,
+  "conflict_keys": 20,
+  "conflict_writers": 3,
+  "salts": 2,
+  "verdict_rule": "DURABLE_GOVERNED_MEMORY_VERIFIED iff H1-H6 hold. H7 external review BLOCKED."
+ },
+ "hypotheses": {
+  "H1_durability": "records, chain and contiguous sequence survive 3 restarts",
+  "H2_replay": "every replayed nonce is refused, including across a restart",
+  "H3_crash_atomicity": "kill before commit leaves no partial row; kill after commit leaves one complete row",
+  "H4_adversarial_isolation": "injection-shaped, wildcard, case, homoglyph and traversal tenant probes return no record",
+  "H5_revocation_persists": "a revoked agent stays revoked after a restart",
+  "H6_conflict_visibility": "every conflicting claim is visible and grouped; no silent overwrite",
+  "H7_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e383m/run.py": "b3b1c9f0d423ac38de147b7b6c186e7819872d2807c1b0619df3f1cfb3fd58bb"
+ },
+ "salt_commitment_sha256": {
+  "primary": "381f4c86d355146cbc1d10f0b90f5d271751853cde6fbc1481f3b0dbcaa0fe4e",
+  "replication": "d6591b7ae23c2689ef594e322769bd3c31fefa779a0c652a0dc0d1a31522571a"
+ },
+ "limits": [
+  "single host, SQLite WAL synchronous=FULL, not deployed",
+  "isolation is a store boundary on one database",
+  "study-derived agent keys",
+  "conflict visibility only: no winner is chosen",
+  "external reviewer NOT OBTAINED"
+ ]
+}

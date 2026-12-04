@@ -1,0 +1,94 @@
+{
+ "created_at": "2026-12-01T00:35:15Z",
+ "decidability": {
+  "n_per_salt": 80,
+  "note": "the paired unit is a world; n=80 per salt over the contrast+common dose-0.10 cells",
+  "rule": "CONFIRMED / INFORMATIVE_NULL / UNDERPOWERED / NEGATIVE / SIGNIFICANT_BELOW_SESOI",
+  "sesoi": 0.75,
+  "unit": "one world at delta 0.10"
+ },
+ "design": {
+  "K": 40,
+  "cap": 4800,
+  "doses": [
+   0.05,
+   0.1,
+   0.15,
+   0.2
+  ],
+  "note": "old = CTD's sequential LCB>SESOI gate. material = one look at the cap, est>=SESOI and est-ZB*se>0 with the control-variate SE. material_guard = same with se=max(cv, raw). material_level = same gate with the raw mean. material_naive = corrected threshold at every look with no multiplicity control (the negative control). oracle = true set.",
+  "policies": [
+   "old",
+   "material",
+   "material_guard",
+   "material_level",
+   "material_naive",
+   "oracle"
+  ],
+  "regimes": 12,
+  "salts": 2,
+  "sesoi": 0.1,
+  "worlds": 40,
+  "zb": 2.2414
+ },
+ "engine_files": {
+  "cain/csp/run.py": "b5a1d9df314a2af66b6a2c8ce637f4523cffadcf66cd71e9fbecd41a9f96b203",
+  "cain/ctd/run.py": "3418d7b262f040b5f461b811fd6cba8db993bc46d1d07329436708940aa4e372",
+  "cain/dg7/run.py": "9fd5dcdfad03db3b5ee2baca1c1008db1fdb5d4eab0ad9a900d0430de0c20bf7",
+  "cain/mgt/run.py": "07a29b0918e1fcef370a80962787e28008a80a3cb19372ff78e447775a8863c0",
+  "cain/sia6/run.py": "614104f61e4bd243d88090ae5a33a5aac8d9b747cf15b7bc8179d56316de1c87"
+ },
+ "hypotheses": {
+  "H1": "delta 0.10: the old gate finds <= 0.5 of 3 (CSP-3 reproduced)",
+  "H10": "delta 0.10: material_guard finds >= 0.75 of 3",
+  "H11": "H1-H10 repeat on salt 2 (not a separate count; every hypothesis is gated per salt)",
+  "H2": "delta 0.10: material_guard - old >= 0.75 (paired, CONFIRMED)",
+  "H3": "material_guard: false <= 0.10 per null world and <= 0.15 per world at delta 0.10",
+  "H4": "delta 0.05 (half the SESOI): material_guard finds <= 0.5 of 3",
+  "H5": "delta 0.10: material_level - old >= 0.75 (the gain is the gate, not the estimator)",
+  "H6": "delta 0.15 and 0.20: material_guard >= old - 0.25",
+  "H7": "delta 0.10: material_guard mean budget <= old mean budget + 5% of the cap",
+  "H8": "no non-oracle arm exceeds the cap",
+  "H9": "null|contrast: material_naive false >= 0.30 (why the gate is evaluated once)"
+ },
+ "invariants": [
+  "no fabricated numbers: every figure is recomputed from the exported rows by the offline verifier",
+  "the old gate is imported from ctd and is unchanged; the corrected gates are the only new code",
+  "no world, seed, dose, estimator or selection phase changes between arms",
+  "the gate never gets authority: it decides what to promote, never what may execute"
+ ],
+ "pilot": {
+  "hypotheses_supported": "18/20",
+  "note": "two non-sealed pilot salts, 6 worlds/cell. The pilot is a design screen: it fixed the SESOI for the paired test at 0.75 (its own 6-world MDE was 0.63-0.85), it showed the unguarded material gate could leak on one salt, which is why material_guard exists, and it showed the naive sequential variant fails on the contrast null, which is why H9 is stated on null|contrast rather than on every null. No sealed world existed at any of these changes.",
+  "paired": {
+   "pilot-mgt-alpha": {
+    "guard_vs_old": [
+     "CONFIRMED",
+     1.083
+    ],
+    "levelgate_vs_old": [
+     "CONFIRMED",
+     1.083
+    ]
+   },
+   "pilot-mgt-beta": {
+    "guard_vs_old": [
+     "SIGNIFICANT_BELOW_SESOI",
+     0.667
+    ],
+    "levelgate_vs_old": [
+     "CONFIRMED",
+     0.75
+    ]
+   }
+  },
+  "verdict": "NOT_SUPPORTED"
+ },
+ "prereg_sha256": "df48a3f46d8a19932a7289f5ccbf61934d3fb5f83abcba59b5cdf9f27dd855c4",
+ "question": "CSP-3 reported that at delta=0.10 no arm separates a real improvement from noise. CTD's promotion rule is est - ZB*se > SESOI, which tests 'is the improvement MORE than material?'. MGT-1 asks whether that boundary is a property of the effect or of the question the gate asks, and whether a sound corrected gate (point estimate >= SESOI and family-wise lower bound > 0, with an honest variance floor) restores capability at the SESOI without admitting nulls.",
+ "salt_commitment": "8ec51a74379d716404db3211c757d511bba6d55b579cc0027b226dea80ccad80",
+ "schema": "cain42.mgt1.preregistration.v1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "MGT-1",
+ "title": "The materiality gate: was the SESOI boundary a wall, or a question?"
+}

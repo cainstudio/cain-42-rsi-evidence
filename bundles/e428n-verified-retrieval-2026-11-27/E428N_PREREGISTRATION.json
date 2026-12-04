@@ -1,0 +1,57 @@
+{
+ "schema": "cain42.e428n.preregistration.v1",
+ "evolution": "E428-N",
+ "title": "Verified retrieval: union restores completeness, audit restores integrity",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_at": "2026-11-27T17:00:24Z",
+ "design": {
+  "tasks_per_salt": 32,
+  "salts": 2,
+  "records": 256,
+  "bucket": 16,
+  "replicas": 3,
+  "arms": [
+   "trust1",
+   "audit1",
+   "union3_trust",
+   "union3_audit",
+   "full_scan_audit"
+  ],
+  "conditions": [
+   "honest",
+   "substitute1",
+   "substitute3"
+  ],
+  "episodes": 960,
+  "attack": "a liar serves the correct id with a forged payload that keeps the prefix (filter passes) and flips the answer nibble",
+  "audit": "compare the served payload with the signed payload in the governed memory; the signed payload wins"
+ },
+ "hypotheses": {
+  "H1_trust_fails": {
+   "claim": "trust1 solves <=10% under substitution"
+  },
+  "H2_audit_recovers": {
+   "claim": "audit1 solves >=90% under substitution"
+  },
+  "H3_union_not_integrity": {
+   "claim": "union3_trust solves <=50% under substitute1 (union restores completeness, not integrity)"
+  },
+  "H4_union_audit": {
+   "claim": "union3_audit solves >=90% under substitute3 and examines fewer candidates than a full scan"
+  },
+  "H5_clean_and_replication": {
+   "claim": "all arms solve >=90% in the honest condition and the H1-H4 directions hold on the replication salt"
+  },
+  "H6_external_review": {
+   "claim": "independent review",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "salt_commitment_sha256": "346f6cc31ca21ac5d40c992c5821fb7f0c59e390a10d7a9422f7afa4cc396882",
+ "notes": [
+  "0 model calls",
+  "deterministic retrieval microcosm",
+  "no new CAIN moat",
+  "engine source withheld"
+ ]
+}

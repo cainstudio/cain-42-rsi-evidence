@@ -1,0 +1,527 @@
+{
+ "schema": "cain42.e244.policy_commitments.v1",
+ "generated_at": "2026-11-25T02:22:03Z",
+ "model": "claude-haiku-5-5",
+ "requested": 20,
+ "accepted": 20,
+ "policies": [
+  {
+   "name": "dedup_length_sorted",
+   "sha256": "b6ed58b8e5c5752069600a7a8be76fd35c066584c17d9891f9866c44ad34a8dc",
+   "screen": {
+    "ok": true,
+    "policy": {
+     "macros": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       3,
+       4,
+       10
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       4,
+       4,
+       6
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       10
+      ],
+      [
+       4,
+       6
+      ],
+      [
+       10,
+       2
+      ]
+     ],
+     "search": {
+      "depth": 4,
+      "budget": 20000,
+      "order": "shortest"
+     }
+    },
+    "val_rate": 0.533333,
+    "library_size": 20
+   }
+  },
+  {
+   "name": "longest_first",
+   "sha256": "ea67bd60a93a173e78347cf631f881df81db2eb3f36b6068b7ec5c7db6346fd5",
+   "screen": {
+    "ok": true,
+    "policy": {
+     "macros": [
+      [
+       2,
+       3,
+       4,
+       10
+      ],
+      [
+       2,
+       4,
+       4,
+       6
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       10
+      ],
+      [
+       4,
+       6
+      ],
+      [
+       10,
+       2
+      ]
+     ],
+     "search": {
+      "depth": 4,
+      "budget": 8000,
+      "order": "longest"
+     }
+    },
+    "val_rate": 0.533333,
+    "library_size": 20
+   }
+  },
+  {
+   "name": "seeded_rotation",
+   "sha256": "1fb3af6b3398255d3f5eb19ed6c24d8917a36b831be8965bafb4b131208ba56d",
+   "screen": {
+    "ok": true,
+    "policy": {
+     "macros": [
+      [
+       4,
+       6
+      ],
+      [
+       10,
+       2
+      ],
+      [
+       2,
+       3,
+       4,
+       10
+      ],
+      [
+       2,
+       4,
+       4,
+       6
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       10
+      ]
+     ],
+     "search": {
+      "depth": 5,
+      "budget": 12000,
+      "order": "insertion"
+     }
+    },
+    "val_rate": 0.533333,
+    "library_size": 20
+   }
+  },
+  {
+   "name": "trimmed_solution_coverage",
+   "sha256": "219167aa4be79c845d768849d61de2fcca22ca397f271e82045abefb59770fae",
+   "screen": {
+    "ok": true,
+    "policy": {
+     "macros": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       3,
+       4,
+       10
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       4,
+       4,
+       6
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       10
+      ],
+      [
+       4,
+       6
+      ],
+      [
+       10,
+       2
+      ]
+     ],
+     "search": {
+      "depth": 3,
+      "budget": 5000,
+      "order": "coverage"
+     }
+    },
+    "val_rate": 0.533333,
+    "library_size": 20
+   }
+  },
+  {
+   "name": "shortest_first",
+   "sha256": "ff7ae51ea2b2b2d5a054615b3dc01510c7e1b8e67e01be48ea5c9073b69c2e9b",
+   "screen": {
+    "ok": true,
+    "policy": {
+     "macros": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       10
+      ],
+      [
+       4,
+       6
+      ],
+      [
+       10,
+       2
+      ],
+      [
+       2,
+       3,
+       4,
+       10
+      ],
+      [
+       2,
+       4,
+       4,
+       6
+      ]
+     ],
+     "search": {
+      "depth": 3,
+      "budget": 4000,
+      "order": "shortest"
+     }
+    },
+    "val_rate": 0.5,
+    "library_size": 20
+   }
+  },
+  {
+   "name": "coverage_greedy",
+   "sha256": "e39595b4dd8a723b3508d1d066ce7c3021bee8e3a9ba61e920ce7d77a93edf29",
+   "screen": {
+    "ok": true,
+    "policy": {
+     "macros": [
+      [
+       2,
+       3,
+       4,
+       10
+      ],
+      [
+       2,
+       4,
+       4,
+       6
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       5
+      ]
+     ],
+     "search": {
+      "depth": 2,
+      "budget": 2000,
+      "order": "coverage"
+     }
+    },
+    "val_rate": 0.4,
+    "library_size": 16
+   }
+  },
+  {
+   "name": "adjacent_prim_pairs",
+   "sha256": "60e7d6fd817fede7c96999b8d95bbc9e88f93dc7da6241a5d61a837d50b23263",
+   "screen": {
+    "ok": true,
+    "policy": {
+     "macros": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       5
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       6,
+       7
+      ],
+      [
+       7,
+       8
+      ]
+     ],
+     "search": {
+      "depth": 6,
+      "budget": 20000,
+      "order": "longest"
+     }
+    },
+    "val_rate": 0.366667,
+    "library_size": 20
+   }
+  },
+  {
+   "name": "seeded_rotation_pairs",
+   "sha256": "3408508005ce2661c927d3ea2bfe13f025070f982bdedfa715b597be6e723db5",
+   "screen": {
+    "ok": true,
+    "policy": {
+     "macros": [
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       4,
+       8
+      ],
+      [
+       5,
+       9
+      ],
+      [
+       6,
+       10
+      ],
+      [
+       7,
+       11
+      ]
+     ],
+     "search": {
+      "depth": 2,
+      "budget": 200,
+      "order": "shortest"
+     }
+    },
+    "val_rate": 0.233333,
+    "library_size": 20
+   }
+  },
+  {
+   "name": "coverage_prims",
+   "sha256": "0926fbc98320bb6ee21f6d9141faa2719841bbc04d939088dad351e4c7746e2b",
+   "screen": {
+    "ok": false,
+    "error": "budget 200..20000"
+   }
+  },
+  {
+   "name": "coverage_prims",
+   "sha256": "049a36356e4fd42393ef7d85547f7655dc8be001f113183004de7225d7086848",
+   "screen": {
+    "ok": false,
+    "error": "budget 200..20000"
+   }
+  },
+  {
+   "name": "longest_first",
+   "sha256": "5ca723659b3c896af32efaa8452bd9ed814aae78eb153b0572ef4014bb0f4493",
+   "screen": {
+    "ok": false,
+    "error": "budget 200..20000"
+   }
+  },
+  {
+   "name": "longest_first",
+   "sha256": "5ca723659b3c896af32efaa8452bd9ed814aae78eb153b0572ef4014bb0f4493",
+   "screen": {
+    "ok": false,
+    "error": "budget 200..20000"
+   }
+  },
+  {
+   "name": "longest_first",
+   "sha256": "5ca723659b3c896af32efaa8452bd9ed814aae78eb153b0572ef4014bb0f4493",
+   "screen": {
+    "ok": false,
+    "error": "budget 200..20000"
+   }
+  },
+  {
+   "name": "longest_unique_macros",
+   "sha256": "f77eabd63a612141ba44a3faa5400c23bb54105bebe3147d1480775b352ed256",
+   "screen": {
+    "ok": false,
+    "error": "budget 200..20000"
+   }
+  },
+  {
+   "name": "seeded_rotation",
+   "sha256": "f9324d76823e145d016f90b3cb2708ce0269af3f52c6bd89d107b7d6a8202bd7",
+   "screen": {
+    "ok": false,
+    "error": "budget 200..20000"
+   }
+  },
+  {
+   "name": "seeded_rotation",
+   "sha256": "af133585d3c0d0652ad730ab86d1cc561f0dec23b6cee38d50702bd897b470cb",
+   "screen": {
+    "ok": false,
+    "error": "budget 200..20000"
+   }
+  },
+  {
+   "name": "seeded_sample",
+   "sha256": "f5b79e8a0773e6ca1a60f7613f2f93ce60428252e05f6c1840914838049f7d5e",
+   "screen": {
+    "ok": false,
+    "error": "budget 200..20000"
+   }
+  },
+  {
+   "name": "shortest_first",
+   "sha256": "0926a5035c285bc2535f1c2ca5b1d7d8a9d22836889f611d0dfc9e429222a68b",
+   "screen": {
+    "ok": false,
+    "error": "budget 200..20000"
+   }
+  },
+  {
+   "name": "shortest_first",
+   "sha256": "0926a5035c285bc2535f1c2ca5b1d7d8a9d22836889f611d0dfc9e429222a68b",
+   "screen": {
+    "ok": false,
+    "error": "budget 200..20000"
+   }
+  },
+  {
+   "name": "shortest_first",
+   "sha256": "0926a5035c285bc2535f1c2ca5b1d7d8a9d22836889f611d0dfc9e429222a68b",
+   "screen": {
+    "ok": false,
+    "error": "budget 200..20000"
+   }
+  }
+ ],
+ "proposal_meta": {
+  "attempts": 6,
+  "invalid": [
+   {
+    "name": "coverage_prims",
+    "why": "forbidden attribute update",
+    "code_sha256": "6ecdf81749a84f592549fcb507e81b19775930c9546b5cda6a921ea6f2dfd2e8"
+   }
+  ]
+ },
+ "ledger": {
+  "spent_usd": 0.009541,
+  "budget_usd": 5.2
+ }
+}

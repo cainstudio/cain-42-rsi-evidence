@@ -1,0 +1,146 @@
+{
+ "schema": "cain42.e393m.run_report.v1",
+ "evolution": "E393-M",
+ "status": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-26T19:00:09Z",
+ "verdict": "QUORUM_ORDERED_COMPACTED_MEMORY_SUPPORTED",
+ "hypotheses": {
+  "H1_quorum_ordered_append": {
+   "verdict": "SUPPORTED",
+   "entries": 6,
+   "with_sequence": 6,
+   "sequences": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "digest_matches": true,
+   "receipts_notarized": 6
+  },
+  "H2_quorum_refusal": {
+   "verdict": "SUPPORTED",
+   "status": 503,
+   "appended": 0,
+   "refused": "ACCEPTED"
+  },
+  "H3_attested_destruction": {
+   "verdict": "SUPPORTED",
+   "target": "b2c2de8c1ea85f262bfdcbdbc1fa15a6d76f184956687816a0999c09f1037d0b",
+   "tombstone": "5adf7a6d7f2ebdec95f1b23855d46a9dafb67fd18cf69050538e33768caf6da2",
+   "receipt_sig_ok": true,
+   "key_absent": true,
+   "decrypt_after": "KEY_DESTROYED"
+  },
+  "H4_compaction_removes_ciphertext": {
+   "verdict": "SUPPORTED",
+   "before_lines": 7,
+   "after_lines": 7,
+   "identical_hosts": true,
+   "destroyed": [
+    "b2c2de8c1ea85f262bfdcbdbc1fa15a6d76f184956687816a0999c09f1037d0b"
+   ],
+   "retained": 6,
+   "ciphertext_absent_local": true,
+   "ciphertext_absent_remote": true,
+   "old_head": "5adf7a6d7f2ebdec95f1b23855d46a9dafb67fd18cf69050538e33768caf6da2",
+   "old_receipt_ok": "NOTARIZED"
+  },
+  "H5_compacted_audit": {
+   "verdict": "SUPPORTED",
+   "audit": [
+    0,
+    [
+     "12/12 checks passed"
+    ]
+   ]
+  },
+  "H6_tamper_rejected": {
+   "verdict": "SUPPORTED",
+   "audit": [
+    1,
+    [
+     "10/12 checks passed"
+    ]
+   ]
+  },
+  "H7_external_review": {
+   "verdict": "BLOCKED",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "measurements": {
+  "ordering": {
+   "entries": 6,
+   "with_sequence": 6,
+   "sequences": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "digest_matches": true,
+   "receipts_notarized": 6
+  },
+  "quorum_refusal": {
+   "status": 503,
+   "appended": 0,
+   "refused": "ACCEPTED"
+  },
+  "destruction": {
+   "target": "b2c2de8c1ea85f262bfdcbdbc1fa15a6d76f184956687816a0999c09f1037d0b",
+   "tombstone": "5adf7a6d7f2ebdec95f1b23855d46a9dafb67fd18cf69050538e33768caf6da2",
+   "receipt_sig_ok": true,
+   "key_absent": true,
+   "decrypt_after": "KEY_DESTROYED"
+  },
+  "compaction": {
+   "before_lines": 7,
+   "after_lines": 7,
+   "identical_hosts": true,
+   "destroyed": [
+    "b2c2de8c1ea85f262bfdcbdbc1fa15a6d76f184956687816a0999c09f1037d0b"
+   ],
+   "retained": 6,
+   "ciphertext_absent_local": true,
+   "ciphertext_absent_remote": true,
+   "old_head": "5adf7a6d7f2ebdec95f1b23855d46a9dafb67fd18cf69050538e33768caf6da2",
+   "old_receipt_ok": "NOTARIZED"
+  },
+  "audit": {
+   "remote": [
+    0,
+    [
+     "12/12 checks passed"
+    ]
+   ],
+   "artifact_tamper": [
+    1,
+    [
+     "10/12 checks passed"
+    ]
+   ]
+  }
+ },
+ "limits": [
+  "Four real in-process PBFT engines; two hosts in one administrative domain; the custodian is a software Ed25519 key, not an HSM.",
+  "The quorum orders the entry payload digest before the append; the append itself is a file write on two hosts, not a replicated state-machine apply.",
+  "Compaction overwrites the pre-compaction log; there is no secure-wipe guarantee on the underlying disk.",
+  "A retained entry whose predecessor was destroyed keeps its original prev pointer; the checkpoint declares the destroyed set so the gap is auditable.",
+  "The auditor verifies integrity, quorum receipts and declared omissions, not the truth of a record.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit."
+ ],
+ "external_review": "NOT_OBTAINED",
+ "resources": {
+  "model_calls": 0,
+  "api_spend_usd": 0.0,
+  "hosts": 2,
+  "engines": 4,
+  "quorum": 3,
+  "entries": 7
+ }
+}

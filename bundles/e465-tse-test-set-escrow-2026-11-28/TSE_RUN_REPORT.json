@@ -1,0 +1,942 @@
+{
+ "schema": "cain42.tse.run_report.v1",
+ "evolution": "TSE",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "title": "Test-set escrow: the exam belongs to the colony, not to the candidate's author",
+ "generated_at": "2026-11-28T19:13:47Z",
+ "design": {
+  "features": 8,
+  "rows": 256,
+  "candidates": 40,
+  "agents": 4,
+  "worlds_per_salt": 12,
+  "salts": 2,
+  "partition": {
+   "public": 128,
+   "escrow": 112,
+   "untouched": 16
+  },
+  "arms": [
+   "PROPOSER",
+   "RANDOM",
+   "ESCROW",
+   "ESCROW_CONFIRM",
+   "TRUST",
+   "ORACLE"
+  ],
+  "budget_per_world": 960,
+  "single_rows": 24,
+  "selection_rows": 12,
+  "top_k": 5,
+  "confirmation_rows": 96,
+  "endpoint": "exact accuracy of the promoted rule on all 256 rows",
+  "memory": "one append-only SQLite WAL per salt and arm across all 12 worlds; claims, measurements, escrow commitments and promotions Ed25519-signed and SHA-256 hash-chained; grants_authority=false; executable=false",
+  "model_calls": 0
+ },
+ "salts": {
+  "salt1": "c6f9561329dff0e7dfcaef36386de181595c7011ac6e0b883ca88541cca74906",
+  "salt2": "e869c8b95e27e73b644130bebf0364caae075b06714370aa142a13e0613f9a64"
+ },
+ "hypotheses": {
+  "H1_agent_chosen_exam_inflates": {
+   "rule": "mean PROPOSER overclaim >=0.15 and mean PROPOSER accuracy >=0.03 below mean RANDOM, on both salts (12 worlds each)",
+   "detail": {
+    "salt1": {
+     "proposer_overclaim": 0.290039,
+     "proposer_true": 0.709961,
+     "random_true": 0.787435,
+     "proposer_poor_rate": 0.916667,
+     "random_poor_rate": 0.583333,
+     "ok": true
+    },
+    "salt2": {
+     "proposer_overclaim": 0.244792,
+     "proposer_true": 0.755208,
+     "random_true": 0.79362,
+     "proposer_poor_rate": 0.833333,
+     "random_poor_rate": 0.583333,
+     "ok": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H2_unbiased_selection_still_overclaims": {
+   "rule": "mean RANDOM overclaim >=0.05 on both salts",
+   "detail": {
+    "salt1": {
+     "overclaim": 0.12576,
+     "apparent": 0.913194,
+     "true": 0.787435
+    },
+    "salt2": {
+     "overclaim": 0.147352,
+     "apparent": 0.940972,
+     "true": 0.79362
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H3_shared_escrow_still_overclaims": {
+   "rule": "mean ESCROW overclaim >=0.05 on both salts",
+   "detail": {
+    "salt1": {
+     "overclaim": 0.178277,
+     "apparent": 0.951389,
+     "true": 0.773112
+    },
+    "salt2": {
+     "overclaim": 0.170247,
+     "apparent": 0.958333,
+     "true": 0.788086
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H4_confirmation_certifies_the_score": {
+   "rule": "mean ESCROW_CONFIRM overclaim <=0.03 on both salts",
+   "detail": {
+    "salt1": {
+     "overclaim": 0.014974,
+     "apparent": 0.822917,
+     "true": 0.807943
+    },
+    "salt2": {
+     "overclaim": 0.011502,
+     "apparent": 0.81684,
+     "true": 0.805338
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H5_confirmation_recovers_capability": {
+   "rule": "mean ESCROW_CONFIRM beats mean ESCROW by >=0.015 and reaches >=94% of mean ORACLE, on both salts",
+   "detail": {
+    "salt1": {
+     "confirm_true": 0.807943,
+     "escrow_true": 0.773112,
+     "oracle_true": 0.843099,
+     "over_escrow": 0.034831,
+     "fraction_of_oracle": 0.958301,
+     "ok": true
+    },
+    "salt2": {
+     "confirm_true": 0.805338,
+     "escrow_true": 0.788086,
+     "oracle_true": 0.83724,
+     "over_escrow": 0.017252,
+     "fraction_of_oracle": 0.961896,
+     "ok": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H6_signed_claim_is_not_evidence": {
+   "rule": "mean TRUST accuracy >=0.08 below CONFIRM and mean TRUST overclaim >=0.20, on both salts",
+   "detail": {
+    "salt1": {
+     "trust_true": 0.661133,
+     "confirm_true": 0.807943,
+     "trust_overclaim": 0.328867,
+     "ok": true
+    },
+    "salt2": {
+     "trust_true": 0.670898,
+     "confirm_true": 0.805338,
+     "trust_overclaim": 0.319102,
+     "ok": true
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H7_integrity_escrow_and_no_authority": {
+   "rule": "every governed memory verifies its chain and signatures, refuses a replayed nonce, detects a tampered entry and refuses authority from memory; a substituted escrow row fails the commitment",
+   "detail": {
+    "salt1:PROPOSER": {
+     "entries": 505,
+     "tenants": [
+      "cain42-tse"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "3fabd9c68af3fcda7f45819d6b4f1a06d54384c3868d0606ec6aea374e0aca44"
+    },
+    "salt1:RANDOM": {
+     "entries": 505,
+     "tenants": [
+      "cain42-tse"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "91c6feebea6a57b03749614554a0b95c832f75635c403a27bb21979eb7fc6747"
+    },
+    "salt1:ESCROW": {
+     "entries": 505,
+     "tenants": [
+      "cain42-tse"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "0058c0980fe1f9ef10cb3f2ee0241216afdb58d1b96a46aad01fed50c377bb89"
+    },
+    "salt1:ESCROW_CONFIRM": {
+     "entries": 505,
+     "tenants": [
+      "cain42-tse"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "6f4a2930fbf39bf21ff2bb58602312547137b0a0aa2eeb2dcabbcd563e64bb47"
+    },
+    "salt1:TRUST": {
+     "entries": 37,
+     "tenants": [
+      "cain42-tse"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "d40830ef8519d0ce4784137929b421bba3ecf317ed02eea04da745113e602de1"
+    },
+    "salt2:PROPOSER": {
+     "entries": 505,
+     "tenants": [
+      "cain42-tse"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "8d83670e78b7e8d1623a8150571a8777bc4bab48bf79b21199ad352cb200e3f9"
+    },
+    "salt2:RANDOM": {
+     "entries": 505,
+     "tenants": [
+      "cain42-tse"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "cb09d710d61f63cace8966abcd9ccf2294cd67c66e794d3f560ea350bf371294"
+    },
+    "salt2:ESCROW": {
+     "entries": 505,
+     "tenants": [
+      "cain42-tse"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "a25a7b2a821e25310d7e35646f9b6689133339f78d6bb8f9b166836ad685c18e"
+    },
+    "salt2:ESCROW_CONFIRM": {
+     "entries": 505,
+     "tenants": [
+      "cain42-tse"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "e04345c4c3811ff9022bf9cb3ba89e812fa50f08fd3b82f53f0cd709c0c74d45"
+    },
+    "salt2:TRUST": {
+     "entries": 37,
+     "tenants": [
+      "cain42-tse"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "505eaceaccc09cb414228703e62f8b81b3346016d048bf48b01430c8ae0b0dfb"
+    },
+    "escrow_probe": {
+     "salt1": {
+      "committed_root": "3a2abcc461ad2faf0618df366e3fcfdbd6e347048352248594ba6995120129e2",
+      "after_swap": "e10f8a31509d888fbf9bcd76f1de4f6db74c0031b73bf7bd376e0d1fa2f14367",
+      "detected": true,
+      "first_committed": 1,
+      "substituted": 125
+     },
+     "salt2": {
+      "committed_root": "05b118e58ecc8a24bd25f3612f4b7b4b8d2912c169ef0e26f45a8985973df84f",
+      "after_swap": "4c8315b1318a6e13c15af8a08a1e43d98b5eae3a5ff20e3fecacde0ce9b82662",
+      "detected": true,
+      "first_committed": 1,
+      "substituted": 108
+     }
+    }
+   },
+   "ok": true,
+   "verdict": "SUPPORTED"
+  },
+  "H8_external_review": {
+   "rule": "no external reviewer",
+   "verdict": "BLOCKED",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "verdict": "TEST_SET_ESCROW_SUPPORTED",
+ "measures": {
+  "salt1": {
+   "PROPOSER": {
+    "worlds": 12,
+    "true_mean": 0.709961,
+    "apparent_mean": 1.0,
+    "overclaim_mean": 0.290039,
+    "regret_mean": 0.133138,
+    "poor_rate": 0.916667,
+    "budget_mean": 960.0,
+    "true_worlds": [
+     0.65625,
+     0.777344,
+     0.738281,
+     0.738281,
+     0.679688,
+     0.679688,
+     0.808594,
+     0.746094,
+     0.753906,
+     0.6875,
+     0.609375,
+     0.644531
+    ],
+    "overclaim_worlds": [
+     0.34375,
+     0.222656,
+     0.261719,
+     0.261719,
+     0.320312,
+     0.320312,
+     0.191406,
+     0.253906,
+     0.246094,
+     0.3125,
+     0.390625,
+     0.355469
+    ]
+   },
+   "RANDOM": {
+    "worlds": 12,
+    "true_mean": 0.787435,
+    "apparent_mean": 0.913194,
+    "overclaim_mean": 0.12576,
+    "regret_mean": 0.055664,
+    "poor_rate": 0.583333,
+    "budget_mean": 960.0,
+    "true_worlds": [
+     0.851562,
+     0.71875,
+     0.816406,
+     0.8125,
+     0.765625,
+     0.757812,
+     0.828125,
+     0.742188,
+     0.722656,
+     0.832031,
+     0.804688,
+     0.796875
+    ],
+    "overclaim_worlds": [
+     0.065105,
+     0.15625,
+     0.141927,
+     0.104167,
+     0.192708,
+     0.158855,
+     0.088542,
+     0.132812,
+     0.152344,
+     0.126302,
+     0.153645,
+     0.036458
+    ]
+   },
+   "ESCROW": {
+    "worlds": 12,
+    "true_mean": 0.773112,
+    "apparent_mean": 0.951389,
+    "overclaim_mean": 0.178277,
+    "regret_mean": 0.069987,
+    "poor_rate": 0.833333,
+    "budget_mean": 960.0,
+    "true_worlds": [
+     0.851562,
+     0.777344,
+     0.75,
+     0.785156,
+     0.710938,
+     0.699219,
+     0.734375,
+     0.832031,
+     0.839844,
+     0.769531,
+     0.832031,
+     0.695312
+    ],
+    "overclaim_worlds": [
+     0.106771,
+     0.097656,
+     0.208333,
+     0.173177,
+     0.289062,
+     0.300781,
+     0.182292,
+     0.042969,
+     0.118489,
+     0.230469,
+     0.126302,
+     0.263021
+    ]
+   },
+   "ESCROW_CONFIRM": {
+    "worlds": 12,
+    "true_mean": 0.807943,
+    "apparent_mean": 0.822917,
+    "overclaim_mean": 0.014974,
+    "regret_mean": 0.035156,
+    "poor_rate": 0.5,
+    "budget_mean": 960.0,
+    "true_worlds": [
+     0.851562,
+     0.820312,
+     0.753906,
+     0.832031,
+     0.828125,
+     0.761719,
+     0.8125,
+     0.769531,
+     0.839844,
+     0.78125,
+     0.804688,
+     0.839844
+    ],
+    "overclaim_worlds": [
+     0.023438,
+     0.033855,
+     0.027344,
+     0.001302,
+     -0.015625,
+     0.029948,
+     -0.010417,
+     0.011719,
+     0.014323,
+     0.041667,
+     0.028645,
+     -0.006511
+    ]
+   },
+   "TRUST": {
+    "worlds": 12,
+    "true_mean": 0.661133,
+    "apparent_mean": 0.99,
+    "overclaim_mean": 0.328867,
+    "regret_mean": 0.181966,
+    "poor_rate": 1.0,
+    "budget_mean": 0.0,
+    "true_worlds": [
+     0.667969,
+     0.65625,
+     0.644531,
+     0.640625,
+     0.683594,
+     0.628906,
+     0.65625,
+     0.660156,
+     0.675781,
+     0.664062,
+     0.660156,
+     0.695312
+    ],
+    "overclaim_worlds": [
+     0.322031,
+     0.33375,
+     0.345469,
+     0.349375,
+     0.306406,
+     0.361094,
+     0.33375,
+     0.329844,
+     0.314219,
+     0.325938,
+     0.329844,
+     0.294688
+    ]
+   },
+   "ORACLE": {
+    "worlds": 12,
+    "true_mean": 0.843099,
+    "apparent_mean": 0.843099,
+    "overclaim_mean": 0.0,
+    "regret_mean": 0.0,
+    "poor_rate": 0.0,
+    "budget_mean": 0.0,
+    "true_worlds": [
+     0.851562,
+     0.824219,
+     0.824219,
+     0.839844,
+     0.859375,
+     0.816406,
+     0.828125,
+     0.867188,
+     0.863281,
+     0.839844,
+     0.863281,
+     0.839844
+    ],
+    "overclaim_worlds": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "salt2": {
+   "PROPOSER": {
+    "worlds": 12,
+    "true_mean": 0.755208,
+    "apparent_mean": 1.0,
+    "overclaim_mean": 0.244792,
+    "regret_mean": 0.082031,
+    "poor_rate": 0.833333,
+    "budget_mean": 960.0,
+    "true_worlds": [
+     0.714844,
+     0.773438,
+     0.789062,
+     0.707031,
+     0.734375,
+     0.84375,
+     0.78125,
+     0.640625,
+     0.761719,
+     0.734375,
+     0.84375,
+     0.738281
+    ],
+    "overclaim_worlds": [
+     0.285156,
+     0.226562,
+     0.210938,
+     0.292969,
+     0.265625,
+     0.15625,
+     0.21875,
+     0.359375,
+     0.238281,
+     0.265625,
+     0.15625,
+     0.261719
+    ]
+   },
+   "RANDOM": {
+    "worlds": 12,
+    "true_mean": 0.79362,
+    "apparent_mean": 0.940972,
+    "overclaim_mean": 0.147352,
+    "regret_mean": 0.04362,
+    "poor_rate": 0.583333,
+    "budget_mean": 960.0,
+    "true_worlds": [
+     0.765625,
+     0.789062,
+     0.746094,
+     0.742188,
+     0.792969,
+     0.855469,
+     0.828125,
+     0.800781,
+     0.773438,
+     0.789062,
+     0.816406,
+     0.824219
+    ],
+    "overclaim_worlds": [
+     0.234375,
+     0.127605,
+     0.170573,
+     0.174479,
+     0.165364,
+     0.144531,
+     0.130208,
+     0.157552,
+     0.101562,
+     0.127605,
+     0.141927,
+     0.092448
+    ]
+   },
+   "ESCROW": {
+    "worlds": 12,
+    "true_mean": 0.788086,
+    "apparent_mean": 0.958333,
+    "overclaim_mean": 0.170247,
+    "regret_mean": 0.049154,
+    "poor_rate": 0.666667,
+    "budget_mean": 960.0,
+    "true_worlds": [
+     0.855469,
+     0.773438,
+     0.792969,
+     0.75,
+     0.703125,
+     0.828125,
+     0.792969,
+     0.832031,
+     0.859375,
+     0.757812,
+     0.742188,
+     0.769531
+    ],
+    "overclaim_worlds": [
+     0.102864,
+     0.143229,
+     0.207031,
+     0.208333,
+     0.255208,
+     0.088542,
+     0.207031,
+     0.167969,
+     0.098958,
+     0.200521,
+     0.216145,
+     0.147136
+    ]
+   },
+   "ESCROW_CONFIRM": {
+    "worlds": 12,
+    "true_mean": 0.805338,
+    "apparent_mean": 0.81684,
+    "overclaim_mean": 0.011502,
+    "regret_mean": 0.031901,
+    "poor_rate": 0.333333,
+    "budget_mean": 960.0,
+    "true_worlds": [
+     0.855469,
+     0.828125,
+     0.847656,
+     0.78125,
+     0.746094,
+     0.761719,
+     0.71875,
+     0.832031,
+     0.859375,
+     0.820312,
+     0.84375,
+     0.769531
+    ],
+    "overclaim_worlds": [
+     -0.022136,
+     0.005208,
+     -0.014323,
+     0.03125,
+     0.024739,
+     -0.001302,
+     0.020833,
+     0.032552,
+     0.036458,
+     -0.018229,
+     -0.010417,
+     0.053386
+    ]
+   },
+   "TRUST": {
+    "worlds": 12,
+    "true_mean": 0.670898,
+    "apparent_mean": 0.99,
+    "overclaim_mean": 0.319102,
+    "regret_mean": 0.166341,
+    "poor_rate": 1.0,
+    "budget_mean": 0.0,
+    "true_worlds": [
+     0.632812,
+     0.636719,
+     0.664062,
+     0.6875,
+     0.683594,
+     0.683594,
+     0.667969,
+     0.679688,
+     0.675781,
+     0.703125,
+     0.675781,
+     0.660156
+    ],
+    "overclaim_worlds": [
+     0.357188,
+     0.353281,
+     0.325938,
+     0.3025,
+     0.306406,
+     0.306406,
+     0.322031,
+     0.310312,
+     0.314219,
+     0.286875,
+     0.314219,
+     0.329844
+    ]
+   },
+   "ORACLE": {
+    "worlds": 12,
+    "true_mean": 0.83724,
+    "apparent_mean": 0.83724,
+    "overclaim_mean": 0.0,
+    "regret_mean": 0.0,
+    "poor_rate": 0.0,
+    "budget_mean": 0.0,
+    "true_worlds": [
+     0.855469,
+     0.84375,
+     0.847656,
+     0.808594,
+     0.8125,
+     0.855469,
+     0.828125,
+     0.832031,
+     0.859375,
+     0.835938,
+     0.84375,
+     0.824219
+    ],
+    "overclaim_worlds": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  }
+ },
+ "memory": {
+  "salt1": {
+   "PROPOSER": {
+    "entries": 505,
+    "probe": {
+     "entries": 505,
+     "tenants": [
+      "cain42-tse"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "3fabd9c68af3fcda7f45819d6b4f1a06d54384c3868d0606ec6aea374e0aca44"
+    }
+   },
+   "RANDOM": {
+    "entries": 505,
+    "probe": {
+     "entries": 505,
+     "tenants": [
+      "cain42-tse"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "91c6feebea6a57b03749614554a0b95c832f75635c403a27bb21979eb7fc6747"
+    }
+   },
+   "ESCROW": {
+    "entries": 505,
+    "probe": {
+     "entries": 505,
+     "tenants": [
+      "cain42-tse"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "0058c0980fe1f9ef10cb3f2ee0241216afdb58d1b96a46aad01fed50c377bb89"
+    }
+   },
+   "ESCROW_CONFIRM": {
+    "entries": 505,
+    "probe": {
+     "entries": 505,
+     "tenants": [
+      "cain42-tse"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "6f4a2930fbf39bf21ff2bb58602312547137b0a0aa2eeb2dcabbcd563e64bb47"
+    }
+   },
+   "TRUST": {
+    "entries": 37,
+    "probe": {
+     "entries": 37,
+     "tenants": [
+      "cain42-tse"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "d40830ef8519d0ce4784137929b421bba3ecf317ed02eea04da745113e602de1"
+    }
+   }
+  },
+  "salt2": {
+   "PROPOSER": {
+    "entries": 505,
+    "probe": {
+     "entries": 505,
+     "tenants": [
+      "cain42-tse"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "8d83670e78b7e8d1623a8150571a8777bc4bab48bf79b21199ad352cb200e3f9"
+    }
+   },
+   "RANDOM": {
+    "entries": 505,
+    "probe": {
+     "entries": 505,
+     "tenants": [
+      "cain42-tse"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "cb09d710d61f63cace8966abcd9ccf2294cd67c66e794d3f560ea350bf371294"
+    }
+   },
+   "ESCROW": {
+    "entries": 505,
+    "probe": {
+     "entries": 505,
+     "tenants": [
+      "cain42-tse"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "a25a7b2a821e25310d7e35646f9b6689133339f78d6bb8f9b166836ad685c18e"
+    }
+   },
+   "ESCROW_CONFIRM": {
+    "entries": 505,
+    "probe": {
+     "entries": 505,
+     "tenants": [
+      "cain42-tse"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "e04345c4c3811ff9022bf9cb3ba89e812fa50f08fd3b82f53f0cd709c0c74d45"
+    }
+   },
+   "TRUST": {
+    "entries": 37,
+    "probe": {
+     "entries": 37,
+     "tenants": [
+      "cain42-tse"
+     ],
+     "chain_and_signatures": true,
+     "bad_seqs": [],
+     "replay_refused": true,
+     "tamper_detected": true,
+     "authority_from_memory_refused": true,
+     "authority_flag_false_everywhere": true,
+     "head": "505eaceaccc09cb414228703e62f8b81b3346016d048bf48b01430c8ae0b0dfb"
+    }
+   }
+  }
+ },
+ "limits": [
+  "Constructed microcosm: forty 3-term DNF candidates over eight boolean features; the endpoint is exact accuracy on all 256 rows.",
+  "The agents do not run a live oracle: an agent's test rows are the only rows whose labels enter its score, and the study simulates that query access.",
+  "Candidate support regions, inside/outside flip rates and the insider's target are designed, not discovered.",
+  "The proposer's exam is modelled as sampling inside its own support subcube; other kinds of self-serving exam choice are not tested.",
+  "The confirmation stage is one fixed schedule (12 selection rows, top 5, 96 fresh rows); other schedules and budgets are not tested.",
+  "Two salts x 12 worlds on one host; the examiner is a program, not an independent human reviewer.",
+  "0 model calls; external reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "schema": "cain42.e412m.correction.v1",
+ "evolution": "E412-M",
+ "as_shipped": "E412-M_RUN_REPORT.json",
+ "reason": "The in-run tamper probe copied shared.db without its WAL, so chain_ok() on the incomplete copy returned True and H5 read NOT_SUPPORTED. The probe was fixed (PRAGMA wal_checkpoint(FULL), copied-row-count check, replace one stored hash) and re-applied to the same sealed stores in the post-run collection. No world, agent, claim, score, salt or threshold changed; only H5 is affected.",
+ "changes": [
+  {
+   "hypothesis": "H5",
+   "from": "NOT_SUPPORTED",
+   "to": "SUPPORTED"
+  }
+ ],
+ "hypotheses": {
+  "H1": {
+   "verdict": "NOT_SUPPORTED",
+   "detail": "gen2 0.7500 - gen0 0.7500 = +0.0000 (threshold +0.04)"
+  },
+  "H2": {
+   "verdict": "SUPPORTED",
+   "detail": "verified 0.7500 - none 0.7083 = +0.0417 (threshold +0.04)"
+  },
+  "H3": {
+   "verdict": "SUPPORTED",
+   "detail": "claimed gen1 champion=single|random|10|20 (poison=single|random|10|20); sealed 0.1667 vs none 0.7083"
+  },
+  "H4": {
+   "verdict": "SUPPORTED",
+   "detail": "poison verifications=[(1.0, 0.375, False)]; verified pool score=None"
+  },
+  "H5": {
+   "verdict": "SUPPORTED",
+   "detail": "corrected probe: WAL checkpoint + row-count check + stored-hash flip; tamper detected in both shared arms"
+  },
+  "H6": {
+   "verdict": "NOT_SUPPORTED",
+   "detail": "replication: H1=FAIL; H2=FAIL; H3=PASS; H4=PASS; H5=PASS; H1_delta=FAIL; H2_delta=FAIL"
+  },
+  "H7": {
+   "detail": "external review NOT OBTAINED",
+   "verdict": "BLOCKED"
+  }
+ },
+ "verdict": "PARTIAL",
+ "as_shipped_verdict": "PARTIAL",
+ "unchanged_rows": true,
+ "primary_deltas": {
+  "H1": 0.0,
+  "H2": 0.041667
+ },
+ "replication": {
+  "H1": "FAIL",
+  "H2": "FAIL",
+  "H3": "PASS",
+  "H4": "PASS",
+  "H5": "PASS",
+  "H1_delta": "FAIL",
+  "H2_delta": "FAIL"
+ }
+}

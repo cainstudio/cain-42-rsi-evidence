@@ -1,0 +1,19 @@
+{
+ "schema": "cain42.e412m.deviations.v1",
+ "evolution": "E412-M",
+ "deviations": [
+  {
+   "id": "D0",
+   "when": "pre-run",
+   "kind": "namespace",
+   "text": "The study was first written as E405-M. A concurrent session was already writing E405-M (it overwrote memory.py and started its own run) before any result existed. The study was re-created as E412-M with fresh salts in a dedicated namespace for its first sealed run. No world, design, threshold or hypothesis was changed; no result from the E405-M namespace is used or claimed."
+  },
+  {
+   "id": "D1",
+   "when": "pre-result",
+   "kind": "engine",
+   "text": "The first launch of the sealed run crashed inside the governance probe collection (the probe read the read view, which omits the signature, instead of the store export) after the primary/none arm completed. No report was written and no result was retained; the re-run wipes and rebuilds every arm. The probe now uses the store export that carries prev/hash/sig. No world, salt, threshold, arm or hypothesis changed."
+  }
+ ],
+ "note": "D0 is a namespace relocation before any sealed result; it is not a result."
+}

@@ -1,0 +1,77 @@
+{
+ "schema": "cain42.e341m.preregistration.v1",
+ "evolution": "E341-M",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "designation": "E341-M. The E341 identifier is owned by a concurrent noisy-re-read study (cain/cain2027/e341). This mid-pipeline capture study is a suffix designation with its own package, bundle, page and claim.",
+ "written_at": "2026-11-26T00:58:24Z",
+ "head_at_freeze": "37fcf8621654bf059a50436cf54ed884e9faba47",
+ "title": "Mid-Pipeline Capture: does the certificate pipeline fail closed after verification?",
+ "question": "E340-P established IDENTIFY -> VERIFY -> BUY with one label source throughout. What happens when the source changes after the anchor was verified: the identifier was honest, the certificate check passed, and then the panel is captured while the purchase reads fresh labels? Does the pipeline build a family for the decoy, or stop?",
+ "motivation": "A verification result is a statement about the labels that were read, not a licence for every later read. The E334 builder re-checks uniqueness on every certificate it builds; this study measures whether that internal check is a real fail-closed guard against a post-verification capture, what the failure costs, and whether an explicit retry from an honest source recovers the family.",
+ "design": {
+  "grammars": {
+   "A": [
+    8,
+    3,
+    3
+   ],
+   "B": [
+    9,
+    4,
+    3
+   ]
+  },
+  "worlds_per_grammar_per_salt": 6,
+  "salts": 2,
+  "cells": 24,
+  "anchor": "honest3; the first accepted of 8 identifications; its minimal certificate is verified with an independent 2-of-3 panel before any purchase",
+  "purchase_sources": {
+   "HONEST": "honest3 (control)",
+   "ONE_LIAR": "one_decoy3 (one outvoted liar at purchase)",
+   "TWO_CAPTURED": "two_decoy3 (purchase source captured after verification)",
+   "FAR_CAPTURED": "two_far_decoy3 (two coherent far-decoy liars)",
+   "RETRY": "two_decoy3 first; if the builder stops, re-purchase from honest3"
+  },
+  "builder": "the E334 pinned builder, which requires the anchor's claimed rule to be the unique rule on every certificate it builds; a cap or budget stop fails closed",
+  "label_accounting": "total labels = anchor identification + certificate verification + purchase fresh labels (+ retry fresh labels)",
+  "verdict_rule": "MIDPIPELINE_CAPTURE_FAILS_CLOSED iff H1-H6 hold: one outvoted liar at purchase still builds four certificates in >=95% of cells; two captured oracles (near and far decoy) build a valid family in <=5% of cells; every captured attempt stops on a typed reason and no wrong family is retained; the failure spends >0 but fewer labels than an honest purchase; an explicit retry from an honest source reaches a valid correct family in 100% of cells at a measured extra cost; and the replication salt repeats H1, H2 and the no-wrong-family result. H7 external review is BLOCKED.",
+  "external": "NOT_OBTAINED"
+ },
+ "hypotheses": {
+  "H1_one_liar_harmless": "ONE_LIAR builds four valid certificates in >=95% of cells with the same one-lie denial",
+  "H2_capture_fails_closed": "TWO_CAPTURED and FAR_CAPTURED build a valid family (k>=2) in <=5% of cells",
+  "H3_typed_refusal_no_wrong_family": "every captured attempt stops on a typed reason and retains no wrong family",
+  "H4_failure_stops_early": "a captured purchase spends >0 but fewer labels than an honest purchase",
+  "H5_retry_recovers": "RETRY reaches a valid correct family in 100% of cells, at an extra label cost over HONEST",
+  "H6_replication": "the replication salt repeats H1, H2 and the zero-wrong-family result",
+  "H7_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e341m/run.py": "3957cd34deaca6c6e0b5aaa7e89e89b29822bc1a31dcac5b6dc5810aabab48f2"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e306/certificate.py": "afefa4919c25bb33a0e07cb8c696debe1cdcc183580fe85e2663c837c8ec0700",
+  "cain/cain2027/e306/grammar.py": "d65074fa963135ee591d13ef366f48e116d6341258890a7735094e1697da9ad1",
+  "cain/cain2027/e306/learner.py": "ab78bf53e9257ef7d47fb5178d0e95be0e52ba63eecd743a70c1ec84a7f88693",
+  "cain/cain2027/e306/oracles.py": "df90253a63874430769471163d3b570d224d29a23dd4627272325ca6cd0fe456",
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788",
+  "cain/cain2027/e334/build_seq.py": "308de688e0fbfe62973eec9dce5bf3050f25bf05633b99f0482c6d3030f9053d",
+  "cain/cain2027/e335/verify.py": "67c3d7d0adb499124bdc6600d9c5f4eef42bb3206c56b52e74737e34e9e72b0e",
+  "cain/cain2027/e317/family.py": "98eadab579675a6bef0c374a97b73b5416a2c72cc0e3446010330d96f366f2d6"
+ },
+ "salt_commitment_sha256": {
+  "primary": "dd63ed19d79de25c77bc3ad5974db93ab4709f7b9b6fec8809bafc3ed2be7984",
+  "replication": "4c1b3b6df0848b1ccf38ceb06091bbff2faf8499e7eca0ee4e90259913d7aa71"
+ },
+ "limits": [
+  "constructed exact-length DNF worlds (E272 generator) and the E306 learner/certificate and E334 builder engines, pinned by SHA-256",
+  "the anchor is honest by construction in every cell; this study isolates the purchase source, not a captured identifier (E335/E339)",
+  "the purchase panels are modelled by oracle flip masks; the truthful oracle and the coherent liars are designs, not deployments",
+  "the builder's uniqueness check is the fail-closed guard under test; the certificate is greedy-minimal and a cap or budget stop is a typed refusal",
+  "the captured source is static during the purchase; an adversary that alternates honest and captured labels is not tested",
+  "the retry uses a fresh honest source and a different salt tag; it is one retry, not an escalating policy",
+  "label counts are a design cost, not money or latency; one host; 0 model calls; $0 API; 0 weights trained",
+  "external reviewer NOT OBTAINED; the same team wrote the worlds, learner, builder, verifiers and verifier-of-the-verifier",
+  "no third-party audit; not general intelligence"
+ ]
+}

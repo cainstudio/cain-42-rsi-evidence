@@ -1,0 +1,61 @@
+{
+ "schema": "cain42.e431n.preregistration.v1",
+ "evolution": "E431-N",
+ "title": "The retrieval trust pipeline under a simultaneous index + store attack",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_at": "2026-11-27T18:07:33Z",
+ "design": {
+  "tasks_per_salt": 32,
+  "salts": 2,
+  "records": 256,
+  "bucket": 16,
+  "index_replicas": 3,
+  "store_replicas": 3,
+  "arms": [
+   "trust",
+   "union_only",
+   "hash_only",
+   "union_hash",
+   "full_scan"
+  ],
+  "conditions": [
+   "honest",
+   "split",
+   "same",
+   "allindex"
+  ],
+  "episodes": 1280,
+  "attacks": "an index liar omits the correct id; a store liar forges the correct id's payload",
+  "split": "index liar {i0}, store liar {s0} (honest i1,i2 and s1,s2; not the same replica)",
+  "same": "index liars {i0,i1}, store liars {s0,s1} (honest i2 and s2)",
+  "allindex": "every index omits, every store honest (descriptive limit: no replica serves the truth)"
+ },
+ "hypotheses": {
+  "H1_trust_fails": {
+   "claim": "trust <=10% under split"
+  },
+  "H2_union_alone_fails": {
+   "claim": "union_only <=10% under split (a forged store defeats completeness alone)"
+  },
+  "H3_hash_alone_fails": {
+   "claim": "hash_only <=10% under split (an omitted id never reaches the hash)"
+  },
+  "H4_composition": {
+   "claim": "union_hash >=90% under split AND same (one honest source per axis is enough)"
+  },
+  "H5_clean_and_replication": {
+   "claim": "all arms >=90% honest and H1-H4 hold on the replication salt"
+  },
+  "H6_external_review": {
+   "claim": "independent review",
+   "status": "NOT_OBTAINED"
+  }
+ },
+ "salt_commitment_sha256": "d8fd8bbf0641ddda17b67e0151b282abf294b56d556169cf9ac007e6355de619",
+ "notes": [
+  "0 model calls",
+  "deterministic retrieval microcosm",
+  "no new CAIN moat",
+  "engine source withheld"
+ ]
+}

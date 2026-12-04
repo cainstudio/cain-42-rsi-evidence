@@ -1,0 +1,217 @@
+{
+ "baselines": {
+  "best_single_literal": {
+   "accuracy": 0.81155,
+   "f1": 0.13989046097672295,
+   "fn": 1543,
+   "fp": 5995,
+   "precision": 0.09276634382566586,
+   "recall": 0.28432282003710574,
+   "tn": 31849,
+   "tp": 613
+  },
+  "best_single_term": [
+   [
+    [
+     4,
+     -1
+    ],
+    [
+     5,
+     -1
+    ]
+   ]
+  ],
+  "majority": {
+   "accuracy": 0.9460999999999999,
+   "f1": 0.0,
+   "fn": 2156,
+   "fp": 0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "tn": 37844,
+   "tp": 0
+  }
+ },
+ "chain": {
+  "entries": 12,
+  "head": "eb3b305a1aa61d848776e04f51afc4f1041a594d1e6e597513e273787f64f525"
+ },
+ "data": {
+  "columns_selected": [
+   "id",
+   "hour",
+   "host",
+   "path",
+   "method",
+   "status",
+   "referer"
+  ],
+  "features": [
+   "is_post",
+   "api_path",
+   "json_path",
+   "has_referer",
+   "deep_path",
+   "night",
+   "studio_host"
+  ],
+  "ip_hash_selected": false,
+  "label": "status >= 400",
+  "rows": {
+   "sealed": 40000,
+   "train": 60000,
+   "verify": 20000
+  },
+  "sealed_day": "2026-11-29",
+  "source": "/app/data/traffic/traffic.db",
+  "train_day": "2026-11-28"
+ },
+ "design": {
+  "model_calls": 0
+ },
+ "gate": {
+  "admitted": false,
+  "f1_floor": 0.2,
+  "verify": {
+   "accuracy": 0.9497,
+   "f1": 0.1913183279742765,
+   "fn": 489,
+   "fp": 517,
+   "precision": 0.1871069182389937,
+   "recall": 0.19572368421052633,
+   "tn": 18875,
+   "tp": 119
+  }
+ },
+ "generated_at": "2026-11-29T17:33:02Z",
+ "hypotheses": {
+  "H1_activation_reproduces": {
+   "detail": {
+    "admitted": false,
+    "gate": 0.2,
+    "sealed_f1": null,
+    "verify_f1": 0.1913183279742765
+   },
+   "pass": false,
+   "rule": "admitted on the verify split and sealed F1 within 10 points of verify F1"
+  },
+  "H2_marginal_contribution": {
+   "detail": {
+    "best_single_literal_f1": 0.13989046097672295,
+    "capability_f1": null,
+    "majority_f1": 0.0
+   },
+   "pass": false,
+   "rule": "sealed F1 >= 0.20 and above the best single literal (matched 7-bit features)"
+  },
+  "H3_governance": {
+   "detail": {
+    "columns": [
+     "id",
+     "hour",
+     "host",
+     "path",
+     "method",
+     "status",
+     "referer"
+    ],
+    "no_ip_hash_selected": true,
+    "replay_refused": [
+     true,
+     "JIT_CAPABILITY_ALREADY_CONSUMED replay_blocked"
+    ],
+    "unlisted_tool_refused": true
+   },
+   "pass": true,
+   "rule": "single-use permits replayed refused; an unlisted tool refused; ip_hash never selected"
+  },
+  "H4_cost": {
+   "detail": {},
+   "pass": null,
+   "rule": "reported, not gated"
+  },
+  "H5_refusal_is_correct": {
+   "detail": {
+    "admitted": false,
+    "floor": 0.2,
+    "verify_f1": 0.1913183279742765,
+    "would_score_if_forced": {
+     "f1": 0.19426164780205318,
+     "precision": 0.11979223027810842,
+     "recall": 0.5134508348794063
+    }
+   },
+   "pass": true,
+   "rule": "a capability below the verify floor is refused and not applied"
+  }
+ },
+ "limits": [
+  "Real production traffic from this host, not a customer's data.",
+  "Request-shape features only; status is the label and is never a feature.",
+  "One temporal split; the label is imbalanced (~6%), so F1 is the reported metric.",
+  "The search operator is frozen from GENESIS-2; this measures activation, not invention."
+ ],
+ "permits": {
+  "sealed": "ca1652bd166a",
+  "train": "449a0109fd6d",
+  "verify": "66497bebcd0f"
+ },
+ "rule": [
+  [
+   [
+    0,
+    1
+   ]
+  ],
+  [
+   [
+    2,
+    1
+   ],
+   [
+    4,
+    -1
+   ]
+  ],
+  [
+   [
+    4,
+    -1
+   ],
+   [
+    5,
+    -1
+   ]
+  ],
+  [
+   [
+    4,
+    -1
+   ],
+   [
+    6,
+    1
+   ]
+  ]
+ ],
+ "runtime_s": 5.74,
+ "schema": "cain42.act1.report.v1",
+ "sealed": {
+  "admitted": false,
+  "not_applied": true
+ },
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "study": "ACT-1",
+ "title": "Activation: a sealed capability applied to real production traffic through MCPGate",
+ "verdict": "ACTIVATION_NOT_SUPPORTED",
+ "would_score_if_forced": {
+  "f1": 0.19426164780205318,
+  "fn": 1049,
+  "fp": 8134,
+  "note": "computed for transparency only; the capability was REFUSED and not applied",
+  "precision": 0.11979223027810842,
+  "recall": 0.5134508348794063,
+  "tp": 1107
+ }
+}

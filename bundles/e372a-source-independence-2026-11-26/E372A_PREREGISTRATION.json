@@ -1,0 +1,46 @@
+{
+ "schema": "cain42.e372a.preregistration.v1",
+ "evolution": "E372A",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-26T15:54:14Z",
+ "head_at_freeze": "77a8aa0fd771cda2341d01bd394ce401157ceb7f",
+ "title": "The Unidentifiability of Common-Mode Error",
+ "question": "E366/E368-A show that a common-mode channel destroys the colony. Is the corruption detectable from labels alone? Let R* be a one-literal alternative rule and let the honest majority share ch = R xor R*. Then the observed labels are exactly R*'s, and the colony identifies a coherent alternative world.",
+ "scope": "collective correctness under Byzantine error, conditional on independence at every layer; common-mode error is not detectable from labels alone",
+ "design": {
+  "worlds": 12,
+  "salts": 2,
+  "oracles": 5,
+  "construction": "3 honest share ch=R xor R*, 2 truth-tellers; majority label = R*",
+  "learner": "E281 exact-cover, CAP 16,000",
+  "budget": 100,
+  "audit_rows": 80,
+  "verdict_rule": "COMMON_MODE_UNIDENTIFIABLE_SUPPORTED iff H1-H5 hold. H6 external review BLOCKED."
+ },
+ "hypotheses": {
+  "H1_claim_is_the_alternative": "claim == R* in >=8/12 primary",
+  "H2_claim_is_never_the_truth": "claim == R in 0/12",
+  "H3_truth_audit_rejects": "truthful audit rejects in >=8/12",
+  "H4_claims_are_consistent": "every claim is a consistent unique cover",
+  "H5_replication": "replication repeats H1-H3",
+  "H6_external_review": "external review is BLOCKED"
+ },
+ "engine_sha256": {
+  "cain/cain2027/e372a/run.py": "0e4be6ba9bea134c72de39d64dd0259724e604164129b5ed911572a08e331d6e"
+ },
+ "dependency_sha256": {
+  "cain/cain2027/e281/covers.py": "d1806b16b7a3227fde9c45d84e848a695d875e15469499c3b94adf28d35e6820",
+  "cain/cain2027/e281/world.py": "028247f4df19a05e5e54feb6ebe99e27f8955a0180e6203c9704a0f14aa2b706",
+  "cain/cain2027/e306/world.py": "c995cb45600f74cb931315a079990e5de450433bffb3c927b9c5db7edc755788"
+ },
+ "salt_commitment_sha256": {
+  "primary": "d854cc9630f40daaa7ea9dea18e31acca5ea2b84586c8d152601ceb09b513f7c",
+  "replication": "dba6911c7b082264f2e436e4a834e8fb907247b52048bf63df97f08decae308c"
+ },
+ "limits": [
+  "constructed worlds; R* is a one-literal alternative in the class",
+  "the shared channel is by construction",
+  "a coherent claim is the finding",
+  "one host; 0 model calls; external reviewer NOT OBTAINED"
+ ]
+}
