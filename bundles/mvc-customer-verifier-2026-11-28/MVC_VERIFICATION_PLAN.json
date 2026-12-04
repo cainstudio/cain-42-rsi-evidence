@@ -1,0 +1,17 @@
+{
+ "schema": "cain42.mvc.plan.v1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T13:47:39Z",
+ "kind": "engineering verification (no preregistration claim)",
+ "question": "Can the governed-memory evidence leave our stack? A customer must verify a ledger with their own hands: one file, standard library only, no CAIN code, no third-party packages.",
+ "checks": [
+  "100 differential Ed25519 cases (valid, corrupted signature, corrupted message, corrupted key)",
+  "clean ledger accepted for two tenants",
+  "12 attacks x 2 tenants rejected",
+  "import audit (stdlib only, no CAIN)",
+  "runs under python3 -S -I locally",
+  "runs alone on a second host with only the tool and the payload"
+ ],
+ "verdict_rule": "CUSTOMER_VERIFIER_SUPPORTED iff every check holds",
+ "ordering_disclosure": "The tool and every check were fixed in code before the run, but the written plan was filed after the first successful run. The numbers are reproducible (deterministic tool over a fixed input) and are not presented as a preregistered confirmatory result."
+}

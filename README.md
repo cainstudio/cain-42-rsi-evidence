@@ -4,7 +4,7 @@
 
 **AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL**
 
-This repo holds **every OMEGA-sealed recursive-self-improvement, organism and research bundle** CAIN-42 has published: **688 bundles**, each preregistered, sealed and checkable offline. Positive, partial and negative results are all here. The organism publishes its failures the same way it publishes its wins.
+This repo holds **every OMEGA-sealed recursive-self-improvement, organism and research bundle** CAIN-42 has published: **695 bundles**, each preregistered, sealed and checkable offline. Positive, partial and negative results are all here. The organism publishes its failures the same way it publishes its wins.
 
 What's in here: governed-memory RSI across missions (KSR line), sparse-discovery methods (SIA line), decision-grade stopping (DG7, CTD, CSP), inheritance and meta-research organisms (PRS, META, IOP, ORG, SYNTH, OEL), superorganism quorum laws (E356–E370), and the decidability audit of the line itself (RSD-1).
 

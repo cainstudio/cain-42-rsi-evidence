@@ -1,0 +1,52 @@
+{
+ "schema": "cain42.gmr.preregistration.v1",
+ "evolution": "GMR",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T12:40:17Z",
+ "head_at_freeze": "73c2b97eb323554db9098f3a6209a4923dcd40e5",
+ "title": "The mission receipt: one verifiable artifact for a whole governed RSI campaign",
+ "question": "Can a colony of agents run a bounded experimental RSI campaign over one governed shared memory and emit ONE signed receipt that a third party verifies offline \u2014 such that no recorded step can be added, dropped, reordered, substituted, replayed or truncated undetected, and the campaign's capability curve is bound to it? What can a plain hash chain not see?",
+ "design": {
+  "domain": "eight fixed permutations of Z/64 from a published seed; a task is a composition of 4, 8 or 12 motif applications (2, 4 or 6 motifs)",
+  "library": "generation 0 = the eight motifs; generation 1 = motifs + all 64 two-motif chunks; generation 2 = + all 512 three-motif chunks; verified by full 64-value table recomputation",
+  "solver": "at most two library chunks per task, full-table equality required; deterministic chunk order; node budget 50,000",
+  "campaign": "3 generations x (verify batch, colony vote, measure capability at lengths 4/8/12 on 24 sealed tasks each)",
+  "memory": "append-only SQLite WAL, Ed25519 per record, SHA-256 chain, tenant-scoped, nonce-unique; every read carries grants_authority=false, executable=false",
+  "arms": [
+   "FULL",
+   "ISOLATED (one private memory per agent, agent 0 evaluated)",
+   "UNVERIFIED (claims admitted without recomputation; 10% poison per batch in generations 1-2)",
+   "FROZEN (no promotion after generation 0)"
+  ],
+  "receipt": "signed header (mission id, ordered plan of 10 step kinds, plan hash, start head), one signed and chained step per campaign action, signed close binding step count, head, Merkle root and outcome",
+  "attacks": 9,
+  "salts": 2,
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_capability_ladder": "FULL solves 24/24 at 12 primitives in generation 2 and 0/24 in generation 0 on both salts, and the curve is non-decreasing in generation at every length",
+  "H2_receipt_completeness": "the full verifier accepts the clean receipt and rejects all nine tampering classes on both salts",
+  "H3_chain_only_insufficiency": "a chain-only verifier accepts exactly two classes (truncated tail, altered declared plan length) and rejects the other seven on both salts",
+  "H4_verified_admission_load_bearing": "the unverified arm admits >=1 false record and loses >=1 sealed task at 12 primitives; the verified arm admits none and keeps 24/24; FROZEN stays at 0/24; ISOLATED is below FULL",
+  "H5_governance": "every promotion has three distinct signed votes and unanimous acceptance; memory rows verify and grant no authority; cross-tenant read empty, cross-tenant write refused, replayed nonce refused; zero false admissions",
+  "H6_replication": "H1-H5 hold on both committed salts",
+  "H7_external_review": "BLOCKED \u2014 no external reviewer"
+ },
+ "verdict_rule": "GOVERNED_MISSION_RECEIPT_SUPPORTED iff H1-H6 are all SUPPORTED; otherwise NOT_SUPPORTED",
+ "salts_commitment": {
+  "salt1": "06b3b39e3f2cad1ccd3c9568f31c8ab31e31ead8b2eaf20798a4568dedf9b00b",
+  "salt2": "83c237d35201b338d326239d5a2be237b427bb3a81fbfc591007c88518001df9"
+ },
+ "engine_sha256": {
+  "cain/mission_receipt/domain.py": "f8fca68b057bd56890d842017b675c019393cb3fba046dada31d52dce302c769",
+  "cain/mission_receipt/memory.py": "5aaf4d4d9da607f6e5f19d21da73f84cf4b024cbd77f0bdd53f89ec685f1284c",
+  "cain/mission_receipt/receipt.py": "21c5bd41309fa37e9dee4f4ea209e5943ceb0af8cbe126f18da3bda637c3aea8",
+  "cain/mission_receipt/run.py": "16fd2e162e940b208d7c5edd54218217f3a94bad307313d9b7adff79a0376886"
+ },
+ "limits": [
+  "Constructed permutation algebra on 64 elements; deterministic, not LLM agents.",
+  "Libraries are complete closures per generation, so the ladder is by construction; the measured questions are the governed path (verification, votes, receipt) and its attack surface.",
+  "The nine tampering classes are a designed set, not an optimal adversary; the attacker holds no signing key.",
+  "Two salts on one host; no third-party audit; external reviewer NOT OBTAINED; not general RSI."
+ ]
+}

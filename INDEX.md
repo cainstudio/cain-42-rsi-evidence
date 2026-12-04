@@ -1,6 +1,4 @@
-# Index — 688 sealed bundles
-
-Newest first. Each row links to a bundle folder with its signed `MANIFEST`, `MERKLE_ROOT.txt` and standalone verifier.
+# Index — 695 sealed bundles
 
 | Bundle | OMEGA seal | Sealed (UTC) | Root matches seal |
 |---|---|---|---|
@@ -325,14 +323,21 @@ Newest first. Each row links to a bundle folder with its signed `MANIFEST`, `MER
 | [`e459m-nonstationary-routing-2026-11-28`](bundles/e459m-nonstationary-routing-2026-11-28/) | OMEGA-000000776 | 2026-11-28 14:12 | yes |
 | [`e460-aln-two-sided-alignment-2026-11-28`](bundles/e460-aln-two-sided-alignment-2026-11-28/) | OMEGA-000000775 | 2026-11-28 14:02 | yes |
 | [`e460m-memory-conformance-2026-11-28`](bundles/e460m-memory-conformance-2026-11-28/) | OMEGA-000000774 | 2026-11-28 13:58 | yes |
+| [`mvc-customer-verifier-2026-11-28`](bundles/mvc-customer-verifier-2026-11-28/) | OMEGA-000000772 | 2026-11-28 13:49 | yes |
+| [`rmj-revocation-monotone-2026-11-28`](bundles/rmj-revocation-monotone-2026-11-28/) | OMEGA-000000771 | 2026-11-28 13:46 | yes |
 | [`e459c-contrast-set-2026-11-28`](bundles/e459c-contrast-set-2026-11-28/) | OMEGA-000000770 | 2026-11-28 13:43 | yes |
 | [`oid-organism-integrity-2026-11-28`](bundles/oid-organism-integrity-2026-11-28/) | OMEGA-000000769 | 2026-11-28 13:41 | yes |
+| [`mlr-two-party-ledger-2026-11-28`](bundles/mlr-two-party-ledger-2026-11-28/) | OMEGA-000000768 | 2026-11-28 13:41 | yes |
 | [`e458-xfr-abstraction-transfer-2026-11-28`](bundles/e458-xfr-abstraction-transfer-2026-11-28/) | OMEGA-000000767 | 2026-11-28 13:35 | yes |
+| [`omr-operational-mission-receipt-2026-11-28`](bundles/omr-operational-mission-receipt-2026-11-28/) | OMEGA-000000766 | 2026-11-28 13:30 | yes |
 | [`e457m-scope-certified-repair-2026-11-28`](bundles/e457m-scope-certified-repair-2026-11-28/) | OMEGA-000000765 | 2026-11-28 13:29 | yes |
 | [`tsm-tombstone-merge-2026-11-28`](bundles/tsm-tombstone-merge-2026-11-28/) | OMEGA-000000764 | 2026-11-28 13:28 | yes |
 | [`e458p-cause-set-2026-11-28`](bundles/e458p-cause-set-2026-11-28/) | OMEGA-000000763 | 2026-11-28 13:27 | yes |
+| [`amr-anchored-mission-receipt-2026-11-28`](bundles/amr-anchored-mission-receipt-2026-11-28/) | OMEGA-000000730 | 2026-11-28 13:08 | yes |
 | [`e457c-skill-card-2026-11-28`](bundles/e457c-skill-card-2026-11-28/) | OMEGA-000000729 | 2026-11-28 13:05 | yes |
+| [`cmj-colony-merge-2026-11-28`](bundles/cmj-colony-merge-2026-11-28/) | OMEGA-000000728 | 2026-11-28 13:02 | yes |
 | [`e456s-organism-scheduler-2026-11-28`](bundles/e456s-organism-scheduler-2026-11-28/) | OMEGA-000000726 | 2026-11-28 12:46 | yes |
+| [`gmr-governed-mission-receipt-2026-11-28`](bundles/gmr-governed-mission-receipt-2026-11-28/) | OMEGA-000000725 | 2026-11-28 12:46 | yes |
 | [`e455r-stopping-rule-2026-11-28`](bundles/e455r-stopping-rule-2026-11-28/) | OMEGA-000000724 | 2026-11-28 12:44 | yes |
 | [`e455m-derivational-repair-2026-11-27`](bundles/e455m-derivational-repair-2026-11-27/) | OMEGA-000000723 | 2026-11-28 12:43 | yes |
 | [`fmr-federated-memory-2026-11-27`](bundles/fmr-federated-memory-2026-11-27/) | OMEGA-000000709 | 2026-11-27 23:03 | yes |

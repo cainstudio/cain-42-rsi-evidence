@@ -1,0 +1,44 @@
+{
+ "schema": "cain42.omr.preregistration.v1",
+ "evolution": "OMR",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T13:24:34Z",
+ "head_at_freeze": "51cb55b56ab64557c855f526b482f5e9d20c099b",
+ "title": "The operational mission receipt: real gateway decisions, bound and anchored",
+ "question": "Can a mission receipt be bound to actions that actually happened at the live gate? Each step is a real POST /fabric/try decision carrying its OMEGA SEAL, signed by the gateway decision key the colony does not hold. Two live missions, a key-scoped receipt, a live PBFT anchor each, a second host, thirteen attacks.",
+ "design": {
+  "gate": "https://cainstudio.online/fabric/try",
+  "scenarios": 6,
+  "receipt": "root-signed header (plan, key table role/range/epoch), one step per live decision carrying the decision id, verdict, blocked flag and the seal reference; the seals are attached separately and verified against the gateway key published at /fabric/omega-seal",
+  "keys": "root signs the header and close; orchestrator signs steps 0-2; executor-b signs steps 3-6, expires at epoch 1, retired at close",
+  "anchor": "the receipt Merkle root is notarized by the live Quorum-QaaS; a one-character tampered digest must not notarize",
+  "cross_host": "receipts + seals + anchors + verifier copied to 45.76.169.191, re-verified there with its own machine-id",
+  "attacks": 13,
+  "missions": 2,
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_live_gate_binding": "all six seals per mission verify against the gateway key and bind to their step's decision id, verdict and blocked flag, on both missions",
+  "H2_operational_verifier": "the operational verifier rejects all 13 attack classes on both missions; a signature+chain verifier accepts exactly six (truncated tail, altered plan, delegate out of scope, delegate after epoch, fabricated seal, swapped seal)",
+  "H3_live_anchor": "both receipt roots are NOTARIZED by the live quorum, verify offline, and a tampered digest is not notarized",
+  "H4_cross_host": "a second host with a different machine-id re-verifies both receipts, every seal and both anchors and returns the same heads",
+  "H5_governance": "root-signed key table, epoch-bound revocation, and no seal authorizes unless its verdict is ALLOWED and it is not blocked",
+  "H6_replication": "H1-H5 hold on both live missions",
+  "H7_external_review": "BLOCKED - no external reviewer"
+ },
+ "verdict_rule": "OPERATIONAL_MISSION_RECEIPT_SUPPORTED iff H1-H6 are all SUPPORTED; otherwise NOT_SUPPORTED",
+ "nonce_sha256": "37e47e4dac9d34f6aebc7edd9cf0b530e2b44422b3979fcad4ef3b1fcdd2a341",
+ "engine_sha256": {
+  "cain/operational_receipt/run.py": "2fb44fc0829f490c721c487f506965139f25c8143c56d88724c0e1746ea1f524",
+  "cain/operational_receipt/verify_omr_offline.py": "330854d1f02c73c3e4c673664c00aea5c0edfd749f87dec19da551cf747d09c7",
+  "cain/anchored_receipt/receipt.py": "74442772a967a91de1c0b11509a2bda019daf8cc1885270ceab5b8f447aa7dfe"
+ },
+ "limits": [
+  "The six scenarios are published demo scenarios, not a random sample of traffic.",
+  "A seal proves what the gateway decided and that it is bound to the step; not that the decision was wise.",
+  "The quorum is the vendor-operated cain-mr-03 in one administrative domain.",
+  "The cross-host check is a second machine in the same administrative domain.",
+  "The attacker holds the delegated key and can read the seals; the gateway key is out of reach.",
+  "External reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

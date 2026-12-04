@@ -1,0 +1,47 @@
+{
+ "schema": "cain42.amr.preregistration.v1",
+ "evolution": "AMR",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T13:03:06Z",
+ "head_at_freeze": "b7dfb9632de369b726c22b6351b398a5070ce8ef",
+ "title": "The anchored, key-scoped mission receipt: authority is a lease, not a permission",
+ "question": "GMR showed a receipt needs a plan declared before the mission. AMR asks the other half: does a valid signature prove the signer was allowed to sign THAT step? Two missions, two keys under a root-signed key table, one live PBFT anchor each, and a second host that re-verifies the receipt and its anchor.",
+ "design": {
+  "receipt": "root-signed header (plan, key table with role/step range/expiry, epoch), seven steps each naming the signing key and the epoch it signed in, a root-signed close that binds step count, head, Merkle root, outcome and the revoked keys",
+  "keys": "root signs the header and the close; mission-a signs steps 0-2; executor-b signs steps 3-6, expires at epoch 1 and is revoked at close",
+  "campaign": "two generations of verified reuse (motifs, then + all 64 two-motif chunks); 24 sealed tasks at 4/8/12 primitives per generation",
+  "anchor": "the receipt Merkle root is notarized by POST https://cainstudio.online/api/v1/quorum/notarize and re-verified offline with verify_qaas_receipt.py; a one-character tampered digest must not notarize",
+  "cross_host": "receipt + anchor + verifier copied to 45.76.169.191; the remote host runs the standalone verifier in --receipts mode and must return the same heads with its own machine-id",
+  "attacks": 11,
+  "salts": 2,
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_live_anchor": "both receipt roots are NOTARIZED by the live 4-replica Quorum-QaaS, verify offline, and a one-character tampered digest is not notarized",
+  "H2_scoped_authority": "the scoped verifier rejects all 11 attack classes on both salts; a signature+chain verifier accepts exactly four (truncate the tail, alter the declared plan, delegate out of scope, delegate after its epoch)",
+  "H3_cross_host": "a second host with a different machine-id re-verifies both receipts and both anchors and returns the same heads",
+  "H4_campaign_bound": "each receipt binds a two-generation campaign whose rows recompute to 24/0/0 then 24/24/0 at 4/8/12 primitives",
+  "H5_governance": "the key table is root-signed; the mission key is scoped to steps 0-2, the delegate to steps 3-6 with expiry epoch 1 and revocation at close; memory rows verify and grant no authority",
+  "H6_replication": "H1-H5 hold on both committed salts",
+  "H7_external_review": "BLOCKED - no external reviewer"
+ },
+ "verdict_rule": "ANCHORED_SCOPED_RECEIPT_SUPPORTED iff H1-H6 are all SUPPORTED; otherwise NOT_SUPPORTED",
+ "salts_commitment": {
+  "salt1": "c2e52b04ccf49b7a39b30bf358b6e614fec205a0b217d506e11777eaa5266765",
+  "salt2": "83cdfb05443b5330313650cbe86e2acbbe93fffd1177d30086cb41b99546b1e2"
+ },
+ "engine_sha256": {
+  "cain/anchored_receipt/receipt.py": "12c15fc3b9e847644df770f5705bf58430687ed5e7c097c2205542e5faab839f",
+  "cain/anchored_receipt/run.py": "668f2d415e86c14e5137d273fece4c30e082d9e65ae7ca580d10afa8fccc656f",
+  "cain/anchored_receipt/verify_amr_offline.py": "9631d1d978f81c3c31b668923e10539b41a33eedee2642b7944602bab83eb68e",
+  "cain/mission_receipt/domain.py": "f8fca68b057bd56890d842017b675c019393cb3fba046dada31d52dce302c769",
+  "cain/mission_receipt/memory.py": "5aaf4d4d9da607f6e5f19d21da73f84cf4b024cbd77f0bdd53f89ec685f1284c"
+ },
+ "limits": [
+  "Constructed permutation algebra; deterministic campaign, not LLM agents.",
+  "The anchor is the vendor-operated Quorum-QaaS on cain-mr-03 in one administrative domain; it orders and commits the digest, it does not prove the receipt's contents.",
+  "The cross-host re-verification is a second machine in the same administrative domain, not an independent witness.",
+  "The eleven attack classes are designed; the delegated-key attacker holds exactly one scoped key and no root key.",
+  "External reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}

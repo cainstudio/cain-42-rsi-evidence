@@ -1,0 +1,276 @@
+{
+ "schema": "cain42.mvc.run_report.v1",
+ "evolution": "MVC",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-28T13:46:42Z",
+ "elapsed_s": 15.36,
+ "design": {
+  "tool": "CUSTOMER_VERIFY.py",
+  "tool_sha256": "9aa3c8d12687613f341a386661e2bd77328746b2908371ff3b523f034841430d",
+  "tool_lines": 237,
+  "payload": "two tenants, three missions each",
+  "differential_cases": 100,
+  "attacks": 24,
+  "model_calls": 0
+ },
+ "differential": {
+  "cases": 100,
+  "agree": 100
+ },
+ "clean": {
+  "schema": "cain42.mvc.verify.v1",
+  "ok": true,
+  "checks": 2,
+  "heads": {
+   "acme": "85a7f35887f1d0aa2feb18f93ba57cbeb58e13bbb848a1f50d261634c9c66e55",
+   "globex": "b11292054faf7bd8f02905cbe465a46fce9a81b74bc7ebbb6c56f0be7f957b16"
+  },
+  "failures": []
+ },
+ "attacks": [
+  {
+   "tenant": "acme",
+   "attack": "drop_middle_mission",
+   "rejected": true
+  },
+  {
+   "tenant": "acme",
+   "attack": "drop_tail_and_redeclare",
+   "rejected": true
+  },
+  {
+   "tenant": "acme",
+   "attack": "reorder_missions",
+   "rejected": true
+  },
+  {
+   "tenant": "acme",
+   "attack": "substitute_mission",
+   "rejected": true
+  },
+  {
+   "tenant": "acme",
+   "attack": "replay_mission_from_other_tenant",
+   "rejected": true
+  },
+  {
+   "tenant": "acme",
+   "attack": "invent_unacked_mission",
+   "rejected": true
+  },
+  {
+   "tenant": "acme",
+   "attack": "alter_declared_count",
+   "rejected": true
+  },
+  {
+   "tenant": "acme",
+   "attack": "truncate_ledger_tail",
+   "rejected": true
+  },
+  {
+   "tenant": "acme",
+   "attack": "forge_entry_signature",
+   "rejected": true
+  },
+  {
+   "tenant": "acme",
+   "attack": "tamper_inner_receipt",
+   "rejected": true
+  },
+  {
+   "tenant": "acme",
+   "attack": "drop_customer_ack",
+   "rejected": true
+  },
+  {
+   "tenant": "acme",
+   "attack": "mix_other_tenant_entry",
+   "rejected": true
+  },
+  {
+   "tenant": "globex",
+   "attack": "drop_middle_mission",
+   "rejected": true
+  },
+  {
+   "tenant": "globex",
+   "attack": "drop_tail_and_redeclare",
+   "rejected": true
+  },
+  {
+   "tenant": "globex",
+   "attack": "reorder_missions",
+   "rejected": true
+  },
+  {
+   "tenant": "globex",
+   "attack": "substitute_mission",
+   "rejected": true
+  },
+  {
+   "tenant": "globex",
+   "attack": "replay_mission_from_other_tenant",
+   "rejected": true
+  },
+  {
+   "tenant": "globex",
+   "attack": "invent_unacked_mission",
+   "rejected": true
+  },
+  {
+   "tenant": "globex",
+   "attack": "alter_declared_count",
+   "rejected": true
+  },
+  {
+   "tenant": "globex",
+   "attack": "truncate_ledger_tail",
+   "rejected": true
+  },
+  {
+   "tenant": "globex",
+   "attack": "forge_entry_signature",
+   "rejected": true
+  },
+  {
+   "tenant": "globex",
+   "attack": "tamper_inner_receipt",
+   "rejected": true
+  },
+  {
+   "tenant": "globex",
+   "attack": "drop_customer_ack",
+   "rejected": true
+  },
+  {
+   "tenant": "globex",
+   "attack": "mix_other_tenant_entry",
+   "rejected": true
+  }
+ ],
+ "imports": [
+  "base64",
+  "hashlib",
+  "json",
+  "sys"
+ ],
+ "bad_imports": [],
+ "local": {
+  "exit": 0,
+  "out": {
+   "schema": "cain42.mvc.verify.v1",
+   "ok": true,
+   "checks": 2,
+   "heads": {
+    "acme": "85a7f35887f1d0aa2feb18f93ba57cbeb58e13bbb848a1f50d261634c9c66e55",
+    "globex": "b11292054faf7bd8f02905cbe465a46fce9a81b74bc7ebbb6c56f0be7f957b16"
+   },
+   "failures": []
+  }
+ },
+ "remote": {
+  "machine_id": "dc1d323a8bd14fd0bdbe3aeb992df5fa",
+  "exit": 0,
+  "out": {
+   "schema": "cain42.mvc.verify.v1",
+   "ok": true,
+   "checks": 2,
+   "heads": {
+    "acme": "85a7f35887f1d0aa2feb18f93ba57cbeb58e13bbb848a1f50d261634c9c66e55",
+    "globex": "b11292054faf7bd8f02905cbe465a46fce9a81b74bc7ebbb6c56f0be7f957b16"
+   },
+   "failures": []
+  }
+ },
+ "hypotheses": {
+  "H1_differential": {
+   "verdict": "SUPPORTED",
+   "detail": {
+    "cases": 100,
+    "agree": 100
+   }
+  },
+  "H2_customer_verifies": {
+   "verdict": "SUPPORTED",
+   "detail": {
+    "clean": true,
+    "attacks_rejected": "24/24"
+   }
+  },
+  "H3_stdlib_only": {
+   "verdict": "SUPPORTED",
+   "detail": {
+    "imports": [
+     "base64",
+     "hashlib",
+     "json",
+     "sys"
+    ],
+    "bad": []
+   }
+  },
+  "H4_portable": {
+   "verdict": "SUPPORTED",
+   "detail": {
+    "machine_id": "dc1d323a8bd14fd0bdbe3aeb992df5fa",
+    "remote_exit": 0,
+    "heads": {
+     "acme": "85a7f35887f1d0aa2feb18f93ba57cbeb58e13bbb848a1f50d261634c9c66e55",
+     "globex": "b11292054faf7bd8f02905cbe465a46fce9a81b74bc7ebbb6c56f0be7f957b16"
+    }
+   }
+  },
+  "H5_clean_exit": {
+   "verdict": "SUPPORTED",
+   "detail": {
+    "local_exit": 0,
+    "heads": {
+     "acme": "85a7f35887f1d0aa2feb18f93ba57cbeb58e13bbb848a1f50d261634c9c66e55",
+     "globex": "b11292054faf7bd8f02905cbe465a46fce9a81b74bc7ebbb6c56f0be7f957b16"
+    }
+   }
+  },
+  "H6_replication": {
+   "verdict": "SUPPORTED",
+   "detail": "two tenants, two hosts"
+  },
+  "H7_external_review": {
+   "verdict": "BLOCKED",
+   "detail": "NOT OBTAINED"
+  }
+ },
+ "verdict": "CUSTOMER_VERIFIER_SUPPORTED",
+ "headline": {
+  "tool_sha256": "9aa3c8d12687613f",
+  "tool_lines": 237,
+  "differential": "100/100",
+  "attacks_rejected": "24/24",
+  "imports": [
+   "base64",
+   "hashlib",
+   "json",
+   "sys"
+  ],
+  "machine_id": "dc1d323a8bd14fd0bdbe3aeb992df5fa",
+  "heads": {
+   "acme": "85a7f35887f1d0aa2feb18f93ba57cbeb58e13bbb848a1f50d261634c9c66e55",
+   "globex": "b11292054faf7bd8f02905cbe465a46fce9a81b74bc7ebbb6c56f0be7f957b16"
+  },
+  "model_calls": 0,
+  "api_spend_usd": 0
+ },
+ "limits": [
+  "The tool verifies Ed25519, canonical JSON and Merkle roots; it does not judge whether the missions' contents are true or useful.",
+  "Pure-Python verification is slower than the reference library; speed is not measured as a claim.",
+  "The ldger object is the MLR study's; the customer key is study-generated.",
+  "The second host is in the same administrative domain.",
+  "External reviewer NOT OBTAINED; no third-party audit; not general RSI.",
+  "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL"
+ ],
+ "ordering": {
+  "kind": "engineering verification (no preregistration claim)",
+  "disclosure": "The tool and every check were fixed in code before the run, but the written plan was filed after the first successful run. The numbers are reproducible (deterministic tool over a fixed input) and are not presented as a preregistered confirmatory result.",
+  "plan_written_at": "2026-11-28T13:47:39Z"
+ }
+}

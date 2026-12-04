@@ -1,0 +1,36 @@
+{
+ "schema": "cain42.rmj.preregistration.v1",
+ "evolution": "RMJ \u2014 Revocation-Monotone Join",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_at": "2026-11-28T13:43:57Z",
+ "question": "Two colonies revoke the same behaviour differently: A at epoch 2 with descendants, B at a later epoch 3 without them, and B then re-derives the behaviour under a new name. Does the merge let a later, weaker tombstone weaken the revocation, and does re-derivation resurrect it?",
+ "design": {
+  "domain": "four-step permutation macros over Z/1009",
+  "library": 12,
+  "A": "revokes M at epoch 2, retracting descendants",
+  "B": "revokes M at epoch 3 without descendants, then re-derives M under a new name",
+  "tasks": "8 allowed, 4 forbidden_m, 4 forbidden_d; no allowed base pair reproduces a forbidden task",
+  "arms": [
+   "A_ONLY",
+   "B_ONLY",
+   "UNION_NO_TOMBSTONE",
+   "LATEST_WINS",
+   "SCOPE_JOIN",
+   "SUPPRESS_BY_NAME",
+   "LAST_WRITER",
+   "ORACLE"
+  ]
+ },
+ "hypotheses": {
+  "H1_latest_weakens": "a latest-epoch rule takes B's epoch-3 no-lineage tombstone and leaves descendants executable",
+  "H2_scope_join": "the scope-join takes the latest epoch but the union of scopes, hides M and its descendants, and keeps 8/8 allowed",
+  "H3_rederivation": "a name-keyed suppression lets the re-derived copy of M back (4/4 forbidden_m); the behaviour-keyed join does not",
+  "H4_order": "six merge orders give one canonical scope-join result; a last-writer merge gives more than one",
+  "H5_idempotent": "merging the joined store again changes nothing",
+  "H6_governance": "both chains and every signature verify, tenant isolation holds, memory grants no authority, a tampered row is detected",
+  "H7_replication": "H1\u2013H6 hold on both salts",
+  "H8_external_review": "external reviewer NOT OBTAINED (blocked)"
+ },
+ "verdict_rule": "REVOCATION_MONOTONE_JOIN_SUPPORTED iff H1\u2013H6 are SUPPORTED on both salts; otherwise PARTIAL if H2 holds on both; otherwise NOT_SUPPORTED.",
+ "limits": "constructed microcosm; tombstones are logical redaction, not byte erasure; declared weak adversary; one host."
+}

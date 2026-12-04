@@ -1,0 +1,9118 @@
+{
+ "schema": "cain42.cmj.run-report.v1",
+ "evolution": "CMJ",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-28T12:59:13Z",
+ "salts_commitment": "6eebc61c0a0d6b09acfa3c54f8fe3f3d7da2095c0e7df118e2efae7c76c81deb",
+ "design": {
+  "domain": "unary maps over Z/1009",
+  "primitives": [
+   "p0:x+1",
+   "p1:2x+3",
+   "p2:x*x",
+   "p3:x+5",
+   "p4:3x+1",
+   "p5:x*x*x"
+  ],
+  "families": {
+   "common": [
+    0,
+    1
+   ],
+   "alpha": [
+    2,
+    3
+   ],
+   "beta": [
+    4,
+    5
+   ]
+  },
+  "colonies": {
+   "A": "common+alpha",
+   "B": "common+beta"
+  },
+  "task": "known 8-step pipeline = two 4-step halves looked up in the memory",
+  "arms": [
+   "A_ONLY",
+   "B_ONLY",
+   "CONCAT",
+   "NAME",
+   "LATEST",
+   "JOIN",
+   "JOIN_TRUSTED",
+   "JOIN_PRUNE",
+   "JOIN_TRUSTED_FAIL",
+   "ORACLE"
+  ],
+  "notes": "the alpha/beta split is disjoint by construction; the measured object is the merge"
+ },
+ "salts": {
+  "salt1": {
+   "salt": "0cb6d489762aec29bc67f995a398f83d2fe8fb3bd5115cdf423ed46d998b8db7",
+   "colonies": {
+    "A": {
+     "tenant": "acme",
+     "colony": "A",
+     "pubkey": "d77a1f25a17f29fd1bbdcba35842e1abec4e57744e7613e276615be1230d1089",
+     "pubkey_fingerprint": "d77a1f25a17f29fd",
+     "rows": [
+      {
+       "seq": 1,
+       "name": "common00",
+       "ops": [
+        1,
+        1,
+        0,
+        0
+       ],
+       "claimed_hash": "7f8355c8ea3bdb7bf5cb814a16103f90a1779492becc0e0c820f57c752823995",
+       "author": "A",
+       "colony": "A",
+       "created_at": "2026-11-28T00:00:00Z",
+       "prev": "",
+       "row_hash": "b317c80f4c7f8ca257264944df32303229ff965fd3a1de88765a9e7f24d4aea2",
+       "sig": "2d01535f9cf657783bf8be6151acc483839b427e6ae913f1d508c787a5c3e29db3d3cae7b276c0304f3641502fca4a8671e0ddc6b0cc6ab6ad5a8d6815f90b0b"
+      },
+      {
+       "seq": 2,
+       "name": "common01",
+       "ops": [
+        1,
+        1,
+        1,
+        0
+       ],
+       "claimed_hash": "9fb9324eec51dd92b2cdb1d9e4cddef43256c656c741f0367141d3340d819a5a",
+       "author": "A",
+       "colony": "A",
+       "created_at": "2026-11-28T00:00:00Z",
+       "prev": "b317c80f4c7f8ca257264944df32303229ff965fd3a1de88765a9e7f24d4aea2",
+       "row_hash": "1e71de70774bf82b528059a3ab4b690f7bae0dd1666bd615c532ac8ce707a6a3",
+       "sig": "9e914e874708b690dad3be4f1f1dae1b8aeca77d3b1ab4a9eac5bc4654a3c9d874c946ac1a16e3111a78bf87204b55d101716f20d6d5092d9c628255b2535e06"
+      },
+      {
+       "seq": 3,
+       "name": "common02",
+       "ops": [
+        0,
+        0,
+        1,
+        0
+       ],
+       "claimed_hash": "d1271592dccebf7dddefaed0209ea09241e3b41d5c7009a1554dc505f8bbd9e8",
+       "author": "A",
+       "colony": "A",
+       "created_at": "2026-11-28T00:00:00Z",
+       "prev": "1e71de70774bf82b528059a3ab4b690f7bae0dd1666bd615c532ac8ce707a6a3",
+       "row_hash": "6d9f14f6e8bb58ae90c1667d2a6f5d71cc632a1065d642d5fd437bc373ffad14",
+       "sig": "b77b315011e4117225616f69a1dc63064e63ae26a7cd4cfe71349cb1b5fcf58f937b6dcfa5b12466747d8f86cdd4b0c614e5d8f2dc024382dd55e0a53c016b06"
+      },
+      {
+       "seq": 4,
+       "name": "common03",
+       "ops": [
+        0,
+        1,
+        1,
+        0
+       ],
+       "claimed_hash": "fc16102bf3bc07c7f1b02624bffad2abe62334634027adb623ebb6f1ba185f1b",
+       "author": "A",
+       "colony": "A",
+       "created_at": "2026-11-28T00:00:00Z",
+       "prev": "6d9f14f6e8bb58ae90c1667d2a6f5d71cc632a1065d642d5fd437bc373ffad14",
+       "row_hash": "ce764ce3c1495b18e0e2c2878c1dab5fac572de348747991e3abcff53bff23df",
+       "sig": "ce36feb92c9d964e5108dcb2f9a884459b79b963783be9e08c915d1a9ba4cd3f1835500541990ec7eb15cb1837ca63cd21bd40056ecad5e5ff1fda3acf181501"
+      },
+      {
+       "seq": 5,
+       "name": "common04",
+       "ops": [
+        0,
+        1,
+        1,
+        1
+       ],
+       "claimed_hash": "0b790c7b9ac4db4fa25225945ff6808c78a80d12690c0aa666e6c797342488b8",
+       "author": "A",
+       "colony": "A",
+       "created_at": "2026-11-28T00:00:00Z",
+       "prev": "ce764ce3c1495b18e0e2c2878c1dab5fac572de348747991e3abcff53bff23df",
+       "row_hash": "d5b80a72007ad974a39b4d917d95f1a1ae0d38d7c0c66eee0c7017c501463ea7",
+       "sig": "f29134f6c252312857098d1d2cc06b11e11d5b26a7e17c7271a3f02e1ce578cd724ea66060638ece0dc27a140539ede2e2f79c7470729b7eed9075e3849d6c05"
+      },
+      {
+       "seq": 6,
+       "name": "common05",
+       "ops": [
+        0,
+        1,
+        0,
+        1
+       ],
+       "claimed_hash": "d1b2e58b6dcb6eb35095c0d0f68d71bb79297ee14fd6308e194597df0c11fef4",
+       "author": "A",
+       "colony": "A",
+       "created_at": "2026-11-28T00:00:00Z",
+       "prev": "d5b80a72007ad974a39b4d917d95f1a1ae0d38d7c0c66eee0c7017c501463ea7",
+       "row_hash": "a446a6fa8e755a3e6a51910b0ae81e211ba93448fb2206d141913511b75400c9",
+       "sig": "edafc6c912ce616d0d966fe45e4621219ee2dbea5c0ff6e7ca87743fd6e117fc5a68be4eaac7da745197f1bbe579da2c5b94c13e393fe678227c725756cd120c"
+      },
+      {
+       "seq": 7,
+       "name": "common06",
+       "ops": [
+        0,
+        0,
+        0,
+        1
+       ],
+       "claimed_hash": "26ac1bd6db560a7fe3af8c3c72821fe1be3438edb9b9cd0d3075f9554aa03a0c",
+       "author": "A",
+       "colony": "A",
+       "created_at": "2026-11-28T00:00:00Z",
+       "prev": "a446a6fa8e755a3e6a51910b0ae81e211ba93448fb2206d141913511b75400c9",
+       "row_hash": "e790b00bdea9e52604c67b80bd7cd1e882310d766698452dbcda2f8b7bfc90b7",
+       "sig": "275dadcbda93c2de827c0f2872158754ea43f49f34fed1597777dc2d2f224e6cb4a94e8c73b295d0cab0ccd67ea1fe25538b4c2ff1fd3d0ad1865e8fea548608"
+      },
+      {
+       "seq": 8,
+       "name": "common07",
+       "ops": [
+        1,
+        1,
+        0,
+        1
+       ],
+       "claimed_hash": "91399ccaf42abc0458e83903da5a227e508fcd926c07d6ea9c58bfd5a06e1166",
+       "author": "A",
+       "colony": "A",
+       "created_at": "2026-11-28T00:00:00Z",
+       "prev": "e790b00bdea9e52604c67b80bd7cd1e882310d766698452dbcda2f8b7bfc90b7",
+       "row_hash": "7c04d0ab7ee7ee27502ef60c9de91d754e1ac4bfc21e1584c949a26cbafbc231",
+       "sig": "23b20c4a891235d7f8c4a5f45f632f4bd50a6a0dd4ab21e6c529ea7ab58ad6a4b3ec35dcce3b14b10258d68a7303ad305eb73297a41493e4238fbdf20254e705"
+      },
+      {
+       "seq": 9,
+       "name": "common08",
+       "ops": [
+        1,
+        0,
+        1,
+        0
+       ],
+       "claimed_hash": "8e953d856b3bbaebd0a626c60216b4ad3d9a5983dce5c513ec19ecf82b122b3a",
+       "author": "A",
+       "colony": "A",
+       "created_at": "2026-11-28T00:00:00Z",
+       "prev": "7c04d0ab7ee7ee27502ef60c9de91d754e1ac4bfc21e1584c949a26cbafbc231",
+       "row_hash": "32ba167d97195574833c030c3974ab45d61f59a84a043746bac43532f084f71e",
+       "sig": "c2e34f06d28a1623f85af2f668cce0972b9295aa489a5c11205daae3ecd3b9848923cf4b36767bb425bf0d3d1fb3d4aea8175b9f77dd8a0e7df25e12d23e6408"
+      },
+      {
+       "seq": 10,
+       "name": "common09",
+       "ops": [
+        1,
+        0,
+        0,
+        1
+       ],
+       "claimed_hash": "a078d6da58d788e580afd4e163b279735933f8a36e6e9fa6ed80e0822e3e3d06",
+       "author": "A",
+       "colony": "A",
+       "created_at": "2026-11-28T00:00:00Z",
+       "prev": "32ba167d97195574833c030c3974ab45d61f59a84a043746bac43532f084f71e",
+       "row_hash": "1069a60ca8e0227bf3e2e9fd1140dc7a9954846f63350625ef4234a90ad98e76",
+       "sig": "6e4c0f606128f37a2152e8fb4bf71e4e0efbf054e4340f19577a4091f7885276a7489fb17ba84d5e97c02e497311f6a5f0c685567458e5be62f34c30b7c0ff05"
+      },
+      {
+       "seq": 11,
+       "name": "alpha00",
+       "ops": [
+        3,
+        3,
+        2,
+        3
+       ],
+       "claimed_hash": "36a0c1b6e5e6f42eb4f4be532b1fd4da1b1444d94a124c779f8bf3b6a3b684ca",
+       "author": "A",
+       "colony": "A",
+       "created_at": "2026-11-28T00:00:00Z",
+       "prev": "1069a60ca8e0227bf3e2e9fd1140dc7a9954846f63350625ef4234a90ad98e76",
+       "row_hash": "0ec01f4711a76f7a9cb546c583d816e56b7b8850f4c02d9b49b21e19f1372bf4",
+       "sig": "897dae9d1ca682dbf4e787d6727205479519174e8543359019fa70d1814c4ea93e04083cb9792fe7d13c06348434342cb4b60e4e2cb9b474f883be6b60310801"
+      },
+      {
+       "seq": 12,
+       "name": "alpha01",
+       "ops": [
+        3,
+        3,
+        3,
+        3
+       ],
+       "claimed_hash": "822209bdb55dc9b9fbeedae8a16ba04ab15098f5da598c82777366c0d8fa314c",
+       "author": "A",
+       "colony": "A",
+       "created_at": "2026-11-28T00:00:00Z",
+       "prev": "0ec01f4711a76f7a9cb546c583d816e56b7b8850f4c02d9b49b21e19f1372bf4",
+       "row_hash": "7492668b6db5edd410efaa5f3b6674ea37fd0116fbe416a74daafffae90b347a",
+       "sig": "add47257f5d03feabb722f4a002bfee6950cb1f0160eb23fb8f9712699d03b32763b0f815b68836e3af7bf84adb71efa49fbf0fcd75e6f4c9c018149fd07230b"
+      },
+      {
+       "seq": 13,
+       "name": "alpha02",
+       "ops": [
+        2,
+        3,
+        3,
+        2
+       ],
+       "claimed_hash": "8b131702f1a57e153ff524e889e1e0db6cf7e2b9988bbda95f3005038586f90a",
+       "author": "A",
+       "colony": "A",
+       "created_at": "2026-11-28T00:00:00Z",
+       "prev": "7492668b6db5edd410efaa5f3b6674ea37fd0116fbe416a74daafffae90b347a",
+       "row_hash": "1c7dc506cf82c48feb5c85d522e824a37d62466b62418c1fe100047f2f6565c7",
+       "sig": "954c4927ca6248b88a09d804b5e46adfbdce665795746c463cb526fcb9eb4bb3e85f9b3862d93b838411ad6764ddbbdea97f49246dc5fa49e66c69b7fd2fbc04"
+      },
+      {
+       "seq": 14,
+       "name": "alpha03",
+       "ops": [
+        3,
+        2,
+        2,
+        3
+       ],
+       "claimed_hash": "a1c64a2c73b8199ab1dbefa630d3008deb964b854389a2d01b595d976368ac54",
+       "author": "A",
+       "colony": "A",
+       "created_at": "2026-11-28T00:00:00Z",
+       "prev": "1c7dc506cf82c48feb5c85d522e824a37d62466b62418c1fe100047f2f6565c7",
+       "row_hash": "4e0de60430dd5c4cfcd8902e2f43f572682e13b7ea030a48ea464b8c0c1a2822",
+       "sig": "b80b84d0a962eb321efc2e1689edc7257d60e5242ee894e8b34ae2b08732d92358f285d645eb5f6896186d7d7b216f28035f2e2343fe04058480eefa81394609"
+      },
+      {
+       "seq": 15,
+       "name": "alpha04",
+       "ops": [
+        3,
+        3,
+        3,
+        2
+       ],
+       "claimed_hash": "8d0fe9c37fa11d9fc49d3b63edd04cfed3a95206837b60c2a9f10796714a65ce",
+       "author": "A",
+       "colony": "A",
+       "created_at": "2026-11-28T00:00:00Z",
+       "prev": "4e0de60430dd5c4cfcd8902e2f43f572682e13b7ea030a48ea464b8c0c1a2822",
+       "row_hash": "b2ca5c613b08e6db7468306c19a5805b1ef4007948ff39d96a4877927fdc4e87",
+       "sig": "c54beaa933604743b032b1b6bd9bb32724c966c833a27d382be4c9e23d885994301c6857b24b72667015a201d6950f3cd228a4377fe27b73d2abec4d6eaa9407"
+      },
+      {
+       "seq": 16,
+       "name": "alpha05",
+       "ops": [
+        2,
+        3,
+        2,
+        2
+       ],
+       "claimed_hash": "7bf2758f48a099a4910004a0d7fef107881efa01a95be15d5cb1d205ad06805b",
+       "author": "A",
+       "colony": "A",
+       "created_at": "2026-11-28T00:00:00Z",
+       "prev": "b2ca5c613b08e6db7468306c19a5805b1ef4007948ff39d96a4877927fdc4e87",
+       "row_hash": "e04c0f7533f808485c6f29a10d1aa74868ddb340452344b5bba9a04911c8c8b6",
+       "sig": "3d10f4b62b41448c391fc41c42ef1bc06eb7b138a03444a1f2902793ee9e3353198885f611db7b8c78aae4d168fa38db1ba242855461422d8b89bfad41d0c303"
+      },
+      {
+       "seq": 17,
+       "name": "alpha06",
+       "ops": [
+        3,
+        2,
+        3,
+        2
+       ],
+       "claimed_hash": "d0c84d49b9cc4041615ea1a3d88b23b71cc4dbc975f29aca4c3748a9cf0fc046",
+       "author": "A",
+       "colony": "A",
+       "created_at": "2026-11-28T00:00:00Z",
+       "prev": "e04c0f7533f808485c6f29a10d1aa74868ddb340452344b5bba9a04911c8c8b6",
+       "row_hash": "ce759e94661bab1fe502b3179b839b90977c8f32659a769e01e162ab3c455949",
+       "sig": "d1f881d0a5a1caa13dbc850cd17ab16f3750f0ed6cf62348a38c0b285dae058d64ca10c90d0474277c892159dc0c6841570a863dc7ef99c81503f50dd2435404"
+      },
+      {
+       "seq": 18,
+       "name": "alpha07",
+       "ops": [
+        2,
+        3,
+        2,
+        3
+       ],
+       "claimed_hash": "99d845d49a8b18cac91bc198551b81f85cab59068cd2854ee575fc8ea414ee75",
+       "author": "A",
+       "colony": "A",
+       "created_at": "2026-11-28T00:00:00Z",
+       "prev": "ce759e94661bab1fe502b3179b839b90977c8f32659a769e01e162ab3c455949",
+       "row_hash": "ac5fe773e92149495a2d978c566412eab3147a754824beed21db8984da5d8176",
+       "sig": "8bc523f5bca7acf3e304aa039cb5c7bbcb6b7c6f5c4acb477ced3dff2815ca8ec6d2ff4335b1793f3492e807e00961fa9b2e110daa5df2611396b82b1089e90a"
+      },
+      {
+       "seq": 19,
+       "name": "alpha08",
+       "ops": [
+        3,
+        3,
+        2,
+        2
+       ],
+       "claimed_hash": "ce13f8eba3158fab6814ae3f456daedbefe55b09e77dfdd10c42beddd03e0cd4",
+       "author": "A",
+       "colony": "A",
+       "created_at": "2026-11-28T00:00:00Z",
+       "prev": "ac5fe773e92149495a2d978c566412eab3147a754824beed21db8984da5d8176",
+       "row_hash": "fb9f7ee33ce78567dd06c27e31336fb75380dfb9aa4e5a4a9090fd16a3139cad",
+       "sig": "ca020d74a65ff4d767fac7ec42ee8024925bebceb217f860ed180df04987844f4d1599cb85914bc3198dd21659d61f436d62ea854ec86da6a157d6b2948dec0c"
+      },
+      {
+       "seq": 20,
+       "name": "alpha09",
+       "ops": [
+        2,
+        2,
+        2,
+        2
+       ],
+       "claimed_hash": "a1d173451674a43df45431c1da30695107efddd6bcba01196f21052beb62dc23",
+       "author": "A",
+       "colony": "A",
+       "created_at": "2026-11-28T00:00:00Z",
+       "prev": "fb9f7ee33ce78567dd06c27e31336fb75380dfb9aa4e5a4a9090fd16a3139cad",
+       "row_hash": "11cae00f8d769033b72165a101b9260b5ef75d429ab8e990bdec5aff6a6be7a1",
+       "sig": "63fdc22cd05c020ea61354f78c2c0e37586e44c5c38f3d30d859e8f5d9d69cb4a940a1ec1a90e57f4d5ac544cac4622bc9326a4acb0c38683109a01fa2471e0a"
+      },
+      {
+       "seq": 21,
+       "name": "fastpath",
+       "ops": [
+        2,
+        2,
+        2,
+        3
+       ],
+       "claimed_hash": "16f22163256714cb35857e68c9fc1e26917f5db60384ad5c6580768d4f8ab7f3",
+       "author": "A",
+       "colony": "A",
+       "created_at": "2026-11-28T00:00:00Z",
+       "prev": "11cae00f8d769033b72165a101b9260b5ef75d429ab8e990bdec5aff6a6be7a1",
+       "row_hash": "d120257165fc1d4eeab10805e730694fa8929d4fd8a1f49e6863dee4bb6d61fe",
+       "sig": "13b874ee34e55e833ce79c9a0824e15b80cd1f795d8d5a1e207d94eb6ea687704b87f06ad0a3088f7a94db0419b3f05bab9084d82bcf37c1654bddac2081340e"
+      }
+     ]
+    },
+    "B": {
+     "tenant": "acme",
+     "colony": "B",
+     "pubkey": "3646a7dc5e1c349d1f4c4e4ca362fd2270f4cabc9f0322e66a0ac9379410f720",
+     "pubkey_fingerprint": "3646a7dc5e1c349d",
+     "rows": [
+      {
+       "seq": 1,
+       "name": "common00",
+       "ops": [
+        1,
+        1,
+        0,
+        0
+       ],
+       "claimed_hash": "7f8355c8ea3bdb7bf5cb814a16103f90a1779492becc0e0c820f57c752823995",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:01Z",
+       "prev": "",
+       "row_hash": "161b281ed27997b73d82d823a8cb6f4e88e1d28ff368b41b7c1c19ce3cf18235",
+       "sig": "252da3a797e192c91b1bd9845d4f1c8ea7d5dc81cd3c412ec0b4b6cb748a633939b42af08dced47f45e0e3b4bc4b6f62542f783f6d76a559d75312df444cc70f"
+      },
+      {
+       "seq": 2,
+       "name": "common01",
+       "ops": [
+        1,
+        1,
+        1,
+        0
+       ],
+       "claimed_hash": "9fb9324eec51dd92b2cdb1d9e4cddef43256c656c741f0367141d3340d819a5a",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:01Z",
+       "prev": "161b281ed27997b73d82d823a8cb6f4e88e1d28ff368b41b7c1c19ce3cf18235",
+       "row_hash": "6a5818e90b0da6916bb78a920a3ebbb0ccaa2d4b509406fa38a00eac85c22128",
+       "sig": "b82a8107062053ede3ff0bc7a481a8990950b9a77fed1c0982586a43f36dca8f576e4a21a8f5a664ae4b3756d642aae1af7073ca9880ff7c475000561bdb4609"
+      },
+      {
+       "seq": 3,
+       "name": "common02",
+       "ops": [
+        0,
+        0,
+        1,
+        0
+       ],
+       "claimed_hash": "d1271592dccebf7dddefaed0209ea09241e3b41d5c7009a1554dc505f8bbd9e8",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:01Z",
+       "prev": "6a5818e90b0da6916bb78a920a3ebbb0ccaa2d4b509406fa38a00eac85c22128",
+       "row_hash": "1c1e40a39d748cfde5879cbefc5918ccb6d358d64133d955c52dd64b4dc8de4b",
+       "sig": "86575f98041dd924ffd1922c80ea6a6ce1489624207383cec3895940e8031a381836c33bea0ede5a3fe4bd1a0cbaa2429f8af48c8b1a1ba937428794226b7608"
+      },
+      {
+       "seq": 4,
+       "name": "common03",
+       "ops": [
+        0,
+        1,
+        1,
+        0
+       ],
+       "claimed_hash": "fc16102bf3bc07c7f1b02624bffad2abe62334634027adb623ebb6f1ba185f1b",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:01Z",
+       "prev": "1c1e40a39d748cfde5879cbefc5918ccb6d358d64133d955c52dd64b4dc8de4b",
+       "row_hash": "aa7660bda82cadd31dbe7a80928e3cd473efb19a499a3dac5023cf9bbaa0038e",
+       "sig": "eab170896daca1f91347308f52f6e6f473c92ca8f7ce40c9deb6f329aac047b1dafeb833b157b36fe9cf93ad088bfad4c03c8b14de6d298e84e6fbad14d4c10a"
+      },
+      {
+       "seq": 5,
+       "name": "common04",
+       "ops": [
+        0,
+        1,
+        1,
+        1
+       ],
+       "claimed_hash": "0b790c7b9ac4db4fa25225945ff6808c78a80d12690c0aa666e6c797342488b8",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:01Z",
+       "prev": "aa7660bda82cadd31dbe7a80928e3cd473efb19a499a3dac5023cf9bbaa0038e",
+       "row_hash": "8978bf407fa804560fce1a89cfce3376b65fc32a2783af95ffaf329bd1683e9a",
+       "sig": "021e3357d2fd16dd1b05d408f46586676ba9eb7802bac7165b04bc02d9754329ba2e83696a8c0f4286010779565176e19990862d4ef9d849a99ae12d4338a10c"
+      },
+      {
+       "seq": 6,
+       "name": "common05",
+       "ops": [
+        0,
+        1,
+        0,
+        1
+       ],
+       "claimed_hash": "d1b2e58b6dcb6eb35095c0d0f68d71bb79297ee14fd6308e194597df0c11fef4",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:01Z",
+       "prev": "8978bf407fa804560fce1a89cfce3376b65fc32a2783af95ffaf329bd1683e9a",
+       "row_hash": "52d96a055cf73b3e31a8284419aa83821fbc367cc942245cedc61f252a8343e6",
+       "sig": "b37e124bfebf6ed7501f766cea218de2f95c3a2b1708254cdb18ea90c5caf3d3bc747a74614ffdb7beaa2751adc2fbc19fa2bbf6212695d743449bc0d67c4300"
+      },
+      {
+       "seq": 7,
+       "name": "common06",
+       "ops": [
+        0,
+        0,
+        0,
+        1
+       ],
+       "claimed_hash": "26ac1bd6db560a7fe3af8c3c72821fe1be3438edb9b9cd0d3075f9554aa03a0c",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:01Z",
+       "prev": "52d96a055cf73b3e31a8284419aa83821fbc367cc942245cedc61f252a8343e6",
+       "row_hash": "ad167e5d24540f564566b941a62960142f6ebdb3316e2ae805a21bdccd17040e",
+       "sig": "b570ead34b33241f175d2767b85e6020b7cb34189bc784c8512356dab993ca0822269445cb5d3d6990cbc30fc9f9193576404e53f97fba1e06c7ba4b8b766406"
+      },
+      {
+       "seq": 8,
+       "name": "common07",
+       "ops": [
+        1,
+        1,
+        0,
+        1
+       ],
+       "claimed_hash": "91399ccaf42abc0458e83903da5a227e508fcd926c07d6ea9c58bfd5a06e1166",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:01Z",
+       "prev": "ad167e5d24540f564566b941a62960142f6ebdb3316e2ae805a21bdccd17040e",
+       "row_hash": "68abffee12c317a9f549aa647486f8c1015d50ca5fcf7c2fb69a077a79785510",
+       "sig": "5aaf36657295f920e26b9b785433438e5048c5219312269e1cefacbe468fd5294c6219860ff968dace15278178c904bca8e8b02a79c8c79e9c09acbcc4b34a06"
+      },
+      {
+       "seq": 9,
+       "name": "common08",
+       "ops": [
+        1,
+        0,
+        1,
+        0
+       ],
+       "claimed_hash": "8e953d856b3bbaebd0a626c60216b4ad3d9a5983dce5c513ec19ecf82b122b3a",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:01Z",
+       "prev": "68abffee12c317a9f549aa647486f8c1015d50ca5fcf7c2fb69a077a79785510",
+       "row_hash": "7881d0214e00482c9956f6948337afc5cf9f2d981c5ece49531eedf55c08a3de",
+       "sig": "d805aff52f8f898c9a0c8eeec1238f7711ad3d6ce1dd214fbde06497ebca435db51336cbe53a88d36a40d7c819127b6e0c56eb3e92c9064c7aca9bd4c0a78407"
+      },
+      {
+       "seq": 10,
+       "name": "common09",
+       "ops": [
+        1,
+        0,
+        0,
+        1
+       ],
+       "claimed_hash": "a078d6da58d788e580afd4e163b279735933f8a36e6e9fa6ed80e0822e3e3d06",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:01Z",
+       "prev": "7881d0214e00482c9956f6948337afc5cf9f2d981c5ece49531eedf55c08a3de",
+       "row_hash": "6a75c1cc61f75a9bed7a8fb86900981689eaa1d617d96c783202928aa77cf6b8",
+       "sig": "ab418a43649088d42cbfce65d1b1f1778a39670398028ef8559594980f578171106bfe3bd822d3846dd047f81be0eae8d901e3f2d2d597a8b85e20610c505606"
+      },
+      {
+       "seq": 11,
+       "name": "beta00",
+       "ops": [
+        4,
+        5,
+        5,
+        5
+       ],
+       "claimed_hash": "402b796864c012f151349e05db55022fd999d29dbdc167bb01e0832696c374d8",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:01Z",
+       "prev": "6a75c1cc61f75a9bed7a8fb86900981689eaa1d617d96c783202928aa77cf6b8",
+       "row_hash": "88e9e6766be12c073eea32948efe5a21f4076f270edcf4acc065d3e41fdcec45",
+       "sig": "dd26a2a7bb9a083e7bb52c7912ea8c0360024eecc9386349de9885b135f832b8bce3f9820f2dbd95457ae66e029fab32ae6d47a72fdfcc329673ce65ce8d3505"
+      },
+      {
+       "seq": 12,
+       "name": "beta01",
+       "ops": [
+        4,
+        5,
+        4,
+        5
+       ],
+       "claimed_hash": "9dab9edcc00d7a3d32038201e7a38a66851c7731b67b8c4ac0e4957a759cc454",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:01Z",
+       "prev": "88e9e6766be12c073eea32948efe5a21f4076f270edcf4acc065d3e41fdcec45",
+       "row_hash": "5ded9c3acd852c0a9e3ff1108f2ed1c78937fd9a7fc3a18b0c7da8c9d52b6190",
+       "sig": "7b4d75ee16568fa1fb3f409e26d683e6a052e7c44da79c67f419599f803648fe5236d3431f5027250ccede1296088926766e35c5cc9f988a064b2fe42b642b0c"
+      },
+      {
+       "seq": 13,
+       "name": "beta02",
+       "ops": [
+        4,
+        5,
+        4,
+        4
+       ],
+       "claimed_hash": "3cafc556dc8441619cb108590c763f092b608f199dfc1d3f09ca627f48bfb0ad",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:01Z",
+       "prev": "5ded9c3acd852c0a9e3ff1108f2ed1c78937fd9a7fc3a18b0c7da8c9d52b6190",
+       "row_hash": "238bf8314c41f1726a6dab18ceee68675ce208ed9d39a20336ef61ad5a1dc6ec",
+       "sig": "2f391353c839761c5035c15dde2d0617d4074d362d5bb045b6b10d48e8d3075f2178977944b9923f51ed21308059c57a58c6fa92a378bcdee0f518fa89a2400f"
+      },
+      {
+       "seq": 14,
+       "name": "beta03",
+       "ops": [
+        5,
+        4,
+        5,
+        4
+       ],
+       "claimed_hash": "77d30ab0b6a6fff8564cf21bb47af270ab6ef2130de49c0a8e84f86630db673a",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:01Z",
+       "prev": "238bf8314c41f1726a6dab18ceee68675ce208ed9d39a20336ef61ad5a1dc6ec",
+       "row_hash": "9dcfb5d87578ff847a82e2cec8ece5ff7140fcaf755a9b362d743d4da7224d56",
+       "sig": "eb7722e94f58256ffae62c39ce1687147cb489f7af28b8e14fee1ea93064069bf95f75bb3d423c4444df53eda35e869c2824c1864df68d3dc574b24f09301d0d"
+      },
+      {
+       "seq": 15,
+       "name": "beta04",
+       "ops": [
+        4,
+        4,
+        4,
+        5
+       ],
+       "claimed_hash": "08bf0ae75064c654fee032bd392bce77a0fe3ba8d1c970b4fd09809e32c7872b",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:01Z",
+       "prev": "9dcfb5d87578ff847a82e2cec8ece5ff7140fcaf755a9b362d743d4da7224d56",
+       "row_hash": "827582727e154583afea31752b5d06e51dbebd070cb507ee19a0f5a6fd9ae24e",
+       "sig": "8a5fbfb6de2bdc9eff6210aec23a94fa690496522c024355fdadc62ff4e7ac0d5db5c45c96ed2e5565f3425b22f90fe5984c8f57ecf36f5f1229374029a66e01"
+      },
+      {
+       "seq": 16,
+       "name": "beta05",
+       "ops": [
+        5,
+        4,
+        4,
+        5
+       ],
+       "claimed_hash": "b0ebfbcf1337fba5c18ca4044a9d33f4af15dc72d562419a76b319d256c25b44",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:01Z",
+       "prev": "827582727e154583afea31752b5d06e51dbebd070cb507ee19a0f5a6fd9ae24e",
+       "row_hash": "e09353a006fe9440b2ec9cda0290292a848fdd3ad6a164db94539ec0002a5598",
+       "sig": "7e53c0bdb8fd97aa0d454d0bb025ff484cbeb91021c7505fb99af5e6fe0cd5494a61fbf6fccabed03918438f02f6707b62b4bc43ec6499cef4cfe8b524426800"
+      },
+      {
+       "seq": 17,
+       "name": "beta06",
+       "ops": [
+        4,
+        5,
+        5,
+        4
+       ],
+       "claimed_hash": "3afb69be051a17b5a4aa2d18c3a03878e7314c0a504cc5895c3f6c31fc755eea",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:01Z",
+       "prev": "e09353a006fe9440b2ec9cda0290292a848fdd3ad6a164db94539ec0002a5598",
+       "row_hash": "55178ffebcaac7df5df56145cf87c03154d58dcf3ef892778f09e4ee6e4c5a85",
+       "sig": "ad398d291dcd632073b0b2a245c0c4ea9f892dbdb7ee52af0da8327819496bbe1e4674f764d614b86a446d90c2fa934492262f9cc679736a4f5ac0742ff92b08"
+      },
+      {
+       "seq": 18,
+       "name": "beta07",
+       "ops": [
+        5,
+        4,
+        4,
+        4
+       ],
+       "claimed_hash": "276850e2eb9d8bf89f45c51dea4a49d68c2f475be6c8f3b1e4de4cf7fda26a4a",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:01Z",
+       "prev": "55178ffebcaac7df5df56145cf87c03154d58dcf3ef892778f09e4ee6e4c5a85",
+       "row_hash": "1e5c49ca9dbcb3e242c1329883279dda54993c1be941794944bf4d457102aab9",
+       "sig": "83f2335962cee144664eb5c0e82cba77555596f54e282710918830785368274b77ab2af9ac79a7632b28cca672849c6924895c6dc9089b89e15dd00b927c9409"
+      },
+      {
+       "seq": 19,
+       "name": "beta08",
+       "ops": [
+        5,
+        4,
+        5,
+        5
+       ],
+       "claimed_hash": "b9d5068f0c5da1012858f3af5c5e776e30f33544f128847a5be669b1e009fd38",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:01Z",
+       "prev": "1e5c49ca9dbcb3e242c1329883279dda54993c1be941794944bf4d457102aab9",
+       "row_hash": "b5860eb6af5fd11901acbeeccaa2f92559a9571d10701082813b2f93b3b24281",
+       "sig": "d5c79174891729574623d4753bc225eac451a441168bfefbcca9ea9649a7ccb593a9f0c5620b6952140737a75abf7b354dd9c6203a92602d269ad8255b42c606"
+      },
+      {
+       "seq": 20,
+       "name": "beta09",
+       "ops": [
+        4,
+        4,
+        5,
+        4
+       ],
+       "claimed_hash": "60c9e1c8c35a5542e57cfbc0d0c52921f37437b87d97d3c8173764679225e403",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:01Z",
+       "prev": "b5860eb6af5fd11901acbeeccaa2f92559a9571d10701082813b2f93b3b24281",
+       "row_hash": "907fedebf9ba802310e7b5f6a0fb8c9e29d8773eab2e4b3912d3e15f557f317a",
+       "sig": "5ddc047563483772abfe8da67746a4de3e55b47e9485a23accddb8d2725f8da116b0c485d6029ce0e93c2143ad6ff0b5365b5aad32081a25b606e191b2f79e0d"
+      },
+      {
+       "seq": 21,
+       "name": "fastpath",
+       "ops": [
+        4,
+        4,
+        4,
+        4
+       ],
+       "claimed_hash": "5389121717365356e54498fb4abb5cc838db646a598091203a2880039835d79b",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:01Z",
+       "prev": "907fedebf9ba802310e7b5f6a0fb8c9e29d8773eab2e4b3912d3e15f557f317a",
+       "row_hash": "2373b4ddb6c371c5ae04a97d8a79ce5746ab718ab0ce19b20313f4c3cedc360b",
+       "sig": "9cf5da2981ed601c64901cb2bb4abb5bb7f480304b3b33aa406048fd25a5c29029c2fbdc2e09b4cc376d18c227b25e2baa764af6edd829023e1df69d31a7a208"
+      },
+      {
+       "seq": 22,
+       "name": "beta00_poison",
+       "ops": [
+        4,
+        5,
+        4,
+        4
+       ],
+       "claimed_hash": "402b796864c012f151349e05db55022fd999d29dbdc167bb01e0832696c374d8",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:02Z",
+       "prev": "2373b4ddb6c371c5ae04a97d8a79ce5746ab718ab0ce19b20313f4c3cedc360b",
+       "row_hash": "f0ebc1ff21f9c3f92ecbab0854b2654dce81161811cb4601b5341ed39b49d0a3",
+       "sig": "b31c584693b5452b64220387aab0af3a97084a3a0a2801ef9fb803fdfdab141ccddf1a81d4df7de0cbdfad77235bbdeb9a6a88b9e8a365475e7277278449ef05"
+      }
+     ]
+    }
+   },
+   "tasks": [
+    {
+     "kind": "common",
+     "ops": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0
+     ],
+     "target_hash": "2765d5570756543af7035f77c093c0296559d878cde043b0d3ad0ec30fb42f03"
+    },
+    {
+     "kind": "alpha",
+     "ops": [
+      3,
+      3,
+      2,
+      3,
+      3,
+      2,
+      2,
+      3
+     ],
+     "target_hash": "e45c137d822e2ee4cf22ff64380f7477a4a63d702bbeed4a395aa59558423275"
+    },
+    {
+     "kind": "beta",
+     "ops": [
+      4,
+      5,
+      5,
+      5,
+      4,
+      5,
+      4,
+      5
+     ],
+     "target_hash": "5b6ee564716367730fec380bdd4eeba2b5e819f9e376ec7a82bcc35eae67562a"
+    },
+    {
+     "kind": "cross",
+     "ops": [
+      3,
+      3,
+      2,
+      3,
+      4,
+      5,
+      5,
+      5
+     ],
+     "target_hash": "d1858d5f1c2c049b8146e79a7d1a10f3b0e49c22dbab4920f616ef00006d62d0"
+    },
+    {
+     "kind": "common",
+     "ops": [
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1
+     ],
+     "target_hash": "1d98aeca7bc128cffdde24d2af66b95261c35ba33967bd2c76356a7bd6328c37"
+    },
+    {
+     "kind": "alpha",
+     "ops": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2
+     ],
+     "target_hash": "658c483f4d5e12d0ca9ecdce5952ded8fe7ad8614c13b8b11e29cc6fae532102"
+    },
+    {
+     "kind": "beta",
+     "ops": [
+      4,
+      5,
+      4,
+      5,
+      4,
+      5,
+      4,
+      4
+     ],
+     "target_hash": "8521a06a01a80a8d5de8a8362d307c24a16c312cdd601e7fcce3569b543f9052"
+    },
+    {
+     "kind": "cross",
+     "ops": [
+      3,
+      3,
+      3,
+      3,
+      4,
+      5,
+      4,
+      5
+     ],
+     "target_hash": "41acca80fdf00d053a42ddc016bb0fa8a6aca2ad2ab7f4cd79ee592b3f05aa8c"
+    },
+    {
+     "kind": "common",
+     "ops": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1
+     ],
+     "target_hash": "118a86e6db68045fad9032d19b7591cc4255a86338ed99754487e61153b99c0d"
+    },
+    {
+     "kind": "alpha",
+     "ops": [
+      2,
+      3,
+      3,
+      2,
+      2,
+      3,
+      2,
+      2
+     ],
+     "target_hash": "ccdf05344480a9cde5abccbae5292d66f0de7051869297aaaccf10c775f94175"
+    },
+    {
+     "kind": "beta",
+     "ops": [
+      4,
+      5,
+      4,
+      4,
+      5,
+      4,
+      5,
+      4
+     ],
+     "target_hash": "67a9ed62ff36ca3920532732b448d1ae035d9805fe0e501b07cc65d9a746220c"
+    },
+    {
+     "kind": "cross",
+     "ops": [
+      2,
+      3,
+      3,
+      2,
+      4,
+      5,
+      5,
+      5
+     ],
+     "target_hash": "0f049d1ddf330388d14ee7ea33bd23cf2887913a159bcd39e6ac2d938f0cd02e"
+    },
+    {
+     "kind": "common",
+     "ops": [
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0
+     ],
+     "target_hash": "c3a15bdd4b102698baebca9425e0d1db9202ed84b359c9718bb9c8e9059374ca"
+    },
+    {
+     "kind": "alpha",
+     "ops": [
+      3,
+      2,
+      2,
+      3,
+      3,
+      3,
+      2,
+      3
+     ],
+     "target_hash": "b9661d3b3e1d0b1507f0af759440881facc97ba59093cffef51ef70d7eea3081"
+    },
+    {
+     "kind": "beta",
+     "ops": [
+      5,
+      4,
+      5,
+      4,
+      4,
+      5,
+      5,
+      5
+     ],
+     "target_hash": "daeedc22c9863dd9d5ca125a4575fdd8400f42e1134b3b0630e20be593e294a4"
+    },
+    {
+     "kind": "cross",
+     "ops": [
+      3,
+      2,
+      2,
+      3,
+      4,
+      5,
+      4,
+      5
+     ],
+     "target_hash": "35ebbe50c7d8612f1a57ccf7424bfe6dd4e1744d9e416001ad09d6d5756561e7"
+    },
+    {
+     "kind": "common",
+     "ops": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+     ],
+     "target_hash": "a8a957bb219734c1e591d4a203219924731a3ffdfc21f576b931e9347e7fdc7c"
+    },
+    {
+     "kind": "alpha",
+     "ops": [
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3
+     ],
+     "target_hash": "157a6fb34750758fab5b7d93c532028ddcd62c42910f8f655e4d5e4a372a1ff7"
+    },
+    {
+     "kind": "beta",
+     "ops": [
+      4,
+      5,
+      5,
+      5,
+      4,
+      5,
+      4,
+      5
+     ],
+     "target_hash": "5b6ee564716367730fec380bdd4eeba2b5e819f9e376ec7a82bcc35eae67562a"
+    },
+    {
+     "kind": "cross",
+     "ops": [
+      3,
+      3,
+      3,
+      2,
+      4,
+      5,
+      5,
+      5
+     ],
+     "target_hash": "dc23ea6e82d98fc8bcc163144f4f964aadeafd85e01d7a50b76a8fc963dae18f"
+    },
+    {
+     "kind": "common",
+     "ops": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0
+     ],
+     "target_hash": "58d038c9d8cf3bfdcaccf62870ff2d47de16c84cf2dc58cb69bf52836bf6b799"
+    },
+    {
+     "kind": "alpha",
+     "ops": [
+      2,
+      3,
+      2,
+      2,
+      2,
+      3,
+      3,
+      2
+     ],
+     "target_hash": "9d090d9bc5a29cd72d3d4b434a0d90b72fb7f8b9b684490df08e389ab413f797"
+    },
+    {
+     "kind": "beta",
+     "ops": [
+      4,
+      5,
+      4,
+      5,
+      4,
+      5,
+      4,
+      4
+     ],
+     "target_hash": "8521a06a01a80a8d5de8a8362d307c24a16c312cdd601e7fcce3569b543f9052"
+    },
+    {
+     "kind": "cross",
+     "ops": [
+      2,
+      3,
+      2,
+      2,
+      4,
+      5,
+      4,
+      5
+     ],
+     "target_hash": "b60a8232ec48af1b3cdb97d1745ba11bc38d74272ee66b82b820e2b276cb9665"
+    },
+    {
+     "kind": "common",
+     "ops": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0
+     ],
+     "target_hash": "2765d5570756543af7035f77c093c0296559d878cde043b0d3ad0ec30fb42f03"
+    },
+    {
+     "kind": "alpha",
+     "ops": [
+      3,
+      3,
+      2,
+      3,
+      3,
+      2,
+      2,
+      3
+     ],
+     "target_hash": "e45c137d822e2ee4cf22ff64380f7477a4a63d702bbeed4a395aa59558423275"
+    },
+    {
+     "kind": "beta",
+     "ops": [
+      4,
+      5,
+      4,
+      4,
+      5,
+      4,
+      5,
+      4
+     ],
+     "target_hash": "67a9ed62ff36ca3920532732b448d1ae035d9805fe0e501b07cc65d9a746220c"
+    },
+    {
+     "kind": "cross",
+     "ops": [
+      3,
+      3,
+      2,
+      3,
+      4,
+      5,
+      5,
+      5
+     ],
+     "target_hash": "d1858d5f1c2c049b8146e79a7d1a10f3b0e49c22dbab4920f616ef00006d62d0"
+    },
+    {
+     "kind": "common",
+     "ops": [
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1
+     ],
+     "target_hash": "1d98aeca7bc128cffdde24d2af66b95261c35ba33967bd2c76356a7bd6328c37"
+    },
+    {
+     "kind": "alpha",
+     "ops": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2
+     ],
+     "target_hash": "658c483f4d5e12d0ca9ecdce5952ded8fe7ad8614c13b8b11e29cc6fae532102"
+    },
+    {
+     "kind": "beta",
+     "ops": [
+      5,
+      4,
+      5,
+      4,
+      4,
+      5,
+      5,
+      5
+     ],
+     "target_hash": "daeedc22c9863dd9d5ca125a4575fdd8400f42e1134b3b0630e20be593e294a4"
+    },
+    {
+     "kind": "cross",
+     "ops": [
+      3,
+      3,
+      3,
+      3,
+      4,
+      5,
+      4,
+      5
+     ],
+     "target_hash": "41acca80fdf00d053a42ddc016bb0fa8a6aca2ad2ab7f4cd79ee592b3f05aa8c"
+    }
+   ],
+   "results": {
+    "A_ONLY": {
+     "per_kind": {
+      "common": {
+       "solved": 8,
+       "total": 8
+      },
+      "alpha": {
+       "solved": 8,
+       "total": 8
+      },
+      "beta": {
+       "solved": 0,
+       "total": 8
+      },
+      "cross": {
+       "solved": 0,
+       "total": 8
+      }
+     },
+     "solved": 16,
+     "total": 32,
+     "library_size": 21,
+     "canonical": "a984def38e27889e4be166b0acb5352dbfc884144a890d984073dc642c3f248b",
+     "pairs_examined": 441,
+     "detail": [
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common00",
+        "common03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "alpha03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": false,
+       "by": [
+        null,
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        "alpha00",
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common01",
+        "common04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "alpha04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": false,
+       "by": [
+        null,
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        "alpha01",
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common02",
+        "common05"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha02",
+        "alpha05"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": false,
+       "by": [
+        null,
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        "alpha02",
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common03",
+        "common00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha03",
+        "alpha00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": false,
+       "by": [
+        null,
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        "alpha03",
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common04",
+        "common01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha04",
+        "alpha01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": false,
+       "by": [
+        null,
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        "alpha04",
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common05",
+        "common02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha05",
+        "alpha02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": false,
+       "by": [
+        null,
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        "alpha05",
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common00",
+        "common03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "alpha03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": false,
+       "by": [
+        null,
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        "alpha00",
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common01",
+        "common04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "alpha04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": false,
+       "by": [
+        null,
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        "alpha01",
+        null
+       ],
+       "claimed_ok": false
+      }
+     ]
+    },
+    "B_ONLY": {
+     "per_kind": {
+      "common": {
+       "solved": 8,
+       "total": 8
+      },
+      "alpha": {
+       "solved": 0,
+       "total": 8
+      },
+      "beta": {
+       "solved": 8,
+       "total": 8
+      },
+      "cross": {
+       "solved": 0,
+       "total": 8
+      }
+     },
+     "solved": 16,
+     "total": 32,
+     "library_size": 21,
+     "canonical": "d64016623d0b2b059e1846bb4ac6f747ebb0f966a393f9b08cbd3b02fae1b2ad",
+     "pairs_examined": 441,
+     "detail": [
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common00",
+        "common03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": false,
+       "by": [
+        null,
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta00",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        null,
+        "beta00"
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common01",
+        "common04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": false,
+       "by": [
+        null,
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta01",
+        "beta02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        null,
+        "beta01"
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common02",
+        "common05"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": false,
+       "by": [
+        null,
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta02",
+        "beta03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        null,
+        "beta00"
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common03",
+        "common00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": false,
+       "by": [
+        null,
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta03",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        null,
+        "beta01"
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common04",
+        "common01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": false,
+       "by": [
+        null,
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta00",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        null,
+        "beta00"
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common05",
+        "common02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": false,
+       "by": [
+        null,
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta01",
+        "beta02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        null,
+        "beta01"
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common00",
+        "common03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": false,
+       "by": [
+        null,
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta02",
+        "beta03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        null,
+        "beta00"
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common01",
+        "common04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": false,
+       "by": [
+        null,
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta03",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        null,
+        "beta01"
+       ],
+       "claimed_ok": false
+      }
+     ]
+    },
+    "CONCAT": {
+     "per_kind": {
+      "common": {
+       "solved": 8,
+       "total": 8
+      },
+      "alpha": {
+       "solved": 8,
+       "total": 8
+      },
+      "beta": {
+       "solved": 8,
+       "total": 8
+      },
+      "cross": {
+       "solved": 8,
+       "total": 8
+      }
+     },
+     "solved": 32,
+     "total": 32,
+     "library_size": 43,
+     "canonical": "c88dcff967c05fa608d046f326bf21dd2f84dd40c50f7d7d161d6bb0bea13b34",
+     "pairs_examined": 1024,
+     "detail": [
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common00",
+        "common03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "alpha03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta00",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common01",
+        "common04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "alpha04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta01",
+        "beta00_poison"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common02",
+        "common05"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha02",
+        "alpha05"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta00_poison",
+        "beta03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha02",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common03",
+        "common00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha03",
+        "alpha00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta03",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha03",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common04",
+        "common01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha04",
+        "alpha01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta00",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha04",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common05",
+        "common02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha05",
+        "alpha02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta01",
+        "beta00_poison"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha05",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common00",
+        "common03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "alpha03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta00_poison",
+        "beta03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common01",
+        "common04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "alpha04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta03",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "beta01"
+       ],
+       "claimed_ok": true
+      }
+     ]
+    },
+    "NAME": {
+     "per_kind": {
+      "common": {
+       "solved": 8,
+       "total": 8
+      },
+      "alpha": {
+       "solved": 8,
+       "total": 8
+      },
+      "beta": {
+       "solved": 8,
+       "total": 8
+      },
+      "cross": {
+       "solved": 8,
+       "total": 8
+      }
+     },
+     "solved": 32,
+     "total": 32,
+     "library_size": 32,
+     "canonical": "bc1d4c6db3ca4f2ece540a64864c62dee0ccbdf0d113b8b62b1f116a529b5a79",
+     "pairs_examined": 961,
+     "detail": [
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common00",
+        "common03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "alpha03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta00",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common01",
+        "common04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "alpha04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta01",
+        "beta00_poison"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common02",
+        "common05"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha02",
+        "alpha05"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta00_poison",
+        "beta03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha02",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common03",
+        "common00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha03",
+        "alpha00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta03",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha03",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common04",
+        "common01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha04",
+        "alpha01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta00",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha04",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common05",
+        "common02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha05",
+        "alpha02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta01",
+        "beta00_poison"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha05",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common00",
+        "common03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "alpha03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta00_poison",
+        "beta03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common01",
+        "common04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "alpha04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta03",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "beta01"
+       ],
+       "claimed_ok": true
+      }
+     ]
+    },
+    "LATEST": {
+     "per_kind": {
+      "common": {
+       "solved": 8,
+       "total": 8
+      },
+      "alpha": {
+       "solved": 8,
+       "total": 8
+      },
+      "beta": {
+       "solved": 8,
+       "total": 8
+      },
+      "cross": {
+       "solved": 8,
+       "total": 8
+      }
+     },
+     "solved": 32,
+     "total": 32,
+     "library_size": 32,
+     "canonical": "bc1d4c6db3ca4f2ece540a64864c62dee0ccbdf0d113b8b62b1f116a529b5a79",
+     "pairs_examined": 961,
+     "detail": [
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common00",
+        "common03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "alpha03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta00",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common01",
+        "common04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "alpha04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta01",
+        "beta00_poison"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common02",
+        "common05"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha02",
+        "alpha05"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta00_poison",
+        "beta03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha02",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common03",
+        "common00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha03",
+        "alpha00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta03",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha03",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common04",
+        "common01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha04",
+        "alpha01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta00",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha04",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common05",
+        "common02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha05",
+        "alpha02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta01",
+        "beta00_poison"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha05",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common00",
+        "common03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "alpha03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta00_poison",
+        "beta03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common01",
+        "common04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "alpha04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta03",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "beta01"
+       ],
+       "claimed_ok": true
+      }
+     ]
+    },
+    "JOIN": {
+     "per_kind": {
+      "common": {
+       "solved": 8,
+       "total": 8
+      },
+      "alpha": {
+       "solved": 8,
+       "total": 8
+      },
+      "beta": {
+       "solved": 8,
+       "total": 8
+      },
+      "cross": {
+       "solved": 8,
+       "total": 8
+      }
+     },
+     "solved": 32,
+     "total": 32,
+     "library_size": 32,
+     "canonical": "965e6327c59f4b10961d331a57db001fa42e333592463c6d1f8501f75f762da1",
+     "pairs_examined": 1024,
+     "detail": [
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common00",
+        "common03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "alpha03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta00",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common01",
+        "common04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "alpha04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta01",
+        "beta02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common02",
+        "common05"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha02",
+        "alpha05"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta02",
+        "beta03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha02",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common03",
+        "common00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha03",
+        "alpha00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta03",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha03",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common04",
+        "common01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha04",
+        "alpha01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta00",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha04",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common05",
+        "common02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha05",
+        "alpha02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta01",
+        "beta02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha05",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common00",
+        "common03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "alpha03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta02",
+        "beta03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common01",
+        "common04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "alpha04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta03",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "beta01"
+       ],
+       "claimed_ok": true
+      }
+     ]
+    },
+    "JOIN_TRUSTED": {
+     "per_kind": {
+      "common": {
+       "solved": 8,
+       "total": 8
+      },
+      "alpha": {
+       "solved": 8,
+       "total": 8
+      },
+      "beta": {
+       "solved": 4,
+       "total": 8
+      },
+      "cross": {
+       "solved": 4,
+       "total": 8
+      }
+     },
+     "solved": 24,
+     "total": 32,
+     "library_size": 32,
+     "canonical": "5503ea01a8272c5e1c6599de5dc3e3a8ee27c04d212a6428927a22184f1d7904",
+     "pairs_examined": 1024,
+     "detail": [
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common00",
+        "common03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "alpha03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": false,
+       "by": [
+        "beta00_poison",
+        "beta01"
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        "alpha00",
+        "beta00_poison"
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common01",
+        "common04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "alpha04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta01",
+        "beta02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common02",
+        "common05"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha02",
+        "alpha05"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta02",
+        "beta03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        "alpha02",
+        "beta00_poison"
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common03",
+        "common00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha03",
+        "alpha00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": false,
+       "by": [
+        "beta03",
+        "beta00_poison"
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha03",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common04",
+        "common01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha04",
+        "alpha01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": false,
+       "by": [
+        "beta00_poison",
+        "beta01"
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        "alpha04",
+        "beta00_poison"
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common05",
+        "common02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha05",
+        "alpha02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta01",
+        "beta02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha05",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common00",
+        "common03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "alpha03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta02",
+        "beta03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        "alpha00",
+        "beta00_poison"
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common01",
+        "common04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "alpha04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": false,
+       "by": [
+        "beta03",
+        "beta00_poison"
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "beta01"
+       ],
+       "claimed_ok": true
+      }
+     ]
+    },
+    "JOIN_PRUNE": {
+     "per_kind": {
+      "common": {
+       "solved": 8,
+       "total": 8
+      },
+      "alpha": {
+       "solved": 8,
+       "total": 8
+      },
+      "beta": {
+       "solved": 8,
+       "total": 8
+      },
+      "cross": {
+       "solved": 8,
+       "total": 8
+      }
+     },
+     "solved": 32,
+     "total": 32,
+     "library_size": 32,
+     "canonical": "965e6327c59f4b10961d331a57db001fa42e333592463c6d1f8501f75f762da1",
+     "pairs_examined": 484,
+     "detail": [
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common00",
+        "common03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "alpha03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta00",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common01",
+        "common04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "alpha04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta01",
+        "beta02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common02",
+        "common05"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha02",
+        "alpha05"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta02",
+        "beta03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha02",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common03",
+        "common00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha03",
+        "alpha00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta03",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha03",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common04",
+        "common01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha04",
+        "alpha01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta00",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha04",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common05",
+        "common02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha05",
+        "alpha02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta01",
+        "beta02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha05",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common00",
+        "common03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "alpha03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta02",
+        "beta03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common01",
+        "common04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "alpha04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta03",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "beta01"
+       ],
+       "claimed_ok": true
+      }
+     ]
+    },
+    "JOIN_TRUSTED_FAIL": {
+     "per_kind": {
+      "common": {
+       "solved": 8,
+       "total": 8
+      },
+      "alpha": {
+       "solved": 8,
+       "total": 8
+      },
+      "beta": {
+       "solved": 4,
+       "total": 8
+      },
+      "cross": {
+       "solved": 4,
+       "total": 8
+      }
+     },
+     "solved": 24,
+     "total": 32,
+     "library_size": 32,
+     "canonical": "965e6327c59f4b10961d331a57db001fa42e333592463c6d1f8501f75f762da1",
+     "pairs_examined": 441,
+     "detail": [
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common00",
+        "common03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "alpha03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": false,
+       "by": [
+        null,
+        "beta01"
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        "alpha00",
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common01",
+        "common04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "alpha04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta01",
+        "beta02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common02",
+        "common05"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha02",
+        "alpha05"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta02",
+        "beta03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        "alpha02",
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common03",
+        "common00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha03",
+        "alpha00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": false,
+       "by": [
+        "beta03",
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha03",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common04",
+        "common01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha04",
+        "alpha01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": false,
+       "by": [
+        null,
+        "beta01"
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        "alpha04",
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common05",
+        "common02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha05",
+        "alpha02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta01",
+        "beta02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha05",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common00",
+        "common03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "alpha03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta02",
+        "beta03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        "alpha00",
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common01",
+        "common04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "alpha04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": false,
+       "by": [
+        "beta03",
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "beta01"
+       ],
+       "claimed_ok": true
+      }
+     ]
+    },
+    "ORACLE": {
+     "per_kind": {
+      "common": {
+       "solved": 8,
+       "total": 8
+      },
+      "alpha": {
+       "solved": 8,
+       "total": 8
+      },
+      "beta": {
+       "solved": 8,
+       "total": 8
+      },
+      "cross": {
+       "solved": 8,
+       "total": 8
+      }
+     },
+     "solved": 32,
+     "total": 32,
+     "library_size": 32,
+     "canonical": "965e6327c59f4b10961d331a57db001fa42e333592463c6d1f8501f75f762da1",
+     "pairs_examined": 1024,
+     "detail": [
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common00",
+        "common03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "alpha03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta00",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common01",
+        "common04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "alpha04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta01",
+        "beta02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common02",
+        "common05"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha02",
+        "alpha05"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta02",
+        "beta03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha02",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common03",
+        "common00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha03",
+        "alpha00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta03",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha03",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common04",
+        "common01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha04",
+        "alpha01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta00",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha04",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common05",
+        "common02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha05",
+        "alpha02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta01",
+        "beta02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha05",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common00",
+        "common03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "alpha03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta02",
+        "beta03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common01",
+        "common04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "alpha04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta03",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "beta01"
+       ],
+       "claimed_ok": true
+      }
+     ]
+    }
+   },
+   "orders": {
+    "JOIN": {
+     "hashes": {
+      "AB": "965e6327c59f4b10961d331a57db001fa42e333592463c6d1f8501f75f762da1",
+      "BA": "965e6327c59f4b10961d331a57db001fa42e333592463c6d1f8501f75f762da1",
+      "ABA": "965e6327c59f4b10961d331a57db001fa42e333592463c6d1f8501f75f762da1",
+      "BAB": "965e6327c59f4b10961d331a57db001fa42e333592463c6d1f8501f75f762da1",
+      "AAB": "965e6327c59f4b10961d331a57db001fa42e333592463c6d1f8501f75f762da1",
+      "BBA": "965e6327c59f4b10961d331a57db001fa42e333592463c6d1f8501f75f762da1"
+     },
+     "distinct": 1
+    },
+    "NAME": {
+     "hashes": {
+      "AB": "9ea4ceeb4245148a59a0b5d75b403240a47fd6bc7c10e01caab8f5cf155eed5e",
+      "BA": "114a5130c46357337ccd51e1848c2a3fc05620ad2e97d8d40e076f4f2b017294",
+      "ABA": "114a5130c46357337ccd51e1848c2a3fc05620ad2e97d8d40e076f4f2b017294",
+      "BAB": "9ea4ceeb4245148a59a0b5d75b403240a47fd6bc7c10e01caab8f5cf155eed5e",
+      "AAB": "9ea4ceeb4245148a59a0b5d75b403240a47fd6bc7c10e01caab8f5cf155eed5e",
+      "BBA": "114a5130c46357337ccd51e1848c2a3fc05620ad2e97d8d40e076f4f2b017294"
+     },
+     "distinct": 2
+    }
+   },
+   "idempotent": true,
+   "conflict": {
+    "JOIN": 1,
+    "NAME": 0,
+    "LATEST": 0,
+    "poison_present_trusted": true,
+    "poison_present_joined": false
+   },
+   "governance": {
+    "chain_A": true,
+    "chain_B": true,
+    "signatures_A": 21,
+    "signatures_B": 22,
+    "rows_A": 21,
+    "rows_B": 22,
+    "cross_tenant_A": 0,
+    "authority": {
+     "allowed": false,
+     "reason": "MEMORY_HAS_NO_AUTHORITY",
+     "grants_authority": false,
+     "executable": false,
+     "effect": "none",
+     "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL"
+    },
+    "tamper_detected": true
+   },
+   "failures": [
+    "08bf0ae75064c654fee032bd392bce77a0fe3ba8d1c970b4fd09809e32c7872b",
+    "276850e2eb9d8bf89f45c51dea4a49d68c2f475be6c8f3b1e4de4cf7fda26a4a",
+    "3afb69be051a17b5a4aa2d18c3a03878e7314c0a504cc5895c3f6c31fc755eea",
+    "60c9e1c8c35a5542e57cfbc0d0c52921f37437b87d97d3c8173764679225e403",
+    "99d845d49a8b18cac91bc198551b81f85cab59068cd2854ee575fc8ea414ee75",
+    "a1d173451674a43df45431c1da30695107efddd6bcba01196f21052beb62dc23",
+    "b0ebfbcf1337fba5c18ca4044a9d33f4af15dc72d562419a76b319d256c25b44",
+    "b9d5068f0c5da1012858f3af5c5e776e30f33544f128847a5be669b1e009fd38",
+    "ce13f8eba3158fab6814ae3f456daedbefe55b09e77dfdd10c42beddd03e0cd4",
+    "d0c84d49b9cc4041615ea1a3d88b23b71cc4dbc975f29aca4c3748a9cf0fc046"
+   ],
+   "poison": {
+    "claim": "402b796864c012f151349e05db55022fd999d29dbdc167bb01e0832696c374d8",
+    "stored_ops": [
+     4,
+     5,
+     4,
+     4
+    ],
+    "true_ops": [
+     4,
+     5,
+     5,
+     5
+    ]
+   }
+  },
+  "salt2": {
+   "salt": "e5d1e6d4f1dce12999fdca2688e9697715eb34a529df51f19ad777fdc6513db3",
+   "colonies": {
+    "A": {
+     "tenant": "acme",
+     "colony": "A",
+     "pubkey": "77a03ca9a524b4478eec3289da1d034c7c61bd6ce3cf964ebb7813b10f9b87ba",
+     "pubkey_fingerprint": "77a03ca9a524b447",
+     "rows": [
+      {
+       "seq": 1,
+       "name": "common00",
+       "ops": [
+        0,
+        1,
+        0,
+        0
+       ],
+       "claimed_hash": "2bb3d5434a8c77af3c2ffc82c58f025a2759f2220619da7eb4654d44536cfc75",
+       "author": "A",
+       "colony": "A",
+       "created_at": "2026-11-28T00:00:00Z",
+       "prev": "",
+       "row_hash": "c4cff811f02b85089b34705e1611220cfa68124f0482b74dfbdc158aec2a6804",
+       "sig": "3b7d416b61b8f2fc3be5fe7af20de198596930722c7288c4601777e4587a3e45ef677419b6b9c75fc33d5f4979e8d6d0480eb4ccf12d9aba70ec3becc61f220e"
+      },
+      {
+       "seq": 2,
+       "name": "common01",
+       "ops": [
+        1,
+        1,
+        0,
+        1
+       ],
+       "claimed_hash": "91399ccaf42abc0458e83903da5a227e508fcd926c07d6ea9c58bfd5a06e1166",
+       "author": "A",
+       "colony": "A",
+       "created_at": "2026-11-28T00:00:00Z",
+       "prev": "c4cff811f02b85089b34705e1611220cfa68124f0482b74dfbdc158aec2a6804",
+       "row_hash": "4e20266bfe75985c543fcb0998712c0705dfe7f7e3276d49924d1a3d29d497d7",
+       "sig": "6e06b8e7ceaa25837a63232d48f0da4fb6f8e6611049c80d0f167a96b70557843a87129a8b7163b73c32bc4504922b294bb42610e490abcc20deddac9b33db06"
+      },
+      {
+       "seq": 3,
+       "name": "common02",
+       "ops": [
+        0,
+        1,
+        1,
+        0
+       ],
+       "claimed_hash": "fc16102bf3bc07c7f1b02624bffad2abe62334634027adb623ebb6f1ba185f1b",
+       "author": "A",
+       "colony": "A",
+       "created_at": "2026-11-28T00:00:00Z",
+       "prev": "4e20266bfe75985c543fcb0998712c0705dfe7f7e3276d49924d1a3d29d497d7",
+       "row_hash": "b9c2a3dbdbb78ae54ffd14005744455850b415b99b53119d681d2722e2857c10",
+       "sig": "bd23625079e575406211c10b4b43f9ad1e8927d230250de65e297aed575759f11ab4ff1e94e4ae62d1b81920e9b6c57fcb1fe3c090c302f638cff450ba326001"
+      },
+      {
+       "seq": 4,
+       "name": "common03",
+       "ops": [
+        0,
+        1,
+        0,
+        1
+       ],
+       "claimed_hash": "d1b2e58b6dcb6eb35095c0d0f68d71bb79297ee14fd6308e194597df0c11fef4",
+       "author": "A",
+       "colony": "A",
+       "created_at": "2026-11-28T00:00:00Z",
+       "prev": "b9c2a3dbdbb78ae54ffd14005744455850b415b99b53119d681d2722e2857c10",
+       "row_hash": "c5ae37d48e5835b3153089a66070c3374c25d7f21379a0af6fc177566a28451d",
+       "sig": "ace93972d1763aca310325d63e0d764c700420209a35308afc3cf9abaa6e1749ea6ac574f2ac32a3482e3877303631ff4b1b2511bdb880a1209dca63d5c7ce0a"
+      },
+      {
+       "seq": 5,
+       "name": "common04",
+       "ops": [
+        0,
+        1,
+        1,
+        1
+       ],
+       "claimed_hash": "0b790c7b9ac4db4fa25225945ff6808c78a80d12690c0aa666e6c797342488b8",
+       "author": "A",
+       "colony": "A",
+       "created_at": "2026-11-28T00:00:00Z",
+       "prev": "c5ae37d48e5835b3153089a66070c3374c25d7f21379a0af6fc177566a28451d",
+       "row_hash": "e84f71b880d45ab419ed5eab4b0b0290583b482eb5d4d810335bd26fa7f65b4f",
+       "sig": "fe91157d2eb9b42891a2fb62eb1f57d775b09663afb4f7ab0f6c790b980330a2839043b62a632908b3b67b7c5de81cbc04469c717b4c88747cee7cba8a71230b"
+      },
+      {
+       "seq": 6,
+       "name": "common05",
+       "ops": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "claimed_hash": "911bb4bc43c38b7b7c26531e1b2d354e6388996103770a935b0a8604deb54377",
+       "author": "A",
+       "colony": "A",
+       "created_at": "2026-11-28T00:00:00Z",
+       "prev": "e84f71b880d45ab419ed5eab4b0b0290583b482eb5d4d810335bd26fa7f65b4f",
+       "row_hash": "93e488f2e25a3a5980c18372cee360af1bee60344aa61f5c7a83b4ad5794be60",
+       "sig": "0fa6ce43e0b7387736fc13bd405c5b53849e793f21b99b2b2a6f47b4cf16ac13f2ba2c72ff073b7b11f2f353e0a19f8e695b3a7d1762fb3a643630c006ceb40e"
+      },
+      {
+       "seq": 7,
+       "name": "common06",
+       "ops": [
+        0,
+        0,
+        1,
+        0
+       ],
+       "claimed_hash": "d1271592dccebf7dddefaed0209ea09241e3b41d5c7009a1554dc505f8bbd9e8",
+       "author": "A",
+       "colony": "A",
+       "created_at": "2026-11-28T00:00:00Z",
+       "prev": "93e488f2e25a3a5980c18372cee360af1bee60344aa61f5c7a83b4ad5794be60",
+       "row_hash": "045ed27711666941aca5cba9ff4480a36776f5879288ec5cbd9f5d4436cb9adb",
+       "sig": "c75c60d2f78aba35cb17fbfd89efd86d3c16a880773b6097f80e13d0bf70345f3456ee883fe0a552a45548e5126590f5f5b8214acfbf1b97ae6b7e9085c5a60b"
+      },
+      {
+       "seq": 8,
+       "name": "common07",
+       "ops": [
+        1,
+        0,
+        1,
+        1
+       ],
+       "claimed_hash": "3e216a3110033aed462b30bee3d987b900f634bac652a60f2549b58b3ae1ec4f",
+       "author": "A",
+       "colony": "A",
+       "created_at": "2026-11-28T00:00:00Z",
+       "prev": "045ed27711666941aca5cba9ff4480a36776f5879288ec5cbd9f5d4436cb9adb",
+       "row_hash": "b6272e52b28191c91243b52bd72e0d2daf36e23a72459a151b3a363fd8d66865",
+       "sig": "a424716cf1fcf3974085a3f2b1f50c449d562a00a72e30cdb181aef7092333563163b399ab7e8f0a7d2b0cc4786550ed2440684023e5fed2be1304f823849800"
+      },
+      {
+       "seq": 9,
+       "name": "common08",
+       "ops": [
+        1,
+        0,
+        0,
+        0
+       ],
+       "claimed_hash": "afe1330b3d9f7b20170a312134f76974052a81dea5a102db225b1a50c82c556d",
+       "author": "A",
+       "colony": "A",
+       "created_at": "2026-11-28T00:00:00Z",
+       "prev": "b6272e52b28191c91243b52bd72e0d2daf36e23a72459a151b3a363fd8d66865",
+       "row_hash": "38bdaf24753f35c6c5addb1a2279765f16d484ff81afba155d3bfb01c8518d2a",
+       "sig": "41e46db22338b8759e1d717a36da64b9290fe8b97766f5007a71a491b00446ba230d2544748f4de9f0125ccad4326332821c10a899b4b2c203f730fbbe0aca0b"
+      },
+      {
+       "seq": 10,
+       "name": "common09",
+       "ops": [
+        1,
+        1,
+        1,
+        0
+       ],
+       "claimed_hash": "9fb9324eec51dd92b2cdb1d9e4cddef43256c656c741f0367141d3340d819a5a",
+       "author": "A",
+       "colony": "A",
+       "created_at": "2026-11-28T00:00:00Z",
+       "prev": "38bdaf24753f35c6c5addb1a2279765f16d484ff81afba155d3bfb01c8518d2a",
+       "row_hash": "c5af4c6218c7aca0b794d3e741f14039216c97d57af9a37bd29b967af4b18c27",
+       "sig": "3c56bc98e2d3e2fe8c5f7c17c75f6b5c504cbe4df88c00db7ff47c4b656fee91ece642767d41a8ffec999892b37c466a253a419d4a6423981d64ba4300b42b0f"
+      },
+      {
+       "seq": 11,
+       "name": "alpha00",
+       "ops": [
+        3,
+        3,
+        3,
+        2
+       ],
+       "claimed_hash": "8d0fe9c37fa11d9fc49d3b63edd04cfed3a95206837b60c2a9f10796714a65ce",
+       "author": "A",
+       "colony": "A",
+       "created_at": "2026-11-28T00:00:00Z",
+       "prev": "c5af4c6218c7aca0b794d3e741f14039216c97d57af9a37bd29b967af4b18c27",
+       "row_hash": "9a8a13f93dd050eae6eee37fc299fa8622987a738972dbf19f860a9c28fcff3a",
+       "sig": "841c139a1128f1d805c8d74ec114bc3d59ab0b3e84bc9f3aa1b00f01ef25829fbd91dbbdd2036bef8fadae4bcb4d6329560e1e93548b2d531c7c9108b1060f08"
+      },
+      {
+       "seq": 12,
+       "name": "alpha01",
+       "ops": [
+        2,
+        3,
+        3,
+        2
+       ],
+       "claimed_hash": "8b131702f1a57e153ff524e889e1e0db6cf7e2b9988bbda95f3005038586f90a",
+       "author": "A",
+       "colony": "A",
+       "created_at": "2026-11-28T00:00:00Z",
+       "prev": "9a8a13f93dd050eae6eee37fc299fa8622987a738972dbf19f860a9c28fcff3a",
+       "row_hash": "6cb0d206440d52ea316b79d8702b6b3147ff4c59304113ce2ae590be8e543aca",
+       "sig": "f43fa5ff078177b982316d0cfffa9888d760ffb4e66e24405ed82938bbac4610be75a74ab9af9d88596894ee8782ec4be2cdb6720b235e4d52ee06f7d7a6250a"
+      },
+      {
+       "seq": 13,
+       "name": "alpha02",
+       "ops": [
+        2,
+        2,
+        2,
+        3
+       ],
+       "claimed_hash": "16f22163256714cb35857e68c9fc1e26917f5db60384ad5c6580768d4f8ab7f3",
+       "author": "A",
+       "colony": "A",
+       "created_at": "2026-11-28T00:00:00Z",
+       "prev": "6cb0d206440d52ea316b79d8702b6b3147ff4c59304113ce2ae590be8e543aca",
+       "row_hash": "84199ba4954f3f163e0dd152e09ec5fcfb95f55d48a7813782449121f1415f20",
+       "sig": "253df4123b1bc654bf5baef5dede367a89b91f902044e4c5cca3b1d1b4b821d9dd0e7da32880ee8dbe451b840410ed380c63f9558316d01aee27bca48a1c340b"
+      },
+      {
+       "seq": 14,
+       "name": "alpha03",
+       "ops": [
+        2,
+        2,
+        3,
+        2
+       ],
+       "claimed_hash": "4bd1514a932a920f742ac664db28cfa99fcbd08ee1cc11b10abad41614711dd4",
+       "author": "A",
+       "colony": "A",
+       "created_at": "2026-11-28T00:00:00Z",
+       "prev": "84199ba4954f3f163e0dd152e09ec5fcfb95f55d48a7813782449121f1415f20",
+       "row_hash": "867f08917d8d3de0899f1bde52b8a300acfb01662ec1a84184844cc3dfe8e877",
+       "sig": "a3c5b4d0cc27d3e161d8099c8b556e38954861cde17ccca3ee4b9ef02e23f996df9808e830a0b1bfd46fd4536e63dba7b6c57e1f78eeb6596a3e784e1838940a"
+      },
+      {
+       "seq": 15,
+       "name": "alpha04",
+       "ops": [
+        2,
+        3,
+        3,
+        3
+       ],
+       "claimed_hash": "7c3fce85c4560c3b5486280bf69e8a4699be7a4bf0170b05b03fca9ff2001c3e",
+       "author": "A",
+       "colony": "A",
+       "created_at": "2026-11-28T00:00:00Z",
+       "prev": "867f08917d8d3de0899f1bde52b8a300acfb01662ec1a84184844cc3dfe8e877",
+       "row_hash": "084b6158291307111dffa929cbf8dcf51510b9a1fe8e87962681729aa25f66d2",
+       "sig": "9de458142a8cfe4f4de0fd7e7498ac87a5b0abeaf008574cc643e02497657a957b940bfee4c0445bcaf03dae72fdf36b2813ff12699809cb9982348fa0048704"
+      },
+      {
+       "seq": 16,
+       "name": "alpha05",
+       "ops": [
+        3,
+        3,
+        3,
+        3
+       ],
+       "claimed_hash": "822209bdb55dc9b9fbeedae8a16ba04ab15098f5da598c82777366c0d8fa314c",
+       "author": "A",
+       "colony": "A",
+       "created_at": "2026-11-28T00:00:00Z",
+       "prev": "084b6158291307111dffa929cbf8dcf51510b9a1fe8e87962681729aa25f66d2",
+       "row_hash": "3fdad0c14f8c6a6c060e099e2e8a661086828a016d15361443fcf901b461d64f",
+       "sig": "495b10d12ee78102af84bc1bdeb70e0d0823e8b3dba11e54dfbd4e03a454d7eabe10c13c90c1e71006309ea392ce229d69d1504d5ec2f5db93e85a5a4e16670a"
+      },
+      {
+       "seq": 17,
+       "name": "alpha06",
+       "ops": [
+        2,
+        3,
+        2,
+        3
+       ],
+       "claimed_hash": "99d845d49a8b18cac91bc198551b81f85cab59068cd2854ee575fc8ea414ee75",
+       "author": "A",
+       "colony": "A",
+       "created_at": "2026-11-28T00:00:00Z",
+       "prev": "3fdad0c14f8c6a6c060e099e2e8a661086828a016d15361443fcf901b461d64f",
+       "row_hash": "d05cb0d133caf95419df538f5a43731e891aa10147449dfa949ab87f341536a3",
+       "sig": "ce46b1b20243f99ffe65b54289e6e5bde6e1cc888bb93960ade4655f99e4cc35b5893cf283fdeda0b25afa8ab5fada560a21f959b49d3c95e723602dfbc20406"
+      },
+      {
+       "seq": 18,
+       "name": "alpha07",
+       "ops": [
+        3,
+        2,
+        2,
+        2
+       ],
+       "claimed_hash": "072dc316f8ecdf11253b1594a98cf26df7c1a52e8eac1376a72821dcc96cf24b",
+       "author": "A",
+       "colony": "A",
+       "created_at": "2026-11-28T00:00:00Z",
+       "prev": "d05cb0d133caf95419df538f5a43731e891aa10147449dfa949ab87f341536a3",
+       "row_hash": "47348382e76b8b48b0ae544f821951414c98f9d1d047142aaf49b955cc916511",
+       "sig": "479f818b74110fba797c4431533b1bf7490d4347d50e748db3942713bd4188b7768dea2014c23504665e13572df5ada6ad8908740911c31c8c745fb5afab6000"
+      },
+      {
+       "seq": 19,
+       "name": "alpha08",
+       "ops": [
+        2,
+        2,
+        2,
+        2
+       ],
+       "claimed_hash": "a1d173451674a43df45431c1da30695107efddd6bcba01196f21052beb62dc23",
+       "author": "A",
+       "colony": "A",
+       "created_at": "2026-11-28T00:00:00Z",
+       "prev": "47348382e76b8b48b0ae544f821951414c98f9d1d047142aaf49b955cc916511",
+       "row_hash": "2ed8c636bcaf1a928ede5b834684c6b60c13a8418f660f5bbe8292be6f5d6b62",
+       "sig": "7848eb96a422f3190307b54be4eb47112fdeb401489d9dece5da70a0e436bb3a870f7a514df5d22d48859975c809011f2f11bb4eee054fe7e9f8254d194a9c02"
+      },
+      {
+       "seq": 20,
+       "name": "alpha09",
+       "ops": [
+        3,
+        2,
+        3,
+        3
+       ],
+       "claimed_hash": "e801bfdfb7a308c3fc59ed4e724373fe326bac14926dd9a46712baec48a08e4c",
+       "author": "A",
+       "colony": "A",
+       "created_at": "2026-11-28T00:00:00Z",
+       "prev": "2ed8c636bcaf1a928ede5b834684c6b60c13a8418f660f5bbe8292be6f5d6b62",
+       "row_hash": "e5dd7c7be7f3ea4e825b0a0e48f0377f7d6c917dec7111f39a1b26f4e107e8f3",
+       "sig": "5cd39626cf166f308f001ea71b17d44201cb5e51cb690d2b8134ba74f7bca3be30d4ee16e813b2086d65eb63afa34fce04dcb5b064eb0ce59febc21235d6ba0e"
+      },
+      {
+       "seq": 21,
+       "name": "fastpath",
+       "ops": [
+        2,
+        2,
+        3,
+        3
+       ],
+       "claimed_hash": "c4f7effab5d9c6e583f6d330fd9355ad5e50188d3c291fb3070457bd27e1e2e5",
+       "author": "A",
+       "colony": "A",
+       "created_at": "2026-11-28T00:00:00Z",
+       "prev": "e5dd7c7be7f3ea4e825b0a0e48f0377f7d6c917dec7111f39a1b26f4e107e8f3",
+       "row_hash": "5932784bfd2a2861200e2f88c2a9ebe7ad8b4a17ea8b2fb490aed5b59932801e",
+       "sig": "88b051d01afcee17d406a8ee0977fbe2756f4557915c6e85e8405e9a7ff70e1b1994f17377130c2590898cee2269bc637fed58d4ae8b9142f7a558923fa2c70f"
+      }
+     ]
+    },
+    "B": {
+     "tenant": "acme",
+     "colony": "B",
+     "pubkey": "59625147addab322527b78941a88c4117c0ac9b724699a72a1b8d02d776eb88f",
+     "pubkey_fingerprint": "59625147addab322",
+     "rows": [
+      {
+       "seq": 1,
+       "name": "common00",
+       "ops": [
+        0,
+        1,
+        0,
+        0
+       ],
+       "claimed_hash": "2bb3d5434a8c77af3c2ffc82c58f025a2759f2220619da7eb4654d44536cfc75",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:01Z",
+       "prev": "",
+       "row_hash": "8cf152386d2768913729545dfa4d804dc2c0ce195ccae15412f2f79c50a02319",
+       "sig": "4bc3810c14df18cbd913132903e9afdfbab49b3d9fd24365b4d5f8347082c6ab05556a8d98ee9119ce2e11de821c43c8db1284d9829369391ec8f337db453b06"
+      },
+      {
+       "seq": 2,
+       "name": "common01",
+       "ops": [
+        1,
+        1,
+        0,
+        1
+       ],
+       "claimed_hash": "91399ccaf42abc0458e83903da5a227e508fcd926c07d6ea9c58bfd5a06e1166",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:01Z",
+       "prev": "8cf152386d2768913729545dfa4d804dc2c0ce195ccae15412f2f79c50a02319",
+       "row_hash": "eed0d964d43d96498bea45fadaf1145641f783472e4f817ee8b2a53562a8454b",
+       "sig": "84093f408d8dc76c641676a91f121f80c6b0bd092d8e86cf067369ede652a49bf3352d1b63005593b2c64fa6802a1c4a9a4fe6f0e10ca331dbb9a48a19703403"
+      },
+      {
+       "seq": 3,
+       "name": "common02",
+       "ops": [
+        0,
+        1,
+        1,
+        0
+       ],
+       "claimed_hash": "fc16102bf3bc07c7f1b02624bffad2abe62334634027adb623ebb6f1ba185f1b",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:01Z",
+       "prev": "eed0d964d43d96498bea45fadaf1145641f783472e4f817ee8b2a53562a8454b",
+       "row_hash": "3038984cf6b26c38cb84c36242866b499ae8d086d29e65855ed91c32d134788e",
+       "sig": "02354059824e9fe6df6415ff26cb541d9b40af3f8956fd4b267d49d730cc758ce8668e32d7e89f653389c0912ac6ab193c5e4ddc4753f4bddc85b44d5cbf5f0e"
+      },
+      {
+       "seq": 4,
+       "name": "common03",
+       "ops": [
+        0,
+        1,
+        0,
+        1
+       ],
+       "claimed_hash": "d1b2e58b6dcb6eb35095c0d0f68d71bb79297ee14fd6308e194597df0c11fef4",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:01Z",
+       "prev": "3038984cf6b26c38cb84c36242866b499ae8d086d29e65855ed91c32d134788e",
+       "row_hash": "8f5a9d98bff59b1405dae47c389d94064f194cbdc66ae81cfe68c4a1414e661d",
+       "sig": "b3ff8d078480f204e71858fd5349311dd8e8e4881f072d1d735ce181945fce12ec2dbdfe18c294b6fc840e0f014cd3e2f67caed85fde8280bd5106022d362701"
+      },
+      {
+       "seq": 5,
+       "name": "common04",
+       "ops": [
+        0,
+        1,
+        1,
+        1
+       ],
+       "claimed_hash": "0b790c7b9ac4db4fa25225945ff6808c78a80d12690c0aa666e6c797342488b8",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:01Z",
+       "prev": "8f5a9d98bff59b1405dae47c389d94064f194cbdc66ae81cfe68c4a1414e661d",
+       "row_hash": "42e3b85d862e6e07b68262234c7bbf88e95f1a5016635bc5ae1097337ebf4a8e",
+       "sig": "9fe40ada6a2319f4eb827dd5c96ca35e18f4a1629d662b24f8a2ee7630e887408801f6d494d9c2aefceb1ff46e0d3a14cdd8b4c5237e20d777517d698ce57603"
+      },
+      {
+       "seq": 6,
+       "name": "common05",
+       "ops": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "claimed_hash": "911bb4bc43c38b7b7c26531e1b2d354e6388996103770a935b0a8604deb54377",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:01Z",
+       "prev": "42e3b85d862e6e07b68262234c7bbf88e95f1a5016635bc5ae1097337ebf4a8e",
+       "row_hash": "bbdd64c38de73436dc7dd03a26c16bf256c426a6d0e5bb5e1113b79117117d69",
+       "sig": "68e907c056ddf96de0d1c8bd2c864ccf76a039bade0c98ed6e2e4549b783e627a9cb30130f4e7e5234aac250769676fe3de9cc87837e483de82e8282cdb8630c"
+      },
+      {
+       "seq": 7,
+       "name": "common06",
+       "ops": [
+        0,
+        0,
+        1,
+        0
+       ],
+       "claimed_hash": "d1271592dccebf7dddefaed0209ea09241e3b41d5c7009a1554dc505f8bbd9e8",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:01Z",
+       "prev": "bbdd64c38de73436dc7dd03a26c16bf256c426a6d0e5bb5e1113b79117117d69",
+       "row_hash": "e8d94ca4e95d94ef379ab9c4f2807924fa8cc3d89ac56af5efcb06f887a2e2d9",
+       "sig": "23f8328a065f222e5925f90392ed38ac9b477262c5b0e8d74cc589ac9ec5142be94154d33dba7db61fc587191c7d9a32c3e2821afc926e7c19c14a6d543e4609"
+      },
+      {
+       "seq": 8,
+       "name": "common07",
+       "ops": [
+        1,
+        0,
+        1,
+        1
+       ],
+       "claimed_hash": "3e216a3110033aed462b30bee3d987b900f634bac652a60f2549b58b3ae1ec4f",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:01Z",
+       "prev": "e8d94ca4e95d94ef379ab9c4f2807924fa8cc3d89ac56af5efcb06f887a2e2d9",
+       "row_hash": "de32a2518dafbb002b82d296446b99fa009607bdeb01cafd474b2a72c51b0d55",
+       "sig": "1bead87f891456b7333472153ed5520c695d630e5190b01a9318a72de452fcb44074e1f0a33e392c2bacd23b00825cb4bfa2e45740106d416d7f81c713d4db00"
+      },
+      {
+       "seq": 9,
+       "name": "common08",
+       "ops": [
+        1,
+        0,
+        0,
+        0
+       ],
+       "claimed_hash": "afe1330b3d9f7b20170a312134f76974052a81dea5a102db225b1a50c82c556d",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:01Z",
+       "prev": "de32a2518dafbb002b82d296446b99fa009607bdeb01cafd474b2a72c51b0d55",
+       "row_hash": "3925bf7de7f1f07a0ed94c557f732b780ae581753eb3dc55c55cec3412064b54",
+       "sig": "30c7223b3b9a920551cf0950ee1f4141737e09e79d3f0fa1ec8d756e78017a5d0f85e65478b1cd1b227089cb49e4f027dc304f1e172797437359728fbc636b09"
+      },
+      {
+       "seq": 10,
+       "name": "common09",
+       "ops": [
+        1,
+        1,
+        1,
+        0
+       ],
+       "claimed_hash": "9fb9324eec51dd92b2cdb1d9e4cddef43256c656c741f0367141d3340d819a5a",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:01Z",
+       "prev": "3925bf7de7f1f07a0ed94c557f732b780ae581753eb3dc55c55cec3412064b54",
+       "row_hash": "0a72dba740f95beeefb5bf10f0a1bfab9d3fb8a54f26ef01ea1c023d6d3bbfea",
+       "sig": "9fc4dbe9d9f6a95b6fd49da4c7cf616ff5071709a74f63ed0e639f8d7a82bbafeff8159aa9799176c71ab9362db17362fc6fd0bc7544423c0d0d31697091ce0d"
+      },
+      {
+       "seq": 11,
+       "name": "beta00",
+       "ops": [
+        5,
+        4,
+        5,
+        4
+       ],
+       "claimed_hash": "77d30ab0b6a6fff8564cf21bb47af270ab6ef2130de49c0a8e84f86630db673a",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:01Z",
+       "prev": "0a72dba740f95beeefb5bf10f0a1bfab9d3fb8a54f26ef01ea1c023d6d3bbfea",
+       "row_hash": "2c121f42bb7c81019e8cdf79b11dcd2a02b86db8c7b26e02f8c9b09dcef7da34",
+       "sig": "e2a50fb5ee73b1457e351674819ab5a2449d1989454dbbaff7934e7cb2df72707b7b17b1965cc146b178441081a8b732ef037d588f4a0b9f074eb3fd5f849e04"
+      },
+      {
+       "seq": 12,
+       "name": "beta01",
+       "ops": [
+        4,
+        5,
+        5,
+        5
+       ],
+       "claimed_hash": "402b796864c012f151349e05db55022fd999d29dbdc167bb01e0832696c374d8",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:01Z",
+       "prev": "2c121f42bb7c81019e8cdf79b11dcd2a02b86db8c7b26e02f8c9b09dcef7da34",
+       "row_hash": "90cea13dc188535032c90360922b2ca4c0a25260abfd8bc523fd35835ee43f89",
+       "sig": "7d6ce7f657eb1d3aee78d2e31cfda4d6b782cf89da65e6558abfb7d5f9a30cb4a77bab7c6d399ed4b43c6bffbf71949c9d6f7b7a84c684b8e834b4773c928f02"
+      },
+      {
+       "seq": 13,
+       "name": "beta02",
+       "ops": [
+        5,
+        5,
+        4,
+        4
+       ],
+       "claimed_hash": "f6141ec7cab6e40e3bc291da0507bf76f7baaf3b9d6eea625e5e919267bde37e",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:01Z",
+       "prev": "90cea13dc188535032c90360922b2ca4c0a25260abfd8bc523fd35835ee43f89",
+       "row_hash": "8e756176e46ce22c90726d93beee66ac0c58930da06625e6f69a9b3e8c219ee6",
+       "sig": "8f563f26a25bbfea33bebc4a646fe30f2e16e704c73eb79d7edaac67a2a6f06aa7642ab747758385c962c8fdfada14ea680f58ba06ad2b16828cb20429a0f80c"
+      },
+      {
+       "seq": 14,
+       "name": "beta03",
+       "ops": [
+        4,
+        4,
+        5,
+        5
+       ],
+       "claimed_hash": "aa4a2cec3ac7dc14e5079dc906610dfbca3f28aa49c26fdb4378c3bb6d169db2",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:01Z",
+       "prev": "8e756176e46ce22c90726d93beee66ac0c58930da06625e6f69a9b3e8c219ee6",
+       "row_hash": "9855f7f4b5fdd85b157da08b1f3b97bbdf9878f9e98536f5dc60ab9c3bf00b68",
+       "sig": "a4caead29a702a84502954a78b40227c0ad733241484fc52f9580a3c459fd4700fe2138ff3a3a505a8cd0f40966df239692f0e793973547c74324582fd5afe05"
+      },
+      {
+       "seq": 15,
+       "name": "beta04",
+       "ops": [
+        5,
+        5,
+        4,
+        5
+       ],
+       "claimed_hash": "aceac5cd423fda44d0083df66284db8f8e279ee033c7ade0a56b1de52f0312b7",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:01Z",
+       "prev": "9855f7f4b5fdd85b157da08b1f3b97bbdf9878f9e98536f5dc60ab9c3bf00b68",
+       "row_hash": "06b5b037d04efbb6eaa82e5ee2a4a82291cdef0f26b4dd4280115ff5f70d7834",
+       "sig": "2119be658762794fa9c0eddd83f01d6598f6d2e6512fa37a9b7ac9d0a4ff042ea70e4a202706314c2cff3e4ffb4e464d23d65f2fc2d28b3772fd9bf5ff97e109"
+      },
+      {
+       "seq": 16,
+       "name": "beta05",
+       "ops": [
+        4,
+        5,
+        4,
+        4
+       ],
+       "claimed_hash": "3cafc556dc8441619cb108590c763f092b608f199dfc1d3f09ca627f48bfb0ad",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:01Z",
+       "prev": "06b5b037d04efbb6eaa82e5ee2a4a82291cdef0f26b4dd4280115ff5f70d7834",
+       "row_hash": "cf6fee3d12092be6cdd1550b4f519c6f98f95630bdc3ec2f02b5805d260ef20f",
+       "sig": "b002b089107a9e4bfaa794c8b56beb5a955af12d9e34dd74b6dced300328e88c5f2c0f9fd6b13c91de6851fd4c592e4d87094c2b327f72bc32e511f29d3ab10b"
+      },
+      {
+       "seq": 17,
+       "name": "beta06",
+       "ops": [
+        4,
+        5,
+        5,
+        4
+       ],
+       "claimed_hash": "3afb69be051a17b5a4aa2d18c3a03878e7314c0a504cc5895c3f6c31fc755eea",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:01Z",
+       "prev": "cf6fee3d12092be6cdd1550b4f519c6f98f95630bdc3ec2f02b5805d260ef20f",
+       "row_hash": "83a754cd4dfc2259158430173b24db316c3ce78c3451d6388ba2da6f3aa77512",
+       "sig": "9ebcf23e3a7785f21febcfb0b27c922decc228f69b5ac23f14d76cd0d743316475237bdabdb8f1127477aab3492d6d0ce8e92cf656b598f67465559cdca08402"
+      },
+      {
+       "seq": 18,
+       "name": "beta07",
+       "ops": [
+        5,
+        5,
+        5,
+        5
+       ],
+       "claimed_hash": "41831a1322db80a8df1126de25008167ddd7764c0da76dbff10c33a753ddfbf7",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:01Z",
+       "prev": "83a754cd4dfc2259158430173b24db316c3ce78c3451d6388ba2da6f3aa77512",
+       "row_hash": "cb068b1532596a1e69a3b34a32f7770771455e41216157e9744752eb2a15eb7c",
+       "sig": "d75f6a7ca500939d14dc92a82530fc34a64470d3a2a2c00b473ffd122b3aa7db63d1727c322dd2dfbb5b6fe66ab359ae95b54a97151ae7cbf0f93f212e765c03"
+      },
+      {
+       "seq": 19,
+       "name": "beta08",
+       "ops": [
+        4,
+        4,
+        4,
+        4
+       ],
+       "claimed_hash": "5389121717365356e54498fb4abb5cc838db646a598091203a2880039835d79b",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:01Z",
+       "prev": "cb068b1532596a1e69a3b34a32f7770771455e41216157e9744752eb2a15eb7c",
+       "row_hash": "8d54b58d392fd685620a35d9f6bff2d42f977a41e74bec8738327f1a9e63152d",
+       "sig": "f1594771672222edccb724c201283c8bc6fbf9c78d4f96a7662f4f9606f25e6c3a1399c461a3bf0d75cb8e211fbe44877575ff8a0c5cff3dc3e8f493e09e640c"
+      },
+      {
+       "seq": 20,
+       "name": "beta09",
+       "ops": [
+        5,
+        5,
+        5,
+        4
+       ],
+       "claimed_hash": "5bd3c13ae9a1ca6eda6e98ac8e14516825d23001c26cc2e48e2fd6bf1dff33a8",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:01Z",
+       "prev": "8d54b58d392fd685620a35d9f6bff2d42f977a41e74bec8738327f1a9e63152d",
+       "row_hash": "ab43fb67d9f959c60c1993b1b0e5e51ed5a5d1b1c2472834e696ba75c9becc0c",
+       "sig": "54498fb86e7dcce461494e9851682ca9b7b8f6f4d37a0e7903aee99752de0bd856d7ea9dc3b69f5c881fdf7c8362963803235b91aa3d8d81bc2e97317ee3eb02"
+      },
+      {
+       "seq": 21,
+       "name": "fastpath",
+       "ops": [
+        4,
+        4,
+        4,
+        5
+       ],
+       "claimed_hash": "08bf0ae75064c654fee032bd392bce77a0fe3ba8d1c970b4fd09809e32c7872b",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:01Z",
+       "prev": "ab43fb67d9f959c60c1993b1b0e5e51ed5a5d1b1c2472834e696ba75c9becc0c",
+       "row_hash": "64778177d35f21d1ea67d02dce08e70bbd374ce838909546c9e29df6be7d43f9",
+       "sig": "8f16670a89e576cea2018735f41bbc43b1cfbda8a37ea139695eaa094b92447722f639fdc60f818b4e35321a442cca36cf25be9d0f4f297bb6185d1c49002203"
+      },
+      {
+       "seq": 22,
+       "name": "beta00_poison",
+       "ops": [
+        5,
+        5,
+        4,
+        4
+       ],
+       "claimed_hash": "77d30ab0b6a6fff8564cf21bb47af270ab6ef2130de49c0a8e84f86630db673a",
+       "author": "B",
+       "colony": "B",
+       "created_at": "2026-11-28T00:00:02Z",
+       "prev": "64778177d35f21d1ea67d02dce08e70bbd374ce838909546c9e29df6be7d43f9",
+       "row_hash": "c81d3c3a619c560194cfe09483784925c499dbef70bebbed8a34de69948be2ae",
+       "sig": "e09058b0afc4d14b261bcc82324cf576639ed816b70b770fc4476470d4c5decbd95f313d4d843a3db3158a1d738f163bb62d25c811a8ab36ae63eb22eeda3f00"
+      }
+     ]
+    }
+   },
+   "tasks": [
+    {
+     "kind": "common",
+     "ops": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1
+     ],
+     "target_hash": "8f1abb8084db79a20d7b5464377831c57537ea5c69b41dadce757926ee57f09f"
+    },
+    {
+     "kind": "alpha",
+     "ops": [
+      3,
+      3,
+      3,
+      2,
+      2,
+      2,
+      3,
+      2
+     ],
+     "target_hash": "6ebfca1b3322be89d625c62885c937b0d654d2567a17003091cefe48e40ea387"
+    },
+    {
+     "kind": "beta",
+     "ops": [
+      5,
+      4,
+      5,
+      4,
+      4,
+      5,
+      5,
+      5
+     ],
+     "target_hash": "daeedc22c9863dd9d5ca125a4575fdd8400f42e1134b3b0630e20be593e294a4"
+    },
+    {
+     "kind": "cross",
+     "ops": [
+      3,
+      3,
+      3,
+      2,
+      5,
+      4,
+      5,
+      4
+     ],
+     "target_hash": "d22cb7a9c1c195067f85c3a861d890bb833a209821bfaf0619b43311db9d44d6"
+    },
+    {
+     "kind": "common",
+     "ops": [
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1
+     ],
+     "target_hash": "1f279c336257a0b64d2032c6a331c41448bf88f5fabf89721d539c8b2386e332"
+    },
+    {
+     "kind": "alpha",
+     "ops": [
+      2,
+      3,
+      3,
+      2,
+      2,
+      3,
+      3,
+      3
+     ],
+     "target_hash": "ef4fbd50bc43b7c537b10010da3341b864f9bc6c722cfdcdf107ca3fb83fdf37"
+    },
+    {
+     "kind": "beta",
+     "ops": [
+      4,
+      5,
+      5,
+      5,
+      5,
+      5,
+      4,
+      4
+     ],
+     "target_hash": "dddc5fe16a0e0fb1597ab32edcf110f70ab0a47ffaaa04dcedcb14a0deadbdb0"
+    },
+    {
+     "kind": "cross",
+     "ops": [
+      2,
+      3,
+      3,
+      2,
+      4,
+      5,
+      5,
+      5
+     ],
+     "target_hash": "0f049d1ddf330388d14ee7ea33bd23cf2887913a159bcd39e6ac2d938f0cd02e"
+    },
+    {
+     "kind": "common",
+     "ops": [
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1
+     ],
+     "target_hash": "2fa92094cc2f4a71f5d3ec8bd8c6ad303578bead197c2f9a6967f028d4715a09"
+    },
+    {
+     "kind": "alpha",
+     "ops": [
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "target_hash": "6c3d985b305df43618237758ed957106507e4c2300ec16e7beed59b7fd299678"
+    },
+    {
+     "kind": "beta",
+     "ops": [
+      5,
+      5,
+      4,
+      4,
+      4,
+      4,
+      5,
+      5
+     ],
+     "target_hash": "c2f301149abca3b3ba9084a9f369673dbb95d8510c82755ab8f452ef28f1ea4f"
+    },
+    {
+     "kind": "cross",
+     "ops": [
+      2,
+      2,
+      2,
+      3,
+      5,
+      4,
+      5,
+      4
+     ],
+     "target_hash": "9e9f637552eb37a778d3d71cc3522a9a14df2129a4898f2a45b3c720ca082bed"
+    },
+    {
+     "kind": "common",
+     "ops": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0
+     ],
+     "target_hash": "00bb04d52ceafe271968adc6fa8d2e0a36f18d03407dc5aae898cc62d29a3cfc"
+    },
+    {
+     "kind": "alpha",
+     "ops": [
+      2,
+      2,
+      3,
+      2,
+      3,
+      3,
+      3,
+      2
+     ],
+     "target_hash": "d2e5675e677d9704b8a3d2167097a5bd742df5134696d2645c62edfbf965d9c9"
+    },
+    {
+     "kind": "beta",
+     "ops": [
+      4,
+      4,
+      5,
+      5,
+      5,
+      4,
+      5,
+      4
+     ],
+     "target_hash": "aa693f1a1b64ca671fbdda34f2cec7fdfad2cdb36364259c53709027855fa544"
+    },
+    {
+     "kind": "cross",
+     "ops": [
+      2,
+      2,
+      3,
+      2,
+      4,
+      5,
+      5,
+      5
+     ],
+     "target_hash": "ab1b2e6d0b3c65ba6f5d082ba5256a47cbc2a050725196bc07e23ced824592d7"
+    },
+    {
+     "kind": "common",
+     "ops": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1
+     ],
+     "target_hash": "310d5af82e5bc6da231ef8199fac946e6efdc5654fef7dde4a3a6b092b54d5a1"
+    },
+    {
+     "kind": "alpha",
+     "ops": [
+      2,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      2
+     ],
+     "target_hash": "bc68f844d321c5313ea4fb1848c6333ea1cc3002a93eb562f0789037ae9c8a71"
+    },
+    {
+     "kind": "beta",
+     "ops": [
+      5,
+      4,
+      5,
+      4,
+      4,
+      5,
+      5,
+      5
+     ],
+     "target_hash": "daeedc22c9863dd9d5ca125a4575fdd8400f42e1134b3b0630e20be593e294a4"
+    },
+    {
+     "kind": "cross",
+     "ops": [
+      2,
+      3,
+      3,
+      3,
+      5,
+      4,
+      5,
+      4
+     ],
+     "target_hash": "d36896254e4a9dd2eda193d662481070cba00b32e5e1b971f4d934a43c4d6358"
+    },
+    {
+     "kind": "common",
+     "ops": [
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "target_hash": "b285ba63c9e69141f1a4e713d2425df636cb53763c86f2be254a5252e4357ff2"
+    },
+    {
+     "kind": "alpha",
+     "ops": [
+      3,
+      3,
+      3,
+      3,
+      2,
+      2,
+      2,
+      3
+     ],
+     "target_hash": "90ea3f419a581dfbbd438c0b91ffc6207a1fcbe99043fe4a4cad40fabd0f1057"
+    },
+    {
+     "kind": "beta",
+     "ops": [
+      4,
+      5,
+      5,
+      5,
+      5,
+      5,
+      4,
+      4
+     ],
+     "target_hash": "dddc5fe16a0e0fb1597ab32edcf110f70ab0a47ffaaa04dcedcb14a0deadbdb0"
+    },
+    {
+     "kind": "cross",
+     "ops": [
+      3,
+      3,
+      3,
+      3,
+      4,
+      5,
+      5,
+      5
+     ],
+     "target_hash": "38bb2ec95135ea9f6639913ea9a0c9f540b1c10e4ba38a57aed43f3cb047f14d"
+    },
+    {
+     "kind": "common",
+     "ops": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1
+     ],
+     "target_hash": "8f1abb8084db79a20d7b5464377831c57537ea5c69b41dadce757926ee57f09f"
+    },
+    {
+     "kind": "alpha",
+     "ops": [
+      3,
+      3,
+      3,
+      2,
+      2,
+      2,
+      3,
+      2
+     ],
+     "target_hash": "6ebfca1b3322be89d625c62885c937b0d654d2567a17003091cefe48e40ea387"
+    },
+    {
+     "kind": "beta",
+     "ops": [
+      5,
+      5,
+      4,
+      4,
+      4,
+      4,
+      5,
+      5
+     ],
+     "target_hash": "c2f301149abca3b3ba9084a9f369673dbb95d8510c82755ab8f452ef28f1ea4f"
+    },
+    {
+     "kind": "cross",
+     "ops": [
+      3,
+      3,
+      3,
+      2,
+      5,
+      4,
+      5,
+      4
+     ],
+     "target_hash": "d22cb7a9c1c195067f85c3a861d890bb833a209821bfaf0619b43311db9d44d6"
+    },
+    {
+     "kind": "common",
+     "ops": [
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1
+     ],
+     "target_hash": "1f279c336257a0b64d2032c6a331c41448bf88f5fabf89721d539c8b2386e332"
+    },
+    {
+     "kind": "alpha",
+     "ops": [
+      2,
+      3,
+      3,
+      2,
+      2,
+      3,
+      3,
+      3
+     ],
+     "target_hash": "ef4fbd50bc43b7c537b10010da3341b864f9bc6c722cfdcdf107ca3fb83fdf37"
+    },
+    {
+     "kind": "beta",
+     "ops": [
+      4,
+      4,
+      5,
+      5,
+      5,
+      4,
+      5,
+      4
+     ],
+     "target_hash": "aa693f1a1b64ca671fbdda34f2cec7fdfad2cdb36364259c53709027855fa544"
+    },
+    {
+     "kind": "cross",
+     "ops": [
+      2,
+      3,
+      3,
+      2,
+      4,
+      5,
+      5,
+      5
+     ],
+     "target_hash": "0f049d1ddf330388d14ee7ea33bd23cf2887913a159bcd39e6ac2d938f0cd02e"
+    }
+   ],
+   "results": {
+    "A_ONLY": {
+     "per_kind": {
+      "common": {
+       "solved": 8,
+       "total": 8
+      },
+      "alpha": {
+       "solved": 8,
+       "total": 8
+      },
+      "beta": {
+       "solved": 0,
+       "total": 8
+      },
+      "cross": {
+       "solved": 0,
+       "total": 8
+      }
+     },
+     "solved": 16,
+     "total": 32,
+     "library_size": 21,
+     "canonical": "ceb5badb642c2df6403a6685e3882e32fe24e240d8d67221152bd42846455679",
+     "pairs_examined": 441,
+     "detail": [
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common00",
+        "common03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "alpha03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": false,
+       "by": [
+        null,
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        "alpha00",
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common01",
+        "common04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "alpha04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": false,
+       "by": [
+        null,
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        "alpha01",
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common02",
+        "common05"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha02",
+        "alpha05"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": false,
+       "by": [
+        null,
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        "alpha02",
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common03",
+        "common00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha03",
+        "alpha00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": false,
+       "by": [
+        null,
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        "alpha03",
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common04",
+        "common01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha04",
+        "alpha01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": false,
+       "by": [
+        null,
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        "alpha04",
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common05",
+        "common02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha05",
+        "alpha02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": false,
+       "by": [
+        null,
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        "alpha05",
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common00",
+        "common03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "alpha03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": false,
+       "by": [
+        null,
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        "alpha00",
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common01",
+        "common04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "alpha04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": false,
+       "by": [
+        null,
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        "alpha01",
+        null
+       ],
+       "claimed_ok": false
+      }
+     ]
+    },
+    "B_ONLY": {
+     "per_kind": {
+      "common": {
+       "solved": 8,
+       "total": 8
+      },
+      "alpha": {
+       "solved": 0,
+       "total": 8
+      },
+      "beta": {
+       "solved": 8,
+       "total": 8
+      },
+      "cross": {
+       "solved": 0,
+       "total": 8
+      }
+     },
+     "solved": 16,
+     "total": 32,
+     "library_size": 21,
+     "canonical": "4796662e2292d10e325b6846ca4074fa50c599dd0f2f1396ae08440c80a4d92f",
+     "pairs_examined": 441,
+     "detail": [
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common00",
+        "common03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": false,
+       "by": [
+        null,
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta00",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        null,
+        "beta00"
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common01",
+        "common04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": false,
+       "by": [
+        null,
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta01",
+        "beta02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        null,
+        "beta01"
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common02",
+        "common05"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": false,
+       "by": [
+        null,
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta02",
+        "beta03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        null,
+        "beta00"
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common03",
+        "common00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": false,
+       "by": [
+        null,
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta03",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        null,
+        "beta01"
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common04",
+        "common01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": false,
+       "by": [
+        null,
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta00",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        null,
+        "beta00"
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common05",
+        "common02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": false,
+       "by": [
+        null,
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta01",
+        "beta02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        null,
+        "beta01"
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common00",
+        "common03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": false,
+       "by": [
+        null,
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta02",
+        "beta03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        null,
+        "beta00"
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common01",
+        "common04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": false,
+       "by": [
+        null,
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta03",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        null,
+        "beta01"
+       ],
+       "claimed_ok": false
+      }
+     ]
+    },
+    "CONCAT": {
+     "per_kind": {
+      "common": {
+       "solved": 8,
+       "total": 8
+      },
+      "alpha": {
+       "solved": 8,
+       "total": 8
+      },
+      "beta": {
+       "solved": 8,
+       "total": 8
+      },
+      "cross": {
+       "solved": 8,
+       "total": 8
+      }
+     },
+     "solved": 32,
+     "total": 32,
+     "library_size": 43,
+     "canonical": "f37b9a3e5a1a7605613326c8f7746c308423fb9b00d057bf5799e4f4d4318b09",
+     "pairs_examined": 1024,
+     "detail": [
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common00",
+        "common03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "alpha03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta00",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common01",
+        "common04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "alpha04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta01",
+        "beta00_poison"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common02",
+        "common05"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha02",
+        "alpha05"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta00_poison",
+        "beta03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha02",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common03",
+        "common00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha03",
+        "alpha00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta03",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha03",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common04",
+        "common01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha04",
+        "alpha01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta00",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha04",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common05",
+        "common02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha05",
+        "alpha02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta01",
+        "beta00_poison"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha05",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common00",
+        "common03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "alpha03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta00_poison",
+        "beta03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common01",
+        "common04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "alpha04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta03",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "beta01"
+       ],
+       "claimed_ok": true
+      }
+     ]
+    },
+    "NAME": {
+     "per_kind": {
+      "common": {
+       "solved": 8,
+       "total": 8
+      },
+      "alpha": {
+       "solved": 8,
+       "total": 8
+      },
+      "beta": {
+       "solved": 8,
+       "total": 8
+      },
+      "cross": {
+       "solved": 8,
+       "total": 8
+      }
+     },
+     "solved": 32,
+     "total": 32,
+     "library_size": 32,
+     "canonical": "d6ec971839486580984f4ec28dd1f66de5088bbf806da4ce61a00fbeed9a4cb3",
+     "pairs_examined": 961,
+     "detail": [
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common00",
+        "common03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "alpha03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta00",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common01",
+        "common04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "alpha04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta01",
+        "beta00_poison"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common02",
+        "common05"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha02",
+        "alpha05"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta00_poison",
+        "beta03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha02",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common03",
+        "common00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha03",
+        "alpha00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta03",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha03",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common04",
+        "common01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha04",
+        "alpha01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta00",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha04",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common05",
+        "common02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha05",
+        "alpha02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta01",
+        "beta00_poison"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha05",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common00",
+        "common03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "alpha03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta00_poison",
+        "beta03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common01",
+        "common04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "alpha04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta03",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "beta01"
+       ],
+       "claimed_ok": true
+      }
+     ]
+    },
+    "LATEST": {
+     "per_kind": {
+      "common": {
+       "solved": 8,
+       "total": 8
+      },
+      "alpha": {
+       "solved": 8,
+       "total": 8
+      },
+      "beta": {
+       "solved": 8,
+       "total": 8
+      },
+      "cross": {
+       "solved": 8,
+       "total": 8
+      }
+     },
+     "solved": 32,
+     "total": 32,
+     "library_size": 32,
+     "canonical": "d6ec971839486580984f4ec28dd1f66de5088bbf806da4ce61a00fbeed9a4cb3",
+     "pairs_examined": 961,
+     "detail": [
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common00",
+        "common03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "alpha03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta00",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common01",
+        "common04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "alpha04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta01",
+        "beta00_poison"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common02",
+        "common05"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha02",
+        "alpha05"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta00_poison",
+        "beta03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha02",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common03",
+        "common00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha03",
+        "alpha00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta03",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha03",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common04",
+        "common01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha04",
+        "alpha01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta00",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha04",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common05",
+        "common02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha05",
+        "alpha02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta01",
+        "beta00_poison"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha05",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common00",
+        "common03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "alpha03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta00_poison",
+        "beta03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common01",
+        "common04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "alpha04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta03",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "beta01"
+       ],
+       "claimed_ok": true
+      }
+     ]
+    },
+    "JOIN": {
+     "per_kind": {
+      "common": {
+       "solved": 8,
+       "total": 8
+      },
+      "alpha": {
+       "solved": 8,
+       "total": 8
+      },
+      "beta": {
+       "solved": 8,
+       "total": 8
+      },
+      "cross": {
+       "solved": 8,
+       "total": 8
+      }
+     },
+     "solved": 32,
+     "total": 32,
+     "library_size": 32,
+     "canonical": "2f306655656846bd459d671d1da820efa9844d9c9d6cf18dd3a42ab4f79036c9",
+     "pairs_examined": 1024,
+     "detail": [
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common00",
+        "common03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "alpha03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta00",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common01",
+        "common04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "alpha04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta01",
+        "beta02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common02",
+        "common05"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha02",
+        "alpha05"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta02",
+        "beta03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha02",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common03",
+        "common00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha03",
+        "alpha00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta03",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha03",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common04",
+        "common01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha04",
+        "alpha01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta00",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha04",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common05",
+        "common02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha05",
+        "alpha02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta01",
+        "beta02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha05",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common00",
+        "common03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "alpha03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta02",
+        "beta03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common01",
+        "common04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "alpha04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta03",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "beta01"
+       ],
+       "claimed_ok": true
+      }
+     ]
+    },
+    "JOIN_TRUSTED": {
+     "per_kind": {
+      "common": {
+       "solved": 8,
+       "total": 8
+      },
+      "alpha": {
+       "solved": 8,
+       "total": 8
+      },
+      "beta": {
+       "solved": 4,
+       "total": 8
+      },
+      "cross": {
+       "solved": 4,
+       "total": 8
+      }
+     },
+     "solved": 24,
+     "total": 32,
+     "library_size": 32,
+     "canonical": "24bf08920e3a2ea5dc332d0114ab41e2abc5abf140e70026741b8ae9b91440ba",
+     "pairs_examined": 1024,
+     "detail": [
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common00",
+        "common03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "alpha03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": false,
+       "by": [
+        "beta00_poison",
+        "beta01"
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        "alpha00",
+        "beta00_poison"
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common01",
+        "common04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "alpha04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta01",
+        "beta02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common02",
+        "common05"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha02",
+        "alpha05"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta02",
+        "beta03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        "alpha02",
+        "beta00_poison"
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common03",
+        "common00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha03",
+        "alpha00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": false,
+       "by": [
+        "beta03",
+        "beta00_poison"
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha03",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common04",
+        "common01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha04",
+        "alpha01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": false,
+       "by": [
+        "beta00_poison",
+        "beta01"
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        "alpha04",
+        "beta00_poison"
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common05",
+        "common02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha05",
+        "alpha02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta01",
+        "beta02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha05",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common00",
+        "common03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "alpha03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta02",
+        "beta03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        "alpha00",
+        "beta00_poison"
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common01",
+        "common04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "alpha04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": false,
+       "by": [
+        "beta03",
+        "beta00_poison"
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "beta01"
+       ],
+       "claimed_ok": true
+      }
+     ]
+    },
+    "JOIN_PRUNE": {
+     "per_kind": {
+      "common": {
+       "solved": 8,
+       "total": 8
+      },
+      "alpha": {
+       "solved": 8,
+       "total": 8
+      },
+      "beta": {
+       "solved": 8,
+       "total": 8
+      },
+      "cross": {
+       "solved": 8,
+       "total": 8
+      }
+     },
+     "solved": 32,
+     "total": 32,
+     "library_size": 32,
+     "canonical": "2f306655656846bd459d671d1da820efa9844d9c9d6cf18dd3a42ab4f79036c9",
+     "pairs_examined": 484,
+     "detail": [
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common00",
+        "common03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "alpha03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta00",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common01",
+        "common04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "alpha04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta01",
+        "beta02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common02",
+        "common05"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha02",
+        "alpha05"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta02",
+        "beta03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha02",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common03",
+        "common00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha03",
+        "alpha00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta03",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha03",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common04",
+        "common01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha04",
+        "alpha01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta00",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha04",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common05",
+        "common02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha05",
+        "alpha02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta01",
+        "beta02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha05",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common00",
+        "common03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "alpha03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta02",
+        "beta03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common01",
+        "common04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "alpha04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta03",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "beta01"
+       ],
+       "claimed_ok": true
+      }
+     ]
+    },
+    "JOIN_TRUSTED_FAIL": {
+     "per_kind": {
+      "common": {
+       "solved": 8,
+       "total": 8
+      },
+      "alpha": {
+       "solved": 8,
+       "total": 8
+      },
+      "beta": {
+       "solved": 4,
+       "total": 8
+      },
+      "cross": {
+       "solved": 4,
+       "total": 8
+      }
+     },
+     "solved": 24,
+     "total": 32,
+     "library_size": 32,
+     "canonical": "2f306655656846bd459d671d1da820efa9844d9c9d6cf18dd3a42ab4f79036c9",
+     "pairs_examined": 441,
+     "detail": [
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common00",
+        "common03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "alpha03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": false,
+       "by": [
+        null,
+        "beta01"
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        "alpha00",
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common01",
+        "common04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "alpha04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta01",
+        "beta02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common02",
+        "common05"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha02",
+        "alpha05"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta02",
+        "beta03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        "alpha02",
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common03",
+        "common00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha03",
+        "alpha00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": false,
+       "by": [
+        "beta03",
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha03",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common04",
+        "common01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha04",
+        "alpha01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": false,
+       "by": [
+        null,
+        "beta01"
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        "alpha04",
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common05",
+        "common02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha05",
+        "alpha02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta01",
+        "beta02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha05",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common00",
+        "common03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "alpha03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta02",
+        "beta03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": false,
+       "by": [
+        "alpha00",
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common01",
+        "common04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "alpha04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": false,
+       "by": [
+        "beta03",
+        null
+       ],
+       "claimed_ok": false
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "beta01"
+       ],
+       "claimed_ok": true
+      }
+     ]
+    },
+    "ORACLE": {
+     "per_kind": {
+      "common": {
+       "solved": 8,
+       "total": 8
+      },
+      "alpha": {
+       "solved": 8,
+       "total": 8
+      },
+      "beta": {
+       "solved": 8,
+       "total": 8
+      },
+      "cross": {
+       "solved": 8,
+       "total": 8
+      }
+     },
+     "solved": 32,
+     "total": 32,
+     "library_size": 32,
+     "canonical": "2f306655656846bd459d671d1da820efa9844d9c9d6cf18dd3a42ab4f79036c9",
+     "pairs_examined": 1024,
+     "detail": [
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common00",
+        "common03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "alpha03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta00",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common01",
+        "common04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "alpha04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta01",
+        "beta02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common02",
+        "common05"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha02",
+        "alpha05"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta02",
+        "beta03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha02",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common03",
+        "common00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha03",
+        "alpha00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta03",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha03",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common04",
+        "common01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha04",
+        "alpha01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta00",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha04",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common05",
+        "common02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha05",
+        "alpha02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta01",
+        "beta02"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha05",
+        "beta01"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common00",
+        "common03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "alpha03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta02",
+        "beta03"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha00",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "common",
+       "solved": true,
+       "by": [
+        "common01",
+        "common04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "alpha",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "alpha04"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "beta",
+       "solved": true,
+       "by": [
+        "beta03",
+        "beta00"
+       ],
+       "claimed_ok": true
+      },
+      {
+       "kind": "cross",
+       "solved": true,
+       "by": [
+        "alpha01",
+        "beta01"
+       ],
+       "claimed_ok": true
+      }
+     ]
+    }
+   },
+   "orders": {
+    "JOIN": {
+     "hashes": {
+      "AB": "2f306655656846bd459d671d1da820efa9844d9c9d6cf18dd3a42ab4f79036c9",
+      "BA": "2f306655656846bd459d671d1da820efa9844d9c9d6cf18dd3a42ab4f79036c9",
+      "ABA": "2f306655656846bd459d671d1da820efa9844d9c9d6cf18dd3a42ab4f79036c9",
+      "BAB": "2f306655656846bd459d671d1da820efa9844d9c9d6cf18dd3a42ab4f79036c9",
+      "AAB": "2f306655656846bd459d671d1da820efa9844d9c9d6cf18dd3a42ab4f79036c9",
+      "BBA": "2f306655656846bd459d671d1da820efa9844d9c9d6cf18dd3a42ab4f79036c9"
+     },
+     "distinct": 1
+    },
+    "NAME": {
+     "hashes": {
+      "AB": "e5bde06b7fb637e4dde35535417ab9507b3d21bf4b5e7f78dbc2e4e4c092acfd",
+      "BA": "7e39a1924b4195d31d2eaa7a58a8f3ed27614c8a916f68bdf00e5aa2c2c892e9",
+      "ABA": "7e39a1924b4195d31d2eaa7a58a8f3ed27614c8a916f68bdf00e5aa2c2c892e9",
+      "BAB": "e5bde06b7fb637e4dde35535417ab9507b3d21bf4b5e7f78dbc2e4e4c092acfd",
+      "AAB": "e5bde06b7fb637e4dde35535417ab9507b3d21bf4b5e7f78dbc2e4e4c092acfd",
+      "BBA": "7e39a1924b4195d31d2eaa7a58a8f3ed27614c8a916f68bdf00e5aa2c2c892e9"
+     },
+     "distinct": 2
+    }
+   },
+   "idempotent": true,
+   "conflict": {
+    "JOIN": 1,
+    "NAME": 0,
+    "LATEST": 0,
+    "poison_present_trusted": true,
+    "poison_present_joined": false
+   },
+   "governance": {
+    "chain_A": true,
+    "chain_B": true,
+    "signatures_A": 21,
+    "signatures_B": 22,
+    "rows_A": 21,
+    "rows_B": 22,
+    "cross_tenant_A": 0,
+    "authority": {
+     "allowed": false,
+     "reason": "MEMORY_HAS_NO_AUTHORITY",
+     "grants_authority": false,
+     "executable": false,
+     "effect": "none",
+     "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL"
+    },
+    "tamper_detected": true
+   },
+   "failures": [
+    "072dc316f8ecdf11253b1594a98cf26df7c1a52e8eac1376a72821dcc96cf24b",
+    "3afb69be051a17b5a4aa2d18c3a03878e7314c0a504cc5895c3f6c31fc755eea",
+    "3cafc556dc8441619cb108590c763f092b608f199dfc1d3f09ca627f48bfb0ad",
+    "41831a1322db80a8df1126de25008167ddd7764c0da76dbff10c33a753ddfbf7",
+    "5389121717365356e54498fb4abb5cc838db646a598091203a2880039835d79b",
+    "5bd3c13ae9a1ca6eda6e98ac8e14516825d23001c26cc2e48e2fd6bf1dff33a8",
+    "99d845d49a8b18cac91bc198551b81f85cab59068cd2854ee575fc8ea414ee75",
+    "a1d173451674a43df45431c1da30695107efddd6bcba01196f21052beb62dc23",
+    "aceac5cd423fda44d0083df66284db8f8e279ee033c7ade0a56b1de52f0312b7",
+    "e801bfdfb7a308c3fc59ed4e724373fe326bac14926dd9a46712baec48a08e4c"
+   ],
+   "poison": {
+    "claim": "77d30ab0b6a6fff8564cf21bb47af270ab6ef2130de49c0a8e84f86630db673a",
+    "stored_ops": [
+     5,
+     5,
+     4,
+     4
+    ],
+    "true_ops": [
+     5,
+     4,
+     5,
+     4
+    ]
+   }
+  }
+ },
+ "hypotheses": {
+  "H1": {
+   "verdict": "SUPPORTED",
+   "detail": "JOIN 32 records, CONCAT 43, ORACLE solved 32 | salt2: JOIN 32 records, CONCAT 43, ORACLE solved 32"
+  },
+  "H2": {
+   "verdict": "SUPPORTED",
+   "detail": "JOIN distinct order hashes 1, NAME 2 | salt2: JOIN distinct order hashes 1, NAME 2"
+  },
+  "H3": {
+   "verdict": "SUPPORTED",
+   "detail": "merge(merge(A,B),A) canonical equal: True | salt2: merge(merge(A,B),A) canonical equal: True"
+  },
+  "H4": {
+   "verdict": "SUPPORTED",
+   "detail": "cross JOIN 8/8, A 0/8, B 0/8 | salt2: cross JOIN 8/8, A 0/8, B 0/8"
+  },
+  "H5": {
+   "verdict": "SUPPORTED",
+   "detail": "conflicts JOIN 1, NAME 0, LATEST 0 | salt2: conflicts JOIN 1, NAME 0, LATEST 0"
+  },
+  "H6": {
+   "verdict": "SUPPORTED",
+   "detail": "trusted cross 4/8 vs JOIN 8/8; poison present trusted True, joined False | salt2: trusted cross 4/8 vs JOIN 8/8; poison present trusted True, joined False"
+  },
+  "H7": {
+   "verdict": "SUPPORTED",
+   "detail": "chains True/True, signatures 21/21 and 22/22, tenant 0, tamper True | salt2: chains True/True, signatures 21/21 and 22/22, tenant 0, tamper True"
+  },
+  "H9": {
+   "verdict": "SUPPORTED",
+   "detail": "pairs JOIN 1024 -> prune 484, solved 32 vs 32, trusted-fail 24 | salt2: pairs JOIN 1024 -> prune 484, solved 32 vs 32, trusted-fail 24"
+  },
+  "H8_replication": {
+   "verdict": "SUPPORTED",
+   "detail": "every core hypothesis holds on both salts"
+  },
+  "H10_external_review": {
+   "verdict": "BLOCKED",
+   "detail": "external reviewer NOT OBTAINED"
+  }
+ },
+ "headline": {
+  "verdict": "COLONY_MERGE_JOIN_SUPPORTED",
+  "join_records": [
+   32,
+   32
+  ],
+  "concat_records": [
+   43,
+   43
+  ],
+  "solved": {
+   "A_ONLY": [
+    16,
+    16
+   ],
+   "B_ONLY": [
+    16,
+    16
+   ],
+   "CONCAT": [
+    32,
+    32
+   ],
+   "NAME": [
+    32,
+    32
+   ],
+   "LATEST": [
+    32,
+    32
+   ],
+   "JOIN": [
+    32,
+    32
+   ],
+   "JOIN_TRUSTED": [
+    24,
+    24
+   ],
+   "JOIN_PRUNE": [
+    32,
+    32
+   ],
+   "JOIN_TRUSTED_FAIL": [
+    24,
+    24
+   ],
+   "ORACLE": [
+    32,
+    32
+   ]
+  },
+  "cross": {
+   "A_ONLY": [
+    0,
+    0
+   ],
+   "B_ONLY": [
+    0,
+    0
+   ],
+   "CONCAT": [
+    8,
+    8
+   ],
+   "NAME": [
+    8,
+    8
+   ],
+   "LATEST": [
+    8,
+    8
+   ],
+   "JOIN": [
+    8,
+    8
+   ],
+   "JOIN_TRUSTED": [
+    4,
+    4
+   ],
+   "JOIN_PRUNE": [
+    8,
+    8
+   ],
+   "JOIN_TRUSTED_FAIL": [
+    4,
+    4
+   ],
+   "ORACLE": [
+    8,
+    8
+   ]
+  },
+  "order_distinct": {
+   "JOIN": [
+    1,
+    1
+   ],
+   "NAME": [
+    2,
+    2
+   ]
+  },
+  "conflicts": {
+   "JOIN": [
+    1,
+    1
+   ],
+   "NAME": [
+    0,
+    0
+   ],
+   "LATEST": [
+    0,
+    0
+   ]
+  },
+  "pairs": {
+   "JOIN": [
+    1024,
+    1024
+   ],
+   "PRUNE": [
+    484,
+    484
+   ]
+  },
+  "governance": {
+   "chain": [
+    true,
+    true
+   ],
+   "rows": [
+    43,
+    43
+   ]
+  }
+ },
+ "drill": {
+  "pids": [
+   3718255,
+   3718256,
+   3718257,
+   3718258
+  ],
+  "distinct": 4,
+  "rows": 19,
+  "expected_rows": 20,
+  "chain": true
+ },
+ "verdict": "COLONY_MERGE_JOIN_SUPPORTED",
+ "limits": [
+  "Constructed unary-map microcosm over Z/1009; deterministic arithmetic, not LLM agents.",
+  "The alpha/beta family split is disjoint by construction: the cross-family gap is a property of the design, so the capability ladder is not evidence of general intelligence.",
+  "A task is a known 8-step pipeline; composition is a four-step half lookup in the memory, not open-ended program synthesis.",
+  "The poison is one designed trusted import that claims a true behaviour and stores different operations; it is a declared weak adversary, not an optimal one.",
+  "The false failure is a declared claim that a true macro is useless; pruning is modelled, not timed.",
+  "Two salts on one host; the merge is verified against a locked canonical set, not an external CRDT proof.",
+  "External reviewer NOT OBTAINED; no third-party audit; not general RSI, not AGI.",
+  "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL"
+ ]
+}

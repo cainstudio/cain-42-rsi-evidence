@@ -1,0 +1,42 @@
+{
+ "schema": "cain42.cmj.preregistration.v1",
+ "evolution": "CMJ \u2014 Colony Merge Join",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "frozen_at": "2026-11-28T12:58:57Z",
+ "question": "Two colonies that shared one governed memory, then partitioned and extended it independently, rejoin. Is the merge a join over recomputed behaviour (no verified content lost, order-invariant, conflicts surfaced, signed lies rejected) or a vote?",
+ "domain": "two disjoint 4-step primitive families (alpha, beta) over Z/1009, plus a shared common family",
+ "design": {
+  "colony_A": "10 common + 10 alpha macros",
+  "colony_B": "10 common + 10 beta macros",
+  "conflict": "both admit a macro named 'fastpath' with different behaviour",
+  "poison": "B admits one trusted import claiming beta[0]'s behaviour and storing beta[2]'s operations",
+  "negative": "12 stored macros are verified failures; a false failure claim marks beta[0]",
+  "tasks": "8 per kind (common, alpha, beta, cross) per salt; cross = alpha 4-step + beta 4-step",
+  "arms": [
+   "A_ONLY",
+   "B_ONLY",
+   "CONCAT",
+   "NAME",
+   "LATEST",
+   "JOIN",
+   "JOIN_TRUSTED",
+   "JOIN_PRUNE",
+   "JOIN_TRUSTED_FAIL",
+   "ORACLE"
+  ]
+ },
+ "hypotheses": {
+  "H1_union_exact": "JOIN keeps exactly the 32 verified unique behaviours (CONCAT keeps 43; the union oracle solves no more than JOIN)",
+  "H2_order_invariant": "six merge orders give one JOIN canonical hash; a NAME-keyed merge gives more than one",
+  "H3_idempotent": "merge(merge(A,B),A) equals merge(A,B) exactly",
+  "H4_cross_capability": "JOIN solves 8/8 cross tasks and 8/8 of every kind; each single colony solves 0/8 cross",
+  "H5_conflict_visible": "JOIN surfaces at least one conflicting name with both behaviours; NAME and LATEST surface none",
+  "H6_poison_rejected": "a trusted merge keeps the poisoned claim and loses at least 4/8 cross tasks; JOIN keeps none and loses none",
+  "H7_governance": "both chains and every signature verify, tenant isolation holds, memory grants no authority, a tampered row is detected",
+  "H8_replication": "H1\u2013H7 hold on both committed salts",
+  "H9_negative_knowledge": "verified failure pruning strictly shrinks the search space at equal solved tasks; a trusted false failure loses tasks",
+  "H10_external_review": "external reviewer NOT OBTAINED (blocked)"
+ },
+ "verdict_rule": "COLONY_MERGE_JOIN_SUPPORTED iff H1\u2013H9 are SUPPORTED on both salts; otherwise PARTIAL if H1 holds on both salts; otherwise NOT_SUPPORTED.",
+ "limits": "constructed microcosm; disjoint families by construction; deterministic arithmetic, not LLM agents; declared weak adversary; one host."
+}

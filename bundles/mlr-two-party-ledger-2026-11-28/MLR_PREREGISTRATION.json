@@ -1,0 +1,46 @@
+{
+ "schema": "cain42.mlr.preregistration.v1",
+ "evolution": "MLR",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "written_at": "2026-11-28T13:37:52Z",
+ "head_at_freeze": "925bfee2923976dc7d140d5e1b2b88ef196da3be",
+ "title": "The two-party mission ledger: a history the operator cannot rewrite",
+ "question": "A receipt proves one mission. A ledger proves the history. Can completeness be proved against the counterparty's own acknowledgements rather than the operator's declared count, so an operator that drops a mission and re-declares a smaller history is caught?",
+ "design": {
+  "tenants": 2,
+  "missions_per_tenant": 3,
+  "mission": "a real two-generation verified-reuse campaign behind a signed mission receipt (plan open/g0/g1/close)",
+  "ack": "the customer co-signs {tenant, seq, mission_id, receipt_root} for every mission",
+  "ledger": "operator-signed; entries carry the mission receipt and the customer ack; declared_missions, head, Merkle root",
+  "attacks": 12,
+  "anchors": 2,
+  "model_calls": 0
+ },
+ "hypotheses": {
+  "H1_two_party_completeness": "both ledgers verify with complete, matched customer acknowledgements (3 entries, 3 acks each)",
+  "H2_attack_suite": "the two-party verifier rejects all 12 attack classes on both tenants, and an operator-only verifier cannot see at least the five rewrite classes (drop+redeclare, drop tail+redeclare, reorder, substitute, invent)",
+  "H3_live_anchor": "both ledger Merkle roots are NOTARIZED by the live quorum, verify offline, and a tampered digest is not notarized",
+  "H4_cross_host": "a second host with a different machine-id re-verifies both ledgers and both anchors and returns the same heads",
+  "H5_governance": "every ack verifies under the customer key and binds tenant, seq, mission and receipt root; the operator cannot forge an ack",
+  "H6_replication": "H1-H5 hold for both tenants",
+  "H7_external_review": "BLOCKED - no external reviewer"
+ },
+ "verdict_rule": "TWO_PARTY_LEDGER_SUPPORTED iff H1-H6 are all SUPPORTED; otherwise NOT_SUPPORTED",
+ "salts_commitment": {
+  "salt1": "4eddb2da41fe2cdb88b5edc35a48b05f30ecb8b6a5ca6b7146ab25e36958927d",
+  "salt2": "9306d0e6eaa35d3c4ee769e44802958d7dd40eadffe5af389a0e1d71e75d0600"
+ },
+ "engine_sha256": {
+  "cain/mission_ledger/run.py": "f8a971270c59e4b9912c363f13aab9c6b04b1722cac598ee37ef581a159a84f1",
+  "cain/mission_ledger/verify_mlr_offline.py": "66b15c6e6314df74a44db3392fefd6c8b23bd218a5ef2c080c3d8b17c43dadbb",
+  "cain/mission_receipt/receipt.py": "21c5bd41309fa37e9dee4f4ea209e5943ceb0af8cbe126f18da3bda637c3aea8",
+  "cain/mission_receipt/domain.py": "f8fca68b057bd56890d842017b675c019393cb3fba046dada31d52dce302c769"
+ },
+ "limits": [
+  "Constructed campaigns behind each mission; deterministic, not LLM agents.",
+  "The customer key is study-generated; a mechanism demonstration, not a real customer relationship.",
+  "The operator can rewrite and re-sign its own ledger but not the customer's acknowledgements.",
+  "The anchor is the vendor-operated cain-mr-03 in one administrative domain; the second host is in the same domain.",
+  "External reviewer NOT OBTAINED; no third-party audit; not general RSI."
+ ]
+}
