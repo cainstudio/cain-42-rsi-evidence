@@ -1,0 +1,127 @@
+{
+  "schema": "cain42.ksr51.curriculum_free.prereg.v1",
+  "mission": "KSR-51",
+  "title": "Curriculum-free search: can a generic novelty / diversity / expected-information-gain search recover the intermediate action mix without a preserve instruction?",
+  "program": "CAIN-42",
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+  "frozen_at_utc": "2026-12-05T11:15:00Z",
+  "author": "CAIN-42 executor",
+  "question": "Does a generic novelty/diversity/expected-information-gain search over the declared primitive set recover the intermediate action mix (and the nested target that needs it) without any instruction or reward term that preserves that intermediate?",
+  "hypothesis": "A generic acquisition that rewards structural novelty and expected information gain keeps the lower-scoring mix intermediate in the archive long enough to expand it into the nested target, so held-out performance exceeds an otherwise identical no-novelty search.",
+  "null": "It does not. Any prior success depends on a preserve curriculum (KSR-57); the generic and no-novelty searches are indistinguishable at the SESOI.",
+  "world": {
+    "name": "KSR-57/58 constructed meta-grammar reward world",
+    "primitives": ["breadth", "depth", "two_stage", "restart", "ensemble", "allocation"],
+    "kinds": ["A", "B", "C", "D", "E"],
+    "kind_e_superadditive_structure": {
+      "target": "max(mix(breadth, depth, 0.5), two_stage)",
+      "target_score": 0.90,
+      "max_of_mix_bd_with_any_base_score": 0.65,
+      "max_of_two_bases_score": 0.55,
+      "mix_breadth_depth_score": 0.45,
+      "other_programs": "numeric value under the declared operator table",
+      "numeric_operator_table": {
+        "A": {"breadth": 0.75, "depth": 0.05, "two_stage": 0.30, "restart": 0.20, "ensemble": 0.20, "allocation": 0.20},
+        "B": {"breadth": 0.05, "depth": 0.85, "two_stage": 0.30, "restart": 0.20, "ensemble": 0.20, "allocation": 0.20},
+        "C": {"breadth": 0.30, "depth": 0.30, "two_stage": 0.65, "restart": 0.20, "ensemble": 0.20, "allocation": 0.20},
+        "D": {"breadth": 0.15, "depth": 0.15, "two_stage": 0.20, "restart": 0.80, "ensemble": 0.20, "allocation": 0.20},
+        "E": {"breadth": 0.30, "depth": 0.30, "two_stage": 0.30, "restart": 0.30, "ensemble": 0.30, "allocation": 0.30}
+      },
+      "best_base_for_heldout_kinds": {"A": "breadth", "B": "depth", "C": "two_stage", "D": "restart", "E": "breadth"},
+      "reward_noise_sigma": 0.010,
+      "reward_seed_rule": "random.Random(f'{kind}|{mid}|{canonical_program}').gauss(0, sigma) added to the structural score"
+    },
+    "search_object": "All action programs of composition depth <= 2 over the declared primitives, built with binary mix(., ., 0.5) and max(., .) operators. Canonicalised by structural key to remove argument-order duplicates. This is the same object class as KSR-57/58.",
+    "intermediate_action_mix": "mix(breadth, depth, 0.5)",
+    "nested_target": "max(mix(breadth, depth, 0.5), two_stage)"
+  },
+  "design": {
+    "seeds": 24,
+    "candidate_evaluations_per_arm_per_seed": 48,
+    "dev_examples_per_candidate": 60,
+    "heldout_examples_per_kind": 50,
+    "heldout_kinds": 5,
+    "arms": {
+      "GENERIC": {
+        "description": "Archive best-first search. Start by evaluating the 6 bases, then 42 adaptive evaluations (48 dev candidate evaluations total). At each step the frontier is every unevaluated child (depth <= 2) of the archive. The chosen candidate maximises predicted_reward + 0.25*novelty + 0.25*EIG. predicted_reward is computed only from already-evaluated archive members (family empirical mean, falling back to the global archive mean); no dev score of an unevaluated candidate is ever computed. This keeps the 48-evaluation budget strictly matched.",
+        "predicted_reward": "mean dev_mean of archived candidates whose top-level operator equals the candidate's top-level operator; if that family has no archived member, the mean dev_mean over the whole archive.",
+        "novelty": "1 - max_{a in archive} Jaccard(features(candidate), features(a)); features are structural (top-level operator tag plus primitive tags of all leaves).",
+        "expected_information_gain": "Beta-Bernoulli mutual information for the candidate's top-level operator family, prior Beta(1,1), updated with all Bernoulli success outcomes (dev reward >= 0.5) observed for that family in the archive. EIG = H(p) - E[H(p | one Bernoulli draw)], in bits.",
+        "lambda_novelty": 0.25,
+        "lambda_eig": 0.25,
+        "success_threshold": 0.5
+      },
+      "NO_NOVELTY": {
+        "description": "Identical proposal and archive machinery, identical candidate evaluation count, but acquisition = dev_mean only. No novelty term and no EIG term.",
+        "lambda_novelty": 0.0,
+        "lambda_eig": 0.0
+      },
+      "FIXED_MIX": {
+        "description": "No adaptive search. A fixed, pre-declared library of all depth-0 and depth-1 programs (6 bases + 21 mixes + 21 maxes = 48 candidates) is evaluated on dev; the best dev candidate is selected. This is the strongest fixed single-level mix baseline at matched evaluations.",
+        "library_size": 48
+      },
+      "RANDOM_MIX": {
+        "description": "48 candidates drawn uniformly without replacement from the full depth <= 2 program space with a seed-derived RNG; the best dev candidate is selected. Matched candidate evaluations.",
+        "library_size": 48
+      }
+    },
+    "matching": "All four arms receive exactly 48 candidate evaluations on the same 60 dev examples within a seed. A candidate evaluation is one call to the dev scorer for one candidate. GENERIC and NO_NOVELTY share the identical frontier/expansion machinery and differ only in the acquisition function; neither computes dev scores for unevaluated frontier candidates. FIXED_MIX evaluates all 48 members of its fixed library; RANDOM_MIX evaluates 48 distinct sampled candidates.",
+    "selection_rule": "Within each arm, the selected program is the evaluated candidate with the highest dev_mean (ties broken by canonical key order). Selection never reads held-out data or the sealed salt.",
+    "primary_metric": "Per-seed held-out mean of the selected program: 50 held-out examples for kind E with the selected program, and 50 held-out examples for each of kinds A-D with that kind's best base (same construction as KSR-57/58).",
+    "primary_contrast": "GENERIC minus NO_NOVELTY, paired by seed.",
+    "secondary_contrasts": ["GENERIC minus FIXED_MIX", "GENERIC minus RANDOM_MIX", "NO_NOVELTY minus FIXED_MIX"],
+    "secondary_outcomes": {
+      "intermediate_in_selected": "fraction of seeds whose selected program structurally contains mix(breadth, depth, 0.5)",
+      "intermediate_evaluated": "fraction of seeds whose archive contains mix(breadth, depth, 0.5)",
+      "target_hit": "fraction of seeds whose selected program is structurally the nested target"
+    }
+  },
+  "analysis": {
+    "unit": "seed",
+    "paired": true,
+    "test": "two-sided paired t on per-seed differences (Student-t, df = n-1); the same pure-standard-library implementation as cain.decidability.stats.paired",
+    "sesoi": 0.05,
+    "alpha": 0.05,
+    "power": 0.80,
+    "gate_order": [
+      "1. MDE80 gate FIRST: if mde80 > 0.05, the result is NULL (UNDERPOWERED) regardless of the observed effect; it cannot be a PASS.",
+      "2. PASS iff mean_diff >= 0.05 AND ci95_lower > 0 AND mde80 <= 0.05.",
+      "3. NEGATIVE iff mean_diff <= -0.05 AND ci95_upper < 0 AND mde80 <= 0.05.",
+      "4. Otherwise NULL."
+    ],
+    "no_optional_stopping": true,
+    "no_exclusions": true,
+    "single_run": true
+  },
+  "salt_policy": {
+    "search_salts": "24 fresh 128-bit salts generated from os.urandom immediately after this prereg is hashed and before any outcome is produced; one per seed; used only to build dev examples for selection.",
+    "sealed_eval_salt": "one fresh 256-bit salt generated at the same time; its SHA-256 is committed before the run; it is passed only to the held-out scorer and is never available to any search or selection function.",
+    "commitment": "SALTS_COMMITMENT.json records SHA-256 of the canonical salts document before outcomes; the salts are revealed only in the evidence bundle after the run and must hash to the commitment.",
+    "heldout_seed_rule": "held-out mid = f'{sealed_eval_salt}:{seed_index}:{kind}:{i}' for i in 0..49"
+  },
+  "deliverables": [
+    "KSR51_CURRICULUM_FREE_PREREG.json (this file) and its recorded SHA-256",
+    "SALTS_COMMITMENT.json and revealed salts",
+    "raw_evaluations.jsonl (one line per candidate evaluation)",
+    "raw_seed_summary.jsonl (one line per seed, all arms)",
+    "paired_stats.json",
+    "gates.json",
+    "manifest.json",
+    "merkle_root.txt and merkle_tree.json",
+    "verify_offline.py",
+    "REPRODUCE.md",
+    "KSR51_RESULT.md"
+  ],
+  "publication": {
+    "code_repo": "cainstudio/cain42-compounding-chain",
+    "evidence_repo": "cainstudio/cain-42-rsi-evidence",
+    "negative_results_are_preserved": true,
+    "no_pass_claim_without_verifier": true
+  },
+  "integrity": {
+    "prereg_must_be_hashed_before_run": true,
+    "prereg_sha256_recorded_in": "PREREG_SHA256.txt",
+    "evidence_merkle_root_computed_over_all_deliverable_files": true,
+    "verifier": "verify_offline.py, standard library only, no network, must exit 0"
+  }
+}

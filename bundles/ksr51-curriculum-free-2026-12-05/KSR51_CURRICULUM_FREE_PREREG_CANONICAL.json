@@ -1,0 +1,24 @@
+{
+  "schema": "cain42.ksr51.prereg.v1",
+  "status_line": "AGI: NOT ESTABLISHED | RSI: EXPERIMENTAL | LEVEL E: NOT ESTABLISHED",
+  "experiment": "KSR-51 curriculum-free synthesis search",
+  "question": "Does a generic novelty / expected-information-gain search recover the intermediate action mix without being told to preserve it?",
+  "null_hypothesis": "The generic search does NOT recover the intermediate mix; any previous success depended on the preserve instruction.",
+  "design": {
+    "seeds": 24,
+    "search_object": "action mix over the declared primitive set",
+    "generic_signals": ["novelty bonus", "expected information gain"],
+    "controls": ["no-novelty search", "fixed mix", "random mix"],
+    "sealed": "fresh held-out salt, never used for selection",
+    "matched": "equal candidate evaluations across arms"
+  },
+  "endpoints": {"primary": "held-out regret of selected mix", "secondary": "distance to intermediate mix"},
+  "decision": "CONFIRMED only if the generic search beats no-novelty and fixed controls with CI > 0 and MDE80 <= 0.05; otherwise NULL/NEGATIVE.",
+  "new_primitive": {
+    "claim": "A combinator outside the declared grammar yields a program the old grammar cannot express.",
+    "null_falsifier": "The same search over the old grammar fails to produce the combinator's behaviour, and the new primitive beats the best fixed depth-d program on a sealed salt.",
+    "gate": "CI > 0, MDE80 <= 0.05, novelty check passes"
+  },
+  "external_reproduction": "NOT SELF-ISSUABLE: requires an independent researcher; package published, reproduction call open.",
+  "model_calls": 0
+}
