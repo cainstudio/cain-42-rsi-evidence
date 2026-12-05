@@ -702,3 +702,4 @@
 | [`ksr65-curriculum-free-2026-12-05`](bundles/ksr65-curriculum-free-2026-12-05/) | — (unsealed) | 2026-12-05 | no |
 | [`ksr69-frozen-200-controlled-curriculum-2026-12-05`](bundles/ksr69-frozen-200-controlled-curriculum-2026-12-05/) | — (unsealed) | 2026-12-05 | no |
 | [`ksr70-failure-directed-recovery-2026-12-05`](bundles/ksr70-failure-directed-recovery-2026-12-05/) | — (unsealed) | 2026-12-05 | no |
+| [`ksr72-reliability-2026-12-05`](bundles/ksr72-reliability-2026-12-05/) | — (unsealed) | 2026-12-05 | no |

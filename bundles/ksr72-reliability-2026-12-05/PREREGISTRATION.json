@@ -1,0 +1,80 @@
+{
+  "schema": "cain42.ksr72.preregistration.v1",
+  "mission": "KSR-72",
+  "title": "Reliability-preserving recursive research selection",
+  "status_line": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED",
+  "frozen_at_utc": "2026-12-05T15:05:00Z",
+  "baseline": {
+    "ksr71_branch": "ksr71-clean-500-2026-12-05",
+    "ksr71_commit": "02606b1048c2e095bb5a82c93a93bb954b719f04",
+    "ksr71_registry": "411/500 earned; 55 INVALID_NO_HEADROOM; 26 FAILED; 8 DECLINED_CORRECT",
+    "ksr71_merkle": "4ce16723c1d6ee70f188016de340a86710655f00f1c988f15269f6b539725807",
+    "ksr71_verifier": "39/39",
+    "ksr70_merkle": "5c5baa328f201942631124a836d8ca4f8ed13fa0a1332c731a1b6c7908c9f1d2",
+    "external_reproduction": 0
+  },
+  "question": "Can a reliability-aware inheritance policy reduce research cost while preserving success within a preregistered non-inferiority margin, on the same controlled harder-condition world that exposed the KSR-71 trade-off?",
+  "design": {
+    "world": "KSR-71 controlled detector-inheritance world: 25 generations x 12 rungs x 20 seeds x 60 families; shifts at generations 8/16/24; conjunctive generations every fifth; fresh KSR-72 confirmatory seed root.",
+    "confirmatory_seed_root": "ksr72-confirm2",
+    "policies": {
+      "KSR71": "inherited detectors with failure-driven budget (KSR-71 baseline)",
+      "CONFIDENCE": "inherited detectors + confidence gating; unseen families receive the full validated feature budget (8); known families are revalidated under conjunction or low confidence",
+      "CONTEXT": "reset the detector library at each shift",
+      "NO_INH": "search every rung; reliability control",
+      "FULL": "one detector for everything; unfiltered control",
+      "COMPUTE": "fixed 2-test flat search; compute-matched control",
+      "META": "offline UCB selection over KSR71/CONFIDENCE/CONTEXT using past generations only",
+      "META2": "third-order selection between greedy and UCB meta-rules"
+    },
+    "primary_outcome": "CONFIDENCE versus NO_INH: success non-inferiority at margin 0.01 AND tests/rung superiority.",
+    "non_inferiority_margin": 0.01,
+    "justification": "1 percentage point is the smallest practically meaningful reliability loss; the KSR-71 gap is 1.45 points, so the KSR-71 baseline fails and a genuine recovery is required.",
+    "sesoi_tests": 1.0,
+    "sample": "300 slots per policy, each slot averaged over 20 fresh seeds",
+    "statistics": "paired per-slot t; two-sided 95% CI; non-inferiority requires mean_diff >= -0.01 and CI lower > -0.01; cost superiority requires mean tests diff < 0 and CI upper < 0",
+    "multiple_comparisons": "Holm over the secondary policy contrasts; primary is a single preregistered contrast",
+    "stopping": "fixed 300 slots; no optional stopping",
+    "exclusions": "DECLINED_CORRECT slots are excluded from the primary success/test vectors, as in KSR-71; the exclusion is fixed before the run"
+  },
+  "secondary": [
+    "CONFIDENCE vs KSR71 (success and tests)",
+    "CONTEXT vs KSR71",
+    "FULL and COMPUTE reliability collapse",
+    "META vs best single arm",
+    "META2 vs META (third-order advantage)"
+  ],
+  "multilineage": {
+    "status": "NOT_TESTED",
+    "planned": "two lineages with disjoint family specializations; compare best individual, fixed exchange, adaptive complementarity exchange on fresh families",
+    "reason": "the primary reliability experiment is the binding KSR-72 deliverable; multilineage requires a separate preregistered run"
+  },
+  "gates": {
+    "G0": "Baseline integrity verified.",
+    "G1": "KSR-71 411/500 registry reproduced.",
+    "G2": "500 positions with provenance.",
+    "G3": "Headroom classification preserved.",
+    "G4": "First-order capability measured.",
+    "G5": "Second-order reliability advantage measured.",
+    "G6": "Third-order improvement independently evaluated.",
+    "G7": "Feature-search efficiency replicated.",
+    "G8": "Autonomous research selection evaluated.",
+    "G9": "Useful invention evaluated.",
+    "G10": "Nonstationary adaptation evaluated.",
+    "G11": "Conjunctive/compositional transfer evaluated.",
+    "G12": "Causal mechanism claims tested.",
+    "G13": "Inheritance quality measured.",
+    "G14": "Negative transfer measured.",
+    "G15": "Multilineage complementarity tested.",
+    "G16": "Successor quality measured.",
+    "G17": "Full cost accounting verified.",
+    "G18": "Statistical acceptance satisfied.",
+    "G19": "Failure/recovery records complete.",
+    "G20": "External reproduction package complete.",
+    "G21": "Offline verification passes.",
+    "G22": "Public surfaces accurately updated.",
+    "G23": "AGI/RSI status language accurate."
+  },
+  "not_claimed": ["AGI", "established RSI", "Level E", "500/500", "external reproduction", "general intelligence"],
+  "model_calls": 0
+}
