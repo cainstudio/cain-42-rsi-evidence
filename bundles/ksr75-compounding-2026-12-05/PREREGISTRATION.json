@@ -1,0 +1,64 @@
+{
+  "schema": "cain42.ksr75.preregistration.v1",
+  "mission": "KSR-75",
+  "title": "20-generation recursive compounding against frozen, reset, first-order and compute-matched controls",
+  "status_line": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED",
+  "frozen_at_utc": "2026-12-05T16:00:00Z",
+  "baseline": {
+    "ksr74_branch": "ksr74-proactive-validity-2026-12-05",
+    "ksr74_commit": "80ba9fcc4",
+    "proactive_audit": {"success": 0.99925, "tests": 4.7645},
+    "adaptive_selector": {"success": 0.99325, "tests": 3.521},
+    "no_inheritance": {"success": 1.0, "tests": 5.685},
+    "third_order": {"success": 0.99625, "tests": 3.568},
+    "margin": 0.02,
+    "external_reproduction": 0
+  },
+  "design": {
+    "generations": 20,
+    "tasks_per_generation": 10,
+    "seeds": 20,
+    "families": 40,
+    "world": "KSR-74 persistent-shift world; shifts at generations 6/12/18; fresh task draws per generation and seed",
+    "chain": "inherits detectors; learns the periodic shift schedule; predicts the next shift and pre-audits; selects probe budget from past-generation reward",
+    "controls": ["FROZEN_KSR74_ADAPTIVE", "PROACTIVE_AUDIT", "NO_INHERITANCE", "RESET",
+                 "FIRST_ORDER", "COMPUTE_MATCHED", "RANDOM_INHERITANCE",
+                 "SECOND_ORDER_NO_INHERITANCE"],
+    "primary": {
+      "success": "CHAIN success non-inferior to NO_INHERITANCE at margin 0.02",
+      "cost": "CHAIN tests < FROZEN_KSR74_ADAPTIVE tests, CI upper < 0",
+      "compounding": "CHAIN per-generation test slope < 0, CI upper < 0",
+      "pass": "all three must hold; otherwise FAIL/NULL"
+    },
+    "third_order": "offline selection between FROZEN and CHAIN using past-generation reward",
+    "multilineage": "two specialized lineages (families 0-19 and 20-39) vs exchange; tests advantage and success non-inferiority at 0.02",
+    "heldout": "fresh families 40-59, not in the inheritance library; success/tests compared to no-inheritance"
+  },
+  "statistics": {
+    "paired": true,
+    "margin": 0.02,
+    "sesoi": 0.05,
+    "alpha": 0.05,
+    "power": 0.80,
+    "no_optional_stopping": true,
+    "no_exclusions": true
+  },
+  "gates": {
+    "S0": "KSR-74 baseline reproduced.",
+    "S1": "20 generations executed.",
+    "S2": "Reliability non-inferiority.",
+    "S3": "Cost better than frozen KSR-74.",
+    "S4": "Within-run compounding slope.",
+    "S5": "Object-level capability improvement.",
+    "S6": "Meta-intelligence improvement.",
+    "S7": "Third-order advantage.",
+    "S8": "Multilineage complementarity.",
+    "S9": "Held-out generalization.",
+    "S10": "Full cost accounting.",
+    "S11": "External reproduction.",
+    "S12": "Offline verification.",
+    "S13": "Public surfaces accurately updated."
+  },
+  "not_claimed": ["AGI", "established RSI", "Level E", "exponential growth", "unlimited improvement", "external reproduction"],
+  "model_calls": 0
+}
