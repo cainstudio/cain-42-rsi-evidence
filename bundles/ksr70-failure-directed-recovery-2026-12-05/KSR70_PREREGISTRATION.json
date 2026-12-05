@@ -1,0 +1,82 @@
+{
+  "schema": "cain42.ksr70.preregistration.v1",
+  "mission": "KSR-70",
+  "title": "Failure-directed recursive recovery and the remaining 200-rung curriculum",
+  "status_line": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED",
+  "frozen_at_utc": "2026-12-05T13:55:00Z",
+  "author": "CAIN-42 executor",
+  "starting_state": {
+    "ksr68_inherited_earned": 100,
+    "ksr69_new_attempts": 20,
+    "ksr69_new_earned": 5,
+    "ksr69_failed_or_partial": 11,
+    "ksr69_correctly_declined": 4,
+    "total_earned": 105,
+    "unrun": 80,
+    "external_reproduction": 0
+  },
+  "exploratory_disclosure": "The 15-slot KSR-70 recovery was run as a failure-directed exploratory experiment before this preregistration was frozen. Its result is preserved in recovery_registry.json: 7 recovered, 4 partial, 4 declines upheld. It is evidence, but it is NOT a preregistered confirmation. The next experiment below is the preregistered one.",
+  "next_experiment": {
+    "id": "KSR70-R1-POWERED",
+    "targets": [102, 104, 117, 119],
+    "hypothesis": "The four partial recoveries failed for different reasons: 102 has retention loss; 104 and 117 are underpowered; 119 is underpowered and has retention loss. A powered confirmatory set and a retention-aware procedure selection can resolve them without lowering the SESOI.",
+    "intervention": "Increase confirmatory tasks per family until MDE80 <= 0.05; select the procedure on a retention-aware validation score; keep the frozen first-order parent and the same A1-A6 gates.",
+    "fresh_data": "fresh KSR-70 confirmatory seeds, never used in KSR-69 or the exploratory recovery",
+    "expected_cost_units": 6000,
+    "falsifier": "If the powered set still has MDE80 > 0.05, or retention loss > 0.02, the slot remains PARTIAL; it is not relabelled as earned.",
+    "acceptance": "KSR-69 A1-A6: target gain >= 0.05, CI lower > 0, MDE80 <= 0.05, retention/unfamiliar >= -0.02, gain per 1k >= 0.01, fresh salt"
+  },
+  "remaining_curriculum": {
+    "slots": [121, 200],
+    "policy": "Sequential, same acceptance gates. Unrun slots are not earned. Failed/partial attempts remain visible.",
+    "target": 200
+  },
+  "second_order": {
+    "arms": ["FROZEN_FIRST_ORDER", "ADAPTED_FIRST_ORDER", "FROZEN_SECOND_ORDER",
+             "EVOLVED_SECOND_ORDER", "FULL_CHAIN", "NO_SECOND_ORDER",
+             "RANDOM_FEATURE", "COMPUTE_MATCHED", "REPRESENTATION_EVOLUTION"],
+    "downstream_test": "A second-order change counts only if it improves the next generation's validated gain per unit cost with CI > 0.",
+    "current_evidence": "KSR-69 harder-condition controls: CHAIN vs FIRST_ORDER +0.1972 (CI 0.1713..0.2232, MDE 0.0370); vs RANDOM_FEATURE +0.1162 (CI 0.0793..0.1530, MDE 0.0526); vs COMPUTE_MATCHED +0.1987 (CI 0.1729..0.2244, MDE 0.0368)."
+  },
+  "nonstationary_and_compositional": {
+    "nonstationary": "Slots 109/111/112 recovered with the expanded procedure; no separate change-point detector was added. Claim only the measured representation-shift recovery.",
+    "compositional": "Slots 117/118/119 test conjunctions; 118 recovered, 117/119 partial. No general compositional-intelligence claim.",
+    "protected_data": true
+  },
+  "transfer": {
+    "sesoi": 0.05,
+    "ksr68_no_filter_transfer": 0.0302,
+    "rule": "A practical transfer improvement is claimed only if the preregistered SESOI is met; KSR-68's +0.0302 does not meet it."
+  },
+  "cost": {
+    "ksr68_units": {"gross": 55.061757, "cost": 0.772, "net": 54.289757},
+    "ksr69_units": {"gross": 8.915956, "cost": 0.276, "net": 8.639956},
+    "ksr70_recovery_units": {"gross": 3.749371, "cost": 13452, "gain_per_1k": 0.278722},
+    "rule": "Units are not mixed; no dollar conversion."
+  },
+  "gates": {
+    "T0": "Baseline audited from source; no stale 200/200 result mixed in.",
+    "T1": "Canonical registry has 200 slots and exact statuses.",
+    "T2": "15 unresolved slots diagnosed; recovery attempted with fresh data.",
+    "T3": "Recovery gains are counted; partial/declined remain visible.",
+    "T4": "Second-order contrasts recomputed with n, variance, CI, p and MDE.",
+    "T5": "Nonstationary and compositional results reported without overclaiming.",
+    "T6": "Cost accounting separates KSR-68/69/70 units.",
+    "T7": "Transfer below SESOI is labelled NULL.",
+    "T8": "External reproduction remains 0; no independent claim.",
+    "T9": "Evidence package verified and published.",
+    "T10": "200/200 earned: FAIL unless every slot passes."
+  },
+  "analysis": {
+    "paired": true,
+    "sesoi": 0.05,
+    "alpha": 0.05,
+    "power": 0.80,
+    "mde_gate_first": true,
+    "multiple_comparisons": "Holm over the KSR-70 secondary family; exploratory recovery is labelled exploratory",
+    "no_optional_stopping": true,
+    "no_exclusions": true
+  },
+  "not_claimed": ["AGI", "established RSI", "Level E", "200 earned rungs", "external reproduction", "general compositional intelligence"],
+  "model_calls": 0
+}
