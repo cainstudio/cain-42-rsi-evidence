@@ -1,0 +1,319 @@
+{
+ "schema": "cain42.ksr73.obsolescence.v1",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+ "design": {
+  "generations": 25,
+  "rungs_per_generation": 12,
+  "seeds": 20,
+  "families": 60,
+  "drift": [
+   8,
+   16,
+   24
+  ],
+  "margin": 0.01,
+  "note": "controlled simulator"
+ },
+ "policies": {
+  "STALE": {
+   "slots": 300,
+   "tests": 1.035472972972973,
+   "success": 0.7601351351351351,
+   "drift_tests": 1.2055555555555555,
+   "drift_success": 0.6666666666666666,
+   "status": {
+    "EARNED": 225,
+    "FAILED": 71
+   }
+  },
+  "DECAY": {
+   "slots": 300,
+   "tests": 1.6532094594594595,
+   "success": 0.9864864864864865,
+   "drift_tests": 1.3027777777777778,
+   "drift_success": 1.0,
+   "status": {
+    "EARNED": 281,
+    "FAILED": 15
+   }
+  },
+  "CHANGEPOINT": {
+   "slots": 300,
+   "tests": 1.6565878378378378,
+   "success": 0.9831081081081081,
+   "drift_tests": 1.3305555555555555,
+   "drift_success": 0.9722222222222222,
+   "status": {
+    "EARNED": 277,
+    "FAILED": 19
+   }
+  },
+  "BAYES": {
+   "slots": 300,
+   "tests": 2.7625,
+   "success": 0.9685810810810811,
+   "drift_tests": 3.9,
+   "drift_success": 0.9291666666666667,
+   "status": {
+    "EARNED": 198,
+    "NO_HEADROOM": 66,
+    "FAILED": 32
+   }
+  },
+  "ORACLE_DRIFT": {
+   "slots": 300,
+   "tests": 1.0472972972972974,
+   "success": 0.8006756756756757,
+   "drift_tests": 1.3027777777777778,
+   "drift_success": 1.0,
+   "status": {
+    "EARNED": 237,
+    "FAILED": 59
+   }
+  },
+  "KSR72_ORACLE": {
+   "slots": 300,
+   "tests": 1.3052364864864865,
+   "success": 1.0,
+   "drift_tests": 1.3027777777777778,
+   "drift_success": 1.0,
+   "status": {
+    "EARNED": 292,
+    "NO_HEADROOM": 4
+   }
+  },
+  "NO_INH": {
+   "slots": 300,
+   "tests": 4.8922297297297295,
+   "success": 1.0,
+   "drift_tests": 4.554166666666666,
+   "drift_success": 1.0,
+   "status": {
+    "EARNED": 39,
+    "NO_HEADROOM": 257
+   }
+  },
+  "FULL": {
+   "slots": 300,
+   "tests": 1.895945945945946,
+   "success": 0.10405405405405406,
+   "drift_tests": 1.8458333333333334,
+   "drift_success": 0.15416666666666667,
+   "status": {
+    "FAILED": 296
+   }
+  }
+ },
+ "primary": {
+  "changepoint_vs_stale_success": {
+   "n": 296,
+   "mean_diff": 0.22297297297297297,
+   "sd_diff": 0.40667641650535863,
+   "se": 0.02363758657577296,
+   "t": 9.432983873298904,
+   "df": 295,
+   "p": 0.0,
+   "ci95": [
+    0.17645330164785847,
+    0.26949264429808745
+   ],
+   "mde80": 0.06644240728860683,
+   "n_required_sesoi": 520
+  },
+  "changepoint_vs_noinh_tests": {
+   "n": 296,
+   "mean_diff": -3.235641891891892,
+   "sd_diff": 0.8644219740901823,
+   "se": 0.05024350668312731,
+   "t": -64.39920510123311,
+   "df": 295,
+   "p": 0.0,
+   "ci95": [
+    -3.334523028069977,
+    -3.1367607557138073
+   ],
+   "mde80": 0.1412284424193175,
+   "n_required_sesoi": 2346
+  },
+  "non_inferior_success": false,
+  "cost_superior": true,
+  "repair_success": true,
+  "detection_latency_seeds": 1,
+  "pass": false
+ },
+ "third_order": {
+  "arms": [
+   "DECAY",
+   "CHANGEPOINT",
+   "BAYES",
+   "ORACLE_DRIFT"
+  ],
+  "best_fixed": "DECAY",
+  "meta_reward": 0.9304316666666667,
+  "fixed_reward": 0.9703550000000001,
+  "selection": [
+   {
+    "generation": 1,
+    "arm": "DECAY",
+    "reward": 0.9874166666666667
+   },
+   {
+    "generation": 2,
+    "arm": "CHANGEPOINT",
+    "reward": 0.99
+   },
+   {
+    "generation": 3,
+    "arm": "BAYES",
+    "reward": 0.9862916666666667
+   },
+   {
+    "generation": 4,
+    "arm": "ORACLE_DRIFT",
+    "reward": 0.99
+   },
+   {
+    "generation": 5,
+    "arm": "CHANGEPOINT",
+    "reward": 0.894
+   },
+   {
+    "generation": 6,
+    "arm": "ORACLE_DRIFT",
+    "reward": 0.99
+   },
+   {
+    "generation": 7,
+    "arm": "DECAY",
+    "reward": 0.98
+   },
+   {
+    "generation": 8,
+    "arm": "BAYES",
+    "reward": 0.9549583333333334
+   },
+   {
+    "generation": 9,
+    "arm": "ORACLE_DRIFT",
+    "reward": 0.9908333333333333
+   },
+   {
+    "generation": 10,
+    "arm": "DECAY",
+    "reward": 0.8939166666666666
+   },
+   {
+    "generation": 11,
+    "arm": "BAYES",
+    "reward": 0.9781666666666666
+   },
+   {
+    "generation": 12,
+    "arm": "CHANGEPOINT",
+    "reward": 0.98
+   },
+   {
+    "generation": 13,
+    "arm": "ORACLE_DRIFT",
+    "reward": 0.99
+   },
+   {
+    "generation": 14,
+    "arm": "BAYES",
+    "reward": 0.9833333333333333
+   },
+   {
+    "generation": 15,
+    "arm": "CHANGEPOINT",
+    "reward": 0.9816666666666667
+   },
+   {
+    "generation": 16,
+    "arm": "DECAY",
+    "reward": 0.98675
+   },
+   {
+    "generation": 17,
+    "arm": "ORACLE_DRIFT",
+    "reward": 0.99
+   },
+   {
+    "generation": 18,
+    "arm": "BAYES",
+    "reward": 0.9835833333333334
+   },
+   {
+    "generation": 19,
+    "arm": "DECAY",
+    "reward": 0.99
+   },
+   {
+    "generation": 20,
+    "arm": "CHANGEPOINT",
+    "reward": 0.8937083333333333
+   },
+   {
+    "generation": 21,
+    "arm": "ORACLE_DRIFT",
+    "reward": 0.9908333333333333
+   },
+   {
+    "generation": 22,
+    "arm": "BAYES",
+    "reward": 0.9824166666666667
+   },
+   {
+    "generation": 23,
+    "arm": "DECAY",
+    "reward": 0.98
+   },
+   {
+    "generation": 24,
+    "arm": "CHANGEPOINT",
+    "reward": 0.9029166666666666
+   },
+   {
+    "generation": 25,
+    "arm": "ORACLE_DRIFT",
+    "reward": -0.01
+   }
+  ],
+  "status": "NULL"
+ },
+ "multilineage": {
+  "best_individual_tests": 3.203333333333333,
+  "exchange_tests": 1.6345,
+  "tests_advantage": {
+   "n": 300,
+   "mean_diff": -1.5688333333333333,
+   "sd_diff": 1.6080078575020034,
+   "se": 0.0928383769387815,
+   "t": -16.898543307880498,
+   "df": 299,
+   "p": 0.0,
+   "ci95": [
+    -1.751532729738944,
+    -1.3861339369277226
+   ],
+   "mde80": 0.2609459041696448,
+   "n_required_sesoi": 8118
+  },
+  "success_advantage": {
+   "n": 300,
+   "mean_diff": -0.005,
+   "sd_diff": 0.045628278505013796,
+   "se": 0.0026343498877528927,
+   "t": -1.8980014853930482,
+   "df": 299,
+   "p": 0.05865883856756482,
+   "ci95": [
+    -0.010184215302805343,
+    0.00018421530280534216
+   ],
+   "mde80": 0.007404511324149646,
+   "n_required_sesoi": 7
+  },
+  "status": "PASS"
+ },
+ "wall_clock_s": 1.33
+}

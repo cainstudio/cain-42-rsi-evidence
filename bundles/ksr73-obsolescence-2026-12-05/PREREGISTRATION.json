@@ -1,0 +1,73 @@
+{
+  "schema": "cain42.ksr73.preregistration.v1",
+  "mission": "KSR-73",
+  "title": "Obsolescence detection, diagnosis and autonomous repair",
+  "status_line": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED",
+  "frozen_at_utc": "2026-12-05T15:35:00Z",
+  "baseline": {
+    "ksr72_commit": "1bedce000",
+    "ksr72_primary": "confidence-gated 1.000 success at 2.208 tests/rung vs no-inheritance 1.000 at 4.732; margin 0.01 PASS",
+    "ksr71_registry": "411/500 preserved",
+    "ksr71_sealed_discrepancy": "reported 39/39; artifact 35/35; sealed 36/39 (manifest file set, hashes, Merkle root); G0/G1 PARTIAL",
+    "external_reproduction": 0
+  },
+  "world": {
+    "generations": 25,
+    "rungs_per_generation": 12,
+    "seeds_per_rung": 20,
+    "families": 60,
+    "active_windows": ["0-19 (gens 1-7)", "20-39 (gens 8-15)", "40-59 (gens 16-23)", "0-19 (gen 24-25)"],
+    "conjunctive_generations": "every fifth",
+    "drift_generations": [8, 16, 24],
+    "drift_rule": "at each drift generation, every family's target feature shifts by +2 mod 8; inherited detectors become obsolete",
+    "note": "controlled simulator; no real-world learning claim"
+  },
+  "policies": {
+    "STALE": "use inherited detectors without revalidation",
+    "DECAY": "clear confidence at each drift generation; revalidate on next use",
+    "CHANGEPOINT": "track per-family failures; after one observed failure, revalidate on the next use",
+    "BAYES": "Beta posterior per family; revalidate when the lower confidence bound falls below 0.90",
+    "ORACLE_DRIFT": "revalidate all detectors at the known drift generation (upper bound)",
+    "KSR72_ORACLE": "oracle-known target check from KSR-72 (upper bound; uses hidden target)",
+    "NO_INH": "search every rung (reliability control)",
+    "FULL": "one detector for everything (unfiltered control)"
+  },
+  "primary": {
+    "contrast": "CHANGEPOINT vs STALE success",
+    "requirements": [
+      "CHANGEPOINT success >= NO_INH success - 0.01 (non-inferiority)",
+      "CHANGEPOINT tests < NO_INH tests (CI upper < 0)",
+      "CHANGEPOINT success > STALE success (CI lower > 0)",
+      "CHANGEPOINT detection latency <= 1 seed after the first failure"
+    ],
+    "statistics": "paired per-slot t; 95% CI; SESOI success 0.01, tests 1.0"
+  },
+  "third_order": {
+    "test": "META selects DECAY/CHANGEPOINT/BAYES/ORACLE_DRIFT using past-generation reward only; compare with the best fixed policy",
+    "pass": "META beats the best fixed policy on success or tests with CI > 0; otherwise NULL"
+  },
+  "multilineage": {
+    "design": "lineage A specializes in families 0-29; lineage B in 30-59; exchange validated detectors at each generation",
+    "comparison": "best individual lineage vs fixed exchange, paired by slot",
+    "pass": "exchange tests < best individual tests with CI upper < 0 AND success non-inferior at margin 0.01; otherwise NULL"
+  },
+  "generalization": {
+    "status": "NOT_TESTED",
+    "reason": "fresh external task families are not available in this controlled simulator; no cross-domain claim"
+  },
+  "gates": {
+    "O0": "KSR-72 baseline preserved.",
+    "O1": "Drift world instrumented.",
+    "O2": "Stale-detector failure reproduced.",
+    "O3": "Change-point repair meets the primary.",
+    "O4": "Third-order selection evaluated.",
+    "O5": "Multilineage exchange evaluated.",
+    "O6": "Cost accounting complete.",
+    "O7": "Failure/recovery registry complete.",
+    "O8": "External reproduction remains 0.",
+    "O9": "Offline verifier passes.",
+    "O10": "Public surfaces accurately updated."
+  },
+  "not_claimed": ["AGI", "established RSI", "Level E", "cross-domain generalization", "external reproduction"],
+  "model_calls": 0
+}
