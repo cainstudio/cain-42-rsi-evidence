@@ -71,6 +71,7 @@ KNOWN = {
   "gtx-governed-transfer-2026-11-29": "GTX_VERIFICATION_RESULTS.json was regenerated after sealing, so its hash differs from the manifest; the bundle verifier itself passes 36/36",
   "rsi-kit-2-2026-11-30": "a reviewer kit, not a study: it re-verifies other bundles and expects the clawx-site/evidence directory layout",
   "rsi-reviewer-kit-2026-11-30": "a reviewer kit, not a study: it re-verifies other bundles and expects the clawx-site/evidence directory layout",
+  "ksr69-frozen-200-controlled-curriculum-2026-12-05": "the private Ed25519 key is intentionally excluded from the public copy; the bundle verifier allows the exclusion and still checks the public key/signature and Merkle root",
 }
 
 HELPERS = re.compile(r"^verify_(qaas_receipt|pbft_qc_bundle|dag_bundle)\.py$")

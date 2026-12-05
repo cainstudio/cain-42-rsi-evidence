@@ -1,0 +1,167 @@
+{
+ "schema": "cain42.ksr69.lineage_comparison.v1",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+ "arms": [
+  {
+   "arm": "L1",
+   "mean_target_capability": 0.41874999999999996,
+   "coverage": 0.125,
+   "note": "isolated lineage block"
+  },
+  {
+   "arm": "L2",
+   "mean_target_capability": 0.41874999999999996,
+   "coverage": 0.125,
+   "note": "isolated lineage block"
+  },
+  {
+   "arm": "L3",
+   "mean_target_capability": 0.41874999999999996,
+   "coverage": 0.125,
+   "note": "isolated lineage block"
+  },
+  {
+   "arm": "L4",
+   "mean_target_capability": 0.41874999999999996,
+   "coverage": 0.125,
+   "note": "isolated lineage block"
+  },
+  {
+   "arm": "BEST_INDIVIDUAL",
+   "mean_target_capability": 0.41874999999999996,
+   "coverage": 0.125,
+   "note": "L1"
+  },
+  {
+   "arm": "SHARED_UNION",
+   "mean_target_capability": 0.9,
+   "coverage": 1.0,
+   "note": "all validated mechanisms pooled"
+  },
+  {
+   "arm": "COMPUTE_MATCHED_BEST",
+   "mean_target_capability": 0.4875,
+   "coverage": 0.25,
+   "note": "best individual + one extra block"
+  },
+  {
+   "arm": "RANDOM_EXCHANGE",
+   "mean_target_capability": 0.4875,
+   "coverage": 0.5,
+   "note": "random 25-rung exchange per lineage"
+  },
+  {
+   "arm": "ADAPTIVE_EXCHANGE",
+   "mean_target_capability": 0.625,
+   "coverage": 0.25,
+   "note": "each lineage receives its best complementary block"
+  },
+  {
+   "arm": "ADAPTIVE_COLLECTIVE",
+   "mean_target_capability": 0.625,
+   "coverage": 1.0,
+   "note": "collective routes each rung to a lineage that holds it"
+  }
+ ],
+ "blocks": {
+  "L1": [
+   1,
+   2,
+   3,
+   "...",
+   25
+  ],
+  "L2": [
+   26,
+   27,
+   28,
+   "...",
+   50
+  ],
+  "L3": [
+   51,
+   52,
+   53,
+   "...",
+   75
+  ],
+  "L4": [
+   76,
+   77,
+   78,
+   "...",
+   100
+  ]
+ },
+ "best_individual": "L1",
+ "contrasts": {
+  "vs_best_individual": {
+   "label": "ADAPTIVE_COLLECTIVE_vs_BEST_INDIVIDUAL",
+   "treatment": "ADAPTIVE_COLLECTIVE",
+   "control": "BEST_INDIVIDUAL",
+   "n": 4000,
+   "mean_treatment": 0.6249593021112182,
+   "mean_control": 0.4187114505675499,
+   "mean_diff": 0.20624785154366834,
+   "sd_diff": 0.26665450364899757,
+   "se": 0.004216177899362563,
+   "t": 48.918204228253884,
+   "df": 3999,
+   "p": 0.0,
+   "ci95": [
+    0.197981792859547,
+    0.21451391022778968
+   ],
+   "mde80": 0.011814862529126105,
+   "n_required_sesoi": 224,
+   "sesoi": 0.05,
+   "status": "CONFIRMED"
+  },
+  "vs_compute_matched": {
+   "label": "ADAPTIVE_COLLECTIVE_vs_COMPUTE_MATCHED",
+   "treatment": "ADAPTIVE_COLLECTIVE",
+   "control": "COMPUTE_MATCHED_BEST",
+   "n": 4000,
+   "mean_treatment": 0.6249593021112182,
+   "mean_control": 0.487820616107857,
+   "mean_diff": 0.1371386860033612,
+   "sd_diff": 0.23880695563530177,
+   "se": 0.0037758695044916805,
+   "t": 36.31976312746625,
+   "df": 3999,
+   "p": 0.0,
+   "ci95": [
+    0.12973587719104065,
+    0.14454149481568176
+   ],
+   "mde80": 0.010581000182708947,
+   "n_required_sesoi": 180,
+   "sesoi": 0.05,
+   "status": "CONFIRMED"
+  },
+  "vs_shared_union": {
+   "label": "ADAPTIVE_COLLECTIVE_vs_SHARED_UNION",
+   "treatment": "ADAPTIVE_COLLECTIVE",
+   "control": "SHARED_UNION",
+   "n": 4000,
+   "mean_treatment": 0.6249593021112182,
+   "mean_control": 0.9001702924323006,
+   "mean_diff": -0.27521099032108237,
+   "sd_diff": 0.27514667164584033,
+   "se": 0.004350450865076627,
+   "t": -63.260337573364346,
+   "df": 3999,
+   "p": 0.0,
+   "ci95": [
+    -0.283740298858691,
+    -0.26668168178347373
+   ],
+   "mde80": 0.012191131431709551,
+   "n_required_sesoi": 238,
+   "sesoi": 0.05,
+   "status": "SIGNIFICANT_BELOW_SESOI"
+  }
+ },
+ "reading": "Adaptive routing beats the best isolated lineage and a compute-matched individual, but it does not beat a static union of all validated mechanisms. The evidence supports complementarity, not an additional collaborative mechanism beyond pooling.",
+ "status": "PARTIAL"
+}
