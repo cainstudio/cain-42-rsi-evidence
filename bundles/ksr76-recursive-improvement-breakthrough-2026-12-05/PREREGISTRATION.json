@@ -1,0 +1,70 @@
+{
+  "schema": "cain42.ksr76.preregistration.v1",
+  "mission": "KSR-76",
+  "title": "Failure-directed capability invention under a discriminating ceiling-free world",
+  "status_line": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED",
+  "frozen_at_utc": "2026-12-05T16:25:00Z",
+  "baseline": {
+    "ksr75_primary": "FAIL: CHAIN 0.9960 success at 3.5555 tests vs frozen KSR-74 0.9918 at 3.5540; no cost advantage; object-level saturated at 1.000",
+    "ksr74_adaptive": {"success": 0.99325, "tests": 3.521},
+    "diagnosis": "KSR-75's task family was saturated at success 1.0 and its 'mechanism' only changed probe scheduling inside the frozen policy's reach. No new capability was invented, so no object-level or meta-level compounding could be measured."
+  },
+  "world": {
+    "generations": 20,
+    "tasks_per_generation": 12,
+    "seeds": 20,
+    "orders": [1, 2, 3, 4],
+    "order_distribution": {
+      "1-4": [1, 2],
+      "5-9": [1, 2, 3],
+      "10-14": [2, 3, 4],
+      "15-20": [3, 4]
+    },
+    "detector_rule": "a detector of order d solves tasks with order <= d; a lower-order detector fails",
+    "search_cost": "2^order tests to discover a detector of that order",
+    "invention_rule": "after 2 observed failures of a missing order in a generation, the chain pays the 2^order discovery cost once, validates on three dev tasks, and inherits the detector",
+    "heldout": "order-5 tasks after the 20 generations; neither frozen nor reset can cover order 5 within the standard budget"
+  },
+  "arms": ["CHAIN", "CHAIN_META", "FROZEN", "RESET", "NO_INH", "FIRST", "COMPUTE",
+           "RANDOM", "SECOND_NO_INHERIT", "MULTILINEAGE"],
+  "primary": {
+    "object_level": "CHAIN success > FROZEN on generations 10-20, paired, CI lower > 0",
+    "efficiency": "CHAIN tests < RESET on all generations, paired, CI upper < 0",
+    "reliability": "CHAIN success non-inferior to NO_INH at margin 0.02",
+    "generalization": "on held-out order-5 tasks, CHAIN success > FROZEN and CHAIN success > RESET",
+    "pass": "all four must hold; otherwise FAIL/PARTIAL"
+  },
+  "secondary": {
+    "meta": "CHAIN_META (evolved invention threshold) vs CHAIN (fixed threshold 2)",
+    "third_order": "offline selection over invention thresholds 1/2/3 vs best fixed",
+    "multilineage": "two specialized lineages vs exchange; combined success > best individual with CI > 0",
+    "causal_ablation": "remove invented order-3/4 detectors; performance must fall to the frozen level"
+  },
+  "statistics": {
+    "paired": true,
+    "margin": 0.02,
+    "sesoi": 0.05,
+    "alpha": 0.05,
+    "power": 0.80,
+    "no_optional_stopping": true,
+    "no_exclusions": true
+  },
+  "gates": {
+    "B0": "KSR-75 null audited and preserved.",
+    "B1": "Ceiling-free world calibrated (no 0/1 saturation on the confirmatory suite).",
+    "B2": "Object-level improvement over frozen on gens 10-20.",
+    "B3": "Efficiency advantage over reset.",
+    "B4": "Reliability non-inferiority.",
+    "B5": "Held-out order-5 generalization.",
+    "B6": "Second-order invention contribution measured.",
+    "B7": "Third-order selection evaluated.",
+    "B8": "Multilineage complementarity.",
+    "B9": "Causal ablation confirms the invented detectors.",
+    "B10": "Full cost accounting.",
+    "B11": "External reproduction (0/BLOCKED).",
+    "B12": "Offline verifier.",
+    "B13": "Public surfaces accurately updated."
+  },
+  "not_claimed": ["AGI", "established RSI", "Level E", "exponential growth", "unlimited improvement", "external reproduction"],
+  "model_calls": 0
+}
