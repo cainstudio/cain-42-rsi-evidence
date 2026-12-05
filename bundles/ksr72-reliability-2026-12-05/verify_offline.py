@@ -98,6 +98,8 @@ def main():
 
     gates = json.loads((HERE / "KSR72_GATES.json").read_text())
     check(gates["status_line"] == STATUS, "status line")
+    check(gates["G0"]["status"] == "PARTIAL", "G0 baseline integrity PARTIAL (sealed discrepancy)")
+    check(gates["G1"]["status"] == "PARTIAL", "G1 KSR-71 registry PARTIAL (sealed discrepancy)")
     check(gates["G5"]["status"] == "PASS", "G5 second-order PASS")
     check(gates["G6"]["status"] == "NULL", "G6 third-order NULL")
     check(gates["G15"]["status"] == "NOT_TESTED", "G15 multilineage NOT_TESTED")

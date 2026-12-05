@@ -240,7 +240,8 @@ def main():
 
     gates = {
         "schema": "cain42.ksr72.gates.v1", "status_line": STATUS,
-        "G0": {"status": "PASS"}, "G1": {"status": "PASS"},
+        "G0": {"status": "PARTIAL", "evidence": "registry/raw reconstructed from the clean artifact; sealed manifest file set, manifest hashes and Merkle root do not reproduce"},
+        "G1": {"status": "PARTIAL", "evidence": "411/500 registry reproduced; sealed bundle 36/39 (manifest file set, manifest hashes, Merkle root)"},
         "G2": {"status": "PASS"}, "G3": {"status": "PASS"},
         "G4": {"status": "PASS"},
         "G5": {"status": "PASS" if prim["non_inferior"] and prim["cost_superior"] else "FAIL"},
@@ -284,6 +285,10 @@ def main():
 META2 (selects greedy vs UCB meta-rules) = 0.989 success / 2.2025 tests; META = 0.989 / 2.2425.
 No third-order advantage. No higher-order claim.
 
+## KSR-71 sealed integrity caveat
+
+The KSR-71 sealed bundle reports **39/39**. The current verifier reproduces **36/39**; the three failures are **manifest file set**, **manifest hashes**, and **Merkle root**. The KSR-71 clean artifact registry reproduces **411/500** and the raw rows reproduce; the sealed hash is therefore treated as **not independently verified** and G0/G1 are **PARTIAL**. This does not change the KSR-72 trade-off result, which is computed from the clean artifact data.
+
 ## What this establishes
 
 - On the same controlled harder-condition world, a confidence-gated inheritance policy **recovers the 1.45-point success gap** of KSR-71 while retaining a **2.52-test/rung** advantage over no-inheritance.
@@ -314,6 +319,7 @@ No third-order advantage. No higher-order claim.
         "- KSR-71 registry 411/500 preserved; KSR-72 does not add earned slots.\n"
         "- The primary win is reliability + cost, not a new object-level capability.\n"
         "- Third-order META2 is NULL; multilineage is NOT_TESTED; autonomous selection is PARTIAL.\n"
+        "- KSR-71 sealed integrity: reported 39/39; reproduced 36/39 (manifest file set, hashes, Merkle root); G0/G1 are PARTIAL.\n"
         "- External reproduction is 0.\n"
         "- No AGI, established RSI, or Level E claim.\n")
 

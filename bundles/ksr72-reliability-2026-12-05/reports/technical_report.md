@@ -23,6 +23,10 @@
 META2 (selects greedy vs UCB meta-rules) = 0.989 success / 2.2025 tests; META = 0.989 / 2.2425.
 No third-order advantage. No higher-order claim.
 
+## KSR-71 sealed integrity caveat
+
+The KSR-71 sealed bundle reports **39/39**. The current verifier reproduces **36/39**; the three failures are **manifest file set**, **manifest hashes**, and **Merkle root**. The KSR-71 clean artifact registry reproduces **411/500** and the raw rows reproduce; the sealed hash is therefore treated as **not independently verified** and G0/G1 are **PARTIAL**. This does not change the KSR-72 trade-off result, which is computed from the clean artifact data.
+
 ## What this establishes
 
 - On the same controlled harder-condition world, a confidence-gated inheritance policy **recovers the 1.45-point success gap** of KSR-71 while retaining a **2.52-test/rung** advantage over no-inheritance.
