@@ -699,3 +699,4 @@
 | [`dsd-depth-scaling-2026-12-01`](bundles/dsd-depth-scaling-2026-12-01/) | OMEGA-000001344 | — | yes |
 | [`ksr68-strict-rpr-2026-12-05`](bundles/ksr68-strict-rpr-2026-12-05/) | — (unsealed) | 2026-12-05 | no |
 | [`ksr69-200-rung-extension-2026-12-05`](bundles/ksr69-200-rung-extension-2026-12-05/) | — (unsealed) | 2026-12-05 | no |
+| [`ksr65-curriculum-free-2026-12-05`](bundles/ksr65-curriculum-free-2026-12-05/) | — (unsealed) | 2026-12-05 | no |

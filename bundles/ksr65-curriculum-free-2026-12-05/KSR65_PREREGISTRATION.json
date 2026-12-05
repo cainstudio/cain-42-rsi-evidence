@@ -1,0 +1,98 @@
+{
+  "schema": "cain42.ksr65.preregistration.v1",
+  "mission": "KSR-65",
+  "title": "Cross-mechanism recursive intelligence compounding",
+  "status_line": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED",
+  "frozen_at_utc": "2026-12-05T12:35:00Z",
+  "author": "CAIN-42 executor",
+  "question": "Do independently validated adaptation, synthesis and representation mechanisms become more powerful when composed, inherited and recursively improved, such that each generation contributes measurable new capability and the full chain beats the strongest static combination?",
+  "null": "They do not. Any gain is additive or attributable to a single component; the full recursive chain does not beat the strongest fixed combination on a fresh shifted generator, and the per-generation contributions do not increase.",
+  "design": {
+    "world": "Unified hidden-regime stream. A mission has a hidden regime z, a 9-dimensional context x whose signature block depends on z, and an action reward table R[z,a]. Dev is an offline logged dataset with all actions observed; confirmatory is online.",
+    "variants": {
+      "C1": {"variant": 1, "regimes": 4, "block_map": ["linear", "pair", "cubic", "diff"], "role": "in-distribution confirmatory suite"},
+      "C2": {"variant": 2, "regimes": 5, "block_map": ["pair", "cubic", "diff", "linear", "composite"], "role": "shifted-generator confirmatory suite; regime 4's optimum is the composition compose(mix,add) at 0.95, which no declared single primitive expresses"}
+    },
+    "branches": {
+      "A_adaptation": "HMM forward filter, transition-persistence grid, change detection, optional online value table after a switch.",
+      "B_synthesis": "Learned actions mix and add, plus composition search over already-available learned actions. Compositions are means of their components except the regime-4 synergy pair, so most compositions are not useful.",
+      "C_representation": "Per-block Gaussian generative models (linear, pair, cubic, diff, composite). Discoverable routers: dynamic (max block likelihood) and ensemble (mean of per-block posteriors)."
+    },
+    "generations": 5,
+    "dev_seeds": 24,
+    "confirmatory_seeds": 24,
+    "fit_missions": 120,
+    "val_missions": 120,
+    "confirmatory_missions": 240,
+    "candidate_evaluations_per_generation": 12,
+    "min_promotion_gain": 0.005,
+    "arms": ["RESET", "FIXED_ADAPTATION", "FIXED_SYNTHESIS", "FIXED_REPRESENTATION",
+             "FIXED_COMBINATION", "INHERIT_ONLY", "ADAPTIVE_ONLY", "SYNTHESIS_ONLY",
+             "REPRESENTATION_ONLY", "NO_META", "RANDOM_COMMITTED", "CHAIN", "ORACLE"],
+    "arm_definitions": {
+      "CHAIN": "Full recursive cross-mechanism evolution: 5 generations, inherits structure and discovered assets, 12 candidate evaluations per generation, meta allocation by branch hit rate, final selection of the best archived generation on a fresh dev validation pair.",
+      "NO_META": "Same as CHAIN but uniform branch allocation; tests whether improving the discovery process itself adds value.",
+      "RESET": "Same discovery loop but starts from G0 each generation with no inheritance; final generation is scored.",
+      "INHERIT_ONLY": "G0 policy inherited; no new discovery.",
+      "FIXED_COMBINATION": "Strongest static configuration on pooled dev: actions = base + mix + add (validated KSR-53/59 primitives), all static blocks, router fixed-block or dynamic (validated KSR-63), HMM persistence and online-table options. No ensemble and no composition, which are KSR-65 discoveries.",
+      "FIXED_ADAPTATION": "A-only static best on pooled dev.",
+      "FIXED_SYNTHESIS": "B-only static best on pooled dev.",
+      "FIXED_REPRESENTATION": "C-only static best on pooled dev.",
+      "ADAPTIVE_ONLY/SYNTHESIS_ONLY/REPRESENTATION_ONLY": "Same as the corresponding fixed component arm; included to satisfy the mandated arm list.",
+      "RANDOM_COMMITTED": "One uniformly random candidate promoted per generation under the same 12-evaluation budget; no validation-based selection.",
+      "ORACLE": "Per-mission true best action over base + learned + compose(mix,add), strictly isolated from training."
+    },
+    "factorial": "2^3 ablation of the final CHAIN policy's A, B and C components on C1 and C2: A off = per-mission ML with no transition/change/online; B off = base actions only; C off = fixed linear representation. Main effects and all interactions are estimated with paired CIs.",
+    "matched_budget": "CHAIN and NO_META evaluate 5*12=60 candidate policies, each on two 120-mission validation streams. FIXED_COMBINATION and component arms evaluate at most 60 static configurations on pooled dev. RANDOM_COMMITTED uses 5 random candidates. Exact counts are recorded in KSR65_RESOURCE_AUDIT.json.",
+    "salt_policy": {
+      "dev_salts": "one fresh 256-bit salt per confirmatory suite, used only to generate development streams",
+      "confirmatory_salts": "one fresh 256-bit salt per suite, generated before the run and never used for selection",
+      "commitment": "salts are hashed and committed before the run; revealed in the evidence bundle",
+      "pilot": "a 2-seed pilot on pilot salts was used only to debug the implementation and check signal separation; it is not confirmatory evidence"
+    }
+  },
+  "endpoints": {
+    "primary": "CHAIN - FIXED_COMBINATION on C2, paired by seed, held-out score",
+    "secondary": [
+      "CHAIN - FIXED_COMBINATION on C1",
+      "CHAIN - RESET",
+      "CHAIN - NO_META",
+      "CHAIN - RANDOM_COMMITTED",
+      "CHAIN - best component arm",
+      "CHAIN - INHERIT_ONLY",
+      "ORACLE - CHAIN"
+    ],
+    "per_generation": "score of each generation's policy on the fixed confirmatory suite; contribution_g = score_g - score_{g-1}; slope across generations",
+    "new_primitive": "any composition discovered with dev gain >= 0.005 and CI > 0; the C2-specific target is compose(mix,add)"
+  },
+  "analysis": {
+    "paired": true,
+    "test": "two-sided paired t on per-seed differences, pure standard library (cain.decidability.stats.paired)",
+    "sesoi": 0.05,
+    "alpha": 0.05,
+    "power": 0.80,
+    "mde_gate_first": true,
+    "primary_decision": "PASS iff mean_diff >= 0.05 and ci95_lower > 0 and mde80 <= 0.05; NEGATIVE iff mean_diff <= -0.05 and ci95_upper < 0 and mde80 <= 0.05; otherwise NULL (NULL_UNDERPOWERED if mde80 > 0.05).",
+    "secondary_correction": "Holm-Bonferroni over the 6 secondary contrasts; primary is a single preregistered contrast.",
+    "acceleration": "report the paired slope of per-generation contributions with CI; classify as constant, accelerating, superadditive, multiplicative, saturating, or regression. No curve is forced; a flat or negative slope is preserved.",
+    "no_optional_stopping": true,
+    "no_exclusions": true,
+    "single_confirmatory_run": true
+  },
+  "gates": {
+    "G0": "Historical evidence audited: PASS if KSR65_FORENSIC_AUDIT.json and KSR65_CAPABILITY_MATRIX.json exist and cite raw artifacts.",
+    "G1": "Three branches reproduced: PASS if each component arm beats INHERIT_ONLY with CI > 0; PARTIAL if 1-2 do.",
+    "G2": "Cross-mechanism composition implemented: PASS if the chain can discover and store a composition candidate built from inherited actions.",
+    "G3": "New mechanism or primitive discovered: PASS if >=50% of C2 seeds discover a composition with dev gain >= 0.005 and CI > 0; PARTIAL if >0%.",
+    "G4": "Composition beats strongest component baselines: PASS if CHAIN - best component >= 0.05 with CI > 0 and MDE <= 0.05 on C2.",
+    "G5": "Cross-mechanism interaction measured: PASS if at least one factorial interaction is positive with CI > 0 and MDE <= 0.05; report all terms.",
+    "G6": "Multigenerational knowledge inheritance verified: PASS if CHAIN - RESET >= 0.05 and CHAIN - INHERIT_ONLY >= 0.05 with CI > 0 and MDE <= 0.05 on C2.",
+    "G7": "New discoveries improve descendant performance: PASS if at least two generations have positive contributions with CI > 0 on C2; PARTIAL if one.",
+    "G8": "CHAIN beats strongest fixed combination: PASS if primary C2 PASS and C1 mean_diff >= -0.01; PARTIAL if C2 PASS but C1 regresses.",
+    "G9": "Incremental per-rung contributions measured: PASS if KSR65_PER_RUNG_CONTRIBUTIONS.json contains every generation and its cost.",
+    "G10": "Generalization to unseen generators: PARTIAL by construction (C2 is a shifted generator, but the chain re-fits on C2 dev; zero-shot transfer is a secondary analysis only).",
+    "G11": "Independent reproduction: BLOCKED (requires an external researcher; an independent evaluator is not independent reproduction)."
+  },
+  "not_claimed": ["AGI", "established RSI", "Level E", "open-ended generality", "external reproduction"],
+  "model_calls": 0
+}
