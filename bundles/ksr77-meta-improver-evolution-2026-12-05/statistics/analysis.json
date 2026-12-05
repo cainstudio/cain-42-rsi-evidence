@@ -1,0 +1,161 @@
+{
+ "schema": "cain42.ksr77.statistics.v1",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+ "primary": {
+  "H1_capability_vs_frozen": {
+   "n": 300,
+   "mean_diff": 0.0786111111111111,
+   "sd_diff": 0.21950464626335994,
+   "se": 0.012673106660852444,
+   "t": 6.2029866247352645,
+   "df": 299,
+   "p": 1.8408614632647868e-09,
+   "ci95": [
+    0.05367132851400214,
+    0.10355089370822007
+   ],
+   "mde80": 0.03562099408992418,
+   "n_required_sesoi": 152
+  },
+  "H1_capability_vs_fixed_index": {
+   "n": 300,
+   "mean_diff": 0.47541666666666665,
+   "sd_diff": 0.3213113033208898,
+   "se": 0.01855091674659852,
+   "t": 25.627664290706207,
+   "df": 299,
+   "p": 0.0,
+   "ci95": [
+    0.43890976721269215,
+    0.5119235661206412
+   ],
+   "mde80": 0.05214207640455645,
+   "n_required_sesoi": 325
+  },
+  "H2_efficiency_vs_frozen": {
+   "n": 300,
+   "mean_diff": -1.3088976849186669,
+   "sd_diff": 2.986385079052081,
+   "se": 0.17241902292946007,
+   "t": -7.591376303380179,
+   "df": 299,
+   "p": 4.063416270128073e-13,
+   "ci95": [
+    -1.6482061956526433,
+    -0.9695891741846905
+   ],
+   "mde80": 0.4846275787871955,
+   "n_required_sesoi": 28001
+  },
+  "H3_meta_vs_no_learn": {
+   "n": 300,
+   "mean_diff": 0.011527777777777777,
+   "sd_diff": 0.12395130203273404,
+   "se": 0.0071563317595003595,
+   "t": 1.610850106617,
+   "df": 299,
+   "p": 0.10826751168258841,
+   "ci95": [
+    -0.0025553798134106912,
+    0.025610935368966248
+   ],
+   "mde80": 0.020114693116103893,
+   "n_required_sesoi": 49
+  },
+  "H3_meta_vs_no_inherit": {
+   "n": 300,
+   "mean_diff": 0.09958333333333333,
+   "sd_diff": 0.2837593729472462,
+   "se": 0.0163828550356172,
+   "t": 6.078509094833218,
+   "df": 299,
+   "p": 3.6915925871738864e-09,
+   "ci95": [
+    0.06734302684476143,
+    0.13182363982190523
+   ],
+   "mde80": 0.04604818676406148,
+   "n_required_sesoi": 253
+  },
+  "H4_transfer_vs_best_fixed": {
+   "n": 300,
+   "mean_diff": 0.029444444444444447,
+   "sd_diff": 0.30017439912037563,
+   "se": 0.017330577013598303,
+   "t": 1.6989881191688594,
+   "df": 299,
+   "p": 0.09036157532746847,
+   "ci95": [
+    -0.004660912242620843,
+    0.06354980113150974
+   ],
+   "mde80": 0.04871200076641956,
+   "n_required_sesoi": 283
+  },
+  "H5_learning_curve_slope": 0.0008158416875522141,
+  "H5_learning_curve_ci": [
+   -0.0005902389439478667,
+   0.0022219223190522944
+  ],
+  "H6_post_shift": {
+   "early": 0.5598958333333334,
+   "late": 0.6219618055555556,
+   "delta": 0.06206597222222221
+  },
+  "best_fixed_control": "CHEAPEST",
+  "H1_pass": true,
+  "H2_pass": true,
+  "H3_pass": false,
+  "H4_pass": false,
+  "H5_pass": false,
+  "H6_pass": true,
+  "pass": false
+ },
+ "design": {
+  "generations": 20,
+  "primitives": 6,
+  "budget": 10,
+  "regime_A": [
+   "deep",
+   "fanout"
+  ],
+  "regime_B": [
+   "flat",
+   "shuffled"
+  ],
+  "heldout_families": [
+   "reversed",
+   "mixed"
+  ],
+  "heldout_curricula": 300,
+  "note": "primitives do not transfer across generations; only the meta-policy does"
+ },
+ "sesoi_success": 0.03,
+ "margin": 0.02,
+ "alpha": 0.05,
+ "power": 0.8,
+ "n_curricula": 300,
+ "n_rows": 4200,
+ "fixed_order_best": "CHEAPEST",
+ "oracle_comparison": {
+  "n": 300,
+  "mean_diff": 0.013055555555555558,
+  "sd_diff": 0.3020675635628054,
+  "se": 0.017439878913644007,
+  "t": 0.7486035665844908,
+  "df": 299,
+  "p": 0.4546846425477895,
+  "ci95": [
+   -0.021264899583494784,
+   0.0473760106946059
+  ],
+  "mde80": 0.049019221595513696,
+  "n_required_sesoi": 287
+ },
+ "negative_transfer": {
+  "vs_frozen76": 0.056666666666666664,
+  "vs_no_inherit": 0.2733333333333333
+ },
+ "control_duplicate_pairs": [],
+ "verdict": "PARTIAL \u2014 capability and efficiency PASS; meta-learning causal gate FAIL; no oracle superiority; third-order NULL; multilineage NOT_TESTED."
+}

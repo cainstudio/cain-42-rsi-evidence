@@ -706,3 +706,4 @@
 | [`ksr73-obsolescence-2026-12-05`](bundles/ksr73-obsolescence-2026-12-05/) | — (unsealed) | 2026-12-05 | no |
 | [`ksr75-compounding-2026-12-05`](bundles/ksr75-compounding-2026-12-05/) | — (unsealed) | 2026-12-05 | no |
 | [`ksr76-recursive-improvement-breakthrough-2026-12-05`](bundles/ksr76-recursive-improvement-breakthrough-2026-12-05/) | — (unsealed) | 2026-12-05 | no |
+| [`ksr77-meta-improver-evolution-2026-12-05`](bundles/ksr77-meta-improver-evolution-2026-12-05/) | — (unsealed) | 2026-12-05 | no |

@@ -1,0 +1,113 @@
+{
+  "schema": "cain42.ksr77.preregistration.v1",
+  "mission": "KSR-77",
+  "title": "Evolving the intelligence that chooses what to invent: a nonstationary dependency-DAG experiment",
+  "status_line": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED",
+  "frozen_at_utc": "2026-12-05T18:10:00Z",
+  "method_sha256": "3d9081f765897bcb8723987c003e6c5d2925a7b7364e6c8be5c0493ddaadf9b5",
+  "verified_ksr76_baseline": {
+    "source": "artifacts/ksr76/generations/summary.json (verifier 124/124)",
+    "merkle": "f06b8b1e1efde2d28e580b476afc397031fe10797d3e1ae57df567e1d43a6c87",
+    "chain_success": 0.9917,
+    "chain_tests": 1.1467,
+    "frozen_success": 0.7692,
+    "frozen_tests": 5.8375,
+    "reset_success": 1.0,
+    "reset_tests": 7.6842,
+    "ablated_success": 0.4483,
+    "meta_status": "NULL",
+    "third_status": "NULL",
+    "multilineage_status": "NULL",
+    "note": "The KSR-77 brief's figures (CHAIN 1.0000, frozen 0.1975, RESET 0.5313) are not present in the KSR-76 evidence and are not used. RESET reaches 1.0 because its 16-test budget covers order 4; it is beaten only on cost."
+  },
+  "diagnosis": {
+    "bottleneck": "KSR-76's world was a single totally-ordered capability ladder (order d solves <=d, cost 2^d). 'Which primitive' was never a choice, there was no dependency structure or cost/value trade-off, and a fixed failure threshold was optimal. Meta-selection therefore had zero headroom by construction.",
+    "ksr77_change": "Heterogeneous dependency DAGs with prerequisites, unequal costs, non-uniform demand, and a nonstationary regime shift; primitives are curriculum-specific so only the meta-policy transfers."
+  },
+  "world": {
+    "primitives": 6,
+    "budget_units": 10,
+    "tasks_observed_per_step": 12,
+    "heldout_eval_tasks": 24,
+    "generations": 20,
+    "regime_A_generations": "1-10",
+    "regime_A_families": ["deep", "fanout"],
+    "regime_B_generations": "11-20",
+    "regime_B_families": ["flat", "shuffled"],
+    "confirmatory_families": ["reversed", "mixed"],
+    "transfer_rule": "primitive knowledge does not cross generations; only the meta-policy (decision weights) and failure lessons do",
+    "confirmatory_curricula": 300,
+    "confirmatory_seed_prefix": "ksr77-conf"
+  },
+  "method": {
+    "policy": "score(p) = w0*demand + w1*(1/cost_est) + w2*novelty + w3*prereq_hint + w4 + w5*demand*block_rate + w6*prereq_hint*block_rate + w7*novelty*(1-block_rate) + w8*demand*cost_pressure + w9*(1/cost_est)*cost_pressure",
+    "learner": "(1+4) evolution strategy on w with paired common random numbers over 6 training curricula per generation; sigma starts 0.35 and decays 0.92/generation",
+    "second_order_mechanism": "regime-shift detector: if mean training reward falls by >0.03 versus the previous generation, sigma is multiplied by 2.2 to re-open exploration",
+    "inheritance": "w is carried to the next generation; primitive knowledge is not",
+    "note": "This is a parameterised decision policy, not open-ended program synthesis. That limitation is reported."
+  },
+  "arms": {
+    "CHAIN": "full meta-improver with inheritance and shift detection",
+    "FROZEN76": "KSR-76 failure-threshold rule (>=2 failures) with prerequisite following",
+    "GREEDY_DC": "hand-coded demand/cost greedy with prerequisite following, no learning",
+    "FIXED_INDEX": "always lowest primitive index",
+    "CHEAPEST": "true-cost oracle, prerequisite following",
+    "MOST_DEMAND": "true-popularity demand oracle, prerequisite following",
+    "SHUFFLED_ORDER": "fixed random permutation per episode, independent of the hidden DAG",
+    "RANDOM_ORDER": "uniform random feasible primitive",
+    "META_NO_LEARN": "identical policy class and training loop, weight updates rejected",
+    "META_NO_INHERIT": "re-initialised and retrained each generation, no cross-generation inheritance",
+    "META_NO_FAILMEM": "demand and prerequisite features disabled",
+    "META_NO_SHIFT": "shift detector disabled",
+    "COMPUTE_MATCHED": "same number of policy evaluations, random search per generation, no inheritance",
+    "RESET": "fresh random weights, no training"
+  },
+  "primary_hypotheses": {
+    "H1_capability": "CHAIN held-out success > FROZEN76 and > FIXED_INDEX, paired 95% CI lower bound > 0",
+    "H2_efficiency": "CHAIN research cost per solved task < FROZEN76, paired 95% CI upper bound < 0",
+    "H3_meta_causal": "CHAIN held-out success > META_NO_LEARN AND > META_NO_INHERIT, paired 95% CI lower bound > 0",
+    "H4_fixed_order_transfer": "CHAIN held-out success > the best of the fixed-order family (FROZEN76, FIXED_INDEX, CHEAPEST, SHUFFLED_ORDER, RANDOM_ORDER), paired 95% CI lower bound > 0",
+    "H6_post_shift": "mean validation success in generations 18-20 > generations 11-13"
+  },
+  "secondary_hypotheses": {
+    "H5_monotonic_curve": "per-generation validation success slope > 0 with paired CI lower bound > 0 (reported, not required for the primary verdict)",
+    "H7_oracle_parity": "CHAIN versus the true-demand oracle MOST_DEMAND; superiority is NOT claimed unless the paired CI excludes 0",
+    "H8_third_order": "offline UCB selection between FROZEN76 and CHAIN beats the best fixed arm",
+    "H9_multilineage": "deferred per Phase 9 because second-order must be established first; reported NOT_TESTED"
+  },
+  "primary_pass_rule": "H1 AND H2 AND H3 AND H4 AND H6 must all hold. Otherwise PARTIAL or FAIL. H5/H7/H8/H9 are secondary and do not gate.",
+  "statistics": {
+    "paired": true,
+    "sesoi_success": 0.03,
+    "non_inferiority_margin": 0.02,
+    "alpha": 0.05,
+    "power": 0.80,
+    "confirmatory_n": 300,
+    "no_optional_stopping": true,
+    "no_exclusions": true,
+    "multiple_comparisons": "each hypothesis is preregistered separately; no family-wise correction is claimed, and the primary verdict requires all gates jointly"
+  },
+  "control_validity_requirement": {
+    "rule": "no pair of arms may produce identical invention sets on >=98% of a 40-curriculum probe; duplicate pairs are reported and a duplicate blocks the confirmatory verdict",
+    "pilot_status": "PASS after fixing the original duplicate controls"
+  },
+  "gates": {
+    "C0": "KSR-76 baseline reproduced and brief discrepancy recorded.",
+    "C1": "Confirmatory curricula fresh and disjoint from pilot and training seeds.",
+    "C2": "H1 capability.",
+    "C3": "H2 efficiency.",
+    "C4": "H3 meta-learning causal ablation.",
+    "C5": "H4 transfer over fixed-order family.",
+    "C6": "H6 post-shift adaptation.",
+    "C7": "Control validity (no duplicate arms).",
+    "C8": "Full cost accounting and negative-transfer rate.",
+    "C9": "Third-order evaluated (secondary).",
+    "C10": "Multilineage NOT_TESTED (deferred).",
+    "C11": "External reproduction (0/BLOCKED).",
+    "C12": "Offline verification.",
+    "C13": "Public surfaces accurately updated."
+  },
+  "pilot_disclosure": "Hyperparameters (6 training curricula, 4 candidates, sigma 0.35/0.92, shift multiplier 2.2, feature set) were selected during pilot calibration on pilot-only seeds. The confirmatory run uses fresh seed prefix ksr77-conf and a single frozen method hash. Pilot results are preserved separately.",
+  "not_claimed": ["AGI", "established RSI", "Level E", "exponential growth", "unlimited improvement", "external reproduction", "superiority over the true-demand oracle unless measured"],
+  "model_calls": 0
+}
