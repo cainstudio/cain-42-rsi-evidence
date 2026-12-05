@@ -1,0 +1,94 @@
+{
+  "schema": "cain42.ksr68.preregistration.v1",
+  "mission": "KSR-68",
+  "title": "100-rung recursive intelligence compounding: strict, cost-adjusted, negative-transfer-guarded",
+  "status_line": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED",
+  "frozen_at_utc": "2026-12-05T12:55:00Z",
+  "author": "CAIN-42 executor",
+  "premise": "KSR-65 produced a local chain but the second-order improver was inert, the chain showed negative transfer in some seeds, and the advantage did not clearly survive full discovery cost. KSR-68 changes the acceptance rule: a rung is earned only by a fresh-salt, retention-safe, cost-paying, replicated improvement over the actual validated predecessor.",
+  "target": "100 sequential rung slots. The target is 100 EARNED rungs, not 100 labels. Only rungs that pass the acceptance rule count. The campaign attempts rungs in order and stops advancing on an unearned rung; it diagnoses, corrects, and retries with fresh data. A failed rung remains visible.",
+  "baseline": {
+    "source": "KSR-65 best validated generation (selected by the highest confirmatory score among generations whose policy does not contain a composed action; this leaves room for the new composition rung)",
+    "selection_rule": "max per_gen_scores over C1 seeds/generations subject to no compose( action; ties by seed then generation; no new tuning",
+    "file": "baseline_policy.json",
+    "frozen_before_rung_2": true
+  },
+  "rung_acceptance": {
+    "A1_parent": "The parent is the last earned policy, with a reproducible baseline hash.",
+    "A2_current_gain": "On a fresh confirmatory salt for the current family, the candidate beats the parent with mean gain >= 0.05 and paired 95% CI lower > 0.",
+    "A3_retention": "On every previously earned retention family, using a fresh salt, the candidate loses <= 0.01 versus the parent. A candidate that improves the current family but damages a retention family is negative transfer and is UNEARNED.",
+    "A4_cost": "Gain per 1000 candidate-mission evaluations >= 0.01. The full cost includes fit, validation, retention and confirmatory missions. Expensive discovery is not hidden behind cheap final evaluation.",
+    "A5_controls": "The rung records the strongest fixed combination and the oracle on the same fresh family; a rung cannot be earned if the fixed control explains the entire gain.",
+    "A6_evidence": "The rung stores hypothesis, intervention, parent, candidate, salts, raw per-mission rewards, statistics, cost, provenance and verifier status.",
+    "rollback": "If any criterion fails, the chain keeps the parent and records the rung as UNEARNED with reasons. No unearned rung is inherited."
+  },
+  "second_order_improver": {
+    "problem": "KSR-65's second-order improver only reweighted branches; it did not change the discovery method and produced no measurable downstream advantage.",
+    "mechanism": "A Beta(1,1) posterior over five discovery STRATEGIES: GREEDY, REP_FIRST, SYNTH_FIRST, COMPOSE_FIRST, RANDOM. Thompson sampling selects a strategy per rung; the posterior updates on EARNED/UNEARNED, not on raw dev gain.",
+    "strategies": {
+      "GREEDY": "default candidate order",
+      "REP_FIRST": "representation candidates first",
+      "SYNTH_FIRST": "synthesis candidates first",
+      "COMPOSE_FIRST": "compositions of inherited learned actions first",
+      "RANDOM": "uniform random candidate order"
+    },
+    "downstream_test": "META must earn more rungs or more gain per 1000 evaluations than STATIC and RANDOM with a paired CI > 0. Parameter-only changes do not count.",
+    "failure_rule": "If META ties STATIC/RANDOM, the second-order improver is reported INERT. It is not credited."
+  },
+  "negative_transfer": {
+    "retention": "Every earned family is added to the retention set. Candidates are evaluated on all retention families with fresh salts.",
+    "threshold": "Any retention loss > 0.01 is negative transfer and blocks the rung.",
+    "registry": "Negative-transfer events are stored with family, generation, mechanism, loss and conditions; they are not deleted."
+  },
+  "cost_accounting": {
+    "unit": "candidate-mission evaluation",
+    "measured": ["candidate evaluations", "fit/val/retention/confirmatory missions", "wall-clock seconds", "CPU share", "memory", "model calls = 0", "maintenance cost of retained mechanisms (bytes/parameters)"],
+    "gate": "gain per 1000 candidate-mission evaluations >= 0.01",
+    "reporting": "gross gain, total cost, net gain per 1k, cumulative cost across rungs, cost of the next generation"
+  },
+  "campaign": {
+    "seeds": 8,
+    "rungs_attempted_this_campaign": 4,
+    "families": [2, 3, 4, 1],
+    "candidate_budget_per_rung": 8,
+    "fit_missions": 80,
+    "val_missions": 80,
+    "confirmatory_missions": 160,
+    "retention_missions": 60,
+    "arms": ["META", "STATIC", "RANDOM", "NO_GUARD", "NO_COST", "FIXED_COMBINATION", "ORACLE"],
+    "arm_definitions": {
+      "META": "active second-order strategy selection; retention guard; cost gate; rollback",
+      "STATIC": "fixed GREEDY strategy; retention guard; cost gate; rollback",
+      "RANDOM": "random strategy; retention guard; cost gate; rollback",
+      "NO_GUARD": "active second-order; NO retention guard; cost gate; rollback",
+      "NO_COST": "active second-order; retention guard; NO cost gate; rollback",
+      "FIXED_COMBINATION": "strongest static policy (ensemble representation, base + mix + add), no composition, no discovery",
+      "ORACLE": "per-mission true best action over base + mix + add + compose(mix,add), isolated from training"
+    },
+    "salt_policy": "fresh 256-bit salts per rung; current/retention/portfolio salts are separate; the portfolio salt is never used for selection; all salts committed before the run",
+    "sequential_stop": "If a rung is unearned, do not advance the policy; diagnose and retry the rung with fresh data. The campaign may end early if compute is exhausted; the 100-slot registry records the exact blocker."
+  },
+  "gates": {
+    "R0": "Baseline reproduced from KSR-65 raw and hash-bound.",
+    "R1": "Rung 1 (the KSR-65 baseline) is documented as earned.",
+    "R2": "At least one new rung (rung >= 2) is earned by META on a fresh family.",
+    "R3": "META beats STATIC or RANDOM in earned rungs or gain per 1000 evaluations with CI > 0; otherwise the second-order improver is INERT.",
+    "R4": "META has fewer negative-transfer events or lower retention loss than NO_GUARD with CI > 0.",
+    "R5": "META final portfolio beats FIXED_COMBINATION on fresh families with CI > 0 and survives the cost gate.",
+    "R6": "The earned rung replicates on a fresh confirmatory salt (this is inside A2).",
+    "R7": "Independent reproduction BLOCKED (no external researcher; the independent evaluator is not independent reproduction)."
+  },
+  "analysis": {
+    "paired": true,
+    "test": "two-sided paired t on per-seed differences",
+    "sesoi": 0.05,
+    "alpha": 0.05,
+    "power": 0.80,
+    "mde_gate_first": true,
+    "multiple_comparisons": "Holm over the secondary family (META vs STATIC/RANDOM/NO_GUARD/NO_COST/FIXED)",
+    "no_optional_stopping": true,
+    "no_exclusions": true
+  },
+  "not_claimed": ["AGI", "established RSI", "Level E", "100 earned rungs", "external reproduction"],
+  "model_calls": 0
+}
