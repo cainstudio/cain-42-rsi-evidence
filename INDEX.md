@@ -698,3 +698,4 @@
 | [`e95-recursive-intelligence-2026-11-18`](bundles/e95-recursive-intelligence-2026-11-18/) | OMEGA-000000070 | 2026-11-23 21:11 | no |
 | [`dsd-depth-scaling-2026-12-01`](bundles/dsd-depth-scaling-2026-12-01/) | OMEGA-000001344 | — | yes |
 | [`ksr68-strict-rpr-2026-12-05`](bundles/ksr68-strict-rpr-2026-12-05/) | — (unsealed) | 2026-12-05 | no |
+| [`ksr69-200-rung-extension-2026-12-05`](bundles/ksr69-200-rung-extension-2026-12-05/) | — (unsealed) | 2026-12-05 | no |
